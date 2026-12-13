@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-13",
+  "python": "3.12.16",
+  "os": "Windows-11-10.0.22621-SP0",
+  "cpu": "Intel Core i5-11400H",
+  "logical_processors": 12,
+  "ram_bytes": 16887640064,
+  "gpu_inventory": [
+    "Intel UHD Graphics",
+    "NVIDIA GeForce RTX 2050"
+  ],
+  "gpu_driver_or_cuda_validated": false,
+  "cuda_training_validated": false
+}

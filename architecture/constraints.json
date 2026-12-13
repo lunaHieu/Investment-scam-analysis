@@ -1,0 +1,23 @@
+{
+  "version": "eng01-boundaries-1.0",
+  "components": {
+    "contracts": {"depends_on": [], "third_party": ["pydantic"]},
+    "rulebase": {"depends_on": ["contracts"], "third_party": []},
+    "domain": {"depends_on": ["contracts", "rulebase"], "third_party": []},
+    "agent": {"depends_on": ["contracts", "domain", "rulebase"], "third_party": []},
+    "knowledge": {"depends_on": ["contracts"], "third_party": []},
+    "application": {"depends_on": ["contracts", "domain", "rulebase", "agent", "knowledge"], "third_party": []},
+    "infrastructure": {"depends_on": ["contracts", "application", "domain", "rulebase", "agent", "knowledge"], "third_party": ["pydantic", "pydantic_settings", "sqlalchemy", "psycopg", "pgvector", "numpy", "scipy", "sklearn", "joblib"]},
+    "interfaces": {"depends_on": ["contracts", "application"], "third_party": ["fastapi", "pydantic"]},
+    "integrations": {"depends_on": ["contracts"], "third_party": []},
+    "mlops": {"depends_on": ["contracts", "domain", "rulebase"], "third_party": ["numpy", "scipy", "sklearn", "joblib", "pandas"]},
+    "entrypoint": {"depends_on": ["contracts", "application", "infrastructure", "interfaces", "entrypoint"], "third_party": []},
+    "package": {"depends_on": [], "third_party": []}
+  },
+  "entrypoints": ["api", "bootstrap", "doctor", "export_contracts", "architecture_check"],
+  "public_modules": ["eng01.contracts", "eng01.rulebase", "eng01.domain", "eng01.agent", "eng01.knowledge", "eng01.application", "eng01.application.ports", "eng01.infrastructure.config", "eng01.infrastructure.postgres", "eng01.interfaces.http", "eng01.integrations.mfi", "eng01.mlops"],
+  "pure_components": ["contracts", "domain", "agent", "knowledge", "application"],
+  "forbidden_io_modules": ["urllib.request", "http.client", "socket", "subprocess", "sqlite3"],
+  "frontend_root": "frontend",
+  "notes": "Infrastructure may use ML libraries for artifact inference; importing offline mlops from any runtime module is forbidden. Agent/Knowledge namespaces are reserved, not implemented."
+}

@@ -1,0 +1,80 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "model_version": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Model Version",
+      "type": "string"
+    },
+    "calibration_version": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Calibration Version",
+      "type": "string"
+    },
+    "data_manifest_id": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Data Manifest Id",
+      "type": "string"
+    },
+    "split_manifest_id": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Split Manifest Id",
+      "type": "string"
+    },
+    "model_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Model Sha256",
+      "type": "string"
+    },
+    "calibrator_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Calibrator Sha256",
+      "type": "string"
+    },
+    "calibration_fit_split": {
+      "enum": [
+        "validation",
+        "calibration",
+        "out_of_fold"
+      ],
+      "title": "Calibration Fit Split",
+      "type": "string"
+    },
+    "supported_profiles": {
+      "items": {
+        "enum": [
+          "TEXT",
+          "TEXT_URL",
+          "URL_ONLY"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Supported Profiles",
+      "type": "array"
+    },
+    "positive_label_meaning": {
+      "minLength": 1,
+      "title": "Positive Label Meaning",
+      "type": "string"
+    }
+  },
+  "required": [
+    "model_version",
+    "calibration_version",
+    "data_manifest_id",
+    "split_manifest_id",
+    "model_sha256",
+    "calibrator_sha256",
+    "calibration_fit_split",
+    "supported_profiles",
+    "positive_label_meaning"
+  ],
+  "title": "ModelManifest",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

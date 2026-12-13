@@ -1,0 +1,10 @@
+{
+  "checked_date": "2026-12-13",
+  "status": "BLOCKED_ACQUISITION",
+  "error_type": "TimeoutError",
+  "deadline_seconds": 90,
+  "raw_file_verified": false,
+  "training_started": false,
+  "partial_file_accepted": false,
+  "next_action": "Retry source acquisition; verify publisher SHA-256 before using CSV. Normalizer and Rulebase work can continue independently."
+}

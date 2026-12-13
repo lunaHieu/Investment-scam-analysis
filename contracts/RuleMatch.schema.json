@@ -1,0 +1,87 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "span_id": {
+      "minLength": 1,
+      "title": "Span Id",
+      "type": "string"
+    },
+    "source_id": {
+      "minLength": 1,
+      "title": "Source Id",
+      "type": "string"
+    },
+    "rule_id": {
+      "enum": [
+        "FIN_R01",
+        "FIN_R02",
+        "FIN_R03",
+        "FIN_R04",
+        "FIN_R05",
+        "URL_R01",
+        "URL_R02",
+        "URL_R03",
+        "URL_R04"
+      ],
+      "title": "Rule Id",
+      "type": "string"
+    },
+    "rulebase_version": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Rulebase Version",
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "FINANCIAL_CLAIM",
+        "SUSPICIOUS_URL"
+      ],
+      "title": "Type",
+      "type": "string"
+    },
+    "matched_text": {
+      "minLength": 1,
+      "title": "Matched Text",
+      "type": "string"
+    },
+    "start_idx": {
+      "minimum": 0,
+      "title": "Start Idx",
+      "type": "integer"
+    },
+    "end_idx": {
+      "minimum": 1,
+      "title": "End Idx",
+      "type": "integer"
+    },
+    "offset_unit": {
+      "const": "unicode_code_point",
+      "default": "unicode_code_point",
+      "title": "Offset Unit",
+      "type": "string"
+    },
+    "severity": {
+      "enum": [
+        "MEDIUM",
+        "HIGH"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "required": [
+    "span_id",
+    "source_id",
+    "rule_id",
+    "rulebase_version",
+    "type",
+    "matched_text",
+    "start_idx",
+    "end_idx",
+    "severity"
+  ],
+  "title": "RuleMatch",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

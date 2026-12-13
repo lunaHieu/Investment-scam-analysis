@@ -1,0 +1,32 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "source_id": {
+      "minLength": 1,
+      "title": "Source Id",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "TEXT",
+        "URL"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "content": {
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Content",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_id",
+    "kind",
+    "content"
+  ],
+  "title": "Source",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

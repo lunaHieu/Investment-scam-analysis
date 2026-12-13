@@ -1,0 +1,12 @@
+{
+  "policy_version": "eng01-policy-1.0",
+  "source": "ADD-01 v1.0 section 4",
+  "maturity": "IMPLEMENTED_POLICY_NOT_MODEL_VALIDATED",
+  "input_gate": {"min_words": 15, "min_characters": 75, "length_operator": "OR", "requires_no_url_and_no_fin_rule": true},
+  "uncertainty_interval": [0.42, 0.58],
+  "uncertainty_interval_inclusive": true,
+  "high_risk_threshold": 0.8,
+  "high_rule_bypasses_uncertainty_gate": true,
+  "high_rule_minimum_label": "WARNING",
+  "modify_calibrated_score": false
+}

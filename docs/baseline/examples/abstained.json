@@ -1,0 +1,77 @@
+{
+  "fixture": true,
+  "description": "EngineResponse excerpt + internal adapter context + expected MFI channel. Not a complete ENG01 JSON Schema.",
+  "input_engine_response_excerpt": {
+    "request_id": "req_fixture_abstained",
+    "engine_id": "ENG-01",
+    "engine_version": "eng01-v3.0-hybrid",
+    "status": "ABSTAINED",
+    "p1_assessment": {
+      "decision_status": "ABSTAINED",
+      "score_type": "calibrated_probability",
+      "calibrated_risk_score": 0.5,
+      "dimension_scores": {}
+    },
+    "xai_tier1": {
+      "feature_contributions": {},
+      "evidence_spans": [],
+      "retrieved_precedents": []
+    },
+    "agent_ctx": {
+      "needs_verification": true,
+      "candidate_questions": [
+        "CTX_R06"
+      ],
+      "p2_shadow": null
+    },
+    "abstention_guidance": {
+      "reason_code": "MODEL_UNCERTAINTY",
+      "explanation": "Fixture: cần bổ sung ngữ cảnh."
+    },
+    "xai_tier2": {
+      "generation_mode": "SKIPPED"
+    },
+    "latency_ms": {
+      "scoring_and_kn_ms": 17,
+      "llm_ms": 0,
+      "total_ms": 17
+    }
+  },
+  "internal_adapter_context": {
+    "model_version": "fixture-model-not-a-release",
+    "policy_version": "eng01-policy-1.0",
+    "adapter_version": "eng01-mfi-adapter-1.0",
+    "offset_unit": "unicode_code_point",
+    "measured_latency_ms": 19,
+    "sources": [
+      {
+        "source_id": "src_fixture_text",
+        "kind": "TEXT",
+        "label": "Văn bản fixture tổng hợp",
+        "content": "😀 Nội dung mẫu: hứa bao lỗ 100% khi đầu tư.",
+        "source_provenance": [
+          "raw_text"
+        ]
+      }
+    ]
+  },
+  "expected_analysis_channel": {
+    "engine": "ENG-01",
+    "status": "ABSTAINED",
+    "mode": "TEXT",
+    "priority": null,
+    "score_type": null,
+    "score": null,
+    "threshold": null,
+    "model_version": "fixture-model-not-a-release",
+    "audio": null,
+    "forgery_category": null,
+    "latency_ms": 19,
+    "reason": "Fixture: chưa đủ căn cứ.",
+    "warnings": [
+      "Dữ liệu tổng hợp; không phải kết quả mô hình thật."
+    ],
+    "evidence": [],
+    "attributions": []
+  }
+}

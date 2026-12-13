@@ -1,0 +1,25 @@
+{
+  "checked_date": "2026-12-13",
+  "source_page": "https://data.mendeley.com/datasets/6wnd7jrt6z/2",
+  "metadata_endpoint": "https://data.mendeley.com/public-api/datasets/6wnd7jrt6z",
+  "dataset_id": "6wnd7jrt6z",
+  "doi": "10.17632/6wnd7jrt6z.2",
+  "version": 2,
+  "title": "Multimodal Dataset for Investment-Related Deceptive Content Detection on Social Platforms",
+  "publisher_license": "CC BY 4.0",
+  "publisher_row_claim": 16202,
+  "publisher_column_claim": 32,
+  "csv_files": [
+    {
+      "filename": "Multimodal_Dataset_for_Investment-Related_Deceptive_Content_Detection_on_Social_Platforms.csv",
+      "bytes": 9445762,
+      "sha256": "a4b336074176efb5746d1981506c1f1faba19a1b0a20f3b9e95dc8be94ea2504"
+    }
+  ],
+  "metadata_verified": true,
+  "raw_file_verified": false,
+  "labels": "deceptive/suspicious investment-related content, not confirmed fraud per record",
+  "urls_anonymized_per_publisher": true,
+  "language": "NOT_VALIDATED",
+  "group_split": "NOT_VALIDATED"
+}

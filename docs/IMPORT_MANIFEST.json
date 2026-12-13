@@ -1,0 +1,398 @@
+{
+  "privacy_note": "Public working copy anonymized on 2026-12-14; source hashes and byte counts refer to unchanged private originals. Scope aliases in imported documentation are anonymized labels, not a runtime API migration.",
+  "imported_on": "2026-12-13",
+  "timezone": "Asia/Saigon",
+  "originals_modified": false,
+  "files": [
+    {
+      "source": "ENG01_01_PRD_v3.0.docx",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "4aa306bdd08e3261e0aa62d52355c5f3a87df309796d4b9e97f650571fdb42c3",
+      "source_bytes": 40003,
+      "target": "docs/specs/eng01/ENG01_01_PRD_v3.0.md",
+      "conversion": {
+        "paragraphs": 10,
+        "table_cells": 50
+      }
+    },
+    {
+      "source": "ENG01_02_PID_v3.0.docx",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "4b438476d9e84c8f0c2304666b3471a69d2058a41882202c34975ec69f31373e",
+      "source_bytes": 39067,
+      "target": "docs/specs/eng01/ENG01_02_PID_v3.0.md",
+      "conversion": {
+        "paragraphs": 4,
+        "table_cells": 56
+      }
+    },
+    {
+      "source": "ENG01_03_Core_Features_and_Protocol_v3.0.docx",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "8c0dce83ad2a7fc68f6c5cca933f3116a91c7add1960a2216838a722b2738077",
+      "source_bytes": 41787,
+      "target": "docs/specs/eng01/ENG01_03_Core_Features_and_Protocol_v3.0.md",
+      "conversion": {
+        "paragraphs": 12,
+        "table_cells": 121
+      }
+    },
+    {
+      "source": "ENG01_04_Architecture_Explorer_v3.0.html",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "d1765201fbb2d18a4f93f442ec1df8935ef0005c31bf9a5842d8e7273713c223",
+      "source_bytes": 71560,
+      "target": "docs/specs/eng01/ENG01_04_Architecture_Explorer_v3.0.md",
+      "conversion": {
+        "scripts": [
+          {
+            "id": "data",
+            "type": "application/json",
+            "characters": 36466,
+            "sha256_utf8": "bfe9e7b736dd702ef386f9638cbee74ee4fc4c8103b5e22c040494f66a5b54a7"
+          },
+          {
+            "id": "script-2",
+            "type": "text/javascript",
+            "characters": 14931,
+            "sha256_utf8": "162939fe850e9fc0bd494d42fc8b3b18b2403b23ebf6de5dd96246b6cc94e3ba"
+          }
+        ],
+        "svg_diagrams": 1,
+        "appendix": "docs/specs/eng01/ENG01_04_Architecture_Explorer_v3.0_embedded.md"
+      }
+    },
+    {
+      "source": "ENG01_04_Architecture_v3.0.html",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "b7d33ffb6af2ca8f0763600b60b0b5c3cd97fb35db773263cbea3223ab3186b3",
+      "source_bytes": 20813,
+      "target": "docs/specs/eng01/ENG01_04_Architecture_v3.0.md",
+      "conversion": {
+        "scripts": [],
+        "svg_diagrams": 1,
+        "appendix": "docs/specs/eng01/ENG01_04_Architecture_v3.0_embedded.md"
+      }
+    },
+    {
+      "source": "ENG01_05_UI_Workflow_v3.0.html",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "7dec96ac24076884cd8962205ff61d77651d0236847547e085c2369350351a7d",
+      "source_bytes": 14004,
+      "target": "docs/specs/eng01/ENG01_05_UI_Workflow_v3.0.md",
+      "conversion": {
+        "scripts": [],
+        "svg_diagrams": 1,
+        "appendix": "docs/specs/eng01/ENG01_05_UI_Workflow_v3.0_embedded.md"
+      }
+    },
+    {
+      "source": "ENG01_Prototype_Workbench_v3.0.html",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "4e936bc603148bee80ca53e859c1d47abf27115d06f93d89a0e2273a2f21118e",
+      "source_bytes": 43169,
+      "target": "docs/specs/eng01/ENG01_Prototype_Workbench_v3.0.md",
+      "conversion": {
+        "scripts": [
+          {
+            "id": "script-1",
+            "type": "text/javascript",
+            "characters": 21325,
+            "sha256_utf8": "2177dcb78e3b660f417ba8b73d377a79520b4525919625507aee4ec0426156d6"
+          }
+        ],
+        "svg_diagrams": 0,
+        "appendix": "docs/specs/eng01/ENG01_Prototype_Workbench_v3.0_embedded.md"
+      }
+    },
+    {
+      "source": "MFI_01_PRD_v0.9.docx",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "c3be60d9c6b4a83dc63412fe29dc3abd0c31cd3568ecf622382069c7a7c843e1",
+      "source_bytes": 38391,
+      "target": "docs/context/mfi/MFI_01_PRD_v0.9.md",
+      "conversion": {
+        "paragraphs": 5,
+        "table_cells": 27
+      }
+    },
+    {
+      "source": "MFI_02_PID_v0.9.docx",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "660d1738e6a5e3b935fc60ed7e38566e36c7f1028b03c8f3cbcbd8f4ac252c92",
+      "source_bytes": 37873,
+      "target": "docs/context/mfi/MFI_02_PID_v0.9.md",
+      "conversion": {
+        "paragraphs": 3,
+        "table_cells": 21
+      }
+    },
+    {
+      "source": "MFI_03_Core_Features_v0.9.docx",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "ea0240626a15d74b7bf32795d65eaec6d9413a407afb20272009ded3d8905758",
+      "source_bytes": 38271,
+      "target": "docs/context/mfi/MFI_03_Core_Features_v0.9.md",
+      "conversion": {
+        "paragraphs": 7,
+        "table_cells": 12
+      }
+    },
+    {
+      "source": "MFI_04_Architecture_v0.9.html",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "0c7e9dfef6af3193a9457368d524509b23e4d0b251f43a9592fcb76b12f22ef0",
+      "source_bytes": 525339,
+      "target": "docs/context/mfi/MFI_04_Architecture_v0.9.md",
+      "conversion": {
+        "scripts": [
+          {
+            "id": "data",
+            "type": "application/json",
+            "characters": 114428,
+            "sha256_utf8": "ce67025c09cefa92d953676ffc87d41767ef34815ba7f778318af70792d23679"
+          },
+          {
+            "id": "script-2",
+            "type": "text/javascript",
+            "characters": 76681,
+            "sha256_utf8": "279c437e0a5591396311940b7452acea5f85cc3d5ba67225433cae699d1d870d"
+          },
+          {
+            "id": "embedded-openapi",
+            "type": "application/json",
+            "characters": 78237,
+            "sha256_utf8": "b2e235a0e7d72c9d0f5c1b77bdf93a880cfaa6d100ba6f6501293dd44229529b"
+          },
+          {
+            "id": "embedded-danh-muc-loi",
+            "type": "application/json",
+            "characters": 2922,
+            "sha256_utf8": "2c711fe2a5b44dfbc3469abfaac2956cdd9cbeeb28f8467b64404d01e35180a8"
+          },
+          {
+            "id": "embedded-trang-thai",
+            "type": "application/json",
+            "characters": 26682,
+            "sha256_utf8": "4debfd6dc0b6e35f7730b662b7347d7e79c68eef803ac8637b0107ba6bfa1f33"
+          },
+          {
+            "id": "embedded-mau-release",
+            "type": "application/json",
+            "characters": 924,
+            "sha256_utf8": "dc02e97a832ffa4208a807c76045db77c100fb254c577f798044e72c97cbefea"
+          }
+        ],
+        "svg_diagrams": 1,
+        "appendix": "docs/context/mfi/MFI_04_Architecture_v0.9_embedded.md"
+      }
+    },
+    {
+      "source": "MFI_05_UI_Workflow_v0.9.html",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "eb3b18603a8b5755244e0d268ef8adb86e33836634848455e83e95c02e886bed",
+      "source_bytes": 158544,
+      "target": "docs/context/mfi/MFI_05_UI_Workflow_v0.9.md",
+      "conversion": {
+        "scripts": [
+          {
+            "id": "script-1",
+            "type": "text/javascript",
+            "characters": 14038,
+            "sha256_utf8": "34827ce69354c0ddb99a5cdfc7672766cf0c86e0881fe6dde821887099bb7533"
+          }
+        ],
+        "svg_diagrams": 14,
+        "appendix": "docs/context/mfi/MFI_05_UI_Workflow_v0.9_embedded.md"
+      }
+    },
+    {
+      "source": "MFI_06_Prototype_v0.9.html",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "11d6b3e95db665b8604c4ca237dab4d4db15cdd84a231e403a46b8c5d8680e97",
+      "source_bytes": 399914,
+      "target": "docs/context/mfi/MFI_06_Prototype_v0.9.md",
+      "conversion": {
+        "scripts": [
+          {
+            "id": "script-1",
+            "type": "text/javascript",
+            "characters": 312881,
+            "sha256_utf8": "ba5c26729130034f7c972000cd9d01dfe84dbf75a32e7d1a2c64b04b17983045"
+          }
+        ],
+        "svg_diagrams": 0,
+        "appendix": "docs/context/mfi/MFI_06_Prototype_v0.9_embedded.md"
+      }
+    },
+    {
+      "source": "THESIS_PROPOSAL_PRIVATE.docx",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "3caeeb6ed382bec222b365f15aebcc1ae21945be18b14a2b00c807cfd06c2e5b",
+      "source_bytes": 36117,
+      "target": "docs/context/thesis-proposal.md",
+      "conversion": {
+        "paragraphs": 117,
+        "table_cells": 40
+      }
+    },
+    {
+      "source": "00_DOC_TRUOC.md",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "d62df9f6eb3d6dd5498ba8b65e38cd5bd4414acb93406a2fd5a320ebced6b734",
+      "source_bytes": 2981,
+      "target": "docs/baseline/00_DOC_TRUOC.md",
+      "conversion": {
+        "method": "text_copy",
+        "line_endings": "LF"
+      }
+    },
+    {
+      "source": "01_QUYET_DINH_THONG_NHAT.md",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "a666537d319268b783befbdd35293c485ffc65af01a3efa553a9a5edfee7ab03",
+      "source_bytes": 21083,
+      "target": "docs/baseline/01_QUYET_DINH_THONG_NHAT.md",
+      "conversion": {
+        "method": "text_copy",
+        "line_endings": "LF"
+      }
+    },
+    {
+      "source": "02_HOP_DONG_TICH_HOP.md",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "8c1c9be0dd401128cd2034daffc8ce54f8f489c170b5f5f86f8b63d7cdd55095",
+      "source_bytes": 15748,
+      "target": "docs/baseline/02_HOP_DONG_TICH_HOP.md",
+      "conversion": {
+        "method": "text_copy",
+        "line_endings": "LF"
+      }
+    },
+    {
+      "source": "03_NGHIEM_THU_VA_MINH_CHUNG.md",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "68652feb14a6fa3fccb2c27d53f7b54dc38da491b837e65b46f0569b64cdf0dd",
+      "source_bytes": 17265,
+      "target": "docs/baseline/03_NGHIEM_THU_VA_MINH_CHUNG.md",
+      "conversion": {
+        "method": "text_copy",
+        "line_endings": "LF"
+      }
+    },
+    {
+      "source": "ACCEPTANCE_TRACKER.csv",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "61c028e45876b0eb7626d4299a58459706a89e7a09e26c2ca2f438425faf2627",
+      "source_bytes": 10352,
+      "target": "docs/baseline/ACCEPTANCE_TRACKER.csv",
+      "conversion": {
+        "method": "text_copy",
+        "line_endings": "LF"
+      }
+    },
+    {
+      "source": "CLAIM_REGISTER.csv",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "8f9d146230748f56d9da095085329002c280052ec2999524f13419dffafd6d22",
+      "source_bytes": 552,
+      "target": "docs/baseline/CLAIM_REGISTER.csv",
+      "conversion": {
+        "method": "text_copy",
+        "line_endings": "LF"
+      }
+    },
+    {
+      "source": "SOURCE_MANIFEST.json",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "5dcc409ce8e14329c127c3e8d363cb76781b642f10513ba149a1a7621a42608b",
+      "source_bytes": 3973,
+      "target": "docs/baseline/SOURCE_MANIFEST.json",
+      "conversion": {
+        "method": "text_copy",
+        "line_endings": "LF"
+      }
+    },
+    {
+      "source": "VALIDATION_REPORT.md",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "670b0535726377dac1f4ec27afe3174dbc309a86fd0d862ee7124903edacae15",
+      "source_bytes": 1448,
+      "target": "docs/baseline/VALIDATION_REPORT.md",
+      "conversion": {
+        "method": "text_copy",
+        "line_endings": "LF"
+      }
+    },
+    {
+      "source": "abstained.json",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "9a48dc30333f00c58543b23eda3c15e74e141fb8b2350f9ff076ac87629dcb07",
+      "target": "docs/baseline/examples/abstained.json",
+      "conversion": {
+        "method": "text_copy"
+      }
+    },
+    {
+      "source": "high_risk.json",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "3c149ed72af9f9e485c3f52abc36b722859888e0e174ac5184d1821ce23a4158",
+      "target": "docs/baseline/examples/high_risk.json",
+      "conversion": {
+        "method": "text_copy"
+      }
+    },
+    {
+      "source": "high_rule_low_score_utf16.json",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "b30cffab0077d58d58e4654c84fbc193aa4047ad12325eb8fff24b1476f72825",
+      "target": "docs/baseline/examples/high_rule_low_score_utf16.json",
+      "conversion": {
+        "method": "text_copy"
+      }
+    },
+    {
+      "source": "warning.json",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "e295043d7b50909e25933c5e849719bb0976af3a30b9b072bc9efc0b0349e524",
+      "target": "docs/baseline/examples/warning.json",
+      "conversion": {
+        "method": "text_copy"
+      }
+    },
+    {
+      "source": "00_AP_DUNG_BASELINE.md",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "2e7e2c950ac34082b5197cb3ec719f9c0985446611265df5f90617ee7f7ad6a0",
+      "source_bytes": 1524,
+      "target": "docs/planning/00_AP_DUNG_BASELINE.md",
+      "conversion": {
+        "method": "text_copy",
+        "line_endings": "LF"
+      }
+    },
+    {
+      "source": "01_KE_HOACH_TRIEN_KHAI.md",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "fdaacc3ab2e7239c95ce72ebec976aab6e20c91e4e036c303d4ec26918da9fab",
+      "source_bytes": 20600,
+      "target": "docs/planning/01_KE_HOACH_TRIEN_KHAI.md",
+      "conversion": {
+        "method": "text_copy",
+        "line_endings": "LF"
+      }
+    },
+    {
+      "source": "BACKLOG.csv",
+      "source_directory": "<PRIVATE_SOURCE>",
+      "source_sha256": "f0fa6b79eb6aeddd6c0edf6c9ce176d3eeee9601d298e0d51be94c5fae05fdb2",
+      "source_bytes": 10451,
+      "target": "docs/planning/BACKLOG.csv",
+      "conversion": {
+        "method": "csv_copy_with_repository_relative_evidence_paths",
+        "line_endings": "LF",
+        "changes": "Removed legacy eng01/ prefix only from evidence_path; statuses and task definitions preserved."
+      }
+    }
+  ]
+}

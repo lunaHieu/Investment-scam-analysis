@@ -1,0 +1,220 @@
+{
+  "rulebase_version": "eng01-rulebase-0.1.0",
+  "source_baseline": "ADD-01 v1.0; ENG01 Protocol v3.0",
+  "detection_rules": [
+    {
+      "rule_id": "FIN_R01",
+      "title_vi": "Cam kết lợi nhuận cố định phi thực tế",
+      "severity": "HIGH",
+      "maturity": "DEFINITION_ONLY",
+      "enabled": false,
+      "required_context": "Tỷ lệ + kỳ hạn + quan hệ cam kết; ngưỡng được version hóa sau validation",
+      "false_positive_guards": "Không dùng từ lợi nhuận hoặc tỷ lệ đơn lẻ; xét phủ định, cảnh báo và trích dẫn",
+      "activation_requirements": "Bảng tỷ lệ/kỳ hạn, corpus validation và quy tắc ngữ cảnh",
+      "source_refs": [
+        "ADD-01 section 4.3",
+        "ENG01_03_Core_Features_and_Protocol_v3.0 section 1"
+      ]
+    },
+    {
+      "rule_id": "FIN_R02",
+      "title_vi": "Cam kết bảo toàn vốn hoặc bao lỗ",
+      "severity": "HIGH",
+      "maturity": "DEFINITION_ONLY",
+      "enabled": false,
+      "required_context": "Cam kết của bên mời chào phủ nhận rủi ro đầu tư",
+      "false_positive_guards": "Phân biệt cảnh báo về bao lỗ với lời chào mời; không suy luận từ cụm từ đơn lẻ",
+      "activation_requirements": "Cấu hình ngữ cảnh/negation và corpus validation",
+      "source_refs": [
+        "ADD-01 section 4.3",
+        "ENG01_03_Core_Features_and_Protocol_v3.0 section 1"
+      ]
+    },
+    {
+      "rule_id": "FIN_R03",
+      "title_vi": "Kéo vốn hoặc ủy thác nhóm kín",
+      "severity": "MEDIUM",
+      "maturity": "DEFINITION_ONLY",
+      "enabled": false,
+      "required_context": "Quan hệ mời gọi giao dịch theo lệnh hoặc ủy thác được định vị",
+      "false_positive_guards": "Thông tin giáo dục và công bố hợp pháp không tự kích hoạt",
+      "activation_requirements": "Cấu hình ngữ cảnh và corpus validation",
+      "source_refs": [
+        "ADD-01 section 4.3",
+        "ENG01_03_Core_Features_and_Protocol_v3.0 section 1"
+      ]
+    },
+    {
+      "rule_id": "FIN_R04",
+      "title_vi": "Chuyển tiền vào tài khoản cá nhân",
+      "severity": "HIGH",
+      "maturity": "DEFINITION_ONLY",
+      "enabled": false,
+      "required_context": "Yêu cầu nạp/chuyển vốn và người thụ hưởng cá nhân/bên thứ ba",
+      "false_positive_guards": "Số tài khoản hoặc tên cá nhân đơn lẻ không đủ; không đoán chủ tài khoản",
+      "activation_requirements": "Cấu hình beneficiary và corpus validation",
+      "source_refs": [
+        "ADD-01 section 4.3",
+        "ENG01_03_Core_Features_and_Protocol_v3.0 section 1"
+      ]
+    },
+    {
+      "rule_id": "FIN_R05",
+      "title_vi": "Thu phí hoặc thuế trước khi cho rút",
+      "severity": "HIGH",
+      "maturity": "DEFINITION_ONLY",
+      "enabled": false,
+      "required_context": "Yêu cầu trả thêm phí gắn với điều kiện mở/rút tiền",
+      "false_positive_guards": "Không kết luận từ từ thuế/phí đơn lẻ hoặc thông báo cảnh báo",
+      "activation_requirements": "Cấu hình quan hệ điều kiện và corpus validation",
+      "source_refs": [
+        "ADD-01 section 4.3",
+        "ENG01_03_Core_Features_and_Protocol_v3.0 section 1"
+      ]
+    },
+    {
+      "rule_id": "URL_R01",
+      "title_vi": "Giả mạo thương hiệu/tên miền",
+      "severity": "HIGH",
+      "maturity": "DEFINITION_ONLY",
+      "enabled": false,
+      "required_context": "Host so với danh sách chính thức và phép so khớp được định nghĩa",
+      "false_positive_guards": "Không substring thương hiệu trong path/query; không đồng nhất NOT_FOUND với lừa đảo",
+      "activation_requirements": "Danh sách domain có nguồn/version và phương pháp Levenshtein/homoglyph đã đánh giá",
+      "source_refs": [
+        "ADD-01 section 4.3",
+        "ENG01_03_Core_Features_and_Protocol_v3.0 section 1"
+      ]
+    },
+    {
+      "rule_id": "URL_R02",
+      "title_vi": "TLD và ngữ cảnh tài chính",
+      "severity": "MEDIUM",
+      "maturity": "DEFINITION_ONLY",
+      "enabled": false,
+      "required_context": "TLD trong cấu hình và có ngữ cảnh tài chính",
+      "false_positive_guards": "Không coi TLD đơn lẻ là bằng chứng lừa đảo",
+      "activation_requirements": "Danh sách TLD có phiên bản và cấu hình ngữ cảnh",
+      "source_refs": [
+        "ADD-01 section 4.3",
+        "ENG01_03_Core_Features_and_Protocol_v3.0 section 1"
+      ]
+    },
+    {
+      "rule_id": "URL_R03",
+      "title_vi": "Cấu trúc subdomain bất thường",
+      "severity": "HIGH",
+      "maturity": "DEFINITION_ONLY",
+      "enabled": false,
+      "required_context": "Phân tích đúng host/subdomain và quan hệ tạo tin cậy giả",
+      "false_positive_guards": "Không tìm keyword ở mọi nơi của URL; domain thật cũng có subdomain",
+      "activation_requirements": "Public suffix/domain parsing và corpus validation",
+      "source_refs": [
+        "ADD-01 section 4.3",
+        "ENG01_03_Core_Features_and_Protocol_v3.0 section 1"
+      ]
+    },
+    {
+      "rule_id": "URL_R04",
+      "title_vi": "Liên kết rút gọn trong lời mời",
+      "severity": "MEDIUM",
+      "maturity": "DEFINITION_ONLY",
+      "enabled": false,
+      "required_context": "Host khớp dịch vụ rút gọn và có ngữ cảnh mời chào",
+      "false_positive_guards": "Không substring bit.ly trong path; không follow URL",
+      "activation_requirements": "Danh sách host và corpus validation",
+      "source_refs": [
+        "ADD-01 section 4.3",
+        "ENG01_03_Core_Features_and_Protocol_v3.0 section 1"
+      ]
+    }
+  ],
+  "context_rules": [
+    {
+      "rule_id": "CTX_R01",
+      "title_vi": "Mời chào qua nhóm kín hoặc tài khoản lạ",
+      "maturity": "DEFINITION_ONLY",
+      "enabled": false,
+      "trigger_answer": "YES",
+      "delta": 0.1,
+      "unknown_skipped_delta": 0,
+      "source_refs": [
+        "ADD-01 section 5"
+      ]
+    },
+    {
+      "rule_id": "CTX_R02",
+      "title_vi": "Hứa bảo đảm/bao lỗ ngoài hợp đồng",
+      "maturity": "DEFINITION_ONLY",
+      "enabled": false,
+      "trigger_answer": "YES",
+      "delta": 0.15,
+      "unknown_skipped_delta": 0,
+      "source_refs": [
+        "ADD-01 section 5"
+      ]
+    },
+    {
+      "rule_id": "CTX_R03",
+      "title_vi": "Yêu cầu cài app ngoài kho",
+      "maturity": "DEFINITION_ONLY",
+      "enabled": false,
+      "trigger_answer": "YES",
+      "delta": 0.18,
+      "unknown_skipped_delta": 0,
+      "source_refs": [
+        "ADD-01 section 5"
+      ]
+    },
+    {
+      "rule_id": "CTX_R04",
+      "title_vi": "Thúc ép nạp tiền",
+      "maturity": "DEFINITION_ONLY",
+      "enabled": false,
+      "trigger_answer": "YES",
+      "delta": 0.12,
+      "unknown_skipped_delta": 0,
+      "source_refs": [
+        "ADD-01 section 5"
+      ]
+    },
+    {
+      "rule_id": "CTX_R05",
+      "title_vi": "Đã kiểm tra giấy phép chưa?",
+      "maturity": "DEFINITION_ONLY",
+      "enabled": false,
+      "trigger_answer": "NO",
+      "delta": 0.05,
+      "unknown_skipped_delta": 0,
+      "source_refs": [
+        "ADD-01 section 5"
+      ],
+      "verified_official_delta": -0.05,
+      "delta_without_official_verification": 0
+    },
+    {
+      "rule_id": "CTX_R06",
+      "title_vi": "Yêu cầu chuyển tiền cá nhân/bên thứ ba",
+      "maturity": "DEFINITION_ONLY",
+      "enabled": false,
+      "trigger_answer": "YES",
+      "delta": 0.18,
+      "unknown_skipped_delta": 0,
+      "source_refs": [
+        "ADD-01 section 5"
+      ]
+    },
+    {
+      "rule_id": "CTX_R07",
+      "title_vi": "Phí/thuế trước khi rút",
+      "maturity": "DEFINITION_ONLY",
+      "enabled": false,
+      "trigger_answer": "YES",
+      "delta": 0.2,
+      "unknown_skipped_delta": 0,
+      "source_refs": [
+        "ADD-01 section 5"
+      ]
+    }
+  ]
+}

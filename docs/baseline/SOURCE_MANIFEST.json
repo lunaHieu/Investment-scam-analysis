@@ -1,0 +1,79 @@
+{
+  "privacy_note": "Public working copy anonymized on 2026-12-14; source hashes and byte counts refer to unchanged private originals. Scope aliases in imported documentation are anonymized labels, not a runtime API migration.",
+  "package_version": "1.0",
+  "created_date": "2026-12-13",
+  "timezone": "Asia/Saigon",
+  "purpose": "Frozen source inventory; does not verify scientific claims",
+  "files": [
+    {
+      "path": "<PRIVATE_SOURCE>/ENG01_01_PRD_v3.0.docx",
+      "bytes": 40003,
+      "sha256": "4aa306bdd08e3261e0aa62d52355c5f3a87df309796d4b9e97f650571fdb42c3"
+    },
+    {
+      "path": "<PRIVATE_SOURCE>/ENG01_02_PID_v3.0.docx",
+      "bytes": 39067,
+      "sha256": "4b438476d9e84c8f0c2304666b3471a69d2058a41882202c34975ec69f31373e"
+    },
+    {
+      "path": "<PRIVATE_SOURCE>/ENG01_03_Core_Features_and_Protocol_v3.0.docx",
+      "bytes": 41787,
+      "sha256": "8c0dce83ad2a7fc68f6c5cca933f3116a91c7add1960a2216838a722b2738077"
+    },
+    {
+      "path": "<PRIVATE_SOURCE>/ENG01_04_Architecture_Explorer_v3.0.html",
+      "bytes": 71560,
+      "sha256": "d1765201fbb2d18a4f93f442ec1df8935ef0005c31bf9a5842d8e7273713c223"
+    },
+    {
+      "path": "<PRIVATE_SOURCE>/ENG01_04_Architecture_v3.0.html",
+      "bytes": 20813,
+      "sha256": "b7d33ffb6af2ca8f0763600b60b0b5c3cd97fb35db773263cbea3223ab3186b3"
+    },
+    {
+      "path": "<PRIVATE_SOURCE>/ENG01_05_UI_Workflow_v3.0.html",
+      "bytes": 14004,
+      "sha256": "7dec96ac24076884cd8962205ff61d77651d0236847547e085c2369350351a7d"
+    },
+    {
+      "path": "<PRIVATE_SOURCE>/ENG01_Prototype_Workbench_v3.0.html",
+      "bytes": 43169,
+      "sha256": "4e936bc603148bee80ca53e859c1d47abf27115d06f93d89a0e2273a2f21118e"
+    },
+    {
+      "path": "<PRIVATE_SOURCE>/MFI_01_PRD_v0.9.docx",
+      "bytes": 38391,
+      "sha256": "c3be60d9c6b4a83dc63412fe29dc3abd0c31cd3568ecf622382069c7a7c843e1"
+    },
+    {
+      "path": "<PRIVATE_SOURCE>/MFI_02_PID_v0.9.docx",
+      "bytes": 37873,
+      "sha256": "660d1738e6a5e3b935fc60ed7e38566e36c7f1028b03c8f3cbcbd8f4ac252c92"
+    },
+    {
+      "path": "<PRIVATE_SOURCE>/MFI_03_Core_Features_v0.9.docx",
+      "bytes": 38271,
+      "sha256": "ea0240626a15d74b7bf32795d65eaec6d9413a407afb20272009ded3d8905758"
+    },
+    {
+      "path": "<PRIVATE_SOURCE>/MFI_04_Architecture_v0.9.html",
+      "bytes": 525339,
+      "sha256": "0c7e9dfef6af3193a9457368d524509b23e4d0b251f43a9592fcb76b12f22ef0"
+    },
+    {
+      "path": "<PRIVATE_SOURCE>/MFI_05_UI_Workflow_v0.9.html",
+      "bytes": 158544,
+      "sha256": "eb3b18603a8b5755244e0d268ef8adb86e33836634848455e83e95c02e886bed"
+    },
+    {
+      "path": "<PRIVATE_SOURCE>/MFI_06_Prototype_v0.9.html",
+      "bytes": 399914,
+      "sha256": "11d6b3e95db665b8604c4ca237dab4d4db15cdd84a231e403a46b8c5d8680e97"
+    },
+    {
+      "path": "<PRIVATE_SOURCE>/THESIS_PROPOSAL_PRIVATE.docx",
+      "bytes": 36117,
+      "sha256": "3caeeb6ed382bec222b365f15aebcc1ae21945be18b14a2b00c807cfd06c2e5b"
+    }
+  ]
+}

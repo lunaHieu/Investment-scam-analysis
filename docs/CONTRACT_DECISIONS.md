@@ -1,0 +1,36 @@
+# Quyết định triển khai chặng khởi tạo
+
+Ngày 13/12/2026. Baseline kỹ thuật: ADD-01/02/03 v1.0.
+
+1. Python 3.12 và codebase riêng trong thư mục eng01. Không sửa hoặc đặt logic vào các prototype HTML cũ.
+2. EngineResponse nội bộ giữ các nhóm p1_assessment, xai_tier1, agent_ctx và xai_tier2. Mẫu JSON trong Protocol chưa phải schema hoàn chỉnh; bản bootstrap dùng schema chặt sinh từ contracts.py, version 0.1.0. Các thay đổi cấu trúc này phải được adapter chuyển đổi, không được công bố wire compatibility hoàn toàn với prototype cũ.
+3. feature_contributions dùng danh sách attribution có method/evidence_ids/limitation, thay vì một dict trọng số fusion. retrieved_precedents hiện chỉ là ID; record tham chiếu đầy đủ được thiết kế khi triển khai KN. P2 hiện chỉ chấp nhận null đến khi có module verification. Không phát hành các trường này như năng lực đã hoàn thành.
+4. Response thành công gồm COMPLETED/DEGRADED/ABSTAINED. Lỗi HTTP dùng Problem riêng với code/message/detail và HTTP 4xx/5xx; không trả P1 giả hoặc một đối tượng thành công chứa ERROR. Quyết định này cụ thể hóa nhánh lỗi của ADD-02, phải giữ khi viết adapter.
+5. ABSTAINED có thể giữ điểm kỹ thuật nội bộ nếu có model/calibrator version. Khi sang MFI, adapter vẫn phải null/rỗng theo ADD-02. ABSTAINED không gọi LLM. Các invariant về thang điểm, trạng thái và guidance được kiểm tra bằng Pydantic.
+6. Offset nội bộ tính theo code point trên Source gốc. Converter UTF-16 yêu cầu matched_text khớp tuyệt đối; normalizer sau này phải cung cấp mapping về bản gốc trước khi gọi converter.
+7. Chặng core ban đầu dùng một request đồng bộ trả kết quả hoàn chỉnh. Không tuyên bố FE nhận điểm trước khi request kết thúc. Giao thức hai nhịp thật là quyết định riêng cần bổ sung khi triển khai UI/API, không được tự thêm endpoint ngầm.
+8. Danh mục Rulebase đầy đủ về mã luật nhưng tất cả detector tắt. Chỉ bật từng luật khi có extractor, cấu hình/nguồn phù hợp và ca đánh giá. CTX là chính sách heuristic chưa triển khai tính P2; không phải hệ số học từ dữ liệu.
+9. API khung chưa có đủ extractor hoặc artifact. Mọi input hợp lệ hiện trả MODEL_UNAVAILABLE. Hàm policy được kiểm thử bằng score inject nội bộ, không phải endpoint cho người dùng tự cấp điểm.
+
+## Feature 001 — Source và normalizer (13/12/2026)
+
+10. Source/SourceInterval/NormalizedTextContext là DTO nội bộ mới; AnalyzeRequest và EngineResponse hiện chưa đổi. Source giữ content gốc; source_id `text`/`url` có phạm vi trong một lượt. Khi tích hợp MFI phải ánh xạ sang ID của analysis MFI, không coi ID này là duy nhất toàn hệ thống.
+11. `domain.normalize_text` tạo NFC, trim/gộp whitespace và mapping theo code point. Ký tự cùng đơn vị NFC dùng chung khoảng gốc; span chuẩn hóa ánh xạ về khoảng bao phủ các đơn vị. Dấu tổ hợp/Hangul có thể cần nhiều code point gốc, nên mapping không được giả định một-một. Luôn lấy matched_text từ Source gốc trước khi chuyển UTF-16.
+12. `domain.normalize_request` nhận diện URL riêng/nhúng bằng parse cục bộ; từng lần xuất hiện giữ Source/offset, không fetch, không gộp mất provenance. Trích URL nhúng dùng quy ước bỏ dấu câu cuối token được mô tả tại `specs/001-input-normalization/spec.md`; URL trường riêng giữ nguyên. Profile phản ánh hình thức đầu vào, không chứng minh model hỗ trợ. Rules và score không được suy ra chỉ từ việc tìm thấy URL.
+13. ML tạm hoãn theo yêu cầu chủ đề tài. Feature này chưa nối normalizer vào AnalysisService, chưa bật detector; mọi input hợp lệ gửi analyze vẫn nhận 503 MODEL_UNAVAILABLE như chặng bootstrap. Inference port và tích hợp Cổng 1 là công việc tiếp theo theo feature riêng.
+14. Review Feature 001 phát hiện `urlsplit` chưa đủ để xác nhận cú pháp URL. Validator chung bổ sung kiểm tra IDNA/IPv6 host, percent escape và ký tự cấm/control; URL sai bị từ chối tại AnalyzeRequest/Source hoặc không được tính has_url khi trích từ text. Đây là thay đổi validation có chủ đích, không đổi request/response schema. URL có dấu bao khớp giữ nguyên dấu câu thuộc path/query/fragment; quy ước bỏ dấu câu cuối chỉ dành cho URL trần trong câu văn.
+
+## Rà lựa chọn kỹ thuật và rulebase (13/12/2026)
+
+15. Bốn quyết định phân loại, embedding KN, retrieval và calibration/fusion nằm tại [ADR index](adr/README.md). Chốt baseline, shortlist hữu hạn và protocol chọn; model/pipeline thắng còn PENDING_EVALUATION, ML chưa được mở lại. Không đồng nhất PhoBERT/BGE-M3, tsvector/BM25, vector 768/1024 hoặc similarity/xác suất. Không đổi runtime/dependency/schema/policy trong lần rà này.
+16. [Audit rulebase](reviews/2026-12-13-rulebase-audit.md) xác nhận 9 FIN/URL và 7 CTX đều DEFINITION_ONLY/disabled; chỉ decision policy đã được code, không có detector được nghiệm thu. Các gap/severity/weights là kiến nghị cần validation/version riêng; không tự thay catalog. Có nguồn mô tả thủ đoạn không đồng nghĩa có precision hay prevalence định lượng.
+
+## Chấp thuận phạm vi hồ sơ tình huống (13/12/2026)
+
+17. Chủ đề tài đã đồng ý phương án B và chọn cập nhật bằng tài liệu bổ sung [ADD-04 v1.0](baseline/04_PHAM_VI_HO_SO_TINH_HUONG.md). Áp dụng scope D10–D16: hội thoại/sự kiện nạp-rút/snapshot và provenance, giữ luồng đơn/P1/P2/TTL/adapter. Public fetch/live registry/bank mock connector optional, không tự thêm case fields vào wire cũ. Ghi nhận này không thay phê duyệt học thuật hoặc nghiệm thu phần mềm.
+18. Phía ML đã được người dùng báo tìm dataset text đầu tư có nhãn, URL/HTML bổ sung nếu có; Agent/question bank và KN là nguồn dữ liệu riêng theo ADD-04 §9. Chưa có dữ liệu/model bàn giao mới hoặc quyền train/cài dependency trong luồng hiện tại. Mô tả ML hoãn ở các báo cáo trước phản ánh thời điểm trước, không cấm việc khảo sát dataset đã được giao phía ML.
+
+## Feature 002 — Case input foundation
+
+19. [CaseInput case-input-0.1.0](../specs/002-case-input-contracts/spec.md) là DTO/schema standalone trong contracts; AnalyzeRequest/EngineResponse/OpenAPI chưa thay và chưa có endpoint case. Source/normalizer/policy giữ nguyên; case wrapper ràng buộc ID/graph/tổng TEXT và provenance. Input không có official verification hoặc score; REFERENCE chỉ do phía Knowledge/service cấp ở boundary riêng. Revision khai báo trong DTO chưa là quyền update hoặc optimistic locking.
+20. Thời gian giữ UNKNOWN/DATE/INSTANT, không tự đổi epoch/naive datetime/ngày thành instant. Event dựa trên source SIMULATED bắt buộc giữ SIMULATED, dữ liệu thật/mock cùng case vẫn có provenance từng nguồn. Quan hệ là output có evidence của feature sau, không nhận client-supplied relation như ground truth. Tiếp tục B1 và CAS-03–08; DTO đã có không đồng nghĩa 16 ca CAS-AT hoặc case runtime đã được nghiệm thu.

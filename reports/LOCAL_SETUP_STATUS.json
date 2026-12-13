@@ -1,0 +1,38 @@
+{
+  "setup_date": "2026-12-13",
+  "backend": "FastAPI on 127.0.0.1:8001",
+  "frontend": "React/TypeScript/Vite on 127.0.0.1:5173",
+  "database": {
+    "version": "17.12",
+    "port": 55432,
+    "database": "eng01_dev",
+    "pgvector_version": "1.0.0",
+    "schema_revision": "0007_security_boundaries",
+    "application_tables": 15,
+    "existing_postgres_13_unchanged": true,
+    "runtime_role": "eng01_app",
+    "runtime_superuser": false
+  },
+  "runtime_tests": {
+    "passed": 93,
+    "includes_real_postgres_integration": true,
+    "synthetic_data_rolled_back": true
+  },
+  "frontend_build": "PASS",
+  "browser_smoke": "PASS_DESKTOP_MOBILE",
+  "model_ready": false,
+  "rule_detectors_ready": false,
+  "dataset_acquisition": "BLOCKED_TIMEOUT",
+  "llm_enabled": false,
+  "credentials": "Project-local .env; random password; Git ignored",
+  "docker_credentials": "Project-local empty auth config for public images; global Docker config unchanged",
+  "cpu_ml_environment_ready": true,
+  "setup_rerun": "PASS_PRESERVED_ENV",
+  "service_restart": "PASS",
+  "up_idempotency": "PASS",
+  "services_left_running": true,
+  "raw_fixture_rows_remaining": 0,
+  "architecture_version": "eng01-boundaries-1.0",
+  "retention_worker": "RUNNING_5_SECONDS",
+  "database_hardening": "APPLIED_AND_TESTED"
+}

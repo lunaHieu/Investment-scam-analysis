@@ -1,0 +1,93 @@
+{
+  "$defs": {
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "TEXT",
+            "URL"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "content": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "kind",
+        "content"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "SourceInterval": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "minimum": 1,
+          "title": "End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "SourceInterval",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "$ref": "#/$defs/Source"
+    },
+    "normalized_text": {
+      "title": "Normalized Text",
+      "type": "string"
+    },
+    "original_intervals": {
+      "items": {
+        "$ref": "#/$defs/SourceInterval"
+      },
+      "title": "Original Intervals",
+      "type": "array"
+    },
+    "word_count": {
+      "minimum": 0,
+      "title": "Word Count",
+      "type": "integer"
+    },
+    "char_count": {
+      "minimum": 0,
+      "title": "Char Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "source",
+    "normalized_text",
+    "original_intervals",
+    "word_count",
+    "char_count"
+  ],
+  "title": "NormalizedTextContext",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

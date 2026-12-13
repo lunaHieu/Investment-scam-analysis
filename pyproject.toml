@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eng01"
+version = "0.1.0"
+description = "Investment-content risk screening engine: bootstrap contracts and policy"
+requires-python = ">=3.12"
+dependencies = ["pydantic==2.14.4"]
+
+[project.optional-dependencies]
+api = ["fastapi==0.168.0", "uvicorn==0.56.0"]
+postgres = ["sqlalchemy==2.1.10", "alembic==1.20.1", "psycopg[binary]==3.3.10", "pydantic-settings==2.16.4", "pgvector==0.5.1"]
+inference-sklearn = ["scikit-learn==1.10.0", "joblib==1.6.0"]
+ml = ["scikit-learn==1.10.0", "joblib==1.6.0"]
+dev = ["pytest==9.2.0", "httpx2==2.18.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"eng01.rulebase" = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["integration: requires the isolated ENG01 PostgreSQL database"]
+
+[project.scripts]
+eng01-export-contracts = "eng01.export_contracts:main"
+eng01-doctor = "eng01.doctor:main"
+eng01-check-architecture = "eng01.architecture_check:main"
