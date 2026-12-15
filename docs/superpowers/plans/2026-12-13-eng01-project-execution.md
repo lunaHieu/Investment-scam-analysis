@@ -20,7 +20,7 @@ Ngày lập: 13/12/2026. Đây là kế hoạch điều hành từ hiện trạn
 
 **B0 triển khai dần:** [Feature 002](../../../specs/002-case-input-contracts/spec.md) chốt input contract và boundary relation; standalone CaseInput không đổi wire/API đang có. BACKLOG.csv bổ sung CAS-01–08 (tổng 55 task); B1 dùng task core cũ, CAS-03–08 bao normalize/relation, persistence, UI, E1/E2/E3 và adapter. Xem [reuse/verify report](../../../reports/CASE_INPUT_CONTRACTS.md); không suy B2 runtime hoàn tất từ DTO.
 
-**Cập nhật 16/12/2026.** Sau B0, [backlog](../../planning/BACKLOG.md) tăng từ 55 lên 64 đầu việc. [Bộ v4.1](../../specs/eng01/v4.1/README.md) cung cấp mẫu UI và luồng đối chiếu. B1 có thể nghiệm thu riêng phần đến Cổng 1 (BE-11) và trace (BE-10) khi chưa nhận artifact.
+**Cập nhật 16/12/2026.** Sau B0, [backlog](../../planning/BACKLOG.md) tăng từ 55 lên 66 đầu việc, gồm 2 đầu việc rulebase 0.2 và 9 đầu việc bổ sung từ v4.1. [Bộ v4.1](../../specs/eng01/v4.1/README.md) cung cấp mẫu UI và luồng đối chiếu. B1 có thể nghiệm thu riêng phần đến Cổng 1 (BE-11) và trace (BE-10) khi chưa nhận artifact.
 
 ## Global Constraints
 

@@ -1,8 +1,8 @@
 # ENG01 còn thiếu gì và nên làm theo thứ tự nào?
 
-Đối chiếu ngày 16/12/2026. Trong 64 đầu việc của [backlog](BACKLOG.md), 6 đã hoàn thành, 9 đang làm và 49 chưa bắt đầu. Có 58 đầu việc còn mở. Tra [22 màn hình v4.1](../specs/eng01/v4.1/README.md) theo mã U/A và [đặc tả vận hành 003](../../specs/003-pipeline-operations/spec.md) theo mã FR. Các mức ưu tiên dưới đây áp dụng cho repo.
+Đối chiếu ngày 16/12/2026. Trong 66 đầu việc của [backlog](BACKLOG.md), 7 đã hoàn thành, 13 đang làm và 46 chưa bắt đầu. Có 59 đầu việc còn mở. Tra [22 màn hình v4.1](../specs/eng01/v4.1/README.md) theo mã U/A và [đặc tả vận hành 003](../../specs/003-pipeline-operations/spec.md) theo mã FR. Các mức ưu tiên dưới đây áp dụng cho repo.
 
-**Nền đã có để dùng lại:** môi trường (FND-01), normalizer và mapping nguồn (CORE-01), migration và repository nền (BE-02), catalog luật (RUL-01), contract và DTO hồ sơ (CAS-01, CAS-02). Ví dụ, có catalog luật vẫn cần viết detector, có DTO hồ sơ vẫn cần nối lưu trữ và giao diện.
+**Nền đã có để dùng lại:** môi trường (FND-01), normalizer và mapping nguồn (CORE-01), migration và repository nền (BE-02), catalog luật (RUL-01) và thiết kế rulebase 0.2 (RUL-05), contract và DTO hồ sơ (CAS-01, CAS-02). Ví dụ, có catalog luật vẫn cần viết detector, có DTO hồ sơ vẫn cần nối lưu trữ và giao diện.
 
 ## Ưu tiên 0 — làm ngay, chưa cần model
 
@@ -11,7 +11,7 @@
 | Phần còn thiếu | Bàn giao thế nào thì kiểm được | Đầu việc |
 | --- | --- | --- |
 | Hợp đồng kết quả và orchestrator cho một text/URL | Hoàn chỉnh trường nguồn, lỗi, phiên bản và giá trị null. Nối chuẩn hóa → detector → Cổng 1. Qua một endpoint phân biệt input sai, thiếu ngữ cảnh và cần model nhưng thiếu artifact. Tra lại được trạng thái đã phát hành. | FND-02, FND-03, BE-01, BE-03, CORE-04, FR-001 |
-| Detector tài chính và URL có ngữ cảnh | Mỗi luật được bật có nguồn, phiên bản, điều kiện và ngoại lệ. Thử lời mời nộp phí cạnh bài cảnh báo trích đúng câu đó, thử URL riêng và URL nhúng lặp hai lần. | RUL-02, RUL-03, CORE-02 |
+| Detector tài chính và URL có ngữ cảnh | Mỗi luật được bật có nguồn, phiên bản, điều kiện và ngoại lệ. Thử lời mời nộp phí cạnh bài cảnh báo trích đúng câu đó, thử URL riêng và URL nhúng lặp hai lần. | RUL-02, RUL-03, RUL-06, CORE-02 |
 | Bằng chứng và giao diện cho luồng đơn | Workbench nhận input, hiện trạng thái chờ/lỗi/ABSTAINED và hướng dẫn. Mỗi dấu hiệu trỏ về đúng nguồn và vị trí trong bản gốc, kể cả khi chuẩn hóa Unicode. | CORE-05, FE-01, FE-02 |
 | Trace, log, quyền và TTL xuyên suốt | Từ mã yêu cầu tra bước dừng, lý do, thời lượng, phiên bản và lượt gốc. Gửi lại yêu cầu vẫn phân biệt được các lần thử. Kiểm hết hạn khi đọc lại và kiểm cả log lỗi để phát hiện raw text/URL bị ghi ngoài ý muốn. | BE-06, FR-002 |
 | Monitoring dịch vụ tối thiểu | Đối chiếu tổng lượt, lỗi theo nguyên nhân, ABSTAINED, coverage và P95 với bộ lượt thử có kết quả biết trước. Có cửa sổ thời gian, mẫu số, cảnh báo và người xử lý. | BE-03, BE-06, FR-003 |

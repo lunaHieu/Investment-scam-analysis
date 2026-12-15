@@ -1,6 +1,7 @@
 * text=auto
 *.py text eol=lf
 *.json text eol=lf
+data/reference/kn_uts_vlc*/*.jsonl text eol=lf
 *.yaml text eol=lf
 *.ts text eol=lf
 *.tsx text eol=lf

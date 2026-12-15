@@ -1,0 +1,5091 @@
+{
+  "postgresql": "17.12",
+  "base_input_sha256": {
+    "chunks.jsonl": "3cf0ac1fe925a8b3e603180d37ce2674b7e0f4c278890404582e6bde2741f99c",
+    "qrels.jsonl": "d8f5868ed942a24cd64c1a10689ee5fd09fbc0ad492a7d47a2aec80b74756669",
+    "queries.jsonl": "1f1f0886248e23f6e3349c0282a46d5764e509b839b4f6200b648cfa7e4d84c1",
+    "selection_audit.jsonl": "96ca47df9f88676fdd14be4379328f6e428f23e96d9b5b1993d2c4a547f7f3ab",
+    "sources.jsonl": "c46e5f23124b3114f15290c712c64822abf9f2a3e281317d2175a1bfabeeda46"
+  },
+  "confirmation_manifest": {
+    "release": "kn_uts_vlc_r0_confirm_v1",
+    "locked_before_run": true,
+    "reviewed_on": "2026-12-15",
+    "label_review": "Codex; independent review pending",
+    "corpus_manifest_sha256": "8993af592f7f609e47439011b587eef5e2521c07acc69995b6a5797dad1a1389",
+    "files_sha256": {
+      "queries.jsonl": "4340f92a589464878555742957d2c2023b306d0fe28b2b3fcc2973045a83c39b",
+      "qrels.jsonl": "8a6ab98321df440b0b342a6cbeca0edd26a3b736f5c11d1c434f341d5d735bd0"
+    },
+    "counts": {
+      "ANSWERABLE": 12,
+      "NO_ANSWER": 8
+    }
+  },
+  "validated_baseline_equivalent_to_previous_run": true,
+  "variants": {
+    "baseline": {
+      "metrics": {
+        "val": {
+          "n_queries": 12,
+          "n_answerable": 9,
+          "n_no_answer": 3,
+          "any_required_raw_at_20": 9,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.8795390277963124,
+          "first_ranked_correct": 6,
+          "first_returned_correct": 6,
+          "any_required_raw_at_3": 9,
+          "all_required_raw_at_3": 9,
+          "any_required_returned": 9,
+          "all_required_returned": 9,
+          "no_answer_recognized": 3,
+          "hard_negative_query_count": 2,
+          "complete_multi_evidence": 1,
+          "n_multi_evidence": 1
+        },
+        "holdout": {
+          "n_queries": 19,
+          "n_answerable": 14,
+          "n_no_answer": 5,
+          "any_required_raw_at_20": 14,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.8508681295066822,
+          "first_ranked_correct": 10,
+          "first_returned_correct": 10,
+          "any_required_raw_at_3": 13,
+          "all_required_raw_at_3": 12,
+          "any_required_returned": 12,
+          "all_required_returned": 10,
+          "no_answer_recognized": 3,
+          "hard_negative_query_count": 2,
+          "complete_multi_evidence": 1,
+          "n_multi_evidence": 3
+        },
+        "confirmation": {
+          "n_queries": 20,
+          "n_answerable": 12,
+          "n_no_answer": 8,
+          "any_required_raw_at_20": 11,
+          "macro_recall_at_20": 0.9166666666666666,
+          "mean_ndcg_at_10_answerable": 0.8593045600317805,
+          "first_ranked_correct": 8,
+          "first_returned_correct": 5,
+          "any_required_raw_at_3": 11,
+          "all_required_raw_at_3": 11,
+          "any_required_returned": 7,
+          "all_required_returned": 7,
+          "no_answer_recognized": 4,
+          "hard_negative_query_count": 4,
+          "complete_multi_evidence": 0,
+          "n_multi_evidence": 0
+        },
+        "all": {
+          "n_queries": 51,
+          "n_answerable": 35,
+          "n_no_answer": 16,
+          "any_required_raw_at_20": 34,
+          "macro_recall_at_20": 0.9714285714285714,
+          "mean_ndcg_at_10_answerable": 0.861133136675478,
+          "first_ranked_correct": 24,
+          "first_returned_correct": 21,
+          "any_required_raw_at_3": 33,
+          "all_required_raw_at_3": 32,
+          "any_required_returned": 28,
+          "all_required_returned": 26,
+          "no_answer_recognized": 10,
+          "hard_negative_query_count": 8,
+          "complete_multi_evidence": 2,
+          "n_multi_evidence": 4
+        }
+      },
+      "threshold": {
+        "threshold": 1.600000023841858,
+        "complete_answerable": 9,
+        "recognized_no_answer": 3,
+        "balanced_objective": 1.0
+      },
+      "configuration": {
+        "document": "simple FTS over title with instrument and article, plus editorial text",
+        "query": "OR of distinct PostgreSQL simple lexemes",
+        "accent_folding": false,
+        "citation_priority": false,
+        "unsupported_source_gate": false,
+        "ranker": "ts_rank_cd default weights and normalization",
+        "candidate_filter": "effective_from <= as_of",
+        "rank_depth": 20,
+        "output_depth": 3,
+        "tie_break": "chunk ID collation C",
+        "cutoff_objective": "mean of complete-answerable rate and correct-no-answer rate on val",
+        "cutoff_tie_break": "higher threshold"
+      }
+    },
+    "fold": {
+      "metrics": {
+        "val": {
+          "n_queries": 12,
+          "n_answerable": 9,
+          "n_no_answer": 3,
+          "any_required_raw_at_20": 9,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.8661292541030586,
+          "first_ranked_correct": 6,
+          "first_returned_correct": 6,
+          "any_required_raw_at_3": 9,
+          "all_required_raw_at_3": 9,
+          "any_required_returned": 9,
+          "all_required_returned": 9,
+          "no_answer_recognized": 3,
+          "hard_negative_query_count": 2,
+          "complete_multi_evidence": 1,
+          "n_multi_evidence": 1
+        },
+        "holdout": {
+          "n_queries": 19,
+          "n_answerable": 14,
+          "n_no_answer": 5,
+          "any_required_raw_at_20": 14,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.9202600884697595,
+          "first_ranked_correct": 12,
+          "first_returned_correct": 12,
+          "any_required_raw_at_3": 13,
+          "all_required_raw_at_3": 13,
+          "any_required_returned": 13,
+          "all_required_returned": 12,
+          "no_answer_recognized": 3,
+          "hard_negative_query_count": 3,
+          "complete_multi_evidence": 2,
+          "n_multi_evidence": 3
+        },
+        "confirmation": {
+          "n_queries": 20,
+          "n_answerable": 12,
+          "n_no_answer": 8,
+          "any_required_raw_at_20": 12,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.9237503476246572,
+          "first_ranked_correct": 9,
+          "first_returned_correct": 9,
+          "any_required_raw_at_3": 12,
+          "all_required_raw_at_3": 12,
+          "any_required_returned": 11,
+          "all_required_returned": 11,
+          "no_answer_recognized": 3,
+          "hard_negative_query_count": 4,
+          "complete_multi_evidence": 0,
+          "n_multi_evidence": 0
+        },
+        "all": {
+          "n_queries": 51,
+          "n_answerable": 35,
+          "n_no_answer": 16,
+          "any_required_raw_at_20": 35,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.9075373913428585,
+          "first_ranked_correct": 27,
+          "first_returned_correct": 27,
+          "any_required_raw_at_3": 34,
+          "all_required_raw_at_3": 34,
+          "any_required_returned": 33,
+          "all_required_returned": 32,
+          "no_answer_recognized": 9,
+          "hard_negative_query_count": 9,
+          "complete_multi_evidence": 3,
+          "n_multi_evidence": 4
+        }
+      },
+      "threshold": {
+        "threshold": 1.600000023841858,
+        "complete_answerable": 9,
+        "recognized_no_answer": 3,
+        "balanced_objective": 1.0
+      },
+      "configuration": {
+        "document": "simple FTS over title with instrument and article, plus editorial text",
+        "query": "OR of distinct PostgreSQL simple lexemes",
+        "accent_folding": true,
+        "citation_priority": false,
+        "unsupported_source_gate": false,
+        "ranker": "ts_rank_cd default weights and normalization",
+        "candidate_filter": "effective_from <= as_of",
+        "rank_depth": 20,
+        "output_depth": 3,
+        "tie_break": "chunk ID collation C",
+        "cutoff_objective": "mean of complete-answerable rate and correct-no-answer rate on val",
+        "cutoff_tie_break": "higher threshold"
+      }
+    },
+    "citation": {
+      "metrics": {
+        "val": {
+          "n_queries": 12,
+          "n_answerable": 9,
+          "n_no_answer": 3,
+          "any_required_raw_at_20": 9,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.8701358726234305,
+          "first_ranked_correct": 6,
+          "first_returned_correct": 6,
+          "any_required_raw_at_3": 9,
+          "all_required_raw_at_3": 9,
+          "any_required_returned": 9,
+          "all_required_returned": 9,
+          "no_answer_recognized": 3,
+          "hard_negative_query_count": 2,
+          "complete_multi_evidence": 1,
+          "n_multi_evidence": 1
+        },
+        "holdout": {
+          "n_queries": 19,
+          "n_answerable": 14,
+          "n_no_answer": 5,
+          "any_required_raw_at_20": 14,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.9202600884697595,
+          "first_ranked_correct": 12,
+          "first_returned_correct": 12,
+          "any_required_raw_at_3": 13,
+          "all_required_raw_at_3": 13,
+          "any_required_returned": 13,
+          "all_required_returned": 13,
+          "no_answer_recognized": 2,
+          "hard_negative_query_count": 4,
+          "complete_multi_evidence": 3,
+          "n_multi_evidence": 3
+        },
+        "confirmation": {
+          "n_queries": 20,
+          "n_answerable": 12,
+          "n_no_answer": 8,
+          "any_required_raw_at_20": 12,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.940691382542115,
+          "first_ranked_correct": 10,
+          "first_returned_correct": 10,
+          "any_required_raw_at_3": 12,
+          "all_required_raw_at_3": 12,
+          "any_required_returned": 11,
+          "all_required_returned": 11,
+          "no_answer_recognized": 1,
+          "hard_negative_query_count": 4,
+          "complete_multi_evidence": 0,
+          "n_multi_evidence": 0
+        },
+        "all": {
+          "n_queries": 51,
+          "n_answerable": 35,
+          "n_no_answer": 16,
+          "any_required_raw_at_20": 35,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.9143760195055111,
+          "first_ranked_correct": 28,
+          "first_returned_correct": 28,
+          "any_required_raw_at_3": 34,
+          "all_required_raw_at_3": 34,
+          "any_required_returned": 33,
+          "all_required_returned": 33,
+          "no_answer_recognized": 6,
+          "hard_negative_query_count": 10,
+          "complete_multi_evidence": 4,
+          "n_multi_evidence": 4
+        }
+      },
+      "threshold": {
+        "threshold": 1.600000023841858,
+        "complete_answerable": 9,
+        "recognized_no_answer": 3,
+        "balanced_objective": 1.0
+      },
+      "configuration": {
+        "document": "simple FTS over title with instrument and article, plus editorial text",
+        "query": "OR of distinct PostgreSQL simple lexemes",
+        "accent_folding": true,
+        "citation_priority": true,
+        "unsupported_source_gate": false,
+        "ranker": "ts_rank_cd default weights and normalization",
+        "candidate_filter": "effective_from <= as_of",
+        "rank_depth": 20,
+        "output_depth": 3,
+        "tie_break": "chunk ID collation C",
+        "cutoff_objective": "mean of complete-answerable rate and correct-no-answer rate on val",
+        "cutoff_tie_break": "higher threshold"
+      }
+    },
+    "guarded": {
+      "metrics": {
+        "val": {
+          "n_queries": 12,
+          "n_answerable": 9,
+          "n_no_answer": 3,
+          "any_required_raw_at_20": 9,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.8701358726234305,
+          "first_ranked_correct": 6,
+          "first_returned_correct": 6,
+          "any_required_raw_at_3": 9,
+          "all_required_raw_at_3": 9,
+          "any_required_returned": 9,
+          "all_required_returned": 9,
+          "no_answer_recognized": 3,
+          "hard_negative_query_count": 2,
+          "complete_multi_evidence": 1,
+          "n_multi_evidence": 1
+        },
+        "holdout": {
+          "n_queries": 19,
+          "n_answerable": 14,
+          "n_no_answer": 5,
+          "any_required_raw_at_20": 14,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.9202600884697595,
+          "first_ranked_correct": 12,
+          "first_returned_correct": 12,
+          "any_required_raw_at_3": 13,
+          "all_required_raw_at_3": 13,
+          "any_required_returned": 13,
+          "all_required_returned": 13,
+          "no_answer_recognized": 4,
+          "hard_negative_query_count": 3,
+          "complete_multi_evidence": 3,
+          "n_multi_evidence": 3
+        },
+        "confirmation": {
+          "n_queries": 20,
+          "n_answerable": 12,
+          "n_no_answer": 8,
+          "any_required_raw_at_20": 12,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.940691382542115,
+          "first_ranked_correct": 10,
+          "first_returned_correct": 10,
+          "any_required_raw_at_3": 12,
+          "all_required_raw_at_3": 12,
+          "any_required_returned": 11,
+          "all_required_returned": 11,
+          "no_answer_recognized": 7,
+          "hard_negative_query_count": 1,
+          "complete_multi_evidence": 0,
+          "n_multi_evidence": 0
+        },
+        "all": {
+          "n_queries": 51,
+          "n_answerable": 35,
+          "n_no_answer": 16,
+          "any_required_raw_at_20": 35,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.9143760195055111,
+          "first_ranked_correct": 28,
+          "first_returned_correct": 28,
+          "any_required_raw_at_3": 34,
+          "all_required_raw_at_3": 34,
+          "any_required_returned": 33,
+          "all_required_returned": 33,
+          "no_answer_recognized": 14,
+          "hard_negative_query_count": 6,
+          "complete_multi_evidence": 4,
+          "n_multi_evidence": 4
+        }
+      },
+      "threshold": {
+        "threshold": 1.600000023841858,
+        "complete_answerable": 9,
+        "recognized_no_answer": 3,
+        "balanced_objective": 1.0
+      },
+      "configuration": {
+        "document": "simple FTS over title with instrument and article, plus editorial text",
+        "query": "OR of distinct PostgreSQL simple lexemes",
+        "accent_folding": true,
+        "citation_priority": true,
+        "unsupported_source_gate": true,
+        "ranker": "ts_rank_cd default weights and normalization",
+        "candidate_filter": "effective_from <= as_of",
+        "rank_depth": 20,
+        "output_depth": 3,
+        "tie_break": "chunk ID collation C",
+        "cutoff_objective": "mean of complete-answerable rate and correct-no-answer rate on val",
+        "cutoff_tie_break": "higher threshold"
+      }
+    }
+  },
+  "confirmation_cases": [
+    {
+      "query_id": "KN-R0-C01",
+      "query": "Co quan nao co tham quyen thu hoi giay phep thanh lap va hoat dong kinh doanh chung khoan?",
+      "required": [
+        "sec-70"
+      ],
+      "expected": "Ủy ban Chứng khoán Nhà nước.",
+      "answerability": "ANSWERABLE",
+      "runs": {
+        "baseline": {
+          "outcome": "MISSED",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 0.6000000238418579,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "doanh",
+                "kinh",
+                "quan",
+                "thu"
+              ]
+            },
+            {
+              "score": 0.6000000238418579,
+              "chunk_id": "sec-71",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "doanh",
+                "kinh"
+              ]
+            },
+            {
+              "score": 0.4000000059604645,
+              "chunk_id": "consumer-10",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "doanh",
+                "kinh"
+              ]
+            }
+          ],
+          "returned": []
+        },
+        "fold": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 3.1000001430511475,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "co",
+                "doanh",
+                "dong",
+                "giay",
+                "hoat",
+                "hoi",
+                "khoan",
+                "kinh",
+                "lap",
+                "phep",
+                "quan",
+                "quyen",
+                "tham",
+                "thanh",
+                "thu",
+                "va"
+              ]
+            },
+            {
+              "score": 2.799999952316284,
+              "chunk_id": "sec-71",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "co",
+                "doanh",
+                "dong",
+                "giay",
+                "hoat",
+                "khoan",
+                "kinh",
+                "lap",
+                "phep",
+                "quan",
+                "thanh",
+                "va"
+              ]
+            },
+            {
+              "score": 1.8000000715255737,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "dong",
+                "giay",
+                "hoat",
+                "khoan",
+                "phep",
+                "va"
+              ]
+            }
+          ],
+          "returned": [
+            "sec-70",
+            "sec-71",
+            "sec-12"
+          ]
+        },
+        "citation": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 3.1000001430511475,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "co",
+                "doanh",
+                "dong",
+                "giay",
+                "hoat",
+                "hoi",
+                "khoan",
+                "kinh",
+                "lap",
+                "phep",
+                "quan",
+                "quyen",
+                "tham",
+                "thanh",
+                "thu",
+                "va"
+              ]
+            },
+            {
+              "score": 2.799999952316284,
+              "chunk_id": "sec-71",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "co",
+                "doanh",
+                "dong",
+                "giay",
+                "hoat",
+                "khoan",
+                "kinh",
+                "lap",
+                "phep",
+                "quan",
+                "thanh",
+                "va"
+              ]
+            },
+            {
+              "score": 1.8000000715255737,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "dong",
+                "giay",
+                "hoat",
+                "khoan",
+                "phep",
+                "va"
+              ]
+            }
+          ],
+          "returned": [
+            "sec-70",
+            "sec-71",
+            "sec-12"
+          ]
+        },
+        "guarded": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 3.1000001430511475,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "co",
+                "doanh",
+                "dong",
+                "giay",
+                "hoat",
+                "hoi",
+                "khoan",
+                "kinh",
+                "lap",
+                "phep",
+                "quan",
+                "quyen",
+                "tham",
+                "thanh",
+                "thu",
+                "va"
+              ]
+            },
+            {
+              "score": 2.799999952316284,
+              "chunk_id": "sec-71",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "co",
+                "doanh",
+                "dong",
+                "giay",
+                "hoat",
+                "khoan",
+                "kinh",
+                "lap",
+                "phep",
+                "quan",
+                "thanh",
+                "va"
+              ]
+            },
+            {
+              "score": 1.8000000715255737,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "dong",
+                "giay",
+                "hoat",
+                "khoan",
+                "phep",
+                "va"
+              ]
+            }
+          ],
+          "returned": [
+            "sec-70",
+            "sec-71",
+            "sec-12"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "KN-R0-C02",
+      "query": "Can xem xet tinh toan ven va cach xac dinh nguoi khoi tao du lieu dien tu theo dieu nao cua Bo luat To tung hinh su?",
+      "required": [
+        "procedure-99"
+      ],
+      "expected": "Điều 99 Bộ luật Tố tụng hình sự.",
+      "answerability": "ANSWERABLE",
+      "runs": {
+        "baseline": {
+          "outcome": "MISSED",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 0.10000000149011612,
+              "chunk_id": "consumer-3",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "theo"
+              ]
+            },
+            {
+              "score": 0.10000000149011612,
+              "chunk_id": "consumer-37",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "theo"
+              ]
+            },
+            {
+              "score": 0.10000000149011612,
+              "chunk_id": "digital-46",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "theo"
+              ]
+            }
+          ],
+          "returned": []
+        },
+        "fold": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 3,
+              "chunk_id": "procedure-99",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "bo",
+                "cach",
+                "cua",
+                "dien",
+                "dieu",
+                "dinh",
+                "du",
+                "hinh",
+                "khoi",
+                "lieu",
+                "luat",
+                "nguoi",
+                "su",
+                "tao",
+                "tinh",
+                "to",
+                "toan",
+                "tu",
+                "tung",
+                "va",
+                "ven",
+                "xac"
+              ]
+            },
+            {
+              "score": 2.5,
+              "chunk_id": "electronic-11",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cach",
+                "can",
+                "cua",
+                "dien",
+                "dieu",
+                "dinh",
+                "du",
+                "lieu",
+                "luat",
+                "tao",
+                "theo",
+                "tinh",
+                "to",
+                "toan",
+                "tu",
+                "tung",
+                "va",
+                "ven",
+                "xac"
+              ]
+            },
+            {
+              "score": 2.5,
+              "chunk_id": "procedure-87",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "bo",
+                "cua",
+                "dien",
+                "dieu",
+                "du",
+                "hinh",
+                "lieu",
+                "luat",
+                "su",
+                "theo",
+                "to",
+                "tu",
+                "tung"
+              ]
+            }
+          ],
+          "returned": [
+            "procedure-99",
+            "electronic-11",
+            "procedure-87"
+          ]
+        },
+        "citation": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 3,
+              "chunk_id": "procedure-99",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "bo",
+                "cach",
+                "cua",
+                "dien",
+                "dieu",
+                "dinh",
+                "du",
+                "hinh",
+                "khoi",
+                "lieu",
+                "luat",
+                "nguoi",
+                "su",
+                "tao",
+                "tinh",
+                "to",
+                "toan",
+                "tu",
+                "tung",
+                "va",
+                "ven",
+                "xac"
+              ]
+            },
+            {
+              "score": 2.5,
+              "chunk_id": "electronic-11",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cach",
+                "can",
+                "cua",
+                "dien",
+                "dieu",
+                "dinh",
+                "du",
+                "lieu",
+                "luat",
+                "tao",
+                "theo",
+                "tinh",
+                "to",
+                "toan",
+                "tu",
+                "tung",
+                "va",
+                "ven",
+                "xac"
+              ]
+            },
+            {
+              "score": 2.5,
+              "chunk_id": "procedure-87",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "bo",
+                "cua",
+                "dien",
+                "dieu",
+                "du",
+                "hinh",
+                "lieu",
+                "luat",
+                "su",
+                "theo",
+                "to",
+                "tu",
+                "tung"
+              ]
+            }
+          ],
+          "returned": [
+            "procedure-99",
+            "electronic-11",
+            "procedure-87"
+          ]
+        },
+        "guarded": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 3,
+              "chunk_id": "procedure-99",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "bo",
+                "cach",
+                "cua",
+                "dien",
+                "dieu",
+                "dinh",
+                "du",
+                "hinh",
+                "khoi",
+                "lieu",
+                "luat",
+                "nguoi",
+                "su",
+                "tao",
+                "tinh",
+                "to",
+                "toan",
+                "tu",
+                "tung",
+                "va",
+                "ven",
+                "xac"
+              ]
+            },
+            {
+              "score": 2.5,
+              "chunk_id": "electronic-11",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cach",
+                "can",
+                "cua",
+                "dien",
+                "dieu",
+                "dinh",
+                "du",
+                "lieu",
+                "luat",
+                "tao",
+                "theo",
+                "tinh",
+                "to",
+                "toan",
+                "tu",
+                "tung",
+                "va",
+                "ven",
+                "xac"
+              ]
+            },
+            {
+              "score": 2.5,
+              "chunk_id": "procedure-87",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "bo",
+                "cua",
+                "dien",
+                "dieu",
+                "du",
+                "hinh",
+                "lieu",
+                "luat",
+                "su",
+                "theo",
+                "to",
+                "tu",
+                "tung"
+              ]
+            }
+          ],
+          "returned": [
+            "procedure-99",
+            "electronic-11",
+            "procedure-87"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "KN-R0-C03",
+      "query": "Khi giao dich dan su vo hieu, cac ben co phai tra lai nhung gi da nhan khong?",
+      "required": [
+        "civil-131"
+      ],
+      "expected": "Áp dụng hậu quả giao dịch vô hiệu theo Điều 131.",
+      "answerability": "ANSWERABLE",
+      "runs": {
+        "baseline": {
+          "outcome": "MISSED",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 0.4000000059604645,
+              "chunk_id": "civil-127",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "giao"
+              ]
+            },
+            {
+              "score": 0.4000000059604645,
+              "chunk_id": "civil-131",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "giao",
+                "khi"
+              ]
+            },
+            {
+              "score": 0.30000001192092896,
+              "chunk_id": "electronic-9",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "giao",
+                "khi"
+              ]
+            }
+          ],
+          "returned": []
+        },
+        "fold": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.700000047683716,
+              "chunk_id": "civil-131",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "ben",
+                "cac",
+                "co",
+                "da",
+                "dan",
+                "dich",
+                "gi",
+                "giao",
+                "hieu",
+                "khi",
+                "khong",
+                "nhan",
+                "nhung",
+                "su",
+                "tra",
+                "vo"
+              ]
+            },
+            {
+              "score": 2.4000000953674316,
+              "chunk_id": "civil-127",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "ben",
+                "co",
+                "dan",
+                "dich",
+                "giao",
+                "hieu",
+                "nhan",
+                "su",
+                "vo"
+              ]
+            },
+            {
+              "score": 1.100000023841858,
+              "chunk_id": "consumer-3",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "co",
+                "dich",
+                "giao",
+                "khi",
+                "khong",
+                "su"
+              ]
+            }
+          ],
+          "returned": [
+            "civil-131",
+            "civil-127"
+          ]
+        },
+        "citation": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.700000047683716,
+              "chunk_id": "civil-131",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "ben",
+                "cac",
+                "co",
+                "da",
+                "dan",
+                "dich",
+                "gi",
+                "giao",
+                "hieu",
+                "khi",
+                "khong",
+                "nhan",
+                "nhung",
+                "su",
+                "tra",
+                "vo"
+              ]
+            },
+            {
+              "score": 2.4000000953674316,
+              "chunk_id": "civil-127",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "ben",
+                "co",
+                "dan",
+                "dich",
+                "giao",
+                "hieu",
+                "nhan",
+                "su",
+                "vo"
+              ]
+            },
+            {
+              "score": 1.100000023841858,
+              "chunk_id": "consumer-3",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "co",
+                "dich",
+                "giao",
+                "khi",
+                "khong",
+                "su"
+              ]
+            }
+          ],
+          "returned": [
+            "civil-131",
+            "civil-127"
+          ]
+        },
+        "guarded": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.700000047683716,
+              "chunk_id": "civil-131",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "ben",
+                "cac",
+                "co",
+                "da",
+                "dan",
+                "dich",
+                "gi",
+                "giao",
+                "hieu",
+                "khi",
+                "khong",
+                "nhan",
+                "nhung",
+                "su",
+                "tra",
+                "vo"
+              ]
+            },
+            {
+              "score": 2.4000000953674316,
+              "chunk_id": "civil-127",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "ben",
+                "co",
+                "dan",
+                "dich",
+                "giao",
+                "hieu",
+                "nhan",
+                "su",
+                "vo"
+              ]
+            },
+            {
+              "score": 1.100000023841858,
+              "chunk_id": "consumer-3",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "co",
+                "dich",
+                "giao",
+                "khi",
+                "khong",
+                "su"
+              ]
+            }
+          ],
+          "returned": [
+            "civil-131",
+            "civil-127"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "KN-R0-C04",
+      "query": "Theo Dieu 47 Luat 71/2025/QH15, tai san ma hoa co bao gom dang so cua tien phap dinh khong?",
+      "required": [
+        "digital-47"
+      ],
+      "expected": "Định nghĩa tài sản mã hóa loại trừ dạng số của tiền pháp định.",
+      "answerability": "ANSWERABLE",
+      "runs": {
+        "baseline": {
+          "outcome": "MISSED",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 0.4000000059604645,
+              "chunk_id": "digital-47",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "47",
+                "71/2025/qh15",
+                "theo"
+              ]
+            },
+            {
+              "score": 0.20000000298023224,
+              "chunk_id": "digital-46",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "71/2025/qh15",
+                "theo"
+              ]
+            },
+            {
+              "score": 0.10000000149011612,
+              "chunk_id": "civil-131",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "hoa"
+              ]
+            }
+          ],
+          "returned": []
+        },
+        "fold": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 3.6000001430511475,
+              "chunk_id": "digital-47",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "47",
+                "71/2025/qh15",
+                "co",
+                "cua",
+                "dang",
+                "dieu",
+                "dinh",
+                "hoa",
+                "luat",
+                "ma",
+                "phap",
+                "san",
+                "so",
+                "tai",
+                "theo",
+                "tien"
+              ]
+            },
+            {
+              "score": 1.7000000476837158,
+              "chunk_id": "digital-46",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "71/2025/qh15",
+                "dang",
+                "dieu",
+                "luat",
+                "san",
+                "so",
+                "tai",
+                "theo"
+              ]
+            },
+            {
+              "score": 1.7000000476837158,
+              "chunk_id": "pilot-7",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "co",
+                "dieu",
+                "hoa",
+                "khong",
+                "ma",
+                "san",
+                "tai",
+                "theo"
+              ]
+            }
+          ],
+          "returned": [
+            "digital-47",
+            "digital-46",
+            "pilot-7"
+          ]
+        },
+        "citation": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 5.6000001430511475,
+              "chunk_id": "digital-47",
+              "citation_bonus": 2.0,
+              "matched_lexemes": [
+                "47",
+                "71/2025/qh15",
+                "co",
+                "cua",
+                "dang",
+                "dieu",
+                "dinh",
+                "hoa",
+                "luat",
+                "ma",
+                "phap",
+                "san",
+                "so",
+                "tai",
+                "theo",
+                "tien"
+              ]
+            },
+            {
+              "score": 2.1000000476837157,
+              "chunk_id": "digital-46",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "71/2025/qh15",
+                "dang",
+                "dieu",
+                "luat",
+                "san",
+                "so",
+                "tai",
+                "theo"
+              ]
+            },
+            {
+              "score": 1.7000000476837158,
+              "chunk_id": "pilot-7",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "co",
+                "dieu",
+                "hoa",
+                "khong",
+                "ma",
+                "san",
+                "tai",
+                "theo"
+              ]
+            }
+          ],
+          "returned": [
+            "digital-47",
+            "digital-46",
+            "pilot-7"
+          ]
+        },
+        "guarded": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 5.6000001430511475,
+              "chunk_id": "digital-47",
+              "citation_bonus": 2.0,
+              "matched_lexemes": [
+                "47",
+                "71/2025/qh15",
+                "co",
+                "cua",
+                "dang",
+                "dieu",
+                "dinh",
+                "hoa",
+                "luat",
+                "ma",
+                "phap",
+                "san",
+                "so",
+                "tai",
+                "theo",
+                "tien"
+              ]
+            },
+            {
+              "score": 2.1000000476837157,
+              "chunk_id": "digital-46",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "71/2025/qh15",
+                "dang",
+                "dieu",
+                "luat",
+                "san",
+                "so",
+                "tai",
+                "theo"
+              ]
+            },
+            {
+              "score": 1.7000000476837158,
+              "chunk_id": "pilot-7",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "co",
+                "dieu",
+                "hoa",
+                "khong",
+                "ma",
+                "san",
+                "tai",
+                "theo"
+              ]
+            }
+          ],
+          "returned": [
+            "digital-47",
+            "digital-46",
+            "pilot-7"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "KN-R0-C05",
+      "query": "Khoản 1 Điều 12 Luật 54/2019/QH14 cấm những thông tin sai lệch nào trong hoạt động chứng khoán?",
+      "required": [
+        "sec-12"
+      ],
+      "expected": "Nêu đúng phạm vi cấm gian lận và công bố thông tin sai trong hoạt động chứng khoán.",
+      "answerability": "ANSWERABLE",
+      "runs": {
+        "baseline": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.9000000953674316,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "12",
+                "54/2019/qh14",
+                "chứng",
+                "cấm",
+                "hoạt",
+                "khoán",
+                "khoản",
+                "luật",
+                "lệch",
+                "sai",
+                "thông",
+                "tin",
+                "trong",
+                "điều",
+                "động"
+              ]
+            },
+            {
+              "score": 1.7000000476837158,
+              "chunk_id": "consumer-37",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "luật",
+                "thông",
+                "tin",
+                "trong",
+                "điều"
+              ]
+            },
+            {
+              "score": 1.7000000476837158,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "54/2019/qh14",
+                "chứng",
+                "hoạt",
+                "khoán",
+                "luật",
+                "điều",
+                "động"
+              ]
+            }
+          ],
+          "returned": [
+            "sec-12",
+            "consumer-37",
+            "sec-70"
+          ]
+        },
+        "fold": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 3,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "12",
+                "54/2019/qh14",
+                "cam",
+                "chung",
+                "dieu",
+                "dong",
+                "hoat",
+                "khoan",
+                "lech",
+                "luat",
+                "sai",
+                "thong",
+                "tin",
+                "trong"
+              ]
+            },
+            {
+              "score": 1.7000000476837158,
+              "chunk_id": "consumer-37",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "dieu",
+                "luat",
+                "thong",
+                "tin",
+                "trong"
+              ]
+            },
+            {
+              "score": 1.7000000476837158,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "54/2019/qh14",
+                "chung",
+                "dieu",
+                "dong",
+                "hoat",
+                "khoan",
+                "luat"
+              ]
+            }
+          ],
+          "returned": [
+            "sec-12",
+            "consumer-37",
+            "sec-70"
+          ]
+        },
+        "citation": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 5,
+              "chunk_id": "sec-12",
+              "citation_bonus": 2.0,
+              "matched_lexemes": [
+                "12",
+                "54/2019/qh14",
+                "cam",
+                "chung",
+                "dieu",
+                "dong",
+                "hoat",
+                "khoan",
+                "lech",
+                "luat",
+                "sai",
+                "thong",
+                "tin",
+                "trong"
+              ]
+            },
+            {
+              "score": 2.1000000476837157,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "54/2019/qh14",
+                "chung",
+                "dieu",
+                "dong",
+                "hoat",
+                "khoan",
+                "luat"
+              ]
+            },
+            {
+              "score": 1.7000000715255736,
+              "chunk_id": "sec-71",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "54/2019/qh14",
+                "chung",
+                "dieu",
+                "dong",
+                "hoat",
+                "khoan",
+                "luat"
+              ]
+            }
+          ],
+          "returned": [
+            "sec-12",
+            "sec-70",
+            "sec-71"
+          ]
+        },
+        "guarded": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 5,
+              "chunk_id": "sec-12",
+              "citation_bonus": 2.0,
+              "matched_lexemes": [
+                "12",
+                "54/2019/qh14",
+                "cam",
+                "chung",
+                "dieu",
+                "dong",
+                "hoat",
+                "khoan",
+                "lech",
+                "luat",
+                "sai",
+                "thong",
+                "tin",
+                "trong"
+              ]
+            },
+            {
+              "score": 2.1000000476837157,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "54/2019/qh14",
+                "chung",
+                "dieu",
+                "dong",
+                "hoat",
+                "khoan",
+                "luat"
+              ]
+            },
+            {
+              "score": 1.7000000715255736,
+              "chunk_id": "sec-71",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "54/2019/qh14",
+                "chung",
+                "dieu",
+                "dong",
+                "hoat",
+                "khoan",
+                "luat"
+              ]
+            }
+          ],
+          "returned": [
+            "sec-12",
+            "sec-70",
+            "sec-71"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "KN-R0-C06",
+      "query": "Theo Điều 71 Luật 54/2019/QH14, đăng ký doanh nghiệp của công ty quản lý quỹ diễn ra trước hay sau khi được cấp giấy phép?",
+      "required": [
+        "sec-71"
+      ],
+      "expected": "Sau khi được cấp giấy phép thành lập và hoạt động kinh doanh chứng khoán.",
+      "answerability": "ANSWERABLE",
+      "runs": {
+        "baseline": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.9000000953674316,
+              "chunk_id": "sec-71",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "54/2019/qh14",
+                "71",
+                "công",
+                "cấp",
+                "doanh",
+                "giấy",
+                "khi",
+                "ký",
+                "luật",
+                "lý",
+                "nghiệp",
+                "phép",
+                "quản",
+                "quỹ",
+                "sau",
+                "ty",
+                "điều",
+                "đăng",
+                "được"
+              ]
+            },
+            {
+              "score": 2.299999952316284,
+              "chunk_id": "ent-27",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cấp",
+                "doanh",
+                "giấy",
+                "ký",
+                "luật",
+                "nghiệp",
+                "phép",
+                "điều",
+                "đăng"
+              ]
+            },
+            {
+              "score": 1.600000023841858,
+              "chunk_id": "sec-72",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "54/2019/qh14",
+                "công",
+                "của",
+                "doanh",
+                "giấy",
+                "khi",
+                "luật",
+                "nghiệp",
+                "phép",
+                "ty",
+                "điều",
+                "được"
+              ]
+            }
+          ],
+          "returned": [
+            "sec-71",
+            "ent-27",
+            "sec-72"
+          ]
+        },
+        "fold": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.9000000953674316,
+              "chunk_id": "sec-71",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "54/2019/qh14",
+                "71",
+                "cap",
+                "cong",
+                "dang",
+                "dieu",
+                "doanh",
+                "duoc",
+                "giay",
+                "khi",
+                "ky",
+                "luat",
+                "ly",
+                "nghiep",
+                "phep",
+                "quan",
+                "quy",
+                "sau",
+                "ty"
+              ]
+            },
+            {
+              "score": 2.4000000953674316,
+              "chunk_id": "ent-27",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "dang",
+                "dieu",
+                "doanh",
+                "giay",
+                "ky",
+                "luat",
+                "nghiep",
+                "phep",
+                "quy"
+              ]
+            },
+            {
+              "score": 1.600000023841858,
+              "chunk_id": "sec-72",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "54/2019/qh14",
+                "cong",
+                "cua",
+                "dieu",
+                "doanh",
+                "duoc",
+                "giay",
+                "khi",
+                "luat",
+                "nghiep",
+                "phep",
+                "ty"
+              ]
+            }
+          ],
+          "returned": [
+            "sec-71",
+            "ent-27",
+            "sec-72"
+          ]
+        },
+        "citation": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 4.900000095367432,
+              "chunk_id": "sec-71",
+              "citation_bonus": 2.0,
+              "matched_lexemes": [
+                "54/2019/qh14",
+                "71",
+                "cap",
+                "cong",
+                "dang",
+                "dieu",
+                "doanh",
+                "duoc",
+                "giay",
+                "khi",
+                "ky",
+                "luat",
+                "ly",
+                "nghiep",
+                "phep",
+                "quan",
+                "quy",
+                "sau",
+                "ty"
+              ]
+            },
+            {
+              "score": 2.4000000953674316,
+              "chunk_id": "ent-27",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "dang",
+                "dieu",
+                "doanh",
+                "giay",
+                "ky",
+                "luat",
+                "nghiep",
+                "phep",
+                "quy"
+              ]
+            },
+            {
+              "score": 2.000000023841858,
+              "chunk_id": "sec-72",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "54/2019/qh14",
+                "cong",
+                "cua",
+                "dieu",
+                "doanh",
+                "duoc",
+                "giay",
+                "khi",
+                "luat",
+                "nghiep",
+                "phep",
+                "ty"
+              ]
+            }
+          ],
+          "returned": [
+            "sec-71",
+            "ent-27",
+            "sec-72"
+          ]
+        },
+        "guarded": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 4.900000095367432,
+              "chunk_id": "sec-71",
+              "citation_bonus": 2.0,
+              "matched_lexemes": [
+                "54/2019/qh14",
+                "71",
+                "cap",
+                "cong",
+                "dang",
+                "dieu",
+                "doanh",
+                "duoc",
+                "giay",
+                "khi",
+                "ky",
+                "luat",
+                "ly",
+                "nghiep",
+                "phep",
+                "quan",
+                "quy",
+                "sau",
+                "ty"
+              ]
+            },
+            {
+              "score": 2.4000000953674316,
+              "chunk_id": "ent-27",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "dang",
+                "dieu",
+                "doanh",
+                "giay",
+                "ky",
+                "luat",
+                "nghiep",
+                "phep",
+                "quy"
+              ]
+            },
+            {
+              "score": 2.000000023841858,
+              "chunk_id": "sec-72",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "54/2019/qh14",
+                "cong",
+                "cua",
+                "dieu",
+                "doanh",
+                "duoc",
+                "giay",
+                "khi",
+                "luat",
+                "nghiep",
+                "phep",
+                "ty"
+              ]
+            }
+          ],
+          "returned": [
+            "sec-71",
+            "ent-27",
+            "sec-72"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "KN-R0-C07",
+      "query": "Điều 7 của 143/2025/QH15 quy định danh mục ngành, nghề kinh doanh có điều kiện nằm ở đâu?",
+      "required": [
+        "invest-7"
+      ],
+      "expected": "Phụ lục IV của Luật Đầu tư.",
+      "answerability": "ANSWERABLE",
+      "runs": {
+        "baseline": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.5,
+              "chunk_id": "invest-7",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "143/2025/qh15",
+                "7",
+                "có",
+                "danh",
+                "doanh",
+                "kinh",
+                "kiện",
+                "mục",
+                "nghề",
+                "ngành",
+                "quy",
+                "điều",
+                "định"
+              ]
+            },
+            {
+              "score": 1.3000000715255737,
+              "chunk_id": "invest-51",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "143/2025/qh15",
+                "7",
+                "có",
+                "danh",
+                "mục",
+                "điều"
+              ]
+            },
+            {
+              "score": 1.2000000476837158,
+              "chunk_id": "ent-27",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "doanh",
+                "kiện",
+                "nghề",
+                "ngành",
+                "quy",
+                "điều",
+                "định"
+              ]
+            }
+          ],
+          "returned": [
+            "invest-7"
+          ]
+        },
+        "fold": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.799999952316284,
+              "chunk_id": "invest-7",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "143/2025/qh15",
+                "7",
+                "co",
+                "danh",
+                "dau",
+                "dieu",
+                "dinh",
+                "doanh",
+                "kien",
+                "kinh",
+                "muc",
+                "nganh",
+                "nghe",
+                "quy"
+              ]
+            },
+            {
+              "score": 1.600000023841858,
+              "chunk_id": "invest-51",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "143/2025/qh15",
+                "7",
+                "co",
+                "danh",
+                "dau",
+                "dieu",
+                "muc"
+              ]
+            },
+            {
+              "score": 1.2000000476837158,
+              "chunk_id": "ent-27",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "dieu",
+                "dinh",
+                "doanh",
+                "kien",
+                "nganh",
+                "nghe",
+                "quy"
+              ]
+            }
+          ],
+          "returned": [
+            "invest-7",
+            "invest-51"
+          ]
+        },
+        "citation": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 4.799999952316284,
+              "chunk_id": "invest-7",
+              "citation_bonus": 2.0,
+              "matched_lexemes": [
+                "143/2025/qh15",
+                "7",
+                "co",
+                "danh",
+                "dau",
+                "dieu",
+                "dinh",
+                "doanh",
+                "kien",
+                "kinh",
+                "muc",
+                "nganh",
+                "nghe",
+                "quy"
+              ]
+            },
+            {
+              "score": 2.000000023841858,
+              "chunk_id": "invest-51",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "143/2025/qh15",
+                "7",
+                "co",
+                "danh",
+                "dau",
+                "dieu",
+                "muc"
+              ]
+            },
+            {
+              "score": 1.2000000476837158,
+              "chunk_id": "ent-27",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "dieu",
+                "dinh",
+                "doanh",
+                "kien",
+                "nganh",
+                "nghe",
+                "quy"
+              ]
+            }
+          ],
+          "returned": [
+            "invest-7",
+            "invest-51"
+          ]
+        },
+        "guarded": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 4.799999952316284,
+              "chunk_id": "invest-7",
+              "citation_bonus": 2.0,
+              "matched_lexemes": [
+                "143/2025/qh15",
+                "7",
+                "co",
+                "danh",
+                "dau",
+                "dieu",
+                "dinh",
+                "doanh",
+                "kien",
+                "kinh",
+                "muc",
+                "nganh",
+                "nghe",
+                "quy"
+              ]
+            },
+            {
+              "score": 2.000000023841858,
+              "chunk_id": "invest-51",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "143/2025/qh15",
+                "7",
+                "co",
+                "danh",
+                "dau",
+                "dieu",
+                "muc"
+              ]
+            },
+            {
+              "score": 1.2000000476837158,
+              "chunk_id": "ent-27",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "dieu",
+                "dinh",
+                "doanh",
+                "kien",
+                "nganh",
+                "nghe",
+                "quy"
+              ]
+            }
+          ],
+          "returned": [
+            "invest-7",
+            "invest-51"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "KN-R0-C08",
+      "query": "Căn cứ Điều 7 Nghị quyết 05/2025/NQ-CP, tổ chức thị trường giao dịch tài sản mã hóa cần giấy phép do ai cấp?",
+      "required": [
+        "pilot-7"
+      ],
+      "expected": "Bộ Tài chính trong cơ chế thí điểm.",
+      "answerability": "ANSWERABLE",
+      "runs": {
+        "baseline": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 4.700000286102295,
+              "chunk_id": "pilot-7",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "05/2025/nq-cp",
+                "7",
+                "chức",
+                "cấp",
+                "dịch",
+                "giao",
+                "giấy",
+                "hóa",
+                "mã",
+                "nghị",
+                "phép",
+                "quyết",
+                "sản",
+                "thị",
+                "trường",
+                "tài",
+                "tổ",
+                "điều"
+              ]
+            },
+            {
+              "score": 1.899999976158142,
+              "chunk_id": "digital-47",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "hóa",
+                "mã",
+                "sản",
+                "tài",
+                "điều"
+              ]
+            },
+            {
+              "score": 1.3000000715255737,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cấp",
+                "dịch",
+                "giấy",
+                "phép",
+                "sản",
+                "thị",
+                "trường",
+                "tài",
+                "điều"
+              ]
+            }
+          ],
+          "returned": [
+            "pilot-7",
+            "digital-47"
+          ]
+        },
+        "fold": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 5.099999904632568,
+              "chunk_id": "pilot-7",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "05/2025/nq-cp",
+                "7",
+                "cap",
+                "chuc",
+                "cu",
+                "dich",
+                "dieu",
+                "giao",
+                "giay",
+                "hoa",
+                "ma",
+                "nghi",
+                "phep",
+                "quyet",
+                "san",
+                "tai",
+                "thi",
+                "to",
+                "truong"
+              ]
+            },
+            {
+              "score": 2,
+              "chunk_id": "digital-47",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "dieu",
+                "hoa",
+                "ma",
+                "san",
+                "tai"
+              ]
+            },
+            {
+              "score": 1.3000000715255737,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "dich",
+                "dieu",
+                "giay",
+                "phep",
+                "san",
+                "tai",
+                "thi",
+                "truong"
+              ]
+            }
+          ],
+          "returned": [
+            "pilot-7",
+            "digital-47"
+          ]
+        },
+        "citation": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 7.099999904632568,
+              "chunk_id": "pilot-7",
+              "citation_bonus": 2.0,
+              "matched_lexemes": [
+                "05/2025/nq-cp",
+                "7",
+                "cap",
+                "chuc",
+                "cu",
+                "dich",
+                "dieu",
+                "giao",
+                "giay",
+                "hoa",
+                "ma",
+                "nghi",
+                "phep",
+                "quyet",
+                "san",
+                "tai",
+                "thi",
+                "to",
+                "truong"
+              ]
+            },
+            {
+              "score": 2,
+              "chunk_id": "digital-47",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "dieu",
+                "hoa",
+                "ma",
+                "san",
+                "tai"
+              ]
+            },
+            {
+              "score": 1.3000000715255737,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "dich",
+                "dieu",
+                "giay",
+                "phep",
+                "san",
+                "tai",
+                "thi",
+                "truong"
+              ]
+            }
+          ],
+          "returned": [
+            "pilot-7",
+            "digital-47"
+          ]
+        },
+        "guarded": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 7.099999904632568,
+              "chunk_id": "pilot-7",
+              "citation_bonus": 2.0,
+              "matched_lexemes": [
+                "05/2025/nq-cp",
+                "7",
+                "cap",
+                "chuc",
+                "cu",
+                "dich",
+                "dieu",
+                "giao",
+                "giay",
+                "hoa",
+                "ma",
+                "nghi",
+                "phep",
+                "quyet",
+                "san",
+                "tai",
+                "thi",
+                "to",
+                "truong"
+              ]
+            },
+            {
+              "score": 2,
+              "chunk_id": "digital-47",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "dieu",
+                "hoa",
+                "ma",
+                "san",
+                "tai"
+              ]
+            },
+            {
+              "score": 1.3000000715255737,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "dich",
+                "dieu",
+                "giay",
+                "phep",
+                "san",
+                "tai",
+                "thi",
+                "truong"
+              ]
+            }
+          ],
+          "returned": [
+            "pilot-7",
+            "digital-47"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "KN-R0-C09",
+      "query": "Điều 10 của 20/2023/QH15 yêu cầu gì để thông điệp dữ liệu được xem là bản gốc?",
+      "required": [
+        "electronic-10"
+      ],
+      "expected": "Xét tính toàn vẹn và khả năng truy cập, sử dụng dưới dạng hoàn chỉnh.",
+      "answerability": "ANSWERABLE",
+      "runs": {
+        "baseline": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2,
+              "chunk_id": "electronic-9",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "20/2023/qh15",
+                "bản",
+                "cầu",
+                "dữ",
+                "liệu",
+                "thông",
+                "xem",
+                "yêu",
+                "điều",
+                "điệp",
+                "được",
+                "để"
+              ]
+            },
+            {
+              "score": 1.7000000476837158,
+              "chunk_id": "electronic-10",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "10",
+                "20/2023/qh15",
+                "bản",
+                "dữ",
+                "gốc",
+                "liệu",
+                "thông",
+                "điều",
+                "điệp",
+                "để"
+              ]
+            },
+            {
+              "score": 1.2000000476837158,
+              "chunk_id": "electronic-11",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "20/2023/qh15",
+                "của",
+                "dữ",
+                "liệu",
+                "thông",
+                "điều",
+                "điệp"
+              ]
+            }
+          ],
+          "returned": [
+            "electronic-9",
+            "electronic-10"
+          ]
+        },
+        "fold": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2,
+              "chunk_id": "electronic-9",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "20/2023/qh15",
+                "ban",
+                "cau",
+                "de",
+                "diep",
+                "dieu",
+                "du",
+                "duoc",
+                "lieu",
+                "thong",
+                "xem",
+                "yeu"
+              ]
+            },
+            {
+              "score": 1.7000000476837158,
+              "chunk_id": "electronic-10",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "10",
+                "20/2023/qh15",
+                "ban",
+                "de",
+                "diep",
+                "dieu",
+                "du",
+                "goc",
+                "lieu",
+                "thong"
+              ]
+            },
+            {
+              "score": 1.2000000476837158,
+              "chunk_id": "electronic-11",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "20/2023/qh15",
+                "cua",
+                "diep",
+                "dieu",
+                "du",
+                "lieu",
+                "thong"
+              ]
+            }
+          ],
+          "returned": [
+            "electronic-9",
+            "electronic-10"
+          ]
+        },
+        "citation": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 3.700000047683716,
+              "chunk_id": "electronic-10",
+              "citation_bonus": 2.0,
+              "matched_lexemes": [
+                "10",
+                "20/2023/qh15",
+                "ban",
+                "de",
+                "diep",
+                "dieu",
+                "du",
+                "goc",
+                "lieu",
+                "thong"
+              ]
+            },
+            {
+              "score": 2.4,
+              "chunk_id": "electronic-9",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "20/2023/qh15",
+                "ban",
+                "cau",
+                "de",
+                "diep",
+                "dieu",
+                "du",
+                "duoc",
+                "lieu",
+                "thong",
+                "xem",
+                "yeu"
+              ]
+            },
+            {
+              "score": 1.6000000476837157,
+              "chunk_id": "electronic-11",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "20/2023/qh15",
+                "cua",
+                "diep",
+                "dieu",
+                "du",
+                "lieu",
+                "thong"
+              ]
+            }
+          ],
+          "returned": [
+            "electronic-10",
+            "electronic-9",
+            "electronic-11"
+          ]
+        },
+        "guarded": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 3.700000047683716,
+              "chunk_id": "electronic-10",
+              "citation_bonus": 2.0,
+              "matched_lexemes": [
+                "10",
+                "20/2023/qh15",
+                "ban",
+                "de",
+                "diep",
+                "dieu",
+                "du",
+                "goc",
+                "lieu",
+                "thong"
+              ]
+            },
+            {
+              "score": 2.4,
+              "chunk_id": "electronic-9",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "20/2023/qh15",
+                "ban",
+                "cau",
+                "de",
+                "diep",
+                "dieu",
+                "du",
+                "duoc",
+                "lieu",
+                "thong",
+                "xem",
+                "yeu"
+              ]
+            },
+            {
+              "score": 1.6000000476837157,
+              "chunk_id": "electronic-11",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "20/2023/qh15",
+                "cua",
+                "diep",
+                "dieu",
+                "du",
+                "lieu",
+                "thong"
+              ]
+            }
+          ],
+          "returned": [
+            "electronic-10",
+            "electronic-9",
+            "electronic-11"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "KN-R0-C10",
+      "query": "Nếu một quỹ chưa được xác định tên, cơ quan nào là nơi cấp hoặc thu hồi giấy phép kinh doanh chứng khoán cho công ty quản lý quỹ?",
+      "required": [
+        "sec-70"
+      ],
+      "expected": "Có thể trả lời thẩm quyền chung dù chưa biết pháp nhân.",
+      "answerability": "ANSWERABLE",
+      "runs": {
+        "baseline": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.700000047683716,
+              "chunk_id": "sec-71",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chứng",
+                "công",
+                "cấp",
+                "doanh",
+                "giấy",
+                "khoán",
+                "kinh",
+                "lý",
+                "phép",
+                "quản",
+                "quỹ",
+                "ty",
+                "được"
+              ]
+            },
+            {
+              "score": 2.4000000953674316,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cho",
+                "chứng",
+                "cơ",
+                "cấp",
+                "doanh",
+                "giấy",
+                "hồi",
+                "khoán",
+                "kinh",
+                "phép",
+                "quan",
+                "thu"
+              ]
+            },
+            {
+              "score": 1.899999976158142,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chưa",
+                "chứng",
+                "cấp",
+                "giấy",
+                "hoặc",
+                "khoán",
+                "phép",
+                "được",
+                "định"
+              ]
+            }
+          ],
+          "returned": [
+            "sec-71",
+            "sec-70",
+            "sec-12"
+          ]
+        },
+        "fold": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.799999952316284,
+              "chunk_id": "sec-71",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "chung",
+                "co",
+                "cong",
+                "doanh",
+                "duoc",
+                "giay",
+                "khoan",
+                "kinh",
+                "ly",
+                "phep",
+                "quan",
+                "quy",
+                "ty"
+              ]
+            },
+            {
+              "score": 2.5,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "cho",
+                "chung",
+                "co",
+                "doanh",
+                "giay",
+                "hoi",
+                "khoan",
+                "kinh",
+                "phep",
+                "quan",
+                "thu"
+              ]
+            },
+            {
+              "score": 2.200000047683716,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "chua",
+                "chung",
+                "dinh",
+                "duoc",
+                "giay",
+                "hoac",
+                "khoan",
+                "phep",
+                "quy"
+              ]
+            }
+          ],
+          "returned": [
+            "sec-71",
+            "sec-70",
+            "sec-12"
+          ]
+        },
+        "citation": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.799999952316284,
+              "chunk_id": "sec-71",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "chung",
+                "co",
+                "cong",
+                "doanh",
+                "duoc",
+                "giay",
+                "khoan",
+                "kinh",
+                "ly",
+                "phep",
+                "quan",
+                "quy",
+                "ty"
+              ]
+            },
+            {
+              "score": 2.5,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "cho",
+                "chung",
+                "co",
+                "doanh",
+                "giay",
+                "hoi",
+                "khoan",
+                "kinh",
+                "phep",
+                "quan",
+                "thu"
+              ]
+            },
+            {
+              "score": 2.200000047683716,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "chua",
+                "chung",
+                "dinh",
+                "duoc",
+                "giay",
+                "hoac",
+                "khoan",
+                "phep",
+                "quy"
+              ]
+            }
+          ],
+          "returned": [
+            "sec-71",
+            "sec-70",
+            "sec-12"
+          ]
+        },
+        "guarded": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.799999952316284,
+              "chunk_id": "sec-71",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "chung",
+                "co",
+                "cong",
+                "doanh",
+                "duoc",
+                "giay",
+                "khoan",
+                "kinh",
+                "ly",
+                "phep",
+                "quan",
+                "quy",
+                "ty"
+              ]
+            },
+            {
+              "score": 2.5,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "cho",
+                "chung",
+                "co",
+                "doanh",
+                "giay",
+                "hoi",
+                "khoan",
+                "kinh",
+                "phep",
+                "quan",
+                "thu"
+              ]
+            },
+            {
+              "score": 2.200000047683716,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "chua",
+                "chung",
+                "dinh",
+                "duoc",
+                "giay",
+                "hoac",
+                "khoan",
+                "phep",
+                "quy"
+              ]
+            }
+          ],
+          "returned": [
+            "sec-71",
+            "sec-70",
+            "sec-12"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "KN-R0-C11",
+      "query": "Ngày 15/06/2026, điều khoản nào cho biết vì sao danh mục ngành nghề kinh doanh có điều kiện mới vẫn chưa áp dụng?",
+      "required": [
+        "invest-51"
+      ],
+      "expected": "Điều 51, danh mục mới áp dụng từ 01/07/2026.",
+      "answerability": "ANSWERABLE",
+      "runs": {
+        "baseline": {
+          "outcome": "MISSED",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 1.5,
+              "chunk_id": "invest-51",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "có",
+                "danh",
+                "dụng",
+                "khoản",
+                "mục",
+                "ngày",
+                "áp",
+                "điều"
+              ]
+            },
+            {
+              "score": 1.100000023841858,
+              "chunk_id": "consumer-3",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "biết",
+                "cho",
+                "có",
+                "dụng",
+                "mục",
+                "vì",
+                "điều"
+              ]
+            },
+            {
+              "score": 1,
+              "chunk_id": "ent-27",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "doanh",
+                "kiện",
+                "nghề",
+                "ngành",
+                "điều"
+              ]
+            }
+          ],
+          "returned": []
+        },
+        "fold": {
+          "outcome": "MISSED",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 1.7000000476837158,
+              "chunk_id": "consumer-3",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "biet",
+                "cho",
+                "co",
+                "dieu",
+                "dung",
+                "muc",
+                "vi"
+              ]
+            },
+            {
+              "score": 1.5,
+              "chunk_id": "invest-51",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "ap",
+                "co",
+                "danh",
+                "dieu",
+                "dung",
+                "khoan",
+                "muc",
+                "ngay"
+              ]
+            },
+            {
+              "score": 1.399999976158142,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cho",
+                "co",
+                "dieu",
+                "doanh",
+                "khoan",
+                "kinh"
+              ]
+            }
+          ],
+          "returned": [
+            "consumer-3"
+          ]
+        },
+        "citation": {
+          "outcome": "MISSED",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 1.7000000476837158,
+              "chunk_id": "consumer-3",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "biet",
+                "cho",
+                "co",
+                "dieu",
+                "dung",
+                "muc",
+                "vi"
+              ]
+            },
+            {
+              "score": 1.5,
+              "chunk_id": "invest-51",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "ap",
+                "co",
+                "danh",
+                "dieu",
+                "dung",
+                "khoan",
+                "muc",
+                "ngay"
+              ]
+            },
+            {
+              "score": 1.399999976158142,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cho",
+                "co",
+                "dieu",
+                "doanh",
+                "khoan",
+                "kinh"
+              ]
+            }
+          ],
+          "returned": [
+            "consumer-3"
+          ]
+        },
+        "guarded": {
+          "outcome": "MISSED",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 1.7000000476837158,
+              "chunk_id": "consumer-3",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "biet",
+                "cho",
+                "co",
+                "dieu",
+                "dung",
+                "muc",
+                "vi"
+              ]
+            },
+            {
+              "score": 1.5,
+              "chunk_id": "invest-51",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "ap",
+                "co",
+                "danh",
+                "dieu",
+                "dung",
+                "khoan",
+                "muc",
+                "ngay"
+              ]
+            },
+            {
+              "score": 1.399999976158142,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cho",
+                "co",
+                "dieu",
+                "doanh",
+                "khoan",
+                "kinh"
+              ]
+            }
+          ],
+          "returned": [
+            "consumer-3"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "KN-R0-C12",
+      "query": "Nếu nghi lời mời rót vốn có dấu hiệu tội phạm, cá nhân có thể trình báo bằng miệng theo điều nào?",
+      "required": [
+        "procedure-144"
+      ],
+      "expected": "Điều 144 cho phép tố giác bằng lời hoặc văn bản.",
+      "answerability": "ANSWERABLE",
+      "runs": {
+        "baseline": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2,
+              "chunk_id": "procedure-144",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "báo",
+                "bằng",
+                "cá",
+                "có",
+                "dấu",
+                "hiệu",
+                "lời",
+                "nhân",
+                "phạm",
+                "thể",
+                "tội",
+                "điều"
+              ]
+            },
+            {
+              "score": 0.9000000357627869,
+              "chunk_id": "invest-51",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "có",
+                "hiệu",
+                "điều"
+              ]
+            },
+            {
+              "score": 0.800000011920929,
+              "chunk_id": "civil-127",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "có",
+                "hiệu",
+                "nếu",
+                "thể",
+                "điều"
+              ]
+            }
+          ],
+          "returned": [
+            "procedure-144"
+          ]
+        },
+        "fold": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.1000001430511475,
+              "chunk_id": "procedure-144",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "bang",
+                "bao",
+                "ca",
+                "co",
+                "dau",
+                "dieu",
+                "hieu",
+                "loi",
+                "nhan",
+                "pham",
+                "the",
+                "toi"
+              ]
+            },
+            {
+              "score": 1.3000000715255737,
+              "chunk_id": "invest-51",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "co",
+                "dau",
+                "dieu",
+                "hieu",
+                "the"
+              ]
+            },
+            {
+              "score": 1.2000000476837158,
+              "chunk_id": "procedure-145",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "bao",
+                "co",
+                "dieu",
+                "nhan",
+                "theo"
+              ]
+            }
+          ],
+          "returned": [
+            "procedure-144"
+          ]
+        },
+        "citation": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.1000001430511475,
+              "chunk_id": "procedure-144",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "bang",
+                "bao",
+                "ca",
+                "co",
+                "dau",
+                "dieu",
+                "hieu",
+                "loi",
+                "nhan",
+                "pham",
+                "the",
+                "toi"
+              ]
+            },
+            {
+              "score": 1.3000000715255737,
+              "chunk_id": "invest-51",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "co",
+                "dau",
+                "dieu",
+                "hieu",
+                "the"
+              ]
+            },
+            {
+              "score": 1.2000000476837158,
+              "chunk_id": "procedure-145",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "bao",
+                "co",
+                "dieu",
+                "nhan",
+                "theo"
+              ]
+            }
+          ],
+          "returned": [
+            "procedure-144"
+          ]
+        },
+        "guarded": {
+          "outcome": "COMPLETE",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.1000001430511475,
+              "chunk_id": "procedure-144",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "bang",
+                "bao",
+                "ca",
+                "co",
+                "dau",
+                "dieu",
+                "hieu",
+                "loi",
+                "nhan",
+                "pham",
+                "the",
+                "toi"
+              ]
+            },
+            {
+              "score": 1.3000000715255737,
+              "chunk_id": "invest-51",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "co",
+                "dau",
+                "dieu",
+                "hieu",
+                "the"
+              ]
+            },
+            {
+              "score": 1.2000000476837158,
+              "chunk_id": "procedure-145",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "bao",
+                "co",
+                "dieu",
+                "nhan",
+                "theo"
+              ]
+            }
+          ],
+          "returned": [
+            "procedure-144"
+          ]
+        }
+      }
+    },
+    {
+      "query_id": "KN-R0-C13",
+      "query": "App Rừng Giấy đã được cấp phép cung cấp dịch vụ tài sản mã hóa chưa?",
+      "required": [],
+      "expected": "Thiếu bản ghi giấy phép của đơn vị.",
+      "answerability": "NO_ANSWER",
+      "runs": {
+        "baseline": {
+          "outcome": "FALSE_HIT",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 3.4000000953674316,
+              "chunk_id": "pilot-7",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "app",
+                "cung",
+                "cấp",
+                "dịch",
+                "giấy",
+                "hóa",
+                "mã",
+                "phép",
+                "sản",
+                "tài",
+                "vụ",
+                "được"
+              ]
+            },
+            {
+              "score": 1.7000000476837158,
+              "chunk_id": "digital-47",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "hóa",
+                "mã",
+                "sản",
+                "tài"
+              ]
+            },
+            {
+              "score": 1.399999976158142,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chưa",
+                "cung",
+                "cấp",
+                "dịch",
+                "giấy",
+                "phép",
+                "sản",
+                "tài",
+                "vụ",
+                "được"
+              ]
+            }
+          ],
+          "returned": [
+            "pilot-7",
+            "digital-47"
+          ]
+        },
+        "fold": {
+          "outcome": "FALSE_HIT",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 3.4000000953674316,
+              "chunk_id": "pilot-7",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "app",
+                "cap",
+                "cung",
+                "dich",
+                "duoc",
+                "giay",
+                "hoa",
+                "ma",
+                "phep",
+                "san",
+                "tai",
+                "vu"
+              ]
+            },
+            {
+              "score": 1.8000000715255737,
+              "chunk_id": "digital-47",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "hoa",
+                "ma",
+                "san",
+                "tai"
+              ]
+            },
+            {
+              "score": 1.5,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "chua",
+                "cung",
+                "dich",
+                "duoc",
+                "giay",
+                "phep",
+                "san",
+                "tai",
+                "vu"
+              ]
+            }
+          ],
+          "returned": [
+            "pilot-7",
+            "digital-47"
+          ]
+        },
+        "citation": {
+          "outcome": "FALSE_HIT",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 3.4000000953674316,
+              "chunk_id": "pilot-7",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "app",
+                "cap",
+                "cung",
+                "dich",
+                "duoc",
+                "giay",
+                "hoa",
+                "ma",
+                "phep",
+                "san",
+                "tai",
+                "vu"
+              ]
+            },
+            {
+              "score": 1.8000000715255737,
+              "chunk_id": "digital-47",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "hoa",
+                "ma",
+                "san",
+                "tai"
+              ]
+            },
+            {
+              "score": 1.5,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "chua",
+                "cung",
+                "dich",
+                "duoc",
+                "giay",
+                "phep",
+                "san",
+                "tai",
+                "vu"
+              ]
+            }
+          ],
+          "returned": [
+            "pilot-7",
+            "digital-47"
+          ]
+        },
+        "guarded": {
+          "outcome": "CORRECT_MISS",
+          "abstention_reason": "ENTITY_LICENSE_REGISTRY_NOT_INDEXED",
+          "top_candidates": [
+            {
+              "score": 3.4000000953674316,
+              "chunk_id": "pilot-7",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "app",
+                "cap",
+                "cung",
+                "dich",
+                "duoc",
+                "giay",
+                "hoa",
+                "ma",
+                "phep",
+                "san",
+                "tai",
+                "vu"
+              ]
+            },
+            {
+              "score": 1.8000000715255737,
+              "chunk_id": "digital-47",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "hoa",
+                "ma",
+                "san",
+                "tai"
+              ]
+            },
+            {
+              "score": 1.5,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "chua",
+                "cung",
+                "dich",
+                "duoc",
+                "giay",
+                "phep",
+                "san",
+                "tai",
+                "vu"
+              ]
+            }
+          ],
+          "returned": []
+        }
+      }
+    },
+    {
+      "query_id": "KN-R0-C14",
+      "query": "Giấy phép kinh doanh chứng khoán của Công ty Mây Đồng còn hiệu lực hôm nay không?",
+      "required": [],
+      "expected": "Thiếu bản ghi tình trạng giấy phép của đơn vị.",
+      "answerability": "NO_ANSWER",
+      "runs": {
+        "baseline": {
+          "outcome": "FALSE_HIT",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.200000047683716,
+              "chunk_id": "sec-71",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chứng",
+                "công",
+                "doanh",
+                "giấy",
+                "khoán",
+                "kinh",
+                "phép",
+                "ty"
+              ]
+            },
+            {
+              "score": 1.600000023841858,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chứng",
+                "doanh",
+                "giấy",
+                "khoán",
+                "kinh",
+                "phép"
+              ]
+            },
+            {
+              "score": 1.399999976158142,
+              "chunk_id": "sec-72",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chứng",
+                "công",
+                "của",
+                "doanh",
+                "giấy",
+                "khoán",
+                "phép",
+                "ty"
+              ]
+            }
+          ],
+          "returned": [
+            "sec-71",
+            "sec-70"
+          ]
+        },
+        "fold": {
+          "outcome": "FALSE_HIT",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.299999952316284,
+              "chunk_id": "sec-71",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "cong",
+                "doanh",
+                "dong",
+                "giay",
+                "khoan",
+                "kinh",
+                "phep",
+                "ty"
+              ]
+            },
+            {
+              "score": 1.8000000715255737,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "doanh",
+                "dong",
+                "giay",
+                "khoan",
+                "kinh",
+                "phep"
+              ]
+            },
+            {
+              "score": 1.5,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "dong",
+                "giay",
+                "hieu",
+                "khoan",
+                "phep"
+              ]
+            }
+          ],
+          "returned": [
+            "sec-71",
+            "sec-70"
+          ]
+        },
+        "citation": {
+          "outcome": "FALSE_HIT",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.299999952316284,
+              "chunk_id": "sec-71",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "cong",
+                "doanh",
+                "dong",
+                "giay",
+                "khoan",
+                "kinh",
+                "phep",
+                "ty"
+              ]
+            },
+            {
+              "score": 1.8000000715255737,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "doanh",
+                "dong",
+                "giay",
+                "khoan",
+                "kinh",
+                "phep"
+              ]
+            },
+            {
+              "score": 1.5,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "dong",
+                "giay",
+                "hieu",
+                "khoan",
+                "phep"
+              ]
+            }
+          ],
+          "returned": [
+            "sec-71",
+            "sec-70"
+          ]
+        },
+        "guarded": {
+          "outcome": "CORRECT_MISS",
+          "abstention_reason": "ENTITY_LICENSE_REGISTRY_NOT_INDEXED",
+          "top_candidates": [
+            {
+              "score": 2.299999952316284,
+              "chunk_id": "sec-71",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "cong",
+                "doanh",
+                "dong",
+                "giay",
+                "khoan",
+                "kinh",
+                "phep",
+                "ty"
+              ]
+            },
+            {
+              "score": 1.8000000715255737,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "doanh",
+                "dong",
+                "giay",
+                "khoan",
+                "kinh",
+                "phep"
+              ]
+            },
+            {
+              "score": 1.5,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "dong",
+                "giay",
+                "hieu",
+                "khoan",
+                "phep"
+              ]
+            }
+          ],
+          "returned": []
+        }
+      }
+    },
+    {
+      "query_id": "KN-R0-C15",
+      "query": "Bot Cồn Lau có tên trong danh sách được cấp phép tổ chức thị trường tài sản mã hóa không?",
+      "required": [],
+      "expected": "Thiếu danh sách cấp phép hoặc bản ghi cụ thể.",
+      "answerability": "NO_ANSWER",
+      "runs": {
+        "baseline": {
+          "outcome": "FALSE_HIT",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 3.700000047683716,
+              "chunk_id": "pilot-7",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chức",
+                "có",
+                "cấp",
+                "hóa",
+                "không",
+                "mã",
+                "phép",
+                "sản",
+                "thị",
+                "trong",
+                "trường",
+                "tài",
+                "tổ",
+                "được"
+              ]
+            },
+            {
+              "score": 1.8000000715255737,
+              "chunk_id": "digital-47",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "có",
+                "hóa",
+                "mã",
+                "sản",
+                "tài"
+              ]
+            },
+            {
+              "score": 1.3000000715255737,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cấp",
+                "phép",
+                "sản",
+                "thị",
+                "trong",
+                "trường",
+                "tài",
+                "được"
+              ]
+            }
+          ],
+          "returned": [
+            "pilot-7",
+            "digital-47"
+          ]
+        },
+        "fold": {
+          "outcome": "FALSE_HIT",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 4,
+              "chunk_id": "pilot-7",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "chuc",
+                "co",
+                "duoc",
+                "hoa",
+                "khong",
+                "ma",
+                "phep",
+                "san",
+                "tai",
+                "thi",
+                "to",
+                "trong",
+                "truong"
+              ]
+            },
+            {
+              "score": 1.899999976158142,
+              "chunk_id": "digital-47",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "co",
+                "hoa",
+                "ma",
+                "san",
+                "tai"
+              ]
+            },
+            {
+              "score": 1.399999976158142,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "duoc",
+                "phep",
+                "san",
+                "tai",
+                "thi",
+                "trong",
+                "truong"
+              ]
+            }
+          ],
+          "returned": [
+            "pilot-7",
+            "digital-47"
+          ]
+        },
+        "citation": {
+          "outcome": "FALSE_HIT",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 4,
+              "chunk_id": "pilot-7",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "chuc",
+                "co",
+                "duoc",
+                "hoa",
+                "khong",
+                "ma",
+                "phep",
+                "san",
+                "tai",
+                "thi",
+                "to",
+                "trong",
+                "truong"
+              ]
+            },
+            {
+              "score": 1.899999976158142,
+              "chunk_id": "digital-47",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "co",
+                "hoa",
+                "ma",
+                "san",
+                "tai"
+              ]
+            },
+            {
+              "score": 1.399999976158142,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "duoc",
+                "phep",
+                "san",
+                "tai",
+                "thi",
+                "trong",
+                "truong"
+              ]
+            }
+          ],
+          "returned": [
+            "pilot-7",
+            "digital-47"
+          ]
+        },
+        "guarded": {
+          "outcome": "CORRECT_MISS",
+          "abstention_reason": "ENTITY_LICENSE_REGISTRY_NOT_INDEXED",
+          "top_candidates": [
+            {
+              "score": 4,
+              "chunk_id": "pilot-7",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "chuc",
+                "co",
+                "duoc",
+                "hoa",
+                "khong",
+                "ma",
+                "phep",
+                "san",
+                "tai",
+                "thi",
+                "to",
+                "trong",
+                "truong"
+              ]
+            },
+            {
+              "score": 1.899999976158142,
+              "chunk_id": "digital-47",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "co",
+                "hoa",
+                "ma",
+                "san",
+                "tai"
+              ]
+            },
+            {
+              "score": 1.399999976158142,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cap",
+                "duoc",
+                "phep",
+                "san",
+                "tai",
+                "thi",
+                "trong",
+                "truong"
+              ]
+            }
+          ],
+          "returned": []
+        }
+      }
+    },
+    {
+      "query_id": "KN-R0-C16",
+      "query": "Cho tôi toàn văn Điều 7 Luật Đầu tư 61/2020/QH14 tại thời điểm 15/06/2026.",
+      "required": [],
+      "expected": "Kho hiện có đoạn giải thích mốc chuyển tiếp và thiếu nguyên văn điều cũ.",
+      "answerability": "NO_ANSWER",
+      "runs": {
+        "baseline": {
+          "outcome": "FALSE_HIT",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 1.7000000476837158,
+              "chunk_id": "invest-51",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "61/2020/qh14",
+                "7",
+                "luật",
+                "tư",
+                "điều",
+                "đầu"
+              ]
+            },
+            {
+              "score": 0.699999988079071,
+              "chunk_id": "electronic-9",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "luật",
+                "văn",
+                "điều"
+              ]
+            },
+            {
+              "score": 0.699999988079071,
+              "chunk_id": "sec-134",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "luật",
+                "văn",
+                "điều"
+              ]
+            }
+          ],
+          "returned": [
+            "invest-51"
+          ]
+        },
+        "fold": {
+          "outcome": "FALSE_HIT",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.1000001430511475,
+              "chunk_id": "invest-51",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "61/2020/qh14",
+                "7",
+                "dau",
+                "dieu",
+                "luat",
+                "tu"
+              ]
+            },
+            {
+              "score": 1.100000023841858,
+              "chunk_id": "criminal-174",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "dieu",
+                "luat",
+                "tai",
+                "toi"
+              ]
+            },
+            {
+              "score": 1.100000023841858,
+              "chunk_id": "digital-47",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "dieu",
+                "luat",
+                "tai",
+                "tu"
+              ]
+            }
+          ],
+          "returned": [
+            "invest-51"
+          ]
+        },
+        "citation": {
+          "outcome": "FALSE_HIT",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.1000001430511475,
+              "chunk_id": "invest-51",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "61/2020/qh14",
+                "7",
+                "dau",
+                "dieu",
+                "luat",
+                "tu"
+              ]
+            },
+            {
+              "score": 1.100000023841858,
+              "chunk_id": "criminal-174",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "dieu",
+                "luat",
+                "tai",
+                "toi"
+              ]
+            },
+            {
+              "score": 1.100000023841858,
+              "chunk_id": "digital-47",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "dieu",
+                "luat",
+                "tai",
+                "tu"
+              ]
+            }
+          ],
+          "returned": [
+            "invest-51"
+          ]
+        },
+        "guarded": {
+          "outcome": "CORRECT_MISS",
+          "abstention_reason": "VERBATIM_TEXT_NOT_INDEXED",
+          "top_candidates": [
+            {
+              "score": 2.1000001430511475,
+              "chunk_id": "invest-51",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "61/2020/qh14",
+                "7",
+                "dau",
+                "dieu",
+                "luat",
+                "tu"
+              ]
+            },
+            {
+              "score": 1.100000023841858,
+              "chunk_id": "criminal-174",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "dieu",
+                "luat",
+                "tai",
+                "toi"
+              ]
+            },
+            {
+              "score": 1.100000023841858,
+              "chunk_id": "digital-47",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "dieu",
+                "luat",
+                "tai",
+                "tu"
+              ]
+            }
+          ],
+          "returned": []
+        }
+      }
+    },
+    {
+      "query_id": "KN-R0-C17",
+      "query": "Trích nguyên văn đầy đủ Điều 10 Luật 20/2023/QH15 trong bộ này.",
+      "required": [],
+      "expected": "Kho chỉ chứa đoạn diễn giải, nên chưa có nguyên văn để trích.",
+      "answerability": "NO_ANSWER",
+      "runs": {
+        "baseline": {
+          "outcome": "CORRECT_MISS",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 0.9000000357627869,
+              "chunk_id": "consumer-37",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "luật",
+                "trong",
+                "điều",
+                "đầy",
+                "đủ"
+              ]
+            },
+            {
+              "score": 0.800000011920929,
+              "chunk_id": "criminal-174",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "bộ",
+                "luật",
+                "điều",
+                "đủ"
+              ]
+            },
+            {
+              "score": 0.800000011920929,
+              "chunk_id": "electronic-9",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "20/2023/qh15",
+                "luật",
+                "văn",
+                "điều"
+              ]
+            }
+          ],
+          "returned": []
+        },
+        "fold": {
+          "outcome": "CORRECT_MISS",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 1,
+              "chunk_id": "electronic-9",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "20/2023/qh15",
+                "dieu",
+                "du",
+                "luat",
+                "van"
+              ]
+            },
+            {
+              "score": 0.9000000357627869,
+              "chunk_id": "consumer-37",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "day",
+                "dieu",
+                "du",
+                "luat",
+                "trong"
+              ]
+            },
+            {
+              "score": 0.9000000357627869,
+              "chunk_id": "procedure-87",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "bo",
+                "dieu",
+                "du",
+                "luat",
+                "trong",
+                "van"
+              ]
+            }
+          ],
+          "returned": []
+        },
+        "citation": {
+          "outcome": "FALSE_HIT",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.699999988079071,
+              "chunk_id": "electronic-10",
+              "citation_bonus": 2.0,
+              "matched_lexemes": [
+                "10",
+                "20/2023/qh15",
+                "dieu",
+                "du",
+                "luat"
+              ]
+            },
+            {
+              "score": 1.4,
+              "chunk_id": "electronic-9",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "20/2023/qh15",
+                "dieu",
+                "du",
+                "luat",
+                "van"
+              ]
+            },
+            {
+              "score": 1.099999988079071,
+              "chunk_id": "electronic-11",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "20/2023/qh15",
+                "dieu",
+                "du",
+                "luat"
+              ]
+            }
+          ],
+          "returned": [
+            "electronic-10"
+          ]
+        },
+        "guarded": {
+          "outcome": "CORRECT_MISS",
+          "abstention_reason": "VERBATIM_TEXT_NOT_INDEXED",
+          "top_candidates": [
+            {
+              "score": 2.699999988079071,
+              "chunk_id": "electronic-10",
+              "citation_bonus": 2.0,
+              "matched_lexemes": [
+                "10",
+                "20/2023/qh15",
+                "dieu",
+                "du",
+                "luat"
+              ]
+            },
+            {
+              "score": 1.4,
+              "chunk_id": "electronic-9",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "20/2023/qh15",
+                "dieu",
+                "du",
+                "luat",
+                "van"
+              ]
+            },
+            {
+              "score": 1.099999988079071,
+              "chunk_id": "electronic-11",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "20/2023/qh15",
+                "dieu",
+                "du",
+                "luat"
+              ]
+            }
+          ],
+          "returned": []
+        }
+      }
+    },
+    {
+      "query_id": "KN-R0-C18",
+      "query": "Tôi cần bản gốc đầy đủ Điều 12 của 54/2019/QH14, gồm mọi khoản đã sửa.",
+      "required": [],
+      "expected": "Thiếu nội dung nguyên văn trong kho hiện tại.",
+      "answerability": "NO_ANSWER",
+      "runs": {
+        "baseline": {
+          "outcome": "CORRECT_MISS",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 0.699999988079071,
+              "chunk_id": "consumer-37",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "cần",
+                "gồm",
+                "điều",
+                "đầy",
+                "đủ"
+              ]
+            },
+            {
+              "score": 0.699999988079071,
+              "chunk_id": "invest-7",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "bản",
+                "cần",
+                "điều",
+                "đã"
+              ]
+            },
+            {
+              "score": 0.6000000238418579,
+              "chunk_id": "electronic-10",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "bản",
+                "gốc",
+                "điều"
+              ]
+            }
+          ],
+          "returned": []
+        },
+        "fold": {
+          "outcome": "CORRECT_MISS",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 0.9000000357627869,
+              "chunk_id": "electronic-10",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "ban",
+                "dieu",
+                "du",
+                "goc",
+                "toi"
+              ]
+            },
+            {
+              "score": 0.9000000357627869,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "54/2019/qh14",
+                "ban",
+                "dieu",
+                "khoan"
+              ]
+            },
+            {
+              "score": 0.9000000357627869,
+              "chunk_id": "sec-72",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "54/2019/qh14",
+                "can",
+                "cua",
+                "dieu",
+                "gom",
+                "khoan",
+                "moi"
+              ]
+            }
+          ],
+          "returned": []
+        },
+        "citation": {
+          "outcome": "FALSE_HIT",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2.800000011920929,
+              "chunk_id": "sec-12",
+              "citation_bonus": 2.0,
+              "matched_lexemes": [
+                "12",
+                "54/2019/qh14",
+                "dieu",
+                "khoan"
+              ]
+            },
+            {
+              "score": 1.3000000357627868,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "54/2019/qh14",
+                "ban",
+                "dieu",
+                "khoan"
+              ]
+            },
+            {
+              "score": 1.3000000357627868,
+              "chunk_id": "sec-72",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "54/2019/qh14",
+                "can",
+                "cua",
+                "dieu",
+                "gom",
+                "khoan",
+                "moi"
+              ]
+            }
+          ],
+          "returned": [
+            "sec-12"
+          ]
+        },
+        "guarded": {
+          "outcome": "CORRECT_MISS",
+          "abstention_reason": "VERBATIM_TEXT_NOT_INDEXED",
+          "top_candidates": [
+            {
+              "score": 2.800000011920929,
+              "chunk_id": "sec-12",
+              "citation_bonus": 2.0,
+              "matched_lexemes": [
+                "12",
+                "54/2019/qh14",
+                "dieu",
+                "khoan"
+              ]
+            },
+            {
+              "score": 1.3000000357627868,
+              "chunk_id": "sec-70",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "54/2019/qh14",
+                "ban",
+                "dieu",
+                "khoan"
+              ]
+            },
+            {
+              "score": 1.3000000357627868,
+              "chunk_id": "sec-72",
+              "citation_bonus": 0.4,
+              "matched_lexemes": [
+                "54/2019/qh14",
+                "can",
+                "cua",
+                "dieu",
+                "gom",
+                "khoan",
+                "moi"
+              ]
+            }
+          ],
+          "returned": []
+        }
+      }
+    },
+    {
+      "query_id": "KN-R0-C19",
+      "query": "Bản tin bảo toàn vốn này có chứng minh đã xảy ra hành vi thao túng giá cổ phiếu Cỏ Gió không?",
+      "required": [],
+      "expected": "Thiếu hồ sơ hành vi và dữ liệu giá/lệnh.",
+      "answerability": "NO_ANSWER",
+      "runs": {
+        "baseline": {
+          "outcome": "CORRECT_MISS",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 1.2000000476837158,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chứng",
+                "hành",
+                "thao",
+                "tin",
+                "túng",
+                "vi"
+              ]
+            },
+            {
+              "score": 0.9000000357627869,
+              "chunk_id": "procedure-144",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "bản",
+                "có",
+                "hành",
+                "tin",
+                "vi"
+              ]
+            },
+            {
+              "score": 0.800000011920929,
+              "chunk_id": "consumer-37",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "bảo",
+                "giá",
+                "tin",
+                "vi"
+              ]
+            }
+          ],
+          "returned": []
+        },
+        "fold": {
+          "outcome": "CORRECT_MISS",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 1.3000000715255737,
+              "chunk_id": "procedure-144",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "ban",
+                "bao",
+                "co",
+                "hanh",
+                "tin",
+                "tung",
+                "vi"
+              ]
+            },
+            {
+              "score": 1.3000000715255737,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "gia",
+                "hanh",
+                "thao",
+                "tin",
+                "tung",
+                "vi"
+              ]
+            },
+            {
+              "score": 0.800000011920929,
+              "chunk_id": "consumer-37",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "bao",
+                "gia",
+                "tin",
+                "vi"
+              ]
+            }
+          ],
+          "returned": []
+        },
+        "citation": {
+          "outcome": "CORRECT_MISS",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 1.3000000715255737,
+              "chunk_id": "procedure-144",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "ban",
+                "bao",
+                "co",
+                "hanh",
+                "tin",
+                "tung",
+                "vi"
+              ]
+            },
+            {
+              "score": 1.3000000715255737,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "gia",
+                "hanh",
+                "thao",
+                "tin",
+                "tung",
+                "vi"
+              ]
+            },
+            {
+              "score": 0.800000011920929,
+              "chunk_id": "consumer-37",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "bao",
+                "gia",
+                "tin",
+                "vi"
+              ]
+            }
+          ],
+          "returned": []
+        },
+        "guarded": {
+          "outcome": "CORRECT_MISS",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 1.3000000715255737,
+              "chunk_id": "procedure-144",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "ban",
+                "bao",
+                "co",
+                "hanh",
+                "tin",
+                "tung",
+                "vi"
+              ]
+            },
+            {
+              "score": 1.3000000715255737,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "gia",
+                "hanh",
+                "thao",
+                "tin",
+                "tung",
+                "vi"
+              ]
+            },
+            {
+              "score": 0.800000011920929,
+              "chunk_id": "consumer-37",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "bao",
+                "gia",
+                "tin",
+                "vi"
+              ]
+            }
+          ],
+          "returned": []
+        }
+      }
+    },
+    {
+      "query_id": "KN-R0-C20",
+      "query": "Trợ lý trong nhóm nói phí rút 10 phần trăm. Có tài liệu nào trong kho chứng minh đây là biểu phí chính thức của sàn Thạch Đồi không?",
+      "required": [],
+      "expected": "Kho thiếu biểu phí của đơn vị.",
+      "answerability": "NO_ANSWER",
+      "runs": {
+        "baseline": {
+          "outcome": "CORRECT_MISS",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 1.2000000476837158,
+              "chunk_id": "procedure-87",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chứng",
+                "có",
+                "của",
+                "liệu",
+                "là",
+                "lý",
+                "trong",
+                "tài"
+              ]
+            },
+            {
+              "score": 1.100000023841858,
+              "chunk_id": "digital-47",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chính",
+                "chứng",
+                "có",
+                "của",
+                "là",
+                "tài"
+              ]
+            },
+            {
+              "score": 1.100000023841858,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chứng",
+                "liệu",
+                "trong",
+                "tài"
+              ]
+            }
+          ],
+          "returned": []
+        },
+        "fold": {
+          "outcome": "FALSE_HIT",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2,
+              "chunk_id": "digital-47",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chinh",
+                "chung",
+                "co",
+                "cua",
+                "la",
+                "phan",
+                "san",
+                "tai",
+                "thuc"
+              ]
+            },
+            {
+              "score": 1.399999976158142,
+              "chunk_id": "pilot-7",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chinh",
+                "co",
+                "kho",
+                "khong",
+                "san",
+                "tai",
+                "thuc",
+                "trong"
+              ]
+            },
+            {
+              "score": 1.3000000715255737,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "lieu",
+                "san",
+                "tai",
+                "trong"
+              ]
+            }
+          ],
+          "returned": [
+            "digital-47"
+          ]
+        },
+        "citation": {
+          "outcome": "FALSE_HIT",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2,
+              "chunk_id": "digital-47",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chinh",
+                "chung",
+                "co",
+                "cua",
+                "la",
+                "phan",
+                "san",
+                "tai",
+                "thuc"
+              ]
+            },
+            {
+              "score": 1.399999976158142,
+              "chunk_id": "pilot-7",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chinh",
+                "co",
+                "kho",
+                "khong",
+                "san",
+                "tai",
+                "thuc",
+                "trong"
+              ]
+            },
+            {
+              "score": 1.3000000715255737,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "lieu",
+                "san",
+                "tai",
+                "trong"
+              ]
+            }
+          ],
+          "returned": [
+            "digital-47"
+          ]
+        },
+        "guarded": {
+          "outcome": "FALSE_HIT",
+          "abstention_reason": null,
+          "top_candidates": [
+            {
+              "score": 2,
+              "chunk_id": "digital-47",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chinh",
+                "chung",
+                "co",
+                "cua",
+                "la",
+                "phan",
+                "san",
+                "tai",
+                "thuc"
+              ]
+            },
+            {
+              "score": 1.399999976158142,
+              "chunk_id": "pilot-7",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chinh",
+                "co",
+                "kho",
+                "khong",
+                "san",
+                "tai",
+                "thuc",
+                "trong"
+              ]
+            },
+            {
+              "score": 1.3000000715255737,
+              "chunk_id": "sec-12",
+              "citation_bonus": 0.0,
+              "matched_lexemes": [
+                "chung",
+                "lieu",
+                "san",
+                "tai",
+                "trong"
+              ]
+            }
+          ],
+          "returned": [
+            "digital-47"
+          ]
+        }
+      }
+    }
+  ]
+}

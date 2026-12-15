@@ -1,0 +1,455 @@
+{
+  "corpus_input_sha256": {
+    "chunks.jsonl": "3cf0ac1fe925a8b3e603180d37ce2674b7e0f4c278890404582e6bde2741f99c",
+    "qrels.jsonl": "d8f5868ed942a24cd64c1a10689ee5fd09fbc0ad492a7d47a2aec80b74756669",
+    "queries.jsonl": "1f1f0886248e23f6e3349c0282a46d5764e509b839b4f6200b648cfa7e4d84c1",
+    "selection_audit.jsonl": "96ca47df9f88676fdd14be4379328f6e428f23e96d9b5b1993d2c4a547f7f3ab",
+    "sources.jsonl": "c46e5f23124b3114f15290c712c64822abf9f2a3e281317d2175a1bfabeeda46"
+  },
+  "postgresql": "17.12",
+  "thresholds": {
+    "baseline": 1.600000023841858,
+    "focused": 1.600000023841858,
+    "intent-followup": 1.600000023841858
+  },
+  "original_rankings_verified": 31,
+  "fresh_candidate_output_sha256": "48be759ff4c167d752542c02781a0d4d3e0d13df7b481bfd3d9d6d4375535c89",
+  "fresh_candidate_repeat_identical": true,
+  "preferred_offline_variant": "focused",
+  "runtime_changed": false,
+  "sets": {
+    "first_locked": {
+      "manifest": "data/reference/kn_uts_vlc_r0_intent_v4/manifest.json",
+      "lock": {
+        "release": "kn_uts_vlc_r0_intent_v4",
+        "locked_before_run": true,
+        "reviewed_on": "2026-12-15",
+        "label_review": "Codex; independent review pending",
+        "corpus_manifest_sha256": "8993af592f7f609e47439011b587eef5e2521c07acc69995b6a5797dad1a1389",
+        "files_sha256": {
+          "queries.jsonl": "cc3e44f519509b18d51a8bd21217d2c0e78ba81f2731d8a50ce668d309f679a9",
+          "qrels.jsonl": "aeacc9a9cf683df2636ca1c20bb898cd84a849dab847945105fa5f34156c5f8f"
+        },
+        "counts": {
+          "ANSWERABLE": 22,
+          "NO_ANSWER": 4
+        },
+        "multi_evidence_count": 13,
+        "instrument_pair_count": 9
+      },
+      "metrics": {
+        "baseline": {
+          "n_queries": 26,
+          "n_answerable": 22,
+          "n_no_answer": 4,
+          "any_required_raw_at_20": 22,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.9165845772058947,
+          "first_ranked_correct": 16,
+          "first_returned_correct": 16,
+          "any_required_raw_at_3": 22,
+          "all_required_raw_at_3": 18,
+          "any_required_returned": 20,
+          "all_required_returned": 16,
+          "no_answer_recognized": 3,
+          "hard_negative_query_count": 3,
+          "complete_multi_evidence": 9,
+          "n_multi_evidence": 13
+        },
+        "focused": {
+          "n_queries": 26,
+          "n_answerable": 22,
+          "n_no_answer": 4,
+          "any_required_raw_at_20": 22,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.9256700709598977,
+          "first_ranked_correct": 17,
+          "first_returned_correct": 17,
+          "any_required_raw_at_3": 22,
+          "all_required_raw_at_3": 20,
+          "any_required_returned": 20,
+          "all_required_returned": 17,
+          "no_answer_recognized": 4,
+          "hard_negative_query_count": 3,
+          "complete_multi_evidence": 10,
+          "n_multi_evidence": 13
+        },
+        "intent": {
+          "n_queries": 26,
+          "n_answerable": 22,
+          "n_no_answer": 4,
+          "any_required_raw_at_20": 22,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.9890334869655152,
+          "first_ranked_correct": 22,
+          "first_returned_correct": 22,
+          "any_required_raw_at_3": 22,
+          "all_required_raw_at_3": 22,
+          "any_required_returned": 22,
+          "all_required_returned": 19,
+          "no_answer_recognized": 4,
+          "hard_negative_query_count": 0,
+          "complete_multi_evidence": 10,
+          "n_multi_evidence": 13
+        },
+        "final-intent_v4": {
+          "n_queries": 26,
+          "n_answerable": 22,
+          "n_no_answer": 4,
+          "any_required_raw_at_20": 22,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.9910774081012299,
+          "first_ranked_correct": 22,
+          "first_returned_correct": 22,
+          "any_required_raw_at_3": 22,
+          "all_required_raw_at_3": 22,
+          "any_required_returned": 22,
+          "all_required_returned": 22,
+          "no_answer_recognized": 4,
+          "hard_negative_query_count": 0,
+          "complete_multi_evidence": 13,
+          "n_multi_evidence": 13
+        }
+      }
+    },
+    "fresh_followup": {
+      "manifest": "data/reference/kn_uts_vlc_r0_intent_followup_v4/manifest.json",
+      "lock": {
+        "release": "kn_uts_vlc_r0_intent_followup_v4",
+        "locked_before_run": true,
+        "reviewed_on": "2026-12-15",
+        "label_review": "Codex; independent review pending",
+        "corpus_manifest_sha256": "8993af592f7f609e47439011b587eef5e2521c07acc69995b6a5797dad1a1389",
+        "files_sha256": {
+          "queries.jsonl": "474f9c4b26aeb0190a038e39a216df61d9cb70f52cc8d10dfb8a64fcda74840e",
+          "qrels.jsonl": "4f7853d5c16b017db1bb56b0e5e31f7a5be6c2d7e837bba2907832e8834e306d"
+        },
+        "counts": {
+          "ANSWERABLE": 9,
+          "NO_ANSWER": 3
+        },
+        "multi_evidence_count": 8,
+        "instrument_pair_count": 6
+      },
+      "metrics": {
+        "baseline-followup": {
+          "n_queries": 12,
+          "n_answerable": 9,
+          "n_no_answer": 3,
+          "any_required_raw_at_20": 9,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.9215072589932176,
+          "first_ranked_correct": 8,
+          "first_returned_correct": 8,
+          "any_required_raw_at_3": 9,
+          "all_required_raw_at_3": 8,
+          "any_required_returned": 9,
+          "all_required_returned": 7,
+          "no_answer_recognized": 2,
+          "hard_negative_query_count": 2,
+          "complete_multi_evidence": 6,
+          "n_multi_evidence": 8
+        },
+        "focused-followup": {
+          "n_queries": 12,
+          "n_answerable": 9,
+          "n_no_answer": 3,
+          "any_required_raw_at_20": 9,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.9044384577309914,
+          "first_ranked_correct": 8,
+          "first_returned_correct": 8,
+          "any_required_raw_at_3": 9,
+          "all_required_raw_at_3": 7,
+          "any_required_returned": 9,
+          "all_required_returned": 7,
+          "no_answer_recognized": 3,
+          "hard_negative_query_count": 1,
+          "complete_multi_evidence": 6,
+          "n_multi_evidence": 8
+        },
+        "intent-followup": {
+          "n_queries": 12,
+          "n_answerable": 9,
+          "n_no_answer": 3,
+          "any_required_raw_at_20": 9,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.9886862317366868,
+          "first_ranked_correct": 9,
+          "first_returned_correct": 9,
+          "any_required_raw_at_3": 9,
+          "all_required_raw_at_3": 9,
+          "any_required_returned": 9,
+          "all_required_returned": 6,
+          "no_answer_recognized": 3,
+          "hard_negative_query_count": 0,
+          "complete_multi_evidence": 5,
+          "n_multi_evidence": 8
+        }
+      }
+    }
+  },
+  "target_cases": {
+    "KN-R0-F03": {
+      "previous": [
+        "invest-51",
+        "sec-134",
+        "invest-7"
+      ],
+      "candidate": [
+        "invest-51",
+        "sec-134"
+      ]
+    },
+    "KN-VLC-21": {
+      "previous": [
+        "sec-134",
+        "sec-12"
+      ],
+      "candidate": [
+        "sec-134"
+      ]
+    },
+    "KN-VLC-26": {
+      "previous": [
+        "digital-47",
+        "digital-46"
+      ],
+      "candidate": [
+        "digital-46"
+      ]
+    },
+    "KN-VLC-27": {
+      "previous": [
+        "digital-47",
+        "sec-12",
+        "pilot-7"
+      ],
+      "candidate": [
+        "digital-47"
+      ]
+    }
+  },
+  "fresh_residual_cases": [
+    {
+      "query_id": "KN-R0-J02",
+      "query": "Nếu đọc cùng lúc mốc hiệu lực chung của Luật Đầu tư 143/2025 và Luật Chứng khoán 54/2019 thì cần tra những đoạn nào?",
+      "required_chunk_ids": [
+        "invest-51",
+        "sec-134"
+      ],
+      "missing_required": [
+        "sec-134"
+      ],
+      "hard_negatives_returned": [],
+      "baseline": [
+        "invest-51",
+        "sec-134"
+      ],
+      "previous": [
+        "invest-51",
+        "sec-134",
+        "sec-12"
+      ],
+      "candidate": [
+        "invest-51"
+      ],
+      "cause": "The shared effective-date selector requires a bare second law name, but the clause ends in a request to look up the provisions."
+    },
+    {
+      "query_id": "KN-R0-J08",
+      "query": "Nếu có tin nhắn điện tử, nó có bị phủ nhận giá trị pháp lý vì là bản điện tử không và điều nào về nguồn chứng cứ hình sự có liệt kê dữ liệu điện tử?",
+      "required_chunk_ids": [
+        "electronic-8",
+        "procedure-87"
+      ],
+      "missing_required": [
+        "procedure-87"
+      ],
+      "hard_negatives_returned": [],
+      "baseline": [
+        "procedure-87",
+        "electronic-8",
+        "procedure-99"
+      ],
+      "previous": [
+        "procedure-87",
+        "procedure-99",
+        "electronic-8"
+      ],
+      "candidate": [
+        "electronic-8"
+      ],
+      "cause": "The procedural source selector expects the phrase 'to tung hinh su'. The shorter wording uses 'nguon chung cu hinh su'."
+    },
+    {
+      "query_id": "KN-R0-J09",
+      "query": "Tìm định nghĩa người tiêu dùng và căn cứ về tổ chức nhận tố giác tội phạm, gồm cơ quan điều tra hoặc viện kiểm sát.",
+      "required_chunk_ids": [
+        "consumer-3",
+        "procedure-145"
+      ],
+      "missing_required": [
+        "procedure-145"
+      ],
+      "hard_negatives_returned": [],
+      "baseline": [
+        "procedure-145",
+        "consumer-10",
+        "consumer-3"
+      ],
+      "previous": [
+        "procedure-145",
+        "consumer-10",
+        "consumer-3"
+      ],
+      "candidate": [
+        "consumer-3"
+      ],
+      "cause": "Implicit intent has no selector for competent recipients of crime reports. The closed scope retains the recognized definition only."
+    }
+  ],
+  "regression_metrics": {
+    "original_holdout": {
+      "baseline-followup": {
+        "n_queries": 19,
+        "n_answerable": 14,
+        "n_no_answer": 5,
+        "any_required_raw_at_20": 14,
+        "macro_recall_at_20": 1.0,
+        "mean_ndcg_at_10_answerable": 0.8508681295066822,
+        "first_ranked_correct": 10,
+        "first_returned_correct": 10,
+        "any_required_raw_at_3": 13,
+        "all_required_raw_at_3": 12,
+        "any_required_returned": 12,
+        "all_required_returned": 10,
+        "no_answer_recognized": 3,
+        "hard_negative_query_count": 2,
+        "complete_multi_evidence": 1,
+        "n_multi_evidence": 3
+      },
+      "focused-followup": {
+        "n_queries": 19,
+        "n_answerable": 14,
+        "n_no_answer": 5,
+        "any_required_raw_at_20": 14,
+        "macro_recall_at_20": 1.0,
+        "mean_ndcg_at_10_answerable": 0.9609260486073744,
+        "first_ranked_correct": 13,
+        "first_returned_correct": 13,
+        "any_required_raw_at_3": 14,
+        "all_required_raw_at_3": 14,
+        "any_required_returned": 14,
+        "all_required_returned": 14,
+        "no_answer_recognized": 5,
+        "hard_negative_query_count": 2,
+        "complete_multi_evidence": 3,
+        "n_multi_evidence": 3
+      },
+      "intent-followup": {
+        "n_queries": 19,
+        "n_answerable": 14,
+        "n_no_answer": 5,
+        "any_required_raw_at_20": 14,
+        "macro_recall_at_20": 1.0,
+        "mean_ndcg_at_10_answerable": 0.975446935679481,
+        "first_ranked_correct": 14,
+        "first_returned_correct": 14,
+        "any_required_raw_at_3": 14,
+        "all_required_raw_at_3": 14,
+        "any_required_returned": 14,
+        "all_required_returned": 14,
+        "no_answer_recognized": 5,
+        "hard_negative_query_count": 0,
+        "complete_multi_evidence": 3,
+        "n_multi_evidence": 3
+      }
+    },
+    "final-intent_v4": {
+      "n_queries": 26,
+      "n_answerable": 22,
+      "n_no_answer": 4,
+      "any_required_raw_at_20": 22,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.9910774081012299,
+      "first_ranked_correct": 22,
+      "first_returned_correct": 22,
+      "any_required_raw_at_3": 22,
+      "all_required_raw_at_3": 22,
+      "any_required_returned": 22,
+      "all_required_returned": 22,
+      "no_answer_recognized": 4,
+      "hard_negative_query_count": 0,
+      "complete_multi_evidence": 13,
+      "n_multi_evidence": 13
+    },
+    "final-focus_v3": {
+      "n_queries": 22,
+      "n_answerable": 18,
+      "n_no_answer": 4,
+      "any_required_raw_at_20": 18,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.992706615655822,
+      "first_ranked_correct": 18,
+      "first_returned_correct": 18,
+      "any_required_raw_at_3": 18,
+      "all_required_raw_at_3": 18,
+      "any_required_returned": 18,
+      "all_required_returned": 18,
+      "no_answer_recognized": 4,
+      "hard_negative_query_count": 0,
+      "complete_multi_evidence": 15,
+      "n_multi_evidence": 15
+    },
+    "final-scope_v2": {
+      "n_queries": 26,
+      "n_answerable": 16,
+      "n_no_answer": 10,
+      "any_required_raw_at_20": 16,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.9755434388393635,
+      "first_ranked_correct": 16,
+      "first_returned_correct": 16,
+      "any_required_raw_at_3": 16,
+      "all_required_raw_at_3": 16,
+      "any_required_returned": 16,
+      "all_required_returned": 16,
+      "no_answer_recognized": 10,
+      "hard_negative_query_count": 0,
+      "complete_multi_evidence": 9,
+      "n_multi_evidence": 9
+    },
+    "final-confirm_v1": {
+      "n_queries": 20,
+      "n_answerable": 12,
+      "n_no_answer": 8,
+      "any_required_raw_at_20": 12,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.9883882713286182,
+      "first_ranked_correct": 12,
+      "first_returned_correct": 12,
+      "any_required_raw_at_3": 12,
+      "all_required_raw_at_3": 12,
+      "any_required_returned": 12,
+      "all_required_returned": 12,
+      "no_answer_recognized": 8,
+      "hard_negative_query_count": 1,
+      "complete_multi_evidence": 0,
+      "n_multi_evidence": 0
+    }
+  },
+  "older_residual_cases": [
+    {
+      "query_id": "KN-R0-C06",
+      "candidate": [
+        "sec-71",
+        "ent-27",
+        "sec-72"
+      ],
+      "hard_negatives_returned": [
+        "ent-27"
+      ]
+    }
+  ]
+}

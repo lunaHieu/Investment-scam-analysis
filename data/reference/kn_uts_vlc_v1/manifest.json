@@ -1,0 +1,34 @@
+{
+  "release": "kn-uts-vlc-v1",
+  "status": "OFFLINE_REVIEW_READY",
+  "reviewed_on": "2026-12-15",
+  "upstream": {
+    "id": "undertheseanlp/UTS_VLC",
+    "split": "2026",
+    "revision": "decbf8d7c0e1f18bdf1d4dcb429ff0fc322d4231",
+    "dataset_declared_license": "MIT",
+    "inventory_rows": 306,
+    "inventory_sha256": "544fd4ca905c23746e6f0dfa0fef2266dac23b42623cb1a0ed05b5b2f4040ef5"
+  },
+  "source_counts": {
+    "UTS_VLC": 8,
+    "OFFICIAL_SUPPLEMENT": 2
+  },
+  "chunks": 26,
+  "query_counts": {
+    "val": 12,
+    "holdout": 19
+  },
+  "answerability_counts": {
+    "ANSWERABLE": 23,
+    "NO_ANSWER": 8
+  },
+  "label_review": "Codex; independent review pending",
+  "files_sha256": {
+    "chunks.jsonl": "3cf0ac1fe925a8b3e603180d37ce2674b7e0f4c278890404582e6bde2741f99c",
+    "qrels.jsonl": "d8f5868ed942a24cd64c1a10689ee5fd09fbc0ad492a7d47a2aec80b74756669",
+    "queries.jsonl": "1f1f0886248e23f6e3349c0282a46d5764e509b839b4f6200b648cfa7e4d84c1",
+    "selection_audit.jsonl": "96ca47df9f88676fdd14be4379328f6e428f23e96d9b5b1993d2c4a547f7f3ab",
+    "sources.jsonl": "c46e5f23124b3114f15290c712c64822abf9f2a3e281317d2175a1bfabeeda46"
+  }
+}

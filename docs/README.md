@@ -21,14 +21,17 @@ Bản công khai được ẩn danh ngày 14/12/2026: tên thành viên được
 | [specs/eng01/](specs/eng01/README.md) | 7 tài liệu ENG01 v3.0 chuyển từ Word/HTML sang Markdown |
 | [baseline/](baseline/README.md) | Bộ bổ sung đã thống nhất, hợp đồng, nghiệm thu, sổ claim và fixture |
 | [v4.1](specs/eng01/v4.1/README.md) | Workbench ngoại tuyến, tài liệu 00–19, contract tham khảo và [manifest nhập riêng](specs/eng01/v4.1/IMPORT_MANIFEST.json) |
-| [planning/](planning/README.md) | Baseline áp dụng, kế hoạch và 64 đầu việc (9 bổ sung từ v4.1) |
+| [planning/](planning/README.md) | Baseline áp dụng, kế hoạch và 66 đầu việc (gồm CAS-01–08, RUL-05/06 và 9 bổ sung từ v4.1) |
 | [context/](context/README.md) | 6 tài liệu MFI-01 v0.9 và đề cương KLTN |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Ranh giới module và hướng phụ thuộc trong code |
 | [DATABASE.md](DATABASE.md) | Thiết kế DB đang triển khai, migration, quyền và TTL |
 | [LOCAL_SETUP.md](LOCAL_SETUP.md) | Setup và chạy môi trường local |
 | [CONTRACT_DECISIONS.md](CONTRACT_DECISIONS.md) | Quyết định giao thức của bản triển khai hiện tại |
 | [adr/](adr/README.md) | Bốn quyết định phân loại, embedding, retrieval và calibration/fusion; protocol đánh giá |
-| [Audit rulebase](reviews/2026-12-13-rulebase-audit.md) | 16 định nghĩa luật, coverage/ngữ cảnh và giới hạn bằng chứng precision/prevalence |
+| [Audit rulebase lịch sử](reviews/2026-12-13-rulebase-audit.md) | Hiện trạng 16 định nghĩa ở mốc 13/12 và các gap trước nâng cấp |
+| [ADD-05 — Rulebase 0.2](baseline/05_NANG_CAP_RULEBASE.md) | Thiết kế 27 mục FIN/URL/OBS/REL/CTX, source/fact/provenance, policy roles và activation gate |
+| [Rule cards 0.2](rulebase/v0.2/README.md) | 27 đặc tả cùng [nguồn](research/2026-12-14-rulebase-sources.md) và protocol; chưa detector/evaluation |
+| [Agent và kho căn cứ pháp lý](../reports/AGENT_KNOWLEDGE_PREVIEW.md) | Gói KN UTS_VLC, truy xuất fusion, kết quả 32 câu và kiểm tra hồi quy phân tích rủi ro |
 | [ADD-04 — Hồ sơ tình huống](baseline/04_PHAM_VI_HO_SO_TINH_HUONG.md) | Phạm vi đã chấp thuận, dữ liệu/mock, contract semantics và 16 ca nghiệm thu mới chưa chạy |
 | [Nghiên cứu phương án phạm vi](proposals/2026-12-13-scope-and-evaluation-proposal.md) | Hồ sơ phân tích A/B/C; phương án B đã được chọn, bản áp dụng là ADD-04 |
 | [Đối chiếu pipeline ENG02 và ENG03](proposals/2026-12-15-doi-chieu-pipeline-eng02-eng03.md) | Đề xuất ưu tiên B0–B4, ca đối chứng và minh chứng cần thu ở từng chặng ENG01 |

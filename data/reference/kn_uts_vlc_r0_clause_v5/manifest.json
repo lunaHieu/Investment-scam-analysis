@@ -1,0 +1,17 @@
+{
+  "release": "kn_uts_vlc_r0_clause_v5",
+  "locked_before_run": true,
+  "reviewed_on": "2026-12-15",
+  "label_review": "Codex; independent review pending",
+  "corpus_manifest_sha256": "8993af592f7f609e47439011b587eef5e2521c07acc69995b6a5797dad1a1389",
+  "files_sha256": {
+    "queries.jsonl": "2c2c5a5cd3609f33aca2b05c626a27ac85e2fa66780c1cc39c86c0bf568c18a5",
+    "qrels.jsonl": "c7687dce6265dccc98f9a8c3560156999387d644711ecc9340743a489f426bdd"
+  },
+  "counts": {
+    "ANSWERABLE": 14,
+    "NO_ANSWER": 2
+  },
+  "multi_evidence_count": 13,
+  "instrument_pair_count": 12
+}
