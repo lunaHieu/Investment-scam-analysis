@@ -1,0 +1,688 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eng01:engine-response:4.0.0",
+  "title": "ENG01 EngineResponse 4.0",
+  "description": "Contract draft plus offline prototype validation; this schema does not implement server authorization, score calibration or data retention.",
+  "$ref": "#/$defs/EngineResponse",
+  "$defs": {
+    "EvidenceSpan": {
+      "type": "object",
+      "properties": {
+        "span_id": {
+          "type": "string"
+        },
+        "rule_id": {
+          "type": "string"
+        },
+        "matched_text": {
+          "type": "string"
+        },
+        "start_idx": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_idx": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_field": {
+          "type": "string",
+          "enum": [
+            "text",
+            "url",
+            "extracted_text"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "INFO",
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ]
+        },
+        "evidence_type": {
+          "type": "string",
+          "enum": [
+            "OBSERVED_TEXT",
+            "URL_LEXICAL",
+            "USER_REPORTED",
+            "REFERENCE_GUIDANCE"
+          ]
+        },
+        "polarity": {
+          "type": "string",
+          "enum": [
+            "ASSERTED",
+            "NEGATED",
+            "QUOTED",
+            "UNCERTAIN"
+          ]
+        },
+        "coordinate_system": {
+          "const": "unicode_codepoint"
+        },
+        "dedup_key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "span_id",
+        "rule_id",
+        "matched_text",
+        "start_idx",
+        "end_idx"
+      ],
+      "additionalProperties": true,
+      "description": "Half-open Unicode codepoint offsets [start_idx,end_idx) in the indicated immutable source field. NFC-normalized model text requires an explicit mapping back. Evidence provenance is not a truth label."
+    },
+    "P1Assessment": {
+      "type": "object",
+      "properties": {
+        "decision_status": {
+          "type": "string",
+          "enum": [
+            "NO_STRONG_SIGNAL",
+            "WARNING",
+            "HIGH_RISK",
+            "ABSTAINED",
+            "OUT_OF_SCOPE"
+          ]
+        },
+        "score_type": {
+          "type": "string",
+          "enum": [
+            "demo_heuristic",
+            "heuristic_index",
+            "calibrated_probability",
+            "unavailable"
+          ]
+        },
+        "heuristic_score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "calibrated_risk_score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "immutable": {
+          "const": true
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "calibration_status": {
+          "type": "string",
+          "enum": [
+            "NOT_APPLICABLE",
+            "NOT_RUN",
+            "VALIDATED",
+            "EXPIRED",
+            "UNVERIFIED"
+          ]
+        },
+        "model_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "input_revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "decision_status",
+        "score_type",
+        "heuristic_score",
+        "calibrated_risk_score"
+      ],
+      "additionalProperties": true,
+      "description": "P1 is append-only for a given input revision. No SAFE or legal-verdict status. A numeric heuristic is not a probability.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "score_type": {
+                "enum": [
+                  "demo_heuristic",
+                  "heuristic_index",
+                  "unavailable"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "calibrated_risk_score": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "score_type": {
+                "const": "calibrated_probability"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "calibrated_risk_score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "heuristic_score": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "score_type": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "heuristic_score": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "P2Shadow": {
+      "type": "object",
+      "properties": {
+        "score_type": {
+          "const": "heuristic_context_index"
+        },
+        "context_index": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "p1_score_ref": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "matched_ctx_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "deduplicated_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verification_level": {
+          "type": "string",
+          "enum": [
+            "USER_REPORTED_UNVERIFIED",
+            "CORROBORATED",
+            "MIXED"
+          ]
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "score_type",
+        "context_index"
+      ],
+      "additionalProperties": true,
+      "description": "Context index, not calibrated P(scam | context). UNKNOWN contributes zero. Edits recompute from current facts; never increment cumulatively or overwrite P1."
+    },
+    "AgentContext": {
+      "type": "object",
+      "properties": {
+        "needs_verification": {
+          "type": "boolean"
+        },
+        "candidate_questions": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {}
+        },
+        "p2_shadow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/P2Shadow"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verification_status": {
+          "type": "string",
+          "enum": [
+            "NOT_APPLICABLE",
+            "NOT_STARTED",
+            "ACTIVE",
+            "COMPLETED",
+            "EARLY_STOPPED",
+            "CANCELLED",
+            "EXPIRED",
+            "INVALIDATED"
+          ]
+        },
+        "llm_calls_used": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "needs_verification",
+        "candidate_questions",
+        "p2_shadow"
+      ],
+      "additionalProperties": true
+    },
+    "XAITier1": {
+      "type": "object",
+      "properties": {
+        "evidence_spans": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceSpan"
+          }
+        },
+        "feature_contributions": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "retrieved_precedents": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "reference_guidance": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "attribution_method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "evidence_spans"
+      ],
+      "additionalProperties": true,
+      "description": "Observed evidence and source guidance are separate. Empty attribution is valid; fusion weights must not masquerade as local feature contributions."
+    },
+    "XAITier2": {
+      "type": "object",
+      "properties": {
+        "generation_mode": {
+          "type": "string",
+          "enum": [
+            "APPROVED_TEMPLATE",
+            "KN_CACHE_HIT",
+            "LLM_GROUNDED",
+            "DETERMINISTIC_FALLBACK",
+            "SKIPPED"
+          ]
+        },
+        "suspected_pattern": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "extracted_evidences": {
+          "type": "array",
+          "items": {}
+        },
+        "verification_checklist": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "citation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "disclaimer": {
+          "type": "string"
+        },
+        "llm_calls_used": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "generation_mode"
+      ],
+      "additionalProperties": true,
+      "description": "KN_CACHE_HIT means a validated reusable explanation for the same policy/source version, not merely a retrieval hit. Prototype uses DETERMINISTIC_FALLBACK or SKIPPED only."
+    },
+    "Versions": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rule_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "calibration_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "policy_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kb_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "extractor_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "profile_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "rule_version",
+        "model_version",
+        "calibration_version",
+        "policy_version",
+        "kb_version"
+      ],
+      "additionalProperties": true
+    },
+    "EngineResponse": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "engine_id": {
+          "const": "ENG-01"
+        },
+        "engine_version": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "demo",
+            "production"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "COMPLETED",
+            "DEGRADED",
+            "ABSTAINED",
+            "OUT_OF_SCOPE",
+            "ERROR"
+          ]
+        },
+        "input_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "input_summary": {
+          "type": "object"
+        },
+        "p1_assessment": {
+          "$ref": "#/$defs/P1Assessment"
+        },
+        "xai_tier1": {
+          "$ref": "#/$defs/XAITier1"
+        },
+        "agent_ctx": {
+          "$ref": "#/$defs/AgentContext"
+        },
+        "xai_tier2": {
+          "$ref": "#/$defs/XAITier2"
+        },
+        "abstention_guidance": {
+          "type": [
+            "object",
+            "string",
+            "null"
+          ]
+        },
+        "versions": {
+          "$ref": "#/$defs/Versions"
+        },
+        "latency_ms": {
+          "type": "object",
+          "properties": {
+            "scoring_and_kn_ms": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "llm_ms": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "total_ms": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            }
+          },
+          "required": [],
+          "additionalProperties": true,
+          "description": "Browser performance.now timings cover the prototype only; they are not backend p95 or service-level evidence."
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "request_id",
+        "engine_id",
+        "engine_version",
+        "mode",
+        "status",
+        "input_revision",
+        "p1_assessment",
+        "xai_tier1",
+        "agent_ctx",
+        "xai_tier2",
+        "versions",
+        "latency_ms",
+        "limitations"
+      ],
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "demo"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "p1_assessment": {
+                "properties": {
+                  "score_type": {
+                    "enum": [
+                      "demo_heuristic",
+                      "unavailable"
+                    ]
+                  },
+                  "calibrated_risk_score": {
+                    "type": "null"
+                  }
+                }
+              },
+              "xai_tier2": {
+                "properties": {
+                  "generation_mode": {
+                    "enum": [
+                      "DETERMINISTIC_FALLBACK",
+                      "SKIPPED"
+                    ]
+                  }
+                }
+              },
+              "latency_ms": {
+                "properties": {
+                  "llm_ms": {
+                    "const": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "OUT_OF_SCOPE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "p1_assessment": {
+                "properties": {
+                  "decision_status": {
+                    "const": "OUT_OF_SCOPE"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ABSTAINED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "p1_assessment": {
+                "properties": {
+                  "decision_status": {
+                    "const": "ABSTAINED"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

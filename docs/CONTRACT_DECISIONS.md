@@ -2,6 +2,18 @@
 
 Ngày 13/12/2026. Baseline kỹ thuật: ADD-01/02/03 v1.0.
 
+## Đối chiếu v4.1 ngày 16/12/2026
+
+| Điểm khác biệt | Quyết định cho repo và kiểm tra trước khi thay đổi |
+| --- | --- |
+| [Protocol v4.1](specs/eng01/v4.1/docs_md/ENG01_03_Core_Features_and_Protocol_v4.1.md) dùng text 20.000, URL 2.048, có kênh, chất lượng OCR/ASR và revision | Dịch vụ giữ text tối đa 10.000 code point và URL 2.048 theo ADD-01/02. Kiểm biên 10.000/10.001, từ chối rõ ràng khi vượt. Mở trường mới cần chốt mapping, nullability, capability và tương thích với CaseInput. |
+| Prototype giữ offset trên bản gốc, normalization=NONE | Feature 001 tiếp tục NFC và ánh xạ ngược. Kiểm emoji, dấu tổ hợp, khoảng trắng và cùng URL xuất hiện nhiều lần trước khi chuyển UTF-16 cho MFI. |
+| Demo có M0, heuristic, OUT_OF_SCOPE và ERROR. Tài liệu nguồn coi ngưỡng v3 là giả thuyết | Dịch vụ giữ policy đã duyệt và Problem HTTP. Đầu vào cần inference khi thiếu artifact trả 503. Điểm demo chỉ dùng trong Workbench ngoại tuyến. Đề xuất ngưỡng mới cần validation, phiên bản policy và nghiệm thu lại các ca biên trước phát hành. |
+| EngineResponse 4.0 của ZIP và OperationsSnapshot 4.1 | Phân biệt kết quả phân tích và dữ liệu quan sát. Chỉ sinh contract runtime từ [schema Python](../src/eng01/contracts/schemas.py). API Admin ở tài liệu 17 là đề xuất. Khi đổi wire cần đối chiếu consumer, quyền theo đối tượng và test adapter. |
+| Sửa input, đáp án, feedback hoặc KB | Sửa input làm phiếu cũ hết hiệu lực cho nội dung mới. Phân tích mới có lineage. Đáp án chỉ tính lại P2 từ fact hiện hành. Feedback và KB giữ P1 cũ. ABSTAINED giữ P2 null. |
+
+## Các quyết định khởi tạo
+
 1. Python 3.12 và codebase riêng trong thư mục eng01. Không sửa hoặc đặt logic vào các prototype HTML cũ.
 2. EngineResponse nội bộ giữ các nhóm p1_assessment, xai_tier1, agent_ctx và xai_tier2. Mẫu JSON trong Protocol chưa phải schema hoàn chỉnh; bản bootstrap dùng schema chặt sinh từ contracts.py, version 0.1.0. Các thay đổi cấu trúc này phải được adapter chuyển đổi, không được công bố wire compatibility hoàn toàn với prototype cũ.
 3. feature_contributions dùng danh sách attribution có method/evidence_ids/limitation, thay vì một dict trọng số fusion. retrieved_precedents hiện chỉ là ID; record tham chiếu đầy đủ được thiết kế khi triển khai KN. P2 hiện chỉ chấp nhận null đến khi có module verification. Không phát hành các trường này như năng lực đã hoàn thành.

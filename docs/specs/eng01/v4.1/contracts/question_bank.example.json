@@ -1,0 +1,105 @@
+{
+  "version": "4.0-draft",
+  "max_distinct_questions": 3,
+  "questions": [
+    {
+      "question_code": "CTX_R01",
+      "question_vi": "Bạn có được mời qua nhóm kín hoặc tài khoản chưa xác minh không?",
+      "dedup_key": "private_channel",
+      "options": [
+        "YES",
+        "NO",
+        "UNKNOWN"
+      ],
+      "fact_status": "USER_REPORTED_UNVERIFIED",
+      "weights": null,
+      "status": "PROPOSED_REVIEW_REQUIRED",
+      "unknown_effect": 0
+    },
+    {
+      "question_code": "CTX_R02",
+      "question_vi": "Người mời có cam kết lợi nhuận hoặc bao lỗ ngoài tài liệu bạn kiểm chứng được không?",
+      "dedup_key": "guarantee",
+      "options": [
+        "YES",
+        "NO",
+        "UNKNOWN"
+      ],
+      "fact_status": "USER_REPORTED_UNVERIFIED",
+      "weights": null,
+      "status": "PROPOSED_REVIEW_REQUIRED",
+      "unknown_effect": 0
+    },
+    {
+      "question_code": "CTX_R03",
+      "question_vi": "Bạn có được yêu cầu cài ứng dụng từ tệp hoặc đường dẫn ngoài kho chính thức không?",
+      "dedup_key": "unverified_app",
+      "options": [
+        "YES",
+        "NO",
+        "UNKNOWN"
+      ],
+      "fact_status": "USER_REPORTED_UNVERIFIED",
+      "weights": null,
+      "status": "PROPOSED_REVIEW_REQUIRED",
+      "unknown_effect": 0
+    },
+    {
+      "question_code": "CTX_R04",
+      "question_vi": "Bạn có đang bị thúc giục nạp tiền ngay hoặc giữ bí mật việc đầu tư không?",
+      "dedup_key": "urgency",
+      "options": [
+        "YES",
+        "NO",
+        "UNKNOWN"
+      ],
+      "fact_status": "USER_REPORTED_UNVERIFIED",
+      "weights": null,
+      "status": "PROPOSED_REVIEW_REQUIRED",
+      "unknown_effect": 0
+    },
+    {
+      "question_code": "CTX_R05",
+      "question_vi": "Bạn đã liên hệ độc lập với tổ chức qua thông tin chính thức để xác minh người mời chưa?",
+      "dedup_key": "independent_verification",
+      "options": [
+        "YES",
+        "NO",
+        "UNKNOWN"
+      ],
+      "fact_status": "USER_REPORTED_UNVERIFIED",
+      "weights": null,
+      "status": "PROPOSED_REVIEW_REQUIRED",
+      "unknown_effect": 0
+    },
+    {
+      "question_code": "CTX_R06",
+      "question_vi": "Bên nhận có yêu cầu nạp tiền vào tài khoản cá nhân hoặc bên thứ ba không?",
+      "dedup_key": "personal_account",
+      "options": [
+        "YES",
+        "NO",
+        "UNKNOWN"
+      ],
+      "fact_status": "USER_REPORTED_UNVERIFIED",
+      "weights": null,
+      "status": "PROPOSED_REVIEW_REQUIRED",
+      "unknown_effect": 0
+    },
+    {
+      "question_code": "CTX_R07",
+      "question_vi": "Bạn có được yêu cầu nộp thêm phí hoặc thuế để được rút tiền không?",
+      "dedup_key": "withdrawal_fee",
+      "options": [
+        "YES",
+        "NO",
+        "UNKNOWN"
+      ],
+      "fact_status": "USER_REPORTED_UNVERIFIED",
+      "weights": null,
+      "status": "PROPOSED_REVIEW_REQUIRED",
+      "unknown_effect": 0
+    }
+  ],
+  "note": "Example contract. Production weights require locked policy and validation; none are estimated here."
+}

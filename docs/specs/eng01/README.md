@@ -1,4 +1,8 @@
-# Đặc tả ENG01 v3.0
+# Đặc tả ENG01
+
+Đọc [bộ v4.1](v4.1/README.md) cho thiết kế User/Admin, nghiên cứu và vận hành. Xem [quyết định triển khai](../../CONTRACT_DECISIONS.md) khi đối chiếu với backend.
+
+## Bản nền v3.0
 
 Các bản dưới đây chuyển từ tài liệu nguồn, giữ nội dung thiết kế tại thời điểm nhập. Với D01–D09, áp dụng [quyết định bổ sung](../../baseline/01_QUYET_DINH_THONG_NHAT.md). [Mục lục chung](../../README.md) phân biệt đặc tả với hướng dẫn triển khai hiện tại.
 

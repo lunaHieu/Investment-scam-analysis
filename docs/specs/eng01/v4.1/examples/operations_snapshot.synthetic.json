@@ -1,0 +1,1622 @@
+{
+  "export_type": "ENG01_OPERATIONS_DEMO_REDACTED",
+  "exported_at": "2026-12-15T10:34:51.684Z",
+  "data_status": "LOCAL_DEMO_NOT_BENCHMARK",
+  "privacy": "No original text, URLs, filenames or free-text feedback notes.",
+  "started_at": "2026-12-15T10:34:51.679Z",
+  "runs": [
+    {
+      "id": "SIM-0005",
+      "trace_id": "trace-SIM-0005",
+      "created_at": "2026-12-15T10:34:51.683Z",
+      "origin": "scenario",
+      "cohort": "scenario",
+      "status": "COMPLETED",
+      "scenario_status": "APPLIED",
+      "decision": "ABSTAINED",
+      "input_revision": 1,
+      "input_summary": {
+        "character_count": null,
+        "canonical_channel": "synthetic_scenario",
+        "has_url": false,
+        "contains_synthetic_fixture": "mfi_zero"
+      },
+      "versions": {
+        "schema_version": "eng01-response.4.0",
+        "rule_version": null,
+        "model_version": null,
+        "calibration_version": null,
+        "policy_version": "ops-simulation.1",
+        "kb_version": "SCENARIO_ONLY"
+      },
+      "ops_policy_version": "ops-simulation.1",
+      "p1": {
+        "decision_status": "ABSTAINED",
+        "score_type": "unavailable",
+        "heuristic_score": null,
+        "calibrated_risk_score": null,
+        "immutable": true,
+        "score_description": "Kịch bản luồng điều khiển; không thực hiện chấm điểm nội dung."
+      },
+      "verification": {
+        "status": "NOT_APPLICABLE",
+        "answer_count": 0,
+        "unknown_count": 0,
+        "p1_unchanged": true,
+        "questions": []
+      },
+      "spans": [
+        {
+          "id": "SIM-0005-s01",
+          "parent_id": null,
+          "name": "Nhận kịch bản",
+          "component": "intake",
+          "status": "COMPLETED",
+          "reason": "Kịch bản do người thiết kế viết; không có request thật.",
+          "inputs": {
+            "scenario": "mfi_zero"
+          },
+          "outputs": {
+            "scope": "SIMULATED_ONLY"
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0005-s02",
+          "parent_id": "SIM-0005-s01",
+          "name": "Chốt P1",
+          "component": "score",
+          "status": "SKIPPED",
+          "reason": "Không tạo số điểm hoặc kết quả ML giả.",
+          "inputs": {},
+          "outputs": {
+            "immutable": true,
+            "score": null
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0005-s03",
+          "parent_id": "SIM-0005-s02",
+          "name": "Tra cứu tri thức",
+          "component": "knowledge",
+          "status": "COMPLETED",
+          "reason": "Mô hình hóa nhánh kho tri thức.",
+          "inputs": {
+            "timeout_ms": 1500
+          },
+          "outputs": {
+            "modeled_only": true
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0005-s04",
+          "parent_id": "SIM-0005-s03",
+          "name": "Giữ ngân sách & gửi",
+          "component": "llm",
+          "status": "SKIPPED",
+          "reason": "Không gửi do MFI hoặc cấu hình mô phỏng.",
+          "inputs": {
+            "limit": 0
+          },
+          "outputs": {
+            "actual_sends": 0,
+            "modeled_sends": 0,
+            "retry_allowed": false
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0005-s05",
+          "parent_id": "SIM-0005-s04",
+          "name": "Kiểm tra đầu ra & nguồn",
+          "component": "validator",
+          "status": "COMPLETED",
+          "reason": "Mô hình hóa kiểm soát đầu ra.",
+          "inputs": {},
+          "outputs": {
+            "external_output_displayed": false
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0005-s06",
+          "parent_id": "SIM-0005-s05",
+          "name": "Trả fallback",
+          "component": "response",
+          "status": "COMPLETED",
+          "reason": "MFI dùng hợp đồng include_explanation=false.",
+          "inputs": {},
+          "outputs": {
+            "status": "COMPLETED",
+            "actual_sends": 0
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        }
+      ],
+      "elapsed_ms": null,
+      "timing_scope": "NOT_MEASURED_AUTHORED_SCENARIO",
+      "scenario": "mfi_zero",
+      "scenario_title": "MFI không gọi LLM",
+      "modeled_llm_sends": 0,
+      "actual_llm_sends": 0,
+      "budget": {
+        "limit": 0,
+        "reservations": 0,
+        "actual_sends": 0,
+        "modeled_sends": 0,
+        "status": "NOT_REQUESTED"
+      },
+      "trace_type": "AUTHORED_SCENARIO"
+    },
+    {
+      "id": "SIM-0004",
+      "trace_id": "trace-SIM-0004",
+      "created_at": "2026-12-15T10:34:51.683Z",
+      "origin": "scenario",
+      "cohort": "scenario",
+      "status": "DEGRADED",
+      "scenario_status": "APPLIED",
+      "decision": "ABSTAINED",
+      "input_revision": 1,
+      "input_summary": {
+        "character_count": null,
+        "canonical_channel": "synthetic_scenario",
+        "has_url": false,
+        "contains_synthetic_fixture": "source_revoked"
+      },
+      "versions": {
+        "schema_version": "eng01-response.4.0",
+        "rule_version": null,
+        "model_version": null,
+        "calibration_version": null,
+        "policy_version": "ops-simulation.1",
+        "kb_version": "SCENARIO_ONLY"
+      },
+      "ops_policy_version": "ops-simulation.1",
+      "p1": {
+        "decision_status": "ABSTAINED",
+        "score_type": "unavailable",
+        "heuristic_score": null,
+        "calibrated_risk_score": null,
+        "immutable": true,
+        "score_description": "Kịch bản luồng điều khiển; không thực hiện chấm điểm nội dung."
+      },
+      "verification": {
+        "status": "NOT_APPLICABLE",
+        "answer_count": 0,
+        "unknown_count": 0,
+        "p1_unchanged": true,
+        "questions": []
+      },
+      "spans": [
+        {
+          "id": "SIM-0004-s01",
+          "parent_id": null,
+          "name": "Nhận kịch bản",
+          "component": "intake",
+          "status": "COMPLETED",
+          "reason": "Kịch bản do người thiết kế viết; không có request thật.",
+          "inputs": {
+            "scenario": "source_revoked"
+          },
+          "outputs": {
+            "scope": "SIMULATED_ONLY"
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0004-s02",
+          "parent_id": "SIM-0004-s01",
+          "name": "Chốt P1",
+          "component": "score",
+          "status": "SKIPPED",
+          "reason": "Không tạo số điểm hoặc kết quả ML giả.",
+          "inputs": {},
+          "outputs": {
+            "immutable": true,
+            "score": null
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0004-s03",
+          "parent_id": "SIM-0004-s02",
+          "name": "Tra cứu tri thức",
+          "component": "knowledge",
+          "status": "COMPLETED",
+          "reason": "Mô hình hóa nhánh kho tri thức.",
+          "inputs": {
+            "timeout_ms": 1500
+          },
+          "outputs": {
+            "modeled_only": true
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0004-s04",
+          "parent_id": "SIM-0004-s03",
+          "name": "Giữ ngân sách & gửi",
+          "component": "llm",
+          "status": "COMPLETED",
+          "reason": "Mô hình hóa một lượt SENT; không được tự gửi lại.",
+          "inputs": {
+            "limit": 1
+          },
+          "outputs": {
+            "actual_sends": 0,
+            "modeled_sends": 1,
+            "retry_allowed": false
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0004-s05",
+          "parent_id": "SIM-0004-s04",
+          "name": "Kiểm tra đầu ra & nguồn",
+          "component": "validator",
+          "status": "ERROR",
+          "reason": "Mô hình hóa chặn tham chiếu đã thu hồi.",
+          "inputs": {},
+          "outputs": {
+            "external_output_displayed": false
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0004-s06",
+          "parent_id": "SIM-0004-s05",
+          "name": "Trả fallback",
+          "component": "response",
+          "status": "DEGRADED",
+          "reason": "Trả hướng dẫn cố định, giữ P1, lưu lý do suy giảm.",
+          "inputs": {},
+          "outputs": {
+            "status": "DEGRADED",
+            "actual_sends": 0
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        }
+      ],
+      "elapsed_ms": null,
+      "timing_scope": "NOT_MEASURED_AUTHORED_SCENARIO",
+      "scenario": "source_revoked",
+      "scenario_title": "Nguồn bị thu hồi giữa phiên",
+      "modeled_llm_sends": 1,
+      "actual_llm_sends": 0,
+      "budget": {
+        "limit": 1,
+        "reservations": 0,
+        "actual_sends": 0,
+        "modeled_sends": 1,
+        "status": "MODELED_SENT_NO_RETRY"
+      },
+      "trace_type": "AUTHORED_SCENARIO"
+    },
+    {
+      "id": "SIM-0003",
+      "trace_id": "trace-SIM-0003",
+      "created_at": "2026-12-15T10:34:51.682Z",
+      "origin": "scenario",
+      "cohort": "scenario",
+      "status": "DEGRADED",
+      "scenario_status": "APPLIED",
+      "decision": "ABSTAINED",
+      "input_revision": 1,
+      "input_summary": {
+        "character_count": null,
+        "canonical_channel": "synthetic_scenario",
+        "has_url": false,
+        "contains_synthetic_fixture": "invalid_output"
+      },
+      "versions": {
+        "schema_version": "eng01-response.4.0",
+        "rule_version": null,
+        "model_version": null,
+        "calibration_version": null,
+        "policy_version": "ops-simulation.1",
+        "kb_version": "SCENARIO_ONLY"
+      },
+      "ops_policy_version": "ops-simulation.1",
+      "p1": {
+        "decision_status": "ABSTAINED",
+        "score_type": "unavailable",
+        "heuristic_score": null,
+        "calibrated_risk_score": null,
+        "immutable": true,
+        "score_description": "Kịch bản luồng điều khiển; không thực hiện chấm điểm nội dung."
+      },
+      "verification": {
+        "status": "NOT_APPLICABLE",
+        "answer_count": 0,
+        "unknown_count": 0,
+        "p1_unchanged": true,
+        "questions": []
+      },
+      "spans": [
+        {
+          "id": "SIM-0003-s01",
+          "parent_id": null,
+          "name": "Nhận kịch bản",
+          "component": "intake",
+          "status": "COMPLETED",
+          "reason": "Kịch bản do người thiết kế viết; không có request thật.",
+          "inputs": {
+            "scenario": "invalid_output"
+          },
+          "outputs": {
+            "scope": "SIMULATED_ONLY"
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0003-s02",
+          "parent_id": "SIM-0003-s01",
+          "name": "Chốt P1",
+          "component": "score",
+          "status": "SKIPPED",
+          "reason": "Không tạo số điểm hoặc kết quả ML giả.",
+          "inputs": {},
+          "outputs": {
+            "immutable": true,
+            "score": null
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0003-s03",
+          "parent_id": "SIM-0003-s02",
+          "name": "Tra cứu tri thức",
+          "component": "knowledge",
+          "status": "COMPLETED",
+          "reason": "Mô hình hóa nhánh kho tri thức.",
+          "inputs": {
+            "timeout_ms": 1500
+          },
+          "outputs": {
+            "modeled_only": true
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0003-s04",
+          "parent_id": "SIM-0003-s03",
+          "name": "Giữ ngân sách & gửi",
+          "component": "llm",
+          "status": "COMPLETED",
+          "reason": "Mô hình hóa một lượt SENT; không được tự gửi lại.",
+          "inputs": {
+            "limit": 1
+          },
+          "outputs": {
+            "actual_sends": 0,
+            "modeled_sends": 1,
+            "retry_allowed": false
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0003-s05",
+          "parent_id": "SIM-0003-s04",
+          "name": "Kiểm tra đầu ra & nguồn",
+          "component": "validator",
+          "status": "ERROR",
+          "reason": "Mô hình hóa chặn sai schema.",
+          "inputs": {},
+          "outputs": {
+            "external_output_displayed": false
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0003-s06",
+          "parent_id": "SIM-0003-s05",
+          "name": "Trả fallback",
+          "component": "response",
+          "status": "DEGRADED",
+          "reason": "Trả hướng dẫn cố định, giữ P1, lưu lý do suy giảm.",
+          "inputs": {},
+          "outputs": {
+            "status": "DEGRADED",
+            "actual_sends": 0
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        }
+      ],
+      "elapsed_ms": null,
+      "timing_scope": "NOT_MEASURED_AUTHORED_SCENARIO",
+      "scenario": "invalid_output",
+      "scenario_title": "Đầu ra không đạt schema",
+      "modeled_llm_sends": 1,
+      "actual_llm_sends": 0,
+      "budget": {
+        "limit": 1,
+        "reservations": 0,
+        "actual_sends": 0,
+        "modeled_sends": 1,
+        "status": "MODELED_SENT_NO_RETRY"
+      },
+      "trace_type": "AUTHORED_SCENARIO"
+    },
+    {
+      "id": "SIM-0002",
+      "trace_id": "trace-SIM-0002",
+      "created_at": "2026-12-15T10:34:51.682Z",
+      "origin": "scenario",
+      "cohort": "scenario",
+      "status": "DEGRADED",
+      "scenario_status": "APPLIED",
+      "decision": "ABSTAINED",
+      "input_revision": 1,
+      "input_summary": {
+        "character_count": null,
+        "canonical_channel": "synthetic_scenario",
+        "has_url": false,
+        "contains_synthetic_fixture": "llm_timeout"
+      },
+      "versions": {
+        "schema_version": "eng01-response.4.0",
+        "rule_version": null,
+        "model_version": null,
+        "calibration_version": null,
+        "policy_version": "ops-simulation.1",
+        "kb_version": "SCENARIO_ONLY"
+      },
+      "ops_policy_version": "ops-simulation.1",
+      "p1": {
+        "decision_status": "ABSTAINED",
+        "score_type": "unavailable",
+        "heuristic_score": null,
+        "calibrated_risk_score": null,
+        "immutable": true,
+        "score_description": "Kịch bản luồng điều khiển; không thực hiện chấm điểm nội dung."
+      },
+      "verification": {
+        "status": "NOT_APPLICABLE",
+        "answer_count": 0,
+        "unknown_count": 0,
+        "p1_unchanged": true,
+        "questions": []
+      },
+      "spans": [
+        {
+          "id": "SIM-0002-s01",
+          "parent_id": null,
+          "name": "Nhận kịch bản",
+          "component": "intake",
+          "status": "COMPLETED",
+          "reason": "Kịch bản do người thiết kế viết; không có request thật.",
+          "inputs": {
+            "scenario": "llm_timeout"
+          },
+          "outputs": {
+            "scope": "SIMULATED_ONLY"
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0002-s02",
+          "parent_id": "SIM-0002-s01",
+          "name": "Chốt P1",
+          "component": "score",
+          "status": "SKIPPED",
+          "reason": "Không tạo số điểm hoặc kết quả ML giả.",
+          "inputs": {},
+          "outputs": {
+            "immutable": true,
+            "score": null
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0002-s03",
+          "parent_id": "SIM-0002-s02",
+          "name": "Tra cứu tri thức",
+          "component": "knowledge",
+          "status": "COMPLETED",
+          "reason": "Mô hình hóa nhánh kho tri thức.",
+          "inputs": {
+            "timeout_ms": 1500
+          },
+          "outputs": {
+            "modeled_only": true
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0002-s04",
+          "parent_id": "SIM-0002-s03",
+          "name": "Giữ ngân sách & gửi",
+          "component": "llm",
+          "status": "ERROR",
+          "reason": "Mô hình hóa một lượt SENT; không được tự gửi lại.",
+          "inputs": {
+            "limit": 1
+          },
+          "outputs": {
+            "actual_sends": 0,
+            "modeled_sends": 1,
+            "retry_allowed": false
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0002-s05",
+          "parent_id": "SIM-0002-s04",
+          "name": "Kiểm tra đầu ra & nguồn",
+          "component": "validator",
+          "status": "COMPLETED",
+          "reason": "Mô hình hóa kiểm soát đầu ra.",
+          "inputs": {},
+          "outputs": {
+            "external_output_displayed": false
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0002-s06",
+          "parent_id": "SIM-0002-s05",
+          "name": "Trả fallback",
+          "component": "response",
+          "status": "DEGRADED",
+          "reason": "Trả hướng dẫn cố định, giữ P1, lưu lý do suy giảm.",
+          "inputs": {},
+          "outputs": {
+            "status": "DEGRADED",
+            "actual_sends": 0
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        }
+      ],
+      "elapsed_ms": null,
+      "timing_scope": "NOT_MEASURED_AUTHORED_SCENARIO",
+      "scenario": "llm_timeout",
+      "scenario_title": "LLM timeout sau SENT",
+      "modeled_llm_sends": 1,
+      "actual_llm_sends": 0,
+      "budget": {
+        "limit": 1,
+        "reservations": 0,
+        "actual_sends": 0,
+        "modeled_sends": 1,
+        "status": "MODELED_SENT_NO_RETRY"
+      },
+      "trace_type": "AUTHORED_SCENARIO"
+    },
+    {
+      "id": "SIM-0001",
+      "trace_id": "trace-SIM-0001",
+      "created_at": "2026-12-15T10:34:51.682Z",
+      "origin": "scenario",
+      "cohort": "scenario",
+      "status": "DEGRADED",
+      "scenario_status": "APPLIED",
+      "decision": "ABSTAINED",
+      "input_revision": 1,
+      "input_summary": {
+        "character_count": null,
+        "canonical_channel": "synthetic_scenario",
+        "has_url": false,
+        "contains_synthetic_fixture": "knowledge_timeout"
+      },
+      "versions": {
+        "schema_version": "eng01-response.4.0",
+        "rule_version": null,
+        "model_version": null,
+        "calibration_version": null,
+        "policy_version": "ops-simulation.1",
+        "kb_version": "SCENARIO_ONLY"
+      },
+      "ops_policy_version": "ops-simulation.1",
+      "p1": {
+        "decision_status": "ABSTAINED",
+        "score_type": "unavailable",
+        "heuristic_score": null,
+        "calibrated_risk_score": null,
+        "immutable": true,
+        "score_description": "Kịch bản luồng điều khiển; không thực hiện chấm điểm nội dung."
+      },
+      "verification": {
+        "status": "NOT_APPLICABLE",
+        "answer_count": 0,
+        "unknown_count": 0,
+        "p1_unchanged": true,
+        "questions": []
+      },
+      "spans": [
+        {
+          "id": "SIM-0001-s01",
+          "parent_id": null,
+          "name": "Nhận kịch bản",
+          "component": "intake",
+          "status": "COMPLETED",
+          "reason": "Kịch bản do người thiết kế viết; không có request thật.",
+          "inputs": {
+            "scenario": "knowledge_timeout"
+          },
+          "outputs": {
+            "scope": "SIMULATED_ONLY"
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0001-s02",
+          "parent_id": "SIM-0001-s01",
+          "name": "Chốt P1",
+          "component": "score",
+          "status": "SKIPPED",
+          "reason": "Không tạo số điểm hoặc kết quả ML giả.",
+          "inputs": {},
+          "outputs": {
+            "immutable": true,
+            "score": null
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0001-s03",
+          "parent_id": "SIM-0001-s02",
+          "name": "Tra cứu tri thức",
+          "component": "knowledge",
+          "status": "ERROR",
+          "reason": "Mô hình hóa timeout kho tri thức.",
+          "inputs": {
+            "timeout_ms": 1500
+          },
+          "outputs": {
+            "modeled_only": true
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0001-s04",
+          "parent_id": "SIM-0001-s03",
+          "name": "Giữ ngân sách & gửi",
+          "component": "llm",
+          "status": "SKIPPED",
+          "reason": "Mô hình hóa fallback cố định.",
+          "inputs": {
+            "limit": 1
+          },
+          "outputs": {
+            "actual_sends": 0,
+            "modeled_sends": 0,
+            "retry_allowed": false
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0001-s05",
+          "parent_id": "SIM-0001-s04",
+          "name": "Kiểm tra đầu ra & nguồn",
+          "component": "validator",
+          "status": "COMPLETED",
+          "reason": "Mô hình hóa kiểm soát đầu ra.",
+          "inputs": {},
+          "outputs": {
+            "external_output_displayed": false
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        },
+        {
+          "id": "SIM-0001-s06",
+          "parent_id": "SIM-0001-s05",
+          "name": "Trả fallback",
+          "component": "response",
+          "status": "DEGRADED",
+          "reason": "Trả hướng dẫn cố định, giữ P1, lưu lý do suy giảm.",
+          "inputs": {},
+          "outputs": {
+            "status": "DEGRADED",
+            "actual_sends": 0
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "AUTHORED_SCENARIO"
+        }
+      ],
+      "elapsed_ms": null,
+      "timing_scope": "NOT_MEASURED_AUTHORED_SCENARIO",
+      "scenario": "knowledge_timeout",
+      "scenario_title": "Kho tri thức quá hạn",
+      "modeled_llm_sends": 0,
+      "actual_llm_sends": 0,
+      "budget": {
+        "limit": 1,
+        "reservations": 0,
+        "actual_sends": 0,
+        "modeled_sends": 0,
+        "status": "MODELED_FALLBACK"
+      },
+      "trace_type": "AUTHORED_SCENARIO"
+    },
+    {
+      "id": "EXAMPLE-ROW-002",
+      "trace_id": "trace-EXAMPLE-ROW-002",
+      "created_at": "2026-12-15T10:34:51.682Z",
+      "origin": "authored_contract_fixture",
+      "cohort": "session",
+      "status": "COMPLETED",
+      "decision": "HIGH_RISK",
+      "input_revision": 1,
+      "input_summary": {
+        "character_count": 179,
+        "word_count": 41,
+        "channel": "chat",
+        "canonical_channel": "chat",
+        "has_url": false,
+        "contains_synthetic_fixture": "withdrawal",
+        "source_quality": {
+          "modality": "text",
+          "confidence": null,
+          "user_confirmed_text": false
+        }
+      },
+      "versions": {
+        "schema_version": "eng01-response.4.0",
+        "rule_version": "eng01-demo-rules.4.0",
+        "model_version": null,
+        "calibration_version": null,
+        "policy_version": "demo-policy.4.0",
+        "kb_version": "kb-demo.1",
+        "prompt_version": null,
+        "extractor_version": "eng01-demo-extractor.4.0",
+        "profile_version": "investment-demo.4.0"
+      },
+      "ops_policy_version": "ops-simulation.1",
+      "p1": {
+        "decision_status": "HIGH_RISK",
+        "score_type": "demo_heuristic",
+        "calibrated_risk_score": null,
+        "heuristic_score": 0.74,
+        "immutable": true,
+        "score_description": "Điểm quy tắc minh họa; chưa hiệu chỉnh và không phải xác suất lừa đảo.",
+        "decision_basis": "DETERMINISTIC_DEMO_RULES",
+        "unique_scored_signal_count": 2
+      },
+      "verification": {
+        "status": "NOT_STARTED",
+        "answer_count": 0,
+        "unknown_count": 0,
+        "p1_unchanged": true,
+        "questions": []
+      },
+      "spans": [
+        {
+          "id": "EXAMPLE-ROW-002-s01",
+          "parent_id": null,
+          "name": "Nhận đầu vào",
+          "component": "intake",
+          "status": "COMPLETED",
+          "reason": "Đầu vào đã qua kiểm tra cục bộ.",
+          "inputs": {
+            "channel": "chat",
+            "input_revision": 1
+          },
+          "outputs": {
+            "character_count": 179,
+            "has_url": false
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "RECONSTRUCTED_FROM_DEMO_RESPONSE"
+        },
+        {
+          "id": "EXAMPLE-ROW-002-s02",
+          "parent_id": "EXAMPLE-ROW-002-s01",
+          "name": "Trích xuất dấu hiệu",
+          "component": "evidence",
+          "status": "COMPLETED",
+          "reason": "Quy tắc trong trình duyệt; chưa dùng mô hình học máy.",
+          "inputs": {
+            "modality": "text"
+          },
+          "outputs": {
+            "active_spans": 2,
+            "excluded_spans": 0
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "RECONSTRUCTED_FROM_DEMO_RESPONSE"
+        },
+        {
+          "id": "EXAMPLE-ROW-002-s03",
+          "parent_id": "EXAMPLE-ROW-002-s02",
+          "name": "Chất lượng & phạm vi",
+          "component": "gate",
+          "status": "COMPLETED",
+          "reason": "Đủ điều kiện áp dụng quy tắc minh họa.",
+          "inputs": {
+            "modality": "text",
+            "confidence": null,
+            "user_confirmed_text": false
+          },
+          "outputs": {
+            "route": "SCORE",
+            "quality_blocked": false
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "RECONSTRUCTED_FROM_DEMO_RESPONSE"
+        },
+        {
+          "id": "EXAMPLE-ROW-002-s04",
+          "parent_id": "EXAMPLE-ROW-002-s03",
+          "name": "P1 · quy tắc M0",
+          "component": "score",
+          "status": "COMPLETED",
+          "reason": "Chỉ số heuristic; chưa hiệu chỉnh xác suất.",
+          "inputs": {
+            "rule_version": "eng01-demo-rules.4.0"
+          },
+          "outputs": {
+            "decision": "HIGH_RISK",
+            "heuristic_score": 0.74,
+            "calibrated_risk_score": null,
+            "immutable": true
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "RECONSTRUCTED_FROM_DEMO_RESPONSE"
+        },
+        {
+          "id": "EXAMPLE-ROW-002-s05",
+          "parent_id": "EXAMPLE-ROW-002-s04",
+          "name": "Nguồn hướng dẫn",
+          "component": "knowledge",
+          "status": "COMPLETED",
+          "reason": "Đính kèm hướng dẫn tổng quát. Không thực hiện truy hồi vector hoặc kiểm chứng pháp nhân.",
+          "inputs": {
+            "kb_version": "kb-demo.1"
+          },
+          "outputs": {
+            "reference_count": 2,
+            "retrieved_precedents": 0,
+            "match_status": "NOT_PERFORMED"
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "RECONSTRUCTED_FROM_DEMO_RESPONSE"
+        },
+        {
+          "id": "EXAMPLE-ROW-002-s06",
+          "parent_id": "EXAMPLE-ROW-002-s05",
+          "name": "Kiểm chứng chủ động",
+          "component": "context",
+          "status": "WAITING",
+          "reason": "Chờ người dùng lựa chọn bổ sung; tối đa 3 câu.",
+          "inputs": {
+            "max_questions": 3
+          },
+          "outputs": {
+            "question_count": 3,
+            "verification_status": "NOT_STARTED"
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "RECONSTRUCTED_FROM_DEMO_RESPONSE"
+        },
+        {
+          "id": "EXAMPLE-ROW-002-s07",
+          "parent_id": "EXAMPLE-ROW-002-s05",
+          "name": "Ngân sách diễn giải",
+          "component": "llm",
+          "status": "SKIPPED",
+          "reason": "Diễn giải cố định trong demo; không gửi tới nhà cung cấp.",
+          "inputs": {
+            "max_actual_sends": 1
+          },
+          "outputs": {
+            "actual_sends": 0,
+            "generation_mode": "DETERMINISTIC_FALLBACK"
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "RECONSTRUCTED_FROM_DEMO_RESPONSE"
+        },
+        {
+          "id": "EXAMPLE-ROW-002-s08",
+          "parent_id": "EXAMPLE-ROW-002-s07",
+          "name": "Đóng gói kết quả",
+          "component": "response",
+          "status": "COMPLETED",
+          "reason": "Lắp cấu trúc phản hồi bằng JavaScript. Thời gian chỉ đo toàn evaluator; không đo từng bước.",
+          "inputs": {
+            "schema_version": "eng01-response.4.0"
+          },
+          "outputs": {
+            "status": "COMPLETED",
+            "decision": "HIGH_RISK"
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "RECONSTRUCTED_FROM_DEMO_RESPONSE"
+        }
+      ],
+      "elapsed_ms": null,
+      "timing_scope": "browser_demo_rules_only",
+      "scenario": null,
+      "modeled_llm_sends": 0,
+      "actual_llm_sends": 0,
+      "budget": {
+        "limit": 1,
+        "reservations": 0,
+        "actual_sends": 0,
+        "modeled_sends": 0,
+        "status": "DETERMINISTIC_FALLBACK"
+      },
+      "trace_type": "LOGICAL_FLOW_SNAPSHOT",
+      "allowed_question_codes": [
+        "CTX_R02",
+        "CTX_R03",
+        "CTX_R04"
+      ]
+    },
+    {
+      "id": "EXAMPLE-ROW-001",
+      "trace_id": "trace-EXAMPLE-ROW-001",
+      "created_at": "2026-12-15T10:34:51.681Z",
+      "origin": "authored_contract_fixture",
+      "cohort": "session",
+      "status": "COMPLETED",
+      "decision": "HIGH_RISK",
+      "input_revision": 1,
+      "input_summary": {
+        "character_count": 148,
+        "word_count": 33,
+        "channel": "chat",
+        "canonical_channel": "chat",
+        "has_url": true,
+        "contains_synthetic_fixture": "guaranteed",
+        "source_quality": {
+          "modality": "text",
+          "confidence": null,
+          "user_confirmed_text": false
+        }
+      },
+      "versions": {
+        "schema_version": "eng01-response.4.0",
+        "rule_version": "eng01-demo-rules.4.0",
+        "model_version": null,
+        "calibration_version": null,
+        "policy_version": "demo-policy.4.0",
+        "kb_version": "kb-demo.1",
+        "prompt_version": null,
+        "extractor_version": "eng01-demo-extractor.4.0",
+        "profile_version": "investment-demo.4.0"
+      },
+      "ops_policy_version": "ops-simulation.1",
+      "p1": {
+        "decision_status": "HIGH_RISK",
+        "score_type": "demo_heuristic",
+        "calibrated_risk_score": null,
+        "heuristic_score": 0.88,
+        "immutable": true,
+        "score_description": "Điểm quy tắc minh họa; chưa hiệu chỉnh và không phải xác suất lừa đảo.",
+        "decision_basis": "DETERMINISTIC_DEMO_RULES",
+        "unique_scored_signal_count": 4
+      },
+      "verification": {
+        "status": "NOT_STARTED",
+        "answer_count": 0,
+        "unknown_count": 0,
+        "p1_unchanged": true,
+        "questions": []
+      },
+      "spans": [
+        {
+          "id": "EXAMPLE-ROW-001-s01",
+          "parent_id": null,
+          "name": "Nhận đầu vào",
+          "component": "intake",
+          "status": "COMPLETED",
+          "reason": "Đầu vào đã qua kiểm tra cục bộ.",
+          "inputs": {
+            "channel": "chat",
+            "input_revision": 1
+          },
+          "outputs": {
+            "character_count": 148,
+            "has_url": true
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "RECONSTRUCTED_FROM_DEMO_RESPONSE"
+        },
+        {
+          "id": "EXAMPLE-ROW-001-s02",
+          "parent_id": "EXAMPLE-ROW-001-s01",
+          "name": "Trích xuất dấu hiệu",
+          "component": "evidence",
+          "status": "COMPLETED",
+          "reason": "Quy tắc trong trình duyệt; chưa dùng mô hình học máy.",
+          "inputs": {
+            "modality": "text"
+          },
+          "outputs": {
+            "active_spans": 5,
+            "excluded_spans": 0
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "RECONSTRUCTED_FROM_DEMO_RESPONSE"
+        },
+        {
+          "id": "EXAMPLE-ROW-001-s03",
+          "parent_id": "EXAMPLE-ROW-001-s02",
+          "name": "Chất lượng & phạm vi",
+          "component": "gate",
+          "status": "COMPLETED",
+          "reason": "Đủ điều kiện áp dụng quy tắc minh họa.",
+          "inputs": {
+            "modality": "text",
+            "confidence": null,
+            "user_confirmed_text": false
+          },
+          "outputs": {
+            "route": "SCORE",
+            "quality_blocked": false
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "RECONSTRUCTED_FROM_DEMO_RESPONSE"
+        },
+        {
+          "id": "EXAMPLE-ROW-001-s04",
+          "parent_id": "EXAMPLE-ROW-001-s03",
+          "name": "P1 · quy tắc M0",
+          "component": "score",
+          "status": "COMPLETED",
+          "reason": "Chỉ số heuristic; chưa hiệu chỉnh xác suất.",
+          "inputs": {
+            "rule_version": "eng01-demo-rules.4.0"
+          },
+          "outputs": {
+            "decision": "HIGH_RISK",
+            "heuristic_score": 0.88,
+            "calibrated_risk_score": null,
+            "immutable": true
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "RECONSTRUCTED_FROM_DEMO_RESPONSE"
+        },
+        {
+          "id": "EXAMPLE-ROW-001-s05",
+          "parent_id": "EXAMPLE-ROW-001-s04",
+          "name": "Nguồn hướng dẫn",
+          "component": "knowledge",
+          "status": "COMPLETED",
+          "reason": "Đính kèm hướng dẫn tổng quát. Không thực hiện truy hồi vector hoặc kiểm chứng pháp nhân.",
+          "inputs": {
+            "kb_version": "kb-demo.1"
+          },
+          "outputs": {
+            "reference_count": 2,
+            "retrieved_precedents": 0,
+            "match_status": "NOT_PERFORMED"
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "RECONSTRUCTED_FROM_DEMO_RESPONSE"
+        },
+        {
+          "id": "EXAMPLE-ROW-001-s06",
+          "parent_id": "EXAMPLE-ROW-001-s05",
+          "name": "Kiểm chứng chủ động",
+          "component": "context",
+          "status": "WAITING",
+          "reason": "Chờ người dùng lựa chọn bổ sung; tối đa 3 câu.",
+          "inputs": {
+            "max_questions": 3
+          },
+          "outputs": {
+            "question_count": 3,
+            "verification_status": "NOT_STARTED"
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "RECONSTRUCTED_FROM_DEMO_RESPONSE"
+        },
+        {
+          "id": "EXAMPLE-ROW-001-s07",
+          "parent_id": "EXAMPLE-ROW-001-s05",
+          "name": "Ngân sách diễn giải",
+          "component": "llm",
+          "status": "SKIPPED",
+          "reason": "Diễn giải cố định trong demo; không gửi tới nhà cung cấp.",
+          "inputs": {
+            "max_actual_sends": 1
+          },
+          "outputs": {
+            "actual_sends": 0,
+            "generation_mode": "DETERMINISTIC_FALLBACK"
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "RECONSTRUCTED_FROM_DEMO_RESPONSE"
+        },
+        {
+          "id": "EXAMPLE-ROW-001-s08",
+          "parent_id": "EXAMPLE-ROW-001-s07",
+          "name": "Đóng gói kết quả",
+          "component": "response",
+          "status": "COMPLETED",
+          "reason": "Lắp cấu trúc phản hồi bằng JavaScript. Thời gian chỉ đo toàn evaluator; không đo từng bước.",
+          "inputs": {
+            "schema_version": "eng01-response.4.0"
+          },
+          "outputs": {
+            "status": "COMPLETED",
+            "decision": "HIGH_RISK"
+          },
+          "duration_ms": null,
+          "timing_status": "NOT_INSTRUMENTED",
+          "provenance": "RECONSTRUCTED_FROM_DEMO_RESPONSE"
+        }
+      ],
+      "elapsed_ms": null,
+      "timing_scope": "browser_demo_rules_only",
+      "scenario": null,
+      "modeled_llm_sends": 0,
+      "actual_llm_sends": 0,
+      "budget": {
+        "limit": 1,
+        "reservations": 0,
+        "actual_sends": 0,
+        "modeled_sends": 0,
+        "status": "DETERMINISTIC_FALLBACK"
+      },
+      "trace_type": "LOGICAL_FLOW_SNAPSHOT",
+      "allowed_question_codes": [
+        "CTX_R07",
+        "CTX_R06",
+        "CTX_R03"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-000001",
+      "timestamp": "2026-12-15T10:34:51.681Z",
+      "run_id": "EXAMPLE-ROW-001",
+      "trace_id": "trace-EXAMPLE-ROW-001",
+      "cohort": "session",
+      "type": "ANALYSIS_COMPLETED",
+      "level": "INFO",
+      "message": "Hoàn tất phân tích bằng quy tắc trong tab.",
+      "details": {
+        "status": "COMPLETED",
+        "input_revision": 1,
+        "origin": "authored_contract_fixture"
+      },
+      "provenance": "BROWSER_EVENT"
+    },
+    {
+      "id": "evt-000002",
+      "timestamp": "2026-12-15T10:34:51.682Z",
+      "run_id": "EXAMPLE-ROW-002",
+      "trace_id": "trace-EXAMPLE-ROW-002",
+      "cohort": "session",
+      "type": "ANALYSIS_COMPLETED",
+      "level": "INFO",
+      "message": "Hoàn tất phân tích bằng quy tắc trong tab.",
+      "details": {
+        "status": "COMPLETED",
+        "input_revision": 1,
+        "origin": "authored_contract_fixture"
+      },
+      "provenance": "BROWSER_EVENT"
+    },
+    {
+      "id": "evt-000003",
+      "timestamp": "2026-12-15T10:34:51.682Z",
+      "run_id": "SIM-0001",
+      "trace_id": "trace-SIM-0001",
+      "cohort": "scenario",
+      "type": "SCENARIO_EXECUTED",
+      "level": "WARN",
+      "message": "Giữ kết quả P1 đã có; dùng hướng dẫn cố định, ghi trạng thái DEGRADED.",
+      "details": {
+        "scenario": "knowledge_timeout",
+        "status": "DEGRADED"
+      },
+      "provenance": "AUTHORED_SCENARIO"
+    },
+    {
+      "id": "evt-000004",
+      "timestamp": "2026-12-15T10:34:51.682Z",
+      "run_id": "SIM-0002",
+      "trace_id": "trace-SIM-0002",
+      "cohort": "scenario",
+      "type": "SCENARIO_EXECUTED",
+      "level": "WARN",
+      "message": "Một lượt gửi được mô hình hóa đã tiêu ngân sách; fallback và không gửi lại.",
+      "details": {
+        "scenario": "llm_timeout",
+        "status": "DEGRADED"
+      },
+      "provenance": "AUTHORED_SCENARIO"
+    },
+    {
+      "id": "evt-000005",
+      "timestamp": "2026-12-15T10:34:51.682Z",
+      "run_id": "SIM-0003",
+      "trace_id": "trace-SIM-0003",
+      "cohort": "scenario",
+      "type": "SCENARIO_EXECUTED",
+      "level": "WARN",
+      "message": "Mô hình hóa validator chặn đầu ra không hợp lệ và dùng fallback.",
+      "details": {
+        "scenario": "invalid_output",
+        "status": "DEGRADED"
+      },
+      "provenance": "AUTHORED_SCENARIO"
+    },
+    {
+      "id": "evt-000006",
+      "timestamp": "2026-12-15T10:34:51.683Z",
+      "run_id": "SIM-0004",
+      "trace_id": "trace-SIM-0004",
+      "cohort": "scenario",
+      "type": "SCENARIO_EXECUTED",
+      "level": "WARN",
+      "message": "Mô hình hóa kiểm tra nguồn trước hiển thị; chặn diễn giải dựa trên nguồn đã thu hồi.",
+      "details": {
+        "scenario": "source_revoked",
+        "status": "DEGRADED"
+      },
+      "provenance": "AUTHORED_SCENARIO"
+    },
+    {
+      "id": "evt-000007",
+      "timestamp": "2026-12-15T10:34:51.683Z",
+      "run_id": "SIM-0005",
+      "trace_id": "trace-SIM-0005",
+      "cohort": "scenario",
+      "type": "SCENARIO_EXECUTED",
+      "level": "INFO",
+      "message": "include_explanation=false; mô hình hóa nhánh trả EngineResponse với ngân sách gửi bằng 0.",
+      "details": {
+        "scenario": "mfi_zero",
+        "status": "COMPLETED"
+      },
+      "provenance": "AUTHORED_SCENARIO"
+    },
+    {
+      "id": "evt-000008",
+      "timestamp": "2026-12-15T10:34:51.683Z",
+      "run_id": "EXAMPLE-ROW-001",
+      "trace_id": "trace-EXAMPLE-ROW-001",
+      "cohort": "session",
+      "type": "REVIEW_REQUESTED",
+      "level": "INFO",
+      "message": "Người dùng yêu cầu xem xét kết quả.",
+      "details": {
+        "review_id": "fb-0001",
+        "category": "NEEDS_CONTEXT"
+      },
+      "provenance": "BROWSER_EVENT"
+    },
+    {
+      "id": "evt-000009",
+      "timestamp": "2026-12-15T10:34:51.683Z",
+      "run_id": "EXAMPLE-ROW-001",
+      "trace_id": "trace-EXAMPLE-ROW-001",
+      "cohort": "session",
+      "type": "REVIEW_RESOLVED",
+      "level": "INFO",
+      "message": "Đã ghi nhận kết luận thẩm duyệt mô phỏng; P1 được giữ nguyên.",
+      "details": {
+        "review_id": "fb-0001",
+        "outcome": "NEEDS_CONTEXT"
+      },
+      "provenance": "BROWSER_EVENT"
+    }
+  ],
+  "audit": [
+    {
+      "id": "aud-000001",
+      "timestamp": "2026-12-15T10:34:51.681Z",
+      "actor": "demo_operator",
+      "action": "ANALYSIS_RECORDED",
+      "details": {
+        "request_id": "EXAMPLE-ROW-001",
+        "status": "COMPLETED",
+        "input_revision": 1
+      },
+      "scope": "LOCAL_PROTOTYPE"
+    },
+    {
+      "id": "aud-000002",
+      "timestamp": "2026-12-15T10:34:51.682Z",
+      "actor": "demo_operator",
+      "action": "ANALYSIS_RECORDED",
+      "details": {
+        "request_id": "EXAMPLE-ROW-002",
+        "status": "COMPLETED",
+        "input_revision": 1
+      },
+      "scope": "LOCAL_PROTOTYPE"
+    },
+    {
+      "id": "aud-000003",
+      "timestamp": "2026-12-15T10:34:51.682Z",
+      "actor": "demo_operator",
+      "action": "SCENARIO_EXECUTED",
+      "details": {
+        "request_id": "SIM-0001",
+        "scenario": "knowledge_timeout",
+        "policy_version": "ops-simulation.1"
+      },
+      "scope": "LOCAL_PROTOTYPE"
+    },
+    {
+      "id": "aud-000004",
+      "timestamp": "2026-12-15T10:34:51.682Z",
+      "actor": "demo_operator",
+      "action": "SCENARIO_EXECUTED",
+      "details": {
+        "request_id": "SIM-0002",
+        "scenario": "llm_timeout",
+        "policy_version": "ops-simulation.1"
+      },
+      "scope": "LOCAL_PROTOTYPE"
+    },
+    {
+      "id": "aud-000005",
+      "timestamp": "2026-12-15T10:34:51.682Z",
+      "actor": "demo_operator",
+      "action": "SCENARIO_EXECUTED",
+      "details": {
+        "request_id": "SIM-0003",
+        "scenario": "invalid_output",
+        "policy_version": "ops-simulation.1"
+      },
+      "scope": "LOCAL_PROTOTYPE"
+    },
+    {
+      "id": "aud-000006",
+      "timestamp": "2026-12-15T10:34:51.683Z",
+      "actor": "demo_operator",
+      "action": "SCENARIO_EXECUTED",
+      "details": {
+        "request_id": "SIM-0004",
+        "scenario": "source_revoked",
+        "policy_version": "ops-simulation.1"
+      },
+      "scope": "LOCAL_PROTOTYPE"
+    },
+    {
+      "id": "aud-000007",
+      "timestamp": "2026-12-15T10:34:51.683Z",
+      "actor": "demo_operator",
+      "action": "SCENARIO_EXECUTED",
+      "details": {
+        "request_id": "SIM-0005",
+        "scenario": "mfi_zero",
+        "policy_version": "ops-simulation.1"
+      },
+      "scope": "LOCAL_PROTOTYPE"
+    },
+    {
+      "id": "aud-000008",
+      "timestamp": "2026-12-15T10:34:51.683Z",
+      "actor": "demo_operator",
+      "action": "REVIEW_REQUESTED",
+      "details": {
+        "review_id": "fb-0001",
+        "request_id": "EXAMPLE-ROW-001",
+        "category": "NEEDS_CONTEXT"
+      },
+      "scope": "LOCAL_PROTOTYPE"
+    },
+    {
+      "id": "aud-000009",
+      "timestamp": "2026-12-15T10:34:51.683Z",
+      "actor": "demo_operator",
+      "action": "REVIEW_RESOLVED",
+      "details": {
+        "review_id": "fb-0001",
+        "request_id": "EXAMPLE-ROW-001",
+        "outcome": "NEEDS_CONTEXT"
+      },
+      "scope": "LOCAL_PROTOTYPE"
+    },
+    {
+      "id": "aud-000010",
+      "timestamp": "2026-12-15T10:34:51.683Z",
+      "actor": "demo_operator",
+      "action": "BATCH_UPDATED",
+      "details": {
+        "job_id": "EXAMPLE-JOB",
+        "total": 2,
+        "completed": 2,
+        "errors": 0
+      },
+      "scope": "LOCAL_PROTOTYPE"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "fb-0001",
+      "request_id": "EXAMPLE-ROW-001",
+      "category": "NEEDS_CONTEXT",
+      "status": "RESOLVED",
+      "created_at": "2026-12-15T10:34:51.683Z",
+      "updated_at": "2026-12-15T10:34:51.683Z",
+      "resolved_at": "2026-12-15T10:34:51.683Z",
+      "outcome": "NEEDS_CONTEXT",
+      "reviewer": "demo_operator",
+      "label_status": "USER_REPORTED_NOT_GROUND_TRUTH"
+    }
+  ],
+  "incidents": [
+    {
+      "id": "inc-SIM-0004",
+      "run_id": "SIM-0004",
+      "cohort": "scenario",
+      "kind": "source_revoked",
+      "status": "RECORDED",
+      "created_at": "2026-12-15T10:34:51.683Z",
+      "message": "Nguồn bị thu hồi giữa phiên",
+      "actual_outage": false
+    },
+    {
+      "id": "inc-SIM-0003",
+      "run_id": "SIM-0003",
+      "cohort": "scenario",
+      "kind": "invalid_output",
+      "status": "RECORDED",
+      "created_at": "2026-12-15T10:34:51.682Z",
+      "message": "Đầu ra không đạt schema",
+      "actual_outage": false
+    },
+    {
+      "id": "inc-SIM-0002",
+      "run_id": "SIM-0002",
+      "cohort": "scenario",
+      "kind": "llm_timeout",
+      "status": "RECORDED",
+      "created_at": "2026-12-15T10:34:51.682Z",
+      "message": "LLM timeout sau SENT",
+      "actual_outage": false
+    },
+    {
+      "id": "inc-SIM-0001",
+      "run_id": "SIM-0001",
+      "cohort": "scenario",
+      "kind": "knowledge_timeout",
+      "status": "RECORDED",
+      "created_at": "2026-12-15T10:34:51.682Z",
+      "message": "Kho tri thức quá hạn",
+      "actual_outage": false
+    }
+  ],
+  "jobs": [
+    {
+      "id": "EXAMPLE-JOB",
+      "total": 2,
+      "completed": 2,
+      "errors": 0,
+      "run_ids": [
+        "EXAMPLE-ROW-001",
+        "EXAMPLE-ROW-002"
+      ],
+      "updated_at": "2026-12-15T10:34:51.683Z",
+      "scope": "BROWSER_BATCH",
+      "label_status": "UNLABELED_NOT_BENCHMARK"
+    }
+  ],
+  "policy": {
+    "version": "ops-simulation.1",
+    "updated_at": "2026-12-15T10:34:51.679Z",
+    "timeout_ms": 1500,
+    "review_required": true,
+    "allow_explanation": true,
+    "scope": "SIMULATION_ONLY"
+  },
+  "scenario_catalog": [
+    {
+      "id": "knowledge_timeout",
+      "title": "Kho tri thức quá hạn",
+      "description": "Giữ kết quả P1 đã có; dùng hướng dẫn cố định, ghi trạng thái DEGRADED.",
+      "kind": "knowledge_timeout"
+    },
+    {
+      "id": "llm_timeout",
+      "title": "LLM timeout sau SENT",
+      "description": "Một lượt gửi được mô hình hóa đã tiêu ngân sách; fallback và không gửi lại.",
+      "kind": "llm_timeout"
+    },
+    {
+      "id": "invalid_output",
+      "title": "Đầu ra không đạt schema",
+      "description": "Mô hình hóa validator chặn đầu ra không hợp lệ và dùng fallback.",
+      "kind": "invalid_output"
+    },
+    {
+      "id": "source_revoked",
+      "title": "Nguồn bị thu hồi giữa phiên",
+      "description": "Mô hình hóa kiểm tra nguồn trước hiển thị; chặn diễn giải dựa trên nguồn đã thu hồi.",
+      "kind": "source_revoked"
+    },
+    {
+      "id": "mfi_zero",
+      "title": "MFI không gọi LLM",
+      "description": "include_explanation=false; mô hình hóa nhánh trả EngineResponse với ngân sách gửi bằng 0.",
+      "kind": "mfi_zero"
+    }
+  ],
+  "retention": {
+    "storage": "TAB_MEMORY_ONLY",
+    "max_runs": 250,
+    "max_events": 3000,
+    "max_audit": 1000
+  },
+  "dropped": {
+    "runs": 0,
+    "events": 0,
+    "audit": 0
+  }
+}

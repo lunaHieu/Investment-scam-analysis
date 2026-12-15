@@ -1,5 +1,7 @@
 # Áp dụng baseline ENG01 từ ngày 13/12/2026
 
+**Cập nhật 16/12/2026.** Áp dụng [ADD-04](../baseline/04_PHAM_VI_HO_SO_TINH_HUONG.md) cho hồ sơ nhiều nguồn. [Thiết kế v4.1](../specs/eng01/v4.1/README.md) bổ sung hành trình User/Admin, kiểm thử, nghiên cứu và vận hành. Các khác biệt về phiên bản, ngưỡng và giới hạn đầu vào được ghi tại [quyết định hợp đồng](../CONTRACT_DECISIONS.md).
+
 Theo xác nhận của chủ đề tài trong cuộc trao đổi ngày 13/12/2026, kế hoạch thực hiện ENG01 áp dụng bộ ENG01_MFI_Addendum_v1.0 (ADD-01, ADD-02, ADD-03).
 
 Các điểm xung đột D01–D09 dùng quyết định trong bộ bổ sung; các phần khác tiếp tục theo ENG01 v3.0. MFI-01 là bối cảnh tích hợp NCKH. Đề cương KLTN dùng giám sát phạm vi, mục tiêu và tiến độ.

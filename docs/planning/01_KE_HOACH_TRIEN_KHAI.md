@@ -2,6 +2,8 @@
 
 Phiên bản 1.0; ngày 13/12/2026. Baseline: ENG01 v3.0 và ADD-01/02/03 v1.0 đã được chủ đề tài chọn áp dụng.
 
+**Cập nhật 16/12/2026.** [Ma trận v4.1](../specs/eng01/v4.1/README.md) gắn User/Admin với [backlog hiện hành](BACKLOG.md). Ưu tiên BE-11 và BE-10 trước khi có model. Phần dưới ghi lại điểm xuất phát và các mốc dự kiến của kế hoạch gốc.
+
 ## 1. Mục tiêu và điểm xuất phát
 
 Xây dựng ENG01 thành một hệ thống KLTN chạy độc lập: tiếp nhận nội dung đầu tư và URL, tính P1 theo mô hình/policy đã khóa, đưa ra bằng chứng, hướng dẫn khi chưa đủ căn cứ, hỏi xác minh qua Agent và sinh giải thích theo KN-First. Sau khi KLTN ổn định, bàn giao adapter để tích hợp MFI-01.
@@ -29,6 +31,8 @@ MLOps quản lý vòng đời dữ liệu và mô hình: từ dữ liệu đến
 Các phần có thể chia cho nhiều người về sau, nhưng kế hoạch hiện tại không mặc định có nhân lực bổ sung hoặc gán việc của ENG01 cho ENG02/ENG03. Phần NCKH chung chỉ chốt trách nhiệm khi có bàn giao thực tế.
 
 ## 3. Thứ tự thực hiện và đường phụ thuộc
+
+Thứ tự dưới đây là kế hoạch ban đầu ngày 13/12. Từ 15/12, dùng [thứ tự ưu tiên hiện hành](../NEXT_STEPS.md) để triển khai lõi đơn, bằng chứng, hồ sơ nhiều tin và xác minh trong thời gian chờ chọn model. Mốc train/calibrate dưới đây áp dụng khi phía ML bàn giao.
 
 1. Chốt hợp đồng và cấu trúc dự án; kiểm chứng nguồn dữ liệu.
 2. Làm dữ liệu/split và extractor; xây BE/FE khung theo schema trong cùng giai đoạn. Khung có thể dùng fixture được gắn nhãn rõ, không báo là mô hình thật.

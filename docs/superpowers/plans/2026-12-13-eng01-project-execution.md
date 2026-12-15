@@ -20,7 +20,11 @@ Ngày lập: 13/12/2026. Đây là kế hoạch điều hành từ hiện trạn
 
 **B0 triển khai dần:** [Feature 002](../../../specs/002-case-input-contracts/spec.md) chốt input contract và boundary relation; standalone CaseInput không đổi wire/API đang có. BACKLOG.csv bổ sung CAS-01–08 (tổng 55 task); B1 dùng task core cũ, CAS-03–08 bao normalize/relation, persistence, UI, E1/E2/E3 và adapter. Xem [reuse/verify report](../../../reports/CASE_INPUT_CONTRACTS.md); không suy B2 runtime hoàn tất từ DTO.
 
+**Cập nhật 16/12/2026.** Sau B0, [backlog](../../planning/BACKLOG.md) tăng từ 55 lên 64 đầu việc. [Bộ v4.1](../../specs/eng01/v4.1/README.md) cung cấp mẫu UI và luồng đối chiếu. B1 có thể nghiệm thu riêng phần đến Cổng 1 (BE-11) và trace (BE-10) khi chưa nhận artifact.
+
 ## Global Constraints
+
+Từ 15/12/2026, chọn đầu việc theo [thứ tự ưu tiên và tiêu chí kiểm tra từng chặng](../../NEXT_STEPS.md). Các task chi tiết dưới đây tiếp tục mô tả phạm vi và phụ thuộc của từng phần.
 
 - Áp dụng ENG01 v3.0 và ADD-01/02/03 cho D01–D09; giữ kiến trúc [ARC-01](../../ARCHITECTURE.md) và [constitution](../../../.specify/memory/constitution.md).
 - Text tối đa 10.000 Unicode code point; URL tối đa 2.048 code point; không cắt ngầm.

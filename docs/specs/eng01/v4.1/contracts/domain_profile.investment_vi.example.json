@@ -1,0 +1,113 @@
+{
+  "profile_id": "investment_vi_v1",
+  "profile_version": "4.0-draft",
+  "status": "PROPOSED_NOT_VALIDATED",
+  "primary_task": "investment_scam_binary_risk",
+  "language_support": {
+    "vi": "DEMO_RULES_ONLY",
+    "en": "PLANNED_NOT_VALIDATED",
+    "other": "ABSTAIN_OR_ROUTE"
+  },
+  "input_adapters": {
+    "text": "PROTOTYPE",
+    "url_lexical": "PROTOTYPE_NO_FETCH",
+    "ocr_text": "TEXT_PASTE_WITH_QUALITY",
+    "asr_text": "PLANNED_EXTERNAL_ADAPTER"
+  },
+  "patterns": [
+    "guaranteed_return",
+    "capital_guarantee",
+    "broker_impersonation",
+    "unverified_investment_app",
+    "advance_withdrawal_fee",
+    "pyramid_referral",
+    "relationship_investment",
+    "high_pressure_solicitation"
+  ],
+  "primary_labels": [
+    "scam",
+    "non_scam",
+    "unknown"
+  ],
+  "scope_boundaries": {
+    "website_phishing": "ENG02 URL/page analysis adapter planned; investment risk and phishing risk are different targets",
+    "media_authenticity": "ENG03 adapter planned; ENG01 analyzes extracted claims only",
+    "transaction_behavior": "Outside this ENG01 project; no FIN19 threshold or transaction model reuse"
+  },
+  "production_thresholds": null,
+  "production_calibrator": null,
+  "legacy_proposals": {
+    "uncertainty_interval": [
+      0.42,
+      0.58
+    ],
+    "question_interval": [
+      0.35,
+      0.85
+    ],
+    "status": "LEGACY_PROPOSED_NOT_VALIDATED"
+  },
+  "rules": [
+    {
+      "id": "FIN_R01",
+      "signal": "Unusually high fixed promised returns",
+      "scope": "Asserted offer; exclude quoted warnings/negated claims"
+    },
+    {
+      "id": "FIN_R02",
+      "signal": "Guaranteed capital or no-loss assertion",
+      "scope": "Exclude legitimate negative risk disclosures"
+    },
+    {
+      "id": "FIN_R03",
+      "signal": "Private coaching/entrusted trading solicitation",
+      "scope": "Contextual, not automatically fraudulent"
+    },
+    {
+      "id": "FIN_R04",
+      "signal": "Payment into a personal/third-party account",
+      "scope": "Require explicit text or self-report; not infer from number/name"
+    },
+    {
+      "id": "FIN_R05",
+      "signal": "Additional fee/tax to unlock withdrawal",
+      "scope": "Require withdrawal context"
+    },
+    {
+      "id": "URL_R01",
+      "signal": "Possible brand impersonation",
+      "scope": "Lexical similarity not verified impersonation"
+    },
+    {
+      "id": "URL_R02",
+      "signal": "TLD weak lexical signal",
+      "scope": "Never sufficient alone for HIGH_RISK"
+    },
+    {
+      "id": "URL_R03",
+      "signal": "Misleading URL structure",
+      "scope": "Host exact parsing; not substring allowlist"
+    },
+    {
+      "id": "URL_R04",
+      "signal": "Shortened link obscures destination",
+      "scope": "No expansion or risk verdict from shortener alone"
+    }
+  ],
+  "input_policy": {
+    "max_text_codepoints": 20000,
+    "max_url_chars": 2048,
+    "allowed_schemes": [
+      "http",
+      "https"
+    ],
+    "fetch_external_urls": false
+  },
+  "knowledge_policy": {
+    "reference_guidance_is_case_evidence": false,
+    "llm_max_calls_per_assessment_lifecycle": 1,
+    "include_explanation_false_calls": 0,
+    "raw_cross_user_cache": false
+  },
+  "warning": "This is a configuration contract, not a loaded production profile. Runtime demo rule implementation is in the standalone Workbench."
+}

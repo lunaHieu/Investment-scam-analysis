@@ -6,7 +6,7 @@
 
 1. Đọc [baseline đã áp dụng](planning/00_AP_DUNG_BASELINE.md) và [quyết định thống nhất D01–D09](baseline/01_QUYET_DINH_THONG_NHAT.md). Bộ bổ sung điều chỉnh đúng các xung đột đã liệt kê; phần còn lại tiếp tục theo ENG01 v3.0.
    Phạm vi hồ sơ tình huống đã được chủ đề tài chấp thuận tại [ADD-04](baseline/04_PHAM_VI_HO_SO_TINH_HUONG.md); áp dụng D10–D16 cho phần mở rộng và giữ bản nguồn để đối chiếu.
-2. Tra [đặc tả ENG01](specs/eng01/README.md) khi triển khai tính năng; dùng [hợp đồng tích hợp](baseline/02_HOP_DONG_TICH_HOP.md) khi làm adapter MFI.
+2. Tra [thiết kế v4.1 và đối chiếu 22 màn hình](specs/eng01/v4.1/README.md) cho User/Admin, nghiên cứu và vận hành. Khi làm adapter MFI dùng [hợp đồng tích hợp](baseline/02_HOP_DONG_TICH_HOP.md).
 3. Tra [kiến trúc code](ARCHITECTURE.md), [database](DATABASE.md) và [các quyết định contract hiện tại](CONTRACT_DECISIONS.md) để biết cách triển khai trong repo. Nếu code còn thiếu so với đặc tả, ghi vào backlog; không suy ra đặc tả đã được nghiệm thu từ sự tồn tại của code.
 4. Theo dõi [kế hoạch](planning/01_KE_HOACH_TRIEN_KHAI.md), [backlog](planning/BACKLOG.md) và [việc tiếp theo](NEXT_STEPS.md). Đối chiếu [nghiệm thu và minh chứng](baseline/03_NGHIEM_THU_VA_MINH_CHUNG.md) trước khi kết luận hoàn thành.
 
@@ -20,7 +20,8 @@ Bản công khai được ẩn danh ngày 14/12/2026: tên thành viên được
 | --- | --- |
 | [specs/eng01/](specs/eng01/README.md) | 7 tài liệu ENG01 v3.0 chuyển từ Word/HTML sang Markdown |
 | [baseline/](baseline/README.md) | Bộ bổ sung đã thống nhất, hợp đồng, nghiệm thu, sổ claim và fixture |
-| [planning/](planning/README.md) | Baseline áp dụng, kế hoạch và 55 đầu việc (gồm CAS-01–08) |
+| [v4.1](specs/eng01/v4.1/README.md) | Workbench ngoại tuyến, tài liệu 00–19, contract tham khảo và [manifest nhập riêng](specs/eng01/v4.1/IMPORT_MANIFEST.json) |
+| [planning/](planning/README.md) | Baseline áp dụng, kế hoạch và 64 đầu việc (9 bổ sung từ v4.1) |
 | [context/](context/README.md) | 6 tài liệu MFI-01 v0.9 và đề cương KLTN |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Ranh giới module và hướng phụ thuộc trong code |
 | [DATABASE.md](DATABASE.md) | Thiết kế DB đang triển khai, migration, quyền và TTL |
@@ -30,6 +31,7 @@ Bản công khai được ẩn danh ngày 14/12/2026: tên thành viên được
 | [Audit rulebase](reviews/2026-12-13-rulebase-audit.md) | 16 định nghĩa luật, coverage/ngữ cảnh và giới hạn bằng chứng precision/prevalence |
 | [ADD-04 — Hồ sơ tình huống](baseline/04_PHAM_VI_HO_SO_TINH_HUONG.md) | Phạm vi đã chấp thuận, dữ liệu/mock, contract semantics và 16 ca nghiệm thu mới chưa chạy |
 | [Nghiên cứu phương án phạm vi](proposals/2026-12-13-scope-and-evaluation-proposal.md) | Hồ sơ phân tích A/B/C; phương án B đã được chọn, bản áp dụng là ADD-04 |
+| [Đối chiếu pipeline ENG02 và ENG03](proposals/2026-12-15-doi-chieu-pipeline-eng02-eng03.md) | Đề xuất ưu tiên B0–B4, ca đối chứng và minh chứng cần thu ở từng chặng ENG01 |
 | [Nguồn nghiên cứu phạm vi](research/2026-12-13-scope-sources.md) | Nguồn chính thức/nghiên cứu đã đọc, locator và giới hạn truy cập |
 | [NEXT_STEPS.md](NEXT_STEPS.md) | Thứ tự công việc tiếp theo |
 | [../reports/](../reports/) | Báo cáo kiểm tra theo từng mốc; không thay cho đặc tả |

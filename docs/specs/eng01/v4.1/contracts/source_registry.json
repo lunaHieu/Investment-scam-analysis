@@ -1,0 +1,83 @@
+{
+  "version": "4.0",
+  "sources": [
+    {
+      "id": "REF_FTC_INVESTMENT",
+      "title": "Investment Scams",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/investment-scams",
+      "jurisdiction": "US",
+      "use": "General warning patterns only; no entity verification",
+      "accessed_on": "2026-12-15",
+      "review_status": "REFERENCE_ONLY_NOT_PRODUCTION_KB",
+      "case_label_source": false
+    },
+    {
+      "id": "REF_SEC_IMPERSONATION",
+      "title": "Impersonation Schemes",
+      "publisher": "SEC Investor.gov",
+      "url": "https://www.investor.gov/protect-your-investments/fraud/types-fraud/impersonation-schemes",
+      "jurisdiction": "US",
+      "use": "Independent contact verification; a registered entity name does not authenticate a messenger",
+      "accessed_on": "2026-12-15",
+      "review_status": "REFERENCE_ONLY_NOT_PRODUCTION_KB",
+      "case_label_source": false
+    },
+    {
+      "id": "REF_SKLEARN_GROUPS",
+      "title": "Cross-validation: evaluating estimator performance",
+      "publisher": "scikit-learn",
+      "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+      "jurisdiction": null,
+      "use": "Grouped evaluation design",
+      "accessed_on": "2026-12-15",
+      "review_status": "REFERENCE_ONLY_NOT_PRODUCTION_KB",
+      "case_label_source": false
+    },
+    {
+      "id": "REF_SKLEARN_CALIBRATION",
+      "title": "Probability calibration",
+      "publisher": "scikit-learn",
+      "url": "https://scikit-learn.org/stable/modules/calibration.html",
+      "jurisdiction": null,
+      "use": "Separate calibration evidence from discrimination",
+      "accessed_on": "2026-12-15",
+      "review_status": "REFERENCE_ONLY_NOT_PRODUCTION_KB",
+      "case_label_source": false
+    },
+    {
+      "id": "REF_OAS31",
+      "title": "OpenAPI Specification 3.1.0",
+      "publisher": "OpenAPI Initiative",
+      "url": "https://spec.openapis.org/oas/v3.1.0.html",
+      "jurisdiction": null,
+      "use": "Contract format",
+      "accessed_on": "2026-12-15",
+      "review_status": "REFERENCE_ONLY_NOT_PRODUCTION_KB",
+      "case_label_source": false
+    },
+    {
+      "id": "REF_WCAG22",
+      "title": "Web Content Accessibility Guidelines 2.2",
+      "publisher": "W3C",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "jurisdiction": null,
+      "use": "Design reference; no full conformance certification",
+      "accessed_on": "2026-12-15",
+      "review_status": "REFERENCE_ONLY_NOT_PRODUCTION_KB",
+      "case_label_source": false
+    },
+    {
+      "id": "REF_PG_FTS",
+      "title": "Controlling Text Search",
+      "publisher": "PostgreSQL",
+      "url": "https://www.postgresql.org/docs/15/textsearch-controls.html",
+      "jurisdiction": null,
+      "use": "tsvector and ranking functions; no automatic BM25 claim",
+      "accessed_on": "2026-12-15",
+      "review_status": "REFERENCE_ONLY_NOT_PRODUCTION_KB",
+      "case_label_source": false
+    }
+  ],
+  "note": "Sources were opened during design research. No cached full articles, no licensed-person check, no automatically approved runtime knowledge entries."
+}

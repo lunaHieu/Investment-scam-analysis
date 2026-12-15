@@ -4,6 +4,8 @@ Quyết định ARC-01, phiên bản eng01-boundaries-1.0, ngày 13/12/2026. Áp
 
 ## 1. Kiểu tổ chức
 
+[Kiến trúc prototype v4.1](specs/eng01/v4.1/ENG01_04_Architecture_v4.1.html) mô tả 22 màn hình dùng chung trạng thái trong một tab. Khi nối dịch vụ, application điều phối assessment và kiểm quyền theo hồ sơ, infrastructure thực hiện lưu trữ và ghi telemetry qua port. Frontend hiển thị kết quả được phép xem. Tách quyền xuất phiếu có dữ liệu nguồn khỏi quyền xuất trace đã lược nội dung. [Ánh xạ sang backlog](specs/eng01/v4.1/README.md).
+
 ENG01 dùng modular monolith: một codebase có các module được kiểm soát, backend chạy một ứng dụng. Frontend là một ứng dụng riêng; PostgreSQL là một dịch vụ riêng; MLOps chạy ngoại tuyến bằng lệnh riêng. Một repo không đồng nghĩa một process, một môi trường phụ thuộc hoặc một gói phát hành duy nhất.
 
 Hạn chế số lớp ở mức cần thiết: domain chứa policy; application tổ chức use case và định nghĩa port; infrastructure hiện thực I/O; interfaces chuyển HTTP thành lời gọi use case. bootstrap là composition root, chọn và nối các thành phần cụ thể. Các domain nhỏ được dùng trực tiếp; chưa dựng event bus, service discovery hoặc chia nhiều microservice cho ENG01.

@@ -1,0 +1,1296 @@
+{
+  "type": "object",
+  "properties": {
+    "export_type": {
+      "const": "ENG01_OPERATIONS_DEMO_REDACTED"
+    },
+    "exported_at": {
+      "type": "string"
+    },
+    "data_status": {
+      "const": "LOCAL_DEMO_NOT_BENCHMARK"
+    },
+    "privacy": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": "string"
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Run"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          },
+          "run_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "trace_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cohort": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "$ref": "#/$defs/SafeDetails"
+          },
+          "provenance": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "timestamp",
+          "run_id",
+          "trace_id",
+          "cohort",
+          "type",
+          "level",
+          "message",
+          "details",
+          "provenance"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "audit": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          },
+          "actor": {
+            "const": "demo_operator"
+          },
+          "action": {
+            "type": "string"
+          },
+          "details": {
+            "$ref": "#/$defs/SafeDetails"
+          },
+          "scope": {
+            "const": "LOCAL_PROTOTYPE"
+          }
+        },
+        "required": [
+          "id",
+          "timestamp",
+          "actor",
+          "action",
+          "details",
+          "scope"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "OPEN",
+              "RESOLVED"
+            ]
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          },
+          "resolved_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "outcome": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reviewer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "label_status": {
+            "const": "USER_REPORTED_NOT_GROUND_TRUTH"
+          }
+        },
+        "required": [
+          "id",
+          "request_id",
+          "category",
+          "status",
+          "created_at",
+          "updated_at",
+          "resolved_at",
+          "outcome",
+          "reviewer",
+          "label_status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "incidents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "run_id": {
+            "type": "string"
+          },
+          "cohort": {
+            "const": "scenario"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "actual_outage": {
+            "const": false
+          }
+        },
+        "required": [
+          "id",
+          "run_id",
+          "cohort",
+          "kind",
+          "status",
+          "created_at",
+          "message",
+          "actual_outage"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "errors": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "run_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "updated_at": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "label_status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "total",
+          "completed",
+          "errors",
+          "run_ids",
+          "updated_at",
+          "scope",
+          "label_status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 10000
+        },
+        "review_required": {
+          "type": "boolean"
+        },
+        "allow_explanation": {
+          "type": "boolean"
+        },
+        "scope": {
+          "const": "SIMULATION_ONLY"
+        }
+      },
+      "required": [
+        "version",
+        "updated_at",
+        "timeout_ms",
+        "review_required",
+        "allow_explanation",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "scenario_catalog": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "description",
+          "kind"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "retention": {
+      "type": "object",
+      "properties": {
+        "storage": {
+          "const": "TAB_MEMORY_ONLY"
+        },
+        "max_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_events": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_audit": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "storage",
+        "max_runs",
+        "max_events",
+        "max_audit"
+      ],
+      "additionalProperties": false
+    },
+    "dropped": {
+      "type": "object",
+      "properties": {
+        "runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "events": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "audit": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "runs",
+        "events",
+        "audit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "export_type",
+    "exported_at",
+    "data_status",
+    "privacy",
+    "started_at",
+    "runs",
+    "events",
+    "audit",
+    "reviews",
+    "incidents",
+    "jobs",
+    "policy",
+    "scenario_catalog",
+    "retention",
+    "dropped"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ENG01 v4.1 offline operations export",
+  "description": "Current prototype-only export contract; no network or production telemetry. Schema checks do not replace field redaction and access control.",
+  "x-status": "OFFLINE_PROTOTYPE_CONTRACT",
+  "x-core-response-contract": "eng01-response.4.0",
+  "$defs": {
+    "Span": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "parent_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "component": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "COMPLETED",
+            "SKIPPED",
+            "WAITING",
+            "ERROR",
+            "DEGRADED"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "inputs": {
+          "type": "object"
+        },
+        "outputs": {
+          "type": "object"
+        },
+        "duration_ms": {
+          "const": null
+        },
+        "timing_status": {
+          "const": "NOT_INSTRUMENTED"
+        },
+        "provenance": {
+          "enum": [
+            "RECONSTRUCTED_FROM_DEMO_RESPONSE",
+            "AUTHORED_SCENARIO"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "parent_id",
+        "name",
+        "component",
+        "status",
+        "reason",
+        "inputs",
+        "outputs",
+        "duration_ms",
+        "timing_status",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "Run": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "trace_id": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string"
+        },
+        "cohort": {
+          "enum": [
+            "session",
+            "scenario"
+          ]
+        },
+        "status": {
+          "enum": [
+            "COMPLETED",
+            "DEGRADED",
+            "ABSTAINED",
+            "OUT_OF_SCOPE",
+            "ERROR"
+          ]
+        },
+        "scenario_status": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string"
+        },
+        "input_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "input_summary": {
+          "type": "object",
+          "properties": {
+            "character_count": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "word_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "channel": {
+              "type": "string"
+            },
+            "canonical_channel": {
+              "type": "string"
+            },
+            "has_url": {
+              "type": "boolean"
+            },
+            "contains_synthetic_fixture": {
+              "type": [
+                "boolean",
+                "string",
+                "null"
+              ]
+            },
+            "source_quality": {
+              "type": "object",
+              "properties": {
+                "modality": {
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "user_confirmed_text": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "modality",
+                "confidence",
+                "user_confirmed_text"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "versions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "ops_policy_version": {
+          "type": "string"
+        },
+        "p1": {
+          "type": "object",
+          "properties": {
+            "decision_status": {
+              "type": "string"
+            },
+            "score_type": {
+              "enum": [
+                "demo_heuristic",
+                "unavailable"
+              ]
+            },
+            "heuristic_score": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "calibrated_risk_score": {
+              "const": null
+            },
+            "immutable": {
+              "const": true
+            },
+            "score_description": {
+              "type": "string"
+            },
+            "decision_basis": {
+              "type": "string"
+            },
+            "unique_scored_signal_count": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "decision_status",
+            "score_type",
+            "heuristic_score",
+            "calibrated_risk_score",
+            "immutable"
+          ],
+          "additionalProperties": false
+        },
+        "verification": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string"
+            },
+            "answer_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "unknown_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "p1_unchanged": {
+              "const": true
+            },
+            "questions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "question_code": {
+                    "type": "string"
+                  },
+                  "answer_code": {
+                    "enum": [
+                      "YES",
+                      "NO",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "source": {
+                    "const": "USER_REPORTED_UNVERIFIED"
+                  }
+                },
+                "required": [
+                  "question_code",
+                  "answer_code",
+                  "source"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "status",
+            "answer_count",
+            "unknown_count",
+            "p1_unchanged",
+            "questions"
+          ],
+          "additionalProperties": false
+        },
+        "spans": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Span"
+          }
+        },
+        "elapsed_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "timing_scope": {
+          "type": "string"
+        },
+        "scenario": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scenario_title": {
+          "type": "string"
+        },
+        "modeled_llm_sends": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "actual_llm_sends": {
+          "const": 0
+        },
+        "budget": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "reservations": {
+              "const": 0
+            },
+            "actual_sends": {
+              "const": 0
+            },
+            "modeled_sends": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "limit",
+            "reservations",
+            "actual_sends",
+            "modeled_sends",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "trace_type": {
+          "enum": [
+            "LOGICAL_FLOW_SNAPSHOT",
+            "AUTHORED_SCENARIO"
+          ]
+        },
+        "allowed_question_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "trace_id",
+        "created_at",
+        "origin",
+        "cohort",
+        "status",
+        "decision",
+        "input_revision",
+        "input_summary",
+        "versions",
+        "ops_policy_version",
+        "p1",
+        "verification",
+        "spans",
+        "elapsed_ms",
+        "timing_scope",
+        "scenario",
+        "modeled_llm_sends",
+        "actual_llm_sends",
+        "budget",
+        "trace_type"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "cohort": {
+                "const": "scenario"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "elapsed_ms": {
+                "const": null
+              },
+              "timing_scope": {
+                "const": "NOT_MEASURED_AUTHORED_SCENARIO"
+              },
+              "trace_type": {
+                "const": "AUTHORED_SCENARIO"
+              },
+              "p1": {
+                "properties": {
+                  "score_type": {
+                    "const": "unavailable"
+                  },
+                  "heuristic_score": {
+                    "const": null
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "trace_type": {
+                "const": "LOGICAL_FLOW_SNAPSHOT"
+              },
+              "modeled_llm_sends": {
+                "const": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "SafeDetails": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "page": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "artifact_id": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "trace_id": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "request_id": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "candidate_id": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "job_id": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "review_id": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "version": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "kb_version": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "input_revision": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "previous_status": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "outcome": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "question_code": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "answer_code": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "previous_answer_code": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "rule_ids": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "category": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "action": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "event": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "policy_version": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "scenario": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "origin": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "count": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "total": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "completed": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "errors": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "reason": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "model_id": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "enabled": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_id": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "role": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "setting": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "timeout_ms": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "review_required": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "allow_explanation": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  }
+}

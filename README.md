@@ -1,6 +1,6 @@
 # ENG01
 
-Codebase KLTN của Phụ trách ENG01, bắt đầu mới ngày 13/12/2026. Áp dụng ENG01 v3.0 và bộ bổ sung ADD-01/02/03 v1.0. Toàn bộ tài liệu làm việc được quản lý tại [docs/](docs/README.md), gồm đặc tả ENG01, baseline, kế hoạch và bối cảnh MFI/đề cương. Bản Word/HTML gốc ngoài repo được giữ nguyên để đối chiếu.
+Codebase KLTN ENG01 từ 13/12/2026. Xem [thiết kế v4.1 và ánh xạ 22 màn hình](docs/specs/eng01/v4.1/README.md), [Workbench ngoại tuyến](docs/specs/eng01/v4.1/ENG01_Workbench_v4.1.html) và [thứ tự triển khai](docs/NEXT_STEPS.md). Dịch vụ áp dụng các quyết định đã duyệt theo ENG01 v3.0 và ADD-01–04. [Mục lục tài liệu](docs/README.md).
 
 ## Hiện có
 

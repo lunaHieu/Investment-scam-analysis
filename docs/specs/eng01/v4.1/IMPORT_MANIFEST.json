@@ -1,0 +1,243 @@
+{
+  "package": "ENG01_v4.1_Complete_Project",
+  "revision": "2026-12-15-complete-01",
+  "archive_sha256": "5976b8f0cdb98bfc4db736901cb5f197cf4fad825a03e658e8a91a626d6524e2",
+  "imported_on": "2026-12-16",
+  "verified_source_files": 94,
+  "files": [
+    {
+      "source": "ENG01_00_Nang_cap_va_Huong_phat_trien_v4.1.md",
+      "source_sha256": "9590d3e4ae8161baedcbb54d5fd65b495c97142b1555bca1e6e4386457d01805",
+      "target": "ENG01_00_Nang_cap_va_Huong_phat_trien_v4.1.md",
+      "sha256_lf": "9590d3e4ae8161baedcbb54d5fd65b495c97142b1555bca1e6e4386457d01805"
+    },
+    {
+      "source": "ENG01_04_Architecture_Explorer_v4.1.html",
+      "source_sha256": "f536a40c98e9e3715de5d1d1f1e77f127c2f143829d98f2de33ecf7ddab6f5c5",
+      "target": "ENG01_04_Architecture_Explorer_v4.1.html",
+      "sha256_lf": "f536a40c98e9e3715de5d1d1f1e77f127c2f143829d98f2de33ecf7ddab6f5c5"
+    },
+    {
+      "source": "ENG01_04_Architecture_v4.1.html",
+      "source_sha256": "eca792fc7c6ee7d64f300b7090ad028fc0da10a533cb67bebab40a3e2fe9f18b",
+      "target": "ENG01_04_Architecture_v4.1.html",
+      "sha256_lf": "eca792fc7c6ee7d64f300b7090ad028fc0da10a533cb67bebab40a3e2fe9f18b"
+    },
+    {
+      "source": "ENG01_05_UI_Workflow_v4.1.html",
+      "source_sha256": "0e021c703f396bde79e747279c1b817a4bee77c93c60b8bbf842775656778073",
+      "target": "ENG01_05_UI_Workflow_v4.1.html",
+      "sha256_lf": "0e021c703f396bde79e747279c1b817a4bee77c93c60b8bbf842775656778073"
+    },
+    {
+      "source": "ENG01_OpenAPI_v4.0.json",
+      "source_sha256": "13f1283aa91a404bbceaf54b63197ab788f41296340c8bb392bbb88a651f9aff",
+      "target": "ENG01_OpenAPI_v4.0.json",
+      "sha256_lf": "13f1283aa91a404bbceaf54b63197ab788f41296340c8bb392bbb88a651f9aff"
+    },
+    {
+      "source": "ENG01_Prototype_User_Admin_v4.1.md",
+      "source_sha256": "216752a5eecc409c8b05ba27b833b726647a194c0fd9cfec252d851ed226add6",
+      "target": "ENG01_Prototype_User_Admin_v4.1.md",
+      "sha256_lf": "5b67ff6a88bd6f9e639139b9dcd5198e93fb4660742b367fd080bbd021e716e0"
+    },
+    {
+      "source": "ENG01_Workbench_v4.1.html",
+      "source_sha256": "9a4c682765957d2d7782524e38ec865edeb891b66a69e048489de78e05fc9cd3",
+      "target": "ENG01_Workbench_v4.1.html",
+      "sha256_lf": "9a4c682765957d2d7782524e38ec865edeb891b66a69e048489de78e05fc9cd3"
+    },
+    {
+      "source": "contracts/EngineResponse.schema.json",
+      "source_sha256": "20c85eae2002029e4ae20ca7154cf5340643127db607b9f815edfb272a124998",
+      "target": "contracts/EngineResponse.schema.json",
+      "sha256_lf": "20c85eae2002029e4ae20ca7154cf5340643127db607b9f815edfb272a124998"
+    },
+    {
+      "source": "contracts/OperationsSnapshot.schema.v4.1.json",
+      "source_sha256": "ca211c46e157e71be966fd1b5700a58f5b2fb72db5ede3f5f0a0dac2f7b5092e",
+      "target": "contracts/OperationsSnapshot.schema.v4.1.json",
+      "sha256_lf": "ca211c46e157e71be966fd1b5700a58f5b2fb72db5ede3f5f0a0dac2f7b5092e"
+    },
+    {
+      "source": "contracts/domain_profile.investment_vi.example.json",
+      "source_sha256": "81b47fbe6fca1a07bc4e9f8695a29014432ea0bca419b7a71b7355e402fd7f82",
+      "target": "contracts/domain_profile.investment_vi.example.json",
+      "sha256_lf": "81b47fbe6fca1a07bc4e9f8695a29014432ea0bca419b7a71b7355e402fd7f82"
+    },
+    {
+      "source": "contracts/experiment_registry.json",
+      "source_sha256": "b68794e82999c085e346aadb75e29c9a02eb2478477c21f9b150dca7b3c970d3",
+      "target": "contracts/experiment_registry.json",
+      "sha256_lf": "b68794e82999c085e346aadb75e29c9a02eb2478477c21f9b150dca7b3c970d3"
+    },
+    {
+      "source": "contracts/module_registry.v4.1.json",
+      "source_sha256": "9c17b77e9ff3216ff9d4823ce96279767569da81769ef30a807d358a9e750b3b",
+      "target": "contracts/module_registry.v4.1.json",
+      "sha256_lf": "9c17b77e9ff3216ff9d4823ce96279767569da81769ef30a807d358a9e750b3b"
+    },
+    {
+      "source": "contracts/postgresql_schema_v4.0.sql",
+      "source_sha256": "f835fae921395033246a913869fdc9272fc22fd31561d17127a9fc430b6d549e",
+      "target": "contracts/postgresql_schema_v4.0.sql.md",
+      "sha256_lf": "0f6049fb675f63bc13997e1894314e91c6c9fd95272d91653ae83780c5a0993d"
+    },
+    {
+      "source": "contracts/question_bank.example.json",
+      "source_sha256": "0042d0ea94de951d8bb1b0f34abdc75b7c5588a909946a12c3b0896c9a3960c0",
+      "target": "contracts/question_bank.example.json",
+      "sha256_lf": "0042d0ea94de951d8bb1b0f34abdc75b7c5588a909946a12c3b0896c9a3960c0"
+    },
+    {
+      "source": "contracts/source_registry.json",
+      "source_sha256": "ecae2fd9616a772035d7b5fa6a47d43b710dff0a8b0a9871ff8d00a7035d2dc7",
+      "target": "contracts/source_registry.json",
+      "sha256_lf": "ecae2fd9616a772035d7b5fa6a47d43b710dff0a8b0a9871ff8d00a7035d2dc7"
+    },
+    {
+      "source": "docs_md/ENG01_01_PRD_v4.1.md",
+      "source_sha256": "2ab716f18be19d496f9ab1ef688bb9ac71e77ce5597b8bba190010d7fe7784b5",
+      "target": "docs_md/ENG01_01_PRD_v4.1.md",
+      "sha256_lf": "bce046a255e968585ee5b3d72237bfd83fa88b9b2f39287fdc511f635fd90fa5"
+    },
+    {
+      "source": "docs_md/ENG01_02_PID_v4.1.md",
+      "source_sha256": "46c3d8ec332946bca58870324b1c9acd10b2275d4137bbeadb56094d562bcee1",
+      "target": "docs_md/ENG01_02_PID_v4.1.md",
+      "sha256_lf": "46c3d8ec332946bca58870324b1c9acd10b2275d4137bbeadb56094d562bcee1"
+    },
+    {
+      "source": "docs_md/ENG01_03_Core_Features_and_Protocol_v4.1.md",
+      "source_sha256": "f74b3e6e1c4a70f898a9bfecc57b38419b7ebd5f52f98a3931c50d2d2f217f4a",
+      "target": "docs_md/ENG01_03_Core_Features_and_Protocol_v4.1.md",
+      "sha256_lf": "f74b3e6e1c4a70f898a9bfecc57b38419b7ebd5f52f98a3931c50d2d2f217f4a"
+    },
+    {
+      "source": "docs_md/ENG01_06_Data_and_ML_Experiment_v4.1.md",
+      "source_sha256": "7b6230eb5a82843d4803e4bc3793192e45ae12a3a2fca29563a7851b24235eca",
+      "target": "docs_md/ENG01_06_Data_and_ML_Experiment_v4.1.md",
+      "sha256_lf": "7b6230eb5a82843d4803e4bc3793192e45ae12a3a2fca29563a7851b24235eca"
+    },
+    {
+      "source": "docs_md/ENG01_07_XAI_and_Evidence_v4.1.md",
+      "source_sha256": "b66e31787ebeaa4d1db2e63f43e548e37f95d652939399e43efebc52f0e1d0b4",
+      "target": "docs_md/ENG01_07_XAI_and_Evidence_v4.1.md",
+      "sha256_lf": "f34d2889bdccf614aef083e0df7ea03955279219be76ca021f2946a39b55edc4"
+    },
+    {
+      "source": "docs_md/ENG01_08_Agent_and_Orchestrator_v4.1.md",
+      "source_sha256": "e9071c939e49866bddf680988beb242decfa3d7602c4275ef3aeb6de70dbb5e6",
+      "target": "docs_md/ENG01_08_Agent_and_Orchestrator_v4.1.md",
+      "sha256_lf": "219059fa9c08b7b48d53ec9543b61efbba13474f211d7ebe92bb3c978c30758f"
+    },
+    {
+      "source": "docs_md/ENG01_09_MLOps_and_Monitoring_v4.1.md",
+      "source_sha256": "0f493a00a06c01833bb1f232236e7e6ec1c7a219906969b26871a93c0f2d5ff1",
+      "target": "docs_md/ENG01_09_MLOps_and_Monitoring_v4.1.md",
+      "sha256_lf": "65663ba009bc5b18f7543d1819b159e553f5a6a49bc9a5a0b1eb689da1c8801a"
+    },
+    {
+      "source": "docs_md/ENG01_10_AgentOps_and_Evaluation_v4.1.md",
+      "source_sha256": "a646186e0ee2c295e4b0a3007a64bfb010c940d1f73dbeb9b269eb19f279d2bb",
+      "target": "docs_md/ENG01_10_AgentOps_and_Evaluation_v4.1.md",
+      "sha256_lf": "46a498d5563a09445e54be80c7808f76aa927e2ff68aaa639eb31499ef29e929"
+    },
+    {
+      "source": "docs_md/ENG01_11_Testing_and_Acceptance_v4.1.md",
+      "source_sha256": "6b32a874c76f1b71fc9649cbbb7dfe2b8fe6b32e7fde7b5bd6c26b01dc248c8c",
+      "target": "docs_md/ENG01_11_Testing_and_Acceptance_v4.1.md",
+      "sha256_lf": "6b32a874c76f1b71fc9649cbbb7dfe2b8fe6b32e7fde7b5bd6c26b01dc248c8c"
+    },
+    {
+      "source": "docs_md/ENG01_12_Knowledge_Update_v4.1.md",
+      "source_sha256": "9a9f0c3940327361b6f52ecf0f7f9eb661a2aa853560b11612411d654a539815",
+      "target": "docs_md/ENG01_12_Knowledge_Update_v4.1.md",
+      "sha256_lf": "9a9f0c3940327361b6f52ecf0f7f9eb661a2aa853560b11612411d654a539815"
+    },
+    {
+      "source": "docs_md/ENG01_13_UI_Prototype_Spec_v4.1.md",
+      "source_sha256": "4940bcb00c91f941167763a1f24d5ad6d580a39f43dc4e612ac8819e60e2f77b",
+      "target": "docs_md/ENG01_13_UI_Prototype_Spec_v4.1.md",
+      "sha256_lf": "4940bcb00c91f941167763a1f24d5ad6d580a39f43dc4e612ac8819e60e2f77b"
+    },
+    {
+      "source": "docs_md/ENG01_14_Research_Questions_and_Contribution_v4.1.md",
+      "source_sha256": "863ccc293a2fba4a48acb997c2473aeb56a2daca28ccd09f1f816dbc9ba899e2",
+      "target": "docs_md/ENG01_14_Research_Questions_and_Contribution_v4.1.md",
+      "sha256_lf": "863ccc293a2fba4a48acb997c2473aeb56a2daca28ccd09f1f816dbc9ba899e2"
+    },
+    {
+      "source": "examples/analysis_responses.demo.json",
+      "source_sha256": "faeabe292c8727fbc8e31e18e5e393bc4cd88e21c1d4d16cfee1b6cdd1c5c17c",
+      "target": "examples/analysis_responses.demo.json",
+      "sha256_lf": "faeabe292c8727fbc8e31e18e5e393bc4cd88e21c1d4d16cfee1b6cdd1c5c17c"
+    },
+    {
+      "source": "examples/demo_cases.csv",
+      "source_sha256": "ac5c2fd3e652d197e10a169ddc3d233d25ff9be3a3bfb9e9cd1e7477a43309a9",
+      "target": "examples/demo_cases.csv",
+      "sha256_lf": "eee67cefb22d3b83f898493d80a47b53baf4b3f2b01d3df51e079f79a1dfb204"
+    },
+    {
+      "source": "examples/manifest.synthetic.example.csv",
+      "source_sha256": "f6577802edea4b2898180fef40f9e1b372d368ebad9acffc7dda3586bd020327",
+      "target": "examples/manifest.synthetic.example.csv",
+      "sha256_lf": "5c73699df438bf547b8f754c5642f6698a290d7fd04149beee9a8c9b1d42408e"
+    },
+    {
+      "source": "examples/operations_metrics.synthetic.json",
+      "source_sha256": "a59ed35c7f5a1cfe80ede3bc61ba11ecca41ba5736abd04db2e69060c7d6fc31",
+      "target": "examples/operations_metrics.synthetic.json",
+      "sha256_lf": "a59ed35c7f5a1cfe80ede3bc61ba11ecca41ba5736abd04db2e69060c7d6fc31"
+    },
+    {
+      "source": "examples/operations_snapshot.synthetic.json",
+      "source_sha256": "d90d4d01bf44d1555e3298e01210f976bd9f664826beb9b89f4ba35c3d39b21a",
+      "target": "examples/operations_snapshot.synthetic.json",
+      "sha256_lf": "d90d4d01bf44d1555e3298e01210f976bd9f664826beb9b89f4ba35c3d39b21a"
+    },
+    {
+      "source": "specs/ENG01_15_Module_Coverage_v4.1.md",
+      "source_sha256": "ded3e4c9b251b6d2468a89e6d6785400a4de0dcef16a1cbe3a8ef89f8f64f146",
+      "target": "specs/ENG01_15_Module_Coverage_v4.1.md",
+      "sha256_lf": "ded3e4c9b251b6d2468a89e6d6785400a4de0dcef16a1cbe3a8ef89f8f64f146"
+    },
+    {
+      "source": "specs/ENG01_16_Implementation_Backlog_v4.1.md",
+      "source_sha256": "f5f40b1266b8e9052beb5484d55840c1d03a150bde00134bdc0c62122c4a422d",
+      "target": "specs/ENG01_16_Implementation_Backlog_v4.1.md",
+      "sha256_lf": "f5f40b1266b8e9052beb5484d55840c1d03a150bde00134bdc0c62122c4a422d"
+    },
+    {
+      "source": "specs/ENG01_17_Observability_and_Trace_Contract_v4.1.md",
+      "source_sha256": "76fce24a88b646d885c036922c0d7951634d2e39239d3e3c1bf7ef20171ff1ef",
+      "target": "specs/ENG01_17_Observability_and_Trace_Contract_v4.1.md",
+      "sha256_lf": "76fce24a88b646d885c036922c0d7951634d2e39239d3e3c1bf7ef20171ff1ef"
+    },
+    {
+      "source": "specs/ENG01_18_Deployment_and_Operations_Plan_v4.1.md",
+      "source_sha256": "a3caf75f4392c1fb96524b9d08df61ac4c96a513ad284659ce07d5d00bf513d8",
+      "target": "specs/ENG01_18_Deployment_and_Operations_Plan_v4.1.md",
+      "sha256_lf": "a3caf75f4392c1fb96524b9d08df61ac4c96a513ad284659ce07d5d00bf513d8"
+    },
+    {
+      "source": "specs/ENG01_19_Demo_Runbook_v4.1.md",
+      "source_sha256": "2e45e4fc72b97808372e0287029e60992efcf44093d21b769cb055f0541620a9",
+      "target": "specs/ENG01_19_Demo_Runbook_v4.1.md",
+      "sha256_lf": "2e45e4fc72b97808372e0287029e60992efcf44093d21b769cb055f0541620a9"
+    },
+    {
+      "source": "specs/ENG01_Proposal_Coverage_v4.1.csv",
+      "source_sha256": "3a41b46604bca5282909b4e333724a1a78d26fec8c0c70f66a8819084dced918",
+      "target": "specs/ENG01_Proposal_Coverage_v4.1.csv",
+      "sha256_lf": "2ae6986cae3481daaca0d2b107684f32e51b23d3a682dbeb9a747e29ac2253ac"
+    },
+    {
+      "source": "validation/VALIDATION_REPORT.md",
+      "source_sha256": "86b9a7a030d721b5ebb8121f93ec5eae52e78ee43cddc9ed23b2b58105bc38ea",
+      "target": "validation/VALIDATION_REPORT.md",
+      "sha256_lf": "3387ba14ef3347df0542591d1dad4321ea2de73ab8c5d6c1879b6edd0bee46dd"
+    }
+  ]
+}

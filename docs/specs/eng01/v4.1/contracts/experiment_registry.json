@@ -1,0 +1,42 @@
+{
+  "version": "4.0",
+  "experiments": [
+    {
+      "id": "M0",
+      "method": "Deterministic rules",
+      "implementation": "Prototype demonstration only",
+      "generalization_status": "NOT_RUN",
+      "legacy_id": "M3 in PID, M1 in Explorer"
+    },
+    {
+      "id": "M1",
+      "method": "TF-IDF + Logistic Regression",
+      "implementation": "Specified, no trained artifact in delivery",
+      "generalization_status": "NOT_RUN",
+      "legacy_id": "M1 in PID, M2 in Explorer"
+    },
+    {
+      "id": "M2",
+      "method": "Encoder + supervised classifier",
+      "implementation": "Optional proposal",
+      "generalization_status": "NOT_RUN",
+      "legacy_id": "M2 in PID, M3 in Explorer"
+    },
+    {
+      "id": "M3",
+      "method": "OOF fusion + independent calibration",
+      "implementation": "Optional proposal",
+      "generalization_status": "NOT_RUN",
+      "legacy_id": "M4 Hybrid"
+    }
+  ],
+  "legacy_claims": {
+    "n_dataset": 16202,
+    "n_benchmark": 838,
+    "macro_f1": 0.706,
+    "average_precision": 0.764,
+    "brier": 0.184,
+    "status": "LEGACY_UNVERIFIED",
+    "reason": "Source package contains these claims but no associated dataset manifest, split hashes, per-sample predictions or reproducible run logs."
+  }
+}
