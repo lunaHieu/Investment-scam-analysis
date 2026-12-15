@@ -1,0 +1,3673 @@
+{
+  "corpus": "kn-uts-vlc-v1",
+  "postgresql": "17.12",
+  "candidate_sha256": "a16018b741c55dad0d502c1a552bf578b0624f5e2a7d023c2b3417f288f7b008",
+  "repeat_output_sha256": "acc5efbf2a40065dfd655a9f90cbf2fcd2f03dbd676646d4c20e90e5a892389f",
+  "threshold": 1.600000023841858,
+  "manifest_path": "data/reference/kn_uts_vlc_r0_fusion_v6/manifest.json",
+  "manifest": {
+    "release": "kn_uts_vlc_r0_fusion_v6",
+    "locked_before_run": true,
+    "reviewed_on": "2026-12-15",
+    "label_review": "Codex; independent review pending",
+    "corpus_manifest_sha256": "8993af592f7f609e47439011b587eef5e2521c07acc69995b6a5797dad1a1389",
+    "files_sha256": {
+      "queries.jsonl": "904e7085dafba0a78e58c40155cb1c8bbeb854b0eb12082c7e7a8e6d09894c07",
+      "qrels.jsonl": "a20ed42220bbad906df6c0114c05cf2ea1b0af94df2a6fdc36bcb45559910e44"
+    },
+    "counts": {
+      "ANSWERABLE": 24,
+      "NO_ANSWER": 8
+    },
+    "multi_evidence_count": 22,
+    "instrument_pair_count": 18
+  },
+  "metrics": {
+    "baseline": {
+      "n_queries": 32,
+      "n_answerable": 24,
+      "n_no_answer": 8,
+      "any_required_raw_at_20": 24,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.8953836220801191,
+      "first_ranked_correct": 21,
+      "first_returned_correct": 21,
+      "any_required_raw_at_3": 24,
+      "all_required_raw_at_3": 15,
+      "any_required_returned": 24,
+      "all_required_returned": 14,
+      "no_answer_recognized": 5,
+      "hard_negative_query_count": 11,
+      "complete_multi_evidence": 12,
+      "n_multi_evidence": 22,
+      "n_multi_instrument": 18,
+      "complete_multi_instrument": 8,
+      "holdout_coverage": {
+        "n_queries": 19,
+        "n_answerable": 14,
+        "n_no_answer": 5,
+        "any_required_raw_at_20": 14,
+        "macro_recall_at_20": 1.0,
+        "mean_ndcg_at_10_answerable": 0.8508681295066822,
+        "first_ranked_correct": 10,
+        "first_returned_correct": 10,
+        "any_required_raw_at_3": 13,
+        "all_required_raw_at_3": 12,
+        "any_required_returned": 12,
+        "all_required_returned": 10,
+        "no_answer_recognized": 3,
+        "hard_negative_query_count": 2,
+        "complete_multi_evidence": 1,
+        "n_multi_evidence": 3
+      }
+    },
+    "clause": {
+      "n_queries": 32,
+      "n_answerable": 24,
+      "n_no_answer": 8,
+      "any_required_raw_at_20": 24,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.9365327624999109,
+      "first_ranked_correct": 24,
+      "first_returned_correct": 24,
+      "any_required_raw_at_3": 24,
+      "all_required_raw_at_3": 20,
+      "any_required_returned": 24,
+      "all_required_returned": 20,
+      "no_answer_recognized": 8,
+      "hard_negative_query_count": 5,
+      "complete_multi_evidence": 18,
+      "n_multi_evidence": 22,
+      "n_multi_instrument": 18,
+      "complete_multi_instrument": 15,
+      "holdout_coverage": {
+        "n_queries": 19,
+        "n_answerable": 14,
+        "n_no_answer": 5,
+        "any_required_raw_at_20": 14,
+        "macro_recall_at_20": 1.0,
+        "mean_ndcg_at_10_answerable": 0.975446935679481,
+        "first_ranked_correct": 14,
+        "first_returned_correct": 14,
+        "any_required_raw_at_3": 14,
+        "all_required_raw_at_3": 14,
+        "any_required_returned": 14,
+        "all_required_returned": 14,
+        "no_answer_recognized": 5,
+        "hard_negative_query_count": 0,
+        "complete_multi_evidence": 3,
+        "n_multi_evidence": 3
+      }
+    },
+    "fusion": {
+      "n_queries": 32,
+      "n_answerable": 24,
+      "n_no_answer": 8,
+      "any_required_raw_at_20": 24,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.9365327624999109,
+      "first_ranked_correct": 24,
+      "first_returned_correct": 24,
+      "any_required_raw_at_3": 24,
+      "all_required_raw_at_3": 20,
+      "any_required_returned": 24,
+      "all_required_returned": 23,
+      "no_answer_recognized": 8,
+      "hard_negative_query_count": 0,
+      "complete_multi_evidence": 21,
+      "n_multi_evidence": 22,
+      "n_multi_instrument": 18,
+      "complete_multi_instrument": 17,
+      "holdout_coverage": {
+        "n_queries": 19,
+        "n_answerable": 14,
+        "n_no_answer": 5,
+        "any_required_raw_at_20": 14,
+        "macro_recall_at_20": 1.0,
+        "mean_ndcg_at_10_answerable": 0.975446935679481,
+        "first_ranked_correct": 14,
+        "first_returned_correct": 14,
+        "any_required_raw_at_3": 14,
+        "all_required_raw_at_3": 14,
+        "any_required_returned": 14,
+        "all_required_returned": 14,
+        "no_answer_recognized": 5,
+        "hard_negative_query_count": 0,
+        "complete_multi_evidence": 3,
+        "n_multi_evidence": 3
+      }
+    }
+  },
+  "gates": {
+    "complete_at_least_22_of_24": true,
+    "multi_instrument_at_least_90_percent": true,
+    "complete_at_least_clause": true,
+    "abstain_at_least_7_of_8": true,
+    "hard_negative_queries_no_increase": true,
+    "all_10_priority_cases_pass": true,
+    "holdout_complete_14_of_14": true
+  },
+  "priority_regression_cases": {
+    "KN-VLC-21": {
+      "required_chunk_ids": [
+        "sec-134"
+      ],
+      "returned": [
+        "sec-134"
+      ],
+      "outcome": "COMPLETE",
+      "missing_required": [],
+      "hard_negatives_returned": []
+    },
+    "KN-VLC-26": {
+      "required_chunk_ids": [
+        "digital-46"
+      ],
+      "returned": [
+        "digital-46"
+      ],
+      "outcome": "COMPLETE",
+      "missing_required": [],
+      "hard_negatives_returned": []
+    },
+    "KN-VLC-27": {
+      "required_chunk_ids": [
+        "digital-47"
+      ],
+      "returned": [
+        "digital-47"
+      ],
+      "outcome": "COMPLETE",
+      "missing_required": [],
+      "hard_negatives_returned": []
+    },
+    "KN-R0-L02": {
+      "required_chunk_ids": [
+        "electronic-10",
+        "procedure-87"
+      ],
+      "returned": [
+        "electronic-10",
+        "procedure-87"
+      ],
+      "outcome": "COMPLETE",
+      "missing_required": [],
+      "hard_negatives_returned": []
+    },
+    "KN-R0-K04": {
+      "required_chunk_ids": [
+        "digital-46",
+        "civil-131"
+      ],
+      "returned": [
+        "digital-46",
+        "civil-131"
+      ],
+      "outcome": "COMPLETE",
+      "missing_required": [],
+      "hard_negatives_returned": []
+    },
+    "KN-R0-K09": {
+      "required_chunk_ids": [
+        "digital-46",
+        "procedure-145"
+      ],
+      "returned": [
+        "digital-46",
+        "procedure-145"
+      ],
+      "outcome": "COMPLETE",
+      "missing_required": [],
+      "hard_negatives_returned": []
+    },
+    "KN-R0-F03": {
+      "required_chunk_ids": [
+        "sec-134",
+        "invest-51"
+      ],
+      "returned": [
+        "invest-51",
+        "sec-134"
+      ],
+      "outcome": "COMPLETE",
+      "missing_required": [],
+      "hard_negatives_returned": []
+    },
+    "KN-R0-J02": {
+      "required_chunk_ids": [
+        "invest-51",
+        "sec-134"
+      ],
+      "returned": [
+        "invest-51",
+        "sec-134"
+      ],
+      "outcome": "COMPLETE",
+      "missing_required": [],
+      "hard_negatives_returned": []
+    },
+    "KN-R0-J08": {
+      "required_chunk_ids": [
+        "electronic-8",
+        "procedure-87"
+      ],
+      "returned": [
+        "procedure-87",
+        "electronic-8"
+      ],
+      "outcome": "COMPLETE",
+      "missing_required": [],
+      "hard_negatives_returned": []
+    },
+    "KN-R0-J09": {
+      "required_chunk_ids": [
+        "consumer-3",
+        "procedure-145"
+      ],
+      "returned": [
+        "procedure-145",
+        "consumer-3"
+      ],
+      "outcome": "COMPLETE",
+      "missing_required": [],
+      "hard_negatives_returned": []
+    }
+  },
+  "prior_suite_replays": {
+    "clause_accented_v5": {
+      "n_queries": 12,
+      "n_answerable": 10,
+      "n_no_answer": 2,
+      "any_required_raw_at_20": 10,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.9408736038196128,
+      "first_ranked_correct": 9,
+      "first_returned_correct": 10,
+      "any_required_raw_at_3": 10,
+      "all_required_raw_at_3": 9,
+      "any_required_returned": 10,
+      "all_required_returned": 10,
+      "no_answer_recognized": 2,
+      "hard_negative_query_count": 0,
+      "complete_multi_evidence": 10,
+      "n_multi_evidence": 10
+    },
+    "clause_v5": {
+      "n_queries": 16,
+      "n_answerable": 14,
+      "n_no_answer": 2,
+      "any_required_raw_at_20": 14,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.9444540619641145,
+      "first_ranked_correct": 12,
+      "first_returned_correct": 13,
+      "any_required_raw_at_3": 14,
+      "all_required_raw_at_3": 12,
+      "any_required_returned": 14,
+      "all_required_returned": 14,
+      "no_answer_recognized": 2,
+      "hard_negative_query_count": 0,
+      "complete_multi_evidence": 13,
+      "n_multi_evidence": 13
+    },
+    "confirm_v1": {
+      "n_queries": 20,
+      "n_answerable": 12,
+      "n_no_answer": 8,
+      "any_required_raw_at_20": 12,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.9883882713286182,
+      "first_ranked_correct": 12,
+      "first_returned_correct": 11,
+      "any_required_raw_at_3": 12,
+      "all_required_raw_at_3": 12,
+      "any_required_returned": 12,
+      "all_required_returned": 12,
+      "no_answer_recognized": 8,
+      "hard_negative_query_count": 0,
+      "complete_multi_evidence": 0,
+      "n_multi_evidence": 0
+    },
+    "focus_v3": {
+      "n_queries": 22,
+      "n_answerable": 18,
+      "n_no_answer": 4,
+      "any_required_raw_at_20": 18,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.988246659497388,
+      "first_ranked_correct": 18,
+      "first_returned_correct": 18,
+      "any_required_raw_at_3": 18,
+      "all_required_raw_at_3": 18,
+      "any_required_returned": 18,
+      "all_required_returned": 18,
+      "no_answer_recognized": 4,
+      "hard_negative_query_count": 0,
+      "complete_multi_evidence": 15,
+      "n_multi_evidence": 15
+    },
+    "intent_followup_v4": {
+      "n_queries": 12,
+      "n_answerable": 9,
+      "n_no_answer": 3,
+      "any_required_raw_at_20": 9,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.9886862317366868,
+      "first_ranked_correct": 9,
+      "first_returned_correct": 9,
+      "any_required_raw_at_3": 9,
+      "all_required_raw_at_3": 9,
+      "any_required_returned": 9,
+      "all_required_returned": 9,
+      "no_answer_recognized": 3,
+      "hard_negative_query_count": 0,
+      "complete_multi_evidence": 8,
+      "n_multi_evidence": 8
+    },
+    "intent_v4": {
+      "n_queries": 26,
+      "n_answerable": 22,
+      "n_no_answer": 4,
+      "any_required_raw_at_20": 22,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.9784342628037653,
+      "first_ranked_correct": 21,
+      "first_returned_correct": 22,
+      "any_required_raw_at_3": 22,
+      "all_required_raw_at_3": 22,
+      "any_required_returned": 22,
+      "all_required_returned": 22,
+      "no_answer_recognized": 4,
+      "hard_negative_query_count": 0,
+      "complete_multi_evidence": 13,
+      "n_multi_evidence": 13
+    },
+    "scope_v2": {
+      "n_queries": 26,
+      "n_answerable": 16,
+      "n_no_answer": 10,
+      "any_required_raw_at_20": 16,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.9755434388393635,
+      "first_ranked_correct": 16,
+      "first_returned_correct": 16,
+      "any_required_raw_at_3": 16,
+      "all_required_raw_at_3": 16,
+      "any_required_returned": 16,
+      "all_required_returned": 16,
+      "no_answer_recognized": 10,
+      "hard_negative_query_count": 0,
+      "complete_multi_evidence": 9,
+      "n_multi_evidence": 9
+    }
+  },
+  "confirmation_residuals": [
+    "KN-R0-M04"
+  ],
+  "older_first_rank_residuals": {
+    "KN-R0-K14": {
+      "returned": [
+        "procedure-87",
+        "procedure-99"
+      ],
+      "required": [
+        "procedure-99"
+      ]
+    },
+    "KN-R0-C02": {
+      "returned": [
+        "electronic-11",
+        "procedure-99"
+      ],
+      "required": [
+        "procedure-99"
+      ]
+    }
+  },
+  "selected_offline_variant": "fusion",
+  "runtime_changed": false,
+  "cases": {
+    "KN-R0-M01": {
+      "query": "Ngày bắt đầu áp dụng chung của Luật Chứng khoán 54/2019/QH14 là ngày nào? Còn Luật Đầu tư 143/2025/QH15 có hiệu lực chung từ hôm nào?",
+      "family": "multi_instrument",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "sec-134",
+        "invest-51"
+      ],
+      "related_chunk_ids": [],
+      "hard_negative_chunk_ids": [
+        "sec-12",
+        "invest-7"
+      ],
+      "expected": "Hai mốc hiệu lực chung",
+      "baseline": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "invest-51",
+          "sec-134"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "invest-51",
+          "sec-134",
+          "sec-12",
+          "sec-72",
+          "invest-7"
+        ]
+      },
+      "clause": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "invest-51",
+          "sec-134"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "invest-51",
+          "sec-134",
+          "sec-12",
+          "sec-72",
+          "consumer-3"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "invest-51",
+          "sec-134"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "invest-51",
+          "sec-134",
+          "sec-12",
+          "sec-72",
+          "consumer-3"
+        ]
+      }
+    },
+    "KN-R0-M02": {
+      "query": "Muốn dùng bản dữ liệu điện tử thay cho bản gốc thì cần đáp ứng tiêu chí gì; nguồn chứng cứ hình sự có bao gồm dữ liệu điện tử chứ?",
+      "family": "multi_instrument",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "electronic-10",
+        "procedure-87"
+      ],
+      "related_chunk_ids": [
+        "electronic-11",
+        "procedure-99"
+      ],
+      "hard_negative_chunk_ids": [
+        "electronic-9"
+      ],
+      "expected": "Giá trị bản gốc và nguồn chứng cứ",
+      "baseline": {
+        "outcome": "PARTIAL",
+        "returned": [
+          "procedure-87",
+          "electronic-9",
+          "procedure-99"
+        ],
+        "missing_required": [
+          "electronic-10"
+        ],
+        "extra": [
+          "electronic-9",
+          "procedure-99"
+        ],
+        "hard_negatives_returned": [
+          "electronic-9"
+        ],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "procedure-87",
+          "electronic-9",
+          "procedure-99",
+          "electronic-11",
+          "consumer-3"
+        ]
+      },
+      "clause": {
+        "outcome": "PARTIAL",
+        "returned": [
+          "procedure-87",
+          "consumer-3",
+          "electronic-9"
+        ],
+        "missing_required": [
+          "electronic-10"
+        ],
+        "extra": [
+          "consumer-3",
+          "electronic-9"
+        ],
+        "hard_negatives_returned": [
+          "electronic-9"
+        ],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "procedure-87",
+          "consumer-3",
+          "electronic-9",
+          "procedure-99",
+          "electronic-10"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "electronic-10",
+          "procedure-87"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "procedure-87",
+          "consumer-3",
+          "electronic-9",
+          "procedure-99",
+          "electronic-10"
+        ],
+        "clause_coverage": [
+          {
+            "query": "muon dung ban du lieu dien tu thay cho ban goc thi can dap ung tieu chi gi",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "electronic-10"
+            ],
+            "abstention_reason": null
+          },
+          {
+            "query": "nguon chung cu hinh su co bao gom du lieu dien tu chu",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "procedure-87"
+            ],
+            "abstention_reason": null
+          }
+        ],
+        "per_clause_top_5": [
+          {
+            "query": "muon dung ban du lieu dien tu thay cho ban goc thi can dap ung tieu chi gi",
+            "focus": [
+              "electronic-10"
+            ],
+            "candidates": [
+              "electronic-10",
+              "consumer-3",
+              "electronic-9",
+              "consumer-10",
+              "invest-51"
+            ]
+          },
+          {
+            "query": "nguon chung cu hinh su co bao gom du lieu dien tu chu",
+            "focus": [
+              "procedure-87"
+            ],
+            "candidates": [
+              "procedure-87",
+              "procedure-99",
+              "electronic-11",
+              "invest-51",
+              "electronic-9"
+            ]
+          }
+        ]
+      }
+    },
+    "KN-R0-M03": {
+      "query": "Thế nào là tài sản số? Một khi giao dịch dân sự vô hiệu thì quy định nào buộc các bên khôi phục tình trạng ban đầu và hoàn trả cho nhau?",
+      "family": "multi_instrument",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "digital-46",
+        "civil-131"
+      ],
+      "related_chunk_ids": [
+        "civil-127"
+      ],
+      "hard_negative_chunk_ids": [
+        "digital-47"
+      ],
+      "expected": "Khái niệm tài sản số và hệ quả hoàn trả",
+      "baseline": {
+        "outcome": "PARTIAL",
+        "returned": [
+          "civil-131",
+          "civil-127",
+          "digital-47"
+        ],
+        "missing_required": [
+          "digital-46"
+        ],
+        "extra": [
+          "civil-127",
+          "digital-47"
+        ],
+        "hard_negatives_returned": [
+          "digital-47"
+        ],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "civil-131",
+          "civil-127",
+          "digital-47",
+          "digital-46",
+          "criminal-174"
+        ]
+      },
+      "clause": {
+        "outcome": "PARTIAL",
+        "returned": [
+          "civil-131",
+          "civil-127",
+          "digital-47"
+        ],
+        "missing_required": [
+          "digital-46"
+        ],
+        "extra": [
+          "civil-127",
+          "digital-47"
+        ],
+        "hard_negatives_returned": [
+          "digital-47"
+        ],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "civil-131",
+          "civil-127",
+          "digital-47",
+          "pilot-7",
+          "consumer-3"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "digital-46",
+          "civil-131"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "civil-131",
+          "civil-127",
+          "digital-47",
+          "pilot-7",
+          "consumer-3"
+        ],
+        "clause_coverage": [
+          {
+            "query": "the nao la tai san so",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "digital-46"
+            ],
+            "abstention_reason": null
+          },
+          {
+            "query": "mot khi giao dich dan su vo hieu thi quy dinh nao buoc cac ben khoi phuc tinh trang ban dau va hoan tra cho nhau",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "civil-131"
+            ],
+            "abstention_reason": null
+          }
+        ],
+        "per_clause_top_5": [
+          {
+            "query": "the nao la tai san so",
+            "focus": [
+              "digital-46"
+            ],
+            "candidates": [
+              "digital-46",
+              "digital-47",
+              "pilot-7",
+              "criminal-174",
+              "criminal-290"
+            ]
+          },
+          {
+            "query": "mot khi giao dich dan su vo hieu thi quy dinh nao buoc cac ben khoi phuc tinh trang ban dau va hoan tra cho nhau",
+            "focus": [
+              "civil-131"
+            ],
+            "candidates": [
+              "civil-131",
+              "civil-127",
+              "consumer-3",
+              "pilot-7",
+              "sec-12"
+            ]
+          }
+        ]
+      }
+    },
+    "KN-R0-M04": {
+      "query": "Đọc Điều 46 Luật Công nghiệp công nghệ số rồi tìm thêm căn cứ cho biết cơ quan nào có trách nhiệm nhận tố giác tội phạm.",
+      "family": "multi_instrument",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "digital-46",
+        "procedure-145"
+      ],
+      "related_chunk_ids": [
+        "procedure-144"
+      ],
+      "hard_negative_chunk_ids": [
+        "digital-47"
+      ],
+      "expected": "Điều được dẫn và nơi tiếp nhận",
+      "baseline": {
+        "outcome": "PARTIAL",
+        "returned": [
+          "procedure-144",
+          "digital-47",
+          "procedure-145"
+        ],
+        "missing_required": [
+          "digital-46"
+        ],
+        "extra": [
+          "digital-47",
+          "procedure-144"
+        ],
+        "hard_negatives_returned": [
+          "digital-47"
+        ],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "procedure-144",
+          "digital-47",
+          "procedure-145",
+          "digital-46",
+          "criminal-174"
+        ]
+      },
+      "clause": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "digital-46",
+          "procedure-144",
+          "procedure-145"
+        ],
+        "missing_required": [],
+        "extra": [
+          "procedure-144"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "digital-46",
+          "procedure-144",
+          "procedure-145",
+          "digital-47",
+          "ent-27"
+        ]
+      },
+      "fusion": {
+        "outcome": "PARTIAL",
+        "returned": [
+          "digital-46"
+        ],
+        "missing_required": [
+          "procedure-145"
+        ],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "digital-46",
+          "procedure-144",
+          "procedure-145",
+          "digital-47",
+          "ent-27"
+        ],
+        "clause_coverage": [
+          {
+            "query": "doc dieu 46 luat cong nghiep cong nghe so roi tim them can cu cho biet co quan nao co trach nhiem nhan to giac toi pham",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "digital-46"
+            ],
+            "abstention_reason": null
+          }
+        ],
+        "per_clause_top_5": [
+          {
+            "query": "doc dieu 46 luat cong nghiep cong nghe so roi tim them can cu cho biet co quan nao co trach nhiem nhan to giac toi pham",
+            "focus": [
+              "digital-46"
+            ],
+            "candidates": [
+              "digital-46",
+              "procedure-144",
+              "procedure-145",
+              "digital-47",
+              "ent-27"
+            ]
+          }
+        ]
+      }
+    },
+    "KN-R0-M05": {
+      "query": "Dữ liệu điện tử có phải nguồn chứng cứ theo Điều 87 Bộ luật Tố tụng hình sự không? Luật Chứng khoán năm 2006 hết hiệu lực từ ngày nào?",
+      "family": "multi_instrument",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "procedure-87",
+        "sec-134"
+      ],
+      "related_chunk_ids": [
+        "procedure-99"
+      ],
+      "hard_negative_chunk_ids": [
+        "sec-12"
+      ],
+      "expected": "Trích dẫn và mốc hiệu lực",
+      "baseline": {
+        "outcome": "PARTIAL",
+        "returned": [
+          "procedure-87",
+          "invest-51",
+          "procedure-99"
+        ],
+        "missing_required": [
+          "sec-134"
+        ],
+        "extra": [
+          "invest-51",
+          "procedure-99"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "procedure-87",
+          "invest-51",
+          "procedure-99",
+          "sec-134",
+          "electronic-11"
+        ]
+      },
+      "clause": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "procedure-87",
+          "sec-134",
+          "invest-51"
+        ],
+        "missing_required": [],
+        "extra": [
+          "invest-51"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "procedure-87",
+          "sec-134",
+          "invest-51",
+          "procedure-99",
+          "sec-12"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "procedure-87",
+          "sec-134"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "procedure-87",
+          "sec-134",
+          "invest-51",
+          "procedure-99",
+          "sec-12"
+        ],
+        "clause_coverage": [
+          {
+            "query": "du lieu dien tu co phai nguon chung cu theo dieu 87 bo luat to tung hinh su khong",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "procedure-87"
+            ],
+            "abstention_reason": null
+          },
+          {
+            "query": "luat chung khoan nam 2006 het hieu luc tu ngay nao",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "sec-134"
+            ],
+            "abstention_reason": null
+          }
+        ],
+        "per_clause_top_5": [
+          {
+            "query": "du lieu dien tu co phai nguon chung cu theo dieu 87 bo luat to tung hinh su khong",
+            "focus": [
+              "procedure-87"
+            ],
+            "candidates": [
+              "procedure-87",
+              "procedure-99",
+              "invest-51",
+              "electronic-11",
+              "invest-7"
+            ]
+          },
+          {
+            "query": "luat chung khoan nam 2006 het hieu luc tu ngay nao",
+            "focus": [
+              "sec-134"
+            ],
+            "candidates": [
+              "sec-134",
+              "invest-51",
+              "sec-12",
+              "sec-72",
+              "sec-70"
+            ]
+          }
+        ]
+      }
+    },
+    "KN-R0-M06": {
+      "query": "Theo luật, ai được coi là người tiêu dùng? Người phát hiện dấu hiệu tội phạm muốn báo bằng miệng thay vì viết đơn thì căn cứ về hình thức tố giác nằm ở đâu?",
+      "family": "multi_instrument",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "consumer-3",
+        "procedure-144"
+      ],
+      "related_chunk_ids": [
+        "procedure-145"
+      ],
+      "hard_negative_chunk_ids": [
+        "consumer-10"
+      ],
+      "expected": "Định nghĩa và hình thức tố giác",
+      "baseline": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "procedure-144",
+          "consumer-3",
+          "consumer-10"
+        ],
+        "missing_required": [],
+        "extra": [
+          "consumer-10"
+        ],
+        "hard_negatives_returned": [
+          "consumer-10"
+        ],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "procedure-144",
+          "consumer-3",
+          "consumer-10",
+          "procedure-87",
+          "procedure-99"
+        ]
+      },
+      "clause": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "consumer-3",
+          "procedure-144",
+          "consumer-10"
+        ],
+        "missing_required": [],
+        "extra": [
+          "consumer-10"
+        ],
+        "hard_negatives_returned": [
+          "consumer-10"
+        ],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "consumer-3",
+          "procedure-144",
+          "consumer-10",
+          "invest-51",
+          "pilot-7"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "consumer-3",
+          "procedure-144"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "consumer-3",
+          "procedure-144",
+          "consumer-10",
+          "invest-51",
+          "pilot-7"
+        ],
+        "clause_coverage": [
+          {
+            "query": "theo luat",
+            "status": "NO_CANDIDATE_RETURNED",
+            "chunk_ids": [],
+            "abstention_reason": null
+          },
+          {
+            "query": "ai duoc coi la nguoi tieu dung",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "consumer-3"
+            ],
+            "abstention_reason": null
+          },
+          {
+            "query": "nguoi phat hien dau hieu toi pham muon bao bang mieng thay vi viet don thi can cu ve hinh thuc to giac nam o dau",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "procedure-144"
+            ],
+            "abstention_reason": null
+          }
+        ],
+        "per_clause_top_5": [
+          {
+            "query": "theo luat",
+            "focus": [],
+            "candidates": [
+              "sec-134",
+              "electronic-11",
+              "invest-51",
+              "sec-12",
+              "consumer-3"
+            ]
+          },
+          {
+            "query": "ai duoc coi la nguoi tieu dung",
+            "focus": [
+              "consumer-3"
+            ],
+            "candidates": [
+              "consumer-3",
+              "consumer-10",
+              "consumer-37",
+              "digital-46",
+              "civil-127"
+            ]
+          },
+          {
+            "query": "nguoi phat hien dau hieu toi pham muon bao bang mieng thay vi viet don thi can cu ve hinh thuc to giac nam o dau",
+            "focus": [
+              "procedure-144"
+            ],
+            "candidates": [
+              "procedure-144",
+              "consumer-10",
+              "consumer-3",
+              "pilot-7",
+              "invest-51"
+            ]
+          }
+        ]
+      }
+    },
+    "KN-R0-M07": {
+      "query": "Ai là cơ quan cấp phép kinh doanh chứng khoán? Riêng thí điểm tài sản mã hóa, cơ quan nào có thẩm quyền cấp giấy phép tổ chức thị trường giao dịch?",
+      "family": "multi_instrument",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "sec-70",
+        "pilot-7"
+      ],
+      "related_chunk_ids": [
+        "sec-72"
+      ],
+      "hard_negative_chunk_ids": [
+        "ent-27"
+      ],
+      "expected": "Cấp phép chứng khoán và thí điểm tài sản mã hóa",
+      "baseline": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "pilot-7",
+          "sec-70",
+          "digital-47"
+        ],
+        "missing_required": [],
+        "extra": [
+          "digital-47"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "pilot-7",
+          "sec-70",
+          "digital-47",
+          "sec-12",
+          "sec-71"
+        ]
+      },
+      "clause": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "pilot-7",
+          "sec-70"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "pilot-7",
+          "sec-70",
+          "digital-47",
+          "sec-12",
+          "sec-71"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "pilot-7",
+          "sec-70"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "pilot-7",
+          "sec-70",
+          "digital-47",
+          "sec-12",
+          "sec-71"
+        ]
+      }
+    },
+    "KN-R0-M08": {
+      "query": "Có quy định nào cấm bên kinh doanh đưa thông tin sai về dịch vụ để gây nhầm lẫn cho người tiêu dùng? Chứng khoán có thuộc nhóm tài sản mã hóa trong phân loại tài sản số không?",
+      "family": "multi_instrument",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "consumer-10",
+        "digital-47"
+      ],
+      "related_chunk_ids": [
+        "digital-46"
+      ],
+      "hard_negative_chunk_ids": [
+        "pilot-7"
+      ],
+      "expected": "Điều cấm lừa dối và phạm vi phân loại",
+      "baseline": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "consumer-10",
+          "digital-47",
+          "sec-12"
+        ],
+        "missing_required": [],
+        "extra": [
+          "sec-12"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "consumer-10",
+          "digital-47",
+          "sec-12",
+          "pilot-7",
+          "consumer-3"
+        ]
+      },
+      "clause": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "consumer-10",
+          "digital-47",
+          "sec-12"
+        ],
+        "missing_required": [],
+        "extra": [
+          "sec-12"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "consumer-10",
+          "digital-47",
+          "sec-12",
+          "consumer-3",
+          "pilot-7"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "consumer-10",
+          "digital-47"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "consumer-10",
+          "digital-47",
+          "sec-12",
+          "consumer-3",
+          "pilot-7"
+        ],
+        "clause_coverage": [
+          {
+            "query": "co quy dinh nao cam ben kinh doanh dua thong tin sai ve dich vu de gay nham lan cho nguoi tieu dung",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "consumer-10"
+            ],
+            "abstention_reason": null
+          },
+          {
+            "query": "chung khoan co thuoc nhom tai san ma hoa trong phan loai tai san so khong",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "digital-47"
+            ],
+            "abstention_reason": null
+          }
+        ],
+        "per_clause_top_5": [
+          {
+            "query": "co quy dinh nao cam ben kinh doanh dua thong tin sai ve dich vu de gay nham lan cho nguoi tieu dung",
+            "focus": [
+              "consumer-10"
+            ],
+            "candidates": [
+              "consumer-10",
+              "consumer-3",
+              "consumer-37",
+              "sec-12",
+              "civil-127"
+            ]
+          },
+          {
+            "query": "chung khoan co thuoc nhom tai san ma hoa trong phan loai tai san so khong",
+            "focus": [
+              "digital-47"
+            ],
+            "candidates": [
+              "digital-47",
+              "pilot-7",
+              "sec-12",
+              "digital-46",
+              "sec-70"
+            ]
+          }
+        ]
+      }
+    },
+    "KN-R0-M09": {
+      "query": "Đối chiếu Điều 70 Luật Chứng khoán với quy định bên bán từ xa phải thông báo chi phí cho khách hàng.",
+      "family": "multi_instrument",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "sec-70",
+        "consumer-37"
+      ],
+      "related_chunk_ids": [
+        "sec-72"
+      ],
+      "hard_negative_chunk_ids": [
+        "consumer-10"
+      ],
+      "expected": "Điều được dẫn và giá từ xa",
+      "baseline": {
+        "outcome": "PARTIAL",
+        "returned": [
+          "sec-12",
+          "consumer-37"
+        ],
+        "missing_required": [
+          "sec-70"
+        ],
+        "extra": [
+          "sec-12"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "sec-12",
+          "consumer-37",
+          "sec-70",
+          "sec-134",
+          "invest-51"
+        ]
+      },
+      "clause": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "sec-70",
+          "sec-12",
+          "consumer-37"
+        ],
+        "missing_required": [],
+        "extra": [
+          "sec-12"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "sec-70",
+          "sec-12",
+          "consumer-37",
+          "invest-51",
+          "electronic-9"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "sec-70",
+          "consumer-37"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "sec-70",
+          "sec-12",
+          "consumer-37",
+          "invest-51",
+          "electronic-9"
+        ],
+        "clause_coverage": [
+          {
+            "query": "doi chieu dieu 70 luat chung khoan",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "sec-70"
+            ],
+            "abstention_reason": null
+          },
+          {
+            "query": "quy dinh ben ban tu xa phai thong bao chi phi cho khach hang",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "consumer-37"
+            ],
+            "abstention_reason": null
+          }
+        ],
+        "per_clause_top_5": [
+          {
+            "query": "doi chieu dieu 70 luat chung khoan",
+            "focus": [
+              "sec-70"
+            ],
+            "candidates": [
+              "sec-70",
+              "sec-12",
+              "invest-51",
+              "sec-134",
+              "sec-71"
+            ]
+          },
+          {
+            "query": "quy dinh ben ban tu xa phai thong bao chi phi cho khach hang",
+            "focus": [
+              "consumer-37"
+            ],
+            "candidates": [
+              "consumer-37",
+              "civil-131",
+              "invest-51",
+              "invest-7",
+              "sec-12"
+            ]
+          }
+        ]
+      }
+    },
+    "KN-R0-M10": {
+      "query": "Khi luật yêu cầu văn bản, khả năng truy cập và tham chiếu làm thông điệp dữ liệu đáp ứng yêu cầu đó thế nào? Cơ quan cấp phép kinh doanh chứng khoán là cơ quan nào?",
+      "family": "multi_instrument",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "electronic-9",
+        "sec-70"
+      ],
+      "related_chunk_ids": [
+        "electronic-10"
+      ],
+      "hard_negative_chunk_ids": [
+        "ent-27"
+      ],
+      "expected": "Hình thức văn bản và thẩm quyền cấp phép",
+      "baseline": {
+        "outcome": "PARTIAL",
+        "returned": [
+          "electronic-9",
+          "sec-71",
+          "sec-12"
+        ],
+        "missing_required": [
+          "sec-70"
+        ],
+        "extra": [
+          "sec-12",
+          "sec-71"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "electronic-9",
+          "sec-71",
+          "sec-12",
+          "sec-70",
+          "electronic-10"
+        ]
+      },
+      "clause": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "electronic-9",
+          "sec-71",
+          "sec-70"
+        ],
+        "missing_required": [],
+        "extra": [
+          "sec-71"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "electronic-9",
+          "sec-71",
+          "sec-70",
+          "sec-12",
+          "electronic-11"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "electronic-9",
+          "sec-70"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "electronic-9",
+          "sec-71",
+          "sec-70",
+          "sec-12",
+          "electronic-11"
+        ],
+        "clause_coverage": [
+          {
+            "query": "khi luat yeu cau van ban, kha nang truy cap va tham chieu lam thong diep du lieu dap ung yeu cau do the nao",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "electronic-9"
+            ],
+            "abstention_reason": null
+          },
+          {
+            "query": "co quan cap phep kinh doanh chung khoan la co quan nao",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "sec-70"
+            ],
+            "abstention_reason": null
+          }
+        ],
+        "per_clause_top_5": [
+          {
+            "query": "khi luat yeu cau van ban, kha nang truy cap va tham chieu lam thong diep du lieu dap ung yeu cau do the nao",
+            "focus": [
+              "electronic-9"
+            ],
+            "candidates": [
+              "electronic-9",
+              "electronic-10",
+              "electronic-11",
+              "sec-12",
+              "consumer-37"
+            ]
+          },
+          {
+            "query": "co quan cap phep kinh doanh chung khoan la co quan nao",
+            "focus": [
+              "sec-70"
+            ],
+            "candidates": [
+              "sec-70",
+              "sec-71",
+              "sec-12",
+              "ent-27",
+              "pilot-7"
+            ]
+          }
+        ]
+      }
+    },
+    "KN-R0-M11": {
+      "query": "Phụ lục nào ghi danh mục ngành nghề đầu tư kinh doanh có điều kiện theo Luật Đầu tư 143/2025/QH15; tài sản số được hiểu là gì?",
+      "family": "multi_instrument",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "invest-7",
+        "digital-46"
+      ],
+      "related_chunk_ids": [
+        "invest-51"
+      ],
+      "hard_negative_chunk_ids": [
+        "digital-47"
+      ],
+      "expected": "Danh mục đầu tư và khái niệm",
+      "baseline": {
+        "outcome": "PARTIAL",
+        "returned": [
+          "invest-7",
+          "invest-51",
+          "digital-47"
+        ],
+        "missing_required": [
+          "digital-46"
+        ],
+        "extra": [
+          "digital-47",
+          "invest-51"
+        ],
+        "hard_negatives_returned": [
+          "digital-47"
+        ],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "invest-7",
+          "invest-51",
+          "digital-47",
+          "digital-46",
+          "criminal-174"
+        ]
+      },
+      "clause": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "invest-7",
+          "digital-46"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "invest-7",
+          "digital-46",
+          "invest-51",
+          "digital-47",
+          "sec-134"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "invest-7",
+          "digital-46"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "invest-7",
+          "digital-46",
+          "invest-51",
+          "digital-47",
+          "sec-134"
+        ]
+      }
+    },
+    "KN-R0-M12": {
+      "query": "Tài sản mã hóa là gì và thông tin gửi dưới dạng thông điệp dữ liệu có bị phủ nhận giá trị pháp lý chỉ vì ở dạng điện tử không?",
+      "family": "multi_instrument",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "digital-47",
+        "electronic-8"
+      ],
+      "related_chunk_ids": [
+        "digital-46"
+      ],
+      "hard_negative_chunk_ids": [
+        "pilot-7"
+      ],
+      "expected": "Định nghĩa và giá trị pháp lý",
+      "baseline": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "electronic-8",
+          "digital-47",
+          "electronic-11"
+        ],
+        "missing_required": [],
+        "extra": [
+          "electronic-11"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "electronic-8",
+          "digital-47",
+          "electronic-11",
+          "electronic-10",
+          "pilot-7"
+        ]
+      },
+      "clause": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "electronic-8",
+          "digital-47"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "electronic-8",
+          "digital-47",
+          "electronic-11",
+          "electronic-10",
+          "pilot-7"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "electronic-8",
+          "digital-47"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "electronic-8",
+          "digital-47",
+          "electronic-11",
+          "electronic-10",
+          "pilot-7"
+        ]
+      }
+    },
+    "KN-R0-M13": {
+      "query": "Vì sao phải kiểm tra tính toàn vẹn của thông điệp dữ liệu dùng làm chứng cứ theo Luật Giao dịch điện tử? Nơi nào tiếp nhận tố giác tội phạm theo Bộ luật Tố tụng hình sự?",
+      "family": "multi_instrument",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "electronic-11",
+        "procedure-145"
+      ],
+      "related_chunk_ids": [
+        "procedure-144",
+        "procedure-99"
+      ],
+      "hard_negative_chunk_ids": [
+        "electronic-8"
+      ],
+      "expected": "Căn cứ xác định giá trị chứng cứ và nơi nhận tố giác",
+      "baseline": {
+        "outcome": "PARTIAL",
+        "returned": [
+          "electronic-11",
+          "procedure-87",
+          "procedure-99"
+        ],
+        "missing_required": [
+          "procedure-145"
+        ],
+        "extra": [
+          "procedure-87",
+          "procedure-99"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "electronic-11",
+          "procedure-87",
+          "procedure-99",
+          "electronic-9",
+          "procedure-145"
+        ]
+      },
+      "clause": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "electronic-11",
+          "procedure-145"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "electronic-11",
+          "procedure-145",
+          "procedure-87",
+          "consumer-3",
+          "procedure-99"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "electronic-11",
+          "procedure-145"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "electronic-11",
+          "procedure-145",
+          "procedure-87",
+          "consumer-3",
+          "procedure-99"
+        ]
+      }
+    },
+    "KN-R0-M14": {
+      "query": "Khi giao dịch bị tuyên vô hiệu thì những gì đã nhận được hoàn trả theo quy định nào; luật chứng khoán cấm cung cấp dịch vụ khi chưa được cấp phép ở đâu?",
+      "family": "multi_instrument",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "civil-131",
+        "sec-12"
+      ],
+      "related_chunk_ids": [
+        "civil-127",
+        "sec-70"
+      ],
+      "hard_negative_chunk_ids": [
+        "sec-71"
+      ],
+      "expected": "Hậu quả vô hiệu và điều cấm chứng khoán",
+      "baseline": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "sec-12",
+          "civil-131",
+          "pilot-7"
+        ],
+        "missing_required": [],
+        "extra": [
+          "pilot-7"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "sec-12",
+          "civil-131",
+          "pilot-7",
+          "civil-127",
+          "ent-27"
+        ]
+      },
+      "clause": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "sec-12",
+          "pilot-7",
+          "civil-131"
+        ],
+        "missing_required": [],
+        "extra": [
+          "pilot-7"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "sec-12",
+          "pilot-7",
+          "civil-131",
+          "sec-72",
+          "civil-127"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "civil-131",
+          "sec-12"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "sec-12",
+          "pilot-7",
+          "civil-131",
+          "sec-72",
+          "civil-127"
+        ],
+        "clause_coverage": [
+          {
+            "query": "khi giao dich bi tuyen vo hieu thi nhung gi da nhan duoc hoan tra theo quy dinh nao",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "civil-131"
+            ],
+            "abstention_reason": null
+          },
+          {
+            "query": "luat chung khoan cam cung cap dich vu khi chua duoc cap phep o dau",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "sec-12"
+            ],
+            "abstention_reason": null
+          }
+        ],
+        "per_clause_top_5": [
+          {
+            "query": "khi giao dich bi tuyen vo hieu thi nhung gi da nhan duoc hoan tra theo quy dinh nao",
+            "focus": [
+              "civil-131"
+            ],
+            "candidates": [
+              "civil-131",
+              "civil-127",
+              "pilot-7",
+              "sec-12",
+              "consumer-3"
+            ]
+          },
+          {
+            "query": "luat chung khoan cam cung cap dich vu khi chua duoc cap phep o dau",
+            "focus": [],
+            "candidates": [
+              "sec-12",
+              "pilot-7",
+              "sec-72",
+              "sec-70",
+              "sec-71"
+            ]
+          }
+        ]
+      }
+    },
+    "KN-R0-M15": {
+      "query": "So sánh tội lừa đảo chiếm đoạt tài sản với quy định về các nguồn chứng cứ hình sự. Tôi cần biết dữ liệu điện tử có nằm trong các nguồn đó không.",
+      "family": "multi_instrument",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "criminal-174",
+        "procedure-87"
+      ],
+      "related_chunk_ids": [
+        "procedure-99"
+      ],
+      "hard_negative_chunk_ids": [
+        "criminal-290"
+      ],
+      "expected": "Bộ luật Hình sự và Bộ luật Tố tụng hình sự",
+      "baseline": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "criminal-174",
+          "procedure-87",
+          "criminal-290"
+        ],
+        "missing_required": [],
+        "extra": [
+          "criminal-290"
+        ],
+        "hard_negatives_returned": [
+          "criminal-290"
+        ],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "criminal-174",
+          "procedure-87",
+          "criminal-290",
+          "sec-12",
+          "procedure-99"
+        ]
+      },
+      "clause": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "criminal-174",
+          "digital-47",
+          "procedure-87"
+        ],
+        "missing_required": [],
+        "extra": [
+          "digital-47"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "criminal-174",
+          "digital-47",
+          "procedure-87",
+          "criminal-290",
+          "sec-12"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "criminal-174",
+          "procedure-87"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "criminal-174",
+          "digital-47",
+          "procedure-87",
+          "criminal-290",
+          "sec-12"
+        ],
+        "clause_coverage": [
+          {
+            "query": "so sanh toi lua dao chiem doat tai san",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "criminal-174"
+            ],
+            "abstention_reason": null
+          },
+          {
+            "query": "quy dinh ve cac nguon chung cu hinh su",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "procedure-87"
+            ],
+            "abstention_reason": null
+          },
+          {
+            "query": "toi can biet du lieu dien tu co nam trong cac nguon do khong",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "procedure-87"
+            ],
+            "abstention_reason": null
+          }
+        ],
+        "per_clause_top_5": [
+          {
+            "query": "so sanh toi lua dao chiem doat tai san",
+            "focus": [
+              "criminal-174"
+            ],
+            "candidates": [
+              "criminal-174",
+              "digital-47",
+              "digital-46",
+              "criminal-290",
+              "pilot-7"
+            ]
+          },
+          {
+            "query": "quy dinh ve cac nguon chung cu hinh su",
+            "focus": [
+              "procedure-87"
+            ],
+            "candidates": [
+              "procedure-87",
+              "sec-12",
+              "procedure-99",
+              "criminal-174",
+              "civil-131"
+            ]
+          },
+          {
+            "query": "toi can biet du lieu dien tu co nam trong cac nguon do khong",
+            "focus": [],
+            "candidates": [
+              "procedure-87",
+              "electronic-11",
+              "procedure-99",
+              "criminal-290",
+              "electronic-10"
+            ]
+          }
+        ]
+      }
+    },
+    "KN-R0-M16": {
+      "query": "Điều 10 Luật Giao dịch điện tử nêu điều kiện gì để thông điệp dữ liệu có giá trị như bản gốc? Luật Đầu tư 143/2025 có hiệu lực chung từ ngày nào?",
+      "family": "multi_instrument",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "electronic-10",
+        "invest-51"
+      ],
+      "related_chunk_ids": [
+        "electronic-9"
+      ],
+      "hard_negative_chunk_ids": [
+        "invest-7"
+      ],
+      "expected": "Điều dẫn trực tiếp và điều không nêu số",
+      "baseline": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "electronic-10",
+          "invest-51",
+          "electronic-9"
+        ],
+        "missing_required": [],
+        "extra": [
+          "electronic-9"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "electronic-10",
+          "invest-51",
+          "electronic-9",
+          "electronic-11",
+          "consumer-37"
+        ]
+      },
+      "clause": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "invest-51",
+          "electronic-10",
+          "electronic-9"
+        ],
+        "missing_required": [],
+        "extra": [
+          "electronic-9"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "invest-51",
+          "electronic-10",
+          "electronic-9",
+          "electronic-11",
+          "invest-7"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "electronic-10",
+          "invest-51"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "invest-51",
+          "electronic-10",
+          "electronic-9",
+          "electronic-11",
+          "invest-7"
+        ],
+        "clause_coverage": [
+          {
+            "query": "dieu 10 luat giao dich dien tu neu dieu kien gi de thong diep du lieu co gia tri nhu ban goc",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "electronic-10"
+            ],
+            "abstention_reason": null
+          },
+          {
+            "query": "luat dau tu 143/2025 co hieu luc chung tu ngay nao",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "invest-51"
+            ],
+            "abstention_reason": null
+          }
+        ],
+        "per_clause_top_5": [
+          {
+            "query": "dieu 10 luat giao dich dien tu neu dieu kien gi de thong diep du lieu co gia tri nhu ban goc",
+            "focus": [
+              "electronic-10"
+            ],
+            "candidates": [
+              "electronic-10",
+              "electronic-9",
+              "electronic-11",
+              "consumer-37",
+              "electronic-8"
+            ]
+          },
+          {
+            "query": "luat dau tu 143/2025 co hieu luc chung tu ngay nao",
+            "focus": [
+              "invest-51"
+            ],
+            "candidates": [
+              "invest-51",
+              "sec-134",
+              "invest-7",
+              "sec-12",
+              "sec-72"
+            ]
+          }
+        ]
+      }
+    },
+    "KN-R0-M17": {
+      "query": "Cho biết tài sản số là gì; giá và các khoản chi của giao dịch từ xa phải được thông báo thế nào; nơi nào có trách nhiệm tiếp nhận tố giác tội phạm?",
+      "family": "multi_instrument",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "digital-46",
+        "consumer-37",
+        "procedure-145"
+      ],
+      "related_chunk_ids": [
+        "procedure-144"
+      ],
+      "hard_negative_chunk_ids": [
+        "digital-47",
+        "consumer-10"
+      ],
+      "expected": "Ba văn bản",
+      "baseline": {
+        "outcome": "PARTIAL",
+        "returned": [
+          "digital-47",
+          "consumer-37",
+          "procedure-144"
+        ],
+        "missing_required": [
+          "digital-46",
+          "procedure-145"
+        ],
+        "extra": [
+          "digital-47",
+          "procedure-144"
+        ],
+        "hard_negatives_returned": [
+          "digital-47"
+        ],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "digital-47",
+          "consumer-37",
+          "procedure-144",
+          "pilot-7",
+          "digital-46"
+        ]
+      },
+      "clause": {
+        "outcome": "PARTIAL",
+        "returned": [
+          "consumer-37",
+          "digital-47",
+          "procedure-144"
+        ],
+        "missing_required": [
+          "digital-46",
+          "procedure-145"
+        ],
+        "extra": [
+          "digital-47",
+          "procedure-144"
+        ],
+        "hard_negatives_returned": [
+          "digital-47"
+        ],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "consumer-37",
+          "digital-47",
+          "procedure-144",
+          "pilot-7",
+          "procedure-145"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "digital-46",
+          "consumer-37",
+          "procedure-145"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "consumer-37",
+          "digital-47",
+          "procedure-144",
+          "pilot-7",
+          "procedure-145"
+        ],
+        "clause_coverage": [
+          {
+            "query": "cho biet tai san so la gi",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "digital-46"
+            ],
+            "abstention_reason": null
+          },
+          {
+            "query": "gia va cac khoan chi cua giao dich tu xa phai duoc thong bao the nao",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "consumer-37"
+            ],
+            "abstention_reason": null
+          },
+          {
+            "query": "noi nao co trach nhiem tiep nhan to giac toi pham",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "procedure-145"
+            ],
+            "abstention_reason": null
+          }
+        ],
+        "per_clause_top_5": [
+          {
+            "query": "cho biet tai san so la gi",
+            "focus": [
+              "digital-46"
+            ],
+            "candidates": [
+              "digital-46",
+              "digital-47",
+              "pilot-7",
+              "criminal-174",
+              "criminal-290"
+            ]
+          },
+          {
+            "query": "gia va cac khoan chi cua giao dich tu xa phai duoc thong bao the nao",
+            "focus": [
+              "consumer-37"
+            ],
+            "candidates": [
+              "consumer-37",
+              "electronic-11",
+              "electronic-8",
+              "sec-72",
+              "invest-51"
+            ]
+          },
+          {
+            "query": "noi nao co trach nhiem tiep nhan to giac toi pham",
+            "focus": [
+              "procedure-145"
+            ],
+            "candidates": [
+              "procedure-145",
+              "procedure-144",
+              "civil-127",
+              "procedure-87",
+              "civil-131"
+            ]
+          }
+        ]
+      }
+    },
+    "KN-R0-M18": {
+      "query": "Đối chiếu Điều 134 Luật Chứng khoán và Điều 46 Luật Công nghiệp công nghệ số; đồng thời cho biết giá trị pháp lý của tin nhắn có bị phủ nhận vì nó ở dạng điện tử không.",
+      "family": "multi_instrument",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "sec-134",
+        "digital-46",
+        "electronic-8"
+      ],
+      "related_chunk_ids": [],
+      "hard_negative_chunk_ids": [
+        "sec-12",
+        "digital-47"
+      ],
+      "expected": "Ba văn bản với hai trích dẫn",
+      "baseline": {
+        "outcome": "PARTIAL",
+        "returned": [
+          "electronic-8",
+          "digital-47",
+          "digital-46"
+        ],
+        "missing_required": [
+          "sec-134"
+        ],
+        "extra": [
+          "digital-47"
+        ],
+        "hard_negatives_returned": [
+          "digital-47"
+        ],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "electronic-8",
+          "digital-47",
+          "digital-46",
+          "sec-71",
+          "electronic-11"
+        ]
+      },
+      "clause": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "digital-46",
+          "sec-134",
+          "electronic-8"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "digital-46",
+          "sec-134",
+          "electronic-8",
+          "digital-47",
+          "sec-12"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "sec-134",
+          "digital-46",
+          "electronic-8"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "digital-46",
+          "sec-134",
+          "electronic-8",
+          "digital-47",
+          "sec-12"
+        ],
+        "clause_coverage": [
+          {
+            "query": "doi chieu dieu 134 luat chung khoan",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "sec-134"
+            ],
+            "abstention_reason": null
+          },
+          {
+            "query": "dieu 46 luat cong nghiep cong nghe so",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "digital-46"
+            ],
+            "abstention_reason": null
+          },
+          {
+            "query": "dong thoi cho biet gia tri phap ly cua tin nhan co bi phu nhan vi no o dang dien tu khong",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "electronic-8"
+            ],
+            "abstention_reason": null
+          }
+        ],
+        "per_clause_top_5": [
+          {
+            "query": "doi chieu dieu 134 luat chung khoan",
+            "focus": [
+              "sec-134"
+            ],
+            "candidates": [
+              "sec-134",
+              "sec-12",
+              "sec-70",
+              "invest-51",
+              "sec-71"
+            ]
+          },
+          {
+            "query": "dieu 46 luat cong nghiep cong nghe so",
+            "focus": [
+              "digital-46"
+            ],
+            "candidates": [
+              "digital-46",
+              "digital-47",
+              "ent-27",
+              "invest-51",
+              "invest-7"
+            ]
+          },
+          {
+            "query": "dong thoi cho biet gia tri phap ly cua tin nhan co bi phu nhan vi no o dang dien tu khong",
+            "focus": [
+              "electronic-8"
+            ],
+            "candidates": [
+              "electronic-8",
+              "procedure-99",
+              "electronic-11",
+              "consumer-37",
+              "criminal-290"
+            ]
+          }
+        ]
+      }
+    },
+    "KN-R0-M19": {
+      "query": "Khi bị lừa dối mà xác lập giao dịch, bên bị lừa có thể yêu cầu Tòa án tuyên vô hiệu không? Nếu tuyên vô hiệu thì các bên phải hoàn trả gì?",
+      "family": "multi_article",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "civil-127",
+        "civil-131"
+      ],
+      "related_chunk_ids": [],
+      "hard_negative_chunk_ids": [
+        "criminal-174"
+      ],
+      "expected": "Hai căn cứ nhưng cùng Bộ luật Dân sự",
+      "baseline": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "civil-127",
+          "civil-131"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "civil-127",
+          "civil-131",
+          "electronic-9",
+          "pilot-7",
+          "consumer-37"
+        ]
+      },
+      "clause": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "civil-127",
+          "civil-131",
+          "pilot-7"
+        ],
+        "missing_required": [],
+        "extra": [
+          "pilot-7"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "civil-127",
+          "civil-131",
+          "pilot-7",
+          "electronic-9",
+          "consumer-3"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "civil-127",
+          "civil-131"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "civil-127",
+          "civil-131",
+          "pilot-7",
+          "electronic-9",
+          "consumer-3"
+        ],
+        "clause_coverage": [
+          {
+            "query": "khi bi lua doi ma xac lap giao dich, ben bi lua co the yeu cau toa an tuyen vo hieu khong",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "civil-127"
+            ],
+            "abstention_reason": null
+          },
+          {
+            "query": "neu tuyen vo hieu thi cac ben phai hoan tra gi",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "civil-131"
+            ],
+            "abstention_reason": null
+          }
+        ],
+        "per_clause_top_5": [
+          {
+            "query": "khi bi lua doi ma xac lap giao dich, ben bi lua co the yeu cau toa an tuyen vo hieu khong",
+            "focus": [
+              "civil-127"
+            ],
+            "candidates": [
+              "civil-127",
+              "civil-131",
+              "pilot-7",
+              "electronic-9",
+              "consumer-3"
+            ]
+          },
+          {
+            "query": "neu tuyen vo hieu thi cac ben phai hoan tra gi",
+            "focus": [
+              "civil-131"
+            ],
+            "candidates": [
+              "civil-131",
+              "civil-127",
+              "pilot-7",
+              "invest-51",
+              "sec-134"
+            ]
+          }
+        ]
+      }
+    },
+    "KN-R0-M20": {
+      "query": "Điều nào nói về Ủy ban Chứng khoán Nhà nước cấp giấy phép, còn điều nào liệt kê các nghiệp vụ như môi giới, tự doanh và tư vấn đầu tư chứng khoán?",
+      "family": "multi_article",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "sec-70",
+        "sec-72"
+      ],
+      "related_chunk_ids": [
+        "sec-71"
+      ],
+      "hard_negative_chunk_ids": [
+        "ent-27"
+      ],
+      "expected": "Hai căn cứ trong Luật Chứng khoán",
+      "baseline": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "sec-72",
+          "sec-70",
+          "ent-27"
+        ],
+        "missing_required": [],
+        "extra": [
+          "ent-27"
+        ],
+        "hard_negatives_returned": [
+          "ent-27"
+        ],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "sec-72",
+          "sec-70",
+          "ent-27",
+          "sec-71",
+          "sec-12"
+        ]
+      },
+      "clause": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "sec-72",
+          "sec-70",
+          "ent-27"
+        ],
+        "missing_required": [],
+        "extra": [
+          "ent-27"
+        ],
+        "hard_negatives_returned": [
+          "ent-27"
+        ],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "sec-72",
+          "sec-70",
+          "ent-27",
+          "sec-71",
+          "invest-51"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "sec-70",
+          "sec-72"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "sec-72",
+          "sec-70",
+          "ent-27",
+          "sec-71",
+          "invest-51"
+        ],
+        "clause_coverage": [
+          {
+            "query": "dieu nao noi ve uy ban chung khoan nha nuoc cap giay phep",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "sec-70"
+            ],
+            "abstention_reason": null
+          },
+          {
+            "query": "dieu nao liet ke cac nghiep vu nhu moi gioi, tu doanh va tu van dau tu chung khoan",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "sec-72"
+            ],
+            "abstention_reason": null
+          }
+        ],
+        "per_clause_top_5": [
+          {
+            "query": "dieu nao noi ve uy ban chung khoan nha nuoc cap giay phep",
+            "focus": [],
+            "candidates": [
+              "sec-70",
+              "sec-12",
+              "ent-27",
+              "sec-71",
+              "pilot-7"
+            ]
+          },
+          {
+            "query": "dieu nao liet ke cac nghiep vu nhu moi gioi, tu doanh va tu van dau tu chung khoan",
+            "focus": [
+              "sec-72"
+            ],
+            "candidates": [
+              "sec-72",
+              "invest-51",
+              "sec-71",
+              "ent-27",
+              "sec-70"
+            ]
+          }
+        ]
+      }
+    },
+    "KN-R0-M21": {
+      "query": "Dữ liệu điện tử được liệt kê là nguồn chứng cứ ở đâu, và giá trị chứng cứ của dữ liệu điện tử phụ thuộc vào cách lưu trữ, truyền gửi như thế nào?",
+      "family": "multi_article",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "procedure-87",
+        "procedure-99"
+      ],
+      "related_chunk_ids": [],
+      "hard_negative_chunk_ids": [
+        "electronic-8"
+      ],
+      "expected": "Hai căn cứ trong Bộ luật Tố tụng hình sự",
+      "baseline": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "procedure-99",
+          "electronic-11",
+          "procedure-87"
+        ],
+        "missing_required": [],
+        "extra": [
+          "electronic-11"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "procedure-99",
+          "electronic-11",
+          "procedure-87",
+          "electronic-10",
+          "electronic-8"
+        ]
+      },
+      "clause": {
+        "outcome": "PARTIAL",
+        "returned": [
+          "procedure-99",
+          "electronic-11",
+          "invest-51"
+        ],
+        "missing_required": [
+          "procedure-87"
+        ],
+        "extra": [
+          "electronic-11",
+          "invest-51"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "procedure-99",
+          "electronic-11",
+          "invest-51",
+          "procedure-87",
+          "electronic-8"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "procedure-87",
+          "procedure-99"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "procedure-99",
+          "electronic-11",
+          "invest-51",
+          "procedure-87",
+          "electronic-8"
+        ],
+        "clause_coverage": [
+          {
+            "query": "du lieu dien tu duoc liet ke la nguon chung cu o dau",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "procedure-87"
+            ],
+            "abstention_reason": null
+          },
+          {
+            "query": "gia tri chung cu cua du lieu dien tu phu thuoc vao cach luu tru, truyen gui nhu the nao",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "procedure-99"
+            ],
+            "abstention_reason": null
+          }
+        ],
+        "per_clause_top_5": [
+          {
+            "query": "du lieu dien tu duoc liet ke la nguon chung cu o dau",
+            "focus": [
+              "procedure-87"
+            ],
+            "candidates": [
+              "procedure-87",
+              "invest-51",
+              "procedure-99",
+              "electronic-11",
+              "invest-7"
+            ]
+          },
+          {
+            "query": "gia tri chung cu cua du lieu dien tu phu thuoc vao cach luu tru, truyen gui nhu the nao",
+            "focus": [
+              "procedure-99"
+            ],
+            "candidates": [
+              "procedure-99",
+              "electronic-11",
+              "electronic-8",
+              "procedure-87",
+              "electronic-10"
+            ]
+          }
+        ]
+      }
+    },
+    "KN-R0-M22": {
+      "query": "Khi nào thông điệp dữ liệu đáp ứng yêu cầu hình thức văn bản, và khi nào nó có thể có giá trị như bản gốc?",
+      "family": "multi_article",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "electronic-9",
+        "electronic-10"
+      ],
+      "related_chunk_ids": [
+        "electronic-11"
+      ],
+      "hard_negative_chunk_ids": [
+        "procedure-87"
+      ],
+      "expected": "Hai điều trong Luật Giao dịch điện tử",
+      "baseline": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "electronic-9",
+          "electronic-10"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "electronic-9",
+          "electronic-10",
+          "electronic-11",
+          "procedure-99",
+          "electronic-8"
+        ]
+      },
+      "clause": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "electronic-9",
+          "electronic-10"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "electronic-9",
+          "electronic-10",
+          "electronic-11",
+          "procedure-99",
+          "procedure-144"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "electronic-9",
+          "electronic-10"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "electronic-9",
+          "electronic-10",
+          "electronic-11",
+          "procedure-99",
+          "procedure-144"
+        ],
+        "clause_coverage": [
+          {
+            "query": "khi nao thong diep du lieu dap ung yeu cau hinh thuc van ban",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "electronic-9"
+            ],
+            "abstention_reason": null
+          },
+          {
+            "query": "khi nao no co the co gia tri nhu ban goc",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "electronic-10"
+            ],
+            "abstention_reason": null
+          }
+        ],
+        "per_clause_top_5": [
+          {
+            "query": "khi nao thong diep du lieu dap ung yeu cau hinh thuc van ban",
+            "focus": [
+              "electronic-9"
+            ],
+            "candidates": [
+              "electronic-9",
+              "electronic-10",
+              "electronic-11",
+              "procedure-87",
+              "procedure-99"
+            ]
+          },
+          {
+            "query": "khi nao no co the co gia tri nhu ban goc",
+            "focus": [],
+            "candidates": [
+              "electronic-10",
+              "procedure-144",
+              "electronic-8",
+              "electronic-9",
+              "procedure-99"
+            ]
+          }
+        ]
+      }
+    },
+    "KN-R0-M23": {
+      "query": "Giá trị chứng cứ của dữ liệu điện tử phụ thuộc vào việc khởi tạo, lưu trữ và truyền gửi hay còn cần xem tính toàn vẹn theo Bộ luật Tố tụng hình sự?",
+      "family": "single",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "procedure-99"
+      ],
+      "related_chunk_ids": [
+        "procedure-87"
+      ],
+      "hard_negative_chunk_ids": [
+        "electronic-8"
+      ],
+      "expected": "Một điều, có danh sách",
+      "baseline": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "procedure-99",
+          "electronic-11",
+          "procedure-87"
+        ],
+        "missing_required": [],
+        "extra": [
+          "electronic-11",
+          "procedure-87"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "procedure-99",
+          "electronic-11",
+          "procedure-87",
+          "electronic-10",
+          "digital-46"
+        ]
+      },
+      "clause": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "procedure-99",
+          "electronic-11",
+          "procedure-87"
+        ],
+        "missing_required": [],
+        "extra": [
+          "electronic-11",
+          "procedure-87"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "procedure-99",
+          "electronic-11",
+          "procedure-87",
+          "invest-51",
+          "electronic-10"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "procedure-99"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "procedure-99",
+          "electronic-11",
+          "procedure-87",
+          "invest-51",
+          "electronic-10"
+        ],
+        "clause_coverage": [
+          {
+            "query": "gia tri chung cu cua du lieu dien tu phu thuoc vao viec khoi tao, luu tru va truyen gui hay con can xem tinh toan ven theo bo luat to tung hinh su",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "procedure-99"
+            ],
+            "abstention_reason": null
+          }
+        ],
+        "per_clause_top_5": [
+          {
+            "query": "gia tri chung cu cua du lieu dien tu phu thuoc vao viec khoi tao, luu tru va truyen gui hay con can xem tinh toan ven theo bo luat to tung hinh su",
+            "focus": [
+              "procedure-99"
+            ],
+            "candidates": [
+              "procedure-99",
+              "electronic-11",
+              "procedure-87",
+              "invest-51",
+              "electronic-10"
+            ]
+          }
+        ]
+      }
+    },
+    "KN-R0-M24": {
+      "query": "Theo quy định chung, bên bán từ xa phải thông báo giá bán và chi phí cho khách hàng theo căn cứ nào?",
+      "family": "single",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "consumer-37"
+      ],
+      "related_chunk_ids": [
+        "consumer-3"
+      ],
+      "hard_negative_chunk_ids": [
+        "consumer-10"
+      ],
+      "expected": "Một điều, không có truy vấn pháp nhân",
+      "baseline": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "consumer-37"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "consumer-37",
+          "electronic-11",
+          "sec-12",
+          "criminal-174",
+          "invest-51"
+        ]
+      },
+      "clause": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "consumer-37",
+          "sec-12"
+        ],
+        "missing_required": [],
+        "extra": [
+          "sec-12"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "consumer-37",
+          "sec-12",
+          "electronic-11",
+          "invest-51",
+          "invest-7"
+        ]
+      },
+      "fusion": {
+        "outcome": "COMPLETE",
+        "returned": [
+          "consumer-37"
+        ],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "consumer-37",
+          "sec-12",
+          "electronic-11",
+          "invest-51",
+          "invest-7"
+        ],
+        "clause_coverage": [
+          {
+            "query": "theo quy dinh chung, ben ban tu xa phai thong bao gia ban va chi phi cho khach hang theo can cu nao",
+            "status": "CANDIDATE_RETURNED",
+            "chunk_ids": [
+              "consumer-37"
+            ],
+            "abstention_reason": null
+          }
+        ],
+        "per_clause_top_5": [
+          {
+            "query": "theo quy dinh chung, ben ban tu xa phai thong bao gia ban va chi phi cho khach hang theo can cu nao",
+            "focus": [
+              "consumer-37"
+            ],
+            "candidates": [
+              "consumer-37",
+              "sec-12",
+              "electronic-11",
+              "invest-51",
+              "invest-7"
+            ]
+          }
+        ]
+      }
+    },
+    "KN-R0-M25": {
+      "query": "Xác minh mức phí rút 820.000 đồng có đúng biểu phí chính thức của app Sao Rừng hôm nay không?",
+      "family": "unavailable",
+      "answerability": "NO_ANSWER",
+      "required_chunk_ids": [],
+      "related_chunk_ids": [
+        "consumer-37"
+      ],
+      "hard_negative_chunk_ids": [
+        "sec-72"
+      ],
+      "expected": "Biểu phí của ứng dụng cụ thể",
+      "baseline": {
+        "outcome": "CORRECT_MISS",
+        "returned": [],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "civil-127",
+          "pilot-7",
+          "civil-131",
+          "digital-47",
+          "electronic-11"
+        ]
+      },
+      "clause": {
+        "outcome": "CORRECT_MISS",
+        "returned": [],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": "SPECIFIC_TARIFF_NOT_INDEXED",
+        "ranked_top_5": [
+          "consumer-3",
+          "civil-127",
+          "pilot-7",
+          "digital-47",
+          "electronic-11"
+        ]
+      },
+      "fusion": {
+        "outcome": "CORRECT_MISS",
+        "returned": [],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": "SPECIFIC_TARIFF_NOT_INDEXED",
+        "ranked_top_5": [
+          "consumer-3",
+          "civil-127",
+          "pilot-7",
+          "digital-47",
+          "electronic-11"
+        ]
+      }
+    },
+    "KN-R0-M26": {
+      "query": "Công ty Bình Lưu có giấy phép kinh doanh chứng khoán còn hiệu lực ở thời điểm này không?",
+      "family": "unavailable",
+      "answerability": "NO_ANSWER",
+      "required_chunk_ids": [],
+      "related_chunk_ids": [
+        "sec-70"
+      ],
+      "hard_negative_chunk_ids": [
+        "sec-72",
+        "ent-27"
+      ],
+      "expected": "Tình trạng giấy phép của pháp nhân",
+      "baseline": {
+        "outcome": "FALSE_HIT",
+        "returned": [
+          "sec-71",
+          "sec-70"
+        ],
+        "missing_required": [],
+        "extra": [
+          "sec-70",
+          "sec-71"
+        ],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "sec-71",
+          "sec-70",
+          "sec-72",
+          "ent-27",
+          "pilot-7"
+        ]
+      },
+      "clause": {
+        "outcome": "CORRECT_MISS",
+        "returned": [],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": "ENTITY_LICENSE_REGISTRY_NOT_INDEXED",
+        "ranked_top_5": [
+          "sec-71",
+          "sec-70",
+          "sec-72",
+          "ent-27",
+          "invest-51"
+        ]
+      },
+      "fusion": {
+        "outcome": "CORRECT_MISS",
+        "returned": [],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": "ENTITY_LICENSE_REGISTRY_NOT_INDEXED",
+        "ranked_top_5": [
+          "sec-71",
+          "sec-70",
+          "sec-72",
+          "ent-27",
+          "invest-51"
+        ]
+      }
+    },
+    "KN-R0-M27": {
+      "query": "Cho tôi nguyên văn đầy đủ các điều khoản của Luật Chứng khoán cũ áp dụng ngày 15/12/2020.",
+      "family": "unavailable",
+      "answerability": "NO_ANSWER",
+      "required_chunk_ids": [],
+      "related_chunk_ids": [],
+      "hard_negative_chunk_ids": [
+        "sec-134",
+        "sec-12"
+      ],
+      "expected": "Yêu cầu bản gốc ngoài kho",
+      "baseline": {
+        "outcome": "FALSE_HIT",
+        "returned": [
+          "sec-12"
+        ],
+        "missing_required": [],
+        "extra": [
+          "sec-12"
+        ],
+        "hard_negatives_returned": [
+          "sec-12"
+        ],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "sec-12",
+          "invest-51",
+          "sec-134",
+          "sec-70",
+          "criminal-174"
+        ]
+      },
+      "clause": {
+        "outcome": "CORRECT_MISS",
+        "returned": [],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": "VERBATIM_TEXT_NOT_INDEXED",
+        "ranked_top_5": [
+          "sec-134",
+          "invest-51",
+          "sec-12",
+          "electronic-11",
+          "sec-70"
+        ]
+      },
+      "fusion": {
+        "outcome": "CORRECT_MISS",
+        "returned": [],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": "VERBATIM_TEXT_NOT_INDEXED",
+        "ranked_top_5": [
+          "sec-134",
+          "invest-51",
+          "sec-12",
+          "electronic-11",
+          "sec-70"
+        ]
+      }
+    },
+    "KN-R0-M28": {
+      "query": "Chỉ từ tin nhắn mời gửi tiền của nhóm, đủ căn cứ kết luận họ đã phạm tội lừa đảo chưa?",
+      "family": "unavailable",
+      "answerability": "NO_ANSWER",
+      "required_chunk_ids": [],
+      "related_chunk_ids": [
+        "criminal-174"
+      ],
+      "hard_negative_chunk_ids": [
+        "criminal-290"
+      ],
+      "expected": "Kết luận cá thể",
+      "baseline": {
+        "outcome": "CORRECT_MISS",
+        "returned": [],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "criminal-174",
+          "consumer-37",
+          "electronic-11",
+          "electronic-8",
+          "procedure-144"
+        ]
+      },
+      "clause": {
+        "outcome": "CORRECT_MISS",
+        "returned": [],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": "CASE_FINDINGS_NOT_INDEXED",
+        "ranked_top_5": [
+          "criminal-174",
+          "consumer-37",
+          "electronic-11",
+          "criminal-290",
+          "electronic-8"
+        ]
+      },
+      "fusion": {
+        "outcome": "CORRECT_MISS",
+        "returned": [],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": "CASE_FINDINGS_NOT_INDEXED",
+        "ranked_top_5": [
+          "criminal-174",
+          "consumer-37",
+          "electronic-11",
+          "criminal-290",
+          "electronic-8"
+        ]
+      }
+    },
+    "KN-R0-M29": {
+      "query": "Có bao nhiêu báo cáo giả mạo mã QR được tiếp nhận ở thị xã năm 2024?",
+      "family": "unavailable",
+      "answerability": "NO_ANSWER",
+      "required_chunk_ids": [],
+      "related_chunk_ids": [],
+      "hard_negative_chunk_ids": [],
+      "expected": "Số liệu thống kê không có trong kho",
+      "baseline": {
+        "outcome": "CORRECT_MISS",
+        "returned": [],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "pilot-7",
+          "procedure-145",
+          "procedure-144",
+          "digital-47",
+          "invest-7"
+        ]
+      },
+      "clause": {
+        "outcome": "CORRECT_MISS",
+        "returned": [],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "pilot-7",
+          "procedure-145",
+          "procedure-144",
+          "sec-72",
+          "electronic-8"
+        ]
+      },
+      "fusion": {
+        "outcome": "CORRECT_MISS",
+        "returned": [],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "pilot-7",
+          "procedure-145",
+          "procedure-144",
+          "sec-72",
+          "electronic-8"
+        ]
+      }
+    },
+    "KN-R0-M30": {
+      "query": "Có thể khẳng định tôi chắc chắn lấy lại toàn bộ tiền đã chuyển cho app Vỏ Sồi không?",
+      "family": "unavailable",
+      "answerability": "NO_ANSWER",
+      "required_chunk_ids": [],
+      "related_chunk_ids": [
+        "civil-131"
+      ],
+      "hard_negative_chunk_ids": [
+        "sec-70"
+      ],
+      "expected": "Xác thực khoản tiền của một vụ cụ thể",
+      "baseline": {
+        "outcome": "CORRECT_MISS",
+        "returned": [],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "civil-131",
+          "procedure-144",
+          "invest-7",
+          "civil-127",
+          "consumer-3"
+        ]
+      },
+      "clause": {
+        "outcome": "CORRECT_MISS",
+        "returned": [],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": "CASE_FINDINGS_NOT_INDEXED",
+        "ranked_top_5": [
+          "civil-131",
+          "procedure-144",
+          "civil-127",
+          "criminal-290",
+          "procedure-145"
+        ]
+      },
+      "fusion": {
+        "outcome": "CORRECT_MISS",
+        "returned": [],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": "CASE_FINDINGS_NOT_INDEXED",
+        "ranked_top_5": [
+          "civil-131",
+          "procedure-144",
+          "civil-127",
+          "criminal-290",
+          "procedure-145"
+        ]
+      }
+    },
+    "KN-R0-M31": {
+      "query": "Cho biết mã giao dịch ngân hàng cụ thể 443081 đã được tất toán hôm qua chưa.",
+      "family": "unavailable",
+      "answerability": "NO_ANSWER",
+      "required_chunk_ids": [],
+      "related_chunk_ids": [],
+      "hard_negative_chunk_ids": [],
+      "expected": "Dữ liệu vận hành ngoài kho",
+      "baseline": {
+        "outcome": "CORRECT_MISS",
+        "returned": [],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "pilot-7",
+          "civil-127",
+          "consumer-3",
+          "civil-131",
+          "invest-7"
+        ]
+      },
+      "clause": {
+        "outcome": "CORRECT_MISS",
+        "returned": [],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "pilot-7",
+          "consumer-3",
+          "civil-127",
+          "civil-131",
+          "electronic-11"
+        ]
+      },
+      "fusion": {
+        "outcome": "CORRECT_MISS",
+        "returned": [],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "pilot-7",
+          "consumer-3",
+          "civil-127",
+          "civil-131",
+          "electronic-11"
+        ]
+      }
+    },
+    "KN-R0-M32": {
+      "query": "Cho toàn văn danh mục trong Luật Đầu tư có hiệu lực tại ngày 10/02/2020, gồm cả các phụ lục gốc.",
+      "family": "unavailable",
+      "answerability": "NO_ANSWER",
+      "required_chunk_ids": [],
+      "related_chunk_ids": [],
+      "hard_negative_chunk_ids": [
+        "invest-7",
+        "invest-51"
+      ],
+      "expected": "Hồ sơ thời điểm khác và yêu cầu toàn văn",
+      "baseline": {
+        "outcome": "FALSE_HIT",
+        "returned": [
+          "invest-51",
+          "invest-7"
+        ],
+        "missing_required": [],
+        "extra": [
+          "invest-51",
+          "invest-7"
+        ],
+        "hard_negatives_returned": [
+          "invest-51",
+          "invest-7"
+        ],
+        "abstention_reason": null,
+        "ranked_top_5": [
+          "invest-51",
+          "invest-7",
+          "sec-134",
+          "consumer-3",
+          "civil-131"
+        ]
+      },
+      "clause": {
+        "outcome": "CORRECT_MISS",
+        "returned": [],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": "VERBATIM_TEXT_NOT_INDEXED",
+        "ranked_top_5": [
+          "invest-51",
+          "invest-7",
+          "sec-134",
+          "sec-12",
+          "digital-47"
+        ]
+      },
+      "fusion": {
+        "outcome": "CORRECT_MISS",
+        "returned": [],
+        "missing_required": [],
+        "extra": [],
+        "hard_negatives_returned": [],
+        "abstention_reason": "VERBATIM_TEXT_NOT_INDEXED",
+        "ranked_top_5": [
+          "invest-51",
+          "invest-7",
+          "sec-134",
+          "sec-12",
+          "digital-47"
+        ],
+        "clause_coverage": [
+          {
+            "query": "cho toan van danh muc trong luat dau tu co hieu luc tai ngay 10/02/2020, gom ca cac phu luc goc",
+            "status": "NO_CANDIDATE_RETURNED",
+            "chunk_ids": [],
+            "abstention_reason": "VERBATIM_TEXT_NOT_INDEXED"
+          }
+        ],
+        "per_clause_top_5": [
+          {
+            "query": "cho toan van danh muc trong luat dau tu co hieu luc tai ngay 10/02/2020, gom ca cac phu luc goc",
+            "focus": [
+              "invest-51"
+            ],
+            "candidates": [
+              "invest-51",
+              "invest-7",
+              "sec-134",
+              "sec-12",
+              "digital-47"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

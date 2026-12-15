@@ -2,6 +2,8 @@
 
 Ngày 13/12/2026. Đọc sau [bốn quyết định kỹ thuật](../adr/README.md). Đây là audit thiết kế/mã hiện có, không phải kết quả đánh giá detector và không phải kết luận pháp lý về một tổ chức hoặc URL.
 
+Ghi chú 14/12/2026: giữ nội dung dưới đây theo mốc audit 0.1. Thiết kế hiện hành được nâng cấp ở [ADD-05](../baseline/05_NANG_CAP_RULEBASE.md), [catalog/rule cards 0.2](../rulebase/v0.2/README.md) và [source register mới](../research/2026-12-14-rulebase-sources.md). Các kết luận “chưa sửa catalog/severity” bên dưới mô tả thời điểm audit, không phải trạng thái mới.
+
 ## 1. Những gì thực sự đã viết
 
 Đối chiếu trực tiếp [catalog.json](../../src/eng01/rulebase/catalog.json), [loader](../../src/eng01/rulebase/__init__.py), [test danh mục](../../tests/test_rulebase.py), [policy](../../src/eng01/rulebase/decision_policy.json) và [hàm quyết định](../../src/eng01/domain/decision.py).

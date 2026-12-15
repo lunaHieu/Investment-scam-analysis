@@ -1,0 +1,2786 @@
+{
+  "postgresql": "17.12",
+  "corpus_input_sha256": {
+    "chunks.jsonl": "3cf0ac1fe925a8b3e603180d37ce2674b7e0f4c278890404582e6bde2741f99c",
+    "qrels.jsonl": "d8f5868ed942a24cd64c1a10689ee5fd09fbc0ad492a7d47a2aec80b74756669",
+    "queries.jsonl": "1f1f0886248e23f6e3349c0282a46d5764e509b839b4f6200b648cfa7e4d84c1",
+    "selection_audit.jsonl": "96ca47df9f88676fdd14be4379328f6e428f23e96d9b5b1993d2c4a547f7f3ab",
+    "sources.jsonl": "c46e5f23124b3114f15290c712c64822abf9f2a3e281317d2175a1bfabeeda46"
+  },
+  "threshold": 1.600000023841858,
+  "sets": {
+    "clause_v5": {
+      "manifest": "data/reference/kn_uts_vlc_r0_clause_v5/manifest.json",
+      "metrics": {
+        "baseline": {
+          "n_queries": 16,
+          "n_answerable": 14,
+          "n_no_answer": 2,
+          "any_required_raw_at_20": 14,
+          "macro_recall_at_20": 0.869047619047619,
+          "mean_ndcg_at_10_answerable": 0.49333202162917084,
+          "first_ranked_correct": 5,
+          "first_returned_correct": 0,
+          "any_required_raw_at_3": 9,
+          "all_required_raw_at_3": 0,
+          "any_required_returned": 0,
+          "all_required_returned": 0,
+          "no_answer_recognized": 2,
+          "hard_negative_query_count": 0,
+          "complete_multi_evidence": 0,
+          "n_multi_evidence": 13
+        },
+        "focused": {
+          "n_queries": 16,
+          "n_answerable": 14,
+          "n_no_answer": 2,
+          "any_required_raw_at_20": 14,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.8813302060341659,
+          "first_ranked_correct": 9,
+          "first_returned_correct": 9,
+          "any_required_raw_at_3": 14,
+          "all_required_raw_at_3": 10,
+          "any_required_returned": 14,
+          "all_required_returned": 10,
+          "no_answer_recognized": 2,
+          "hard_negative_query_count": 8,
+          "complete_multi_evidence": 9,
+          "n_multi_evidence": 13
+        },
+        "intent": {
+          "n_queries": 16,
+          "n_answerable": 14,
+          "n_no_answer": 2,
+          "any_required_raw_at_20": 14,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.9657587299001941,
+          "first_ranked_correct": 14,
+          "first_returned_correct": 14,
+          "any_required_raw_at_3": 14,
+          "all_required_raw_at_3": 11,
+          "any_required_returned": 14,
+          "all_required_returned": 5,
+          "no_answer_recognized": 2,
+          "hard_negative_query_count": 1,
+          "complete_multi_evidence": 4,
+          "n_multi_evidence": 13
+        },
+        "clause": {
+          "n_queries": 16,
+          "n_answerable": 14,
+          "n_no_answer": 2,
+          "any_required_raw_at_20": 14,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.9444540619641145,
+          "first_ranked_correct": 12,
+          "first_returned_correct": 12,
+          "any_required_raw_at_3": 14,
+          "all_required_raw_at_3": 12,
+          "any_required_returned": 14,
+          "all_required_returned": 12,
+          "no_answer_recognized": 2,
+          "hard_negative_query_count": 4,
+          "complete_multi_evidence": 11,
+          "n_multi_evidence": 13
+        }
+      },
+      "cases": {
+        "KN-R0-K01": {
+          "query": "Tra giup: thoi diem Luat Chung khoan 54/2019 va Luat Dau tu 143/2025 co hieu luc chung la ngay nao?",
+          "required_chunk_ids": [
+            "sec-134",
+            "invest-51"
+          ],
+          "hard_negative_chunk_ids": [
+            "invest-7",
+            "sec-12"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [
+              "invest-51",
+              "sec-134"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "invest-51",
+              "civil-131",
+              "procedure-145",
+              "sec-134",
+              "sec-72"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "invest-51",
+              "sec-134",
+              "sec-12"
+            ],
+            "missing_required": [],
+            "hard_negatives": [
+              "sec-12"
+            ],
+            "extra": [
+              "sec-12"
+            ],
+            "top_5_ranked": [
+              "invest-51",
+              "sec-134",
+              "sec-12",
+              "sec-71",
+              "sec-72"
+            ]
+          },
+          "intent": {
+            "focus": [
+              "invest-51",
+              "sec-134"
+            ],
+            "returned": [
+              "invest-51",
+              "sec-134"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "invest-51",
+              "sec-134",
+              "sec-12",
+              "sec-71",
+              "sec-72"
+            ]
+          },
+          "clause": {
+            "focus": [
+              "invest-51",
+              "sec-134"
+            ],
+            "returned": [
+              "invest-51",
+              "sec-134"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "invest-51",
+              "sec-134",
+              "sec-12",
+              "sec-71",
+              "sec-72"
+            ]
+          }
+        },
+        "KN-R0-K02": {
+          "query": "Tin nhan dien tu co bi phu nhan gia tri phap ly chi vi la dang dien tu khong? Nguon chung cu hinh su co gom du lieu dien tu khong?",
+          "required_chunk_ids": [
+            "electronic-8",
+            "procedure-87"
+          ],
+          "hard_negative_chunk_ids": [
+            "civil-131"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [
+              "electronic-8",
+              "procedure-87"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "consumer-37",
+              "consumer-10",
+              "criminal-290",
+              "procedure-144",
+              "sec-12"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "procedure-87",
+              "electronic-8",
+              "procedure-99"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "procedure-99"
+            ],
+            "top_5_ranked": [
+              "procedure-87",
+              "electronic-8",
+              "procedure-99",
+              "electronic-11",
+              "criminal-290"
+            ]
+          },
+          "intent": {
+            "focus": [
+              "electronic-8"
+            ],
+            "returned": [
+              "electronic-8"
+            ],
+            "missing_required": [
+              "procedure-87"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "electronic-8",
+              "procedure-87",
+              "procedure-99",
+              "electronic-11",
+              "criminal-290"
+            ]
+          },
+          "clause": {
+            "focus": [
+              "electronic-8",
+              "procedure-87"
+            ],
+            "returned": [
+              "procedure-87",
+              "electronic-8"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "procedure-87",
+              "electronic-8",
+              "procedure-99",
+              "electronic-11",
+              "criminal-290"
+            ]
+          }
+        },
+        "KN-R0-K03": {
+          "query": "Co quan nao tiep nhan tin bao ve toi pham; nguoi tieu dung duoc hieu la ai theo luat?",
+          "required_chunk_ids": [
+            "procedure-145",
+            "consumer-3"
+          ],
+          "hard_negative_chunk_ids": [
+            "consumer-10"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [
+              "consumer-3",
+              "procedure-145"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "consumer-37",
+              "procedure-145",
+              "electronic-11",
+              "procedure-144",
+              "consumer-10"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "consumer-10",
+              "consumer-3",
+              "procedure-144"
+            ],
+            "missing_required": [
+              "procedure-145"
+            ],
+            "hard_negatives": [
+              "consumer-10"
+            ],
+            "extra": [
+              "consumer-10",
+              "procedure-144"
+            ],
+            "top_5_ranked": [
+              "consumer-10",
+              "consumer-3",
+              "procedure-144",
+              "procedure-145",
+              "consumer-37"
+            ]
+          },
+          "intent": {
+            "focus": [
+              "consumer-3"
+            ],
+            "returned": [
+              "consumer-3"
+            ],
+            "missing_required": [
+              "procedure-145"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "consumer-3",
+              "consumer-10",
+              "procedure-144",
+              "procedure-145",
+              "consumer-37"
+            ]
+          },
+          "clause": {
+            "focus": [
+              "consumer-3",
+              "procedure-145"
+            ],
+            "returned": [
+              "consumer-3",
+              "procedure-145"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "consumer-3",
+              "procedure-145",
+              "consumer-10",
+              "procedure-144",
+              "consumer-37"
+            ]
+          }
+        },
+        "KN-R0-K04": {
+          "query": "Tai san so la gi? Sau khi giao dich dan su bi tuyen vo hieu, cac ben phai hoan tra cho nhau nhu the nao?",
+          "required_chunk_ids": [
+            "digital-46",
+            "civil-131"
+          ],
+          "hard_negative_chunk_ids": [
+            "digital-47"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [
+              "civil-131",
+              "digital-46"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "civil-131",
+              "civil-127",
+              "consumer-3",
+              "electronic-9",
+              "sec-71"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "civil-131",
+              "civil-127",
+              "digital-47"
+            ],
+            "missing_required": [
+              "digital-46"
+            ],
+            "hard_negatives": [
+              "digital-47"
+            ],
+            "extra": [
+              "civil-127",
+              "digital-47"
+            ],
+            "top_5_ranked": [
+              "civil-131",
+              "civil-127",
+              "digital-47",
+              "digital-46",
+              "pilot-7"
+            ]
+          },
+          "intent": {
+            "focus": [
+              "digital-46"
+            ],
+            "returned": [
+              "digital-46"
+            ],
+            "missing_required": [
+              "civil-131"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "digital-46",
+              "civil-131",
+              "civil-127",
+              "digital-47",
+              "pilot-7"
+            ]
+          },
+          "clause": {
+            "focus": [],
+            "returned": [
+              "civil-131",
+              "civil-127",
+              "digital-47"
+            ],
+            "missing_required": [
+              "digital-46"
+            ],
+            "hard_negatives": [
+              "digital-47"
+            ],
+            "extra": [
+              "civil-127",
+              "digital-47"
+            ],
+            "top_5_ranked": [
+              "civil-131",
+              "civil-127",
+              "digital-47",
+              "digital-46",
+              "pilot-7"
+            ]
+          }
+        },
+        "KN-R0-K05": {
+          "query": "Toi can biet co quan nao cap giay phep kinh doanh chung khoan. Neu da co giay phep, co nhung nghiep vu nao co the ghi tren giay phep nay?",
+          "required_chunk_ids": [
+            "sec-70",
+            "sec-72"
+          ],
+          "hard_negative_chunk_ids": [
+            "ent-27"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [
+              "sec-70",
+              "sec-72"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "sec-71",
+              "sec-70",
+              "consumer-10",
+              "invest-7",
+              "ent-27"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "sec-71",
+              "sec-70",
+              "sec-72"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "sec-71"
+            ],
+            "top_5_ranked": [
+              "sec-71",
+              "sec-70",
+              "sec-72",
+              "ent-27",
+              "pilot-7"
+            ]
+          },
+          "intent": {
+            "focus": [
+              "sec-70"
+            ],
+            "returned": [
+              "sec-70"
+            ],
+            "missing_required": [
+              "sec-72"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "sec-70",
+              "sec-71",
+              "sec-72",
+              "ent-27",
+              "pilot-7"
+            ]
+          },
+          "clause": {
+            "focus": [],
+            "returned": [
+              "sec-71",
+              "sec-70",
+              "sec-72"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "sec-71"
+            ],
+            "top_5_ranked": [
+              "sec-71",
+              "sec-70",
+              "sec-72",
+              "ent-27",
+              "pilot-7"
+            ]
+          }
+        },
+        "KN-R0-K06": {
+          "query": "Khai niem nguoi tieu dung la gi; tin bao ve toi pham co the trinh bay bang loi hay bat buoc viet ra?",
+          "required_chunk_ids": [
+            "consumer-3",
+            "procedure-144"
+          ],
+          "hard_negative_chunk_ids": [
+            "consumer-10"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [
+              "consumer-3",
+              "procedure-144"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "consumer-37",
+              "consumer-10",
+              "electronic-8",
+              "procedure-144",
+              "civil-127"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "consumer-3",
+              "consumer-10",
+              "procedure-144"
+            ],
+            "missing_required": [],
+            "hard_negatives": [
+              "consumer-10"
+            ],
+            "extra": [
+              "consumer-10"
+            ],
+            "top_5_ranked": [
+              "consumer-3",
+              "consumer-10",
+              "procedure-144",
+              "consumer-37",
+              "civil-127"
+            ]
+          },
+          "intent": {
+            "focus": [
+              "consumer-3"
+            ],
+            "returned": [
+              "consumer-3"
+            ],
+            "missing_required": [
+              "procedure-144"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "consumer-3",
+              "consumer-10",
+              "procedure-144",
+              "consumer-37",
+              "civil-127"
+            ]
+          },
+          "clause": {
+            "focus": [],
+            "returned": [
+              "consumer-3",
+              "consumer-10",
+              "procedure-144"
+            ],
+            "missing_required": [],
+            "hard_negatives": [
+              "consumer-10"
+            ],
+            "extra": [
+              "consumer-10"
+            ],
+            "top_5_ranked": [
+              "consumer-3",
+              "consumer-10",
+              "procedure-144",
+              "consumer-37",
+              "civil-127"
+            ]
+          }
+        },
+        "KN-R0-K07": {
+          "query": "Trong giao dich tu xa, ben ban cong bo gia va chi phi the nao; thong diep du lieu can dap ung gi de co gia tri nhu ban goc?",
+          "required_chunk_ids": [
+            "consumer-37",
+            "electronic-10"
+          ],
+          "hard_negative_chunk_ids": [
+            "electronic-8"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [
+              "consumer-37",
+              "electronic-10"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "consumer-37",
+              "civil-127",
+              "pilot-7",
+              "civil-131",
+              "digital-46"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "consumer-37",
+              "electronic-10",
+              "electronic-9"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "electronic-9"
+            ],
+            "top_5_ranked": [
+              "consumer-37",
+              "electronic-10",
+              "electronic-9",
+              "electronic-11",
+              "civil-127"
+            ]
+          },
+          "intent": {
+            "focus": [
+              "consumer-37"
+            ],
+            "returned": [
+              "consumer-37"
+            ],
+            "missing_required": [
+              "electronic-10"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "consumer-37",
+              "electronic-10",
+              "electronic-9",
+              "electronic-11",
+              "civil-127"
+            ]
+          },
+          "clause": {
+            "focus": [],
+            "returned": [
+              "consumer-37",
+              "electronic-10",
+              "electronic-9"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "electronic-9"
+            ],
+            "top_5_ranked": [
+              "consumer-37",
+              "electronic-10",
+              "electronic-9",
+              "electronic-11",
+              "civil-127"
+            ]
+          }
+        },
+        "KN-R0-K08": {
+          "query": "Tai san ma hoa duoc phan loai the nao? To chuc kinh doanh co bi cam gay nham lan cho nguoi tieu dung bang thong tin sai lech khong?",
+          "required_chunk_ids": [
+            "digital-47",
+            "consumer-10"
+          ],
+          "hard_negative_chunk_ids": [
+            "pilot-7"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [
+              "consumer-10",
+              "digital-47"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "consumer-10",
+              "consumer-37",
+              "sec-71",
+              "sec-70",
+              "invest-7"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "consumer-10",
+              "digital-47",
+              "pilot-7"
+            ],
+            "missing_required": [],
+            "hard_negatives": [
+              "pilot-7"
+            ],
+            "extra": [
+              "pilot-7"
+            ],
+            "top_5_ranked": [
+              "consumer-10",
+              "digital-47",
+              "pilot-7",
+              "consumer-3",
+              "sec-12"
+            ]
+          },
+          "intent": {
+            "focus": [
+              "digital-47"
+            ],
+            "returned": [
+              "digital-47"
+            ],
+            "missing_required": [
+              "consumer-10"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "digital-47",
+              "consumer-10",
+              "pilot-7",
+              "consumer-3",
+              "sec-12"
+            ]
+          },
+          "clause": {
+            "focus": [],
+            "returned": [
+              "consumer-10",
+              "digital-47",
+              "pilot-7"
+            ],
+            "missing_required": [],
+            "hard_negatives": [
+              "pilot-7"
+            ],
+            "extra": [
+              "pilot-7"
+            ],
+            "top_5_ranked": [
+              "consumer-10",
+              "digital-47",
+              "pilot-7",
+              "consumer-3",
+              "sec-12"
+            ]
+          }
+        },
+        "KN-R0-K09": {
+          "query": "Doi chieu Dieu 46 Luat Cong nghiep cong nghe so voi quy dinh ve noi tiep nhan to giac toi pham.",
+          "required_chunk_ids": [
+            "digital-46",
+            "procedure-145"
+          ],
+          "hard_negative_chunk_ids": [
+            "digital-47"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [
+              "digital-46",
+              "procedure-145"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "criminal-174",
+              "sec-12",
+              "civil-131",
+              "consumer-3",
+              "criminal-290"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "digital-46",
+              "digital-47",
+              "procedure-144"
+            ],
+            "missing_required": [
+              "procedure-145"
+            ],
+            "hard_negatives": [
+              "digital-47"
+            ],
+            "extra": [
+              "digital-47",
+              "procedure-144"
+            ],
+            "top_5_ranked": [
+              "digital-46",
+              "digital-47",
+              "procedure-144",
+              "procedure-145",
+              "ent-27"
+            ]
+          },
+          "intent": {
+            "focus": [],
+            "returned": [
+              "digital-46",
+              "digital-47",
+              "procedure-144"
+            ],
+            "missing_required": [
+              "procedure-145"
+            ],
+            "hard_negatives": [
+              "digital-47"
+            ],
+            "extra": [
+              "digital-47",
+              "procedure-144"
+            ],
+            "top_5_ranked": [
+              "digital-46",
+              "digital-47",
+              "procedure-144",
+              "procedure-145",
+              "ent-27"
+            ]
+          },
+          "clause": {
+            "focus": [],
+            "returned": [
+              "digital-46",
+              "digital-47",
+              "procedure-144"
+            ],
+            "missing_required": [
+              "procedure-145"
+            ],
+            "hard_negatives": [
+              "digital-47"
+            ],
+            "extra": [
+              "digital-47",
+              "procedure-144"
+            ],
+            "top_5_ranked": [
+              "digital-46",
+              "digital-47",
+              "procedure-144",
+              "procedure-145",
+              "ent-27"
+            ]
+          }
+        },
+        "KN-R0-K10": {
+          "query": "Theo Dieu 87 Bo luat To tung hinh su, du lieu dien tu co phai nguon chung cu khong? Luat Dau tu 143/2025 bat dau ap dung chung khi nao?",
+          "required_chunk_ids": [
+            "procedure-87",
+            "invest-51"
+          ],
+          "hard_negative_chunk_ids": [
+            "invest-7"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [
+              "invest-51",
+              "procedure-87"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "civil-131",
+              "consumer-3",
+              "electronic-9",
+              "invest-51",
+              "procedure-87"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "procedure-87",
+              "invest-51",
+              "procedure-99"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "procedure-99"
+            ],
+            "top_5_ranked": [
+              "procedure-87",
+              "invest-51",
+              "procedure-99",
+              "electronic-11",
+              "invest-7"
+            ]
+          },
+          "intent": {
+            "focus": [],
+            "returned": [
+              "procedure-87",
+              "invest-51",
+              "procedure-99"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "procedure-99"
+            ],
+            "top_5_ranked": [
+              "procedure-87",
+              "invest-51",
+              "procedure-99",
+              "electronic-11",
+              "invest-7"
+            ]
+          },
+          "clause": {
+            "focus": [],
+            "returned": [
+              "procedure-87",
+              "invest-51",
+              "procedure-99"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "procedure-99"
+            ],
+            "top_5_ranked": [
+              "procedure-87",
+              "invest-51",
+              "procedure-99",
+              "electronic-11",
+              "invest-7"
+            ]
+          }
+        },
+        "KN-R0-K11": {
+          "query": "Cho biet nguoi tieu dung la gi; tai san so la gi; va co quan nao tiep nhan to giac toi pham?",
+          "required_chunk_ids": [
+            "consumer-3",
+            "digital-46",
+            "procedure-145"
+          ],
+          "hard_negative_chunk_ids": [
+            "digital-47",
+            "consumer-10"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [
+              "consumer-3",
+              "digital-46",
+              "procedure-145"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "procedure-145",
+              "consumer-10",
+              "sec-70",
+              "civil-127",
+              "civil-131"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "consumer-3",
+              "digital-47",
+              "procedure-145"
+            ],
+            "missing_required": [
+              "digital-46"
+            ],
+            "hard_negatives": [
+              "digital-47"
+            ],
+            "extra": [
+              "digital-47"
+            ],
+            "top_5_ranked": [
+              "consumer-3",
+              "digital-47",
+              "procedure-145",
+              "consumer-10",
+              "procedure-144"
+            ]
+          },
+          "intent": {
+            "focus": [
+              "consumer-3",
+              "digital-46"
+            ],
+            "returned": [
+              "consumer-3",
+              "digital-46"
+            ],
+            "missing_required": [
+              "procedure-145"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "consumer-3",
+              "digital-46",
+              "digital-47",
+              "procedure-145",
+              "consumer-10"
+            ]
+          },
+          "clause": {
+            "focus": [
+              "consumer-3",
+              "digital-46",
+              "procedure-145"
+            ],
+            "returned": [
+              "consumer-3",
+              "procedure-145",
+              "digital-46"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "consumer-3",
+              "procedure-145",
+              "digital-46",
+              "digital-47",
+              "consumer-10"
+            ]
+          }
+        },
+        "KN-R0-K12": {
+          "query": "Luat Chung khoan 54/2019 co hieu luc tu khi nao; Luat Dau tu 143/2025 dat danh muc nganh kinh doanh co dieu kien o phu luc nao?",
+          "required_chunk_ids": [
+            "sec-134",
+            "invest-7"
+          ],
+          "hard_negative_chunk_ids": [
+            "sec-12"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [
+              "invest-7",
+              "sec-134"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "sec-71",
+              "invest-7",
+              "consumer-10",
+              "invest-51",
+              "sec-70"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "invest-51",
+              "invest-7",
+              "sec-134"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "invest-51"
+            ],
+            "top_5_ranked": [
+              "invest-51",
+              "invest-7",
+              "sec-134",
+              "sec-70",
+              "sec-71"
+            ]
+          },
+          "intent": {
+            "focus": [
+              "invest-7",
+              "sec-134"
+            ],
+            "returned": [
+              "invest-7",
+              "sec-134"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "invest-7",
+              "sec-134",
+              "invest-51",
+              "sec-70",
+              "sec-71"
+            ]
+          },
+          "clause": {
+            "focus": [
+              "invest-7",
+              "sec-134"
+            ],
+            "returned": [
+              "invest-7",
+              "sec-134"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "invest-7",
+              "sec-134",
+              "invest-51",
+              "sec-70",
+              "sec-71"
+            ]
+          }
+        },
+        "KN-R0-K13": {
+          "query": "Tai san ma hoa la gi, dong thoi co quan nao cap giay phep kinh doanh chung khoan?",
+          "required_chunk_ids": [
+            "digital-47",
+            "sec-70"
+          ],
+          "hard_negative_chunk_ids": [
+            "pilot-7"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [
+              "digital-47",
+              "sec-70"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "sec-71",
+              "sec-70",
+              "consumer-10",
+              "invest-7",
+              "ent-27"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "pilot-7",
+              "sec-70",
+              "digital-47"
+            ],
+            "missing_required": [],
+            "hard_negatives": [
+              "pilot-7"
+            ],
+            "extra": [
+              "pilot-7"
+            ],
+            "top_5_ranked": [
+              "pilot-7",
+              "sec-70",
+              "digital-47",
+              "sec-71",
+              "sec-12"
+            ]
+          },
+          "intent": {
+            "focus": [
+              "digital-47",
+              "sec-70"
+            ],
+            "returned": [
+              "sec-70",
+              "digital-47"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "sec-70",
+              "digital-47",
+              "pilot-7",
+              "sec-71",
+              "sec-12"
+            ]
+          },
+          "clause": {
+            "focus": [
+              "digital-47",
+              "sec-70"
+            ],
+            "returned": [
+              "sec-70",
+              "digital-47"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "sec-70",
+              "digital-47",
+              "pilot-7",
+              "sec-71",
+              "sec-12"
+            ]
+          }
+        },
+        "KN-R0-K14": {
+          "query": "Du lieu dien tu trong to tung hinh su gom chu viet, hinh anh va am thanh theo quy dinh nao?",
+          "required_chunk_ids": [
+            "procedure-99"
+          ],
+          "hard_negative_chunk_ids": [
+            "electronic-8"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [
+              "procedure-99"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "sec-12",
+              "consumer-37",
+              "pilot-7",
+              "procedure-87",
+              "consumer-3"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "procedure-87",
+              "procedure-99"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "procedure-87"
+            ],
+            "top_5_ranked": [
+              "procedure-87",
+              "procedure-99",
+              "sec-12",
+              "electronic-11",
+              "procedure-145"
+            ]
+          },
+          "intent": {
+            "focus": [
+              "procedure-99"
+            ],
+            "returned": [
+              "procedure-99"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "procedure-99",
+              "procedure-87",
+              "sec-12",
+              "electronic-11",
+              "procedure-145"
+            ]
+          },
+          "clause": {
+            "focus": [],
+            "returned": [
+              "procedure-87",
+              "procedure-99"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "procedure-87"
+            ],
+            "top_5_ranked": [
+              "procedure-87",
+              "procedure-99",
+              "sec-12",
+              "electronic-11",
+              "procedure-145"
+            ]
+          }
+        },
+        "KN-R0-K15": {
+          "query": "Bieu phi chinh thuc cua app Dong Moc hien co ghi phi rut 800.000 dong khong?",
+          "required_chunk_ids": [],
+          "hard_negative_chunk_ids": [
+            "consumer-37",
+            "sec-72"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "pilot-7",
+              "sec-72"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "procedure-144",
+              "pilot-7",
+              "civil-131",
+              "procedure-145",
+              "sec-70"
+            ]
+          },
+          "intent": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "procedure-144",
+              "pilot-7",
+              "civil-131",
+              "procedure-145",
+              "sec-70"
+            ]
+          },
+          "clause": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "procedure-144",
+              "pilot-7",
+              "civil-131",
+              "procedure-145",
+              "sec-70"
+            ]
+          }
+        },
+        "KN-R0-K16": {
+          "query": "Cong ty Van Loc co giay phep kinh doanh chung khoan con hieu luc den hom nay khong?",
+          "required_chunk_ids": [],
+          "hard_negative_chunk_ids": [
+            "ent-27",
+            "sec-72"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "sec-71",
+              "consumer-10",
+              "invest-7",
+              "sec-70",
+              "ent-27"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "sec-71",
+              "sec-70",
+              "sec-72",
+              "ent-27",
+              "invest-51"
+            ]
+          },
+          "intent": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "sec-71",
+              "sec-70",
+              "sec-72",
+              "ent-27",
+              "invest-51"
+            ]
+          },
+          "clause": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "sec-71",
+              "sec-70",
+              "sec-72",
+              "ent-27",
+              "invest-51"
+            ]
+          }
+        }
+      }
+    },
+    "clause_accented_v5": {
+      "manifest": "data/reference/kn_uts_vlc_r0_clause_accented_v5/manifest.json",
+      "metrics": {
+        "baseline": {
+          "n_queries": 12,
+          "n_answerable": 10,
+          "n_no_answer": 2,
+          "any_required_raw_at_20": 10,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.8861468387357124,
+          "first_ranked_correct": 8,
+          "first_returned_correct": 8,
+          "any_required_raw_at_3": 10,
+          "all_required_raw_at_3": 7,
+          "any_required_returned": 10,
+          "all_required_returned": 7,
+          "no_answer_recognized": 1,
+          "hard_negative_query_count": 3,
+          "complete_multi_evidence": 7,
+          "n_multi_evidence": 10
+        },
+        "focused": {
+          "n_queries": 12,
+          "n_answerable": 10,
+          "n_no_answer": 2,
+          "any_required_raw_at_20": 10,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.914418132464926,
+          "first_ranked_correct": 9,
+          "first_returned_correct": 9,
+          "any_required_raw_at_3": 10,
+          "all_required_raw_at_3": 7,
+          "any_required_returned": 10,
+          "all_required_returned": 7,
+          "no_answer_recognized": 2,
+          "hard_negative_query_count": 3,
+          "complete_multi_evidence": 7,
+          "n_multi_evidence": 10
+        },
+        "intent": {
+          "n_queries": 12,
+          "n_answerable": 10,
+          "n_no_answer": 2,
+          "any_required_raw_at_20": 10,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.9577348426233657,
+          "first_ranked_correct": 10,
+          "first_returned_correct": 10,
+          "any_required_raw_at_3": 10,
+          "all_required_raw_at_3": 8,
+          "any_required_returned": 10,
+          "all_required_returned": 3,
+          "no_answer_recognized": 2,
+          "hard_negative_query_count": 0,
+          "complete_multi_evidence": 3,
+          "n_multi_evidence": 10
+        },
+        "clause": {
+          "n_queries": 12,
+          "n_answerable": 10,
+          "n_no_answer": 2,
+          "any_required_raw_at_20": 10,
+          "macro_recall_at_20": 1.0,
+          "mean_ndcg_at_10_answerable": 0.9408736038196128,
+          "first_ranked_correct": 9,
+          "first_returned_correct": 9,
+          "any_required_raw_at_3": 10,
+          "all_required_raw_at_3": 9,
+          "any_required_returned": 10,
+          "all_required_returned": 9,
+          "no_answer_recognized": 2,
+          "hard_negative_query_count": 1,
+          "complete_multi_evidence": 9,
+          "n_multi_evidence": 10
+        }
+      },
+      "cases": {
+        "KN-R0-L01": {
+          "query": "Luật Đầu tư 143/2025/QH15 và Luật Chứng khoán 54/2019/QH14 bắt đầu có hiệu lực chung vào những ngày nào?",
+          "required_chunk_ids": [
+            "invest-51",
+            "sec-134"
+          ],
+          "hard_negative_chunk_ids": [
+            "invest-7",
+            "sec-12"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [
+              "invest-51",
+              "sec-134"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "invest-51",
+              "sec-134",
+              "sec-12",
+              "sec-71",
+              "sec-70"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "invest-51",
+              "sec-134",
+              "sec-12"
+            ],
+            "missing_required": [],
+            "hard_negatives": [
+              "sec-12"
+            ],
+            "extra": [
+              "sec-12"
+            ],
+            "top_5_ranked": [
+              "invest-51",
+              "sec-134",
+              "sec-12",
+              "sec-71",
+              "sec-70"
+            ]
+          },
+          "intent": {
+            "focus": [
+              "sec-134"
+            ],
+            "returned": [
+              "sec-134"
+            ],
+            "missing_required": [
+              "invest-51"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "sec-134",
+              "invest-51",
+              "sec-12",
+              "sec-71",
+              "sec-70"
+            ]
+          },
+          "clause": {
+            "focus": [],
+            "returned": [
+              "invest-51",
+              "sec-134",
+              "sec-12"
+            ],
+            "missing_required": [],
+            "hard_negatives": [
+              "sec-12"
+            ],
+            "extra": [
+              "sec-12"
+            ],
+            "top_5_ranked": [
+              "invest-51",
+              "sec-134",
+              "sec-12",
+              "sec-71",
+              "sec-70"
+            ]
+          }
+        },
+        "KN-R0-L02": {
+          "query": "Bản điện tử cần đáp ứng yêu cầu gì để có giá trị như bản gốc? Trong tố tụng hình sự, danh sách nguồn chứng cứ có bao gồm dữ liệu điện tử không?",
+          "required_chunk_ids": [
+            "electronic-10",
+            "procedure-87"
+          ],
+          "hard_negative_chunk_ids": [
+            "electronic-8"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [
+              "procedure-87",
+              "procedure-99",
+              "electronic-9"
+            ],
+            "missing_required": [
+              "electronic-10"
+            ],
+            "hard_negatives": [],
+            "extra": [
+              "procedure-99",
+              "electronic-9"
+            ],
+            "top_5_ranked": [
+              "procedure-87",
+              "procedure-99",
+              "electronic-9",
+              "electronic-10",
+              "electronic-11"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "procedure-87",
+              "procedure-99",
+              "electronic-9"
+            ],
+            "missing_required": [
+              "electronic-10"
+            ],
+            "hard_negatives": [],
+            "extra": [
+              "procedure-99",
+              "electronic-9"
+            ],
+            "top_5_ranked": [
+              "procedure-87",
+              "procedure-99",
+              "electronic-9",
+              "electronic-10",
+              "electronic-11"
+            ]
+          },
+          "intent": {
+            "focus": [
+              "procedure-87"
+            ],
+            "returned": [
+              "procedure-87"
+            ],
+            "missing_required": [
+              "electronic-10"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "procedure-87",
+              "procedure-99",
+              "electronic-9",
+              "electronic-10",
+              "electronic-11"
+            ]
+          },
+          "clause": {
+            "focus": [],
+            "returned": [
+              "procedure-87",
+              "procedure-99",
+              "electronic-9"
+            ],
+            "missing_required": [
+              "electronic-10"
+            ],
+            "hard_negatives": [],
+            "extra": [
+              "procedure-99",
+              "electronic-9"
+            ],
+            "top_5_ranked": [
+              "procedure-87",
+              "procedure-99",
+              "electronic-9",
+              "electronic-10",
+              "electronic-11"
+            ]
+          }
+        },
+        "KN-R0-L03": {
+          "query": "Pháp luật có cho tố giác tội phạm bằng lời nói không? Đồng thời cho tôi biết khái niệm tài sản số.",
+          "required_chunk_ids": [
+            "procedure-144",
+            "digital-46"
+          ],
+          "hard_negative_chunk_ids": [
+            "pilot-7"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [
+              "procedure-144",
+              "digital-47",
+              "digital-46"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "digital-47"
+            ],
+            "top_5_ranked": [
+              "procedure-144",
+              "digital-47",
+              "digital-46",
+              "criminal-174",
+              "consumer-3"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "procedure-144",
+              "digital-47",
+              "digital-46"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "digital-47"
+            ],
+            "top_5_ranked": [
+              "procedure-144",
+              "digital-47",
+              "digital-46",
+              "criminal-174",
+              "consumer-3"
+            ]
+          },
+          "intent": {
+            "focus": [
+              "digital-46"
+            ],
+            "returned": [
+              "digital-46"
+            ],
+            "missing_required": [
+              "procedure-144"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "digital-46",
+              "procedure-144",
+              "digital-47",
+              "criminal-174",
+              "consumer-3"
+            ]
+          },
+          "clause": {
+            "focus": [],
+            "returned": [
+              "procedure-144",
+              "digital-47",
+              "digital-46"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "digital-47"
+            ],
+            "top_5_ranked": [
+              "procedure-144",
+              "digital-47",
+              "digital-46",
+              "criminal-174",
+              "consumer-3"
+            ]
+          }
+        },
+        "KN-R0-L04": {
+          "query": "Tài sản mã hóa được định nghĩa thế nào, còn nơi nào có trách nhiệm tiếp nhận tố giác tội phạm?",
+          "required_chunk_ids": [
+            "digital-47",
+            "procedure-145"
+          ],
+          "hard_negative_chunk_ids": [
+            "pilot-7"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [
+              "digital-47",
+              "pilot-7",
+              "procedure-144"
+            ],
+            "missing_required": [
+              "procedure-145"
+            ],
+            "hard_negatives": [
+              "pilot-7"
+            ],
+            "extra": [
+              "pilot-7",
+              "procedure-144"
+            ],
+            "top_5_ranked": [
+              "digital-47",
+              "pilot-7",
+              "procedure-144",
+              "procedure-145",
+              "criminal-174"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "digital-47",
+              "procedure-144",
+              "pilot-7"
+            ],
+            "missing_required": [
+              "procedure-145"
+            ],
+            "hard_negatives": [
+              "pilot-7"
+            ],
+            "extra": [
+              "procedure-144",
+              "pilot-7"
+            ],
+            "top_5_ranked": [
+              "digital-47",
+              "procedure-144",
+              "pilot-7",
+              "procedure-145",
+              "criminal-174"
+            ]
+          },
+          "intent": {
+            "focus": [
+              "digital-47"
+            ],
+            "returned": [
+              "digital-47"
+            ],
+            "missing_required": [
+              "procedure-145"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "digital-47",
+              "procedure-144",
+              "pilot-7",
+              "procedure-145",
+              "criminal-174"
+            ]
+          },
+          "clause": {
+            "focus": [
+              "digital-47",
+              "procedure-145"
+            ],
+            "returned": [
+              "digital-47",
+              "procedure-145"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "digital-47",
+              "procedure-145",
+              "procedure-144",
+              "pilot-7",
+              "criminal-174"
+            ]
+          }
+        },
+        "KN-R0-L05": {
+          "query": "Đọc Điều 145 Bộ luật Tố tụng hình sự để biết nơi nhận tin báo. Người bán trong giao dịch từ xa phải thông báo những khoản phí gì?",
+          "required_chunk_ids": [
+            "procedure-145",
+            "consumer-37"
+          ],
+          "hard_negative_chunk_ids": [
+            "consumer-10"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [
+              "consumer-37",
+              "procedure-87",
+              "procedure-145"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "procedure-87"
+            ],
+            "top_5_ranked": [
+              "consumer-37",
+              "procedure-87",
+              "procedure-145",
+              "civil-127",
+              "civil-131"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "consumer-37",
+              "procedure-145",
+              "procedure-87"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "procedure-87"
+            ],
+            "top_5_ranked": [
+              "consumer-37",
+              "procedure-145",
+              "procedure-87",
+              "consumer-10",
+              "consumer-3"
+            ]
+          },
+          "intent": {
+            "focus": [],
+            "returned": [
+              "consumer-37",
+              "procedure-145",
+              "procedure-87"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "procedure-87"
+            ],
+            "top_5_ranked": [
+              "consumer-37",
+              "procedure-145",
+              "procedure-87",
+              "consumer-10",
+              "consumer-3"
+            ]
+          },
+          "clause": {
+            "focus": [],
+            "returned": [
+              "consumer-37",
+              "procedure-145",
+              "procedure-87"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "procedure-87"
+            ],
+            "top_5_ranked": [
+              "consumer-37",
+              "procedure-145",
+              "procedure-87",
+              "consumer-10",
+              "consumer-3"
+            ]
+          }
+        },
+        "KN-R0-L06": {
+          "query": "Cơ quan có thẩm quyền cấp giấy phép kinh doanh chứng khoán là cơ quan nào? Bên nào cấp giấy phép tổ chức thị trường giao dịch tài sản mã hóa trong thí điểm?",
+          "required_chunk_ids": [
+            "sec-70",
+            "pilot-7"
+          ],
+          "hard_negative_chunk_ids": [
+            "ent-27"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [
+              "pilot-7",
+              "sec-70",
+              "sec-12"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "sec-12"
+            ],
+            "top_5_ranked": [
+              "pilot-7",
+              "sec-70",
+              "sec-12",
+              "digital-47",
+              "sec-71"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "pilot-7",
+              "sec-70",
+              "sec-12"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "sec-12"
+            ],
+            "top_5_ranked": [
+              "pilot-7",
+              "sec-70",
+              "sec-12",
+              "digital-47",
+              "sec-71"
+            ]
+          },
+          "intent": {
+            "focus": [
+              "pilot-7",
+              "sec-70"
+            ],
+            "returned": [
+              "pilot-7",
+              "sec-70"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "pilot-7",
+              "sec-70",
+              "sec-12",
+              "digital-47",
+              "sec-71"
+            ]
+          },
+          "clause": {
+            "focus": [],
+            "returned": [
+              "pilot-7",
+              "sec-70",
+              "sec-12"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "sec-12"
+            ],
+            "top_5_ranked": [
+              "pilot-7",
+              "sec-70",
+              "sec-12",
+              "digital-47",
+              "sec-71"
+            ]
+          }
+        },
+        "KN-R0-L07": {
+          "query": "Thế nào là người tiêu dùng? Nếu một giao dịch đã bị tuyên vô hiệu, các bên xử lý những gì đã nhận của nhau ra sao?",
+          "required_chunk_ids": [
+            "consumer-3",
+            "civil-131"
+          ],
+          "hard_negative_chunk_ids": [
+            "consumer-10"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [
+              "civil-127",
+              "civil-131",
+              "consumer-3"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "civil-127"
+            ],
+            "top_5_ranked": [
+              "civil-127",
+              "civil-131",
+              "consumer-3",
+              "consumer-10",
+              "consumer-37"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "civil-127",
+              "consumer-3",
+              "civil-131"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "civil-127"
+            ],
+            "top_5_ranked": [
+              "civil-127",
+              "consumer-3",
+              "civil-131",
+              "consumer-10",
+              "electronic-11"
+            ]
+          },
+          "intent": {
+            "focus": [
+              "consumer-3"
+            ],
+            "returned": [
+              "consumer-3"
+            ],
+            "missing_required": [
+              "civil-131"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "consumer-3",
+              "civil-127",
+              "civil-131",
+              "consumer-10",
+              "electronic-11"
+            ]
+          },
+          "clause": {
+            "focus": [],
+            "returned": [
+              "civil-127",
+              "consumer-3",
+              "civil-131"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "civil-127"
+            ],
+            "top_5_ranked": [
+              "civil-127",
+              "consumer-3",
+              "civil-131",
+              "consumer-10",
+              "electronic-11"
+            ]
+          }
+        },
+        "KN-R0-L08": {
+          "query": "Thông điệp dữ liệu có cần truy cập được để đáp ứng yêu cầu về hình thức văn bản không; ai cấp giấy phép kinh doanh chứng khoán?",
+          "required_chunk_ids": [
+            "electronic-9",
+            "sec-70"
+          ],
+          "hard_negative_chunk_ids": [
+            "ent-27"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [
+              "electronic-9",
+              "sec-71",
+              "sec-70"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "sec-71"
+            ],
+            "top_5_ranked": [
+              "electronic-9",
+              "sec-71",
+              "sec-70",
+              "ent-27",
+              "sec-12"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "electronic-9",
+              "sec-71",
+              "sec-70"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "sec-71"
+            ],
+            "top_5_ranked": [
+              "electronic-9",
+              "sec-71",
+              "sec-70",
+              "sec-12",
+              "ent-27"
+            ]
+          },
+          "intent": {
+            "focus": [
+              "sec-70"
+            ],
+            "returned": [
+              "sec-70"
+            ],
+            "missing_required": [
+              "electronic-9"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "sec-70",
+              "electronic-9",
+              "sec-71",
+              "sec-12",
+              "ent-27"
+            ]
+          },
+          "clause": {
+            "focus": [],
+            "returned": [
+              "electronic-9",
+              "sec-71",
+              "sec-70"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "sec-71"
+            ],
+            "top_5_ranked": [
+              "electronic-9",
+              "sec-71",
+              "sec-70",
+              "sec-12",
+              "ent-27"
+            ]
+          }
+        },
+        "KN-R0-L09": {
+          "query": "Luật Chứng khoán quy định điều cấm cung cấp dịch vụ khi chưa có phép ở đâu? Pháp luật bảo vệ người tiêu dùng cấm cung cấp thông tin sai lệch về dịch vụ như thế nào?",
+          "required_chunk_ids": [
+            "sec-12",
+            "consumer-10"
+          ],
+          "hard_negative_chunk_ids": [
+            "consumer-37"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [
+              "consumer-10",
+              "sec-12",
+              "consumer-37"
+            ],
+            "missing_required": [],
+            "hard_negatives": [
+              "consumer-37"
+            ],
+            "extra": [
+              "consumer-37"
+            ],
+            "top_5_ranked": [
+              "consumer-10",
+              "sec-12",
+              "consumer-37",
+              "consumer-3",
+              "pilot-7"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "sec-12",
+              "consumer-10",
+              "consumer-3"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "consumer-3"
+            ],
+            "top_5_ranked": [
+              "sec-12",
+              "consumer-10",
+              "consumer-3",
+              "consumer-37",
+              "pilot-7"
+            ]
+          },
+          "intent": {
+            "focus": [
+              "sec-12"
+            ],
+            "returned": [
+              "sec-12"
+            ],
+            "missing_required": [
+              "consumer-10"
+            ],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "sec-12",
+              "consumer-10",
+              "consumer-3",
+              "consumer-37",
+              "pilot-7"
+            ]
+          },
+          "clause": {
+            "focus": [],
+            "returned": [
+              "sec-12",
+              "consumer-10",
+              "consumer-3"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "consumer-3"
+            ],
+            "top_5_ranked": [
+              "sec-12",
+              "consumer-10",
+              "consumer-3",
+              "consumer-37",
+              "pilot-7"
+            ]
+          }
+        },
+        "KN-R0-L10": {
+          "query": "Tìm khái niệm tài sản số, quy định về giá và chi phí khi bán hàng từ xa, cùng mốc hết hiệu lực của Luật Chứng khoán 70/2006.",
+          "required_chunk_ids": [
+            "digital-46",
+            "consumer-37",
+            "sec-134"
+          ],
+          "hard_negative_chunk_ids": [
+            "sec-12",
+            "invest-51"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [
+              "digital-47",
+              "sec-12",
+              "sec-134"
+            ],
+            "missing_required": [
+              "consumer-37",
+              "digital-46"
+            ],
+            "hard_negatives": [
+              "sec-12"
+            ],
+            "extra": [
+              "digital-47",
+              "sec-12"
+            ],
+            "top_5_ranked": [
+              "digital-47",
+              "sec-12",
+              "sec-134",
+              "invest-51",
+              "digital-46"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [
+              "sec-134",
+              "sec-12",
+              "invest-51"
+            ],
+            "missing_required": [
+              "consumer-37",
+              "digital-46"
+            ],
+            "hard_negatives": [
+              "invest-51",
+              "sec-12"
+            ],
+            "extra": [
+              "sec-12",
+              "invest-51"
+            ],
+            "top_5_ranked": [
+              "sec-134",
+              "sec-12",
+              "invest-51",
+              "digital-47",
+              "digital-46"
+            ]
+          },
+          "intent": {
+            "focus": [
+              "consumer-37",
+              "digital-46",
+              "sec-134"
+            ],
+            "returned": [
+              "sec-134",
+              "digital-46",
+              "consumer-37"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "sec-134",
+              "digital-46",
+              "consumer-37",
+              "sec-12",
+              "invest-51"
+            ]
+          },
+          "clause": {
+            "focus": [
+              "consumer-37",
+              "digital-46",
+              "sec-134"
+            ],
+            "returned": [
+              "sec-134",
+              "digital-46",
+              "consumer-37"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "sec-134",
+              "digital-46",
+              "consumer-37",
+              "sec-12",
+              "invest-51"
+            ]
+          }
+        },
+        "KN-R0-L11": {
+          "query": "App Mây Lá đã được cấp phép kinh doanh chứng khoán chưa và giấy phép còn hiệu lực ngày hôm nay không?",
+          "required_chunk_ids": [],
+          "hard_negative_chunk_ids": [
+            "ent-27",
+            "sec-72"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [
+              "sec-71",
+              "sec-70",
+              "sec-12"
+            ],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [
+              "sec-71",
+              "sec-70",
+              "sec-12"
+            ],
+            "top_5_ranked": [
+              "sec-71",
+              "sec-70",
+              "sec-12",
+              "ent-27",
+              "pilot-7"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "sec-71",
+              "sec-70",
+              "sec-12",
+              "ent-27",
+              "invest-51"
+            ]
+          },
+          "intent": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "sec-71",
+              "sec-70",
+              "sec-12",
+              "ent-27",
+              "invest-51"
+            ]
+          },
+          "clause": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "sec-71",
+              "sec-70",
+              "sec-12",
+              "ent-27",
+              "invest-51"
+            ]
+          }
+        },
+        "KN-R0-L12": {
+          "query": "Kiểm chứng con số 960.000 đồng trong biểu phí rút tiền chính thức của sàn Mực Gió.",
+          "required_chunk_ids": [],
+          "hard_negative_chunk_ids": [
+            "sec-72"
+          ],
+          "baseline": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "digital-47",
+              "sec-12",
+              "digital-46",
+              "sec-72",
+              "procedure-87"
+            ]
+          },
+          "focused": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "digital-47",
+              "sec-12",
+              "digital-46",
+              "pilot-7",
+              "sec-70"
+            ]
+          },
+          "intent": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "digital-47",
+              "sec-12",
+              "digital-46",
+              "pilot-7",
+              "sec-70"
+            ]
+          },
+          "clause": {
+            "focus": [],
+            "returned": [],
+            "missing_required": [],
+            "hard_negatives": [],
+            "extra": [],
+            "top_5_ranked": [
+              "digital-47",
+              "sec-12",
+              "digital-46",
+              "pilot-7",
+              "sec-70"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "target_cases": {
+    "KN-R0-J02": {
+      "previous_selected": [
+        "invest-51"
+      ],
+      "candidate_selected": [
+        "invest-51",
+        "sec-134"
+      ]
+    },
+    "KN-R0-J08": {
+      "previous_selected": [
+        "electronic-8"
+      ],
+      "candidate_selected": [
+        "procedure-87",
+        "electronic-8"
+      ]
+    },
+    "KN-R0-J09": {
+      "previous_selected": [
+        "consumer-3"
+      ],
+      "candidate_selected": [
+        "procedure-145",
+        "consumer-3"
+      ]
+    }
+  },
+  "regression_metrics": {
+    "intent_followup_v4": {
+      "n_queries": 12,
+      "n_answerable": 9,
+      "n_no_answer": 3,
+      "any_required_raw_at_20": 9,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.9886862317366868,
+      "first_ranked_correct": 9,
+      "first_returned_correct": 9,
+      "any_required_raw_at_3": 9,
+      "all_required_raw_at_3": 9,
+      "any_required_returned": 9,
+      "all_required_returned": 9,
+      "no_answer_recognized": 3,
+      "hard_negative_query_count": 0,
+      "complete_multi_evidence": 8,
+      "n_multi_evidence": 8
+    },
+    "intent_v4": {
+      "n_queries": 26,
+      "n_answerable": 22,
+      "n_no_answer": 4,
+      "any_required_raw_at_20": 22,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.9784342628037653,
+      "first_ranked_correct": 21,
+      "first_returned_correct": 21,
+      "any_required_raw_at_3": 22,
+      "all_required_raw_at_3": 22,
+      "any_required_returned": 22,
+      "all_required_returned": 22,
+      "no_answer_recognized": 4,
+      "hard_negative_query_count": 0,
+      "complete_multi_evidence": 13,
+      "n_multi_evidence": 13
+    },
+    "focus_v3": {
+      "n_queries": 22,
+      "n_answerable": 18,
+      "n_no_answer": 4,
+      "any_required_raw_at_20": 18,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.988246659497388,
+      "first_ranked_correct": 18,
+      "first_returned_correct": 18,
+      "any_required_raw_at_3": 18,
+      "all_required_raw_at_3": 18,
+      "any_required_returned": 18,
+      "all_required_returned": 18,
+      "no_answer_recognized": 4,
+      "hard_negative_query_count": 0,
+      "complete_multi_evidence": 15,
+      "n_multi_evidence": 15
+    },
+    "scope_v2": {
+      "n_queries": 26,
+      "n_answerable": 16,
+      "n_no_answer": 10,
+      "any_required_raw_at_20": 16,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.9755434388393635,
+      "first_ranked_correct": 16,
+      "first_returned_correct": 16,
+      "any_required_raw_at_3": 16,
+      "all_required_raw_at_3": 16,
+      "any_required_returned": 16,
+      "all_required_returned": 16,
+      "no_answer_recognized": 10,
+      "hard_negative_query_count": 0,
+      "complete_multi_evidence": 9,
+      "n_multi_evidence": 9
+    },
+    "confirm_v1": {
+      "n_queries": 20,
+      "n_answerable": 12,
+      "n_no_answer": 8,
+      "any_required_raw_at_20": 12,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.9883882713286182,
+      "first_ranked_correct": 12,
+      "first_returned_correct": 12,
+      "any_required_raw_at_3": 12,
+      "all_required_raw_at_3": 12,
+      "any_required_returned": 12,
+      "all_required_returned": 12,
+      "no_answer_recognized": 8,
+      "hard_negative_query_count": 1,
+      "complete_multi_evidence": 0,
+      "n_multi_evidence": 0
+    }
+  },
+  "original_holdout": {
+    "n_queries": 19,
+    "n_answerable": 14,
+    "n_no_answer": 5,
+    "any_required_raw_at_20": 14,
+    "macro_recall_at_20": 1.0,
+    "mean_ndcg_at_10_answerable": 0.975446935679481,
+    "first_ranked_correct": 14,
+    "first_returned_correct": 14,
+    "any_required_raw_at_3": 14,
+    "all_required_raw_at_3": 14,
+    "any_required_returned": 14,
+    "all_required_returned": 14,
+    "no_answer_recognized": 5,
+    "hard_negative_query_count": 0,
+    "complete_multi_evidence": 3,
+    "n_multi_evidence": 3
+  },
+  "preferred_offline_variant": "clause",
+  "runtime_changed": false,
+  "ranking_regression_verified": [
+    "baseline",
+    "focused",
+    "intent"
+  ],
+  "repeat_sha256": "dded99770167d8806682da3bd5fe6a34bd5156f77c0db6f34f16b2868a43a47d"
+}

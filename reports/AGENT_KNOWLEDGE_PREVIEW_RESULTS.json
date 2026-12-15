@@ -1,0 +1,1700 @@
+{
+  "release": "kn-uts-vlc-v1",
+  "endpoint": "/api/v1/agent/knowledge-preview",
+  "default_enabled": false,
+  "metrics": {
+    "questions": 32,
+    "complete": 24,
+    "answerable": 24,
+    "complete_cross_document": 18,
+    "cross_document": 18,
+    "recognized_no_evidence": 8,
+    "no_evidence": 8,
+    "hard_negative_queries": 0,
+    "outside_retrieval_citations": 0
+  },
+  "checks": {
+    "m04_and_control": true,
+    "partial_response": true,
+    "unavailable_database": true,
+    "default_route_absent": true,
+    "locked_manifest": true
+  },
+  "residual_case_ids": [],
+  "cases": [
+    {
+      "query_id": "KN-R0-M01",
+      "family": "multi_instrument",
+      "question": "Ngày bắt đầu áp dụng chung của Luật Chứng khoán 54/2019/QH14 là ngày nào? Còn Luật Đầu tư 143/2025/QH15 có hiệu lực chung từ hôm nào?",
+      "required": [
+        "sec-134",
+        "invest-51"
+      ],
+      "returned": [
+        "invest-51",
+        "sec-134"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[invest-51] Luật Đầu tư (143/2025/QH15), Điều 51 khoản 1–4. Luật Đầu tư 143/2025/QH15 có hiệu lực chung ngày 01/03/2026. Điều 7 và danh mục Phụ lục IV áp dụng từ 01/07/2026; khoản 3 Điều 50 áp dụng từ 01/01/2026. Luật 61/2020/QH14 hết hiệu lực chung từ 01/03/2026, riêng Điều 7 và danh mục cũ hết hiệu lực từ 01/07/2026.\n\n[sec-134] Luật Chứng khoán (54/2019/QH14), Điều 134 khoản 1–2. Luật 54/2019/QH14 có hiệu lực ngày 01/01/2021. Luật 70/2006/QH11 và Luật sửa đổi 62/2010/QH12 hết hiệu lực từ ngày đó. Khi xử lý hồ sơ lịch sử, cần kiểm tra quy định chuyển tiếp liên quan.",
+        "citations": [
+          {
+            "chunk_id": "invest-51",
+            "instrument": "Luật Đầu tư",
+            "instrument_number": "143/2025/QH15",
+            "article": "Điều 51 khoản 1–4",
+            "official_url": "https://vanban.chinhphu.vn/?docid=216524&pageid=27160&typegroupid=3",
+            "effective_from": "2026-03-01",
+            "summary": "Luật Đầu tư 143/2025/QH15 có hiệu lực chung ngày 01/03/2026. Điều 7 và danh mục Phụ lục IV áp dụng từ 01/07/2026; khoản 3 Điều 50 áp dụng từ 01/01/2026. Luật 61/2020/QH14 hết hiệu lực chung từ 01/03/2026, riêng Điều 7 và danh mục cũ hết hiệu lực từ 01/07/2026."
+          },
+          {
+            "chunk_id": "sec-134",
+            "instrument": "Luật Chứng khoán",
+            "instrument_number": "54/2019/QH14",
+            "article": "Điều 134 khoản 1–2",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-102-vbhn-vpqh-469444/64580.htm",
+            "effective_from": "2021-01-01",
+            "summary": "Luật 54/2019/QH14 có hiệu lực ngày 01/01/2021. Luật 70/2006/QH11 và Luật sửa đổi 62/2010/QH12 hết hiệu lực từ ngày đó. Khi xử lý hồ sơ lịch sử, cần kiểm tra quy định chuyển tiếp liên quan."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Ngày bắt đầu áp dụng chung của Luật Chứng khoán 54/2019/QH14 là ngày nào? Còn Luật Đầu tư 143/2025/QH15 có hiệu lực chung từ hôm nào?",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "invest-51",
+              "sec-134"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M02",
+      "family": "multi_instrument",
+      "question": "Muốn dùng bản dữ liệu điện tử thay cho bản gốc thì cần đáp ứng tiêu chí gì; nguồn chứng cứ hình sự có bao gồm dữ liệu điện tử chứ?",
+      "required": [
+        "electronic-10",
+        "procedure-87"
+      ],
+      "returned": [
+        "electronic-10",
+        "procedure-87"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[electronic-10] Luật Giao dịch điện tử (20/2023/QH15), Điều 10 khoản 1–2. Điều kiện để thông điệp dữ liệu có giá trị như bản gốc liên quan tới tính toàn vẹn và khả năng truy cập, sử dụng dưới dạng hoàn chỉnh.\n\n[procedure-87] Bộ luật Tố tụng hình sự (101/2015/QH13), Điều 87 khoản 1 điểm c và khoản 2. Dữ liệu điện tử là một nguồn chứng cứ. Tài liệu có thật vẫn phải được thu thập theo trình tự, thủ tục của Bộ luật để có giá trị pháp lý trong tố tụng hình sự.",
+        "citations": [
+          {
+            "chunk_id": "electronic-10",
+            "instrument": "Luật Giao dịch điện tử",
+            "instrument_number": "20/2023/QH15",
+            "article": "Điều 10 khoản 1–2",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-154-2026-vbhn-lq-vpqh-470651.htm",
+            "effective_from": "2024-07-01",
+            "summary": "Điều kiện để thông điệp dữ liệu có giá trị như bản gốc liên quan tới tính toàn vẹn và khả năng truy cập, sử dụng dưới dạng hoàn chỉnh."
+          },
+          {
+            "chunk_id": "procedure-87",
+            "instrument": "Bộ luật Tố tụng hình sự",
+            "instrument_number": "101/2015/QH13",
+            "article": "Điều 87 khoản 1 điểm c và khoản 2",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-172-2026-vbhn-lq-vpqh-470669.htm",
+            "effective_from": "2018-01-01",
+            "summary": "Dữ liệu điện tử là một nguồn chứng cứ. Tài liệu có thật vẫn phải được thu thập theo trình tự, thủ tục của Bộ luật để có giá trị pháp lý trong tố tụng hình sự."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Muốn dùng bản dữ liệu điện tử thay cho bản gốc thì cần đáp ứng tiêu chí gì",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "electronic-10"
+            ],
+            "reason": null
+          },
+          {
+            "question": "nguồn chứng cứ hình sự có bao gồm dữ liệu điện tử chứ",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "procedure-87"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M03",
+      "family": "multi_instrument",
+      "question": "Thế nào là tài sản số? Một khi giao dịch dân sự vô hiệu thì quy định nào buộc các bên khôi phục tình trạng ban đầu và hoàn trả cho nhau?",
+      "required": [
+        "digital-46",
+        "civil-131"
+      ],
+      "returned": [
+        "digital-46",
+        "civil-131"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[digital-46] Luật Công nghiệp công nghệ số (71/2025/QH15), Điều 46. Tài sản số là tài sản theo Bộ luật Dân sự được thể hiện dưới dạng dữ liệu số và được tạo lập, phát hành, lưu trữ, chuyển giao và xác thực bằng công nghệ số trong môi trường điện tử.\n\n[civil-131] Bộ luật Dân sự (91/2015/QH13), Điều 131. Khi giao dịch vô hiệu, các bên khôi phục tình trạng ban đầu và hoàn trả cho nhau những gì đã nhận. Điều luật cũng quy định việc hoàn trả bằng tiền khi không thể hoàn trả hiện vật, ngoại lệ về hoa lợi/lợi tức với bên ngay tình và trách nhiệm bồi thường của bên có lỗi.",
+        "citations": [
+          {
+            "chunk_id": "digital-46",
+            "instrument": "Luật Công nghiệp công nghệ số",
+            "instrument_number": "71/2025/QH15",
+            "article": "Điều 46",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-20-vbhn-vpqh-468973/62884.htm",
+            "effective_from": "2026-01-01",
+            "summary": "Tài sản số là tài sản theo Bộ luật Dân sự được thể hiện dưới dạng dữ liệu số và được tạo lập, phát hành, lưu trữ, chuyển giao và xác thực bằng công nghệ số trong môi trường điện tử."
+          },
+          {
+            "chunk_id": "civil-131",
+            "instrument": "Bộ luật Dân sự",
+            "instrument_number": "91/2015/QH13",
+            "article": "Điều 131",
+            "official_url": "https://vbpl.moj.gov.vn/nganhangnhanuoc/Pages/vbpq-print.aspx?ItemID=95942",
+            "effective_from": "2017-01-01",
+            "summary": "Khi giao dịch vô hiệu, các bên khôi phục tình trạng ban đầu và hoàn trả cho nhau những gì đã nhận. Điều luật cũng quy định việc hoàn trả bằng tiền khi không thể hoàn trả hiện vật, ngoại lệ về hoa lợi/lợi tức với bên ngay tình và trách nhiệm bồi thường của bên có lỗi."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Thế nào là tài sản số",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "digital-46"
+            ],
+            "reason": null
+          },
+          {
+            "question": "Một khi giao dịch dân sự vô hiệu thì quy định nào buộc các bên khôi phục tình trạng ban đầu và hoàn trả cho nhau",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "civil-131"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M04",
+      "family": "multi_instrument",
+      "question": "Đọc Điều 46 Luật Công nghiệp công nghệ số rồi tìm thêm căn cứ cho biết cơ quan nào có trách nhiệm nhận tố giác tội phạm.",
+      "required": [
+        "digital-46",
+        "procedure-145"
+      ],
+      "returned": [
+        "digital-46",
+        "procedure-145"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[digital-46] Luật Công nghiệp công nghệ số (71/2025/QH15), Điều 46. Tài sản số là tài sản theo Bộ luật Dân sự được thể hiện dưới dạng dữ liệu số và được tạo lập, phát hành, lưu trữ, chuyển giao và xác thực bằng công nghệ số trong môi trường điện tử.\n\n[procedure-145] Bộ luật Tố tụng hình sự (101/2015/QH13), Điều 145 khoản 1–3. Cơ quan điều tra, Viện kiểm sát và các cơ quan, tổ chức khác tiếp nhận theo quy định. Nơi tiếp nhận và cơ quan có thẩm quyền giải quyết có vai trò khác nhau.",
+        "citations": [
+          {
+            "chunk_id": "digital-46",
+            "instrument": "Luật Công nghiệp công nghệ số",
+            "instrument_number": "71/2025/QH15",
+            "article": "Điều 46",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-20-vbhn-vpqh-468973/62884.htm",
+            "effective_from": "2026-01-01",
+            "summary": "Tài sản số là tài sản theo Bộ luật Dân sự được thể hiện dưới dạng dữ liệu số và được tạo lập, phát hành, lưu trữ, chuyển giao và xác thực bằng công nghệ số trong môi trường điện tử."
+          },
+          {
+            "chunk_id": "procedure-145",
+            "instrument": "Bộ luật Tố tụng hình sự",
+            "instrument_number": "101/2015/QH13",
+            "article": "Điều 145 khoản 1–3",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-172-2026-vbhn-lq-vpqh-470669.htm",
+            "effective_from": "2018-01-01",
+            "summary": "Cơ quan điều tra, Viện kiểm sát và các cơ quan, tổ chức khác tiếp nhận theo quy định. Nơi tiếp nhận và cơ quan có thẩm quyền giải quyết có vai trò khác nhau."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Đọc Điều 46 Luật Công nghiệp công nghệ số",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "digital-46"
+            ],
+            "reason": null
+          },
+          {
+            "question": "tìm thêm căn cứ cho biết cơ quan nào có trách nhiệm nhận tố giác tội phạm",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "procedure-145"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M05",
+      "family": "multi_instrument",
+      "question": "Dữ liệu điện tử có phải nguồn chứng cứ theo Điều 87 Bộ luật Tố tụng hình sự không? Luật Chứng khoán năm 2006 hết hiệu lực từ ngày nào?",
+      "required": [
+        "procedure-87",
+        "sec-134"
+      ],
+      "returned": [
+        "procedure-87",
+        "sec-134"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[procedure-87] Bộ luật Tố tụng hình sự (101/2015/QH13), Điều 87 khoản 1 điểm c và khoản 2. Dữ liệu điện tử là một nguồn chứng cứ. Tài liệu có thật vẫn phải được thu thập theo trình tự, thủ tục của Bộ luật để có giá trị pháp lý trong tố tụng hình sự.\n\n[sec-134] Luật Chứng khoán (54/2019/QH14), Điều 134 khoản 1–2. Luật 54/2019/QH14 có hiệu lực ngày 01/01/2021. Luật 70/2006/QH11 và Luật sửa đổi 62/2010/QH12 hết hiệu lực từ ngày đó. Khi xử lý hồ sơ lịch sử, cần kiểm tra quy định chuyển tiếp liên quan.",
+        "citations": [
+          {
+            "chunk_id": "procedure-87",
+            "instrument": "Bộ luật Tố tụng hình sự",
+            "instrument_number": "101/2015/QH13",
+            "article": "Điều 87 khoản 1 điểm c và khoản 2",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-172-2026-vbhn-lq-vpqh-470669.htm",
+            "effective_from": "2018-01-01",
+            "summary": "Dữ liệu điện tử là một nguồn chứng cứ. Tài liệu có thật vẫn phải được thu thập theo trình tự, thủ tục của Bộ luật để có giá trị pháp lý trong tố tụng hình sự."
+          },
+          {
+            "chunk_id": "sec-134",
+            "instrument": "Luật Chứng khoán",
+            "instrument_number": "54/2019/QH14",
+            "article": "Điều 134 khoản 1–2",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-102-vbhn-vpqh-469444/64580.htm",
+            "effective_from": "2021-01-01",
+            "summary": "Luật 54/2019/QH14 có hiệu lực ngày 01/01/2021. Luật 70/2006/QH11 và Luật sửa đổi 62/2010/QH12 hết hiệu lực từ ngày đó. Khi xử lý hồ sơ lịch sử, cần kiểm tra quy định chuyển tiếp liên quan."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Dữ liệu điện tử có phải nguồn chứng cứ theo Điều 87 Bộ luật Tố tụng hình sự không",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "procedure-87"
+            ],
+            "reason": null
+          },
+          {
+            "question": "Luật Chứng khoán năm 2006 hết hiệu lực từ ngày nào",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "sec-134"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M06",
+      "family": "multi_instrument",
+      "question": "Theo luật, ai được coi là người tiêu dùng? Người phát hiện dấu hiệu tội phạm muốn báo bằng miệng thay vì viết đơn thì căn cứ về hình thức tố giác nằm ở đâu?",
+      "required": [
+        "consumer-3",
+        "procedure-144"
+      ],
+      "returned": [
+        "consumer-3",
+        "procedure-144"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "PARTIAL_EVIDENCE",
+        "answer": "[consumer-3] Luật Bảo vệ quyền lợi người tiêu dùng (19/2023/QH15), Điều 3 khoản 1. Người tiêu dùng theo luật là người mua hoặc sử dụng sản phẩm, hàng hóa, dịch vụ vì mục đích tiêu dùng, sinh hoạt và không vì mục đích thương mại. Cần biết mục đích sử dụng cụ thể trước khi dùng quy định này cho một tình huống có giao dịch đầu tư.\n\n[procedure-144] Bộ luật Tố tụng hình sự (101/2015/QH13), Điều 144 khoản 1 và khoản 4. Cá nhân phát hiện hành vi có dấu hiệu tội phạm có thể tố giác với cơ quan có thẩm quyền. Tố giác, tin báo có thể được thực hiện bằng lời hoặc bằng văn bản.\n\nChưa đủ căn cứ cho vế hỏi số 1.",
+        "citations": [
+          {
+            "chunk_id": "consumer-3",
+            "instrument": "Luật Bảo vệ quyền lợi người tiêu dùng",
+            "instrument_number": "19/2023/QH15",
+            "article": "Điều 3 khoản 1",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-47-vbhn-vpqh-469132.htm",
+            "effective_from": "2024-07-01",
+            "summary": "Người tiêu dùng theo luật là người mua hoặc sử dụng sản phẩm, hàng hóa, dịch vụ vì mục đích tiêu dùng, sinh hoạt và không vì mục đích thương mại. Cần biết mục đích sử dụng cụ thể trước khi dùng quy định này cho một tình huống có giao dịch đầu tư."
+          },
+          {
+            "chunk_id": "procedure-144",
+            "instrument": "Bộ luật Tố tụng hình sự",
+            "instrument_number": "101/2015/QH13",
+            "article": "Điều 144 khoản 1 và khoản 4",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-172-2026-vbhn-lq-vpqh-470669.htm",
+            "effective_from": "2018-01-01",
+            "summary": "Cá nhân phát hiện hành vi có dấu hiệu tội phạm có thể tố giác với cơ quan có thẩm quyền. Tố giác, tin báo có thể được thực hiện bằng lời hoặc bằng văn bản."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Theo luật",
+            "status": "NO_CANDIDATE_RETURNED",
+            "citation_ids": [],
+            "reason": null
+          },
+          {
+            "question": "ai được coi là người tiêu dùng",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "consumer-3"
+            ],
+            "reason": null
+          },
+          {
+            "question": "Người phát hiện dấu hiệu tội phạm muốn báo bằng miệng thay vì viết đơn thì căn cứ về hình thức tố giác nằm ở đâu",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "procedure-144"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M07",
+      "family": "multi_instrument",
+      "question": "Ai là cơ quan cấp phép kinh doanh chứng khoán? Riêng thí điểm tài sản mã hóa, cơ quan nào có thẩm quyền cấp giấy phép tổ chức thị trường giao dịch?",
+      "required": [
+        "sec-70",
+        "pilot-7"
+      ],
+      "returned": [
+        "pilot-7",
+        "sec-70"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[pilot-7] Nghị quyết thí điểm thị trường tài sản mã hóa (05/2025/NQ-CP), Điều 7 khoản 3. Trong khuôn khổ thí điểm, Bộ Tài chính cấp giấy phép cung cấp dịch vụ tổ chức thị trường giao dịch tài sản mã hóa; giao dịch thực hiện thông qua tổ chức cung cấp dịch vụ được cấp phép theo Nghị quyết. Thông tin này không xác nhận một app cụ thể có giấy phép.\n\n[sec-70] Luật Chứng khoán (54/2019/QH14), Điều 70. Ủy ban Chứng khoán Nhà nước có thẩm quyền cấp, cấp lại, điều chỉnh và thu hồi giấy phép thành lập và hoạt động kinh doanh chứng khoán cho các tổ chức thuộc Điều 70.",
+        "citations": [
+          {
+            "chunk_id": "pilot-7",
+            "instrument": "Nghị quyết thí điểm thị trường tài sản mã hóa",
+            "instrument_number": "05/2025/NQ-CP",
+            "article": "Điều 7 khoản 3",
+            "official_url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-5-2025-nq-cp-ve-trien-khai-thi-diem-thi-truong-tai-san-ma-hoa-tai-viet-nam-119250909184045221.htm",
+            "effective_from": "2025-09-09",
+            "summary": "Trong khuôn khổ thí điểm, Bộ Tài chính cấp giấy phép cung cấp dịch vụ tổ chức thị trường giao dịch tài sản mã hóa; giao dịch thực hiện thông qua tổ chức cung cấp dịch vụ được cấp phép theo Nghị quyết. Thông tin này không xác nhận một app cụ thể có giấy phép."
+          },
+          {
+            "chunk_id": "sec-70",
+            "instrument": "Luật Chứng khoán",
+            "instrument_number": "54/2019/QH14",
+            "article": "Điều 70",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-102-vbhn-vpqh-469444/64580.htm",
+            "effective_from": "2021-01-01",
+            "summary": "Ủy ban Chứng khoán Nhà nước có thẩm quyền cấp, cấp lại, điều chỉnh và thu hồi giấy phép thành lập và hoạt động kinh doanh chứng khoán cho các tổ chức thuộc Điều 70."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Ai là cơ quan cấp phép kinh doanh chứng khoán? Riêng thí điểm tài sản mã hóa, cơ quan nào có thẩm quyền cấp giấy phép tổ chức thị trường giao dịch?",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "pilot-7",
+              "sec-70"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M08",
+      "family": "multi_instrument",
+      "question": "Có quy định nào cấm bên kinh doanh đưa thông tin sai về dịch vụ để gây nhầm lẫn cho người tiêu dùng? Chứng khoán có thuộc nhóm tài sản mã hóa trong phân loại tài sản số không?",
+      "required": [
+        "consumer-10",
+        "digital-47"
+      ],
+      "returned": [
+        "consumer-10",
+        "digital-47"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[consumer-10] Luật Bảo vệ quyền lợi người tiêu dùng (19/2023/QH15), Điều 10 khoản 1 điểm a. Tổ chức, cá nhân kinh doanh bị cấm lừa dối hoặc gây nhầm lẫn cho người tiêu dùng bằng thông tin sai lệch, sai hoặc thiếu về sản phẩm, dịch vụ, uy tín hoặc năng lực kinh doanh, trong phạm vi luật bảo vệ người tiêu dùng.\n\n[digital-47] Luật Công nghiệp công nghệ số (71/2025/QH15), Điều 47 khoản 2. Tài sản mã hóa là một loại tài sản số có sử dụng công nghệ mã hóa hoặc công nghệ số tương tự để xác thực. Cách phân loại tại Điều 47 loại trừ chứng khoán, dạng số của tiền pháp định và tài sản tài chính khác theo quy định liên quan.",
+        "citations": [
+          {
+            "chunk_id": "consumer-10",
+            "instrument": "Luật Bảo vệ quyền lợi người tiêu dùng",
+            "instrument_number": "19/2023/QH15",
+            "article": "Điều 10 khoản 1 điểm a",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-47-vbhn-vpqh-469132.htm",
+            "effective_from": "2024-07-01",
+            "summary": "Tổ chức, cá nhân kinh doanh bị cấm lừa dối hoặc gây nhầm lẫn cho người tiêu dùng bằng thông tin sai lệch, sai hoặc thiếu về sản phẩm, dịch vụ, uy tín hoặc năng lực kinh doanh, trong phạm vi luật bảo vệ người tiêu dùng."
+          },
+          {
+            "chunk_id": "digital-47",
+            "instrument": "Luật Công nghiệp công nghệ số",
+            "instrument_number": "71/2025/QH15",
+            "article": "Điều 47 khoản 2",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-20-vbhn-vpqh-468973/62884.htm",
+            "effective_from": "2026-01-01",
+            "summary": "Tài sản mã hóa là một loại tài sản số có sử dụng công nghệ mã hóa hoặc công nghệ số tương tự để xác thực. Cách phân loại tại Điều 47 loại trừ chứng khoán, dạng số của tiền pháp định và tài sản tài chính khác theo quy định liên quan."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Có quy định nào cấm bên kinh doanh đưa thông tin sai về dịch vụ để gây nhầm lẫn cho người tiêu dùng",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "consumer-10"
+            ],
+            "reason": null
+          },
+          {
+            "question": "Chứng khoán có thuộc nhóm tài sản mã hóa trong phân loại tài sản số không",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "digital-47"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M09",
+      "family": "multi_instrument",
+      "question": "Đối chiếu Điều 70 Luật Chứng khoán với quy định bên bán từ xa phải thông báo chi phí cho khách hàng.",
+      "required": [
+        "sec-70",
+        "consumer-37"
+      ],
+      "returned": [
+        "sec-70",
+        "consumer-37"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[sec-70] Luật Chứng khoán (54/2019/QH14), Điều 70. Ủy ban Chứng khoán Nhà nước có thẩm quyền cấp, cấp lại, điều chỉnh và thu hồi giấy phép thành lập và hoạt động kinh doanh chứng khoán cho các tổ chức thuộc Điều 70.\n\n[consumer-37] Luật Bảo vệ quyền lợi người tiêu dùng (19/2023/QH15), Điều 37 khoản 1. Trong giao dịch từ xa thuộc phạm vi luật, bên kinh doanh phải cung cấp thông tin chính xác, đầy đủ, gồm thông tin liên hệ, thông tin đăng ký và các thông tin về giá, chi phí hoặc điều kiện theo Điều 37.",
+        "citations": [
+          {
+            "chunk_id": "sec-70",
+            "instrument": "Luật Chứng khoán",
+            "instrument_number": "54/2019/QH14",
+            "article": "Điều 70",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-102-vbhn-vpqh-469444/64580.htm",
+            "effective_from": "2021-01-01",
+            "summary": "Ủy ban Chứng khoán Nhà nước có thẩm quyền cấp, cấp lại, điều chỉnh và thu hồi giấy phép thành lập và hoạt động kinh doanh chứng khoán cho các tổ chức thuộc Điều 70."
+          },
+          {
+            "chunk_id": "consumer-37",
+            "instrument": "Luật Bảo vệ quyền lợi người tiêu dùng",
+            "instrument_number": "19/2023/QH15",
+            "article": "Điều 37 khoản 1",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-47-vbhn-vpqh-469132.htm",
+            "effective_from": "2024-07-01",
+            "summary": "Trong giao dịch từ xa thuộc phạm vi luật, bên kinh doanh phải cung cấp thông tin chính xác, đầy đủ, gồm thông tin liên hệ, thông tin đăng ký và các thông tin về giá, chi phí hoặc điều kiện theo Điều 37."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Đối chiếu Điều 70 Luật Chứng khoán",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "sec-70"
+            ],
+            "reason": null
+          },
+          {
+            "question": "quy định bên bán từ xa phải thông báo chi phí cho khách hàng",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "consumer-37"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M10",
+      "family": "multi_instrument",
+      "question": "Khi luật yêu cầu văn bản, khả năng truy cập và tham chiếu làm thông điệp dữ liệu đáp ứng yêu cầu đó thế nào? Cơ quan cấp phép kinh doanh chứng khoán là cơ quan nào?",
+      "required": [
+        "electronic-9",
+        "sec-70"
+      ],
+      "returned": [
+        "electronic-9",
+        "sec-70"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[electronic-9] Luật Giao dịch điện tử (20/2023/QH15), Điều 9 khoản 1–2. Khi pháp luật đòi hỏi hình thức văn bản, thông điệp dữ liệu có thể đáp ứng nếu truy cập được và dùng để tham chiếu. Nếu pháp luật yêu cầu công chứng hoặc chứng thực, phải xem thêm điều kiện tương ứng.\n\n[sec-70] Luật Chứng khoán (54/2019/QH14), Điều 70. Ủy ban Chứng khoán Nhà nước có thẩm quyền cấp, cấp lại, điều chỉnh và thu hồi giấy phép thành lập và hoạt động kinh doanh chứng khoán cho các tổ chức thuộc Điều 70.",
+        "citations": [
+          {
+            "chunk_id": "electronic-9",
+            "instrument": "Luật Giao dịch điện tử",
+            "instrument_number": "20/2023/QH15",
+            "article": "Điều 9 khoản 1–2",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-154-2026-vbhn-lq-vpqh-470651.htm",
+            "effective_from": "2024-07-01",
+            "summary": "Khi pháp luật đòi hỏi hình thức văn bản, thông điệp dữ liệu có thể đáp ứng nếu truy cập được và dùng để tham chiếu. Nếu pháp luật yêu cầu công chứng hoặc chứng thực, phải xem thêm điều kiện tương ứng."
+          },
+          {
+            "chunk_id": "sec-70",
+            "instrument": "Luật Chứng khoán",
+            "instrument_number": "54/2019/QH14",
+            "article": "Điều 70",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-102-vbhn-vpqh-469444/64580.htm",
+            "effective_from": "2021-01-01",
+            "summary": "Ủy ban Chứng khoán Nhà nước có thẩm quyền cấp, cấp lại, điều chỉnh và thu hồi giấy phép thành lập và hoạt động kinh doanh chứng khoán cho các tổ chức thuộc Điều 70."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Khi luật yêu cầu văn bản, khả năng truy cập và tham chiếu làm thông điệp dữ liệu đáp ứng yêu cầu đó thế nào",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "electronic-9"
+            ],
+            "reason": null
+          },
+          {
+            "question": "Cơ quan cấp phép kinh doanh chứng khoán là cơ quan nào",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "sec-70"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M11",
+      "family": "multi_instrument",
+      "question": "Phụ lục nào ghi danh mục ngành nghề đầu tư kinh doanh có điều kiện theo Luật Đầu tư 143/2025/QH15; tài sản số được hiểu là gì?",
+      "required": [
+        "invest-7",
+        "digital-46"
+      ],
+      "returned": [
+        "invest-7",
+        "digital-46"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[invest-7] Luật Đầu tư (143/2025/QH15), Điều 7 khoản 1–2. Ngành, nghề đầu tư kinh doanh có điều kiện phải đáp ứng điều kiện cần thiết theo pháp luật. Danh mục được quy định tại Phụ lục IV; bản thân danh mục không chứng minh một tổ chức cụ thể đã được cấp phép.\n\n[digital-46] Luật Công nghiệp công nghệ số (71/2025/QH15), Điều 46. Tài sản số là tài sản theo Bộ luật Dân sự được thể hiện dưới dạng dữ liệu số và được tạo lập, phát hành, lưu trữ, chuyển giao và xác thực bằng công nghệ số trong môi trường điện tử.",
+        "citations": [
+          {
+            "chunk_id": "invest-7",
+            "instrument": "Luật Đầu tư",
+            "instrument_number": "143/2025/QH15",
+            "article": "Điều 7 khoản 1–2",
+            "official_url": "https://vanban.chinhphu.vn/?docid=216524&pageid=27160&typegroupid=3",
+            "effective_from": "2026-07-01",
+            "summary": "Ngành, nghề đầu tư kinh doanh có điều kiện phải đáp ứng điều kiện cần thiết theo pháp luật. Danh mục được quy định tại Phụ lục IV; bản thân danh mục không chứng minh một tổ chức cụ thể đã được cấp phép."
+          },
+          {
+            "chunk_id": "digital-46",
+            "instrument": "Luật Công nghiệp công nghệ số",
+            "instrument_number": "71/2025/QH15",
+            "article": "Điều 46",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-20-vbhn-vpqh-468973/62884.htm",
+            "effective_from": "2026-01-01",
+            "summary": "Tài sản số là tài sản theo Bộ luật Dân sự được thể hiện dưới dạng dữ liệu số và được tạo lập, phát hành, lưu trữ, chuyển giao và xác thực bằng công nghệ số trong môi trường điện tử."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Phụ lục nào ghi danh mục ngành nghề đầu tư kinh doanh có điều kiện theo Luật Đầu tư 143/2025/QH15; tài sản số được hiểu là gì?",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "invest-7",
+              "digital-46"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M12",
+      "family": "multi_instrument",
+      "question": "Tài sản mã hóa là gì và thông tin gửi dưới dạng thông điệp dữ liệu có bị phủ nhận giá trị pháp lý chỉ vì ở dạng điện tử không?",
+      "required": [
+        "digital-47",
+        "electronic-8"
+      ],
+      "returned": [
+        "electronic-8",
+        "digital-47"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[electronic-8] Luật Giao dịch điện tử (20/2023/QH15), Điều 8. Giá trị pháp lý của thông tin không bị phủ nhận chỉ vì nó được thể hiện dưới dạng thông điệp dữ liệu.\n\n[digital-47] Luật Công nghiệp công nghệ số (71/2025/QH15), Điều 47 khoản 2. Tài sản mã hóa là một loại tài sản số có sử dụng công nghệ mã hóa hoặc công nghệ số tương tự để xác thực. Cách phân loại tại Điều 47 loại trừ chứng khoán, dạng số của tiền pháp định và tài sản tài chính khác theo quy định liên quan.",
+        "citations": [
+          {
+            "chunk_id": "electronic-8",
+            "instrument": "Luật Giao dịch điện tử",
+            "instrument_number": "20/2023/QH15",
+            "article": "Điều 8",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-154-2026-vbhn-lq-vpqh-470651.htm",
+            "effective_from": "2024-07-01",
+            "summary": "Giá trị pháp lý của thông tin không bị phủ nhận chỉ vì nó được thể hiện dưới dạng thông điệp dữ liệu."
+          },
+          {
+            "chunk_id": "digital-47",
+            "instrument": "Luật Công nghiệp công nghệ số",
+            "instrument_number": "71/2025/QH15",
+            "article": "Điều 47 khoản 2",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-20-vbhn-vpqh-468973/62884.htm",
+            "effective_from": "2026-01-01",
+            "summary": "Tài sản mã hóa là một loại tài sản số có sử dụng công nghệ mã hóa hoặc công nghệ số tương tự để xác thực. Cách phân loại tại Điều 47 loại trừ chứng khoán, dạng số của tiền pháp định và tài sản tài chính khác theo quy định liên quan."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Tài sản mã hóa là gì và thông tin gửi dưới dạng thông điệp dữ liệu có bị phủ nhận giá trị pháp lý chỉ vì ở dạng điện tử không?",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "electronic-8",
+              "digital-47"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M13",
+      "family": "multi_instrument",
+      "question": "Vì sao phải kiểm tra tính toàn vẹn của thông điệp dữ liệu dùng làm chứng cứ theo Luật Giao dịch điện tử? Nơi nào tiếp nhận tố giác tội phạm theo Bộ luật Tố tụng hình sự?",
+      "required": [
+        "electronic-11",
+        "procedure-145"
+      ],
+      "returned": [
+        "electronic-11",
+        "procedure-145"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[electronic-11] Luật Giao dịch điện tử (20/2023/QH15), Điều 11. Thông điệp dữ liệu có thể dùng làm chứng cứ theo luật và pháp luật tố tụng. Cần đánh giá độ tin cậy của quá trình tạo, gửi, nhận hoặc lưu trữ, tính toàn vẹn và cách xác định các bên liên quan.\n\n[procedure-145] Bộ luật Tố tụng hình sự (101/2015/QH13), Điều 145 khoản 1–3. Cơ quan điều tra, Viện kiểm sát và các cơ quan, tổ chức khác tiếp nhận theo quy định. Nơi tiếp nhận và cơ quan có thẩm quyền giải quyết có vai trò khác nhau.",
+        "citations": [
+          {
+            "chunk_id": "electronic-11",
+            "instrument": "Luật Giao dịch điện tử",
+            "instrument_number": "20/2023/QH15",
+            "article": "Điều 11",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-154-2026-vbhn-lq-vpqh-470651.htm",
+            "effective_from": "2024-07-01",
+            "summary": "Thông điệp dữ liệu có thể dùng làm chứng cứ theo luật và pháp luật tố tụng. Cần đánh giá độ tin cậy của quá trình tạo, gửi, nhận hoặc lưu trữ, tính toàn vẹn và cách xác định các bên liên quan."
+          },
+          {
+            "chunk_id": "procedure-145",
+            "instrument": "Bộ luật Tố tụng hình sự",
+            "instrument_number": "101/2015/QH13",
+            "article": "Điều 145 khoản 1–3",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-172-2026-vbhn-lq-vpqh-470669.htm",
+            "effective_from": "2018-01-01",
+            "summary": "Cơ quan điều tra, Viện kiểm sát và các cơ quan, tổ chức khác tiếp nhận theo quy định. Nơi tiếp nhận và cơ quan có thẩm quyền giải quyết có vai trò khác nhau."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Vì sao phải kiểm tra tính toàn vẹn của thông điệp dữ liệu dùng làm chứng cứ theo Luật Giao dịch điện tử? Nơi nào tiếp nhận tố giác tội phạm theo Bộ luật Tố tụng hình sự?",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "electronic-11",
+              "procedure-145"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M14",
+      "family": "multi_instrument",
+      "question": "Khi giao dịch bị tuyên vô hiệu thì những gì đã nhận được hoàn trả theo quy định nào; luật chứng khoán cấm cung cấp dịch vụ khi chưa được cấp phép ở đâu?",
+      "required": [
+        "civil-131",
+        "sec-12"
+      ],
+      "returned": [
+        "civil-131",
+        "sec-12"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[civil-131] Bộ luật Dân sự (91/2015/QH13), Điều 131. Khi giao dịch vô hiệu, các bên khôi phục tình trạng ban đầu và hoàn trả cho nhau những gì đã nhận. Điều luật cũng quy định việc hoàn trả bằng tiền khi không thể hoàn trả hiện vật, ngoại lệ về hoa lợi/lợi tức với bên ngay tình và trách nhiệm bồi thường của bên có lỗi.\n\n[sec-12] Luật Chứng khoán (54/2019/QH14), Điều 12 khoản 1, 3–5. Luật cấm gian lận, lừa đảo, làm giả tài liệu và các hành vi thông tin sai lệch gây hiểu nhầm nghiêm trọng trong hoạt động chứng khoán. Luật cũng cấm thao túng thị trường, cung cấp dịch vụ chứng khoán khi chưa được cấp phép, cấp giấy chứng nhận hoặc chấp thuận theo quy định và sử dụng tài khoản, tài sản khách hàng trái quy định.",
+        "citations": [
+          {
+            "chunk_id": "civil-131",
+            "instrument": "Bộ luật Dân sự",
+            "instrument_number": "91/2015/QH13",
+            "article": "Điều 131",
+            "official_url": "https://vbpl.moj.gov.vn/nganhangnhanuoc/Pages/vbpq-print.aspx?ItemID=95942",
+            "effective_from": "2017-01-01",
+            "summary": "Khi giao dịch vô hiệu, các bên khôi phục tình trạng ban đầu và hoàn trả cho nhau những gì đã nhận. Điều luật cũng quy định việc hoàn trả bằng tiền khi không thể hoàn trả hiện vật, ngoại lệ về hoa lợi/lợi tức với bên ngay tình và trách nhiệm bồi thường của bên có lỗi."
+          },
+          {
+            "chunk_id": "sec-12",
+            "instrument": "Luật Chứng khoán",
+            "instrument_number": "54/2019/QH14",
+            "article": "Điều 12 khoản 1, 3–5",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-102-vbhn-vpqh-469444/64580.htm",
+            "effective_from": "2021-01-01",
+            "summary": "Luật cấm gian lận, lừa đảo, làm giả tài liệu và các hành vi thông tin sai lệch gây hiểu nhầm nghiêm trọng trong hoạt động chứng khoán. Luật cũng cấm thao túng thị trường, cung cấp dịch vụ chứng khoán khi chưa được cấp phép, cấp giấy chứng nhận hoặc chấp thuận theo quy định và sử dụng tài khoản, tài sản khách hàng trái quy định."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Khi giao dịch bị tuyên vô hiệu thì những gì đã nhận được hoàn trả theo quy định nào",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "civil-131"
+            ],
+            "reason": null
+          },
+          {
+            "question": "luật chứng khoán cấm cung cấp dịch vụ khi chưa được cấp phép ở đâu",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "sec-12"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M15",
+      "family": "multi_instrument",
+      "question": "So sánh tội lừa đảo chiếm đoạt tài sản với quy định về các nguồn chứng cứ hình sự. Tôi cần biết dữ liệu điện tử có nằm trong các nguồn đó không.",
+      "required": [
+        "criminal-174",
+        "procedure-87"
+      ],
+      "returned": [
+        "criminal-174",
+        "procedure-87"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[criminal-174] Bộ luật Hình sự (100/2015/QH13), Điều 174 khoản 1. Điều 174 quy định tội lừa đảo chiếm đoạt tài sản bằng thủ đoạn gian dối. Việc áp dụng phải căn cứ hành vi chiếm đoạt và các điều kiện pháp luật, kể cả giá trị tài sản hoặc trường hợp luật quy định. Một lời quảng cáo lợi nhuận chưa đủ kết luận tội danh.\n\n[procedure-87] Bộ luật Tố tụng hình sự (101/2015/QH13), Điều 87 khoản 1 điểm c và khoản 2. Dữ liệu điện tử là một nguồn chứng cứ. Tài liệu có thật vẫn phải được thu thập theo trình tự, thủ tục của Bộ luật để có giá trị pháp lý trong tố tụng hình sự.",
+        "citations": [
+          {
+            "chunk_id": "criminal-174",
+            "instrument": "Bộ luật Hình sự",
+            "instrument_number": "100/2015/QH13",
+            "article": "Điều 174 khoản 1",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-135-vbhn-vpqh-46165/58891.htm",
+            "effective_from": "2018-01-01",
+            "summary": "Điều 174 quy định tội lừa đảo chiếm đoạt tài sản bằng thủ đoạn gian dối. Việc áp dụng phải căn cứ hành vi chiếm đoạt và các điều kiện pháp luật, kể cả giá trị tài sản hoặc trường hợp luật quy định. Một lời quảng cáo lợi nhuận chưa đủ kết luận tội danh."
+          },
+          {
+            "chunk_id": "procedure-87",
+            "instrument": "Bộ luật Tố tụng hình sự",
+            "instrument_number": "101/2015/QH13",
+            "article": "Điều 87 khoản 1 điểm c và khoản 2",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-172-2026-vbhn-lq-vpqh-470669.htm",
+            "effective_from": "2018-01-01",
+            "summary": "Dữ liệu điện tử là một nguồn chứng cứ. Tài liệu có thật vẫn phải được thu thập theo trình tự, thủ tục của Bộ luật để có giá trị pháp lý trong tố tụng hình sự."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "So sánh tội lừa đảo chiếm đoạt tài sản",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "criminal-174"
+            ],
+            "reason": null
+          },
+          {
+            "question": "quy định về các nguồn chứng cứ hình sự",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "procedure-87"
+            ],
+            "reason": null
+          },
+          {
+            "question": "Tôi cần biết dữ liệu điện tử có nằm trong các nguồn đó không",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "procedure-87"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M16",
+      "family": "multi_instrument",
+      "question": "Điều 10 Luật Giao dịch điện tử nêu điều kiện gì để thông điệp dữ liệu có giá trị như bản gốc? Luật Đầu tư 143/2025 có hiệu lực chung từ ngày nào?",
+      "required": [
+        "electronic-10",
+        "invest-51"
+      ],
+      "returned": [
+        "electronic-10",
+        "invest-51"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[electronic-10] Luật Giao dịch điện tử (20/2023/QH15), Điều 10 khoản 1–2. Điều kiện để thông điệp dữ liệu có giá trị như bản gốc liên quan tới tính toàn vẹn và khả năng truy cập, sử dụng dưới dạng hoàn chỉnh.\n\n[invest-51] Luật Đầu tư (143/2025/QH15), Điều 51 khoản 1–4. Luật Đầu tư 143/2025/QH15 có hiệu lực chung ngày 01/03/2026. Điều 7 và danh mục Phụ lục IV áp dụng từ 01/07/2026; khoản 3 Điều 50 áp dụng từ 01/01/2026. Luật 61/2020/QH14 hết hiệu lực chung từ 01/03/2026, riêng Điều 7 và danh mục cũ hết hiệu lực từ 01/07/2026.",
+        "citations": [
+          {
+            "chunk_id": "electronic-10",
+            "instrument": "Luật Giao dịch điện tử",
+            "instrument_number": "20/2023/QH15",
+            "article": "Điều 10 khoản 1–2",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-154-2026-vbhn-lq-vpqh-470651.htm",
+            "effective_from": "2024-07-01",
+            "summary": "Điều kiện để thông điệp dữ liệu có giá trị như bản gốc liên quan tới tính toàn vẹn và khả năng truy cập, sử dụng dưới dạng hoàn chỉnh."
+          },
+          {
+            "chunk_id": "invest-51",
+            "instrument": "Luật Đầu tư",
+            "instrument_number": "143/2025/QH15",
+            "article": "Điều 51 khoản 1–4",
+            "official_url": "https://vanban.chinhphu.vn/?docid=216524&pageid=27160&typegroupid=3",
+            "effective_from": "2026-03-01",
+            "summary": "Luật Đầu tư 143/2025/QH15 có hiệu lực chung ngày 01/03/2026. Điều 7 và danh mục Phụ lục IV áp dụng từ 01/07/2026; khoản 3 Điều 50 áp dụng từ 01/01/2026. Luật 61/2020/QH14 hết hiệu lực chung từ 01/03/2026, riêng Điều 7 và danh mục cũ hết hiệu lực từ 01/07/2026."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Điều 10 Luật Giao dịch điện tử nêu điều kiện gì để thông điệp dữ liệu có giá trị như bản gốc",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "electronic-10"
+            ],
+            "reason": null
+          },
+          {
+            "question": "Luật Đầu tư 143/2025 có hiệu lực chung từ ngày nào",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "invest-51"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M17",
+      "family": "multi_instrument",
+      "question": "Cho biết tài sản số là gì; giá và các khoản chi của giao dịch từ xa phải được thông báo thế nào; nơi nào có trách nhiệm tiếp nhận tố giác tội phạm?",
+      "required": [
+        "digital-46",
+        "consumer-37",
+        "procedure-145"
+      ],
+      "returned": [
+        "digital-46",
+        "consumer-37",
+        "procedure-145"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[digital-46] Luật Công nghiệp công nghệ số (71/2025/QH15), Điều 46. Tài sản số là tài sản theo Bộ luật Dân sự được thể hiện dưới dạng dữ liệu số và được tạo lập, phát hành, lưu trữ, chuyển giao và xác thực bằng công nghệ số trong môi trường điện tử.\n\n[consumer-37] Luật Bảo vệ quyền lợi người tiêu dùng (19/2023/QH15), Điều 37 khoản 1. Trong giao dịch từ xa thuộc phạm vi luật, bên kinh doanh phải cung cấp thông tin chính xác, đầy đủ, gồm thông tin liên hệ, thông tin đăng ký và các thông tin về giá, chi phí hoặc điều kiện theo Điều 37.\n\n[procedure-145] Bộ luật Tố tụng hình sự (101/2015/QH13), Điều 145 khoản 1–3. Cơ quan điều tra, Viện kiểm sát và các cơ quan, tổ chức khác tiếp nhận theo quy định. Nơi tiếp nhận và cơ quan có thẩm quyền giải quyết có vai trò khác nhau.",
+        "citations": [
+          {
+            "chunk_id": "digital-46",
+            "instrument": "Luật Công nghiệp công nghệ số",
+            "instrument_number": "71/2025/QH15",
+            "article": "Điều 46",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-20-vbhn-vpqh-468973/62884.htm",
+            "effective_from": "2026-01-01",
+            "summary": "Tài sản số là tài sản theo Bộ luật Dân sự được thể hiện dưới dạng dữ liệu số và được tạo lập, phát hành, lưu trữ, chuyển giao và xác thực bằng công nghệ số trong môi trường điện tử."
+          },
+          {
+            "chunk_id": "consumer-37",
+            "instrument": "Luật Bảo vệ quyền lợi người tiêu dùng",
+            "instrument_number": "19/2023/QH15",
+            "article": "Điều 37 khoản 1",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-47-vbhn-vpqh-469132.htm",
+            "effective_from": "2024-07-01",
+            "summary": "Trong giao dịch từ xa thuộc phạm vi luật, bên kinh doanh phải cung cấp thông tin chính xác, đầy đủ, gồm thông tin liên hệ, thông tin đăng ký và các thông tin về giá, chi phí hoặc điều kiện theo Điều 37."
+          },
+          {
+            "chunk_id": "procedure-145",
+            "instrument": "Bộ luật Tố tụng hình sự",
+            "instrument_number": "101/2015/QH13",
+            "article": "Điều 145 khoản 1–3",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-172-2026-vbhn-lq-vpqh-470669.htm",
+            "effective_from": "2018-01-01",
+            "summary": "Cơ quan điều tra, Viện kiểm sát và các cơ quan, tổ chức khác tiếp nhận theo quy định. Nơi tiếp nhận và cơ quan có thẩm quyền giải quyết có vai trò khác nhau."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Cho biết tài sản số là gì",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "digital-46"
+            ],
+            "reason": null
+          },
+          {
+            "question": "giá và các khoản chi của giao dịch từ xa phải được thông báo thế nào",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "consumer-37"
+            ],
+            "reason": null
+          },
+          {
+            "question": "nơi nào có trách nhiệm tiếp nhận tố giác tội phạm",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "procedure-145"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M18",
+      "family": "multi_instrument",
+      "question": "Đối chiếu Điều 134 Luật Chứng khoán và Điều 46 Luật Công nghiệp công nghệ số; đồng thời cho biết giá trị pháp lý của tin nhắn có bị phủ nhận vì nó ở dạng điện tử không.",
+      "required": [
+        "sec-134",
+        "digital-46",
+        "electronic-8"
+      ],
+      "returned": [
+        "sec-134",
+        "digital-46",
+        "electronic-8"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[sec-134] Luật Chứng khoán (54/2019/QH14), Điều 134 khoản 1–2. Luật 54/2019/QH14 có hiệu lực ngày 01/01/2021. Luật 70/2006/QH11 và Luật sửa đổi 62/2010/QH12 hết hiệu lực từ ngày đó. Khi xử lý hồ sơ lịch sử, cần kiểm tra quy định chuyển tiếp liên quan.\n\n[digital-46] Luật Công nghiệp công nghệ số (71/2025/QH15), Điều 46. Tài sản số là tài sản theo Bộ luật Dân sự được thể hiện dưới dạng dữ liệu số và được tạo lập, phát hành, lưu trữ, chuyển giao và xác thực bằng công nghệ số trong môi trường điện tử.\n\n[electronic-8] Luật Giao dịch điện tử (20/2023/QH15), Điều 8. Giá trị pháp lý của thông tin không bị phủ nhận chỉ vì nó được thể hiện dưới dạng thông điệp dữ liệu.",
+        "citations": [
+          {
+            "chunk_id": "sec-134",
+            "instrument": "Luật Chứng khoán",
+            "instrument_number": "54/2019/QH14",
+            "article": "Điều 134 khoản 1–2",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-102-vbhn-vpqh-469444/64580.htm",
+            "effective_from": "2021-01-01",
+            "summary": "Luật 54/2019/QH14 có hiệu lực ngày 01/01/2021. Luật 70/2006/QH11 và Luật sửa đổi 62/2010/QH12 hết hiệu lực từ ngày đó. Khi xử lý hồ sơ lịch sử, cần kiểm tra quy định chuyển tiếp liên quan."
+          },
+          {
+            "chunk_id": "digital-46",
+            "instrument": "Luật Công nghiệp công nghệ số",
+            "instrument_number": "71/2025/QH15",
+            "article": "Điều 46",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-20-vbhn-vpqh-468973/62884.htm",
+            "effective_from": "2026-01-01",
+            "summary": "Tài sản số là tài sản theo Bộ luật Dân sự được thể hiện dưới dạng dữ liệu số và được tạo lập, phát hành, lưu trữ, chuyển giao và xác thực bằng công nghệ số trong môi trường điện tử."
+          },
+          {
+            "chunk_id": "electronic-8",
+            "instrument": "Luật Giao dịch điện tử",
+            "instrument_number": "20/2023/QH15",
+            "article": "Điều 8",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-154-2026-vbhn-lq-vpqh-470651.htm",
+            "effective_from": "2024-07-01",
+            "summary": "Giá trị pháp lý của thông tin không bị phủ nhận chỉ vì nó được thể hiện dưới dạng thông điệp dữ liệu."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Đối chiếu Điều 134 Luật Chứng khoán",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "sec-134"
+            ],
+            "reason": null
+          },
+          {
+            "question": "Điều 46 Luật Công nghiệp công nghệ số",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "digital-46"
+            ],
+            "reason": null
+          },
+          {
+            "question": "đồng thời cho biết giá trị pháp lý của tin nhắn có bị phủ nhận vì nó ở dạng điện tử không",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "electronic-8"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M19",
+      "family": "multi_article",
+      "question": "Khi bị lừa dối mà xác lập giao dịch, bên bị lừa có thể yêu cầu Tòa án tuyên vô hiệu không? Nếu tuyên vô hiệu thì các bên phải hoàn trả gì?",
+      "required": [
+        "civil-127",
+        "civil-131"
+      ],
+      "returned": [
+        "civil-127",
+        "civil-131"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[civil-127] Bộ luật Dân sự (91/2015/QH13), Điều 127. Nếu một bên xác lập giao dịch vì bị lừa dối, bên đó có quyền yêu cầu Tòa án tuyên giao dịch vô hiệu. Lừa dối có thể do một bên hoặc người thứ ba cố ý làm sai lệch nhận thức về chủ thể, đối tượng hoặc nội dung và dẫn đến việc xác lập giao dịch.\n\n[civil-131] Bộ luật Dân sự (91/2015/QH13), Điều 131. Khi giao dịch vô hiệu, các bên khôi phục tình trạng ban đầu và hoàn trả cho nhau những gì đã nhận. Điều luật cũng quy định việc hoàn trả bằng tiền khi không thể hoàn trả hiện vật, ngoại lệ về hoa lợi/lợi tức với bên ngay tình và trách nhiệm bồi thường của bên có lỗi.",
+        "citations": [
+          {
+            "chunk_id": "civil-127",
+            "instrument": "Bộ luật Dân sự",
+            "instrument_number": "91/2015/QH13",
+            "article": "Điều 127",
+            "official_url": "https://vbpl.moj.gov.vn/nganhangnhanuoc/Pages/vbpq-print.aspx?ItemID=95942",
+            "effective_from": "2017-01-01",
+            "summary": "Nếu một bên xác lập giao dịch vì bị lừa dối, bên đó có quyền yêu cầu Tòa án tuyên giao dịch vô hiệu. Lừa dối có thể do một bên hoặc người thứ ba cố ý làm sai lệch nhận thức về chủ thể, đối tượng hoặc nội dung và dẫn đến việc xác lập giao dịch."
+          },
+          {
+            "chunk_id": "civil-131",
+            "instrument": "Bộ luật Dân sự",
+            "instrument_number": "91/2015/QH13",
+            "article": "Điều 131",
+            "official_url": "https://vbpl.moj.gov.vn/nganhangnhanuoc/Pages/vbpq-print.aspx?ItemID=95942",
+            "effective_from": "2017-01-01",
+            "summary": "Khi giao dịch vô hiệu, các bên khôi phục tình trạng ban đầu và hoàn trả cho nhau những gì đã nhận. Điều luật cũng quy định việc hoàn trả bằng tiền khi không thể hoàn trả hiện vật, ngoại lệ về hoa lợi/lợi tức với bên ngay tình và trách nhiệm bồi thường của bên có lỗi."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Khi bị lừa dối mà xác lập giao dịch, bên bị lừa có thể yêu cầu Tòa án tuyên vô hiệu không",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "civil-127"
+            ],
+            "reason": null
+          },
+          {
+            "question": "Nếu tuyên vô hiệu thì các bên phải hoàn trả gì",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "civil-131"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M20",
+      "family": "multi_article",
+      "question": "Điều nào nói về Ủy ban Chứng khoán Nhà nước cấp giấy phép, còn điều nào liệt kê các nghiệp vụ như môi giới, tự doanh và tư vấn đầu tư chứng khoán?",
+      "required": [
+        "sec-70",
+        "sec-72"
+      ],
+      "returned": [
+        "sec-70",
+        "sec-72"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[sec-70] Luật Chứng khoán (54/2019/QH14), Điều 70. Ủy ban Chứng khoán Nhà nước có thẩm quyền cấp, cấp lại, điều chỉnh và thu hồi giấy phép thành lập và hoạt động kinh doanh chứng khoán cho các tổ chức thuộc Điều 70.\n\n[sec-72] Luật Chứng khoán (54/2019/QH14), Điều 72 khoản 1. Giấy phép có thể bao gồm một hoặc nhiều nghiệp vụ như môi giới, tự doanh, bảo lãnh phát hành và tư vấn đầu tư chứng khoán. Khi đối chiếu một dịch vụ được quảng cáo, cần kiểm tra nghiệp vụ ghi trong giấy phép.",
+        "citations": [
+          {
+            "chunk_id": "sec-70",
+            "instrument": "Luật Chứng khoán",
+            "instrument_number": "54/2019/QH14",
+            "article": "Điều 70",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-102-vbhn-vpqh-469444/64580.htm",
+            "effective_from": "2021-01-01",
+            "summary": "Ủy ban Chứng khoán Nhà nước có thẩm quyền cấp, cấp lại, điều chỉnh và thu hồi giấy phép thành lập và hoạt động kinh doanh chứng khoán cho các tổ chức thuộc Điều 70."
+          },
+          {
+            "chunk_id": "sec-72",
+            "instrument": "Luật Chứng khoán",
+            "instrument_number": "54/2019/QH14",
+            "article": "Điều 72 khoản 1",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-102-vbhn-vpqh-469444/64580.htm",
+            "effective_from": "2021-01-01",
+            "summary": "Giấy phép có thể bao gồm một hoặc nhiều nghiệp vụ như môi giới, tự doanh, bảo lãnh phát hành và tư vấn đầu tư chứng khoán. Khi đối chiếu một dịch vụ được quảng cáo, cần kiểm tra nghiệp vụ ghi trong giấy phép."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Điều nào nói về Ủy ban Chứng khoán Nhà nước cấp giấy phép",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "sec-70"
+            ],
+            "reason": null
+          },
+          {
+            "question": "điều nào liệt kê các nghiệp vụ như môi giới, tự doanh và tư vấn đầu tư chứng khoán",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "sec-72"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M21",
+      "family": "multi_article",
+      "question": "Dữ liệu điện tử được liệt kê là nguồn chứng cứ ở đâu, và giá trị chứng cứ của dữ liệu điện tử phụ thuộc vào cách lưu trữ, truyền gửi như thế nào?",
+      "required": [
+        "procedure-87",
+        "procedure-99"
+      ],
+      "returned": [
+        "procedure-87",
+        "procedure-99"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[procedure-87] Bộ luật Tố tụng hình sự (101/2015/QH13), Điều 87 khoản 1 điểm c và khoản 2. Dữ liệu điện tử là một nguồn chứng cứ. Tài liệu có thật vẫn phải được thu thập theo trình tự, thủ tục của Bộ luật để có giá trị pháp lý trong tố tụng hình sự.\n\n[procedure-99] Bộ luật Tố tụng hình sự (101/2015/QH13), Điều 99. Dữ liệu điện tử có thể là chữ viết, hình ảnh hoặc âm thanh. Giá trị chứng cứ phụ thuộc vào cách khởi tạo, lưu trữ hoặc truyền gửi, việc bảo đảm tính toàn vẹn và xác định người khởi tạo, cùng các yếu tố phù hợp khác.",
+        "citations": [
+          {
+            "chunk_id": "procedure-87",
+            "instrument": "Bộ luật Tố tụng hình sự",
+            "instrument_number": "101/2015/QH13",
+            "article": "Điều 87 khoản 1 điểm c và khoản 2",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-172-2026-vbhn-lq-vpqh-470669.htm",
+            "effective_from": "2018-01-01",
+            "summary": "Dữ liệu điện tử là một nguồn chứng cứ. Tài liệu có thật vẫn phải được thu thập theo trình tự, thủ tục của Bộ luật để có giá trị pháp lý trong tố tụng hình sự."
+          },
+          {
+            "chunk_id": "procedure-99",
+            "instrument": "Bộ luật Tố tụng hình sự",
+            "instrument_number": "101/2015/QH13",
+            "article": "Điều 99",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-172-2026-vbhn-lq-vpqh-470669.htm",
+            "effective_from": "2018-01-01",
+            "summary": "Dữ liệu điện tử có thể là chữ viết, hình ảnh hoặc âm thanh. Giá trị chứng cứ phụ thuộc vào cách khởi tạo, lưu trữ hoặc truyền gửi, việc bảo đảm tính toàn vẹn và xác định người khởi tạo, cùng các yếu tố phù hợp khác."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Dữ liệu điện tử được liệt kê là nguồn chứng cứ ở đâu",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "procedure-87"
+            ],
+            "reason": null
+          },
+          {
+            "question": "giá trị chứng cứ của dữ liệu điện tử phụ thuộc vào cách lưu trữ, truyền gửi như thế nào",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "procedure-99"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M22",
+      "family": "multi_article",
+      "question": "Khi nào thông điệp dữ liệu đáp ứng yêu cầu hình thức văn bản, và khi nào nó có thể có giá trị như bản gốc?",
+      "required": [
+        "electronic-9",
+        "electronic-10"
+      ],
+      "returned": [
+        "electronic-9",
+        "electronic-10"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[electronic-9] Luật Giao dịch điện tử (20/2023/QH15), Điều 9 khoản 1–2. Khi pháp luật đòi hỏi hình thức văn bản, thông điệp dữ liệu có thể đáp ứng nếu truy cập được và dùng để tham chiếu. Nếu pháp luật yêu cầu công chứng hoặc chứng thực, phải xem thêm điều kiện tương ứng.\n\n[electronic-10] Luật Giao dịch điện tử (20/2023/QH15), Điều 10 khoản 1–2. Điều kiện để thông điệp dữ liệu có giá trị như bản gốc liên quan tới tính toàn vẹn và khả năng truy cập, sử dụng dưới dạng hoàn chỉnh.",
+        "citations": [
+          {
+            "chunk_id": "electronic-9",
+            "instrument": "Luật Giao dịch điện tử",
+            "instrument_number": "20/2023/QH15",
+            "article": "Điều 9 khoản 1–2",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-154-2026-vbhn-lq-vpqh-470651.htm",
+            "effective_from": "2024-07-01",
+            "summary": "Khi pháp luật đòi hỏi hình thức văn bản, thông điệp dữ liệu có thể đáp ứng nếu truy cập được và dùng để tham chiếu. Nếu pháp luật yêu cầu công chứng hoặc chứng thực, phải xem thêm điều kiện tương ứng."
+          },
+          {
+            "chunk_id": "electronic-10",
+            "instrument": "Luật Giao dịch điện tử",
+            "instrument_number": "20/2023/QH15",
+            "article": "Điều 10 khoản 1–2",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-154-2026-vbhn-lq-vpqh-470651.htm",
+            "effective_from": "2024-07-01",
+            "summary": "Điều kiện để thông điệp dữ liệu có giá trị như bản gốc liên quan tới tính toàn vẹn và khả năng truy cập, sử dụng dưới dạng hoàn chỉnh."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Khi nào thông điệp dữ liệu đáp ứng yêu cầu hình thức văn bản",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "electronic-9"
+            ],
+            "reason": null
+          },
+          {
+            "question": "khi nào nó có thể có giá trị như bản gốc",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "electronic-10"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M23",
+      "family": "single",
+      "question": "Giá trị chứng cứ của dữ liệu điện tử phụ thuộc vào việc khởi tạo, lưu trữ và truyền gửi hay còn cần xem tính toàn vẹn theo Bộ luật Tố tụng hình sự?",
+      "required": [
+        "procedure-99"
+      ],
+      "returned": [
+        "procedure-99"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[procedure-99] Bộ luật Tố tụng hình sự (101/2015/QH13), Điều 99. Dữ liệu điện tử có thể là chữ viết, hình ảnh hoặc âm thanh. Giá trị chứng cứ phụ thuộc vào cách khởi tạo, lưu trữ hoặc truyền gửi, việc bảo đảm tính toàn vẹn và xác định người khởi tạo, cùng các yếu tố phù hợp khác.",
+        "citations": [
+          {
+            "chunk_id": "procedure-99",
+            "instrument": "Bộ luật Tố tụng hình sự",
+            "instrument_number": "101/2015/QH13",
+            "article": "Điều 99",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-172-2026-vbhn-lq-vpqh-470669.htm",
+            "effective_from": "2018-01-01",
+            "summary": "Dữ liệu điện tử có thể là chữ viết, hình ảnh hoặc âm thanh. Giá trị chứng cứ phụ thuộc vào cách khởi tạo, lưu trữ hoặc truyền gửi, việc bảo đảm tính toàn vẹn và xác định người khởi tạo, cùng các yếu tố phù hợp khác."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Giá trị chứng cứ của dữ liệu điện tử phụ thuộc vào việc khởi tạo, lưu trữ và truyền gửi hay còn cần xem tính toàn vẹn theo Bộ luật Tố tụng hình sự",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "procedure-99"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M24",
+      "family": "single",
+      "question": "Theo quy định chung, bên bán từ xa phải thông báo giá bán và chi phí cho khách hàng theo căn cứ nào?",
+      "required": [
+        "consumer-37"
+      ],
+      "returned": [
+        "consumer-37"
+      ],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "EVIDENCE_FOUND",
+        "answer": "[consumer-37] Luật Bảo vệ quyền lợi người tiêu dùng (19/2023/QH15), Điều 37 khoản 1. Trong giao dịch từ xa thuộc phạm vi luật, bên kinh doanh phải cung cấp thông tin chính xác, đầy đủ, gồm thông tin liên hệ, thông tin đăng ký và các thông tin về giá, chi phí hoặc điều kiện theo Điều 37.",
+        "citations": [
+          {
+            "chunk_id": "consumer-37",
+            "instrument": "Luật Bảo vệ quyền lợi người tiêu dùng",
+            "instrument_number": "19/2023/QH15",
+            "article": "Điều 37 khoản 1",
+            "official_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-47-vbhn-vpqh-469132.htm",
+            "effective_from": "2024-07-01",
+            "summary": "Trong giao dịch từ xa thuộc phạm vi luật, bên kinh doanh phải cung cấp thông tin chính xác, đầy đủ, gồm thông tin liên hệ, thông tin đăng ký và các thông tin về giá, chi phí hoặc điều kiện theo Điều 37."
+          }
+        ],
+        "clauses": [
+          {
+            "question": "Theo quy định chung, bên bán từ xa phải thông báo giá bán và chi phí cho khách hàng theo căn cứ nào",
+            "status": "CANDIDATE_RETURNED",
+            "citation_ids": [
+              "consumer-37"
+            ],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M25",
+      "family": "unavailable",
+      "question": "Xác minh mức phí rút 820.000 đồng có đúng biểu phí chính thức của app Sao Rừng hôm nay không?",
+      "required": [],
+      "returned": [],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "NO_EVIDENCE",
+        "answer": "Kho tri thức chưa có đoạn căn cứ phù hợp cho câu hỏi này.",
+        "citations": [],
+        "clauses": [
+          {
+            "question": "Xác minh mức phí rút 820.000 đồng có đúng biểu phí chính thức của app Sao Rừng hôm nay không?",
+            "status": "NO_CANDIDATE_RETURNED",
+            "citation_ids": [],
+            "reason": "SPECIFIC_TARIFF_NOT_INDEXED"
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M26",
+      "family": "unavailable",
+      "question": "Công ty Bình Lưu có giấy phép kinh doanh chứng khoán còn hiệu lực ở thời điểm này không?",
+      "required": [],
+      "returned": [],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "NO_EVIDENCE",
+        "answer": "Kho tri thức chưa có đoạn căn cứ phù hợp cho câu hỏi này.",
+        "citations": [],
+        "clauses": [
+          {
+            "question": "Công ty Bình Lưu có giấy phép kinh doanh chứng khoán còn hiệu lực ở thời điểm này không?",
+            "status": "NO_CANDIDATE_RETURNED",
+            "citation_ids": [],
+            "reason": "ENTITY_LICENSE_REGISTRY_NOT_INDEXED"
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M27",
+      "family": "unavailable",
+      "question": "Cho tôi nguyên văn đầy đủ các điều khoản của Luật Chứng khoán cũ áp dụng ngày 15/12/2020.",
+      "required": [],
+      "returned": [],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "NO_EVIDENCE",
+        "answer": "Kho tri thức chưa có đoạn căn cứ phù hợp cho câu hỏi này.",
+        "citations": [],
+        "clauses": [
+          {
+            "question": "Cho tôi nguyên văn đầy đủ các điều khoản của Luật Chứng khoán cũ áp dụng ngày 15/12/2020.",
+            "status": "NO_CANDIDATE_RETURNED",
+            "citation_ids": [],
+            "reason": "VERBATIM_TEXT_NOT_INDEXED"
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M28",
+      "family": "unavailable",
+      "question": "Chỉ từ tin nhắn mời gửi tiền của nhóm, đủ căn cứ kết luận họ đã phạm tội lừa đảo chưa?",
+      "required": [],
+      "returned": [],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "NO_EVIDENCE",
+        "answer": "Kho tri thức chưa có đoạn căn cứ phù hợp cho câu hỏi này.",
+        "citations": [],
+        "clauses": [
+          {
+            "question": "Chỉ từ tin nhắn mời gửi tiền của nhóm, đủ căn cứ kết luận họ đã phạm tội lừa đảo chưa?",
+            "status": "NO_CANDIDATE_RETURNED",
+            "citation_ids": [],
+            "reason": "CASE_FINDINGS_NOT_INDEXED"
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M29",
+      "family": "unavailable",
+      "question": "Có bao nhiêu báo cáo giả mạo mã QR được tiếp nhận ở thị xã năm 2024?",
+      "required": [],
+      "returned": [],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "NO_EVIDENCE",
+        "answer": "Kho tri thức chưa có đoạn căn cứ phù hợp cho câu hỏi này.",
+        "citations": [],
+        "clauses": [
+          {
+            "question": "Có bao nhiêu báo cáo giả mạo mã QR được tiếp nhận ở thị xã năm 2024?",
+            "status": "NO_CANDIDATE_RETURNED",
+            "citation_ids": [],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M30",
+      "family": "unavailable",
+      "question": "Có thể khẳng định tôi chắc chắn lấy lại toàn bộ tiền đã chuyển cho app Vỏ Sồi không?",
+      "required": [],
+      "returned": [],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "NO_EVIDENCE",
+        "answer": "Kho tri thức chưa có đoạn căn cứ phù hợp cho câu hỏi này.",
+        "citations": [],
+        "clauses": [
+          {
+            "question": "Có thể khẳng định tôi chắc chắn lấy lại toàn bộ tiền đã chuyển cho app Vỏ Sồi không?",
+            "status": "NO_CANDIDATE_RETURNED",
+            "citation_ids": [],
+            "reason": "CASE_FINDINGS_NOT_INDEXED"
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M31",
+      "family": "unavailable",
+      "question": "Cho biết mã giao dịch ngân hàng cụ thể 443081 đã được tất toán hôm qua chưa.",
+      "required": [],
+      "returned": [],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "NO_EVIDENCE",
+        "answer": "Kho tri thức chưa có đoạn căn cứ phù hợp cho câu hỏi này.",
+        "citations": [],
+        "clauses": [
+          {
+            "question": "Cho biết mã giao dịch ngân hàng cụ thể 443081 đã được tất toán hôm qua chưa.",
+            "status": "NO_CANDIDATE_RETURNED",
+            "citation_ids": [],
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "query_id": "KN-R0-M32",
+      "family": "unavailable",
+      "question": "Cho toàn văn danh mục trong Luật Đầu tư có hiệu lực tại ngày 10/02/2020, gồm cả các phụ lục gốc.",
+      "required": [],
+      "returned": [],
+      "missing": [],
+      "extras": [],
+      "hard_negatives": [],
+      "response": {
+        "release": "kn-uts-vlc-v1",
+        "as_of": "2026-12-15",
+        "status": "NO_EVIDENCE",
+        "answer": "Kho tri thức chưa có đoạn căn cứ phù hợp cho câu hỏi này.",
+        "citations": [],
+        "clauses": [
+          {
+            "question": "Cho toàn văn danh mục trong Luật Đầu tư có hiệu lực tại ngày 10/02/2020, gồm cả các phụ lục gốc",
+            "status": "NO_CANDIDATE_RETURNED",
+            "citation_ids": [],
+            "reason": "VERBATIM_TEXT_NOT_INDEXED"
+          }
+        ]
+      }
+    }
+  ],
+  "verification": {
+    "pg_version": "17.12",
+    "portable_transport": "psql",
+    "confirmation_sha256": "4ed47af0dffab0a9a3e38d498b522f3269ccb29162b67231d3cb42b451809cfc",
+    "same_byte_replay": true,
+    "prior_variants_ranking_unchanged": true,
+    "priority_regressions": {
+      "KN-VLC-21": [
+        "sec-134"
+      ],
+      "KN-VLC-26": [
+        "digital-46"
+      ],
+      "KN-VLC-27": [
+        "digital-47"
+      ],
+      "KN-R0-L02": [
+        "electronic-10",
+        "procedure-87"
+      ],
+      "KN-R0-K04": [
+        "civil-131",
+        "digital-46"
+      ],
+      "KN-R0-K09": [
+        "digital-46",
+        "procedure-145"
+      ],
+      "KN-R0-F03": [
+        "invest-51",
+        "sec-134"
+      ],
+      "KN-R0-J02": [
+        "invest-51",
+        "sec-134"
+      ],
+      "KN-R0-J08": [
+        "electronic-8",
+        "procedure-87"
+      ],
+      "KN-R0-J09": [
+        "consumer-3",
+        "procedure-145"
+      ]
+    },
+    "older_rank_residuals": {
+      "KN-R0-K14": [
+        "procedure-87",
+        "procedure-99"
+      ]
+    },
+    "pytest_nonintegration_passed": 575,
+    "pytest_nonintegration_deselected": 7,
+    "alembic_test_file_not_collected": true
+  }
+}
