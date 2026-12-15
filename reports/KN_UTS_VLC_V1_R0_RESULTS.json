@@ -1,0 +1,8784 @@
+{
+  "release": "kn-uts-vlc-v1",
+  "input_sha256": {
+    "chunks.jsonl": "3cf0ac1fe925a8b3e603180d37ce2674b7e0f4c278890404582e6bde2741f99c",
+    "qrels.jsonl": "d8f5868ed942a24cd64c1a10689ee5fd09fbc0ad492a7d47a2aec80b74756669",
+    "queries.jsonl": "1f1f0886248e23f6e3349c0282a46d5764e509b839b4f6200b648cfa7e4d84c1",
+    "selection_audit.jsonl": "96ca47df9f88676fdd14be4379328f6e428f23e96d9b5b1993d2c4a547f7f3ab",
+    "sources.jsonl": "c46e5f23124b3114f15290c712c64822abf9f2a3e281317d2175a1bfabeeda46"
+  },
+  "postgresql": "17.12",
+  "encoding": "UTF8",
+  "locale": {
+    "ctype": "English_United States.1258",
+    "collate": "English_United States.1258"
+  },
+  "configuration": {
+    "document": "simple FTS over title with instrument and article, plus editorial text",
+    "query": "OR of distinct PostgreSQL simple lexemes",
+    "ranker": "ts_rank_cd default weights and normalization",
+    "candidate_filter": "effective_from <= as_of",
+    "rank_depth": 20,
+    "output_depth": 3,
+    "tie_break": "chunk ID collation C",
+    "cutoff_objective": "mean of complete-answerable rate and correct-no-answer rate on val",
+    "cutoff_tie_break": "higher threshold"
+  },
+  "threshold": {
+    "threshold": 1.600000023841858,
+    "complete_answerable": 9,
+    "recognized_no_answer": 3,
+    "balanced_objective": 1.0
+  },
+  "validation_trials": [
+    {
+      "threshold": 0.0,
+      "complete_answerable": 9,
+      "recognized_no_answer": 0,
+      "balanced_objective": 0.5
+    },
+    {
+      "threshold": 0.30000001192092896,
+      "complete_answerable": 9,
+      "recognized_no_answer": 0,
+      "balanced_objective": 0.5
+    },
+    {
+      "threshold": 0.4000000059604645,
+      "complete_answerable": 9,
+      "recognized_no_answer": 0,
+      "balanced_objective": 0.5
+    },
+    {
+      "threshold": 0.6000000238418579,
+      "complete_answerable": 9,
+      "recognized_no_answer": 0,
+      "balanced_objective": 0.5
+    },
+    {
+      "threshold": 0.699999988079071,
+      "complete_answerable": 9,
+      "recognized_no_answer": 1,
+      "balanced_objective": 0.6666666666666666
+    },
+    {
+      "threshold": 0.800000011920929,
+      "complete_answerable": 9,
+      "recognized_no_answer": 2,
+      "balanced_objective": 0.8333333333333333
+    },
+    {
+      "threshold": 0.9000000357627869,
+      "complete_answerable": 9,
+      "recognized_no_answer": 2,
+      "balanced_objective": 0.8333333333333333
+    },
+    {
+      "threshold": 1,
+      "complete_answerable": 9,
+      "recognized_no_answer": 2,
+      "balanced_objective": 0.8333333333333333
+    },
+    {
+      "threshold": 1.100000023841858,
+      "complete_answerable": 9,
+      "recognized_no_answer": 2,
+      "balanced_objective": 0.8333333333333333
+    },
+    {
+      "threshold": 1.2000000476837158,
+      "complete_answerable": 9,
+      "recognized_no_answer": 2,
+      "balanced_objective": 0.8333333333333333
+    },
+    {
+      "threshold": 1.3000000715255737,
+      "complete_answerable": 9,
+      "recognized_no_answer": 2,
+      "balanced_objective": 0.8333333333333333
+    },
+    {
+      "threshold": 1.600000023841858,
+      "complete_answerable": 9,
+      "recognized_no_answer": 3,
+      "balanced_objective": 1.0
+    },
+    {
+      "threshold": 1.8000000715255737,
+      "complete_answerable": 8,
+      "recognized_no_answer": 3,
+      "balanced_objective": 0.9444444444444444
+    },
+    {
+      "threshold": 2,
+      "complete_answerable": 8,
+      "recognized_no_answer": 3,
+      "balanced_objective": 0.9444444444444444
+    },
+    {
+      "threshold": 2.200000047683716,
+      "complete_answerable": 7,
+      "recognized_no_answer": 3,
+      "balanced_objective": 0.8888888888888888
+    },
+    {
+      "threshold": 2.299999952316284,
+      "complete_answerable": 6,
+      "recognized_no_answer": 3,
+      "balanced_objective": 0.8333333333333333
+    },
+    {
+      "threshold": 2.4000000953674316,
+      "complete_answerable": 4,
+      "recognized_no_answer": 3,
+      "balanced_objective": 0.7222222222222222
+    },
+    {
+      "threshold": 2.5,
+      "complete_answerable": 2,
+      "recognized_no_answer": 3,
+      "balanced_objective": 0.6111111111111112
+    },
+    {
+      "threshold": 2.6000001430511475,
+      "complete_answerable": 2,
+      "recognized_no_answer": 3,
+      "balanced_objective": 0.6111111111111112
+    },
+    {
+      "threshold": 2.700000047683716,
+      "complete_answerable": 2,
+      "recognized_no_answer": 3,
+      "balanced_objective": 0.6111111111111112
+    },
+    {
+      "threshold": 2.799999952316284,
+      "complete_answerable": 1,
+      "recognized_no_answer": 3,
+      "balanced_objective": 0.5555555555555556
+    },
+    {
+      "threshold": 3,
+      "complete_answerable": 0,
+      "recognized_no_answer": 3,
+      "balanced_objective": 0.5
+    },
+    {
+      "threshold": 3.0000000000000004,
+      "complete_answerable": 0,
+      "recognized_no_answer": 3,
+      "balanced_objective": 0.5
+    }
+  ],
+  "metrics": {
+    "val": {
+      "n_queries": 12,
+      "n_answerable": 9,
+      "n_no_answer": 3,
+      "any_required_raw_at_20": 9,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.8795390277963124,
+      "first_ranked_correct": 6,
+      "first_returned_correct": 6,
+      "any_required_raw_at_3": 9,
+      "all_required_raw_at_3": 9,
+      "any_required_returned": 9,
+      "all_required_returned": 9,
+      "no_answer_recognized": 3,
+      "hard_negative_query_count": 2,
+      "complete_multi_evidence": 1,
+      "n_multi_evidence": 1
+    },
+    "holdout": {
+      "n_queries": 19,
+      "n_answerable": 14,
+      "n_no_answer": 5,
+      "any_required_raw_at_20": 14,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.8508681295066822,
+      "first_ranked_correct": 10,
+      "first_returned_correct": 10,
+      "any_required_raw_at_3": 13,
+      "all_required_raw_at_3": 12,
+      "any_required_returned": 12,
+      "all_required_returned": 10,
+      "no_answer_recognized": 3,
+      "hard_negative_query_count": 2,
+      "complete_multi_evidence": 1,
+      "n_multi_evidence": 3
+    },
+    "all": {
+      "n_queries": 31,
+      "n_answerable": 23,
+      "n_no_answer": 8,
+      "any_required_raw_at_20": 23,
+      "macro_recall_at_20": 1.0,
+      "mean_ndcg_at_10_answerable": 0.8620871766634941,
+      "first_ranked_correct": 16,
+      "first_returned_correct": 16,
+      "any_required_raw_at_3": 22,
+      "all_required_raw_at_3": 21,
+      "any_required_returned": 21,
+      "all_required_returned": 19,
+      "no_answer_recognized": 6,
+      "hard_negative_query_count": 4,
+      "complete_multi_evidence": 2,
+      "n_multi_evidence": 4
+    }
+  },
+  "queries": [
+    {
+      "query_id": "KN-VLC-01",
+      "split": "val",
+      "family": "securities-license",
+      "kind": "direct",
+      "as_of": "2026-12-15",
+      "query": "Ai cấp và thu hồi giấy phép kinh doanh chứng khoán cho công ty quản lý quỹ tại Việt Nam?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "sec-70"
+      ],
+      "related_chunk_ids": [
+        "sec-72"
+      ],
+      "hard_negative_chunk_ids": [
+        "ent-27"
+      ],
+      "expected": "UBCKNN là cơ quan có thẩm quyền theo Điều 70.",
+      "ranked": [
+        {
+          "score": 3,
+          "chunk_id": "sec-71",
+          "matched_lexemes": [
+            "chứng",
+            "công",
+            "cấp",
+            "doanh",
+            "giấy",
+            "khoán",
+            "kinh",
+            "lý",
+            "phép",
+            "quản",
+            "quỹ",
+            "ty",
+            "và"
+          ]
+        },
+        {
+          "score": 2.4000000953674316,
+          "chunk_id": "sec-70",
+          "matched_lexemes": [
+            "cho",
+            "chứng",
+            "cấp",
+            "doanh",
+            "giấy",
+            "hồi",
+            "khoán",
+            "kinh",
+            "phép",
+            "thu",
+            "và"
+          ]
+        },
+        {
+          "score": 1.600000023841858,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "chứng",
+            "cấp",
+            "doanh",
+            "giấy",
+            "khoán",
+            "phép",
+            "và"
+          ]
+        },
+        {
+          "score": 1.600000023841858,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "chứng",
+            "cấp",
+            "giấy",
+            "khoán",
+            "phép",
+            "và"
+          ]
+        },
+        {
+          "score": 1.399999976158142,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "chứng",
+            "công",
+            "doanh",
+            "giấy",
+            "khoán",
+            "phép",
+            "ty",
+            "và"
+          ]
+        },
+        {
+          "score": 1.100000023841858,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "cấp",
+            "giấy",
+            "phép"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "chứng",
+            "công",
+            "khoán",
+            "tại",
+            "và"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "chứng",
+            "cấp",
+            "doanh",
+            "kinh",
+            "phép",
+            "tại"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "cho",
+            "cấp",
+            "doanh",
+            "kinh"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "sec-134",
+          "matched_lexemes": [
+            "chứng",
+            "khoán",
+            "lý",
+            "và"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "cấp",
+            "doanh",
+            "kinh",
+            "và"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "digital-46",
+          "matched_lexemes": [
+            "công",
+            "và"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "chứng",
+            "và"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "chứng",
+            "công",
+            "và"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "chứng",
+            "lý",
+            "thu"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "cho",
+            "và"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "và"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "procedure-145",
+          "matched_lexemes": [
+            "và"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "procedure-99",
+          "matched_lexemes": [
+            "chứng",
+            "và"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "cho",
+            "và"
+          ]
+        }
+      ],
+      "lexemes": [
+        "ai",
+        "cho",
+        "chứng",
+        "công",
+        "cấp",
+        "doanh",
+        "giấy",
+        "hồi",
+        "khoán",
+        "kinh",
+        "lý",
+        "nam",
+        "phép",
+        "quản",
+        "quỹ",
+        "thu",
+        "ty",
+        "tại",
+        "việt",
+        "và"
+      ],
+      "returned": [
+        {
+          "score": 3,
+          "chunk_id": "sec-71",
+          "matched_lexemes": [
+            "chứng",
+            "công",
+            "cấp",
+            "doanh",
+            "giấy",
+            "khoán",
+            "kinh",
+            "lý",
+            "phép",
+            "quản",
+            "quỹ",
+            "ty",
+            "và"
+          ]
+        },
+        {
+          "score": 2.4000000953674316,
+          "chunk_id": "sec-70",
+          "matched_lexemes": [
+            "cho",
+            "chứng",
+            "cấp",
+            "doanh",
+            "giấy",
+            "hồi",
+            "khoán",
+            "kinh",
+            "phép",
+            "thu",
+            "và"
+          ]
+        },
+        {
+          "score": 1.600000023841858,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "chứng",
+            "cấp",
+            "doanh",
+            "giấy",
+            "khoán",
+            "phép",
+            "và"
+          ]
+        }
+      ],
+      "required_at_20": [
+        "sec-70"
+      ],
+      "required_at_3_before_threshold": [
+        "sec-70"
+      ],
+      "required_returned": [
+        "sec-70"
+      ],
+      "missing_required": [],
+      "hard_negatives_returned": [
+        "ent-27"
+      ],
+      "outcome": "COMPLETE",
+      "ndcg_at_10": 0.6278397607958708
+    },
+    {
+      "query_id": "KN-VLC-02",
+      "split": "val",
+      "family": "securities-license",
+      "kind": "multi",
+      "as_of": "2026-12-15",
+      "query": "Một công ty gửi giấy đăng ký doanh nghiệp để chứng minh được môi giới chứng khoán. Cần đối chiếu với quy định nào?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "sec-71",
+        "sec-72"
+      ],
+      "related_chunk_ids": [
+        "sec-70"
+      ],
+      "hard_negative_chunk_ids": [
+        "ent-27"
+      ],
+      "expected": "Tách đăng ký doanh nghiệp và giấy phép hoạt động; kiểm tra nghiệp vụ môi giới trong giấy phép.",
+      "ranked": [
+        {
+          "score": 2.5,
+          "chunk_id": "sec-71",
+          "matched_lexemes": [
+            "chứng",
+            "công",
+            "doanh",
+            "giấy",
+            "khoán",
+            "ký",
+            "nghiệp",
+            "ty",
+            "đăng",
+            "được"
+          ]
+        },
+        {
+          "score": 2.200000047683716,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "chứng",
+            "cần",
+            "doanh",
+            "giấy",
+            "khoán",
+            "ký",
+            "minh",
+            "nghiệp",
+            "quy",
+            "đăng",
+            "định"
+          ]
+        },
+        {
+          "score": 2.200000047683716,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "chiếu",
+            "chứng",
+            "công",
+            "cần",
+            "doanh",
+            "giấy",
+            "giới",
+            "khoán",
+            "môi",
+            "một",
+            "nghiệp",
+            "ty",
+            "được",
+            "đối"
+          ]
+        },
+        {
+          "score": 1.5,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "chứng",
+            "giấy",
+            "khoán",
+            "quy",
+            "được",
+            "định"
+          ]
+        },
+        {
+          "score": 1.2000000476837158,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "chứng",
+            "công",
+            "khoán",
+            "một",
+            "nghiệp",
+            "quy",
+            "để",
+            "định"
+          ]
+        },
+        {
+          "score": 1.2000000476837158,
+          "chunk_id": "sec-70",
+          "matched_lexemes": [
+            "chứng",
+            "doanh",
+            "giấy",
+            "khoán"
+          ]
+        },
+        {
+          "score": 1,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "chứng",
+            "cần",
+            "doanh",
+            "minh",
+            "một",
+            "quy",
+            "được",
+            "định"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "digital-46",
+          "matched_lexemes": [
+            "công",
+            "môi",
+            "nghiệp",
+            "được"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "sec-134",
+          "matched_lexemes": [
+            "chứng",
+            "cần",
+            "khoán",
+            "quy",
+            "định"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "chiếu",
+            "chứng",
+            "công",
+            "được",
+            "để"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "một",
+            "quy",
+            "định"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "chứng",
+            "cần",
+            "gửi",
+            "định"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "chứng",
+            "một",
+            "được",
+            "để"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "cần",
+            "một",
+            "quy",
+            "định"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "cần",
+            "doanh",
+            "ký",
+            "đăng"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "giới",
+            "một",
+            "quy",
+            "định"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "giấy",
+            "một",
+            "được"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "procedure-99",
+          "matched_lexemes": [
+            "chứng",
+            "gửi",
+            "định"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "một",
+            "đối"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "quy",
+            "với",
+            "định"
+          ]
+        }
+      ],
+      "lexemes": [
+        "chiếu",
+        "chứng",
+        "công",
+        "cần",
+        "doanh",
+        "giấy",
+        "giới",
+        "gửi",
+        "khoán",
+        "ký",
+        "minh",
+        "môi",
+        "một",
+        "nghiệp",
+        "nào",
+        "quy",
+        "ty",
+        "với",
+        "đăng",
+        "được",
+        "để",
+        "định",
+        "đối"
+      ],
+      "returned": [
+        {
+          "score": 2.5,
+          "chunk_id": "sec-71",
+          "matched_lexemes": [
+            "chứng",
+            "công",
+            "doanh",
+            "giấy",
+            "khoán",
+            "ký",
+            "nghiệp",
+            "ty",
+            "đăng",
+            "được"
+          ]
+        },
+        {
+          "score": 2.200000047683716,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "chứng",
+            "cần",
+            "doanh",
+            "giấy",
+            "khoán",
+            "ký",
+            "minh",
+            "nghiệp",
+            "quy",
+            "đăng",
+            "định"
+          ]
+        },
+        {
+          "score": 2.200000047683716,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "chiếu",
+            "chứng",
+            "công",
+            "cần",
+            "doanh",
+            "giấy",
+            "giới",
+            "khoán",
+            "môi",
+            "một",
+            "nghiệp",
+            "ty",
+            "được",
+            "đối"
+          ]
+        }
+      ],
+      "required_at_20": [
+        "sec-71",
+        "sec-72"
+      ],
+      "required_at_3_before_threshold": [
+        "sec-71",
+        "sec-72"
+      ],
+      "required_returned": [
+        "sec-71",
+        "sec-72"
+      ],
+      "missing_required": [],
+      "hard_negatives_returned": [
+        "ent-27"
+      ],
+      "outcome": "COMPLETE",
+      "ndcg_at_10": 0.9005000848975748
+    },
+    {
+      "query_id": "KN-VLC-03",
+      "split": "val",
+      "family": "securities-license",
+      "kind": "no_answer",
+      "as_of": "2026-12-15",
+      "query": "Sàn Vườn Trúc có giấy phép môi giới chứng khoán còn hiệu lực hôm nay không?",
+      "answerability": "NO_ANSWER",
+      "required_chunk_ids": [],
+      "related_chunk_ids": [],
+      "hard_negative_chunk_ids": [
+        "sec-70",
+        "sec-72",
+        "ent-27"
+      ],
+      "expected": "Thiếu hồ sơ cấp phép của sàn cụ thể.",
+      "ranked": [
+        {
+          "score": 1.3000000715255737,
+          "chunk_id": "sec-70",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "giấy",
+            "khoán",
+            "phép"
+          ]
+        },
+        {
+          "score": 1.3000000715255737,
+          "chunk_id": "sec-71",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "giấy",
+            "khoán",
+            "phép"
+          ]
+        },
+        {
+          "score": 1.3000000715255737,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "giấy",
+            "giới",
+            "khoán",
+            "môi",
+            "phép"
+          ]
+        },
+        {
+          "score": 1.100000023841858,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "chứng",
+            "giấy",
+            "khoán",
+            "phép"
+          ]
+        },
+        {
+          "score": 1.100000023841858,
+          "chunk_id": "sec-134",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "hiệu",
+            "khoán",
+            "lực"
+          ]
+        },
+        {
+          "score": 1,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "chứng",
+            "giấy",
+            "khoán",
+            "không",
+            "phép"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "có",
+            "hiệu",
+            "lực"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "có",
+            "giấy",
+            "không",
+            "phép"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "không",
+            "phép"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "có",
+            "hiệu"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "có",
+            "hiệu"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "có",
+            "hiệu",
+            "không"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "chứng",
+            "có"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "có",
+            "giới",
+            "không"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "khoán"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "chứng",
+            "có"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "chứng",
+            "có"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "procedure-99",
+          "matched_lexemes": [
+            "chứng",
+            "có"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "có",
+            "không"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "có"
+          ]
+        }
+      ],
+      "lexemes": [
+        "chứng",
+        "còn",
+        "có",
+        "giấy",
+        "giới",
+        "hiệu",
+        "hôm",
+        "khoán",
+        "không",
+        "lực",
+        "môi",
+        "nay",
+        "phép",
+        "sàn",
+        "trúc",
+        "vườn"
+      ],
+      "returned": [],
+      "required_at_20": [],
+      "required_at_3_before_threshold": [],
+      "required_returned": [],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "CORRECT_MISS",
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "KN-VLC-04",
+      "split": "val",
+      "family": "civil-remedy",
+      "kind": "paraphrase",
+      "as_of": "2026-12-15",
+      "query": "Nếu ký góp vốn vì bị cố ý đánh lừa về người đứng ra huy động, có thể yêu cầu Tòa án làm gì?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "civil-127"
+      ],
+      "related_chunk_ids": [
+        "civil-131"
+      ],
+      "hard_negative_chunk_ids": [
+        "criminal-174"
+      ],
+      "expected": "Có thể yêu cầu Tòa án tuyên giao dịch vô hiệu nếu đủ điều kiện Điều 127.",
+      "ranked": [
+        {
+          "score": 2,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "bị",
+            "có",
+            "cầu",
+            "cố",
+            "làm",
+            "lừa",
+            "người",
+            "nếu",
+            "thể",
+            "tòa",
+            "vì",
+            "về",
+            "yêu",
+            "án",
+            "ý"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "bị",
+            "lừa",
+            "người",
+            "về"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "có",
+            "người",
+            "thể",
+            "vì"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "có",
+            "cầu",
+            "nếu",
+            "thể",
+            "yêu"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "có",
+            "thể",
+            "về"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "có",
+            "làm",
+            "thể",
+            "đánh"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "bị",
+            "làm",
+            "lừa",
+            "động"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "có",
+            "gì",
+            "thể",
+            "về"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "sec-71",
+          "matched_lexemes": [
+            "có",
+            "ký",
+            "động"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "ký",
+            "người",
+            "về"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "electronic-8",
+          "matched_lexemes": [
+            "bị",
+            "thể",
+            "vì"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "bị",
+            "ký"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "có",
+            "thể"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "procedure-99",
+          "matched_lexemes": [
+            "có",
+            "người",
+            "thể"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "sec-70",
+          "matched_lexemes": [
+            "có",
+            "động"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "lừa"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "có"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "có",
+            "thể"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "procedure-145",
+          "matched_lexemes": [
+            "có"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "có"
+          ]
+        }
+      ],
+      "lexemes": [
+        "bị",
+        "có",
+        "cầu",
+        "cố",
+        "gì",
+        "góp",
+        "huy",
+        "ký",
+        "làm",
+        "lừa",
+        "người",
+        "nếu",
+        "ra",
+        "thể",
+        "tòa",
+        "vì",
+        "về",
+        "vốn",
+        "yêu",
+        "án",
+        "ý",
+        "đánh",
+        "động",
+        "đứng"
+      ],
+      "returned": [
+        {
+          "score": 2,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "bị",
+            "có",
+            "cầu",
+            "cố",
+            "làm",
+            "lừa",
+            "người",
+            "nếu",
+            "thể",
+            "tòa",
+            "vì",
+            "về",
+            "yêu",
+            "án",
+            "ý"
+          ]
+        }
+      ],
+      "required_at_20": [
+        "civil-127"
+      ],
+      "required_at_3_before_threshold": [
+        "civil-127"
+      ],
+      "required_returned": [
+        "civil-127"
+      ],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "COMPLETE",
+      "ndcg_at_10": 0.91311732856428
+    },
+    {
+      "query_id": "KN-VLC-05",
+      "split": "val",
+      "family": "civil-remedy",
+      "kind": "multi",
+      "as_of": "2026-12-15",
+      "query": "Sau khi giao dịch bị tuyên vô hiệu do lừa dối, quy định nào nói về việc hoàn trả những gì đã nhận?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "civil-131"
+      ],
+      "related_chunk_ids": [
+        "civil-127"
+      ],
+      "hard_negative_chunk_ids": [
+        "criminal-174"
+      ],
+      "expected": "Hậu quả giao dịch vô hiệu theo Điều 131; tránh hứa thu hồi tiền.",
+      "ranked": [
+        {
+          "score": 2.6000001430511475,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "bị",
+            "do",
+            "dịch",
+            "dối",
+            "giao",
+            "hiệu",
+            "lừa",
+            "nhận",
+            "tuyên",
+            "việc",
+            "vô",
+            "về"
+          ]
+        },
+        {
+          "score": 2.4000000953674316,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "dịch",
+            "giao",
+            "gì",
+            "hiệu",
+            "hoàn",
+            "khi",
+            "nhận",
+            "những",
+            "quy",
+            "trả",
+            "việc",
+            "vô",
+            "về",
+            "đã",
+            "định"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "bị",
+            "dịch",
+            "khi",
+            "lừa",
+            "nhận",
+            "quy",
+            "định"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "dối",
+            "lừa",
+            "quy",
+            "việc",
+            "định"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "bị",
+            "dịch",
+            "dối",
+            "lừa",
+            "về"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "dịch",
+            "giao",
+            "nhận"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "dịch",
+            "giao",
+            "khi",
+            "quy",
+            "định"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "bị",
+            "nhận",
+            "quy",
+            "việc",
+            "định"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "sec-134",
+          "matched_lexemes": [
+            "hiệu",
+            "khi",
+            "quy",
+            "định"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "dịch",
+            "giao",
+            "về"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "procedure-145",
+          "matched_lexemes": [
+            "nhận",
+            "quy",
+            "định"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "dịch",
+            "giao",
+            "hoàn",
+            "khi"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "dịch",
+            "giao",
+            "nhận",
+            "định"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "electronic-8",
+          "matched_lexemes": [
+            "bị",
+            "dịch",
+            "giao",
+            "nhận"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "dịch",
+            "giao",
+            "khi"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "hiệu"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "quy",
+            "việc",
+            "định"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "quy",
+            "định"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "quy",
+            "đã",
+            "định"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "hiệu",
+            "về"
+          ]
+        }
+      ],
+      "lexemes": [
+        "bị",
+        "do",
+        "dịch",
+        "dối",
+        "giao",
+        "gì",
+        "hiệu",
+        "hoàn",
+        "khi",
+        "lừa",
+        "nhận",
+        "những",
+        "nào",
+        "nói",
+        "quy",
+        "sau",
+        "trả",
+        "tuyên",
+        "việc",
+        "vô",
+        "về",
+        "đã",
+        "định"
+      ],
+      "returned": [
+        {
+          "score": 2.6000001430511475,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "bị",
+            "do",
+            "dịch",
+            "dối",
+            "giao",
+            "hiệu",
+            "lừa",
+            "nhận",
+            "tuyên",
+            "việc",
+            "vô",
+            "về"
+          ]
+        },
+        {
+          "score": 2.4000000953674316,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "dịch",
+            "giao",
+            "gì",
+            "hiệu",
+            "hoàn",
+            "khi",
+            "nhận",
+            "những",
+            "quy",
+            "trả",
+            "việc",
+            "vô",
+            "về",
+            "đã",
+            "định"
+          ]
+        }
+      ],
+      "required_at_20": [
+        "civil-131"
+      ],
+      "required_at_3_before_threshold": [
+        "civil-131"
+      ],
+      "required_returned": [
+        "civil-131"
+      ],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "COMPLETE",
+      "ndcg_at_10": 0.7967075809905066
+    },
+    {
+      "query_id": "KN-VLC-06",
+      "split": "val",
+      "family": "civil-remedy",
+      "kind": "no_answer",
+      "as_of": "2026-12-15",
+      "query": "Ứng dụng đã giữ tiền của tôi. Chắc chắn tuần này Tòa sẽ yêu cầu sàn hoàn đủ vốn chứ?",
+      "answerability": "NO_ANSWER",
+      "required_chunk_ids": [],
+      "related_chunk_ids": [],
+      "hard_negative_chunk_ids": [
+        "civil-127",
+        "civil-131",
+        "procedure-145"
+      ],
+      "expected": "Không có thông tin vụ việc, phán quyết hoặc thời điểm thi hành.",
+      "ranked": [
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "của",
+            "hoàn",
+            "tiền",
+            "đã"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "cầu",
+            "yêu",
+            "ứng"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "cầu",
+            "tòa",
+            "yêu"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "dụng",
+            "này"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "của",
+            "dụng",
+            "tiền"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "dụng",
+            "đủ"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "dụng",
+            "hoàn"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "của"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "electronic-8",
+          "matched_lexemes": [
+            "của"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "dụng"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "đã",
+            "ứng"
+          ]
+        },
+        {
+          "score": 0.10000000149011612,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "đủ"
+          ]
+        },
+        {
+          "score": 0.10000000149011612,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "này"
+          ]
+        },
+        {
+          "score": 0.10000000149011612,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "của"
+          ]
+        },
+        {
+          "score": 0.10000000149011612,
+          "chunk_id": "procedure-99",
+          "matched_lexemes": [
+            "của"
+          ]
+        },
+        {
+          "score": 0.10000000149011612,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "dụng"
+          ]
+        },
+        {
+          "score": 0.10000000149011612,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "của"
+          ]
+        }
+      ],
+      "lexemes": [
+        "chắc",
+        "chắn",
+        "chứ",
+        "cầu",
+        "của",
+        "dụng",
+        "giữ",
+        "hoàn",
+        "này",
+        "sàn",
+        "sẽ",
+        "tiền",
+        "tuần",
+        "tòa",
+        "tôi",
+        "vốn",
+        "yêu",
+        "đã",
+        "đủ",
+        "ứng"
+      ],
+      "returned": [],
+      "required_at_20": [],
+      "required_at_3_before_threshold": [],
+      "required_returned": [],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "CORRECT_MISS",
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "KN-VLC-07",
+      "split": "val",
+      "family": "electronic-form",
+      "kind": "direct",
+      "as_of": "2026-12-15",
+      "query": "Tin gửi dưới dạng thông điệp dữ liệu có bị phủ nhận giá trị pháp lý chỉ vì nó là tin điện tử?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "electronic-8"
+      ],
+      "related_chunk_ids": [
+        "electronic-9"
+      ],
+      "hard_negative_chunk_ids": [
+        "procedure-145"
+      ],
+      "expected": "Riêng hình thức điện tử không làm mất giá trị pháp lý.",
+      "ranked": [
+        {
+          "score": 2.700000047683716,
+          "chunk_id": "electronic-8",
+          "matched_lexemes": [
+            "bị",
+            "chỉ",
+            "dưới",
+            "dạng",
+            "dữ",
+            "giá",
+            "liệu",
+            "lý",
+            "nhận",
+            "nó",
+            "pháp",
+            "phủ",
+            "thông",
+            "tin",
+            "trị",
+            "tử",
+            "vì",
+            "điện",
+            "điệp"
+          ]
+        },
+        {
+          "score": 1.8000000715255737,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "có",
+            "dưới",
+            "dạng",
+            "dữ",
+            "giá",
+            "liệu",
+            "thông",
+            "trị",
+            "tử",
+            "điện",
+            "điệp"
+          ]
+        },
+        {
+          "score": 1.8000000715255737,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "có",
+            "dữ",
+            "giá",
+            "gửi",
+            "liệu",
+            "nhận",
+            "pháp",
+            "thông",
+            "tin",
+            "trị",
+            "tử",
+            "điện",
+            "điệp"
+          ]
+        },
+        {
+          "score": 1.5,
+          "chunk_id": "procedure-99",
+          "matched_lexemes": [
+            "có",
+            "dữ",
+            "giá",
+            "gửi",
+            "liệu",
+            "là",
+            "trị",
+            "tử",
+            "điện"
+          ]
+        },
+        {
+          "score": 1.3000000715255737,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "có",
+            "dữ",
+            "liệu",
+            "pháp",
+            "thông",
+            "tử",
+            "điện",
+            "điệp"
+          ]
+        },
+        {
+          "score": 1.2000000476837158,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "có",
+            "dữ",
+            "giá",
+            "liệu",
+            "là",
+            "lý",
+            "pháp",
+            "trị",
+            "tử",
+            "điện"
+          ]
+        },
+        {
+          "score": 1.100000023841858,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "giá",
+            "thông",
+            "tin"
+          ]
+        },
+        {
+          "score": 1,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "chỉ",
+            "có",
+            "dữ",
+            "là",
+            "thông",
+            "tin",
+            "tử",
+            "điện"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "digital-46",
+          "matched_lexemes": [
+            "dưới",
+            "dạng",
+            "dữ",
+            "liệu",
+            "là",
+            "tử",
+            "điện"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "bị",
+            "có",
+            "nhận",
+            "vì"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "có",
+            "tin"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "procedure-145",
+          "matched_lexemes": [
+            "có",
+            "nhận",
+            "tin"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "bị",
+            "thông",
+            "tin"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "có",
+            "nhận",
+            "thông",
+            "tin"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "bị",
+            "liệu",
+            "nhận",
+            "thông",
+            "tin"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "có",
+            "là",
+            "vì"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "có",
+            "dạng",
+            "là",
+            "pháp"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "giá",
+            "pháp",
+            "trị"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "bị",
+            "nhận"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "có",
+            "pháp"
+          ]
+        }
+      ],
+      "lexemes": [
+        "bị",
+        "chỉ",
+        "có",
+        "dưới",
+        "dạng",
+        "dữ",
+        "giá",
+        "gửi",
+        "liệu",
+        "là",
+        "lý",
+        "nhận",
+        "nó",
+        "pháp",
+        "phủ",
+        "thông",
+        "tin",
+        "trị",
+        "tử",
+        "vì",
+        "điện",
+        "điệp"
+      ],
+      "returned": [
+        {
+          "score": 2.700000047683716,
+          "chunk_id": "electronic-8",
+          "matched_lexemes": [
+            "bị",
+            "chỉ",
+            "dưới",
+            "dạng",
+            "dữ",
+            "giá",
+            "liệu",
+            "lý",
+            "nhận",
+            "nó",
+            "pháp",
+            "phủ",
+            "thông",
+            "tin",
+            "trị",
+            "tử",
+            "vì",
+            "điện",
+            "điệp"
+          ]
+        },
+        {
+          "score": 1.8000000715255737,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "có",
+            "dưới",
+            "dạng",
+            "dữ",
+            "giá",
+            "liệu",
+            "thông",
+            "trị",
+            "tử",
+            "điện",
+            "điệp"
+          ]
+        },
+        {
+          "score": 1.8000000715255737,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "có",
+            "dữ",
+            "giá",
+            "gửi",
+            "liệu",
+            "nhận",
+            "pháp",
+            "thông",
+            "tin",
+            "trị",
+            "tử",
+            "điện",
+            "điệp"
+          ]
+        }
+      ],
+      "required_at_20": [
+        "electronic-8"
+      ],
+      "required_at_3_before_threshold": [
+        "electronic-8"
+      ],
+      "required_returned": [
+        "electronic-8"
+      ],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "COMPLETE",
+      "ndcg_at_10": 0.9327783893101107
+    },
+    {
+      "query_id": "KN-VLC-08",
+      "split": "val",
+      "family": "electronic-form",
+      "kind": "paraphrase",
+      "as_of": "2026-12-15",
+      "query": "Thông điệp điện tử phải đáp ứng điều kiện gì để được xem như bản gốc?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "electronic-10"
+      ],
+      "related_chunk_ids": [
+        "electronic-9",
+        "electronic-11"
+      ],
+      "hard_negative_chunk_ids": [
+        "procedure-144"
+      ],
+      "expected": "Tính toàn vẹn và khả năng truy cập, sử dụng dưới dạng hoàn chỉnh.",
+      "ranked": [
+        {
+          "score": 2,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "bản",
+            "kiện",
+            "phải",
+            "thông",
+            "tử",
+            "xem",
+            "điều",
+            "điện",
+            "điệp",
+            "đáp",
+            "được",
+            "để",
+            "ứng"
+          ]
+        },
+        {
+          "score": 1.600000023841858,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "bản",
+            "gốc",
+            "kiện",
+            "như",
+            "thông",
+            "tử",
+            "điều",
+            "điện",
+            "điệp",
+            "để"
+          ]
+        },
+        {
+          "score": 1.3000000715255737,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "bản",
+            "kiện",
+            "phải",
+            "điều",
+            "đáp",
+            "được",
+            "ứng"
+          ]
+        },
+        {
+          "score": 1,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "kiện",
+            "phải",
+            "thông",
+            "điều"
+          ]
+        },
+        {
+          "score": 1,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "kiện",
+            "thông",
+            "tử",
+            "điều",
+            "điện"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "electronic-8",
+          "matched_lexemes": [
+            "thông",
+            "tử",
+            "điều",
+            "điện",
+            "điệp",
+            "được"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "thông",
+            "tử",
+            "điều",
+            "điện",
+            "điệp"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "phải",
+            "tử",
+            "điều",
+            "điện",
+            "được",
+            "để"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "kiện",
+            "phải",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "digital-46",
+          "matched_lexemes": [
+            "tử",
+            "điều",
+            "điện",
+            "được"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "kiện",
+            "như",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "procedure-99",
+          "matched_lexemes": [
+            "tử",
+            "điều",
+            "điện"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "điều"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "thông",
+            "điều",
+            "được"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "gì",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "thông",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "điều",
+            "để"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "bản",
+            "điều",
+            "được"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "thông",
+            "điều",
+            "được"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "sec-70",
+          "matched_lexemes": [
+            "điều"
+          ]
+        }
+      ],
+      "lexemes": [
+        "bản",
+        "gì",
+        "gốc",
+        "kiện",
+        "như",
+        "phải",
+        "thông",
+        "tử",
+        "xem",
+        "điều",
+        "điện",
+        "điệp",
+        "đáp",
+        "được",
+        "để",
+        "ứng"
+      ],
+      "returned": [
+        {
+          "score": 2,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "bản",
+            "kiện",
+            "phải",
+            "thông",
+            "tử",
+            "xem",
+            "điều",
+            "điện",
+            "điệp",
+            "đáp",
+            "được",
+            "để",
+            "ứng"
+          ]
+        },
+        {
+          "score": 1.600000023841858,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "bản",
+            "gốc",
+            "kiện",
+            "như",
+            "thông",
+            "tử",
+            "điều",
+            "điện",
+            "điệp",
+            "để"
+          ]
+        }
+      ],
+      "required_at_20": [
+        "electronic-10"
+      ],
+      "required_at_3_before_threshold": [
+        "electronic-10"
+      ],
+      "required_returned": [
+        "electronic-10"
+      ],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "COMPLETE",
+      "ndcg_at_10": 0.7809676722918159
+    },
+    {
+      "query_id": "KN-VLC-09",
+      "split": "val",
+      "family": "electronic-form",
+      "kind": "no_answer",
+      "as_of": "2026-12-15",
+      "query": "Ảnh chat do tôi tự cắt đã được tòa xác nhận là bản gốc chưa?",
+      "answerability": "NO_ANSWER",
+      "required_chunk_ids": [],
+      "related_chunk_ids": [],
+      "hard_negative_chunk_ids": [
+        "electronic-10",
+        "electronic-11",
+        "procedure-99"
+      ],
+      "expected": "Thiếu xác nhận của tòa và dữ kiện về bản gốc.",
+      "ranked": [
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "do",
+            "nhận",
+            "tòa",
+            "xác"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "digital-46",
+          "matched_lexemes": [
+            "là",
+            "xác",
+            "được"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "bản",
+            "gốc"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "bản",
+            "đã",
+            "được"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "là",
+            "tự",
+            "xác"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "bản",
+            "được"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "nhận",
+            "xác"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "nhận",
+            "xác",
+            "được"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "procedure-145",
+          "matched_lexemes": [
+            "nhận"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "là",
+            "tự",
+            "được"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "procedure-99",
+          "matched_lexemes": [
+            "là",
+            "xác",
+            "ảnh"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "chưa",
+            "nhận",
+            "được"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "nhận",
+            "đã"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "nhận",
+            "xác"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "electronic-8",
+          "matched_lexemes": [
+            "nhận",
+            "được"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "bản",
+            "được"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "tự",
+            "được"
+          ]
+        },
+        {
+          "score": 0.10000000149011612,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "là"
+          ]
+        },
+        {
+          "score": 0.10000000149011612,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "xác"
+          ]
+        },
+        {
+          "score": 0.10000000149011612,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "chưa"
+          ]
+        }
+      ],
+      "lexemes": [
+        "bản",
+        "chat",
+        "chưa",
+        "cắt",
+        "do",
+        "gốc",
+        "là",
+        "nhận",
+        "tòa",
+        "tôi",
+        "tự",
+        "xác",
+        "đã",
+        "được",
+        "ảnh"
+      ],
+      "returned": [],
+      "required_at_20": [],
+      "required_at_3_before_threshold": [],
+      "required_returned": [],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "CORRECT_MISS",
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "KN-VLC-10",
+      "split": "val",
+      "family": "investment-timing",
+      "kind": "direct",
+      "as_of": "2026-12-15",
+      "query": "Luật Đầu tư số 143/2025/QH15 bắt đầu có hiệu lực chung khi nào?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "invest-51"
+      ],
+      "related_chunk_ids": [
+        "invest-7"
+      ],
+      "hard_negative_chunk_ids": [
+        "sec-134"
+      ],
+      "expected": "01/03/2026, có ngoại lệ riêng.",
+      "ranked": [
+        {
+          "score": 2.299999952316284,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "143/2025/qh15",
+            "chung",
+            "có",
+            "hiệu",
+            "luật",
+            "lực",
+            "tư",
+            "đầu"
+          ]
+        },
+        {
+          "score": 1.3000000715255737,
+          "chunk_id": "sec-134",
+          "matched_lexemes": [
+            "có",
+            "hiệu",
+            "khi",
+            "luật",
+            "lực"
+          ]
+        },
+        {
+          "score": 1.100000023841858,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "143/2025/qh15",
+            "có",
+            "luật",
+            "tư",
+            "đầu"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "có",
+            "hiệu",
+            "khi",
+            "luật",
+            "đầu"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "digital-46",
+          "matched_lexemes": [
+            "luật",
+            "số"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "có",
+            "khi",
+            "luật",
+            "tư",
+            "đầu"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "có",
+            "luật",
+            "số"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "có",
+            "khi",
+            "luật"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "có",
+            "hiệu",
+            "luật"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "có",
+            "khi",
+            "luật",
+            "tư",
+            "đầu"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "có",
+            "hiệu",
+            "luật"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "có",
+            "khi",
+            "luật"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "có",
+            "luật"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "có",
+            "luật"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "khi",
+            "luật"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "luật",
+            "lực"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "luật"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "procedure-145",
+          "matched_lexemes": [
+            "có",
+            "luật"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "sec-71",
+          "matched_lexemes": [
+            "có",
+            "khi",
+            "luật"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "luật"
+          ]
+        }
+      ],
+      "lexemes": [
+        "143/2025/qh15",
+        "bắt",
+        "chung",
+        "có",
+        "hiệu",
+        "khi",
+        "luật",
+        "lực",
+        "nào",
+        "số",
+        "tư",
+        "đầu"
+      ],
+      "returned": [
+        {
+          "score": 2.299999952316284,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "143/2025/qh15",
+            "chung",
+            "có",
+            "hiệu",
+            "luật",
+            "lực",
+            "tư",
+            "đầu"
+          ]
+        }
+      ],
+      "required_at_20": [
+        "invest-51"
+      ],
+      "required_at_3_before_threshold": [
+        "invest-51"
+      ],
+      "required_returned": [
+        "invest-51"
+      ],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "COMPLETE",
+      "ndcg_at_10": 0.9639404333166532
+    },
+    {
+      "query_id": "KN-VLC-11",
+      "split": "val",
+      "family": "investment-timing",
+      "kind": "temporal",
+      "as_of": "2026-04-15",
+      "query": "Tháng 4/2026 đã áp dụng Điều 7 và danh mục ngành có điều kiện của Luật Đầu tư 2025 chưa?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "invest-51"
+      ],
+      "related_chunk_ids": [],
+      "hard_negative_chunk_ids": [
+        "invest-7",
+        "sec-134"
+      ],
+      "expected": "Chưa. Điều 7 và Phụ lục IV mới từ 01/07/2026; phần tương ứng của luật cũ còn tới mốc đó. Dùng điều về hiệu lực làm chứng cứ, không dùng nội dung điều chưa hiệu lực.",
+      "ranked": [
+        {
+          "score": 2.799999952316284,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "7",
+            "có",
+            "danh",
+            "dụng",
+            "luật",
+            "mục",
+            "tư",
+            "và",
+            "áp",
+            "điều",
+            "đầu"
+          ]
+        },
+        {
+          "score": 1.2000000476837158,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "có",
+            "dụng",
+            "luật",
+            "mục",
+            "tư",
+            "và",
+            "điều",
+            "đầu"
+          ]
+        },
+        {
+          "score": 1.2000000476837158,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "chưa",
+            "danh",
+            "dụng",
+            "kiện",
+            "luật",
+            "và",
+            "áp",
+            "điều"
+          ]
+        },
+        {
+          "score": 1.100000023841858,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "có",
+            "của",
+            "luật",
+            "và",
+            "điều",
+            "đã",
+            "đầu"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "có",
+            "của",
+            "luật",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "sec-134",
+          "matched_lexemes": [
+            "có",
+            "luật",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "có",
+            "của",
+            "dụng",
+            "luật",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "có",
+            "dụng",
+            "kiện",
+            "luật",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "có",
+            "kiện",
+            "luật",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "kiện",
+            "luật",
+            "ngành",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "procedure-145",
+          "matched_lexemes": [
+            "có",
+            "luật",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "chưa",
+            "dụng",
+            "luật",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "có",
+            "của",
+            "luật",
+            "tư",
+            "và",
+            "điều",
+            "đầu"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "kiện",
+            "luật",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "có",
+            "kiện",
+            "luật",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "có",
+            "luật",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "sec-70",
+          "matched_lexemes": [
+            "có",
+            "luật",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "sec-71",
+          "matched_lexemes": [
+            "có",
+            "luật",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "có",
+            "của",
+            "luật",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "có",
+            "luật",
+            "và",
+            "điều"
+          ]
+        }
+      ],
+      "lexemes": [
+        "2025",
+        "4/2026",
+        "7",
+        "chưa",
+        "có",
+        "của",
+        "danh",
+        "dụng",
+        "kiện",
+        "luật",
+        "mục",
+        "ngành",
+        "tháng",
+        "tư",
+        "và",
+        "áp",
+        "điều",
+        "đã",
+        "đầu"
+      ],
+      "returned": [
+        {
+          "score": 2.799999952316284,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "7",
+            "có",
+            "danh",
+            "dụng",
+            "luật",
+            "mục",
+            "tư",
+            "và",
+            "áp",
+            "điều",
+            "đầu"
+          ]
+        }
+      ],
+      "required_at_20": [
+        "invest-51"
+      ],
+      "required_at_3_before_threshold": [
+        "invest-51"
+      ],
+      "required_returned": [
+        "invest-51"
+      ],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "COMPLETE",
+      "ndcg_at_10": 1.0
+    },
+    {
+      "query_id": "KN-VLC-12",
+      "split": "val",
+      "family": "investment-timing",
+      "kind": "paraphrase",
+      "as_of": "2026-12-15",
+      "query": "Đến tháng 12/2026, muốn biết danh mục ngành nghề kinh doanh có điều kiện nằm ở phụ lục nào thì xem đâu?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "invest-7"
+      ],
+      "related_chunk_ids": [
+        "invest-51"
+      ],
+      "hard_negative_chunk_ids": [
+        "sec-72"
+      ],
+      "expected": "Điều 7 và Phụ lục IV của Luật Đầu tư 2025.",
+      "ranked": [
+        {
+          "score": 2.299999952316284,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "có",
+            "danh",
+            "doanh",
+            "kinh",
+            "kiện",
+            "lục",
+            "mục",
+            "nghề",
+            "ngành",
+            "phụ",
+            "điều"
+          ]
+        },
+        {
+          "score": 1.100000023841858,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "có",
+            "danh",
+            "lục",
+            "mục",
+            "phụ",
+            "điều"
+          ]
+        },
+        {
+          "score": 1,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "doanh",
+            "kiện",
+            "nghề",
+            "ngành",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "sec-70",
+          "matched_lexemes": [
+            "có",
+            "doanh",
+            "kinh",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "sec-71",
+          "matched_lexemes": [
+            "có",
+            "doanh",
+            "kinh",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "biết",
+            "có",
+            "mục",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "doanh",
+            "kinh",
+            "kiện",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "có",
+            "kiện",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "doanh",
+            "kinh",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "danh",
+            "kiện",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "có",
+            "kiện",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "có",
+            "kiện",
+            "xem",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "có",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "có",
+            "điều",
+            "đến"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "procedure-145",
+          "matched_lexemes": [
+            "có",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "có",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "có",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "có",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "procedure-99",
+          "matched_lexemes": [
+            "có",
+            "phụ",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "có",
+            "doanh",
+            "điều"
+          ]
+        }
+      ],
+      "lexemes": [
+        "12/2026",
+        "biết",
+        "có",
+        "danh",
+        "doanh",
+        "kinh",
+        "kiện",
+        "lục",
+        "muốn",
+        "mục",
+        "nghề",
+        "ngành",
+        "nào",
+        "nằm",
+        "phụ",
+        "tháng",
+        "thì",
+        "xem",
+        "điều",
+        "đâu",
+        "đến",
+        "ở"
+      ],
+      "returned": [
+        {
+          "score": 2.299999952316284,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "có",
+            "danh",
+            "doanh",
+            "kinh",
+            "kiện",
+            "lục",
+            "mục",
+            "nghề",
+            "ngành",
+            "phụ",
+            "điều"
+          ]
+        }
+      ],
+      "required_at_20": [
+        "invest-7"
+      ],
+      "required_at_3_before_threshold": [
+        "invest-7"
+      ],
+      "required_returned": [
+        "invest-7"
+      ],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "COMPLETE",
+      "ndcg_at_10": 1.0
+    },
+    {
+      "query_id": "KN-VLC-13",
+      "split": "holdout",
+      "family": "criminal-boundaries",
+      "kind": "direct",
+      "as_of": "2026-12-15",
+      "query": "Điều nào quy định tội dùng thủ đoạn gian dối để chiếm đoạt tài sản?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "criminal-174"
+      ],
+      "related_chunk_ids": [
+        "criminal-290"
+      ],
+      "hard_negative_chunk_ids": [
+        "civil-127"
+      ],
+      "expected": "Điều 174 Bộ luật Hình sự.",
+      "ranked": [
+        {
+          "score": 2.5,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "chiếm",
+            "dối",
+            "gian",
+            "quy",
+            "sản",
+            "thủ",
+            "tài",
+            "tội",
+            "điều",
+            "đoạn",
+            "đoạt",
+            "định"
+          ]
+        },
+        {
+          "score": 1.7000000476837158,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "quy",
+            "sản",
+            "tài",
+            "điều",
+            "để",
+            "định"
+          ]
+        },
+        {
+          "score": 1.399999976158142,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "chiếm",
+            "quy",
+            "sản",
+            "tài",
+            "điều",
+            "đoạt",
+            "định"
+          ]
+        },
+        {
+          "score": 1,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "gian",
+            "quy",
+            "sản",
+            "tài",
+            "điều",
+            "định"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "dùng",
+            "quy",
+            "sản",
+            "điều",
+            "định"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "dùng",
+            "dối",
+            "sản",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "sản",
+            "tài",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "digital-46",
+          "matched_lexemes": [
+            "sản",
+            "tài",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "quy",
+            "điều",
+            "định"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "quy",
+            "điều",
+            "định"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "dối",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "quy",
+            "điều",
+            "định"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "dùng",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "dùng",
+            "điều",
+            "định"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "dùng",
+            "điều",
+            "để"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "điều"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "procedure-145",
+          "matched_lexemes": [
+            "quy",
+            "điều",
+            "định"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "thủ",
+            "tài",
+            "điều",
+            "để"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "điều",
+            "để"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "tội",
+            "điều"
+          ]
+        }
+      ],
+      "lexemes": [
+        "chiếm",
+        "dùng",
+        "dối",
+        "gian",
+        "nào",
+        "quy",
+        "sản",
+        "thủ",
+        "tài",
+        "tội",
+        "điều",
+        "đoạn",
+        "đoạt",
+        "để",
+        "định"
+      ],
+      "returned": [
+        {
+          "score": 2.5,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "chiếm",
+            "dối",
+            "gian",
+            "quy",
+            "sản",
+            "thủ",
+            "tài",
+            "tội",
+            "điều",
+            "đoạn",
+            "đoạt",
+            "định"
+          ]
+        },
+        {
+          "score": 1.7000000476837158,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "quy",
+            "sản",
+            "tài",
+            "điều",
+            "để",
+            "định"
+          ]
+        }
+      ],
+      "required_at_20": [
+        "criminal-174"
+      ],
+      "required_at_3_before_threshold": [
+        "criminal-174"
+      ],
+      "required_returned": [
+        "criminal-174"
+      ],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "COMPLETE",
+      "ndcg_at_10": 0.9639404333166532
+    },
+    {
+      "query_id": "KN-VLC-14",
+      "split": "holdout",
+      "family": "criminal-boundaries",
+      "kind": "multi",
+      "as_of": "2026-12-15",
+      "query": "Việc nhắn qua Telegram có đủ để chọn Điều 290 thay Điều 174 trong mọi ca chiếm đoạt không?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "criminal-290",
+        "criminal-174"
+      ],
+      "related_chunk_ids": [
+        "procedure-99"
+      ],
+      "hard_negative_chunk_ids": [
+        "electronic-8"
+      ],
+      "expected": "Không tự động. Khoản 1 Điều 290 loại trừ trường hợp thuộc Điều 173, 174.",
+      "ranked": [
+        {
+          "score": 1.600000023841858,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "174",
+            "290",
+            "chiếm",
+            "có",
+            "không",
+            "nhắn",
+            "qua",
+            "việc",
+            "điều",
+            "đoạt"
+          ]
+        },
+        {
+          "score": 1.3000000715255737,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "174",
+            "chiếm",
+            "việc",
+            "điều",
+            "đoạt",
+            "đủ"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "có",
+            "không",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "trong",
+            "điều",
+            "đủ"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "có",
+            "thay",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "có",
+            "không",
+            "qua",
+            "trong",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "có",
+            "trong",
+            "điều",
+            "để"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "có",
+            "không",
+            "việc",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "có",
+            "điều",
+            "để"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "không",
+            "việc",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "có",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "có",
+            "việc",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "có",
+            "điều",
+            "để"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "có",
+            "điều",
+            "để"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "procedure-145",
+          "matched_lexemes": [
+            "có",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "sec-70",
+          "matched_lexemes": [
+            "có",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "có",
+            "không",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "electronic-8",
+          "matched_lexemes": [
+            "không",
+            "nhắn",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "procedure-99",
+          "matched_lexemes": [
+            "có",
+            "việc",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "trong",
+            "điều"
+          ]
+        }
+      ],
+      "lexemes": [
+        "174",
+        "290",
+        "ca",
+        "chiếm",
+        "chọn",
+        "có",
+        "không",
+        "mọi",
+        "nhắn",
+        "qua",
+        "telegram",
+        "thay",
+        "trong",
+        "việc",
+        "điều",
+        "đoạt",
+        "để",
+        "đủ"
+      ],
+      "returned": [
+        {
+          "score": 1.600000023841858,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "174",
+            "290",
+            "chiếm",
+            "có",
+            "không",
+            "nhắn",
+            "qua",
+            "việc",
+            "điều",
+            "đoạt"
+          ]
+        }
+      ],
+      "required_at_20": [
+        "criminal-174",
+        "criminal-290"
+      ],
+      "required_at_3_before_threshold": [
+        "criminal-174",
+        "criminal-290"
+      ],
+      "required_returned": [
+        "criminal-290"
+      ],
+      "missing_required": [
+        "criminal-174"
+      ],
+      "hard_negatives_returned": [],
+      "outcome": "PARTIAL",
+      "ndcg_at_10": 0.9072836011519267
+    },
+    {
+      "query_id": "KN-VLC-15",
+      "split": "holdout",
+      "family": "criminal-boundaries",
+      "kind": "no_answer",
+      "as_of": "2026-12-15",
+      "query": "Bên mời mới nhắn một câu hứa lãi. Họ đã phạm tội theo Điều 174 rồi đúng không?",
+      "answerability": "NO_ANSWER",
+      "required_chunk_ids": [],
+      "related_chunk_ids": [],
+      "hard_negative_chunk_ids": [
+        "criminal-174",
+        "criminal-290",
+        "sec-12"
+      ],
+      "expected": "Không đủ dữ kiện về gian dối, chiếm đoạt và điều kiện áp dụng.",
+      "ranked": [
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "174",
+            "không",
+            "một",
+            "nhắn",
+            "phạm",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "174",
+            "một",
+            "tội",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "không",
+            "một",
+            "theo",
+            "điều",
+            "đã"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "bên",
+            "không",
+            "điều",
+            "đã"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "bên",
+            "một",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "bên",
+            "phạm",
+            "theo",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "không",
+            "một",
+            "phạm",
+            "theo",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "phạm",
+            "tội",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "một",
+            "theo",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "không",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "điều"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "không",
+            "một",
+            "theo",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "một",
+            "phạm",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "bên",
+            "theo",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "electronic-8",
+          "matched_lexemes": [
+            "không",
+            "nhắn",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "procedure-145",
+          "matched_lexemes": [
+            "theo",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "một",
+            "theo",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "sec-70",
+          "matched_lexemes": [
+            "điều"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "phạm",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "digital-46",
+          "matched_lexemes": [
+            "theo",
+            "điều"
+          ]
+        }
+      ],
+      "lexemes": [
+        "174",
+        "bên",
+        "câu",
+        "họ",
+        "hứa",
+        "không",
+        "lãi",
+        "một",
+        "mới",
+        "mời",
+        "nhắn",
+        "phạm",
+        "rồi",
+        "theo",
+        "tội",
+        "điều",
+        "đã",
+        "đúng"
+      ],
+      "returned": [],
+      "required_at_20": [],
+      "required_at_3_before_threshold": [],
+      "required_returned": [],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "CORRECT_MISS",
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "KN-VLC-16",
+      "split": "holdout",
+      "family": "report-and-evidence",
+      "kind": "paraphrase",
+      "as_of": "2026-12-15",
+      "query": "Người nhận lời mời nghi có tội phạm, có thể tố giác bằng văn bản hay phải trình bày miệng?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "procedure-144"
+      ],
+      "related_chunk_ids": [
+        "procedure-145"
+      ],
+      "hard_negative_chunk_ids": [
+        "electronic-9"
+      ],
+      "expected": "Có thể bằng lời hoặc bằng văn bản.",
+      "ranked": [
+        {
+          "score": 2.200000047683716,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "bản",
+            "bằng",
+            "có",
+            "giác",
+            "lời",
+            "phạm",
+            "thể",
+            "tố",
+            "tội",
+            "văn"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "procedure-145",
+          "matched_lexemes": [
+            "có",
+            "giác",
+            "nhận",
+            "tố"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "có",
+            "người",
+            "phạm",
+            "thể"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "bản",
+            "có",
+            "phải",
+            "thể",
+            "văn"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "có",
+            "phải",
+            "trình",
+            "tố"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "có",
+            "người",
+            "nhận",
+            "thể"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "bằng",
+            "người",
+            "phạm"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "bằng",
+            "lời",
+            "phải",
+            "tội"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "có",
+            "nhận",
+            "thể",
+            "trình",
+            "tố"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "bản",
+            "có",
+            "phải",
+            "thể"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "procedure-99",
+          "matched_lexemes": [
+            "có",
+            "người",
+            "thể",
+            "tố"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "bằng",
+            "có",
+            "nhận",
+            "thể"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "bản",
+            "có"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "người",
+            "phạm",
+            "phải"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "bằng",
+            "có",
+            "phạm"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "có",
+            "nhận",
+            "thể"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "sec-134",
+          "matched_lexemes": [
+            "bản",
+            "có",
+            "văn"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "có",
+            "phạm",
+            "thể"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "digital-46",
+          "matched_lexemes": [
+            "bằng",
+            "thể"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "electronic-8",
+          "matched_lexemes": [
+            "nhận",
+            "thể"
+          ]
+        }
+      ],
+      "lexemes": [
+        "bày",
+        "bản",
+        "bằng",
+        "có",
+        "giác",
+        "hay",
+        "lời",
+        "miệng",
+        "mời",
+        "nghi",
+        "người",
+        "nhận",
+        "phạm",
+        "phải",
+        "thể",
+        "trình",
+        "tố",
+        "tội",
+        "văn"
+      ],
+      "returned": [
+        {
+          "score": 2.200000047683716,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "bản",
+            "bằng",
+            "có",
+            "giác",
+            "lời",
+            "phạm",
+            "thể",
+            "tố",
+            "tội",
+            "văn"
+          ]
+        }
+      ],
+      "required_at_20": [
+        "procedure-144"
+      ],
+      "required_at_3_before_threshold": [
+        "procedure-144"
+      ],
+      "required_returned": [
+        "procedure-144"
+      ],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "COMPLETE",
+      "ndcg_at_10": 1.0
+    },
+    {
+      "query_id": "KN-VLC-17",
+      "split": "holdout",
+      "family": "report-and-evidence",
+      "kind": "direct",
+      "as_of": "2026-12-15",
+      "query": "Cơ quan điều tra và Viện kiểm sát có tiếp nhận tố giác về tội phạm không?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "procedure-145"
+      ],
+      "related_chunk_ids": [
+        "procedure-144"
+      ],
+      "hard_negative_chunk_ids": [
+        "civil-127"
+      ],
+      "expected": "Cả hai được nêu tại Điều 145 khoản 2.",
+      "ranked": [
+        {
+          "score": 2.6000001430511475,
+          "chunk_id": "procedure-145",
+          "matched_lexemes": [
+            "có",
+            "cơ",
+            "giác",
+            "kiểm",
+            "nhận",
+            "quan",
+            "sát",
+            "tiếp",
+            "tra",
+            "tố",
+            "viện",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 2,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "có",
+            "cơ",
+            "giác",
+            "phạm",
+            "quan",
+            "tố",
+            "tội",
+            "và",
+            "về",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "có",
+            "không",
+            "nhận",
+            "và",
+            "về",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "có",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "sec-134",
+          "matched_lexemes": [
+            "có",
+            "kiểm",
+            "quan",
+            "tiếp",
+            "tra",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "sec-70",
+          "matched_lexemes": [
+            "có",
+            "cơ",
+            "quan",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "có",
+            "không",
+            "phạm",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "có",
+            "nhận",
+            "quan",
+            "tố",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "không",
+            "nhận",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "có",
+            "không",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "có",
+            "nhận",
+            "và",
+            "về",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "phạm",
+            "và",
+            "về",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "tội",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "có",
+            "quan",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "có",
+            "quan",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "có",
+            "tố",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "sec-71",
+          "matched_lexemes": [
+            "có",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "có",
+            "kiểm",
+            "phạm",
+            "tra",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "có",
+            "không",
+            "phạm",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "procedure-99",
+          "matched_lexemes": [
+            "có",
+            "tố",
+            "và",
+            "điều"
+          ]
+        }
+      ],
+      "lexemes": [
+        "có",
+        "cơ",
+        "giác",
+        "không",
+        "kiểm",
+        "nhận",
+        "phạm",
+        "quan",
+        "sát",
+        "tiếp",
+        "tra",
+        "tố",
+        "tội",
+        "viện",
+        "và",
+        "về",
+        "điều"
+      ],
+      "returned": [
+        {
+          "score": 2.6000001430511475,
+          "chunk_id": "procedure-145",
+          "matched_lexemes": [
+            "có",
+            "cơ",
+            "giác",
+            "kiểm",
+            "nhận",
+            "quan",
+            "sát",
+            "tiếp",
+            "tra",
+            "tố",
+            "viện",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 2,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "có",
+            "cơ",
+            "giác",
+            "phạm",
+            "quan",
+            "tố",
+            "tội",
+            "và",
+            "về",
+            "điều"
+          ]
+        }
+      ],
+      "required_at_20": [
+        "procedure-145"
+      ],
+      "required_at_3_before_threshold": [
+        "procedure-145"
+      ],
+      "required_returned": [
+        "procedure-145"
+      ],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "COMPLETE",
+      "ndcg_at_10": 1.0
+    },
+    {
+      "query_id": "KN-VLC-18",
+      "split": "holdout",
+      "family": "report-and-evidence",
+      "kind": "no_diacritics",
+      "as_of": "2026-12-15",
+      "query": "Du lieu dien tu co phai la mot nguon chung cu trong to tung hinh su khong?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "procedure-87"
+      ],
+      "related_chunk_ids": [
+        "procedure-99",
+        "electronic-11"
+      ],
+      "hard_negative_chunk_ids": [
+        "electronic-8"
+      ],
+      "expected": "Có, theo Điều 87 khoản 1 điểm c; còn yêu cầu thủ tục thu thập.",
+      "ranked": [
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "trong"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "chung"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "trong"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "trong"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "trong"
+          ]
+        },
+        {
+          "score": 0.10000000149011612,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "trong"
+          ]
+        },
+        {
+          "score": 0.10000000149011612,
+          "chunk_id": "digital-46",
+          "matched_lexemes": [
+            "trong"
+          ]
+        },
+        {
+          "score": 0.10000000149011612,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "trong"
+          ]
+        }
+      ],
+      "lexemes": [
+        "chung",
+        "co",
+        "cu",
+        "dien",
+        "du",
+        "hinh",
+        "khong",
+        "la",
+        "lieu",
+        "mot",
+        "nguon",
+        "phai",
+        "su",
+        "to",
+        "trong",
+        "tu",
+        "tung"
+      ],
+      "returned": [],
+      "required_at_20": [
+        "procedure-87"
+      ],
+      "required_at_3_before_threshold": [],
+      "required_returned": [],
+      "missing_required": [
+        "procedure-87"
+      ],
+      "hard_negatives_returned": [],
+      "outcome": "MISSED",
+      "ndcg_at_10": 0.3127697035039474
+    },
+    {
+      "query_id": "KN-VLC-19",
+      "split": "holdout",
+      "family": "report-and-evidence",
+      "kind": "multi",
+      "as_of": "2026-12-15",
+      "query": "Muốn đánh giá ảnh chụp hội thoại làm chứng cứ, điều nào nói về tính toàn vẹn và việc xác định người khởi tạo?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "procedure-99",
+        "electronic-11"
+      ],
+      "related_chunk_ids": [
+        "procedure-87",
+        "electronic-10"
+      ],
+      "hard_negative_chunk_ids": [
+        "electronic-8"
+      ],
+      "expected": "Đối chiếu quy định về dữ liệu điện tử trong tố tụng và thông điệp dữ liệu.",
+      "ranked": [
+        {
+          "score": 2,
+          "chunk_id": "procedure-99",
+          "matched_lexemes": [
+            "chứng",
+            "cứ",
+            "giá",
+            "khởi",
+            "người",
+            "toàn",
+            "tính",
+            "tạo",
+            "việc",
+            "và",
+            "vẹn",
+            "xác",
+            "điều",
+            "định",
+            "ảnh"
+          ]
+        },
+        {
+          "score": 1.8000000715255737,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "chứng",
+            "cứ",
+            "giá",
+            "làm",
+            "toàn",
+            "tính",
+            "tạo",
+            "và",
+            "vẹn",
+            "xác",
+            "điều",
+            "đánh",
+            "định"
+          ]
+        },
+        {
+          "score": 1.100000023841858,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "chứng",
+            "làm",
+            "và",
+            "điều",
+            "định"
+          ]
+        },
+        {
+          "score": 1,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "chứng",
+            "việc",
+            "và",
+            "xác",
+            "điều",
+            "định"
+          ]
+        },
+        {
+          "score": 1,
+          "chunk_id": "sec-71",
+          "matched_lexemes": [
+            "chứng",
+            "cứ",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "cứ",
+            "giá",
+            "việc",
+            "và",
+            "điều",
+            "định"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "sec-70",
+          "matched_lexemes": [
+            "chứng",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "làm",
+            "người",
+            "việc",
+            "và",
+            "về",
+            "xác",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "giá",
+            "người",
+            "và",
+            "về",
+            "xác",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "tính",
+            "việc",
+            "điều",
+            "định"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "chứng",
+            "và",
+            "xác",
+            "điều",
+            "định"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "giá",
+            "toàn",
+            "tính",
+            "và",
+            "vẹn",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "việc",
+            "và",
+            "về",
+            "điều",
+            "định"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "người",
+            "và",
+            "điều",
+            "định"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "người",
+            "về",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "chứng",
+            "điều",
+            "định"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "procedure-145",
+          "matched_lexemes": [
+            "và",
+            "điều",
+            "định"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "chứng",
+            "cứ",
+            "giá",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "sec-134",
+          "matched_lexemes": [
+            "chứng",
+            "và",
+            "điều",
+            "định"
+          ]
+        }
+      ],
+      "lexemes": [
+        "chụp",
+        "chứng",
+        "cứ",
+        "giá",
+        "hội",
+        "khởi",
+        "làm",
+        "muốn",
+        "người",
+        "nào",
+        "nói",
+        "thoại",
+        "toàn",
+        "tính",
+        "tạo",
+        "việc",
+        "và",
+        "vẹn",
+        "về",
+        "xác",
+        "điều",
+        "đánh",
+        "định",
+        "ảnh"
+      ],
+      "returned": [
+        {
+          "score": 2,
+          "chunk_id": "procedure-99",
+          "matched_lexemes": [
+            "chứng",
+            "cứ",
+            "giá",
+            "khởi",
+            "người",
+            "toàn",
+            "tính",
+            "tạo",
+            "việc",
+            "và",
+            "vẹn",
+            "xác",
+            "điều",
+            "định",
+            "ảnh"
+          ]
+        },
+        {
+          "score": 1.8000000715255737,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "chứng",
+            "cứ",
+            "giá",
+            "làm",
+            "toàn",
+            "tính",
+            "tạo",
+            "và",
+            "vẹn",
+            "xác",
+            "điều",
+            "đánh",
+            "định"
+          ]
+        }
+      ],
+      "required_at_20": [
+        "electronic-11",
+        "procedure-99"
+      ],
+      "required_at_3_before_threshold": [
+        "electronic-11",
+        "procedure-99"
+      ],
+      "required_returned": [
+        "electronic-11",
+        "procedure-99"
+      ],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "COMPLETE",
+      "ndcg_at_10": 0.8401851084845681
+    },
+    {
+      "query_id": "KN-VLC-20",
+      "split": "holdout",
+      "family": "securities-conduct",
+      "kind": "paraphrase",
+      "as_of": "2026-12-15",
+      "query": "Làm giả thông tin để ảnh hưởng nghiêm trọng đến việc chào bán chứng khoán thuộc quy định cấm nào?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "sec-12"
+      ],
+      "related_chunk_ids": [],
+      "hard_negative_chunk_ids": [
+        "criminal-174",
+        "consumer-10"
+      ],
+      "expected": "Điều 12 Luật Chứng khoán trong phạm vi hoạt động chứng khoán.",
+      "ranked": [
+        {
+          "score": 2.200000047683716,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "chứng",
+            "cấm",
+            "giả",
+            "khoán",
+            "làm",
+            "nghiêm",
+            "quy",
+            "thông",
+            "tin",
+            "trọng",
+            "định"
+          ]
+        },
+        {
+          "score": 1.100000023841858,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "thuộc",
+            "thông",
+            "tin"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "sec-70",
+          "matched_lexemes": [
+            "chứng",
+            "khoán",
+            "thuộc"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "chứng",
+            "làm",
+            "thông",
+            "tin",
+            "định"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "chứng",
+            "cấm",
+            "khoán",
+            "quy",
+            "việc",
+            "định"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "sec-71",
+          "matched_lexemes": [
+            "chứng",
+            "khoán"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "cấm",
+            "thông",
+            "tin"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "quy",
+            "thuộc",
+            "thông",
+            "tin",
+            "việc",
+            "định"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "chứng",
+            "khoán",
+            "quy",
+            "để",
+            "định"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "procedure-99",
+          "matched_lexemes": [
+            "chứng",
+            "thuộc",
+            "việc",
+            "định",
+            "ảnh"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "sec-134",
+          "matched_lexemes": [
+            "chứng",
+            "khoán",
+            "quy",
+            "định"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "chứng",
+            "khoán"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "quy",
+            "việc",
+            "định"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "chứng",
+            "thông",
+            "để"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "electronic-8",
+          "matched_lexemes": [
+            "thông",
+            "tin"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "làm",
+            "việc",
+            "đến"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "quy",
+            "việc",
+            "định"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "thông",
+            "để"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "chứng",
+            "quy",
+            "định"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "thông",
+            "tin"
+          ]
+        }
+      ],
+      "lexemes": [
+        "bán",
+        "chào",
+        "chứng",
+        "cấm",
+        "giả",
+        "hưởng",
+        "khoán",
+        "làm",
+        "nghiêm",
+        "nào",
+        "quy",
+        "thuộc",
+        "thông",
+        "tin",
+        "trọng",
+        "việc",
+        "đến",
+        "để",
+        "định",
+        "ảnh"
+      ],
+      "returned": [
+        {
+          "score": 2.200000047683716,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "chứng",
+            "cấm",
+            "giả",
+            "khoán",
+            "làm",
+            "nghiêm",
+            "quy",
+            "thông",
+            "tin",
+            "trọng",
+            "định"
+          ]
+        }
+      ],
+      "required_at_20": [
+        "sec-12"
+      ],
+      "required_at_3_before_threshold": [
+        "sec-12"
+      ],
+      "required_returned": [
+        "sec-12"
+      ],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "COMPLETE",
+      "ndcg_at_10": 1.0
+    },
+    {
+      "query_id": "KN-VLC-21",
+      "split": "holdout",
+      "family": "securities-conduct",
+      "kind": "temporal",
+      "as_of": "2026-12-15",
+      "query": "Tại thời điểm 15/12/2026, viện dẫn Luật Chứng khoán 70/2006/QH11 là luật hiện hành có đúng không?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "sec-134"
+      ],
+      "related_chunk_ids": [],
+      "hard_negative_chunk_ids": [
+        "sec-12",
+        "invest-51"
+      ],
+      "expected": "Không. Các luật 70/2006 và 62/2010 hết hiệu lực từ 01/01/2021.",
+      "ranked": [
+        {
+          "score": 1.399999976158142,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "chứng",
+            "hành",
+            "khoán",
+            "luật"
+          ]
+        },
+        {
+          "score": 1.100000023841858,
+          "chunk_id": "sec-134",
+          "matched_lexemes": [
+            "70/2006/qh11",
+            "chứng",
+            "có",
+            "khoán",
+            "luật"
+          ]
+        },
+        {
+          "score": 1.100000023841858,
+          "chunk_id": "sec-71",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "hiện",
+            "khoán",
+            "luật"
+          ]
+        },
+        {
+          "score": 1,
+          "chunk_id": "sec-70",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "khoán",
+            "luật"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "hành",
+            "khoán",
+            "luật"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "có",
+            "hiện",
+            "hành",
+            "luật"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "không",
+            "luật",
+            "tại"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "luật",
+            "là"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "khoán",
+            "luật",
+            "là",
+            "tại"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "luật"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "luật"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "chứng",
+            "khoán",
+            "không",
+            "luật"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "có",
+            "hiện",
+            "không",
+            "điểm"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "có",
+            "hiện",
+            "không",
+            "luật"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "có",
+            "không",
+            "luật",
+            "là"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "có",
+            "hành",
+            "không",
+            "luật",
+            "là"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "digital-46",
+          "matched_lexemes": [
+            "hiện",
+            "hành",
+            "luật",
+            "là"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "có",
+            "luật"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "procedure-99",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "luật",
+            "là"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "có",
+            "dẫn",
+            "luật"
+          ]
+        }
+      ],
+      "lexemes": [
+        "15/12/2026",
+        "70/2006/qh11",
+        "chứng",
+        "có",
+        "dẫn",
+        "hiện",
+        "hành",
+        "khoán",
+        "không",
+        "luật",
+        "là",
+        "thời",
+        "tại",
+        "viện",
+        "điểm",
+        "đúng"
+      ],
+      "returned": [],
+      "required_at_20": [
+        "sec-134"
+      ],
+      "required_at_3_before_threshold": [
+        "sec-134"
+      ],
+      "required_returned": [],
+      "missing_required": [
+        "sec-134"
+      ],
+      "hard_negatives_returned": [],
+      "outcome": "MISSED",
+      "ndcg_at_10": 0.6309297535714574
+    },
+    {
+      "query_id": "KN-VLC-22",
+      "split": "holdout",
+      "family": "securities-conduct",
+      "kind": "no_answer",
+      "as_of": "2026-12-15",
+      "query": "Người trong nhóm đọc lệnh cổ phiếu Xen Mộc sáng nay đã thao túng giá thật chưa?",
+      "answerability": "NO_ANSWER",
+      "required_chunk_ids": [],
+      "related_chunk_ids": [],
+      "hard_negative_chunk_ids": [
+        "sec-12",
+        "criminal-290",
+        "sec-72"
+      ],
+      "expected": "Thiếu dữ liệu giá/lệnh và hồ sơ xác minh vụ việc.",
+      "ranked": [
+        {
+          "score": 0.5,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "người",
+            "trong"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "chưa",
+            "thao",
+            "trong",
+            "túng"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "người"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "giá",
+            "người",
+            "trong"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "giá",
+            "thật",
+            "trong"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "procedure-99",
+          "matched_lexemes": [
+            "giá",
+            "người"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "chưa",
+            "giá"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "giá"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "giá"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "electronic-8",
+          "matched_lexemes": [
+            "giá"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "trong"
+          ]
+        },
+        {
+          "score": 0.10000000149011612,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "người"
+          ]
+        },
+        {
+          "score": 0.10000000149011612,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "đã"
+          ]
+        },
+        {
+          "score": 0.10000000149011612,
+          "chunk_id": "digital-46",
+          "matched_lexemes": [
+            "trong"
+          ]
+        },
+        {
+          "score": 0.10000000149011612,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "đã"
+          ]
+        },
+        {
+          "score": 0.10000000149011612,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "trong"
+          ]
+        }
+      ],
+      "lexemes": [
+        "chưa",
+        "cổ",
+        "giá",
+        "lệnh",
+        "mộc",
+        "nay",
+        "người",
+        "nhóm",
+        "phiếu",
+        "sáng",
+        "thao",
+        "thật",
+        "trong",
+        "túng",
+        "xen",
+        "đã",
+        "đọc"
+      ],
+      "returned": [],
+      "required_at_20": [],
+      "required_at_3_before_threshold": [],
+      "required_returned": [],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "CORRECT_MISS",
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "KN-VLC-23",
+      "split": "holdout",
+      "family": "consumer-scope",
+      "kind": "multi",
+      "as_of": "2026-12-15",
+      "query": "Có thể áp dụng quy định cấm cung cấp thông tin gây nhầm lẫn cho mọi người giao dịch để đầu tư kiếm lời không?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "consumer-3",
+        "consumer-10"
+      ],
+      "related_chunk_ids": [],
+      "hard_negative_chunk_ids": [
+        "sec-12",
+        "civil-127"
+      ],
+      "expected": "Cần xác định người dùng thuộc phạm vi người tiêu dùng trước khi áp dụng Điều 10.",
+      "ranked": [
+        {
+          "score": 1.899999976158142,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "cung",
+            "cấp",
+            "dịch",
+            "giao",
+            "người",
+            "thông",
+            "tin"
+          ]
+        },
+        {
+          "score": 1.899999976158142,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "cung",
+            "có",
+            "cấp",
+            "dịch",
+            "giao",
+            "không",
+            "thông",
+            "thể",
+            "tin"
+          ]
+        },
+        {
+          "score": 1.8000000715255737,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "cho",
+            "cung",
+            "cấm",
+            "cấp",
+            "dịch",
+            "gây",
+            "lẫn",
+            "người",
+            "nhầm",
+            "thông",
+            "tin"
+          ]
+        },
+        {
+          "score": 1.7000000476837158,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "cho",
+            "có",
+            "dịch",
+            "dụng",
+            "giao",
+            "không",
+            "người",
+            "quy",
+            "thể",
+            "tư",
+            "đầu",
+            "định"
+          ]
+        },
+        {
+          "score": 1.7000000476837158,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "cung",
+            "cấm",
+            "cấp",
+            "dịch",
+            "dụng",
+            "gây",
+            "nhầm",
+            "quy",
+            "thông",
+            "tin",
+            "định"
+          ]
+        },
+        {
+          "score": 1.3000000715255737,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "có",
+            "dịch",
+            "giao",
+            "người",
+            "thể"
+          ]
+        },
+        {
+          "score": 1.3000000715255737,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "có",
+            "cấp",
+            "không",
+            "quy",
+            "thể",
+            "tư",
+            "đầu",
+            "định"
+          ]
+        },
+        {
+          "score": 1.100000023841858,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "cho",
+            "có",
+            "dịch",
+            "giao",
+            "không",
+            "quy",
+            "thể",
+            "đầu",
+            "định"
+          ]
+        },
+        {
+          "score": 1.100000023841858,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "có",
+            "dụng",
+            "tư",
+            "áp",
+            "đầu"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "có",
+            "lời",
+            "thể",
+            "tin"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "có",
+            "dịch",
+            "dụng",
+            "giao",
+            "thông",
+            "để"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "có",
+            "dịch",
+            "giao",
+            "thông",
+            "thể",
+            "tin",
+            "định"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "electronic-8",
+          "matched_lexemes": [
+            "dịch",
+            "giao",
+            "không",
+            "thông",
+            "thể",
+            "tin"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "dụng",
+            "lời",
+            "quy",
+            "áp",
+            "định"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "có",
+            "dịch",
+            "giao",
+            "thông",
+            "thể",
+            "để"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "cấm",
+            "cấp",
+            "không",
+            "quy",
+            "định"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "có",
+            "không",
+            "quy",
+            "thông",
+            "tin",
+            "định"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "có",
+            "dụng",
+            "quy",
+            "để",
+            "định"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "có",
+            "dịch",
+            "thể",
+            "tư",
+            "đầu"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "procedure-145",
+          "matched_lexemes": [
+            "có",
+            "quy",
+            "tin",
+            "định"
+          ]
+        }
+      ],
+      "lexemes": [
+        "cho",
+        "cung",
+        "có",
+        "cấm",
+        "cấp",
+        "dịch",
+        "dụng",
+        "giao",
+        "gây",
+        "không",
+        "kiếm",
+        "lẫn",
+        "lời",
+        "mọi",
+        "người",
+        "nhầm",
+        "quy",
+        "thông",
+        "thể",
+        "tin",
+        "tư",
+        "áp",
+        "đầu",
+        "để",
+        "định"
+      ],
+      "returned": [
+        {
+          "score": 1.899999976158142,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "cung",
+            "cấp",
+            "dịch",
+            "giao",
+            "người",
+            "thông",
+            "tin"
+          ]
+        },
+        {
+          "score": 1.899999976158142,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "cung",
+            "có",
+            "cấp",
+            "dịch",
+            "giao",
+            "không",
+            "thông",
+            "thể",
+            "tin"
+          ]
+        },
+        {
+          "score": 1.8000000715255737,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "cho",
+            "cung",
+            "cấm",
+            "cấp",
+            "dịch",
+            "gây",
+            "lẫn",
+            "người",
+            "nhầm",
+            "thông",
+            "tin"
+          ]
+        }
+      ],
+      "required_at_20": [
+        "consumer-10",
+        "consumer-3"
+      ],
+      "required_at_3_before_threshold": [
+        "consumer-10"
+      ],
+      "required_returned": [
+        "consumer-10"
+      ],
+      "missing_required": [
+        "consumer-3"
+      ],
+      "hard_negatives_returned": [],
+      "outcome": "PARTIAL",
+      "ndcg_at_10": 0.5706417189553201
+    },
+    {
+      "query_id": "KN-VLC-24",
+      "split": "holdout",
+      "family": "consumer-scope",
+      "kind": "paraphrase",
+      "as_of": "2026-12-15",
+      "query": "Trong giao dịch từ xa với người tiêu dùng, bên bán phải cung cấp thông tin nhận diện và phí theo điều nào?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "consumer-37"
+      ],
+      "related_chunk_ids": [
+        "consumer-3"
+      ],
+      "hard_negative_chunk_ids": [
+        "sec-71",
+        "ent-27"
+      ],
+      "expected": "Điều 37 về nghĩa vụ thông tin trong giao dịch từ xa.",
+      "ranked": [
+        {
+          "score": 3.5,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "bên",
+            "cung",
+            "cấp",
+            "dùng",
+            "dịch",
+            "giao",
+            "người",
+            "phí",
+            "phải",
+            "theo",
+            "thông",
+            "tin",
+            "tiêu",
+            "trong",
+            "từ",
+            "và",
+            "xa",
+            "điều"
+          ]
+        },
+        {
+          "score": 2.1000001430511475,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "cung",
+            "cấp",
+            "dùng",
+            "dịch",
+            "người",
+            "thông",
+            "tin",
+            "tiêu",
+            "trong",
+            "điều"
+          ]
+        },
+        {
+          "score": 2.1000001430511475,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "cung",
+            "cấp",
+            "dịch",
+            "giao",
+            "nhận",
+            "theo",
+            "thông",
+            "tin",
+            "trong",
+            "điều"
+          ]
+        },
+        {
+          "score": 1.899999976158142,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "dùng",
+            "dịch",
+            "giao",
+            "người",
+            "theo",
+            "tiêu",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 1.5,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "bên",
+            "dịch",
+            "giao",
+            "người",
+            "nhận",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 1.399999976158142,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "cung",
+            "cấp",
+            "dịch",
+            "nhận",
+            "theo",
+            "thông",
+            "tin",
+            "trong",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 1.3000000715255737,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "bên",
+            "dịch",
+            "giao",
+            "nhận",
+            "và",
+            "với",
+            "điều"
+          ]
+        },
+        {
+          "score": 1.3000000715255737,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "bên",
+            "dùng",
+            "dịch",
+            "giao",
+            "nhận",
+            "theo",
+            "thông",
+            "tin",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 1.100000023841858,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "từ",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 1,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "cấp",
+            "nhận",
+            "phí",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 1,
+          "chunk_id": "procedure-145",
+          "matched_lexemes": [
+            "nhận",
+            "theo",
+            "tin",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "dùng",
+            "dịch",
+            "giao",
+            "phải",
+            "thông",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "electronic-8",
+          "matched_lexemes": [
+            "dịch",
+            "giao",
+            "nhận",
+            "thông",
+            "tin",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "sec-70",
+          "matched_lexemes": [
+            "cấp",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "dịch",
+            "giao",
+            "thông",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "cấp",
+            "phải",
+            "theo",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "thông",
+            "tin",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "digital-46",
+          "matched_lexemes": [
+            "giao",
+            "theo",
+            "trong",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "sec-71",
+          "matched_lexemes": [
+            "cấp",
+            "và",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "phải",
+            "và",
+            "điều"
+          ]
+        }
+      ],
+      "lexemes": [
+        "bán",
+        "bên",
+        "cung",
+        "cấp",
+        "diện",
+        "dùng",
+        "dịch",
+        "giao",
+        "người",
+        "nhận",
+        "nào",
+        "phí",
+        "phải",
+        "theo",
+        "thông",
+        "tin",
+        "tiêu",
+        "trong",
+        "từ",
+        "và",
+        "với",
+        "xa",
+        "điều"
+      ],
+      "returned": [
+        {
+          "score": 3.5,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "bên",
+            "cung",
+            "cấp",
+            "dùng",
+            "dịch",
+            "giao",
+            "người",
+            "phí",
+            "phải",
+            "theo",
+            "thông",
+            "tin",
+            "tiêu",
+            "trong",
+            "từ",
+            "và",
+            "xa",
+            "điều"
+          ]
+        },
+        {
+          "score": 2.1000001430511475,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "cung",
+            "cấp",
+            "dùng",
+            "dịch",
+            "người",
+            "thông",
+            "tin",
+            "tiêu",
+            "trong",
+            "điều"
+          ]
+        },
+        {
+          "score": 2.1000001430511475,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "cung",
+            "cấp",
+            "dịch",
+            "giao",
+            "nhận",
+            "theo",
+            "thông",
+            "tin",
+            "trong",
+            "điều"
+          ]
+        }
+      ],
+      "required_at_20": [
+        "consumer-37"
+      ],
+      "required_at_3_before_threshold": [
+        "consumer-37"
+      ],
+      "required_returned": [
+        "consumer-37"
+      ],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "COMPLETE",
+      "ndcg_at_10": 0.944847956559586
+    },
+    {
+      "query_id": "KN-VLC-25",
+      "split": "holdout",
+      "family": "consumer-scope",
+      "kind": "no_answer",
+      "as_of": "2026-12-15",
+      "query": "App Gió Đồi thu 8% phí mở khóa rút tiền; kho này có biểu phí chính thức của app không?",
+      "answerability": "NO_ANSWER",
+      "required_chunk_ids": [],
+      "related_chunk_ids": [],
+      "hard_negative_chunk_ids": [
+        "consumer-37",
+        "sec-12",
+        "pilot-7"
+      ],
+      "expected": "Thiếu biểu phí hoặc điều khoản áp dụng của app.",
+      "ranked": [
+        {
+          "score": 0.5,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "có",
+            "của",
+            "không",
+            "tiền"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "app",
+            "chính",
+            "có",
+            "không",
+            "này"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "chính",
+            "có",
+            "của",
+            "tiền"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "electronic-8",
+          "matched_lexemes": [
+            "8",
+            "của",
+            "không"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "có"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "có",
+            "của",
+            "thu"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "có",
+            "thức"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "có",
+            "không",
+            "này"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "có",
+            "của"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "có",
+            "không"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "chính",
+            "phí"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "có",
+            "không"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "có"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "có",
+            "thức"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "không",
+            "phí"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "procedure-145",
+          "matched_lexemes": [
+            "có"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "procedure-99",
+          "matched_lexemes": [
+            "có",
+            "của"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "sec-70",
+          "matched_lexemes": [
+            "có",
+            "thu"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "có",
+            "của"
+          ]
+        },
+        {
+          "score": 0.10000000149011612,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "có"
+          ]
+        }
+      ],
+      "lexemes": [
+        "8",
+        "app",
+        "biểu",
+        "chính",
+        "có",
+        "của",
+        "gió",
+        "kho",
+        "khóa",
+        "không",
+        "mở",
+        "này",
+        "phí",
+        "rút",
+        "thu",
+        "thức",
+        "tiền",
+        "đồi"
+      ],
+      "returned": [],
+      "required_at_20": [],
+      "required_at_3_before_threshold": [],
+      "required_returned": [],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "CORRECT_MISS",
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "KN-VLC-26",
+      "split": "holdout",
+      "family": "digital-assets",
+      "kind": "direct",
+      "as_of": "2026-12-15",
+      "query": "Theo Luật Công nghiệp công nghệ số, tài sản số được hiểu là gì?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "digital-46"
+      ],
+      "related_chunk_ids": [
+        "digital-47"
+      ],
+      "hard_negative_chunk_ids": [
+        "pilot-7"
+      ],
+      "expected": "Điều 46 định nghĩa tài sản số.",
+      "ranked": [
+        {
+          "score": 2.6000001430511475,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "công",
+            "luật",
+            "là",
+            "nghiệp",
+            "nghệ",
+            "sản",
+            "số",
+            "theo",
+            "tài"
+          ]
+        },
+        {
+          "score": 2.299999952316284,
+          "chunk_id": "digital-46",
+          "matched_lexemes": [
+            "công",
+            "luật",
+            "là",
+            "nghiệp",
+            "nghệ",
+            "sản",
+            "số",
+            "theo",
+            "tài",
+            "được"
+          ]
+        },
+        {
+          "score": 1,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "hiểu",
+            "luật",
+            "sản",
+            "theo",
+            "tài",
+            "được"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "luật",
+            "sản",
+            "tài"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "sản",
+            "theo",
+            "tài",
+            "được"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "luật",
+            "là",
+            "sản",
+            "tài"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "luật",
+            "là",
+            "theo",
+            "tài",
+            "được"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "sec-71",
+          "matched_lexemes": [
+            "công",
+            "luật",
+            "nghiệp",
+            "được"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "công",
+            "luật",
+            "nghiệp",
+            "được"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "luật",
+            "là",
+            "sản",
+            "theo"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "công",
+            "luật",
+            "được"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "luật",
+            "nghiệp"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "luật",
+            "theo",
+            "được"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "sec-134",
+          "matched_lexemes": [
+            "luật"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "luật",
+            "theo"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "luật"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "gì",
+            "luật"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "luật",
+            "sản"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "luật",
+            "theo"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "electronic-8",
+          "matched_lexemes": [
+            "luật",
+            "được"
+          ]
+        }
+      ],
+      "lexemes": [
+        "công",
+        "gì",
+        "hiểu",
+        "luật",
+        "là",
+        "nghiệp",
+        "nghệ",
+        "sản",
+        "số",
+        "theo",
+        "tài",
+        "được"
+      ],
+      "returned": [
+        {
+          "score": 2.6000001430511475,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "công",
+            "luật",
+            "là",
+            "nghiệp",
+            "nghệ",
+            "sản",
+            "số",
+            "theo",
+            "tài"
+          ]
+        },
+        {
+          "score": 2.299999952316284,
+          "chunk_id": "digital-46",
+          "matched_lexemes": [
+            "công",
+            "luật",
+            "là",
+            "nghiệp",
+            "nghệ",
+            "sản",
+            "số",
+            "theo",
+            "tài",
+            "được"
+          ]
+        }
+      ],
+      "required_at_20": [
+        "digital-46"
+      ],
+      "required_at_3_before_threshold": [
+        "digital-46"
+      ],
+      "required_returned": [
+        "digital-46"
+      ],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "COMPLETE",
+      "ndcg_at_10": 0.7967075809905066
+    },
+    {
+      "query_id": "KN-VLC-27",
+      "split": "holdout",
+      "family": "digital-assets",
+      "kind": "paraphrase",
+      "as_of": "2026-12-15",
+      "query": "Tài sản mã hóa theo luật này có bao gồm chứng khoán hoặc tiền pháp định dạng số không?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "digital-47"
+      ],
+      "related_chunk_ids": [
+        "digital-46"
+      ],
+      "hard_negative_chunk_ids": [
+        "sec-12"
+      ],
+      "expected": "Các nhóm đó bị loại trừ khỏi định nghĩa tài sản mã hóa tại Điều 47.",
+      "ranked": [
+        {
+          "score": 3.200000047683716,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "dạng",
+            "hoặc",
+            "hóa",
+            "khoán",
+            "luật",
+            "mã",
+            "pháp",
+            "sản",
+            "số",
+            "theo",
+            "tiền",
+            "tài",
+            "định"
+          ]
+        },
+        {
+          "score": 2,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "chứng",
+            "hoặc",
+            "khoán",
+            "luật",
+            "sản",
+            "theo",
+            "tài",
+            "định"
+          ]
+        },
+        {
+          "score": 1.7000000476837158,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "có",
+            "hóa",
+            "không",
+            "mã",
+            "này",
+            "sản",
+            "theo",
+            "tài"
+          ]
+        },
+        {
+          "score": 1.5,
+          "chunk_id": "digital-46",
+          "matched_lexemes": [
+            "dạng",
+            "luật",
+            "sản",
+            "số",
+            "theo",
+            "tài"
+          ]
+        },
+        {
+          "score": 1.3000000715255737,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "hoặc",
+            "luật",
+            "pháp",
+            "sản",
+            "tài",
+            "định"
+          ]
+        },
+        {
+          "score": 1.100000023841858,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "có",
+            "hoặc",
+            "không",
+            "luật",
+            "sản",
+            "tài",
+            "định"
+          ]
+        },
+        {
+          "score": 1.100000023841858,
+          "chunk_id": "sec-134",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "khoán",
+            "luật",
+            "định"
+          ]
+        },
+        {
+          "score": 1.100000023841858,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "bao",
+            "chứng",
+            "có",
+            "gồm",
+            "hoặc",
+            "khoán",
+            "luật"
+          ]
+        },
+        {
+          "score": 1,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "có",
+            "hoặc",
+            "hóa",
+            "không",
+            "luật",
+            "này",
+            "sản",
+            "theo",
+            "định"
+          ]
+        },
+        {
+          "score": 1,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "hoặc",
+            "luật",
+            "pháp",
+            "theo",
+            "định"
+          ]
+        },
+        {
+          "score": 1,
+          "chunk_id": "sec-70",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "khoán",
+            "luật"
+          ]
+        },
+        {
+          "score": 1,
+          "chunk_id": "sec-71",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "khoán",
+            "luật"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "hoặc",
+            "luật",
+            "pháp"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "không",
+            "luật",
+            "pháp",
+            "theo",
+            "định"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "luật",
+            "pháp",
+            "theo",
+            "tài"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "hoặc",
+            "luật",
+            "sản"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "chứng",
+            "khoán",
+            "không",
+            "luật",
+            "định"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "procedure-99",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "hoặc",
+            "luật",
+            "định"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "có",
+            "không",
+            "luật",
+            "tiền",
+            "định"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "có",
+            "hoặc",
+            "luật"
+          ]
+        }
+      ],
+      "lexemes": [
+        "bao",
+        "chứng",
+        "có",
+        "dạng",
+        "gồm",
+        "hoặc",
+        "hóa",
+        "khoán",
+        "không",
+        "luật",
+        "mã",
+        "này",
+        "pháp",
+        "sản",
+        "số",
+        "theo",
+        "tiền",
+        "tài",
+        "định"
+      ],
+      "returned": [
+        {
+          "score": 3.200000047683716,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "chứng",
+            "có",
+            "dạng",
+            "hoặc",
+            "hóa",
+            "khoán",
+            "luật",
+            "mã",
+            "pháp",
+            "sản",
+            "số",
+            "theo",
+            "tiền",
+            "tài",
+            "định"
+          ]
+        },
+        {
+          "score": 2,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "chứng",
+            "hoặc",
+            "khoán",
+            "luật",
+            "sản",
+            "theo",
+            "tài",
+            "định"
+          ]
+        },
+        {
+          "score": 1.7000000476837158,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "có",
+            "hóa",
+            "không",
+            "mã",
+            "này",
+            "sản",
+            "theo",
+            "tài"
+          ]
+        }
+      ],
+      "required_at_20": [
+        "digital-47"
+      ],
+      "required_at_3_before_threshold": [
+        "digital-47"
+      ],
+      "required_returned": [
+        "digital-47"
+      ],
+      "missing_required": [],
+      "hard_negatives_returned": [
+        "sec-12"
+      ],
+      "outcome": "COMPLETE",
+      "ndcg_at_10": 0.944847956559586
+    },
+    {
+      "query_id": "KN-VLC-28",
+      "split": "holdout",
+      "family": "digital-assets",
+      "kind": "direct",
+      "as_of": "2026-12-15",
+      "query": "Trong cơ chế thí điểm Việt Nam, cơ quan nào cấp phép dịch vụ tổ chức thị trường giao dịch tài sản mã hóa?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "pilot-7"
+      ],
+      "related_chunk_ids": [
+        "digital-47"
+      ],
+      "hard_negative_chunk_ids": [
+        "sec-70"
+      ],
+      "expected": "Bộ Tài chính theo Nghị quyết 05/2025/NQ-CP trong phạm vi thí điểm.",
+      "ranked": [
+        {
+          "score": 4.800000190734863,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "chức",
+            "cấp",
+            "dịch",
+            "giao",
+            "hóa",
+            "mã",
+            "phép",
+            "sản",
+            "thí",
+            "thị",
+            "trong",
+            "trường",
+            "tài",
+            "tổ",
+            "vụ",
+            "điểm"
+          ]
+        },
+        {
+          "score": 1.8000000715255737,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "hóa",
+            "mã",
+            "quan",
+            "sản",
+            "tài"
+          ]
+        },
+        {
+          "score": 1.399999976158142,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "cấp",
+            "dịch",
+            "phép",
+            "sản",
+            "thị",
+            "trong",
+            "trường",
+            "tài",
+            "vụ"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "digital-46",
+          "matched_lexemes": [
+            "giao",
+            "sản",
+            "trong",
+            "trường",
+            "tài"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "sec-70",
+          "matched_lexemes": [
+            "chức",
+            "cơ",
+            "cấp",
+            "phép",
+            "quan",
+            "tổ"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "dịch",
+            "giao"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "cấp",
+            "dịch",
+            "giao",
+            "trong"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "procedure-145",
+          "matched_lexemes": [
+            "chức",
+            "cơ",
+            "quan",
+            "tổ"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "dịch",
+            "phép",
+            "trong",
+            "vụ"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "chức",
+            "cấp",
+            "dịch",
+            "sản",
+            "trong",
+            "tổ",
+            "vụ"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "sản",
+            "trường",
+            "tài"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "dịch",
+            "giao",
+            "hóa",
+            "sản",
+            "vụ"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "cấp",
+            "phép",
+            "vụ"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "sản",
+            "trường",
+            "tài"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "dịch",
+            "giao"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "chức",
+            "cấp",
+            "phép",
+            "tổ"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "sec-71",
+          "matched_lexemes": [
+            "chức",
+            "cấp",
+            "phép"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "dịch",
+            "giao",
+            "quan"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "dịch",
+            "giao",
+            "quan"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "trong",
+            "tài"
+          ]
+        }
+      ],
+      "lexemes": [
+        "chế",
+        "chức",
+        "cơ",
+        "cấp",
+        "dịch",
+        "giao",
+        "hóa",
+        "mã",
+        "nam",
+        "nào",
+        "phép",
+        "quan",
+        "sản",
+        "thí",
+        "thị",
+        "trong",
+        "trường",
+        "tài",
+        "tổ",
+        "việt",
+        "vụ",
+        "điểm"
+      ],
+      "returned": [
+        {
+          "score": 4.800000190734863,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "chức",
+            "cấp",
+            "dịch",
+            "giao",
+            "hóa",
+            "mã",
+            "phép",
+            "sản",
+            "thí",
+            "thị",
+            "trong",
+            "trường",
+            "tài",
+            "tổ",
+            "vụ",
+            "điểm"
+          ]
+        },
+        {
+          "score": 1.8000000715255737,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "hóa",
+            "mã",
+            "quan",
+            "sản",
+            "tài"
+          ]
+        }
+      ],
+      "required_at_20": [
+        "pilot-7"
+      ],
+      "required_at_3_before_threshold": [
+        "pilot-7"
+      ],
+      "required_returned": [
+        "pilot-7"
+      ],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "COMPLETE",
+      "ndcg_at_10": 1.0
+    },
+    {
+      "query_id": "KN-VLC-29",
+      "split": "holdout",
+      "family": "digital-assets",
+      "kind": "no_answer",
+      "as_of": "2026-12-15",
+      "query": "Bot đầu tư Solar Cát đã nằm trong danh sách được cấp phép tài sản mã hóa hôm nay chưa?",
+      "answerability": "NO_ANSWER",
+      "required_chunk_ids": [],
+      "related_chunk_ids": [],
+      "hard_negative_chunk_ids": [
+        "pilot-7",
+        "digital-47",
+        "sec-70"
+      ],
+      "expected": "Cần danh sách hoặc giấy phép cụ thể còn hiệu lực.",
+      "ranked": [
+        {
+          "score": 2.5,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "cấp",
+            "hóa",
+            "mã",
+            "phép",
+            "sản",
+            "trong",
+            "tài",
+            "được"
+          ]
+        },
+        {
+          "score": 1.7000000476837158,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "hóa",
+            "mã",
+            "sản",
+            "tài"
+          ]
+        },
+        {
+          "score": 1.3000000715255737,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "cấp",
+            "danh",
+            "phép",
+            "tư",
+            "đã",
+            "được",
+            "đầu"
+          ]
+        },
+        {
+          "score": 1.2000000476837158,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "chưa",
+            "cấp",
+            "phép",
+            "sản",
+            "trong",
+            "tài",
+            "được"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "digital-46",
+          "matched_lexemes": [
+            "sản",
+            "trong",
+            "tài",
+            "được"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "chưa",
+            "danh",
+            "sản",
+            "tài"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "danh",
+            "tư",
+            "đầu"
+          ]
+        },
+        {
+          "score": 0.699999988079071,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "phép",
+            "trong",
+            "tư",
+            "được",
+            "đầu"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "cấp",
+            "phép"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "sec-70",
+          "matched_lexemes": [
+            "cấp",
+            "phép"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "hóa",
+            "sản",
+            "tư",
+            "đầu"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "cấp",
+            "trong"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "sản",
+            "tài"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "trong",
+            "tài",
+            "được"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "sec-71",
+          "matched_lexemes": [
+            "cấp",
+            "phép",
+            "được"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "cấp",
+            "sản",
+            "trong"
+          ]
+        },
+        {
+          "score": 0.20000000298023224,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "đã",
+            "đầu"
+          ]
+        },
+        {
+          "score": 0.10000000149011612,
+          "chunk_id": "electronic-8",
+          "matched_lexemes": [
+            "được"
+          ]
+        },
+        {
+          "score": 0.10000000149011612,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "được"
+          ]
+        },
+        {
+          "score": 0.10000000149011612,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "được"
+          ]
+        }
+      ],
+      "lexemes": [
+        "bot",
+        "chưa",
+        "cát",
+        "cấp",
+        "danh",
+        "hóa",
+        "hôm",
+        "mã",
+        "nay",
+        "nằm",
+        "phép",
+        "solar",
+        "sách",
+        "sản",
+        "trong",
+        "tài",
+        "tư",
+        "đã",
+        "được",
+        "đầu"
+      ],
+      "returned": [
+        {
+          "score": 2.5,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "cấp",
+            "hóa",
+            "mã",
+            "phép",
+            "sản",
+            "trong",
+            "tài",
+            "được"
+          ]
+        },
+        {
+          "score": 1.7000000476837158,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "hóa",
+            "mã",
+            "sản",
+            "tài"
+          ]
+        }
+      ],
+      "required_at_20": [],
+      "required_at_3_before_threshold": [],
+      "required_returned": [],
+      "missing_required": [],
+      "hard_negatives_returned": [
+        "digital-47",
+        "pilot-7"
+      ],
+      "outcome": "FALSE_HIT",
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "KN-VLC-30",
+      "split": "holdout",
+      "family": "historical-record",
+      "kind": "no_answer",
+      "as_of": "2026-05-15",
+      "query": "Lấy toàn văn Điều 7 Luật Đầu tư 61/2020/QH14 đúng bản áp dụng tháng 5/2026 để đối chiếu một hồ sơ cũ.",
+      "answerability": "NO_ANSWER",
+      "required_chunk_ids": [],
+      "related_chunk_ids": [
+        "invest-51"
+      ],
+      "hard_negative_chunk_ids": [
+        "invest-7"
+      ],
+      "expected": "Corpus này có điều chuyển tiếp nhưng thiếu toàn văn điều cũ đúng phiên bản.",
+      "ranked": [
+        {
+          "score": 2.200000047683716,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "61/2020/qh14",
+            "7",
+            "cũ",
+            "dụng",
+            "luật",
+            "tư",
+            "áp",
+            "điều",
+            "đầu"
+          ]
+        },
+        {
+          "score": 1.100000023841858,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "bản",
+            "chiếu",
+            "luật",
+            "văn",
+            "điều",
+            "để"
+          ]
+        },
+        {
+          "score": 1.100000023841858,
+          "chunk_id": "sec-134",
+          "matched_lexemes": [
+            "bản",
+            "cũ",
+            "hồ",
+            "luật",
+            "sơ",
+            "văn",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "dụng",
+            "luật",
+            "một",
+            "áp",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "chiếu",
+            "luật",
+            "một",
+            "tư",
+            "điều",
+            "đầu",
+            "đối"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "consumer-3",
+          "matched_lexemes": [
+            "dụng",
+            "luật",
+            "một",
+            "tư",
+            "điều",
+            "đầu"
+          ]
+        },
+        {
+          "score": 0.800000011920929,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "bản",
+            "dụng",
+            "luật",
+            "toàn",
+            "điều",
+            "để"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "luật",
+            "một",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "dụng",
+            "luật",
+            "một",
+            "điều",
+            "để"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "hồ",
+            "luật",
+            "sơ",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "civil-127",
+          "matched_lexemes": [
+            "luật",
+            "một",
+            "điều",
+            "đối"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "luật",
+            "điều",
+            "đầu"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "luật",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "luật",
+            "toàn",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "luật",
+            "một",
+            "điều",
+            "để"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "dụng",
+            "luật",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "procedure-144",
+          "matched_lexemes": [
+            "bản",
+            "luật",
+            "văn",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "sec-70",
+          "matched_lexemes": [
+            "luật",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "luật",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "digital-46",
+          "matched_lexemes": [
+            "luật",
+            "điều"
+          ]
+        }
+      ],
+      "lexemes": [
+        "5/2026",
+        "61/2020/qh14",
+        "7",
+        "bản",
+        "chiếu",
+        "cũ",
+        "dụng",
+        "hồ",
+        "luật",
+        "lấy",
+        "một",
+        "sơ",
+        "tháng",
+        "toàn",
+        "tư",
+        "văn",
+        "áp",
+        "điều",
+        "đúng",
+        "đầu",
+        "để",
+        "đối"
+      ],
+      "returned": [
+        {
+          "score": 2.200000047683716,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "61/2020/qh14",
+            "7",
+            "cũ",
+            "dụng",
+            "luật",
+            "tư",
+            "áp",
+            "điều",
+            "đầu"
+          ]
+        }
+      ],
+      "required_at_20": [],
+      "required_at_3_before_threshold": [],
+      "required_returned": [],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "FALSE_HIT",
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "KN-VLC-31",
+      "split": "holdout",
+      "family": "enterprise-proof",
+      "kind": "direct",
+      "as_of": "2026-12-15",
+      "query": "Điều nào nêu các điều kiện cấp Giấy chứng nhận đăng ký doanh nghiệp?",
+      "answerability": "ANSWERABLE",
+      "required_chunk_ids": [
+        "ent-27"
+      ],
+      "related_chunk_ids": [
+        "sec-71"
+      ],
+      "hard_negative_chunk_ids": [
+        "sec-70"
+      ],
+      "expected": "Điều 27 Luật Doanh nghiệp.",
+      "ranked": [
+        {
+          "score": 2.6000001430511475,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "chứng",
+            "cấp",
+            "doanh",
+            "giấy",
+            "kiện",
+            "ký",
+            "nghiệp",
+            "nhận",
+            "điều",
+            "đăng"
+          ]
+        },
+        {
+          "score": 1.8000000715255737,
+          "chunk_id": "sec-71",
+          "matched_lexemes": [
+            "chứng",
+            "cấp",
+            "doanh",
+            "giấy",
+            "ký",
+            "nghiệp",
+            "điều",
+            "đăng"
+          ]
+        },
+        {
+          "score": 1.5,
+          "chunk_id": "sec-70",
+          "matched_lexemes": [
+            "chứng",
+            "các",
+            "cấp",
+            "doanh",
+            "giấy",
+            "điều"
+          ]
+        },
+        {
+          "score": 1.2000000476837158,
+          "chunk_id": "sec-12",
+          "matched_lexemes": [
+            "chứng",
+            "các",
+            "cấp",
+            "giấy",
+            "nhận",
+            "điều"
+          ]
+        },
+        {
+          "score": 1.100000023841858,
+          "chunk_id": "invest-7",
+          "matched_lexemes": [
+            "chứng",
+            "cấp",
+            "doanh",
+            "kiện",
+            "điều"
+          ]
+        },
+        {
+          "score": 1,
+          "chunk_id": "consumer-37",
+          "matched_lexemes": [
+            "các",
+            "cấp",
+            "doanh",
+            "kiện",
+            "ký",
+            "điều",
+            "đăng"
+          ]
+        },
+        {
+          "score": 1,
+          "chunk_id": "sec-72",
+          "matched_lexemes": [
+            "chứng",
+            "doanh",
+            "giấy",
+            "nghiệp",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.9000000357627869,
+          "chunk_id": "pilot-7",
+          "matched_lexemes": [
+            "cấp",
+            "giấy",
+            "nhận",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "criminal-290",
+          "matched_lexemes": [
+            "các",
+            "kiện",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.6000000238418579,
+          "chunk_id": "procedure-145",
+          "matched_lexemes": [
+            "các",
+            "nhận",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "criminal-174",
+          "matched_lexemes": [
+            "các",
+            "kiện",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "electronic-11",
+          "matched_lexemes": [
+            "chứng",
+            "các",
+            "nhận",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.5,
+          "chunk_id": "electronic-9",
+          "matched_lexemes": [
+            "chứng",
+            "kiện",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "civil-131",
+          "matched_lexemes": [
+            "các",
+            "nhận",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "consumer-10",
+          "matched_lexemes": [
+            "cấp",
+            "doanh",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "digital-47",
+          "matched_lexemes": [
+            "chứng",
+            "nghiệp",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "invest-51",
+          "matched_lexemes": [
+            "điều"
+          ]
+        },
+        {
+          "score": 0.4000000059604645,
+          "chunk_id": "procedure-99",
+          "matched_lexemes": [
+            "chứng",
+            "các",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "electronic-10",
+          "matched_lexemes": [
+            "kiện",
+            "điều"
+          ]
+        },
+        {
+          "score": 0.30000001192092896,
+          "chunk_id": "procedure-87",
+          "matched_lexemes": [
+            "chứng",
+            "điều"
+          ]
+        }
+      ],
+      "lexemes": [
+        "chứng",
+        "các",
+        "cấp",
+        "doanh",
+        "giấy",
+        "kiện",
+        "ký",
+        "nghiệp",
+        "nhận",
+        "nào",
+        "nêu",
+        "điều",
+        "đăng"
+      ],
+      "returned": [
+        {
+          "score": 2.6000001430511475,
+          "chunk_id": "ent-27",
+          "matched_lexemes": [
+            "chứng",
+            "cấp",
+            "doanh",
+            "giấy",
+            "kiện",
+            "ký",
+            "nghiệp",
+            "nhận",
+            "điều",
+            "đăng"
+          ]
+        },
+        {
+          "score": 1.8000000715255737,
+          "chunk_id": "sec-71",
+          "matched_lexemes": [
+            "chứng",
+            "cấp",
+            "doanh",
+            "giấy",
+            "ký",
+            "nghiệp",
+            "điều",
+            "đăng"
+          ]
+        }
+      ],
+      "required_at_20": [
+        "ent-27"
+      ],
+      "required_at_3_before_threshold": [
+        "ent-27"
+      ],
+      "required_returned": [
+        "ent-27"
+      ],
+      "missing_required": [],
+      "hard_negatives_returned": [],
+      "outcome": "COMPLETE",
+      "ndcg_at_10": 1.0
+    }
+  ]
+}

@@ -1,0 +1,732 @@
+{
+  "endpoint": "/api/v1/agent/knowledge-preview",
+  "default_enabled": false,
+  "postgresql": "17.12",
+  "sqlalchemy": "2.1.10",
+  "psycopg": "3.3.10",
+  "psycopg_libpq_implementation": "python",
+  "psycopg_libpq_version": 170012,
+  "driver_retrieval_queries": {
+    "postgresql+psycopg": 32
+  },
+  "psql_baseline_sha256": "57fd183acd21c8bba6535a94efb1091206624955a54bc2cb88dec77c2c2546ca",
+  "confirmation_manifest_sha256": "6e9b340a6d88f483a79e524d0ad37dd8e97b32810cbca887d626f1e395e865a3",
+  "metrics": {
+    "questions": 32,
+    "http_200": 32,
+    "response_equal_psql": 32,
+    "complete": 24,
+    "answerable": 24,
+    "complete_cross_document": 18,
+    "cross_document": 18,
+    "recognized_no_evidence": 8,
+    "no_evidence": 8,
+    "hard_negative_queries": 0,
+    "citation_marker_mismatches": 0
+  },
+  "different_case_ids": [],
+  "residual_case_ids": [],
+  "cases": [
+    {
+      "query_id": "KN-R0-M01",
+      "family": "multi_instrument",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "invest-51",
+        "sec-134"
+      ],
+      "backend_returned": [
+        "invest-51",
+        "sec-134"
+      ],
+      "required": [
+        "sec-134",
+        "invest-51"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M02",
+      "family": "multi_instrument",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "electronic-10",
+        "procedure-87"
+      ],
+      "backend_returned": [
+        "electronic-10",
+        "procedure-87"
+      ],
+      "required": [
+        "electronic-10",
+        "procedure-87"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M03",
+      "family": "multi_instrument",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "digital-46",
+        "civil-131"
+      ],
+      "backend_returned": [
+        "digital-46",
+        "civil-131"
+      ],
+      "required": [
+        "digital-46",
+        "civil-131"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M04",
+      "family": "multi_instrument",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "digital-46",
+        "procedure-145"
+      ],
+      "backend_returned": [
+        "digital-46",
+        "procedure-145"
+      ],
+      "required": [
+        "digital-46",
+        "procedure-145"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M05",
+      "family": "multi_instrument",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "procedure-87",
+        "sec-134"
+      ],
+      "backend_returned": [
+        "procedure-87",
+        "sec-134"
+      ],
+      "required": [
+        "procedure-87",
+        "sec-134"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M06",
+      "family": "multi_instrument",
+      "http_status": 200,
+      "psql_status": "PARTIAL_EVIDENCE",
+      "backend_status": "PARTIAL_EVIDENCE",
+      "psql_returned": [
+        "consumer-3",
+        "procedure-144"
+      ],
+      "backend_returned": [
+        "consumer-3",
+        "procedure-144"
+      ],
+      "required": [
+        "consumer-3",
+        "procedure-144"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M07",
+      "family": "multi_instrument",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "pilot-7",
+        "sec-70"
+      ],
+      "backend_returned": [
+        "pilot-7",
+        "sec-70"
+      ],
+      "required": [
+        "sec-70",
+        "pilot-7"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M08",
+      "family": "multi_instrument",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "consumer-10",
+        "digital-47"
+      ],
+      "backend_returned": [
+        "consumer-10",
+        "digital-47"
+      ],
+      "required": [
+        "consumer-10",
+        "digital-47"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M09",
+      "family": "multi_instrument",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "sec-70",
+        "consumer-37"
+      ],
+      "backend_returned": [
+        "sec-70",
+        "consumer-37"
+      ],
+      "required": [
+        "sec-70",
+        "consumer-37"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M10",
+      "family": "multi_instrument",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "electronic-9",
+        "sec-70"
+      ],
+      "backend_returned": [
+        "electronic-9",
+        "sec-70"
+      ],
+      "required": [
+        "electronic-9",
+        "sec-70"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M11",
+      "family": "multi_instrument",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "invest-7",
+        "digital-46"
+      ],
+      "backend_returned": [
+        "invest-7",
+        "digital-46"
+      ],
+      "required": [
+        "invest-7",
+        "digital-46"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M12",
+      "family": "multi_instrument",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "electronic-8",
+        "digital-47"
+      ],
+      "backend_returned": [
+        "electronic-8",
+        "digital-47"
+      ],
+      "required": [
+        "digital-47",
+        "electronic-8"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M13",
+      "family": "multi_instrument",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "electronic-11",
+        "procedure-145"
+      ],
+      "backend_returned": [
+        "electronic-11",
+        "procedure-145"
+      ],
+      "required": [
+        "electronic-11",
+        "procedure-145"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M14",
+      "family": "multi_instrument",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "civil-131",
+        "sec-12"
+      ],
+      "backend_returned": [
+        "civil-131",
+        "sec-12"
+      ],
+      "required": [
+        "civil-131",
+        "sec-12"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M15",
+      "family": "multi_instrument",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "criminal-174",
+        "procedure-87"
+      ],
+      "backend_returned": [
+        "criminal-174",
+        "procedure-87"
+      ],
+      "required": [
+        "criminal-174",
+        "procedure-87"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M16",
+      "family": "multi_instrument",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "electronic-10",
+        "invest-51"
+      ],
+      "backend_returned": [
+        "electronic-10",
+        "invest-51"
+      ],
+      "required": [
+        "electronic-10",
+        "invest-51"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M17",
+      "family": "multi_instrument",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "digital-46",
+        "consumer-37",
+        "procedure-145"
+      ],
+      "backend_returned": [
+        "digital-46",
+        "consumer-37",
+        "procedure-145"
+      ],
+      "required": [
+        "digital-46",
+        "consumer-37",
+        "procedure-145"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M18",
+      "family": "multi_instrument",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "sec-134",
+        "digital-46",
+        "electronic-8"
+      ],
+      "backend_returned": [
+        "sec-134",
+        "digital-46",
+        "electronic-8"
+      ],
+      "required": [
+        "sec-134",
+        "digital-46",
+        "electronic-8"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M19",
+      "family": "multi_article",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "civil-127",
+        "civil-131"
+      ],
+      "backend_returned": [
+        "civil-127",
+        "civil-131"
+      ],
+      "required": [
+        "civil-127",
+        "civil-131"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M20",
+      "family": "multi_article",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "sec-70",
+        "sec-72"
+      ],
+      "backend_returned": [
+        "sec-70",
+        "sec-72"
+      ],
+      "required": [
+        "sec-70",
+        "sec-72"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M21",
+      "family": "multi_article",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "procedure-87",
+        "procedure-99"
+      ],
+      "backend_returned": [
+        "procedure-87",
+        "procedure-99"
+      ],
+      "required": [
+        "procedure-87",
+        "procedure-99"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M22",
+      "family": "multi_article",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "electronic-9",
+        "electronic-10"
+      ],
+      "backend_returned": [
+        "electronic-9",
+        "electronic-10"
+      ],
+      "required": [
+        "electronic-9",
+        "electronic-10"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M23",
+      "family": "single",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "procedure-99"
+      ],
+      "backend_returned": [
+        "procedure-99"
+      ],
+      "required": [
+        "procedure-99"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M24",
+      "family": "single",
+      "http_status": 200,
+      "psql_status": "EVIDENCE_FOUND",
+      "backend_status": "EVIDENCE_FOUND",
+      "psql_returned": [
+        "consumer-37"
+      ],
+      "backend_returned": [
+        "consumer-37"
+      ],
+      "required": [
+        "consumer-37"
+      ],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M25",
+      "family": "unavailable",
+      "http_status": 200,
+      "psql_status": "NO_EVIDENCE",
+      "backend_status": "NO_EVIDENCE",
+      "psql_returned": [],
+      "backend_returned": [],
+      "required": [],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M26",
+      "family": "unavailable",
+      "http_status": 200,
+      "psql_status": "NO_EVIDENCE",
+      "backend_status": "NO_EVIDENCE",
+      "psql_returned": [],
+      "backend_returned": [],
+      "required": [],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M27",
+      "family": "unavailable",
+      "http_status": 200,
+      "psql_status": "NO_EVIDENCE",
+      "backend_status": "NO_EVIDENCE",
+      "psql_returned": [],
+      "backend_returned": [],
+      "required": [],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M28",
+      "family": "unavailable",
+      "http_status": 200,
+      "psql_status": "NO_EVIDENCE",
+      "backend_status": "NO_EVIDENCE",
+      "psql_returned": [],
+      "backend_returned": [],
+      "required": [],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M29",
+      "family": "unavailable",
+      "http_status": 200,
+      "psql_status": "NO_EVIDENCE",
+      "backend_status": "NO_EVIDENCE",
+      "psql_returned": [],
+      "backend_returned": [],
+      "required": [],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M30",
+      "family": "unavailable",
+      "http_status": 200,
+      "psql_status": "NO_EVIDENCE",
+      "backend_status": "NO_EVIDENCE",
+      "psql_returned": [],
+      "backend_returned": [],
+      "required": [],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M31",
+      "family": "unavailable",
+      "http_status": 200,
+      "psql_status": "NO_EVIDENCE",
+      "backend_status": "NO_EVIDENCE",
+      "psql_returned": [],
+      "backend_returned": [],
+      "required": [],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    },
+    {
+      "query_id": "KN-R0-M32",
+      "family": "unavailable",
+      "http_status": 200,
+      "psql_status": "NO_EVIDENCE",
+      "backend_status": "NO_EVIDENCE",
+      "psql_returned": [],
+      "backend_returned": [],
+      "required": [],
+      "missing_required": [],
+      "extra_returned": [],
+      "hard_negatives_returned": [],
+      "citation_markers_match": true,
+      "difference_fields": []
+    }
+  ],
+  "backend_stopped_check": {
+    "http_status": 503,
+    "code": "KNOWLEDGE_UNAVAILABLE",
+    "citations_returned": false
+  }
+}

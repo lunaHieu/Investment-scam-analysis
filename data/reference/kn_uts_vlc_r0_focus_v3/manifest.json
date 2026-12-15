@@ -1,0 +1,16 @@
+{
+  "release": "kn_uts_vlc_r0_focus_v3",
+  "locked_before_run": true,
+  "reviewed_on": "2026-12-15",
+  "label_review": "Codex; independent review pending",
+  "corpus_manifest_sha256": "8993af592f7f609e47439011b587eef5e2521c07acc69995b6a5797dad1a1389",
+  "files_sha256": {
+    "queries.jsonl": "1af5471aa868d4c39789539fb3642734689f5a025d931797bab0c686981e601e",
+    "qrels.jsonl": "40b82aeed3d1279b64b21f544fc6a19fb66de93fb236fda4afb1330aeed07b9f"
+  },
+  "counts": {
+    "ANSWERABLE": 18,
+    "NO_ANSWER": 4
+  },
+  "multi_evidence_count": 15
+}

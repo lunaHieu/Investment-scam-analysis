@@ -16,7 +16,7 @@ Người dùng xác nhận bắt đầu mới. Chưa có mã nguồn hoặc dữ
 | --- | --- | --- | --- |
 | FND | Nền tảng dự án và hợp đồng | Cấu trúc mã, môi trường tái lập, cấu hình, EngineResponse có schema, model manifest, policy và cách chạy | Baseline đã áp dụng |
 | MLO | Dữ liệu và MLOps | Kiểm chứng nguồn/quyền/nhãn/ngôn ngữ, làm sạch, group split, pipeline train/eval/calibrate, artifact và run records | FND; dữ liệu thực |
-| RUL | Rulebase | Định nghĩa FIN/URL/CTX, điều kiện kích hoạt/ngoại lệ, nguồn, cấu hình và phiên bản; decision policy | FND; dữ liệu/mẫu rà soát |
+| RUL | Rulebase | Định nghĩa FIN/URL/OBS/REL/CTX theo ADD-05, điều kiện/ngoại lệ, nguồn/version và benchmark độc lập; decision policy | FND; dữ liệu/mẫu rà soát |
 | CORE | Lõi phân tích và XAI | Normalizer bảo toàn vị trí, thực thi FIN/URL rules, model inference, policy hai cổng, evidence và attribution có phương pháp | FND; Rulebase; MLO bàn giao artifact |
 | BE | Backend, PostgreSQL và vận hành | API phân tích, batch, truy xuất, phiên xác minh; 11 bảng/migration theo lộ trình; TTL, lỗi, audit và đóng gói chạy | FND; CORE; hợp đồng Agent |
 | AGK | Agent, Knowledge và giải thích | Question bank, state machine tối đa 3 câu, P2 Shadow, KN search, template, một lần thử LLM và candidate review | CORE; BE; nguồn tri thức |

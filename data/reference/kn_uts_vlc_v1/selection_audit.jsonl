@@ -1,0 +1,17 @@
+{"instrument_number": "54/2019/QH14", "present_in_split": true, "uts_row_index": 107, "disposition": "UTS_BODY_REJECTED_OFFICIAL_SUBSTITUTE", "note": "Tiêu đề và số hiệu ngoài là Luật Chứng khoán; phần thân là Luật Dân số 113/2025/QH15. Dùng VBHN 102 cho các điều đã rà."}
+{"instrument_number": "70/2006/QH11", "present_in_split": true, "uts_row_index": 272, "disposition": "EXPIRED", "note": "Điều 134 Luật 54/2019/QH14 quy định hết hiệu lực ngày 01/01/2021; giữ tham chiếu lịch sử ngoài index."}
+{"instrument_number": "24/2018/QH14", "present_in_split": true, "uts_row_index": 94, "disposition": "EXPIRED", "note": "Điều 44 Luật 116/2025/QH15 quy định hết hiệu lực ngày 01/07/2026."}
+{"instrument_number": "86/2015/QH13", "present_in_split": true, "uts_row_index": 286, "disposition": "EXPIRED", "note": "Điều 44 Luật 116/2025/QH15 quy định hết hiệu lực ngày 01/07/2026."}
+{"instrument_number": "116/2025/QH15", "present_in_split": false, "uts_row_index": null, "disposition": "NOT_IN_UTS_EXCLUDED", "note": "Văn bản thay thế kiểm tra trạng thái hai luật cũ, chưa tạo chunk nội dung an ninh mạng."}
+{"instrument_number": "61/2020/QH14", "present_in_split": false, "uts_row_index": null, "disposition": "NOT_IN_UTS_EXPIRED", "note": "Điều 51 Luật 143/2025/QH15: hết hiệu lực chung 01/03/2026; Điều 7 và Phụ lục IV cũ tới 01/07/2026."}
+{"instrument_number": "91/2025/QH15", "present_in_split": true, "uts_row_index": 293, "disposition": "OUTSIDE_INITIAL_RETRIEVAL", "note": "Hiệu lực 01/01/2026 theo Cổng Chính phủ; bổ trợ quy trình xử lý dữ liệu, chưa cần cho bộ hỏi đáp đầu tư ban đầu."}
+{"instrument_number": "86/2025/QH15", "present_in_split": true, "uts_row_index": 287, "disposition": "AMENDMENT_CONSUMED_BY_CONSOLIDATION", "note": "Hiệu lực 01/07/2025; dùng bản hợp nhất 135 làm căn cứ điều được chọn, tránh trùng văn bản sửa đổi."}
+{"instrument_number": "05/2025/NQ-CP", "present_in_split": false, "uts_row_index": null, "disposition": "NOT_IN_UTS_OFFICIAL_SUPPLEMENT", "note": "Bổ sung Điều 7 khoản 3 từ nguồn chính thức theo cơ chế thí điểm."}
+{"instrument_number": "91/2015/QH13", "present_in_split": true, "uts_row_index": 0, "disposition": "SELECTED_PROVISIONS", "note": "91/2015/QH13"}
+{"instrument_number": "100/2015/QH13", "present_in_split": true, "uts_row_index": 2, "disposition": "SELECTED_PROVISIONS", "note": "135/VBHN-VPQH"}
+{"instrument_number": "101/2015/QH13", "present_in_split": true, "uts_row_index": 4, "disposition": "SELECTED_PROVISIONS", "note": "172/2026/VBHN-LQ-VPQH"}
+{"instrument_number": "59/2020/QH14", "present_in_split": true, "uts_row_index": 121, "disposition": "SELECTED_PROVISIONS", "note": "67/VBHN-VPQH"}
+{"instrument_number": "19/2023/QH15", "present_in_split": true, "uts_row_index": 135, "disposition": "SELECTED_PROVISIONS", "note": "47/VBHN-VPQH"}
+{"instrument_number": "20/2023/QH15", "present_in_split": true, "uts_row_index": 138, "disposition": "SELECTED_PROVISIONS", "note": "154/2026/VBHN-LQ-VPQH"}
+{"instrument_number": "143/2025/QH15", "present_in_split": true, "uts_row_index": 214, "disposition": "SELECTED_PROVISIONS", "note": "143/2025/QH15"}
+{"instrument_number": "71/2025/QH15", "present_in_split": true, "uts_row_index": 169, "disposition": "SELECTED_PROVISIONS", "note": "20/VBHN-VPQH"}
