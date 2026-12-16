@@ -51,6 +51,8 @@ class CaseHistoryItem(OwnedCase):
     expired: bool
     input_revision: int
     p1: CaseP1 | None
+    parent_request_id: str | None = None
+    assessment_state: str | None = None
 
 
 class CaseHistoryPage(Contract):

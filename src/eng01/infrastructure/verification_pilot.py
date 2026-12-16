@@ -104,6 +104,19 @@ class PilotVerificationStore:
         except SQLAlchemyError as exc:
             raise VerifyUnavailable() from exc
 
+    def assessment(self, **values):
+        for name in ("input", "output", "sources"):
+            values[name] = json.dumps(values[name])
+        try:
+            with self.engine.begin() as c:
+                c.exec_driver_sql("SET LOCAL statement_timeout = '5s'")
+                return c.execute(text("""
+                    SELECT public.eng01_assessment(:credential,:operation,:requested,:key_hash,:payload_hash,
+                        :parent,:expected,:proposed,CAST(:input AS jsonb),CAST(:output AS jsonb),CAST(:sources AS jsonb))
+                """), values).scalar_one()
+        except SQLAlchemyError as exc:
+            raise VerifyUnavailable() from exc
+
     def metrics(self):
         """Compute metrics for retained sessions inside a single database snapshot."""
         with self.engine.connect() as connection:
