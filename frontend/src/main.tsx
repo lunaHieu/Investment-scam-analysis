@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './style.css'
+import { AgentWorkbench } from './AgentWorkbench'
 
 type Health = {
   engine_id: string; version: string; model_ready: boolean; database_ready: boolean;
@@ -53,6 +54,7 @@ function App() {
       {error && <p className="error" role="alert">{error} Kiểm tra dịch vụ backend rồi thử lại.</p>}
       <div className="components">{components.map(([name, ready, description]) => <article key={name}><span className={`dot ${ready ? 'ready' : ''}`} aria-hidden="true" /><div><h3>{name}</h3><p>{description}</p></div><span className={ready ? 'state good' : 'state'}>{ready ? 'Sẵn sàng' : 'Chưa sẵn sàng'}</span></article>)}</div>
     </section>
+    <AgentWorkbench />
     <aside><h2>Chặng hiện tại</h2><p>Đang thiết lập dữ liệu, Rulebase và mô hình đầu tiên. Chức năng chấm điểm sẽ được mở khi có artifact và kiểm thử phù hợp.</p><a href="http://127.0.0.1:8001/docs" target="_blank" rel="noreferrer">Xem hợp đồng API <span aria-hidden="true">↗</span></a></aside>
     <footer><span>{health ? `ENG01 ${health.version}` : 'ENG01'} · Investment Scam Analysis</span><span>Baseline {health?.policy_version ?? 'eng01-policy-1.0'}</span></footer>
   </main>
