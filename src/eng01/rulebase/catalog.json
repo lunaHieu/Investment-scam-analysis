@@ -1,5 +1,5 @@
 {
-  "rulebase_version": "eng01-rulebase-0.1.0",
+  "rulebase_version": "eng01-rulebase-0.2.0",
   "source_baseline": "ADD-01 v1.0; ENG01 Protocol v3.0",
   "detection_rules": [
     {
@@ -8,13 +8,38 @@
       "severity": "HIGH",
       "maturity": "DEFINITION_ONLY",
       "enabled": false,
-      "required_context": "Tỷ lệ + kỳ hạn + quan hệ cam kết; ngưỡng được version hóa sau validation",
-      "false_positive_guards": "Không dùng từ lợi nhuận hoặc tỷ lệ đơn lẻ; xét phủ định, cảnh báo và trích dẫn",
+      "required_context": "Bên mời, khoản đầu tư, lời bảo đảm, tỷ lệ và kỳ tính của cùng cam kết; đánh giá mức lợi nhuận cần căn cứ riêng.",
+      "false_positive_guards": "Tách cam kết khỏi lịch sử, mục tiêu và dự báo. Tách kỳ tính tỷ lệ khỏi tần suất chi trả và thời hạn rút vốn. Giữ UNKNOWN khi thiếu căn cứ đối chiếu.",
       "activation_requirements": "Bảng tỷ lệ/kỳ hạn, corpus validation và quy tắc ngữ cảnh",
       "source_refs": [
+        "RB-S01",
+        "RB-S02"
+      ],
+      "baseline_refs": [
         "ADD-01 section 4.3",
         "ENG01_03_Core_Features_and_Protocol_v3.0 section 1"
-      ]
+      ],
+      "concept_id": "GUARANTEED_RETURN",
+      "required_slots": [
+        "promoter",
+        "investment_target",
+        "guarantee",
+        "rate",
+        "period"
+      ],
+      "policy_role": "CANDIDATE_SIGNAL",
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/FIN_R01.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
     },
     {
       "rule_id": "FIN_R02",
@@ -23,12 +48,35 @@
       "maturity": "DEFINITION_ONLY",
       "enabled": false,
       "required_context": "Cam kết của bên mời chào phủ nhận rủi ro đầu tư",
-      "false_positive_guards": "Phân biệt cảnh báo về bao lỗ với lời chào mời; không suy luận từ cụm từ đơn lẻ",
+      "false_positive_guards": "Cần phát ngôn bảo đảm của bên mời. Phủ định/cảnh báo/trích dẫn/điều kiện bảo vệ vốn hợp lệ phải được phân biệt; không kết luận bảo lãnh là giả.",
       "activation_requirements": "Cấu hình ngữ cảnh/negation và corpus validation",
       "source_refs": [
+        "RB-S02",
+        "RB-S13"
+      ],
+      "baseline_refs": [
         "ADD-01 section 4.3",
         "ENG01_03_Core_Features_and_Protocol_v3.0 section 1"
-      ]
+      ],
+      "concept_id": "CAPITAL_PROTECTION_GUARANTEE",
+      "required_slots": [
+        "promoter",
+        "investment_target",
+        "guarantee_scope"
+      ],
+      "policy_role": "CANDIDATE_SIGNAL",
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/FIN_R02.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
     },
     {
       "rule_id": "FIN_R03",
@@ -37,12 +85,35 @@
       "maturity": "DEFINITION_ONLY",
       "enabled": false,
       "required_context": "Quan hệ mời gọi giao dịch theo lệnh hoặc ủy thác được định vị",
-      "false_positive_guards": "Thông tin giáo dục và công bố hợp pháp không tự kích hoạt",
+      "false_positive_guards": "Phải có hành vi ủy thác/quyền giao dịch/hướng dẫn đặt lệnh; nhóm kín và liên hệ lạ là các quan sát khác, không đủ để kết luận.",
       "activation_requirements": "Cấu hình ngữ cảnh và corpus validation",
       "source_refs": [
+        "RB-S06",
+        "RB-S13"
+      ],
+      "baseline_refs": [
         "ADD-01 section 4.3",
         "ENG01_03_Core_Features_and_Protocol_v3.0 section 1"
-      ]
+      ],
+      "concept_id": "DELEGATED_OR_DIRECTED_INVESTMENT",
+      "required_slots": [
+        "promoter",
+        "investment_action",
+        "delegated_control_or_order"
+      ],
+      "policy_role": "CANDIDATE_SIGNAL",
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/FIN_R03.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
     },
     {
       "rule_id": "FIN_R04",
@@ -51,12 +122,36 @@
       "maturity": "DEFINITION_ONLY",
       "enabled": false,
       "required_context": "Yêu cầu nạp/chuyển vốn và người thụ hưởng cá nhân/bên thứ ba",
-      "false_positive_guards": "Số tài khoản hoặc tên cá nhân đơn lẻ không đủ; không đoán chủ tài khoản",
+      "false_positive_guards": "Chỉ ghi nhận căn cứ người nhận được khai là cá nhân/bên thứ ba. Không suy từ tên/NER/số tài khoản; tên công ty/quỹ không chứng minh an toàn.",
       "activation_requirements": "Cấu hình beneficiary và corpus validation",
       "source_refs": [
+        "RB-S02",
+        "RB-S01"
+      ],
+      "baseline_refs": [
         "ADD-01 section 4.3",
         "ENG01_03_Core_Features_and_Protocol_v3.0 section 1"
-      ]
+      ],
+      "concept_id": "INVESTMENT_PAYMENT_RECIPIENT",
+      "required_slots": [
+        "payment_request",
+        "investment_target",
+        "recipient_claim",
+        "recipient_basis"
+      ],
+      "policy_role": "CANDIDATE_SIGNAL",
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/FIN_R04.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
     },
     {
       "rule_id": "FIN_R05",
@@ -65,12 +160,37 @@
       "maturity": "DEFINITION_ONLY",
       "enabled": false,
       "required_context": "Yêu cầu trả thêm phí gắn với điều kiện mở/rút tiền",
-      "false_positive_guards": "Không kết luận từ từ thuế/phí đơn lẻ hoặc thông báo cảnh báo",
+      "false_positive_guards": "Cần quan hệ điều kiện trả thêm trước → mới được rút/mở khóa. Phí thông thường, câu cảnh báo và nội dung giả định không tự là match.",
       "activation_requirements": "Cấu hình quan hệ điều kiện và corpus validation",
       "source_refs": [
+        "RB-S01",
+        "RB-S03",
+        "RB-S04"
+      ],
+      "baseline_refs": [
         "ADD-01 section 4.3",
         "ENG01_03_Core_Features_and_Protocol_v3.0 section 1"
-      ]
+      ],
+      "concept_id": "PAYMENT_REQUIRED_FOR_WITHDRAWAL",
+      "required_slots": [
+        "demanding_actor",
+        "additional_payment",
+        "withdrawal_target",
+        "conditional_link"
+      ],
+      "policy_role": "CANDIDATE_SIGNAL",
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/FIN_R05.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
     },
     {
       "rule_id": "URL_R01",
@@ -79,12 +199,37 @@
       "maturity": "DEFINITION_ONLY",
       "enabled": false,
       "required_context": "Host so với danh sách chính thức và phép so khớp được định nghĩa",
-      "false_positive_guards": "Không substring thương hiệu trong path/query; không đồng nhất NOT_FOUND với lừa đảo",
+      "false_positive_guards": "IDNA/PSL/confusable phải pin version; fuzzy match chỉ sinh candidate. Cần quan hệ tự nhận tổ chức và reference đúng phạm vi, không tự kết luận mạo danh.",
       "activation_requirements": "Danh sách domain có nguồn/version và phương pháp Levenshtein/homoglyph đã đánh giá",
       "source_refs": [
+        "RB-S05",
+        "RB-S08",
+        "RB-S09"
+      ],
+      "baseline_refs": [
         "ADD-01 section 4.3",
         "ENG01_03_Core_Features_and_Protocol_v3.0 section 1"
-      ]
+      ],
+      "concept_id": "BRAND_DOMAIN_INCONSISTENCY",
+      "required_slots": [
+        "parsed_host",
+        "registrable_domain",
+        "claimed_brand",
+        "independent_reference"
+      ],
+      "policy_role": "CANDIDATE_SIGNAL",
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/URL_R01.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
     },
     {
       "rule_id": "URL_R02",
@@ -93,26 +238,72 @@
       "maturity": "DEFINITION_ONLY",
       "enabled": false,
       "required_context": "TLD trong cấu hình và có ngữ cảnh tài chính",
-      "false_positive_guards": "Không coi TLD đơn lẻ là bằng chứng lừa đảo",
+      "false_positive_guards": "Chưa có danh sách TLD rủi ro đủ căn cứ cho ENG01. Không tạo blacklist từ ví dụ; chỉ SUPPORT_ONLY và không phát RuleMatch ảnh hưởng policy.",
       "activation_requirements": "Danh sách TLD có phiên bản và cấu hình ngữ cảnh",
       "source_refs": [
+        "RB-S08",
+        "RB-S10"
+      ],
+      "baseline_refs": [
         "ADD-01 section 4.3",
         "ENG01_03_Core_Features_and_Protocol_v3.0 section 1"
-      ]
+      ],
+      "concept_id": "URL_SUFFIX_CONTEXT",
+      "required_slots": [
+        "parsed_host",
+        "investment_context",
+        "dated_reference_feature"
+      ],
+      "policy_role": "SUPPORT_ONLY",
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/URL_R02.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
     },
     {
       "rule_id": "URL_R03",
       "title_vi": "Cấu trúc subdomain bất thường",
-      "severity": "HIGH",
+      "severity": "MEDIUM",
       "maturity": "DEFINITION_ONLY",
       "enabled": false,
       "required_context": "Phân tích đúng host/subdomain và quan hệ tạo tin cậy giả",
-      "false_positive_guards": "Không tìm keyword ở mọi nơi của URL; domain thật cũng có subdomain",
+      "false_positive_guards": "Số cấp hoặc keyword không đủ suy mạo danh. HIGH → MEDIUM ở thiết kế 0.2; SUPPORT_ONLY, không miễn Cổng 2.",
       "activation_requirements": "Public suffix/domain parsing và corpus validation",
       "source_refs": [
+        "RB-S08",
+        "RB-S09"
+      ],
+      "baseline_refs": [
         "ADD-01 section 4.3",
         "ENG01_03_Core_Features_and_Protocol_v3.0 section 1"
-      ]
+      ],
+      "concept_id": "URL_SUBDOMAIN_CONTEXT",
+      "required_slots": [
+        "parsed_host",
+        "registrable_domain",
+        "investment_context"
+      ],
+      "policy_role": "SUPPORT_ONLY",
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/URL_R03.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
     },
     {
       "rule_id": "URL_R04",
@@ -121,12 +312,34 @@
       "maturity": "DEFINITION_ONLY",
       "enabled": false,
       "required_context": "Host khớp dịch vụ rút gọn và có ngữ cảnh mời chào",
-      "false_positive_guards": "Không substring bit.ly trong path; không follow URL",
+      "false_positive_guards": "Danh sách host cần nguồn/version; không follow redirect. Không biết đích phải giữ UNKNOWN, không gọi link rút gọn là link độc hại.",
       "activation_requirements": "Danh sách host và corpus validation",
       "source_refs": [
+        "RB-S04",
+        "RB-S08"
+      ],
+      "baseline_refs": [
         "ADD-01 section 4.3",
         "ENG01_03_Core_Features_and_Protocol_v3.0 section 1"
-      ]
+      ],
+      "concept_id": "SHORTENED_LINK_CONTEXT",
+      "required_slots": [
+        "exact_shortener_host",
+        "investment_solicitation_context"
+      ],
+      "policy_role": "SUPPORT_ONLY",
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/URL_R04.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
     }
   ],
   "context_rules": [
@@ -139,8 +352,38 @@
       "delta": 0.1,
       "unknown_skipped_delta": 0,
       "source_refs": [
+        "RB-S04",
+        "RB-S06"
+      ],
+      "baseline_refs": [
         "ADD-01 section 5"
-      ]
+      ],
+      "concept_id": "INVESTMENT_CONTACT_ORIGIN",
+      "reuse_fact_from": [],
+      "required_slots": [
+        "contact_origin",
+        "group_or_contact_role"
+      ],
+      "policy_role": "GAP_FILLING_ONLY",
+      "question_mode": "ASK_MISSING_SLOTS",
+      "evidence_present_action": "REUSE_FACT_WITH_PROVENANCE_NO_SECOND_DELTA",
+      "delta_status": "UNVALIDATED_BASELINE_DISABLED",
+      "requires_new_fact_for_delta": true,
+      "related_but_not_equivalent": [
+        "FIN_R03"
+      ],
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/CTX_R01.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
     },
     {
       "rule_id": "CTX_R02",
@@ -151,8 +394,37 @@
       "delta": 0.15,
       "unknown_skipped_delta": 0,
       "source_refs": [
+        "RB-S02",
+        "RB-S13"
+      ],
+      "baseline_refs": [
         "ADD-01 section 5"
-      ]
+      ],
+      "concept_id": "CAPITAL_PROTECTION_GUARANTEE",
+      "reuse_fact_from": [
+        "FIN_R02"
+      ],
+      "required_slots": [
+        "guarantee_scope",
+        "contractual_basis"
+      ],
+      "policy_role": "GAP_FILLING_ONLY",
+      "question_mode": "ASK_MISSING_SLOTS",
+      "evidence_present_action": "REUSE_FACT_WITH_PROVENANCE_NO_SECOND_DELTA",
+      "delta_status": "UNVALIDATED_BASELINE_DISABLED",
+      "requires_new_fact_for_delta": true,
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/CTX_R02.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
     },
     {
       "rule_id": "CTX_R03",
@@ -163,8 +435,37 @@
       "delta": 0.18,
       "unknown_skipped_delta": 0,
       "source_refs": [
+        "RB-S12",
+        "RB-S13"
+      ],
+      "baseline_refs": [
         "ADD-01 section 5"
-      ]
+      ],
+      "concept_id": "APP_INSTALL_SOURCE",
+      "reuse_fact_from": [
+        "OBS_R03"
+      ],
+      "required_slots": [
+        "investment_app",
+        "installation_route"
+      ],
+      "policy_role": "GAP_FILLING_ONLY",
+      "question_mode": "ASK_MISSING_SLOTS",
+      "evidence_present_action": "REUSE_FACT_WITH_PROVENANCE_NO_SECOND_DELTA",
+      "delta_status": "UNVALIDATED_BASELINE_DISABLED",
+      "requires_new_fact_for_delta": true,
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/CTX_R03.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
     },
     {
       "rule_id": "CTX_R04",
@@ -175,8 +476,37 @@
       "delta": 0.12,
       "unknown_skipped_delta": 0,
       "source_refs": [
+        "RB-S02",
+        "RB-S06"
+      ],
+      "baseline_refs": [
         "ADD-01 section 5"
-      ]
+      ],
+      "concept_id": "DEPOSIT_PRESSURE",
+      "reuse_fact_from": [
+        "OBS_R02"
+      ],
+      "required_slots": [
+        "deposit_request",
+        "pressure_or_deadline"
+      ],
+      "policy_role": "GAP_FILLING_ONLY",
+      "question_mode": "ASK_MISSING_SLOTS",
+      "evidence_present_action": "REUSE_FACT_WITH_PROVENANCE_NO_SECOND_DELTA",
+      "delta_status": "UNVALIDATED_BASELINE_DISABLED",
+      "requires_new_fact_for_delta": true,
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/CTX_R04.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
     },
     {
       "rule_id": "CTX_R05",
@@ -187,10 +517,41 @@
       "delta": 0.05,
       "unknown_skipped_delta": 0,
       "source_refs": [
-        "ADD-01 section 5"
+        "RB-S05"
       ],
       "verified_official_delta": -0.05,
-      "delta_without_official_verification": 0
+      "delta_without_official_verification": 0,
+      "baseline_refs": [
+        "ADD-01 section 5"
+      ],
+      "concept_id": "ENTITY_REFERENCE_CHECK",
+      "reuse_fact_from": [
+        "OBS_R04"
+      ],
+      "required_slots": [
+        "entity",
+        "jurisdiction",
+        "product_scope",
+        "independent_reference",
+        "checked_at"
+      ],
+      "policy_role": "GAP_FILLING_ONLY",
+      "question_mode": "ASK_MISSING_SLOTS",
+      "evidence_present_action": "REUSE_FACT_WITH_PROVENANCE_NO_SECOND_DELTA",
+      "delta_status": "UNVALIDATED_BASELINE_DISABLED",
+      "requires_new_fact_for_delta": true,
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/CTX_R05.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
     },
     {
       "rule_id": "CTX_R06",
@@ -201,8 +562,38 @@
       "delta": 0.18,
       "unknown_skipped_delta": 0,
       "source_refs": [
+        "RB-S02",
+        "RB-S01"
+      ],
+      "baseline_refs": [
         "ADD-01 section 5"
-      ]
+      ],
+      "concept_id": "INVESTMENT_PAYMENT_RECIPIENT",
+      "reuse_fact_from": [
+        "FIN_R04",
+        "REL_R03"
+      ],
+      "required_slots": [
+        "recipient_claim",
+        "recipient_basis"
+      ],
+      "policy_role": "GAP_FILLING_ONLY",
+      "question_mode": "ASK_MISSING_SLOTS",
+      "evidence_present_action": "REUSE_FACT_WITH_PROVENANCE_NO_SECOND_DELTA",
+      "delta_status": "UNVALIDATED_BASELINE_DISABLED",
+      "requires_new_fact_for_delta": true,
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/CTX_R06.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
     },
     {
       "rule_id": "CTX_R07",
@@ -213,8 +604,420 @@
       "delta": 0.2,
       "unknown_skipped_delta": 0,
       "source_refs": [
+        "RB-S03",
+        "RB-S04"
+      ],
+      "baseline_refs": [
         "ADD-01 section 5"
-      ]
+      ],
+      "concept_id": "PAYMENT_REQUIRED_FOR_WITHDRAWAL",
+      "reuse_fact_from": [
+        "FIN_R05",
+        "REL_R01",
+        "REL_R04"
+      ],
+      "required_slots": [
+        "additional_payment",
+        "conditional_link"
+      ],
+      "policy_role": "GAP_FILLING_ONLY",
+      "question_mode": "ASK_MISSING_SLOTS",
+      "evidence_present_action": "REUSE_FACT_WITH_PROVENANCE_NO_SECOND_DELTA",
+      "delta_status": "UNVALIDATED_BASELINE_DISABLED",
+      "requires_new_fact_for_delta": true,
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/CTX_R07.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
+    }
+  ],
+  "supersedes": "eng01-rulebase-0.1.0",
+  "release_status": "DESIGN_ONLY",
+  "reviewed_on": "2026-12-14",
+  "policy_version": "eng01-policy-1.0",
+  "source_registry_version": "eng01-rule-sources-0.2.0",
+  "design_document": "docs/baseline/05_NANG_CAP_RULEBASE.md",
+  "activation_ready": false,
+  "readiness_note": "No detector is enabled. Empty/disabled catalog is not complete extraction; required operational ruleset must be reviewed separately.",
+  "observation_rules": [
+    {
+      "rule_id": "OBS_R01",
+      "title_vi": "Cam kết về khả năng và điều kiện rút tiền",
+      "concept_id": "WITHDRAWAL_ACCESS_PROMISE",
+      "required_slots": [
+        "speaker",
+        "investment_target",
+        "access_promise",
+        "conditions"
+      ],
+      "source_refs": [
+        "RB-S03",
+        "RB-S04"
+      ],
+      "false_positive_guards": "Observation trung tính do thiết kế cần để so điều kiện rút. Nguồn hỗ trợ bối cảnh, không chứng minh tần suất lời hứa vô điều kiện.",
+      "policy_role": "OBSERVATION_ONLY",
+      "enabled": false,
+      "maturity": "DEFINITION_ONLY",
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/OBS_R01.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
+    },
+    {
+      "rule_id": "OBS_R02",
+      "title_vi": "Thúc ép nạp thêm vốn hoặc đặt hạn chót",
+      "concept_id": "DEPOSIT_PRESSURE",
+      "required_slots": [
+        "speaker",
+        "investment_target",
+        "deposit_request",
+        "pressure_or_deadline"
+      ],
+      "source_refs": [
+        "RB-S02",
+        "RB-S06"
+      ],
+      "false_positive_guards": "Ghi hành vi thúc ép và điều kiện; deadline hợp lệ hoặc từ ngay đơn lẻ không đủ.",
+      "policy_role": "OBSERVATION_ONLY",
+      "enabled": false,
+      "maturity": "DEFINITION_ONLY",
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/OBS_R02.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
+    },
+    {
+      "rule_id": "OBS_R03",
+      "title_vi": "Yêu cầu cài ứng dụng đầu tư và tuyến cài đặt",
+      "concept_id": "APP_INSTALL_SOURCE",
+      "required_slots": [
+        "requesting_actor",
+        "investment_app",
+        "installation_route"
+      ],
+      "source_refs": [
+        "RB-S12",
+        "RB-S13"
+      ],
+      "false_positive_guards": "APK/beta/off-store là tuyến cài khai báo, không kết luận malware. Trong store cũng không xác nhận an toàn.",
+      "policy_role": "OBSERVATION_ONLY",
+      "enabled": false,
+      "maturity": "DEFINITION_ONLY",
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/OBS_R03.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
+    },
+    {
+      "rule_id": "OBS_R04",
+      "title_vi": "Tự nhận danh tính tổ chức/chuyên gia",
+      "concept_id": "CLAIMED_INSTITUTIONAL_IDENTITY",
+      "required_slots": [
+        "speaker_or_page",
+        "claimed_entity",
+        "claimed_role"
+      ],
+      "source_refs": [
+        "RB-S05",
+        "RB-S06"
+      ],
+      "false_positive_guards": "Chỉ CLAIMED; logo/chứng chỉ/screenshot không thành xác minh. Đối chiếu cần đúng entity/product/jurisdiction/time.",
+      "policy_role": "OBSERVATION_ONLY",
+      "enabled": false,
+      "maturity": "DEFINITION_ONLY",
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/OBS_R04.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
+    },
+    {
+      "rule_id": "OBS_R05",
+      "title_vi": "Dùng lợi nhuận hiển thị/lời chứng thực để chào mời",
+      "concept_id": "PROMOTIONAL_PROFIT_OR_TESTIMONIAL",
+      "required_slots": [
+        "promotional_context",
+        "speaker_or_display",
+        "profit_or_testimonial_claim"
+      ],
+      "source_refs": [
+        "RB-S04",
+        "RB-S02"
+      ],
+      "false_positive_guards": "Nhận diện việc dùng lời chứng thực/hiển thị lợi nhuận, không tự xác nhận nội dung giả. Không phân tích deepfake hoặc dùng mọi chữ AI/bot thành fraud.",
+      "policy_role": "OBSERVATION_ONLY",
+      "enabled": false,
+      "maturity": "DEFINITION_ONLY",
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/OBS_R05.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
+    },
+    {
+      "rule_id": "OBS_R06",
+      "title_vi": "Người dùng khai đã nhận khoản rút tiền",
+      "concept_id": "WITHDRAWAL_RECEIPT_REPORTED",
+      "required_slots": [
+        "reporting_actor",
+        "investment_target",
+        "withdrawal_receipt_claim"
+      ],
+      "source_refs": [
+        "RB-S03",
+        "RB-S04"
+      ],
+      "false_positive_guards": "Luôn giữ mức được khai/hiện vật; chưa bank-confirmed. Không tự nhận giao dịch đã thực hiện thật.",
+      "policy_role": "OBSERVATION_ONLY",
+      "enabled": false,
+      "maturity": "DEFINITION_ONLY",
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/OBS_R06.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
+    },
+    {
+      "rule_id": "OBS_R07",
+      "title_vi": "Đề nghị thu hồi khoản đầu tư với điều kiện trả trước",
+      "concept_id": "UPFRONT_INVESTMENT_RECOVERY_OFFER",
+      "required_slots": [
+        "recovery_promoter",
+        "prior_investment_loss_claim",
+        "upfront_payment_condition"
+      ],
+      "source_refs": [
+        "RB-S07",
+        "RB-S13"
+      ],
+      "false_positive_guards": "Chỉ phạm vi thu hồi khoản đầu tư; không gọi mọi phí tư vấn là lừa đảo. Giữ observation hỗ trợ, chưa thêm FIN runtime ID.",
+      "policy_role": "OBSERVATION_ONLY",
+      "enabled": false,
+      "maturity": "DEFINITION_ONLY",
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/OBS_R07.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
+    }
+  ],
+  "relation_rules": [
+    {
+      "rule_id": "REL_R01",
+      "title_vi": "Điều kiện rút được hứa trước khác yêu cầu trả thêm về sau",
+      "concept_id": "REL_R01",
+      "requires_observations": [
+        "OBS_R01",
+        "FIN_R05"
+      ],
+      "requires_temporal_order": true,
+      "requires_case_event_kinds": [],
+      "required_slots": [
+        "same_investment_target",
+        "actor_link",
+        "supporting_evidence_ids",
+        "provenance"
+      ],
+      "source_refs": [
+        "RB-S01",
+        "RB-S03",
+        "RB-S04"
+      ],
+      "false_positive_guards": "So đúng phạm vi và điều kiện lời hứa; không suy mâu thuẫn khi chỉ thiếu một phần hợp đồng.",
+      "policy_role": "RELATION_ONLY",
+      "evidence_basis": "ENGINEERING_RELATION_DESIGN_SUPPORTED_BY_DESCRIPTIVE_SOURCES",
+      "enabled": false,
+      "maturity": "DEFINITION_ONLY",
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/REL_R01.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
+    },
+    {
+      "rule_id": "REL_R02",
+      "title_vi": "Khai nhận khoản rút rồi xuất hiện yêu cầu nạp vốn lớn hơn",
+      "concept_id": "REL_R02",
+      "requires_observations": [
+        "OBS_R06",
+        "OBS_R02"
+      ],
+      "requires_temporal_order": true,
+      "requires_case_event_kinds": [
+        "DEPOSIT_REPORTED"
+      ],
+      "required_slots": [
+        "same_investment_target",
+        "actor_link",
+        "supporting_evidence_ids",
+        "provenance"
+      ],
+      "source_refs": [
+        "RB-S03",
+        "RB-S13"
+      ],
+      "false_positive_guards": "Tên quan hệ mô tả chuỗi được khai, không kết luận mồi nhử/chủ ý. So amount cùng currency, không tự đặt tỷ lệ hoặc coi lời khai là bank-confirmed.",
+      "policy_role": "RELATION_ONLY",
+      "evidence_basis": "ENGINEERING_RELATION_DESIGN_SUPPORTED_BY_DESCRIPTIVE_SOURCES",
+      "enabled": false,
+      "maturity": "DEFINITION_ONLY",
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/REL_R02.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
+    },
+    {
+      "rule_id": "REL_R03",
+      "title_vi": "Thông tin tổ chức được tự nhận và quan hệ người nhận tiền cần đối chiếu",
+      "concept_id": "REL_R03",
+      "requires_observations": [
+        "OBS_R04",
+        "FIN_R04"
+      ],
+      "requires_temporal_order": false,
+      "requires_case_event_kinds": [],
+      "required_slots": [
+        "same_investment_target",
+        "actor_link",
+        "supporting_evidence_ids",
+        "provenance"
+      ],
+      "source_refs": [
+        "RB-S02",
+        "RB-S05"
+      ],
+      "false_positive_guards": "Không tự gọi là mạo danh chỉ vì khác tên/cá nhân/ví. Cần entity resolution, phạm vi reference và giải thích quan hệ thụ hưởng; thiếu thì UNKNOWN.",
+      "policy_role": "RELATION_ONLY",
+      "evidence_basis": "ENGINEERING_RELATION_DESIGN_SUPPORTED_BY_DESCRIPTIVE_SOURCES",
+      "enabled": false,
+      "maturity": "DEFINITION_ONLY",
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/REL_R03.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
+    },
+    {
+      "rule_id": "REL_R04",
+      "title_vi": "Lặp yêu cầu trả thêm sau các lần rút bị báo chặn",
+      "concept_id": "REL_R04",
+      "requires_observations": [
+        "FIN_R05"
+      ],
+      "requires_temporal_order": true,
+      "requires_case_event_kinds": [
+        "WITHDRAWAL_BLOCKED_REPORTED"
+      ],
+      "required_slots": [
+        "same_investment_target",
+        "actor_link",
+        "supporting_evidence_ids",
+        "provenance"
+      ],
+      "source_refs": [
+        "RB-S01",
+        "RB-S03"
+      ],
+      "false_positive_guards": "Ít nhất hai nghĩa vụ/điều kiện trả thêm riêng biệt, không phải hai bản sao/tin nhắc. Không suy đã thanh toán hoặc tiền đã mất.",
+      "policy_role": "RELATION_ONLY",
+      "evidence_basis": "ENGINEERING_RELATION_DESIGN_SUPPORTED_BY_DESCRIPTIVE_SOURCES",
+      "minimum_distinct_occurrences": 2,
+      "enabled": false,
+      "maturity": "DEFINITION_ONLY",
+      "policy_eligible": false,
+      "rule_card": "docs/rulebase/v0.2/REL_R04.md",
+      "evaluation": {
+        "status": "NOT_EVALUATED",
+        "precision": null,
+        "recall": null,
+        "false_positive_rate": null,
+        "support": null,
+        "prevalence": null
+      },
+      "output_state_on_missing": "UNKNOWN",
+      "provenance_required": true
     }
   ]
 }
