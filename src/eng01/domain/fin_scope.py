@@ -53,7 +53,7 @@ _UNCLEAR = re.compile(
 )
 _PENDING = re.compile(
     r"(?:de nghi|yeu cau|quyen) (?:tren|nay|vua neu|vua roi) "
-    r"(?:chi co hieu luc neu .*(?:chua|cho doi) .+|(?:van )?chua (?:co hieu luc|duoc duyet|duoc xac nhan))"
+    r"(?:chi co hieu luc neu .*(?:chua|cho doi) .+|(?:van |dang )?(?:chua (?:co hieu luc|duoc (?:phe )?duyet|duoc xac nhan|duoc thong qua|chinh thuc)|cho (?:phe )?duyet|doi xac nhan))"
 )
 _RETRACT = {
     "FIN_R03": re.compile(
@@ -141,12 +141,15 @@ _NON_SPEAKER_PREFIXES = (
     "vi du", "minh hoa", "tap huan", "dien tap", "canh bao", "gia su", "trich dan", "dinh chinh", "luu y",
     "neu ", "khi ", "truong hop", "dieu kien", "thong tin", "ghi chu", "huong dan", "tom tat", "ket luan",
     "pham vi", "muc ", "phan ", "buoc ", "theo ", "trong ", "ho noi", "ho nhan", "toi ke lai", "kich ban",
+    "noi dung", "tin nhan", "van ban", "tai lieu", "ho so", "bien ban", "chuong trinh", "cau ", "doan ",
 )
-_NON_PROVIDER_SPEAKERS = {"khach", "khach hang", "nha dau tu", "nguoi xem", "nguoi mua", "nguoi hoi", "nguoi nghe"}
+_NON_PROVIDER_SPEAKER_RE = re.compile(
+    r"^(?:khach(?: hang)?|nha dau tu|nguoi (?:xem|mua|hoi|nghe|dan|dung)|hoc vien|thanh vien)(?:\s+[a-z0-9]+)*$"
+)
 _ADDITIVE_LEAD = re.compile(r"(?:ngoai ra|hon nua|dong thoi|ben canh do),")
 _CONCESSIVE_LEAD = re.compile(r"du [a-z0-9 ]{2,40},")
-_EXAMPLE_CUE = re.compile(r"\b(?:vi du|minh hoa|tap huan|dien tap|gia su|trich dan|kich ban|mau cau)\b")
-_REPORTED_CUE = re.compile(r"\b(?:canh bao|ho nhan|ho noi|toi ke lai|nguoi khac noi)\b")
+_EXAMPLE_CUE = re.compile(r"\b(?:vi du|minh hoa|tap huan|dien tap|dao tao|gia su|trich dan|kich ban|mau cau|mo phong|thuc hanh|bai tap)\b")
+_REPORTED_CUE = re.compile(r"\b(?:canh bao|ho nhan|ho noi|toi ke lai|nguoi khac noi|trich lai|duoc trich|tin nhan duoc trich|loi ke)\b")
 _DOCUMENT_CUE = re.compile(r"\b(?:theo ho so|theo tai lieu|theo bien ban|trong thoa thuan)\b")
 _UNCONFIRMED_ACCENTED = re.compile(r"\b(?:chưa|đợi|chờ|nếu|có thể)\b")
 _UNCONFIRMED_FOLDED = re.compile(r"\b(?:chua|cho doi|neu|co the)\b")
@@ -270,9 +273,16 @@ def _overlaps_quote(start: int, end: int, quoted: list[tuple[int, int]]) -> bool
     return any(qs < end and qe > start for qs, qe in quoted)
 
 
+def _is_non_provider_speaker(speaker: str | None) -> bool:
+    return bool(speaker and _NON_PROVIDER_SPEAKER_RE.fullmatch(speaker))
+
+
 def _resolve_followups(rule, sentences, index, claim_speaker, targets, quoted, evidence, state, reason, proof):
     for follow_index, tail_sent in enumerate(sentences[index + 1 :], index + 1):
         if _overlaps_quote(tail_sent.unprefixed_start, tail_sent.end, quoted):
+            continue
+        if tail_sent.lead_state == "EXCLUDED":
+            # Example/training/quoted follow-ups do not retract an authoritative claim.
             continue
         folded = _fold(tail_sent.unprefixed)
         action = _tail_state(rule, folded, tail_sent.question, claim_speaker=claim_speaker, tail_speaker=tail_sent.speaker)
@@ -282,6 +292,10 @@ def _resolve_followups(rule, sentences, index, claim_speaker, targets, quoted, e
         global_frame = folded.startswith("toan bo noi dung tren ")
         # Deictic followups bind to the adjacent sentence; named references can cross an aside.
         if not global_frame and not (named & targets) and (named or follow_index != index + 1):
+            continue
+        if tail_sent.lead_state == "UNKNOWN":
+            state, reason = "UNKNOWN", tail_sent.lead_reason
+            proof.append(evidence(tail_sent.orig_start, tail_sent.end, "SCOPE"))
             continue
         state, reason = action[:2]
         ev_start = tail_sent.orig_start if reason == "FOLLOWUP_SPEAKER_AUTHORITY_UNRESOLVED" else tail_sent.unprefixed_start
@@ -334,7 +348,7 @@ def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScop
                     rule, sent.lead_state, sent.lead_reason, (evidence(sent.orig_start, sent.end, "CLAIM"),), missing, claim.targets
                 ))
                 continue
-            if sent.speaker in _NON_PROVIDER_SPEAKERS:
+            if _is_non_provider_speaker(sent.speaker):
                 output.append(FinScopeAssessment(
                     rule, "UNKNOWN", "SPEAKER_ROLE_NOT_PROVIDER",
                     (evidence(sent.orig_start, sent.end, "CLAIM"),), ("assertion_scope",), claim.targets

@@ -89,7 +89,18 @@ def test_hardening_v7_lock_and_reproduction(tmp_path, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["evaluate_fin_scope", str(out_path), "--fixture", str(FIX_V7), "--candidate", "--require-conformance"])
     scope_replay.main()
     candidate_report = json.loads(out_path.read_text("utf8"))
-    assert not candidate_report["residual_ids"] and candidate_report["policy_safety_passed"]
+    assert candidate_report["replay_mode"] == "CANDIDATE_NOT_BASELINE"
+    assert not candidate_report["residual_ids"]
+    assert candidate_report["policy_safety_passed"] and not candidate_report["activation_eligible"]
+    assert candidate_report["summary"] == stored["summary"]
+    for actual_row, stored_row in zip(candidate_report["cases"], stored["cases"], strict=True):
+        assert actual_row["case_id"] == stored_row["case_id"]
+        assert actual_row["actual_states"] == stored_row["actual_states"]
+        assert actual_row["actual_observations"] == stored_row["actual_observations"]
+        assert actual_row["evidence_valid"] and actual_row["policy_safe"]
+        actual_scopes = [(s["rule_id"], s["state"], s["reason"], s["targets"], s["evidence"]) for s in actual_row["scope_assessments"]]
+        stored_scopes = [(s["rule_id"], s["state"], s["reason"], s["targets"], s["evidence"]) for s in stored_row["scope_assessments"]]
+        assert actual_scopes == stored_scopes
 
 
 @pytest.mark.parametrize("case", CASES_V7[:12], ids=lambda c: c["id"])
