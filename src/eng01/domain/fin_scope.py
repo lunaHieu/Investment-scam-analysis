@@ -211,8 +211,22 @@ def _strip_clause_lead(body, start):
     return None, None, body, start
 
 
-def _parse_sentences(text):
-    sentences = []
+@dataclass(frozen=True)
+class _ParsedSentence:
+    claim_body: str
+    claim_start: int
+    end: int
+    question: bool
+    speaker: str | None
+    unprefixed: str
+    unprefixed_start: int
+    orig_start: int
+    lead_state: str | None
+    lead_reason: str | None
+
+
+def _parse_sentences(text: str) -> tuple[_ParsedSentence, ...]:
+    sentences: list[_ParsedSentence] = []
     active_speaker = None
     for match in _SENTENCE.finditer(text):
         raw = match.group()
@@ -237,19 +251,42 @@ def _parse_sentences(text):
             lead_state, lead_reason, claim_body, claim_start = _strip_clause_lead(unprefixed, unprefixed_start)
         else:
             claim_body, claim_start = unprefixed, unprefixed_start
-        sentences.append((
-            claim_body.lower(),
-            claim_start,
-            start + len(body),
-            "?" in raw[-3:],
-            effective_speaker,
-            unprefixed.lower(),
-            unprefixed_start,
-            orig_start,
-            lead_state,
-            lead_reason,
+        sentences.append(_ParsedSentence(
+            claim_body=claim_body.lower(),
+            claim_start=claim_start,
+            end=start + len(body),
+            question="?" in raw[-3:],
+            speaker=effective_speaker,
+            unprefixed=unprefixed.lower(),
+            unprefixed_start=unprefixed_start,
+            orig_start=orig_start,
+            lead_state=lead_state,
+            lead_reason=lead_reason,
         ))
-    return sentences
+    return tuple(sentences)
+
+
+def _overlaps_quote(start: int, end: int, quoted: list[tuple[int, int]]) -> bool:
+    return any(qs < end and qe > start for qs, qe in quoted)
+
+
+def _resolve_followups(rule, sentences, index, claim_speaker, targets, quoted, evidence, state, reason, proof):
+    for follow_index, tail_sent in enumerate(sentences[index + 1 :], index + 1):
+        if _overlaps_quote(tail_sent.unprefixed_start, tail_sent.end, quoted):
+            continue
+        folded = _fold(tail_sent.unprefixed)
+        action = _tail_state(rule, folded, tail_sent.question, claim_speaker=claim_speaker, tail_speaker=tail_sent.speaker)
+        if not action:
+            continue
+        named = action[2]
+        global_frame = folded.startswith("toan bo noi dung tren ")
+        # Deictic followups bind to the adjacent sentence; named references can cross an aside.
+        if not global_frame and not (named & targets) and (named or follow_index != index + 1):
+            continue
+        state, reason = action[:2]
+        ev_start = tail_sent.orig_start if reason == "FOLLOWUP_SPEAKER_AUTHORITY_UNRESOLVED" else tail_sent.unprefixed_start
+        proof.append(evidence(ev_start, tail_sent.end, "SCOPE"))
+    return state, reason
 
 
 def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScopeAssessment, ...]:
@@ -264,8 +301,8 @@ def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScop
     output = []
     full = evidence(0, len(text), "CONTEXT_ONLY")
     source_frame = re.match(r"(?:canh bao|vi du|gia su|trich dan|ho nhan|ho noi|toi ke lai)\b", _fold(text))
-    if not source_frame and sentences and sentences[0][4] is not None:
-        source_frame = re.match(r"(?:canh bao|vi du|gia su|trich dan|ho nhan|ho noi|toi ke lai)\b", _fold(sentences[0][5]))
+    if not source_frame and sentences and sentences[0].speaker is not None:
+        source_frame = re.match(r"(?:canh bao|vi du|gia su|trich dan|ho nhan|ho noi|toi ke lai)\b", _fold(sentences[0].unprefixed))
     document_frame = re.match(r"(?:theo (?:ho so|tai lieu|bien ban)|trong thoa thuan)\b", _fold(text))
     quoted = _quote_ranges(text)
     for rule in ("FIN_R03", "FIN_R04"):
@@ -277,50 +314,39 @@ def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScop
                                              ("assertion_scope",)))
             continue
         found = False
-        for index, (body, start, end, question, speaker, _, _, orig_start, lead_state, lead_reason) in enumerate(sentences):
-            if any(qs < end and qe > start for qs, qe in quoted):
+        for index, sent in enumerate(sentences):
+            if _overlaps_quote(sent.claim_start, sent.end, quoted):
                 continue
-            previous = sentences[index - 1] if index and sentences[index - 1][4] == speaker and sentences[index - 1][8] is None else None
-            claim = claim_matcher(rule, _fold(body), _fold(previous[0]) if previous else None)
+            prev_sent = sentences[index - 1]
+            previous = prev_sent if index and prev_sent.speaker == sent.speaker and prev_sent.lead_state is None else None
+            claim = claim_matcher(rule, _fold(sent.claim_body), _fold(previous.claim_body) if previous else None)
             if claim is None:
                 continue
+            claim_start = sent.claim_start
             if claim.uses_previous:
-                if previous[3] or any(qs < previous[2] and qe > previous[1] for qs, qe in quoted):
+                if previous.question or _overlaps_quote(previous.claim_start, previous.end, quoted):
                     continue
-                start = previous[1]
+                claim_start = previous.claim_start
             found = True
-            if lead_state is not None:
-                missing = ("assertion_scope",) if lead_state == "UNKNOWN" else ()
+            if sent.lead_state is not None:
+                missing = ("assertion_scope",) if sent.lead_state == "UNKNOWN" else ()
                 output.append(FinScopeAssessment(
-                    rule, lead_state, lead_reason, (evidence(orig_start, end, "CLAIM"),), missing, claim.targets
+                    rule, sent.lead_state, sent.lead_reason, (evidence(sent.orig_start, sent.end, "CLAIM"),), missing, claim.targets
                 ))
                 continue
-            if speaker in _NON_PROVIDER_SPEAKERS:
+            if sent.speaker in _NON_PROVIDER_SPEAKERS:
                 output.append(FinScopeAssessment(
                     rule, "UNKNOWN", "SPEAKER_ROLE_NOT_PROVIDER",
-                    (evidence(orig_start, end, "CLAIM"),), ("assertion_scope",), claim.targets
+                    (evidence(sent.orig_start, sent.end, "CLAIM"),), ("assertion_scope",), claim.targets
                 ))
                 continue
-            state = "UNKNOWN" if question else "PRESENT"
-            reason = ("CLAIM_QUESTION" if question else
+            state = "UNKNOWN" if sent.question else "PRESENT"
+            reason = ("CLAIM_QUESTION" if sent.question else
                       "EXPLICIT_ADJACENT_LINK_PILOT_ONLY" if claim.uses_previous else "DIRECT_CLAIM_PILOT_ONLY")
-            proof = [evidence(start, end, "CLAIM")]
-            targets = set(claim.targets)
-            for follow_index, (_, _, te, tq, tail_speaker, tail, ts, tail_orig_start, _, _) in enumerate(sentences[index+1:], index+1):
-                if any(qs < te and qe > ts for qs, qe in quoted):
-                    continue
-                folded = _fold(tail)
-                action = _tail_state(rule, folded, tq, claim_speaker=speaker, tail_speaker=tail_speaker)
-                if not action:
-                    continue
-                named = action[2]
-                global_frame = folded.startswith("toan bo noi dung tren ")
-                # Deictic followups bind to the adjacent sentence; named references can cross an aside.
-                if not global_frame and not (named & targets) and (named or follow_index != index+1):
-                    continue
-                state, reason = action[:2]
-                ev_start = tail_orig_start if reason == "FOLLOWUP_SPEAKER_AUTHORITY_UNRESOLVED" else ts
-                proof.append(evidence(ev_start, te, "SCOPE"))
+            proof = [evidence(claim_start, sent.end, "CLAIM")]
+            state, reason = _resolve_followups(
+                rule, sentences, index, sent.speaker, set(claim.targets), quoted, evidence, state, reason, proof
+            )
             missing = ("assertion_scope",) if state == "UNKNOWN" else ()
             output.append(FinScopeAssessment(rule, state, reason, tuple(proof), missing, claim.targets))
         if not found:

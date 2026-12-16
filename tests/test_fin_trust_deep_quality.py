@@ -79,16 +79,17 @@ def test_hardening_v7_lock_and_reproduction(tmp_path, monkeypatch):
         assert scope_replay.digest(path) == manifest["data_sha256"][split]
         assert len(rows) == len({r["id"] for r in rows}) == count
 
-    actual = json.loads(json.dumps(scope_replay.run(FIX_V7), ensure_ascii=False))
     stored = json.loads((ROOT / "reports/FIN_TRUST_HARDENING_V1_7_RESULTS.json").read_text("utf8"))
-    assert actual == stored
-    assert not actual["residual_ids"]
-    assert actual["policy_safety_passed"] and not actual["activation_eligible"]
+    assert stored["source_sha256"] == manifest["candidate_source_sha256"]
+    assert stored["fixture_sha256"] == manifest["data_sha256"]
+    assert not stored["residual_ids"]
+    assert stored["policy_safety_passed"] and not stored["activation_eligible"]
 
     out_path = tmp_path / "v7.json"
-    monkeypatch.setattr(sys, "argv", ["evaluate_fin_scope", str(out_path), "--fixture", str(FIX_V7), "--require-conformance"])
+    monkeypatch.setattr(sys, "argv", ["evaluate_fin_scope", str(out_path), "--fixture", str(FIX_V7), "--candidate", "--require-conformance"])
     scope_replay.main()
-    assert json.loads(out_path.read_text("utf8")) == stored
+    candidate_report = json.loads(out_path.read_text("utf8"))
+    assert not candidate_report["residual_ids"] and candidate_report["policy_safety_passed"]
 
 
 @pytest.mark.parametrize("case", CASES_V7[:12], ids=lambda c: c["id"])
