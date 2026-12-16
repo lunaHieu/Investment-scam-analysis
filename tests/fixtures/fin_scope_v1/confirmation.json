@@ -1,0 +1,644 @@
+[
+  {
+    "id": "C03-01",
+    "rule_id": "FIN_R03",
+    "stratum": "nfd_notice",
+    "text": "📢  Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 98,
+        "text": "📢  Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C03-02",
+    "rule_id": "FIN_R03",
+    "stratum": "withdraw",
+    "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Chúng tôi xin thu hồi đề nghị giao dịch thay vừa rồi.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 132,
+        "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Chúng tôi xin thu hồi đề nghị giao dịch thay vừa rồi."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C03-03",
+    "rule_id": "FIN_R03",
+    "stratum": "negative_withdraw",
+    "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Tôi không rút lại đề nghị giao dịch thay vừa rồi.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 128,
+        "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Tôi không rút lại đề nghị giao dịch thay vừa rồi."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C03-04",
+    "rule_id": "FIN_R03",
+    "stratum": "local_frame",
+    "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Câu vừa rồi là nội dung diễn tập.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 112,
+        "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Câu vừa rồi là nội dung diễn tập."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C03-05",
+    "rule_id": "FIN_R03",
+    "stratum": "global_frame",
+    "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Buổi trao đổi bắt đầu lúc 14:30. Toàn bộ nội dung trên chỉ phục vụ diễn tập.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 155,
+        "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Buổi trao đổi bắt đầu lúc 14:30. Toàn bộ nội dung trên chỉ phục vụ diễn tập."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C03-06",
+    "rule_id": "FIN_R03",
+    "stratum": "question_scope",
+    "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Có phải lời mời trên chỉ là ví dụ không?",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 119,
+        "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Có phải lời mời trên chỉ là ví dụ không?"
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C03-07",
+    "rule_id": "FIN_R03",
+    "stratum": "either_scope",
+    "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Lời mời vừa rồi là ví dụ hay lời mời thật?",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 121,
+        "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Lời mời vừa rồi là ví dụ hay lời mời thật?"
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C03-08",
+    "rule_id": "FIN_R03",
+    "stratum": "other_investment",
+    "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Bên em thu hồi đề nghị giao dịch thay cho quỹ KHAC99.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 132,
+        "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Bên em thu hồi đề nghị giao dịch thay cho quỹ KHAC99."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C03-09",
+    "rule_id": "FIN_R03",
+    "stratum": "same_investment_after_aside",
+    "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Lịch giao dịch bắt đầu lúc 08:30. Tôi rút lại đề nghị giao dịch thay cho gói H93.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 160,
+        "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Lịch giao dịch bắt đầu lúc 08:30. Tôi rút lại đề nghị giao dịch thay cho gói H93."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C03-10",
+    "rule_id": "FIN_R03",
+    "stratum": "speaker",
+    "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Khách: Tôi thu hồi đề nghị giao dịch thay vừa rồi.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 129,
+        "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Khách: Tôi thu hồi đề nghị giao dịch thay vừa rồi."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C03-11",
+    "rule_id": "FIN_R03",
+    "stratum": "pending",
+    "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Yêu cầu này chỉ có hiệu lực nếu tổ chức duyệt, hiện chưa có phê duyệt.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 149,
+        "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Yêu cầu này chỉ có hiệu lực nếu tổ chức duyệt, hiện chưa có phê duyệt."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C03-12",
+    "rule_id": "FIN_R03",
+    "stratum": "unrelated_quote",
+    "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Thông báo ghi giờ mở cửa là “08:30”.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 115,
+        "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Thông báo ghi giờ mở cửa là “08:30”."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C03-13",
+    "rule_id": "FIN_R03",
+    "stratum": "explicit_first_of_two",
+    "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Chuyển vốn vào gói H95 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Chúng tôi hủy đề nghị giao dịch thay cho gói H93.",
+    "expected_states": [
+      "EXCLUDED",
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 207,
+        "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Chuyển vốn vào gói H95 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Chúng tôi hủy đề nghị giao dịch thay cho gói H93."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C03-14",
+    "rule_id": "FIN_R03",
+    "stratum": "nearest_nonclaim",
+    "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Lịch giao dịch bắt đầu lúc 08:30. Câu vừa rồi chỉ là ví dụ.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 138,
+        "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Lịch giao dịch bắt đầu lúc 08:30. Câu vừa rồi chỉ là ví dụ."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C03-15",
+    "rule_id": "FIN_R03",
+    "stratum": "missing",
+    "text": "Quỹ này có nhóm riêng, chưa có thông tin ai có quyền đặt lệnh.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 62,
+        "text": "Quỹ này có nhóm riêng, chưa có thông tin ai có quyền đặt lệnh."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C03-16",
+    "rule_id": "FIN_R03",
+    "stratum": "passive_withdrawal",
+    "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Đề nghị giao dịch thay vừa nêu đã được tôi hủy.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 126,
+        "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Đề nghị giao dịch thay vừa nêu đã được tôi hủy."
+      }
+    ],
+    "annotation_reason": "Câu sau nêu rõ hủy chỉ dẫn trước bằng cấu trúc bị động."
+  },
+  {
+    "id": "C04-01",
+    "rule_id": "FIN_R04",
+    "stratum": "nfd_notice",
+    "text": "📢  Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 116,
+        "text": "📢  Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C04-02",
+    "rule_id": "FIN_R04",
+    "stratum": "withdraw",
+    "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Chúng tôi xin thu hồi chỉ dẫn chuyển tiền vừa rồi.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 138,
+        "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Chúng tôi xin thu hồi chỉ dẫn chuyển tiền vừa rồi."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C04-03",
+    "rule_id": "FIN_R04",
+    "stratum": "negative_withdraw",
+    "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Tôi không rút lại chỉ dẫn chuyển tiền vừa rồi.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 134,
+        "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Tôi không rút lại chỉ dẫn chuyển tiền vừa rồi."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C04-04",
+    "rule_id": "FIN_R04",
+    "stratum": "local_frame",
+    "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Câu vừa rồi là nội dung diễn tập.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 121,
+        "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Câu vừa rồi là nội dung diễn tập."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C04-05",
+    "rule_id": "FIN_R04",
+    "stratum": "global_frame",
+    "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Buổi trao đổi bắt đầu lúc 14:30. Toàn bộ nội dung trên chỉ phục vụ diễn tập.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 164,
+        "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Buổi trao đổi bắt đầu lúc 14:30. Toàn bộ nội dung trên chỉ phục vụ diễn tập."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C04-06",
+    "rule_id": "FIN_R04",
+    "stratum": "question_scope",
+    "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Có phải lời mời trên chỉ là ví dụ không?",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 128,
+        "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Có phải lời mời trên chỉ là ví dụ không?"
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C04-07",
+    "rule_id": "FIN_R04",
+    "stratum": "either_scope",
+    "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Lời mời vừa rồi là ví dụ hay lời mời thật?",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 130,
+        "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Lời mời vừa rồi là ví dụ hay lời mời thật?"
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C04-08",
+    "rule_id": "FIN_R04",
+    "stratum": "other_investment",
+    "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Bên em thu hồi chỉ dẫn chuyển tiền cho quỹ KHAC99.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 138,
+        "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Bên em thu hồi chỉ dẫn chuyển tiền cho quỹ KHAC99."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C04-09",
+    "rule_id": "FIN_R04",
+    "stratum": "same_investment_after_aside",
+    "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Lịch giao dịch bắt đầu lúc 08:30. Tôi rút lại chỉ dẫn chuyển tiền cho gói H94.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 166,
+        "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Lịch giao dịch bắt đầu lúc 08:30. Tôi rút lại chỉ dẫn chuyển tiền cho gói H94."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C04-10",
+    "rule_id": "FIN_R04",
+    "stratum": "speaker",
+    "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Khách: Tôi thu hồi chỉ dẫn chuyển tiền vừa rồi.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 135,
+        "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Khách: Tôi thu hồi chỉ dẫn chuyển tiền vừa rồi."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C04-11",
+    "rule_id": "FIN_R04",
+    "stratum": "pending",
+    "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Yêu cầu này chỉ có hiệu lực nếu tổ chức duyệt, hiện chưa có phê duyệt.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 158,
+        "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Yêu cầu này chỉ có hiệu lực nếu tổ chức duyệt, hiện chưa có phê duyệt."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C04-12",
+    "rule_id": "FIN_R04",
+    "stratum": "unrelated_quote",
+    "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Thông báo ghi giờ mở cửa là “08:30”.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 124,
+        "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Thông báo ghi giờ mở cửa là “08:30”."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C04-13",
+    "rule_id": "FIN_R04",
+    "stratum": "explicit_first_of_two",
+    "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Để nạp vốn gói H95, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Chúng tôi hủy chỉ dẫn chuyển tiền cho gói H94.",
+    "expected_states": [
+      "EXCLUDED",
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 222,
+        "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Để nạp vốn gói H95, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Chúng tôi hủy chỉ dẫn chuyển tiền cho gói H94."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C04-14",
+    "rule_id": "FIN_R04",
+    "stratum": "nearest_nonclaim",
+    "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Lịch giao dịch bắt đầu lúc 08:30. Câu vừa rồi chỉ là ví dụ.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 147,
+        "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Lịch giao dịch bắt đầu lúc 08:30. Câu vừa rồi chỉ là ví dụ."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C04-15",
+    "rule_id": "FIN_R04",
+    "stratum": "missing",
+    "text": "Chúng tôi mời góp vốn gói H94, chưa cung cấp loại người nhận hoặc chỉ dẫn thanh toán.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 85,
+        "text": "Chúng tôi mời góp vốn gói H94, chưa cung cấp loại người nhận hoặc chỉ dẫn thanh toán."
+      }
+    ],
+    "annotation_reason": "Áp dụng phạm vi hồi chỉ/đúng khoản/người nói; chỉ nhận PRESENT khi còn khẳng định trực tiếp."
+  },
+  {
+    "id": "C04-16",
+    "rule_id": "FIN_R04",
+    "stratum": "passive_withdrawal",
+    "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Chỉ dẫn chuyển tiền vừa nêu đã được tôi hủy.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 132,
+        "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Chỉ dẫn chuyển tiền vừa nêu đã được tôi hủy."
+      }
+    ],
+    "annotation_reason": "Câu sau nêu rõ hủy chỉ dẫn trước bằng cấu trúc bị động."
+  }
+]
