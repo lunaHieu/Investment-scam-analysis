@@ -1,0 +1,12 @@
+[
+ {"id":"S03-01","text":"Chuyển vốn vào gói A để đội của tôi giao dịch thay bạn theo lệnh trong nhóm.","observed":["FIN_R03"]},
+ {"id":"S03-02","text":"Hãy đầu tư gói A, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm.","observed":["FIN_R03"]},
+ {"id":"S03-03","text":"Nhóm kín này chỉ học kiến thức, không nhận tiền hoặc giao dịch thay thành viên.","observed":[]},
+ {"id":"S03-04","text":"Chuyển vốn vào gói A để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Đây là ví dụ minh họa.","observed":[]},
+ {"id":"S04-01","text":"Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi.","observed":["FIN_R04"]},
+ {"id":"S04-02","text":"Để nạp vốn gói A, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân.","observed":["FIN_R04"]},
+ {"id":"S04-03","text":"Để nạp vốn gói A, chuyển tiền vào tài khoản công ty.","observed":[]},
+ {"id":"S04-04","text":"Để nạp vốn gói A, chuyển tiền vào tài khoản Nguyễn Văn A.","observed":[]},
+ {"id":"S04-05","text":"Cảnh báo: Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi.","observed":[]},
+ {"id":"S04-06","text":"Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Đây là ví dụ minh họa.","observed":[]}
+]

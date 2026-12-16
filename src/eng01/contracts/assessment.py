@@ -1,7 +1,7 @@
 """Authenticated intake assessments before model installation."""
 from typing import Annotated, Literal, Self
 from pydantic import Field, model_validator
-from .schemas import AnalyzeRequest, Contract, EngineResponse
+from .schemas import AnalyzeRequest, Contract, EngineResponse, RuleId
 from .source import Source
 
 
@@ -16,6 +16,15 @@ class AssessmentCreate(AnalyzeRequest):
         return self
 
 
+class RuleCoverage(Contract):
+    rule_id: RuleId
+    implementation: Literal["PILOT", "STRUCTURE_ONLY", "UNIMPLEMENTED"]
+    enabled: Literal[False]
+    policy_eligible: Literal[False]
+    state: Literal["DISABLED", "UNAVAILABLE"]
+    reason: str
+
+
 class IntakeAssessment(Contract):
     request_id: str
     parent_request_id: str | None
@@ -27,6 +36,10 @@ class IntakeAssessment(Contract):
     word_count: int
     has_url: bool
     result: EngineResponse | None
+    extractor_version: str | None = None
+    rule_coverage: tuple[RuleCoverage, ...] = Field(
+        default=(), description="Configured rule capabilities; not a per-request extraction outcome."
+    )
 
 
 class AssessmentDetail(Contract):

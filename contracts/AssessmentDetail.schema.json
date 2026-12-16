@@ -281,6 +281,27 @@
               "type": "null"
             }
           ]
+        },
+        "extractor_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Extractor Version"
+        },
+        "rule_coverage": {
+          "default": [],
+          "description": "Configured rule capabilities; not a per-request extraction outcome.",
+          "items": {
+            "$ref": "#/$defs/RuleCoverage"
+          },
+          "title": "Rule Coverage",
+          "type": "array"
         }
       },
       "required": [
@@ -404,6 +425,67 @@
         "decision_reason"
       ],
       "title": "P1Assessment",
+      "type": "object"
+    },
+    "RuleCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "enum": [
+            "FIN_R01",
+            "FIN_R02",
+            "FIN_R03",
+            "FIN_R04",
+            "FIN_R05",
+            "URL_R01",
+            "URL_R02",
+            "URL_R03",
+            "URL_R04"
+          ],
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "implementation": {
+          "enum": [
+            "PILOT",
+            "STRUCTURE_ONLY",
+            "UNIMPLEMENTED"
+          ],
+          "title": "Implementation",
+          "type": "string"
+        },
+        "enabled": {
+          "const": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "policy_eligible": {
+          "const": false,
+          "title": "Policy Eligible",
+          "type": "boolean"
+        },
+        "state": {
+          "enum": [
+            "DISABLED",
+            "UNAVAILABLE"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "implementation",
+        "enabled",
+        "policy_eligible",
+        "state",
+        "reason"
+      ],
+      "title": "RuleCoverage",
       "type": "object"
     },
     "RuleMatch": {
@@ -573,5 +655,6 @@
     "sources"
   ],
   "title": "AssessmentDetail",
-  "type": "object"
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
 }

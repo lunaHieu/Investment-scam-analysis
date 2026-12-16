@@ -1,5 +1,5 @@
 """Create owned, immutable intake records with explicit capability limits."""
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from hashlib import sha256
 import json
 from uuid import uuid4
@@ -52,7 +52,9 @@ class CaseAssessmentService:
             state, gate = "ABSTAINED", "INSUFFICIENT_CONTEXT"
             guidance = result.abstention_guidance.explanation
         request_id = result.request_id if result else str(uuid4())
-        data = dict(state=state, gate1=gate, guidance=guidance, char_count=chars, word_count=words,
+        extractor = getattr(self.analysis, "extractor", None)
+        coverage = tuple(asdict(row) for row in getattr(extractor, "readiness", ()))
+        data = dict(extractor_version=getattr(extractor, "version", None), rule_coverage=coverage, state=state, gate1=gate, guidance=guidance, char_count=chars, word_count=words,
                     has_url=normalized.has_url, result=result.model_dump(mode="json") if result else None)
         outcome = self.store.assessment(
             credential=digest(credential), operation="CREATE", requested=None, key_hash=digest(key),

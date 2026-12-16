@@ -20,6 +20,9 @@ class ExtractionResult:
     rulebase_version: str
     matches: tuple[RuleMatch, ...]
     complete: bool
+    coverage: tuple = ()
+    observations: tuple = ()
+    urls: tuple = ()
 
 
 class RuleExtractor(Protocol):
