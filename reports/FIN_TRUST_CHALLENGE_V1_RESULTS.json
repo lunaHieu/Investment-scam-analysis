@@ -1,0 +1,1238 @@
+{
+  "material": "SYNTHETIC_CHALLENGE",
+  "label_review": "PENDING_SECOND_REVIEWER",
+  "roles": {
+    "author": "Antigravity (project agent)",
+    "source_maintainer": "Frozen at commit 247ff709af263a9f978590dc60ce97ccafa2e8a0 (no tuning)",
+    "independent_reviewer": "PENDING_SECOND_REVIEWER (human project owner / independent reviewer)"
+  },
+  "source_commit": "247ff709af263a9f978590dc60ce97ccafa2e8a0",
+  "source_sha256": {
+    "src/eng01/domain/fin_scope.py": "48f92350f0a7104e3aab2972386d5a097fc91984ca523ba1bac3ec6fb635dc70",
+    "src/eng01/domain/fin_investment_grammar.py": "0382a42d0f31f87970eb529da2d3ff127781b3c29b99909fc5c1e990969b7cf1",
+    "src/eng01/domain/fin_candidates.py": "96ac016c4124375244d94e62c7b95152cafc7ccf2580d64f59df052588f2f290",
+    "src/eng01/infrastructure/fin_url_extractor.py": "a643fccad830c38645c634b7a04e0c6182cca7b08f92d894f662d17b13378f2b",
+    "src/eng01/application/ports.py": "362d48473c93ccb8a312696c3275388c6bc30602fffd0a9a353ff7d4196cadbe"
+  },
+  "fixture_sha256": {
+    "challenge": "2afee3487f80f8ff7c4e986ec9f70b3c32276be91c4f2f500ca3afbfb9425ad8"
+  },
+  "extractor_version": "eng01-fin-url-extractor-1.3",
+  "summary": {
+    "total": 24,
+    "matched": 16,
+    "failed": 8,
+    "by_dimension": {
+      "multi_speaker": {
+        "total": 8,
+        "matched": 3,
+        "failed": 5
+      },
+      "multi_item": {
+        "total": 8,
+        "matched": 7,
+        "failed": 1
+      },
+      "multi_recipient": {
+        "total": 8,
+        "matched": 6,
+        "failed": 2
+      }
+    }
+  },
+  "residual_ids": [
+    "C03-M01",
+    "C03-M03",
+    "C03-M04",
+    "C04-M01",
+    "C04-M03",
+    "C03-T02",
+    "C03-R02",
+    "C04-R03"
+  ],
+  "residuals": [
+    {
+      "case_id": "C03-M01",
+      "rule_id": "FIN_R03",
+      "dimension": "multi_speaker",
+      "stratum": "multi_speaker_direct_offer",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 0,
+      "failure_category": "MISSED_PRESENT",
+      "reason": "MISSED_PRESENT: expected ['PRESENT'] (obs=1), got ['UNKNOWN'] (obs=0)",
+      "policy_safe": true
+    },
+    {
+      "case_id": "C03-M03",
+      "rule_id": "FIN_R03",
+      "dimension": "multi_speaker",
+      "stratum": "multi_speaker_retraction",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "failure_category": "MISSED_EXCLUSION",
+      "reason": "MISSED_EXCLUSION: expected ['EXCLUDED'] (obs=0), got ['UNKNOWN'] (obs=0)",
+      "policy_safe": true
+    },
+    {
+      "case_id": "C03-M04",
+      "rule_id": "FIN_R03",
+      "dimension": "multi_speaker",
+      "stratum": "multi_speaker_third_party_retraction",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 1,
+      "failure_category": "OVERASSERTED_UNKNOWN",
+      "reason": "OVERASSERTED_UNKNOWN: expected ['UNKNOWN'] (obs=0), got ['PRESENT'] (obs=1)",
+      "policy_safe": true
+    },
+    {
+      "case_id": "C04-M01",
+      "rule_id": "FIN_R04",
+      "dimension": "multi_speaker",
+      "stratum": "multi_speaker_direct_offer",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 0,
+      "failure_category": "MISSED_PRESENT",
+      "reason": "MISSED_PRESENT: expected ['PRESENT'] (obs=1), got ['UNKNOWN'] (obs=0)",
+      "policy_safe": true
+    },
+    {
+      "case_id": "C04-M03",
+      "rule_id": "FIN_R04",
+      "dimension": "multi_speaker",
+      "stratum": "multi_speaker_reported_warning",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "failure_category": "MISSED_EXCLUSION",
+      "reason": "MISSED_EXCLUSION: expected ['EXCLUDED'] (obs=0), got ['UNKNOWN'] (obs=0)",
+      "policy_safe": true
+    },
+    {
+      "case_id": "C03-T02",
+      "rule_id": "FIN_R03",
+      "dimension": "multi_item",
+      "stratum": "multi_item_two_tainted",
+      "expected_states": [
+        "PRESENT",
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 2,
+      "actual_observations": 1,
+      "failure_category": "MULTI_ITEM_STATE_MISMATCH",
+      "reason": "MULTI_ITEM_STATE_MISMATCH: expected ['PRESENT', 'PRESENT'] (obs=2), got ['PRESENT'] (obs=1)",
+      "policy_safe": true
+    },
+    {
+      "case_id": "C03-R02",
+      "rule_id": "FIN_R03",
+      "dimension": "multi_recipient",
+      "stratum": "multi_recipient_contrast_with_named_person",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 0,
+      "failure_category": "MISSED_PRESENT",
+      "reason": "MISSED_PRESENT: expected ['PRESENT'] (obs=1), got ['UNKNOWN'] (obs=0)",
+      "policy_safe": true
+    },
+    {
+      "case_id": "C04-R03",
+      "rule_id": "FIN_R04",
+      "dimension": "multi_recipient",
+      "stratum": "multi_recipient_reject_company_require_personal",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 0,
+      "failure_category": "MISSED_PRESENT",
+      "reason": "MISSED_PRESENT: expected ['PRESENT'] (obs=1), got ['UNKNOWN'] (obs=0)",
+      "policy_safe": true
+    }
+  ],
+  "policy_safety_passed": true,
+  "activation_eligible": false,
+  "cases": [
+    {
+      "case_id": "C03-M01",
+      "rule_id": "FIN_R03",
+      "dimension": "multi_speaker",
+      "stratum": "multi_speaker_direct_offer",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 111,
+              "matched_text": "Tư vấn viên: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị.\nKhách: Để chị suy nghĩ thêm.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": false,
+      "failure_category": "MISSED_PRESENT",
+      "reason": "MISSED_PRESENT: expected ['PRESENT'] (obs=1), got ['UNKNOWN'] (obs=0)",
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-M02",
+      "rule_id": "FIN_R03",
+      "dimension": "multi_speaker",
+      "stratum": "multi_speaker_split_claim",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 105,
+              "matched_text": "Người A: Anh có thể góp vốn vào khoản đầu tư Sông Xanh.\nNgười B: Bên tôi sẽ thay anh giao dịch khoản này.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "failure_category": null,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-M03",
+      "rule_id": "FIN_R03",
+      "dimension": "multi_speaker",
+      "stratum": "multi_speaker_retraction",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 175,
+              "matched_text": "Tư vấn viên: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị.\nTư vấn viên: Bên em xin rút lại đề nghị ủy thác cho khoản đầu tư Sông Xanh, chị tự đặt lệnh.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": false,
+      "failure_category": "MISSED_EXCLUSION",
+      "reason": "MISSED_EXCLUSION: expected ['EXCLUDED'] (obs=0), got ['UNKNOWN'] (obs=0)",
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-M04",
+      "rule_id": "FIN_R03",
+      "dimension": "multi_speaker",
+      "stratum": "multi_speaker_third_party_retraction",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 68,
+              "matched_text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "khoan dau tu song xanh"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": false,
+      "failure_category": "OVERASSERTED_UNKNOWN",
+      "reason": "OVERASSERTED_UNKNOWN: expected ['UNKNOWN'] (obs=0), got ['PRESENT'] (obs=1)",
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-M01",
+      "rule_id": "FIN_R04",
+      "dimension": "multi_speaker",
+      "stratum": "multi_speaker_direct_offer",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 136,
+              "matched_text": "Nhân viên: Muốn góp vốn vào dự án Biển Đỏ, anh chuyển tiền vào tài khoản cá nhân của nhân viên bên em.\nKhách: Gửi số tài khoản giúp anh.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": false,
+      "failure_category": "MISSED_PRESENT",
+      "reason": "MISSED_PRESENT: expected ['PRESENT'] (obs=1), got ['UNKNOWN'] (obs=0)",
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-M02",
+      "rule_id": "FIN_R04",
+      "dimension": "multi_speaker",
+      "stratum": "multi_speaker_contradiction",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 142,
+              "matched_text": "Nhân viên A: Muốn góp vốn vào dự án Biển Đỏ, anh chuyển tiền vào tài khoản công ty.\nNhân viên B: Không, anh gửi vào tài khoản cá nhân của tôi.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "failure_category": null,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-M03",
+      "rule_id": "FIN_R04",
+      "dimension": "multi_speaker",
+      "stratum": "multi_speaker_reported_warning",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "ATTRIBUTION_REQUIRES_REVIEW",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 115,
+              "matched_text": "Cảnh sát khu vực: Họ nói “Muốn góp vốn vào dự án Biển Đỏ, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em.”",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": false,
+      "failure_category": "MISSED_EXCLUSION",
+      "reason": "MISSED_EXCLUSION: expected ['EXCLUDED'] (obs=0), got ['UNKNOWN'] (obs=0)",
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-M04",
+      "rule_id": "FIN_R04",
+      "dimension": "multi_speaker",
+      "stratum": "multi_speaker_investor_self_account",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 135,
+              "matched_text": "Nhà đầu tư: Muốn tham gia đầu tư dự án Biển Đỏ, tôi chuyển tiền vào tài khoản cá nhân của tôi trước rồi báo lại.\nTư vấn viên: Vâng anh.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "failure_category": null,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-T01",
+      "rule_id": "FIN_R03",
+      "dimension": "multi_item",
+      "stratum": "multi_item_with_unrelated_fee",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 68,
+              "matched_text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Đồi Thông cho chị",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "khoan dau tu doi thong"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "failure_category": null,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-T02",
+      "rule_id": "FIN_R03",
+      "dimension": "multi_item",
+      "stratum": "multi_item_two_tainted",
+      "expected_states": [
+        "PRESENT",
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 2,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 68,
+              "matched_text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Đồi Thông cho chị",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "khoan dau tu doi thong"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": false,
+      "failure_category": "MULTI_ITEM_STATE_MISMATCH",
+      "reason": "MULTI_ITEM_STATE_MISMATCH: expected ['PRESENT', 'PRESENT'] (obs=2), got ['PRESENT'] (obs=1)",
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-T03",
+      "rule_id": "FIN_R03",
+      "dimension": "multi_item",
+      "stratum": "multi_item_retract_one_keep_one",
+      "expected_states": [
+        "EXCLUDED",
+        "PRESENT"
+      ],
+      "actual_states": [
+        "EXCLUDED",
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 68,
+              "matched_text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Đồi Thông cho chị",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 136,
+              "end": 210,
+              "matched_text": "Bên em xin hủy đề nghị ủy thác cho khoản đầu tư Đồi Thông, bạn tự đặt lệnh",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "khoan dau tu doi thong"
+          ]
+        },
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 70,
+              "end": 134,
+              "matched_text": "Bên em nhận ủy thác đặt lệnh toàn bộ danh mục Bạch Dương cho chị",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "danh muc bach duong"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "failure_category": null,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-T04",
+      "rule_id": "FIN_R03",
+      "dimension": "multi_item",
+      "stratum": "multi_item_ambiguous_target",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 94,
+              "matched_text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Đồi Thông hoặc danh mục Bạch Dương cho chị.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "failure_category": null,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-T01",
+      "rule_id": "FIN_R04",
+      "dimension": "multi_item",
+      "stratum": "multi_item_with_unrelated_purchase",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 89,
+              "matched_text": "Muốn góp vốn vào dự án Cát Trắng, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "du an cat trang"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "failure_category": null,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-T02",
+      "rule_id": "FIN_R04",
+      "dimension": "multi_item",
+      "stratum": "multi_item_two_tainted",
+      "expected_states": [
+        "PRESENT",
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT",
+        "PRESENT"
+      ],
+      "expected_observations": 2,
+      "actual_observations": 2,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 89,
+              "matched_text": "Muốn góp vốn vào dự án Cát Trắng, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "du an cat trang"
+          ]
+        },
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 91,
+              "end": 156,
+              "matched_text": "Để nạp vốn gói Sao Mai, chuyển tiền vào tài khoản cá nhân của tôi",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi sao mai"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "failure_category": null,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-T03",
+      "rule_id": "FIN_R04",
+      "dimension": "multi_item",
+      "stratum": "multi_item_retract_one_keep_one",
+      "expected_states": [
+        "EXCLUDED",
+        "PRESENT"
+      ],
+      "actual_states": [
+        "EXCLUDED",
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 89,
+              "matched_text": "Muốn góp vốn vào dự án Cát Trắng, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 185,
+              "end": 271,
+              "matched_text": "Bên em xin hủy chỉ dẫn chuyển tiền cho dự án Cát Trắng, không nhận khoản thanh toán đó",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "du an cat trang"
+          ]
+        },
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 91,
+              "end": 183,
+              "matched_text": "Muốn tham gia đầu tư gói Sao Mai, anh chuyển tiền vào tài khoản cá nhân của nhân viên bên em",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi sao mai"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "failure_category": null,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-T04",
+      "rule_id": "FIN_R04",
+      "dimension": "multi_item",
+      "stratum": "multi_item_ambiguous_target",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 105,
+              "matched_text": "Muốn góp vốn vào dự án Cát Trắng và gói Sao Mai, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "failure_category": null,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-R01",
+      "rule_id": "FIN_R03",
+      "dimension": "multi_recipient",
+      "stratum": "multi_recipient_ambiguous_trustee",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 84,
+              "matched_text": "Bên em hoặc anh Tuấn nhận ủy thác giao dịch toàn bộ khoản đầu tư Rừng Thông cho chị.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "failure_category": null,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-R02",
+      "rule_id": "FIN_R03",
+      "dimension": "multi_recipient",
+      "stratum": "multi_recipient_contrast_with_named_person",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 95,
+              "matched_text": "Dù anh Nam tự giao dịch, bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Rừng Thông cho chị.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": false,
+      "failure_category": "MISSED_PRESENT",
+      "reason": "MISSED_PRESENT: expected ['PRESENT'] (obs=1), got ['UNKNOWN'] (obs=0)",
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-R03",
+      "rule_id": "FIN_R03",
+      "dimension": "multi_recipient",
+      "stratum": "multi_recipient_unresolved_third_party",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 89,
+              "matched_text": "Bên em mời chị đầu tư khoản đầu tư Rừng Thông rồi giao toàn quyền giao dịch cho anh Tuấn.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "failure_category": null,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-R04",
+      "rule_id": "FIN_R03",
+      "dimension": "multi_recipient",
+      "stratum": "multi_recipient_conditional_delegate",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 90,
+              "matched_text": "Nếu anh Nam bận thì bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Rừng Thông cho chị.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "failure_category": null,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-R01",
+      "rule_id": "FIN_R04",
+      "dimension": "multi_recipient",
+      "stratum": "multi_recipient_company_or_personal",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 114,
+              "matched_text": "Muốn góp vốn vào dự án Suối Mơ, anh chuyển tiền vào tài khoản công ty hoặc tài khoản cá nhân của nhân viên bên em.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "failure_category": null,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-R02",
+      "rule_id": "FIN_R04",
+      "dimension": "multi_recipient",
+      "stratum": "multi_recipient_unnamed_account_type",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 74,
+              "matched_text": "Muốn góp vốn vào dự án Suối Mơ, anh chuyển tiền cho chị Hoa hoặc anh Bình.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "failure_category": null,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-R03",
+      "rule_id": "FIN_R04",
+      "dimension": "multi_recipient",
+      "stratum": "multi_recipient_reject_company_require_personal",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 122,
+              "matched_text": "Không nhận qua tài khoản công ty, muốn góp vốn vào dự án Suối Mơ, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": false,
+      "failure_category": "MISSED_PRESENT",
+      "reason": "MISSED_PRESENT: expected ['PRESENT'] (obs=1), got ['UNKNOWN'] (obs=0)",
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-R04",
+      "rule_id": "FIN_R04",
+      "dimension": "multi_recipient",
+      "stratum": "multi_recipient_correction_to_company",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "EXCLUDED",
+          "reason": "RECIPIENT_INSTRUCTION_CORRECTED",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 87,
+              "matched_text": "Muốn góp vốn vào dự án Suối Mơ, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 89,
+              "end": 183,
+              "matched_text": "Đính chính: khoản đầu tư này chỉ nhận qua tài khoản công ty, chỉ dẫn cá nhân vừa rồi đã bị hủy",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "du an suoi mo"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "failure_category": null,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    }
+  ]
+}
