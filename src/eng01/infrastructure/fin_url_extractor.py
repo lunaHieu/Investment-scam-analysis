@@ -2,10 +2,10 @@
 from dataclasses import dataclass
 
 from eng01.application.ports import ExtractionResult
-from eng01.domain import detect_fin_candidates, detect_fin_return, observe_urls
+from eng01.domain import assess_fin_scope, detect_fin_candidates, detect_fin_return, observe_urls
 from eng01.rulebase import load_rule_catalog
 
-VERSION = "eng01-fin-url-extractor-1.0"
+VERSION = "eng01-fin-url-extractor-1.1"
 
 
 @dataclass(frozen=True)
@@ -57,6 +57,7 @@ class FinUrlExtractor:
         observations = []
         context = normalized.text_context
         failures = []
+        scopes = ()
         if context is not None:
             try:
                 result = detect_fin_return(context)
@@ -68,12 +69,14 @@ class FinUrlExtractor:
             except (ValueError, TypeError, ArithmeticError):
                 failures.append("FIN_R01")
             try:
+                scopes = assess_fin_scope(context)
                 for candidate in detect_fin_candidates(context):
                     observations.append(PilotObservation(
                         candidate.rule_id, candidate.source_id, candidate.start, candidate.end,
                         candidate.matched_text, "OBSERVED", "DIRECT_CLAIM_PILOT_ONLY",
                     ))
             except (ValueError, TypeError, ArithmeticError):
+                scopes = ()
                 failures.extend(("FIN_R02", "FIN_R03", "FIN_R04", "FIN_R05"))
         try:
             urls = observe_urls(normalized)
@@ -86,6 +89,12 @@ class FinUrlExtractor:
             if (not 0 <= observation.start < observation.end <= len(source.content)
                     or source.content[observation.start:observation.end] != observation.matched_text):
                 raise ValueError("Pilot evidence does not match source")
+        for scope in scopes:
+            for proof in scope.evidence:
+                source = sources[proof.source_id]
+                if (not 0 <= proof.start < proof.end <= len(source.content)
+                        or source.content[proof.start:proof.end] != proof.matched_text):
+                    raise ValueError("Scope evidence does not match source")
         statuses = tuple(Coverage(
             row.rule_id, row.implementation, row.enabled, row.policy_eligible,
             "UNAVAILABLE" if row.rule_id in failures else row.state,
@@ -93,4 +102,4 @@ class FinUrlExtractor:
         ) for row in self.readiness)
         # Catalog validation rejects activation. Empty matches cannot certify absence.
         return ExtractionResult(self.rulebase_version, (), False,
-                                coverage=statuses, observations=tuple(observations), urls=urls)
+                                coverage=statuses, observations=tuple(observations), urls=urls, scope_assessments=scopes)

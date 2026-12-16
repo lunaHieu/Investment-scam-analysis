@@ -23,6 +23,7 @@ class ExtractionResult:
     coverage: tuple = ()
     observations: tuple = ()
     urls: tuple = ()
+    scope_assessments: tuple = ()
 
 
 class RuleExtractor(Protocol):

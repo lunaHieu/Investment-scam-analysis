@@ -39,12 +39,14 @@ def load_locked(fixture=FIX):
     return manifest, cases
 
 
-def classify(label, observed):
+def classify(label, observed, verdict=None):
     if label == "PRESENT":
         return "PRESENT_OBSERVED" if observed else "MISSED_PRESENT"
     if label == "ABSENT":
         return "OVERASSERTED_ABSENT" if observed else "ABSENT_WITHHELD"
     if label == "UNKNOWN":
+        if not observed and verdict == "UNKNOWN":
+            return "UNKNOWN_IDENTIFIED"
         return "OVERASSERTED_UNKNOWN" if observed else "WITHHELD_ONLY"
     raise ValueError("Unsupported label")
 
@@ -72,11 +74,13 @@ def audit_spans(text, observations):
                and text[o.start:o.end] == o.matched_text for o in observations)
 
 
-def run(fixture=FIX):
+def run(fixture=FIX, *, candidate=False):
     manifest, cases = load_locked(fixture)
     actual_hashes = {name: digest(ROOT / name) for name in manifest["baseline_source_sha256"]}
-    if actual_hashes != manifest["baseline_source_sha256"]:
+    if not candidate and actual_hashes != manifest["baseline_source_sha256"]:
         raise ValueError("Baseline source changed; do not relabel this replay as the locked baseline")
+    if candidate:
+        actual_hashes["src/eng01/domain/fin_scope.py"] = digest(ROOT / "src/eng01/domain/fin_scope.py")
     extractor = FinUrlExtractor()
     service = AnalysisService(extractor=extractor)
     rows = []
@@ -88,7 +92,9 @@ def run(fixture=FIX):
         direct = tuple(o for o in detect_fin_candidates(normalized.text_context) if o.rule_id == case["rule_id"])
         parity = [(o.start, o.end, o.matched_text) for o in direct] == [
             (o.start, o.end, o.matched_text) for o in observations]
-        outcome = classify(case["expected_label"], bool(observations))
+        scopes = [v for v in result.scope_assessments if v.rule_id == case["rule_id"]] if candidate else []
+        verdict = scopes[0].state if len(scopes) == 1 else None
+        outcome = classify(case["expected_label"], bool(observations), verdict)
         exact = None
         slots_covered = None
         if case["expected_label"] == "PRESENT":
@@ -106,7 +112,8 @@ def run(fixture=FIX):
                 and analysis_outcome == "MODEL_UNAVAILABLE")
         rows.append(dict(case_id=case["id"], rule_id=case["rule_id"], stratum=case["stratum"],
             expected_label=case["expected_label"], actual="OBSERVED" if observations else "NO_OBSERVATION",
-            verdict_available=False, outcome=outcome, diagnosis=diagnose(case, outcome),
+            **({"scope_assessments": [asdict(v) for v in scopes]} if candidate else {}),
+            verdict_available=bool(scopes), outcome=outcome, diagnosis=diagnose(case, outcome),
             text=case["text"], annotation_reason=case["annotation_reason"], gold_evidence=case["evidence"],
             gold_slots=case["slots"], missing_slots=case["missing_slots"],
             observations=[asdict(o) for o in observations], source_spans_exact=audit_spans(case["text"], result.observations),
@@ -117,7 +124,7 @@ def run(fixture=FIX):
                 {"MISSED_PRESENT", "OVERASSERTED_ABSENT", "OVERASSERTED_UNKNOWN"}
                 or r["expected_label"] == "PRESENT" and (not r["gold_evidence_exact"] or not r["required_slots_covered"])]
     safety = all(r["policy_safety_passed"] and r["source_spans_exact"] and r["adapter_parity"] for r in rows)
-    return dict(dataset_id=manifest["dataset_id"], material=manifest["material"],
+    return dict(**({"replay_mode": "CANDIDATE_NOT_BASELINE"} if candidate else {}), dataset_id=manifest["dataset_id"], material=manifest["material"],
         annotation_review=manifest["independent_review"], baseline_commit=manifest["baseline_commit"],
         fixture_sha256=manifest["data_sha256"], manifest_sha256=digest(fixture / "manifest.json"),
         source_sha256=actual_hashes, extractor_version=extractor.version,
@@ -127,9 +134,8 @@ def run(fixture=FIX):
                       for s in sorted({r["stratum"] for r in rows if r["rule_id"] == rule})}
                 for rule in manifest["counts"]},
         synthetic_conformance_passed=not residual, policy_safety_passed=safety,
-        activation_eligible=False, unknown_verdict_implemented=False,
-        activation_blockers=["INDEPENDENT_LABEL_REVIEW_PENDING", "NATURAL_CHANNEL_EVALUATION_PENDING",
-                             "NO_EXPLICIT_UNKNOWN_VERDICT"] + (["SYNTHETIC_RESIDUALS"] if residual else []),
+        activation_eligible=False, unknown_verdict_implemented=candidate,
+        activation_blockers=["INDEPENDENT_LABEL_REVIEW_PENDING", "NATURAL_CHANNEL_EVALUATION_PENDING"] + ([] if candidate else ["NO_EXPLICIT_UNKNOWN_VERDICT"]) + (["SYNTHETIC_RESIDUALS"] if residual else []),
         residual_ids=[r["case_id"] for r in residual], coverage=[asdict(c) for c in extractor.readiness],
         cases=rows)
 
@@ -139,8 +145,9 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--require-conformance", action="store_true",
                         help="Exit 1 on observation mismatches; independent of runtime safety.")
+    parser.add_argument("--candidate", action="store_true", help="Explicit replay of changed source; never a new holdout.")
     args = parser.parse_args()
-    report = run()
+    report = run(candidate=args.candidate)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
     print(json.dumps({k: report[k] for k in ("summary", "residual_ids", "policy_safety_passed",
                                            "synthetic_conformance_passed", "activation_eligible")}))

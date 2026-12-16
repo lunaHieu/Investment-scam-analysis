@@ -8,6 +8,7 @@ from typing import Literal
 from eng01.contracts import NormalizedTextContext
 
 from .normalization import original_span
+from .fin_scope import assess_scope
 
 
 @dataclass(frozen=True)
@@ -130,7 +131,7 @@ def _matches(patterns: tuple[re.Pattern[str], re.Pattern[str]], sentence: str) -
     return _sentence_match(patterns, sentence) is not None
 
 
-def detect_fin_candidates(context: NormalizedTextContext) -> tuple[FinCandidate, ...]:
+def _legacy_fin_candidates(context: NormalizedTextContext) -> tuple[FinCandidate, ...]:
     """Return candidate spans. No match supplies no finding about absence."""
     text = context.normalized_text
     if any(c in _QUOTES for c in text) or "'" in text:
@@ -209,6 +210,21 @@ def detect_fin_candidates(context: NormalizedTextContext) -> tuple[FinCandidate,
         ))
         last_candidate_sentence = sentence_index
     return tuple(candidates)
+
+
+def assess_fin_scope(context: NormalizedTextContext):
+    patterns = {"FIN_R03": _DELEGATED_TRADING, "FIN_R04": _PERSONAL_RECIPIENT}
+    return assess_scope(context, lambda rule, body: _matches(patterns[rule], body))
+
+
+def detect_fin_candidates(context: NormalizedTextContext) -> tuple[FinCandidate, ...]:
+    legacy = tuple(c for c in _legacy_fin_candidates(context) if c.rule_id not in ("FIN_R03", "FIN_R04"))
+    scoped = []
+    for assessment in assess_fin_scope(context):
+        if assessment.state == "PRESENT":
+            claim = assessment.evidence[0]
+            scoped.append(FinCandidate(assessment.rule_id, claim.source_id, claim.start, claim.end, claim.matched_text))
+    return tuple(sorted((*legacy, *scoped), key=lambda c: (c.start, c.end, c.rule_id)))
 
 
 _REPORTED_ACTOR = r'bên (?:mời|chào mời|huy động)'

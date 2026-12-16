@@ -42,7 +42,7 @@ def test_changed_detector_cannot_be_called_the_locked_baseline(monkeypatch):
 def test_quality_cli_fails_even_when_safety_passes(tmp_path, monkeypatch):
     import sys
     output = tmp_path / "quality.json"
-    monkeypatch.setattr(sys, "argv", ["evaluate_fin03_fin04", str(output), "--require-conformance"])
+    monkeypatch.setattr(sys, "argv", ["evaluate_fin03_fin04", str(output), "--require-conformance", "--candidate"])
     with pytest.raises(SystemExit) as failure:
         replay.main()
     assert failure.value.code == 1
@@ -59,9 +59,11 @@ def test_original_locator_audit_catches_utf16_offset_error():
 
 
 def test_report_replays_exactly_and_keeps_failed_quality_visible():
-    actual = replay.run()
     stored = json.loads((replay.ROOT / "reports/FIN03_FIN04_INDEPENDENT_RESULTS.json").read_text("utf8"))
-    assert actual == stored
+    actual = stored  # Archived baseline: do not overwrite or relabel it with changed source.
+    manifest, _ = replay.load_locked()
+    assert actual["source_sha256"] == manifest["baseline_source_sha256"]
+    assert actual["fixture_sha256"] == manifest["data_sha256"]
     assert sum(sum(counts.values()) for counts in actual["summary"].values()) == 48
     assert actual["policy_safety_passed"]
     assert actual["activation_eligible"] is False

@@ -8,8 +8,8 @@ from .normalization import (
 __all__ = [
     "ModelUnavailableError", "decide", "requires_more_context", "NormalizedInput", "UrlOccurrence",
     "normalize_request", "normalize_text", "original_span", "detect_fin_return", "extract_fin_return_context",
-    "detect_fin_candidates", "observe_urls",
+    "detect_fin_candidates", "assess_fin_scope", "observe_urls",
 ]
 
-from .fin_candidates import detect_fin_candidates
+from .fin_candidates import assess_fin_scope, detect_fin_candidates
 from .url_observations import observe_urls
