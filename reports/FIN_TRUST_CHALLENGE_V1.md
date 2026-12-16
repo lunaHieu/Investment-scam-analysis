@@ -35,6 +35,13 @@
 | `C03-R02` | `FIN_R03` | `multi_recipient` | `['PRESENT'] (obs=1)` → `['UNKNOWN'] (obs=0)` | `MISSED_PRESENT`: mệnh đề nhượng bộ đầu câu `Dù anh Nam tự giao dịch, ` làm `fullmatch` không khớp. |
 | `C04-R03` | `FIN_R04` | `multi_recipient` | `['PRESENT'] (obs=1)` → `['UNKNOWN'] (obs=0)` | `MISSED_PRESENT`: mệnh đề loại trừ đầu câu `Không nhận qua tài khoản công ty, ` làm `fullmatch` không khớp. |
 
+## Đối chiếu ứng viên `extractor 1.4` (`--candidate`, không ghi đè baseline)
+
+- Sau khi chốt sửa có biên trên tập dev riêng [dev.json](../tests/fixtures/fin_trust_multi_v1/dev.json) (`10/10` đạt tại `1f32116`: tách tiền tố người nói có kiểm soát nhãn không phải người nói, giữ ranh giới người nói khi liên kết/thu hồi và bỏ tiền tố liên từ/nhượng bộ đầu câu), chạy replay ở chế độ `--candidate`:
+  - **Challenge v1 (`--candidate`):** `24/24` đạt (`multi_speaker` 8/8, `multi_item` 8/8, `multi_recipient` 8/8), `residual_ids: []`, `policy_safety_passed=true`, `activation_eligible=false`. Artifact: [FIN_TRUST_CHALLENGE_V1_CANDIDATE_RESULTS.json](FIN_TRUST_CHALLENGE_V1_CANDIDATE_RESULTS.json) (giữ nguyên baseline [FIN_TRUST_CHALLENGE_V1_RESULTS.json](FIN_TRUST_CHALLENGE_V1_RESULTS.json) ở `1.3`).
+  - **Các tập hồi quy (`--candidate`):** `v3` `24/24` dev + `32/32` confirmation; `scope72` `40/40` + `32/32`; `V2` `40/40` + `48/48`; `old48` `48/48`; `old38` `38/38`; `architecture_check` `PASS`.
+  - **Ràng buộc:** Vẫn giữ 9/9 luật FIN/URL tắt, `complete=false`, `PENDING_SECOND_REVIEWER`, ML hoãn.
+
 ## Tái lập và kiểm thử
 
 - Chạy đánh giá challenge: `py -3.13 scripts/evaluate_fin_trust_challenge.py reports/FIN_TRUST_CHALLENGE_V1_RESULTS.json` (với `PYTHONPATH=src;.`).
