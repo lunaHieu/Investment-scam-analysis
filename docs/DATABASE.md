@@ -1,6 +1,8 @@
 # Thiết kế và vận hành database ENG01
 
-Ngày 13/12/2026. Migration hiện hành: 0007_security_boundaries. PostgreSQL 17.12, pgvector 1.0.0, database eng01_dev trên 127.0.0.1:55432. Đây là database riêng của dự án, không thay đổi PostgreSQL 13 trên máy.
+Cập nhật 16/12/2026. Migration hiện hành của backend là 0012_case_assessments. Cụm kiểm thử đang chạy PostgreSQL 17.5 và pgvector 0.8.0 tại 127.0.0.1:56475, database eng01_verify_test_be08. Các đoạn dưới đây ghi cấu hình phát triển ban đầu, chưa được tự động nâng cấp. Xem [assessment](../reports/ASSESSMENT_INPUT_COMPLETION.md).
+
+Bản ghi ngày 13/12/2026 có migration 0007_security_boundaries. PostgreSQL 17.12, pgvector 1.0.0, database eng01_dev trên 127.0.0.1:55432. Đây là database riêng của dự án, không thay đổi PostgreSQL 13 trên máy.
 
 ## 1. Ranh giới quyền
 

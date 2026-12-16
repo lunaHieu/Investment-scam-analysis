@@ -36,6 +36,8 @@ Không còn ca lệch trong lượt chạy cuối.
 | Browser khởi động lại FE-05 | Page.reload có thể vẫn đọc DOM cũ. | Điều hướng qua trang trống rồi chờ form mới. |
 | Sau xung đột phản hồi | Pending cũ có thể khóa cả nút tải phiên mới. | Xóa pending ở nhánh 409, giữ cảnh báo và khóa ghi tới khi tải lại. |
 
+Đợt kế tiếp đã đóng phần sửa đầu vào và tạo assessment mới trước ML. Xem [nghiệm thu mới](ASSESSMENT_INPUT_COMPLETION.md). Mô tả phần còn thiếu dưới đây ghi hiện trạng ở lượt FE-06 ban đầu.
+
 ## Phạm vi
 
 Giao diện làm việc với hồ sơ đã lưu phía máy chủ. Các lần chạy nghiệm thu dùng hồ sơ tổng hợp và tài khoản cấp trước. Luồng tạo assessment bằng inference thật còn chờ artifact ML. FE-06 không cung cấp trình soạn lại nội dung đầu vào. Ca thay đổi input kiểm phản ứng của phiếu khi revision do server thay đổi. Nhập nội dung mới và tạo assessment mới thuộc FE-02/BE-11.
