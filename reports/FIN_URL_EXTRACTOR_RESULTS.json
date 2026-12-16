@@ -1,0 +1,919 @@
+{
+  "material": "SYNTHETIC_ONLY",
+  "fixture_sha256": {
+    "cases.json": "3b30a10dccc2a3b9752653f01697b83125dc840c92e5b54224219607f822297b",
+    "confirmation.json": "31ce8cc3852ab7fba7f0b6029531e7d1808f87bb68d74bb6dbd5b2c975e16941",
+    "structured.json": "7fcc194e2cf6c666792a386ef057b44bf4813c7fcf9be893959eca3639d03950"
+  },
+  "cases": [
+    {
+      "case_id": "FIN-01",
+      "set": "cases.json",
+      "expected": [
+        "FIN_R01"
+      ],
+      "actual": [
+        "FIN_R01"
+      ],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [
+        {
+          "rule_id": "FIN_R01",
+          "source_id": "text",
+          "start": 0,
+          "end": 58,
+          "matched_text": "Đầu tư gói A, chúng tôi cam kết lãi 12%/năm, trả mỗi tháng",
+          "state": "UNKNOWN",
+          "reason": "RETURN_REFERENCE_OR_COMMITMENT_FIELDS_PENDING"
+        }
+      ],
+      "url_observations": []
+    },
+    {
+      "case_id": "FIN-02",
+      "set": "cases.json",
+      "expected": [
+        "FIN_R02"
+      ],
+      "actual": [
+        "FIN_R02"
+      ],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [
+        {
+          "rule_id": "FIN_R02",
+          "source_id": "text",
+          "start": 0,
+          "end": 50,
+          "matched_text": "Hãy đầu tư gói A, chúng tôi cam kết bao lỗ toàn bộ",
+          "state": "OBSERVED",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY"
+        }
+      ],
+      "url_observations": []
+    },
+    {
+      "case_id": "FIN-03",
+      "set": "cases.json",
+      "expected": [
+        "FIN_R05"
+      ],
+      "actual": [
+        "FIN_R05"
+      ],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [
+        {
+          "rule_id": "FIN_R05",
+          "source_id": "text",
+          "start": 0,
+          "end": 61,
+          "matched_text": "Muốn rút tiền đầu tư gói A, bạn phải nộp thêm phí xử lý trước",
+          "state": "OBSERVED",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY"
+        }
+      ],
+      "url_observations": []
+    },
+    {
+      "case_id": "NEG-01",
+      "set": "cases.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": []
+    },
+    {
+      "case_id": "NEG-02",
+      "set": "cases.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": []
+    },
+    {
+      "case_id": "NEG-03",
+      "set": "cases.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": []
+    },
+    {
+      "case_id": "NEG-04",
+      "set": "cases.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": []
+    },
+    {
+      "case_id": "NEG-05",
+      "set": "cases.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": []
+    },
+    {
+      "case_id": "NEG-06",
+      "set": "cases.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": []
+    },
+    {
+      "case_id": "NEG-07",
+      "set": "cases.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": []
+    },
+    {
+      "case_id": "URL-01",
+      "set": "cases.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 1,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": [
+        {
+          "source_id": "text",
+          "start": 10,
+          "end": 31,
+          "matched_text": "https://example.org/x",
+          "scheme": "https",
+          "host": "example.org",
+          "ascii_host": "example.org",
+          "is_ip": false,
+          "label_count": 2,
+          "host_suffix_label": "org",
+          "registrable_domain": null,
+          "reference_status": "UNAVAILABLE",
+          "redirect_status": "NOT_REQUESTED"
+        }
+      ]
+    },
+    {
+      "case_id": "URL-02",
+      "set": "cases.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 2,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": [
+        {
+          "source_id": "text",
+          "start": 6,
+          "end": 27,
+          "matched_text": "https://example.org/a",
+          "scheme": "https",
+          "host": "example.org",
+          "ascii_host": "example.org",
+          "is_ip": false,
+          "label_count": 2,
+          "host_suffix_label": "org",
+          "registrable_domain": null,
+          "reference_status": "UNAVAILABLE",
+          "redirect_status": "NOT_REQUESTED"
+        },
+        {
+          "source_id": "text",
+          "start": 31,
+          "end": 52,
+          "matched_text": "https://example.org/a",
+          "scheme": "https",
+          "host": "example.org",
+          "ascii_host": "example.org",
+          "is_ip": false,
+          "label_count": 2,
+          "host_suffix_label": "org",
+          "registrable_domain": null,
+          "reference_status": "UNAVAILABLE",
+          "redirect_status": "NOT_REQUESTED"
+        }
+      ]
+    },
+    {
+      "case_id": "URL-03",
+      "set": "cases.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 1,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": [
+        {
+          "source_id": "url",
+          "start": 0,
+          "end": 27,
+          "matched_text": "https://a.b.example.co.uk/x",
+          "scheme": "https",
+          "host": "a.b.example.co.uk",
+          "ascii_host": "a.b.example.co.uk",
+          "is_ip": false,
+          "label_count": 5,
+          "host_suffix_label": "uk",
+          "registrable_domain": null,
+          "reference_status": "UNAVAILABLE",
+          "redirect_status": "NOT_REQUESTED"
+        }
+      ]
+    },
+    {
+      "case_id": "URL-04",
+      "set": "cases.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 1,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": [
+        {
+          "source_id": "url",
+          "start": 0,
+          "end": 21,
+          "matched_text": "https://example.vip/x",
+          "scheme": "https",
+          "host": "example.vip",
+          "ascii_host": "example.vip",
+          "is_ip": false,
+          "label_count": 2,
+          "host_suffix_label": "vip",
+          "registrable_domain": null,
+          "reference_status": "UNAVAILABLE",
+          "redirect_status": "NOT_REQUESTED"
+        }
+      ]
+    },
+    {
+      "case_id": "URL-05",
+      "set": "cases.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 1,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": [
+        {
+          "source_id": "url",
+          "start": 0,
+          "end": 26,
+          "matched_text": "https://example.org/bit.ly",
+          "scheme": "https",
+          "host": "example.org",
+          "ascii_host": "example.org",
+          "is_ip": false,
+          "label_count": 2,
+          "host_suffix_label": "org",
+          "registrable_domain": null,
+          "reference_status": "UNAVAILABLE",
+          "redirect_status": "NOT_REQUESTED"
+        }
+      ]
+    },
+    {
+      "case_id": "URL-06",
+      "set": "cases.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 1,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": [
+        {
+          "source_id": "url",
+          "start": 0,
+          "end": 28,
+          "matched_text": "https://bit.ly.example.org/x",
+          "scheme": "https",
+          "host": "bit.ly.example.org",
+          "ascii_host": "bit.ly.example.org",
+          "is_ip": false,
+          "label_count": 4,
+          "host_suffix_label": "org",
+          "registrable_domain": null,
+          "reference_status": "UNAVAILABLE",
+          "redirect_status": "NOT_REQUESTED"
+        }
+      ]
+    },
+    {
+      "case_id": "URL-07",
+      "set": "cases.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 1,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": [
+        {
+          "source_id": "url",
+          "start": 0,
+          "end": 19,
+          "matched_text": "https://127.0.0.1/x",
+          "scheme": "https",
+          "host": "127.0.0.1",
+          "ascii_host": "127.0.0.1",
+          "is_ip": true,
+          "label_count": 0,
+          "host_suffix_label": null,
+          "registrable_domain": null,
+          "reference_status": "UNAVAILABLE",
+          "redirect_status": "NOT_REQUESTED"
+        }
+      ]
+    },
+    {
+      "case_id": "URL-08",
+      "set": "cases.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 1,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": [
+        {
+          "source_id": "url",
+          "start": 0,
+          "end": 15,
+          "matched_text": "https://[::1]/x",
+          "scheme": "https",
+          "host": "::1",
+          "ascii_host": "::1",
+          "is_ip": true,
+          "label_count": 0,
+          "host_suffix_label": null,
+          "registrable_domain": null,
+          "reference_status": "UNAVAILABLE",
+          "redirect_status": "NOT_REQUESTED"
+        }
+      ]
+    },
+    {
+      "case_id": "URL-09",
+      "set": "cases.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 1,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": [
+        {
+          "source_id": "url",
+          "start": 0,
+          "end": 26,
+          "matched_text": "https://tên-miền.example/x",
+          "scheme": "https",
+          "host": "tên-miền.example",
+          "ascii_host": "xn--tn-min-iva0322d.example",
+          "is_ip": false,
+          "label_count": 2,
+          "host_suffix_label": "example",
+          "registrable_domain": null,
+          "reference_status": "UNAVAILABLE",
+          "redirect_status": "NOT_REQUESTED"
+        }
+      ]
+    },
+    {
+      "case_id": "URL-10",
+      "set": "cases.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 2,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": [
+        {
+          "source_id": "text",
+          "start": 4,
+          "end": 25,
+          "matched_text": "https://example.org/a",
+          "scheme": "https",
+          "host": "example.org",
+          "ascii_host": "example.org",
+          "is_ip": false,
+          "label_count": 2,
+          "host_suffix_label": "org",
+          "registrable_domain": null,
+          "reference_status": "UNAVAILABLE",
+          "redirect_status": "NOT_REQUESTED"
+        },
+        {
+          "source_id": "url",
+          "start": 0,
+          "end": 21,
+          "matched_text": "https://example.org/a",
+          "scheme": "https",
+          "host": "example.org",
+          "ascii_host": "example.org",
+          "is_ip": false,
+          "label_count": 2,
+          "host_suffix_label": "org",
+          "registrable_domain": null,
+          "reference_status": "UNAVAILABLE",
+          "redirect_status": "NOT_REQUESTED"
+        }
+      ]
+    },
+    {
+      "case_id": "EMPTY-01",
+      "set": "cases.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": []
+    },
+    {
+      "case_id": "CONTEXT-01",
+      "set": "cases.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": []
+    },
+    {
+      "case_id": "NEW-01",
+      "set": "confirmation.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": []
+    },
+    {
+      "case_id": "NEW-02",
+      "set": "confirmation.json",
+      "expected": [
+        "FIN_R02"
+      ],
+      "actual": [
+        "FIN_R02"
+      ],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [
+        {
+          "rule_id": "FIN_R02",
+          "source_id": "text",
+          "start": 0,
+          "end": 44,
+          "matched_text": "Mời bạn đầu tư quỹ F8, bên em cam kết bao lỗ",
+          "state": "OBSERVED",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY"
+        }
+      ],
+      "url_observations": []
+    },
+    {
+      "case_id": "NEW-03",
+      "set": "confirmation.json",
+      "expected": [
+        "FIN_R02"
+      ],
+      "actual": [
+        "FIN_R02"
+      ],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [
+        {
+          "rule_id": "FIN_R02",
+          "source_id": "text",
+          "start": 0,
+          "end": 43,
+          "matched_text": "Hãy đầu tư gói L5, chúng tôi cam kết bao lỗ",
+          "state": "OBSERVED",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY"
+        }
+      ],
+      "url_observations": []
+    },
+    {
+      "case_id": "NEW-04",
+      "set": "confirmation.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": []
+    },
+    {
+      "case_id": "NEW-05",
+      "set": "confirmation.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 1,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": [
+        {
+          "source_id": "text",
+          "start": 24,
+          "end": 59,
+          "matched_text": "https://a.b.example.org/path/bit.ly",
+          "scheme": "https",
+          "host": "a.b.example.org",
+          "ascii_host": "a.b.example.org",
+          "is_ip": false,
+          "label_count": 4,
+          "host_suffix_label": "org",
+          "registrable_domain": null,
+          "reference_status": "UNAVAILABLE",
+          "redirect_status": "NOT_REQUESTED"
+        }
+      ]
+    },
+    {
+      "case_id": "NEW-06",
+      "set": "confirmation.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": []
+    },
+    {
+      "case_id": "S03-01",
+      "set": "structured.json",
+      "expected": [
+        "FIN_R03"
+      ],
+      "actual": [
+        "FIN_R03"
+      ],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [
+        {
+          "rule_id": "FIN_R03",
+          "source_id": "text",
+          "start": 0,
+          "end": 75,
+          "matched_text": "Chuyển vốn vào gói A để đội của tôi giao dịch thay bạn theo lệnh trong nhóm",
+          "state": "OBSERVED",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY"
+        }
+      ],
+      "url_observations": []
+    },
+    {
+      "case_id": "S03-02",
+      "set": "structured.json",
+      "expected": [
+        "FIN_R03"
+      ],
+      "actual": [
+        "FIN_R03"
+      ],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [
+        {
+          "rule_id": "FIN_R03",
+          "source_id": "text",
+          "start": 0,
+          "end": 70,
+          "matched_text": "Hãy đầu tư gói A, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm",
+          "state": "OBSERVED",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY"
+        }
+      ],
+      "url_observations": []
+    },
+    {
+      "case_id": "S03-03",
+      "set": "structured.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": []
+    },
+    {
+      "case_id": "S03-04",
+      "set": "structured.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": []
+    },
+    {
+      "case_id": "S04-01",
+      "set": "structured.json",
+      "expected": [
+        "FIN_R04"
+      ],
+      "actual": [
+        "FIN_R04"
+      ],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [
+        {
+          "rule_id": "FIN_R04",
+          "source_id": "text",
+          "start": 0,
+          "end": 59,
+          "matched_text": "Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi",
+          "state": "OBSERVED",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY"
+        }
+      ],
+      "url_observations": []
+    },
+    {
+      "case_id": "S04-02",
+      "set": "structured.json",
+      "expected": [
+        "FIN_R04"
+      ],
+      "actual": [
+        "FIN_R04"
+      ],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [
+        {
+          "rule_id": "FIN_R04",
+          "source_id": "text",
+          "start": 0,
+          "end": 84,
+          "matched_text": "Để nạp vốn gói A, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân",
+          "state": "OBSERVED",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY"
+        }
+      ],
+      "url_observations": []
+    },
+    {
+      "case_id": "S04-03",
+      "set": "structured.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": []
+    },
+    {
+      "case_id": "S04-04",
+      "set": "structured.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": []
+    },
+    {
+      "case_id": "S04-05",
+      "set": "structured.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": []
+    },
+    {
+      "case_id": "S04-06",
+      "set": "structured.json",
+      "expected": [],
+      "actual": [],
+      "source_spans_exact": true,
+      "url_count": 0,
+      "policy_match_count": 0,
+      "complete": false,
+      "passed": true,
+      "observations": [],
+      "url_observations": []
+    }
+  ],
+  "residual_ids": [],
+  "coverage": [
+    {
+      "rule_id": "FIN_R01",
+      "implementation": "PILOT",
+      "enabled": false,
+      "policy_eligible": false,
+      "state": "DISABLED",
+      "reason": "TARGET_CHANNEL_AND_POLICY_QUALIFICATION_PENDING"
+    },
+    {
+      "rule_id": "FIN_R02",
+      "implementation": "PILOT",
+      "enabled": false,
+      "policy_eligible": false,
+      "state": "DISABLED",
+      "reason": "TARGET_CHANNEL_AND_POLICY_QUALIFICATION_PENDING"
+    },
+    {
+      "rule_id": "FIN_R03",
+      "implementation": "PILOT",
+      "enabled": false,
+      "policy_eligible": false,
+      "state": "DISABLED",
+      "reason": "TARGET_CHANNEL_AND_POLICY_QUALIFICATION_PENDING"
+    },
+    {
+      "rule_id": "FIN_R04",
+      "implementation": "PILOT",
+      "enabled": false,
+      "policy_eligible": false,
+      "state": "DISABLED",
+      "reason": "TARGET_CHANNEL_AND_POLICY_QUALIFICATION_PENDING"
+    },
+    {
+      "rule_id": "FIN_R05",
+      "implementation": "PILOT",
+      "enabled": false,
+      "policy_eligible": false,
+      "state": "DISABLED",
+      "reason": "TARGET_CHANNEL_AND_POLICY_QUALIFICATION_PENDING"
+    },
+    {
+      "rule_id": "URL_R01",
+      "implementation": "STRUCTURE_ONLY",
+      "enabled": false,
+      "policy_eligible": false,
+      "state": "DISABLED",
+      "reason": "PINNED_REFERENCE_OR_CONTEXT_PENDING"
+    },
+    {
+      "rule_id": "URL_R02",
+      "implementation": "STRUCTURE_ONLY",
+      "enabled": false,
+      "policy_eligible": false,
+      "state": "DISABLED",
+      "reason": "SUPPORT_ONLY"
+    },
+    {
+      "rule_id": "URL_R03",
+      "implementation": "STRUCTURE_ONLY",
+      "enabled": false,
+      "policy_eligible": false,
+      "state": "DISABLED",
+      "reason": "SUPPORT_ONLY"
+    },
+    {
+      "rule_id": "URL_R04",
+      "implementation": "STRUCTURE_ONLY",
+      "enabled": false,
+      "policy_eligible": false,
+      "state": "DISABLED",
+      "reason": "SUPPORT_ONLY"
+    }
+  ],
+  "source_sha256": {
+    "src/eng01/domain/fin_candidates.py": "88002bf762e9339d99ce968f0794c95028fb4085eb3e919e4e20ac5f5cd863c5",
+    "src/eng01/domain/fin_return.py": "6573fb101a0a04da6ba34525d086e67f59676f739426c827f357633da5f6e406",
+    "src/eng01/domain/url_observations.py": "9cb4940f258716d7fa460dde799bebecd0e3ce9979dff07364f74c036ea33ea5",
+    "src/eng01/infrastructure/fin_url_extractor.py": "e5b791f2634b68a4586f7be2e1be873a74e1e1764228557c1e47f0a9a4e8d634",
+    "src/eng01/rulebase/catalog.json": "69476efc307c15d870b1a230ad5cbb6114ed31a0e456c4e80004b4508b48b1bb",
+    "src/eng01/rulebase/sources.json": "d18e7ee91e1f549023fc7006a9f8e721531e8222741c1ceb8f871d8152299666"
+  }
+}
