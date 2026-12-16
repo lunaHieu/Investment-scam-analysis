@@ -29,3 +29,9 @@ from .case_access import CaseHistoryPage
 from .feedback import FeedbackPage
 
 from .assessment import AssessmentCreate, AssessmentDetail, IntakeAssessment
+
+from .shadow_routing import (
+    ActionLifecycle, ActionRecommendation, CaseRoutingResult, ComponentVersions,
+    EvidenceRef, GateResult, GatesSnapshot, GateStatus, MlStatus,
+    ProcessingStatus, RiskLevel, RiskMaturity, TargetResult, TraceEvent,
+)
