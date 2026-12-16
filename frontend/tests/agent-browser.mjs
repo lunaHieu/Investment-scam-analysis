@@ -66,7 +66,8 @@ try{
  assert.equal(await js("document.querySelectorAll('.answer').length"),0)
  await js("fixture.denied=false");await click('Mở hỏi đáp');await wait("document.body.innerText.includes('Đã trả lời đầy đủ')")
  await click('Ngắt kết nối');await wait("document.querySelector('#case-id')")
- await cmd('Page.reload')
+ await cmd('Page.navigate',{url:'about:blank'});await wait("location.href==='about:blank'");
+ await cmd('Page.navigate',{url:process.env.ENG01_WORKBENCH_URL||'http://127.0.0.1:5173'})
  await wait("document.querySelector('#case-id')")
  await input('#case-id','case-stop');await input('#account-credential','owner')
  await click('Mở hỏi đáp');await wait("document.body.innerText.includes('Đang bổ sung')")

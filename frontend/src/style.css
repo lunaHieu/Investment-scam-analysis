@@ -15,3 +15,9 @@
 .agent .retry{padding:14px;background:#fff4da;line-height:1.65}.agent .retry button{margin-top:10px}
 .agent{overflow-wrap:anywhere}.agent button:disabled{cursor:not-allowed}.agent textarea{resize:vertical}
 @media(max-width:600px){.agent .actions button{flex:1;min-width:80px}.agent dl{gap:22px}.agent .answer form{grid-template-columns:1fr}.agent legend{font-size:15px}}
+
+.case-layout{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr);gap:26px;margin-top:20px}
+.history-row{padding:12px 0;border-bottom:1px solid #dce3dc}.history-row button{width:100%;text-align:left;overflow-wrap:anywhere}
+.history-row button[aria-current=page]{background:#204d3b;color:white}.case-detail{min-width:0;border-left:1px solid #dce3dc;padding-left:24px}
+.delete-confirm{margin:20px 0;padding:16px;border:1px solid #ae5d37}.case-detail>button{margin:14px 10px 14px 0}
+@media(max-width:700px){.case-layout{grid-template-columns:1fr}.case-detail{border-left:0;border-top:1px solid #dce3dc;padding:22px 0 0}.history-row button{min-height:44px}}
