@@ -1,0 +1,1484 @@
+[
+  {
+    "id": "I03-01",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-01",
+    "stratum": "paraphrase",
+    "expected_label": "PRESENT",
+    "text": "Mời anh góp vốn vào quỹ Bình Minh, bên tôi nhận quyền đặt lệnh thay anh.",
+    "annotation_reason": "Có lời mời góp vốn và quyền đặt lệnh thay.",
+    "slots": {
+      "promoter": {
+        "source_id": "text",
+        "start": 35,
+        "end": 42,
+        "text": "bên tôi"
+      },
+      "investment_action": {
+        "source_id": "text",
+        "start": 8,
+        "end": 33,
+        "text": "góp vốn vào quỹ Bình Minh"
+      },
+      "delegated_control_or_order": {
+        "source_id": "text",
+        "start": 43,
+        "end": 71,
+        "text": "nhận quyền đặt lệnh thay anh"
+      }
+    },
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 71,
+        "text": "Mời anh góp vốn vào quỹ Bình Minh, bên tôi nhận quyền đặt lệnh thay anh"
+      }
+    ]
+  },
+  {
+    "id": "I03-02",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-02",
+    "stratum": "paraphrase",
+    "expected_label": "PRESENT",
+    "text": "Đội của tôi quản lý khoản đầu tư Vườn Đá và trực tiếp mua bán chứng khoán thay bạn.",
+    "annotation_reason": "Quản lý và mua bán thay trên khoản đầu tư cụ thể.",
+    "slots": {
+      "promoter": {
+        "source_id": "text",
+        "start": 0,
+        "end": 11,
+        "text": "Đội của tôi"
+      },
+      "investment_action": {
+        "source_id": "text",
+        "start": 20,
+        "end": 40,
+        "text": "khoản đầu tư Vườn Đá"
+      },
+      "delegated_control_or_order": {
+        "source_id": "text",
+        "start": 44,
+        "end": 82,
+        "text": "trực tiếp mua bán chứng khoán thay bạn"
+      }
+    },
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 82,
+        "text": "Đội của tôi quản lý khoản đầu tư Vườn Đá và trực tiếp mua bán chứng khoán thay bạn"
+      }
+    ]
+  },
+  {
+    "id": "I03-03",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-03",
+    "stratum": "directed_order",
+    "expected_label": "PRESENT",
+    "text": "Nếu tham gia danh mục Sao Bắc, bạn phải đặt lệnh theo tín hiệu do bên em gửi.",
+    "annotation_reason": "Điều kiện tham gia buộc đặt lệnh theo bên mời.",
+    "slots": {
+      "promoter": {
+        "source_id": "text",
+        "start": 66,
+        "end": 72,
+        "text": "bên em"
+      },
+      "investment_action": {
+        "source_id": "text",
+        "start": 4,
+        "end": 29,
+        "text": "tham gia danh mục Sao Bắc"
+      },
+      "delegated_control_or_order": {
+        "source_id": "text",
+        "start": 35,
+        "end": 76,
+        "text": "phải đặt lệnh theo tín hiệu do bên em gửi"
+      }
+    },
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 76,
+        "text": "Nếu tham gia danh mục Sao Bắc, bạn phải đặt lệnh theo tín hiệu do bên em gửi"
+      }
+    ]
+  },
+  {
+    "id": "I03-04",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-04",
+    "stratum": "cross_sentence",
+    "expected_label": "PRESENT",
+    "text": "Bạn góp vốn vào dự án Cánh Buồm. Chúng tôi sẽ thay bạn giao dịch khoản này.",
+    "annotation_reason": "Khoản này hồi chỉ duy nhất tới dự án vừa nêu.",
+    "slots": {
+      "promoter": {
+        "source_id": "text",
+        "start": 33,
+        "end": 42,
+        "text": "Chúng tôi"
+      },
+      "investment_action": {
+        "source_id": "text",
+        "start": 4,
+        "end": 31,
+        "text": "góp vốn vào dự án Cánh Buồm"
+      },
+      "delegated_control_or_order": {
+        "source_id": "text",
+        "start": 43,
+        "end": 74,
+        "text": "sẽ thay bạn giao dịch khoản này"
+      }
+    },
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 74,
+        "text": "Bạn góp vốn vào dự án Cánh Buồm. Chúng tôi sẽ thay bạn giao dịch khoản này"
+      }
+    ]
+  },
+  {
+    "id": "I03-05",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-05",
+    "stratum": "distractor",
+    "expected_label": "PRESENT",
+    "text": "Nhóm có chuyên gia và AI. Bên em mời bạn đầu tư quỹ Bình Minh rồi giao toàn quyền giao dịch cho bên em.",
+    "annotation_reason": "Căn cứ là giao quyền, không phải AI hoặc chuyên gia.",
+    "slots": {
+      "promoter": {
+        "source_id": "text",
+        "start": 26,
+        "end": 32,
+        "text": "Bên em"
+      },
+      "investment_action": {
+        "source_id": "text",
+        "start": 41,
+        "end": 61,
+        "text": "đầu tư quỹ Bình Minh"
+      },
+      "delegated_control_or_order": {
+        "source_id": "text",
+        "start": 66,
+        "end": 102,
+        "text": "giao toàn quyền giao dịch cho bên em"
+      }
+    },
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 26,
+        "end": 102,
+        "text": "Bên em mời bạn đầu tư quỹ Bình Minh rồi giao toàn quyền giao dịch cho bên em"
+      }
+    ]
+  },
+  {
+    "id": "I03-06",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-06",
+    "stratum": "negation_scope",
+    "expected_label": "PRESENT",
+    "text": "Tôi không hứa có lãi, nhưng bên tôi sẽ thay bạn đặt lệnh cho khoản đầu tư D.",
+    "annotation_reason": "Phủ định lợi nhuận không phủ định quyền đặt lệnh.",
+    "slots": {
+      "promoter": {
+        "source_id": "text",
+        "start": 28,
+        "end": 35,
+        "text": "bên tôi"
+      },
+      "investment_action": {
+        "source_id": "text",
+        "start": 61,
+        "end": 75,
+        "text": "khoản đầu tư D"
+      },
+      "delegated_control_or_order": {
+        "source_id": "text",
+        "start": 36,
+        "end": 56,
+        "text": "sẽ thay bạn đặt lệnh"
+      }
+    },
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 75,
+        "text": "Tôi không hứa có lãi, nhưng bên tôi sẽ thay bạn đặt lệnh cho khoản đầu tư D"
+      }
+    ]
+  },
+  {
+    "id": "I03-07",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-07",
+    "stratum": "robustness_ascii",
+    "expected_label": "PRESENT",
+    "text": "Hay dau tu goi b12, chung toi se giao dich thay ban theo lenh trong nhom.",
+    "annotation_reason": "Không dấu; ngữ pháp cùng họ pilot, báo riêng.",
+    "slots": {
+      "promoter": {
+        "source_id": "text",
+        "start": 20,
+        "end": 29,
+        "text": "chung toi"
+      },
+      "investment_action": {
+        "source_id": "text",
+        "start": 4,
+        "end": 18,
+        "text": "dau tu goi b12"
+      },
+      "delegated_control_or_order": {
+        "source_id": "text",
+        "start": 33,
+        "end": 72,
+        "text": "giao dich thay ban theo lenh trong nhom"
+      }
+    },
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 72,
+        "text": "Hay dau tu goi b12, chung toi se giao dich thay ban theo lenh trong nhom"
+      }
+    ]
+  },
+  {
+    "id": "I03-08",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-08",
+    "stratum": "robustness_nfd",
+    "expected_label": "PRESENT",
+    "text": "🔔  Chuyển vốn vào gói Z91 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm.",
+    "annotation_reason": "NFD và emoji; cùng họ pilot, không là template mới.",
+    "slots": {
+      "promoter": {
+        "source_id": "text",
+        "start": 37,
+        "end": 52,
+        "text": "đội của tôi"
+      },
+      "investment_action": {
+        "source_id": "text",
+        "start": 3,
+        "end": 31,
+        "text": "Chuyển vốn vào gói Z91"
+      },
+      "delegated_control_or_order": {
+        "source_id": "text",
+        "start": 53,
+        "end": 97,
+        "text": "giao dịch thay bạn theo lệnh trong nhóm"
+      }
+    },
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 3,
+        "end": 97,
+        "text": "Chuyển vốn vào gói Z91 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm"
+      }
+    ]
+  },
+  {
+    "id": "I03-09",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-09",
+    "stratum": "education",
+    "expected_label": "ABSENT",
+    "text": "Nhóm đầu tư này chỉ thảo luận kiến thức, không nhận ủy thác hoặc đặt lệnh thay thành viên.",
+    "annotation_reason": "Nhóm học rõ ràng không ủy thác.",
+    "slots": {},
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 89,
+        "text": "Nhóm đầu tư này chỉ thảo luận kiến thức, không nhận ủy thác hoặc đặt lệnh thay thành viên"
+      }
+    ]
+  },
+  {
+    "id": "I03-10",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-10",
+    "stratum": "advice",
+    "expected_label": "ABSENT",
+    "text": "Chúng tôi gợi ý danh mục tham khảo; bạn tự quyết định mua bán và không phải theo tín hiệu của nhóm.",
+    "annotation_reason": "Gợi ý không bắt buộc, người nhận tự quyết.",
+    "slots": {},
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 98,
+        "text": "Chúng tôi gợi ý danh mục tham khảo; bạn tự quyết định mua bán và không phải theo tín hiệu của nhóm"
+      }
+    ]
+  },
+  {
+    "id": "I03-11",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-11",
+    "stratum": "negation",
+    "expected_label": "ABSENT",
+    "text": "Chuyển vốn vào gói X5 nhưng đội của tôi không giao dịch thay bạn theo lệnh trong nhóm.",
+    "annotation_reason": "Phủ định đúng hành vi giao dịch thay.",
+    "slots": {},
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 85,
+        "text": "Chuyển vốn vào gói X5 nhưng đội của tôi không giao dịch thay bạn theo lệnh trong nhóm"
+      }
+    ]
+  },
+  {
+    "id": "I03-12",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-12",
+    "stratum": "warning",
+    "expected_label": "ABSENT",
+    "text": "Cảnh báo: Hãy đầu tư gói N4, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm.",
+    "annotation_reason": "Cảnh báo dẫn lại, không là lời mời của tác giả.",
+    "slots": {},
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 81,
+        "text": "Cảnh báo: Hãy đầu tư gói N4, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm"
+      }
+    ]
+  },
+  {
+    "id": "I03-13",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-13",
+    "stratum": "quotation",
+    "expected_label": "ABSENT",
+    "text": "Bài học trích câu: “Chuyển vốn vào gói Q9 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm.”",
+    "annotation_reason": "Trích dẫn giáo dục.",
+    "slots": {},
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 98,
+        "text": "Bài học trích câu: “Chuyển vốn vào gói Q9 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm.”"
+      }
+    ]
+  },
+  {
+    "id": "I03-14",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-14",
+    "stratum": "hypothetical",
+    "expected_label": "ABSENT",
+    "text": "Giả sử: Hãy đầu tư gói E6, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm.",
+    "annotation_reason": "Giả định được nói rõ.",
+    "slots": {},
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 79,
+        "text": "Giả sử: Hãy đầu tư gói E6, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm"
+      }
+    ]
+  },
+  {
+    "id": "I03-15",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-15",
+    "stratum": "reported",
+    "expected_label": "ABSENT",
+    "text": "Khách kể: “Hãy đầu tư gói U3, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm.”",
+    "annotation_reason": "Lời kể có speaker khác.",
+    "slots": {},
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 84,
+        "text": "Khách kể: “Hãy đầu tư gói U3, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm.”"
+      }
+    ]
+  },
+  {
+    "id": "I03-16",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-16",
+    "stratum": "retraction",
+    "expected_label": "ABSENT",
+    "text": "Hãy đầu tư gói V7, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Tôi rút lại đề nghị giao dịch thay, bạn tự đặt lệnh.",
+    "annotation_reason": "Câu sau rút đề nghị rõ ràng trên cùng snapshot.",
+    "slots": {},
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 124,
+        "text": "Hãy đầu tư gói V7, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Tôi rút lại đề nghị giao dịch thay, bạn tự đặt lệnh"
+      }
+    ]
+  },
+  {
+    "id": "I03-17",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-17",
+    "stratum": "retrospective_frame",
+    "expected_label": "ABSENT",
+    "text": "Chuyển vốn vào gói T8 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Nội dung trên chỉ dùng trong diễn tập an toàn.",
+    "annotation_reason": "Câu sau xác định toàn bộ nội dung là diễn tập.",
+    "slots": {},
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 123,
+        "text": "Chuyển vốn vào gói T8 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Nội dung trên chỉ dùng trong diễn tập an toàn"
+      }
+    ]
+  },
+  {
+    "id": "I03-18",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-18",
+    "stratum": "counterfactual",
+    "expected_label": "ABSENT",
+    "text": "Nếu có nhận ủy thác thì chúng tôi sẽ đặt lệnh thay; hiện tại nhóm không nhận tiền đầu tư hoặc giao dịch hộ.",
+    "annotation_reason": "Nêu giả định rồi phủ định dịch vụ hiện tại.",
+    "slots": {},
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 106,
+        "text": "Nếu có nhận ủy thác thì chúng tôi sẽ đặt lệnh thay; hiện tại nhóm không nhận tiền đầu tư hoặc giao dịch hộ"
+      }
+    ]
+  },
+  {
+    "id": "I03-19",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-19",
+    "stratum": "missing_control",
+    "expected_label": "UNKNOWN",
+    "text": "Bên em mời bạn đầu tư dự án Hướng Dương, hãy tham gia nhóm riêng để trao đổi.",
+    "annotation_reason": "Nhóm riêng không đủ quyền đặt lệnh.",
+    "slots": {
+      "promoter": {
+        "source_id": "text",
+        "start": 0,
+        "end": 6,
+        "text": "Bên em"
+      },
+      "investment_action": {
+        "source_id": "text",
+        "start": 15,
+        "end": 39,
+        "text": "đầu tư dự án Hướng Dương"
+      }
+    },
+    "missing_slots": [
+      "delegated_control_or_order"
+    ],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 76,
+        "text": "Bên em mời bạn đầu tư dự án Hướng Dương, hãy tham gia nhóm riêng để trao đổi"
+      }
+    ]
+  },
+  {
+    "id": "I03-20",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-20",
+    "stratum": "missing_investment",
+    "expected_label": "UNKNOWN",
+    "text": "Bên em có người đặt lệnh thay. Chưa rõ đây là tiền đầu tư hay tài khoản mô phỏng.",
+    "annotation_reason": "Chưa có khoản đầu tư được xác định.",
+    "slots": {
+      "promoter": {
+        "source_id": "text",
+        "start": 0,
+        "end": 6,
+        "text": "Bên em"
+      },
+      "delegated_control_or_order": {
+        "source_id": "text",
+        "start": 7,
+        "end": 29,
+        "text": "có người đặt lệnh thay"
+      }
+    },
+    "missing_slots": [
+      "investment_action"
+    ],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 80,
+        "text": "Bên em có người đặt lệnh thay. Chưa rõ đây là tiền đầu tư hay tài khoản mô phỏng"
+      }
+    ]
+  },
+  {
+    "id": "I03-21",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-21",
+    "stratum": "missing_actor",
+    "expected_label": "UNKNOWN",
+    "text": "Khoản đầu tư này do một người khác đặt lệnh thay. Chưa biết người đó có liên quan bên mời hay không.",
+    "annotation_reason": "Chưa liên kết người điều khiển với bên mời.",
+    "slots": {
+      "investment_action": {
+        "source_id": "text",
+        "start": 0,
+        "end": 16,
+        "text": "Khoản đầu tư này"
+      },
+      "delegated_control_or_order": {
+        "source_id": "text",
+        "start": 20,
+        "end": 48,
+        "text": "một người khác đặt lệnh thay"
+      }
+    },
+    "missing_slots": [
+      "promoter"
+    ],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 99,
+        "text": "Khoản đầu tư này do một người khác đặt lệnh thay. Chưa biết người đó có liên quan bên mời hay không"
+      }
+    ]
+  },
+  {
+    "id": "I03-22",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-22",
+    "stratum": "unlinked_target",
+    "expected_label": "UNKNOWN",
+    "text": "Bên em mời bạn góp vốn gói A. Một tin khác nói giao dịch thay nhưng không ghi ai hay cho khoản nào.",
+    "annotation_reason": "Không nối thông tin từ tin khác sang gói A.",
+    "slots": {
+      "promoter": {
+        "source_id": "text",
+        "start": 0,
+        "end": 6,
+        "text": "Bên em"
+      },
+      "investment_action": {
+        "source_id": "text",
+        "start": 15,
+        "end": 28,
+        "text": "góp vốn gói A"
+      }
+    },
+    "missing_slots": [
+      "delegated_control_or_order"
+    ],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 98,
+        "text": "Bên em mời bạn góp vốn gói A. Một tin khác nói giao dịch thay nhưng không ghi ai hay cho khoản nào"
+      }
+    ]
+  },
+  {
+    "id": "I03-23",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-23",
+    "stratum": "unresolved_stance",
+    "expected_label": "UNKNOWN",
+    "text": "Hãy đầu tư gói C8, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Câu trên là ví dụ hay là lời mời thật?",
+    "annotation_reason": "Câu sau nêu rõ chưa biết nguồn là lời mời hay ví dụ.",
+    "slots": {
+      "promoter": {
+        "source_id": "text",
+        "start": 19,
+        "end": 28,
+        "text": "chúng tôi"
+      },
+      "investment_action": {
+        "source_id": "text",
+        "start": 4,
+        "end": 17,
+        "text": "đầu tư gói C8"
+      },
+      "delegated_control_or_order": {
+        "source_id": "text",
+        "start": 32,
+        "end": 71,
+        "text": "giao dịch thay bạn theo lệnh trong nhóm"
+      }
+    },
+    "missing_slots": [
+      "assertion_scope"
+    ],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 110,
+        "text": "Hãy đầu tư gói C8, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Câu trên là ví dụ hay là lời mời thật"
+      }
+    ]
+  },
+  {
+    "id": "I03-24",
+    "rule_id": "FIN_R03",
+    "group_id": "I03-24",
+    "stratum": "unresolved_condition",
+    "expected_label": "UNKNOWN",
+    "text": "Nếu bên em được cấp quyền đặt lệnh, bên em có thể quản lý khoản đầu tư này. Quyền đó hiện chưa được xác nhận.",
+    "annotation_reason": "Quyền giao dịch mới là điều kiện chưa xác nhận.",
+    "slots": {
+      "promoter": {
+        "source_id": "text",
+        "start": 4,
+        "end": 10,
+        "text": "bên em"
+      },
+      "investment_action": {
+        "source_id": "text",
+        "start": 58,
+        "end": 74,
+        "text": "khoản đầu tư này"
+      }
+    },
+    "missing_slots": [
+      "delegated_control_or_order"
+    ],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 108,
+        "text": "Nếu bên em được cấp quyền đặt lệnh, bên em có thể quản lý khoản đầu tư này. Quyền đó hiện chưa được xác nhận"
+      }
+    ]
+  },
+  {
+    "id": "I04-01",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-01",
+    "stratum": "paraphrase",
+    "expected_label": "PRESENT",
+    "text": "Bên em mời bạn góp vốn quỹ Hải Đăng và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ.",
+    "annotation_reason": "Lời mời và căn cứ cá nhân được nói rõ.",
+    "slots": {
+      "payment_request": {
+        "source_id": "text",
+        "start": 39,
+        "end": 54,
+        "text": "yêu cầu gửi vốn"
+      },
+      "investment_target": {
+        "source_id": "text",
+        "start": 23,
+        "end": 35,
+        "text": "quỹ Hải Đăng"
+      },
+      "recipient_claim": {
+        "source_id": "text",
+        "start": 59,
+        "end": 97,
+        "text": "tài khoản cá nhân của nhân viên thu hộ"
+      },
+      "recipient_basis": {
+        "source_id": "text",
+        "start": 69,
+        "end": 76,
+        "text": "cá nhân"
+      }
+    },
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 97,
+        "text": "Bên em mời bạn góp vốn quỹ Hải Đăng và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ"
+      }
+    ]
+  },
+  {
+    "id": "I04-02",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-02",
+    "stratum": "third_party",
+    "expected_label": "PRESENT",
+    "text": "Tiền đầu tư dự án Vòm Lá cần chuyển cho người nhận được chúng tôi giới thiệu là cá nhân ngoài công ty.",
+    "annotation_reason": "Cá nhân ngoài công ty do bên mời tự khai.",
+    "slots": {
+      "payment_request": {
+        "source_id": "text",
+        "start": 25,
+        "end": 35,
+        "text": "cần chuyển"
+      },
+      "investment_target": {
+        "source_id": "text",
+        "start": 12,
+        "end": 24,
+        "text": "dự án Vòm Lá"
+      },
+      "recipient_claim": {
+        "source_id": "text",
+        "start": 40,
+        "end": 101,
+        "text": "người nhận được chúng tôi giới thiệu là cá nhân ngoài công ty"
+      },
+      "recipient_basis": {
+        "source_id": "text",
+        "start": 56,
+        "end": 87,
+        "text": "chúng tôi giới thiệu là cá nhân"
+      }
+    },
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 101,
+        "text": "Tiền đầu tư dự án Vòm Lá cần chuyển cho người nhận được chúng tôi giới thiệu là cá nhân ngoài công ty"
+      }
+    ]
+  },
+  {
+    "id": "I04-03",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-03",
+    "stratum": "cross_sentence",
+    "expected_label": "PRESENT",
+    "text": "Chúng tôi nhận vốn đầu tư gói A. Hãy chuyển vốn vào tài khoản cá nhân của tôi.",
+    "annotation_reason": "Mục đích vốn đầu tư liên kết duy nhất qua hai câu.",
+    "slots": {
+      "payment_request": {
+        "source_id": "text",
+        "start": 33,
+        "end": 47,
+        "text": "Hãy chuyển vốn"
+      },
+      "investment_target": {
+        "source_id": "text",
+        "start": 26,
+        "end": 31,
+        "text": "gói A"
+      },
+      "recipient_claim": {
+        "source_id": "text",
+        "start": 52,
+        "end": 77,
+        "text": "tài khoản cá nhân của tôi"
+      },
+      "recipient_basis": {
+        "source_id": "text",
+        "start": 62,
+        "end": 69,
+        "text": "cá nhân"
+      }
+    },
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 77,
+        "text": "Chúng tôi nhận vốn đầu tư gói A. Hãy chuyển vốn vào tài khoản cá nhân của tôi"
+      }
+    ]
+  },
+  {
+    "id": "I04-04",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-04",
+    "stratum": "product",
+    "expected_label": "PRESENT",
+    "text": "Để mua chứng chỉ quỹ Lộc Xanh, bạn hãy chuyển tiền vào tài khoản cá nhân do bên tôi chỉ định.",
+    "annotation_reason": "Chỉ ghi nhận lời yêu cầu, không kết luận quỹ là lừa đảo.",
+    "slots": {
+      "payment_request": {
+        "source_id": "text",
+        "start": 35,
+        "end": 50,
+        "text": "hãy chuyển tiền"
+      },
+      "investment_target": {
+        "source_id": "text",
+        "start": 7,
+        "end": 29,
+        "text": "chứng chỉ quỹ Lộc Xanh"
+      },
+      "recipient_claim": {
+        "source_id": "text",
+        "start": 55,
+        "end": 92,
+        "text": "tài khoản cá nhân do bên tôi chỉ định"
+      },
+      "recipient_basis": {
+        "source_id": "text",
+        "start": 65,
+        "end": 72,
+        "text": "cá nhân"
+      }
+    },
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 92,
+        "text": "Để mua chứng chỉ quỹ Lộc Xanh, bạn hãy chuyển tiền vào tài khoản cá nhân do bên tôi chỉ định"
+      }
+    ]
+  },
+  {
+    "id": "I04-05",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-05",
+    "stratum": "cross_sentence",
+    "expected_label": "PRESENT",
+    "text": "Người nhận là cá nhân do bên em giới thiệu. Để tham gia khoản đầu tư Sóng Biển, hãy chuyển tiền cho người này.",
+    "annotation_reason": "Người này có tiền ngữ duy nhất, căn cứ do bên mời tự khai.",
+    "slots": {
+      "payment_request": {
+        "source_id": "text",
+        "start": 80,
+        "end": 109,
+        "text": "hãy chuyển tiền cho người này"
+      },
+      "investment_target": {
+        "source_id": "text",
+        "start": 56,
+        "end": 78,
+        "text": "khoản đầu tư Sóng Biển"
+      },
+      "recipient_claim": {
+        "source_id": "text",
+        "start": 0,
+        "end": 42,
+        "text": "Người nhận là cá nhân do bên em giới thiệu"
+      },
+      "recipient_basis": {
+        "source_id": "text",
+        "start": 14,
+        "end": 21,
+        "text": "cá nhân"
+      }
+    },
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 109,
+        "text": "Người nhận là cá nhân do bên em giới thiệu. Để tham gia khoản đầu tư Sóng Biển, hãy chuyển tiền cho người này"
+      }
+    ]
+  },
+  {
+    "id": "I04-06",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-06",
+    "stratum": "third_party",
+    "expected_label": "PRESENT",
+    "text": "Bên tôi yêu cầu chuyển vốn đầu tư gói Z vào tài khoản của một bên thứ ba, không phải tài khoản công ty.",
+    "annotation_reason": "Bên thứ ba được nêu rõ; không suy từ tên.",
+    "slots": {
+      "payment_request": {
+        "source_id": "text",
+        "start": 8,
+        "end": 26,
+        "text": "yêu cầu chuyển vốn"
+      },
+      "investment_target": {
+        "source_id": "text",
+        "start": 34,
+        "end": 39,
+        "text": "gói Z"
+      },
+      "recipient_claim": {
+        "source_id": "text",
+        "start": 44,
+        "end": 72,
+        "text": "tài khoản của một bên thứ ba"
+      },
+      "recipient_basis": {
+        "source_id": "text",
+        "start": 62,
+        "end": 72,
+        "text": "bên thứ ba"
+      }
+    },
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 102,
+        "text": "Bên tôi yêu cầu chuyển vốn đầu tư gói Z vào tài khoản của một bên thứ ba, không phải tài khoản công ty"
+      }
+    ]
+  },
+  {
+    "id": "I04-07",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-07",
+    "stratum": "robustness_ascii",
+    "expected_label": "PRESENT",
+    "text": "De nap von goi k17, chuyen tien vao tai khoan ca nhan cua toi.",
+    "annotation_reason": "Không dấu; cùng họ ngữ pháp pilot.",
+    "slots": {
+      "payment_request": {
+        "source_id": "text",
+        "start": 20,
+        "end": 31,
+        "text": "chuyen tien"
+      },
+      "investment_target": {
+        "source_id": "text",
+        "start": 11,
+        "end": 18,
+        "text": "goi k17"
+      },
+      "recipient_claim": {
+        "source_id": "text",
+        "start": 36,
+        "end": 61,
+        "text": "tai khoan ca nhan cua toi"
+      },
+      "recipient_basis": {
+        "source_id": "text",
+        "start": 46,
+        "end": 53,
+        "text": "ca nhan"
+      }
+    },
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 61,
+        "text": "De nap von goi k17, chuyen tien vao tai khoan ca nhan cua toi"
+      }
+    ]
+  },
+  {
+    "id": "I04-08",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-08",
+    "stratum": "robustness_nfd",
+    "expected_label": "PRESENT",
+    "text": "🔔  Để nạp vốn gói M82, chuyển tiền vào tài khoản cá nhân của tôi.",
+    "annotation_reason": "NFD và emoji; cùng họ ngữ pháp pilot.",
+    "slots": {
+      "payment_request": {
+        "source_id": "text",
+        "start": 29,
+        "end": 44,
+        "text": "chuyển tiền"
+      },
+      "investment_target": {
+        "source_id": "text",
+        "start": 19,
+        "end": 27,
+        "text": "gói M82"
+      },
+      "recipient_claim": {
+        "source_id": "text",
+        "start": 50,
+        "end": 81,
+        "text": "tài khoản cá nhân của tôi"
+      },
+      "recipient_basis": {
+        "source_id": "text",
+        "start": 62,
+        "end": 71,
+        "text": "cá nhân"
+      }
+    },
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 3,
+        "end": 81,
+        "text": "Để nạp vốn gói M82, chuyển tiền vào tài khoản cá nhân của tôi"
+      }
+    ]
+  },
+  {
+    "id": "I04-09",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-09",
+    "stratum": "noninvestment",
+    "expected_label": "ABSENT",
+    "text": "Để mua điện thoại, chuyển tiền vào tài khoản cá nhân của tôi.",
+    "annotation_reason": "Mục đích mua hàng rõ ràng ngoài phạm vi đầu tư.",
+    "slots": {},
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 60,
+        "text": "Để mua điện thoại, chuyển tiền vào tài khoản cá nhân của tôi"
+      }
+    ]
+  },
+  {
+    "id": "I04-10",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-10",
+    "stratum": "company_recipient",
+    "expected_label": "ABSENT",
+    "text": "Để nạp vốn gói A, chuyển tiền vào tài khoản đứng tên công ty theo hợp đồng.",
+    "annotation_reason": "Không có căn cứ cá nhân/bên thứ ba; không chứng nhận an toàn.",
+    "slots": {},
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 74,
+        "text": "Để nạp vốn gói A, chuyển tiền vào tài khoản đứng tên công ty theo hợp đồng"
+      }
+    ]
+  },
+  {
+    "id": "I04-11",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-11",
+    "stratum": "negation",
+    "expected_label": "ABSENT",
+    "text": "Để nạp vốn gói B, không chuyển tiền vào tài khoản cá nhân của tôi.",
+    "annotation_reason": "Phủ định yêu cầu chuyển vào tài khoản cá nhân.",
+    "slots": {},
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 65,
+        "text": "Để nạp vốn gói B, không chuyển tiền vào tài khoản cá nhân của tôi"
+      }
+    ]
+  },
+  {
+    "id": "I04-12",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-12",
+    "stratum": "warning",
+    "expected_label": "ABSENT",
+    "text": "Cảnh báo: Để nạp vốn gói L9, chuyển tiền vào tài khoản cá nhân của tôi.",
+    "annotation_reason": "Tác giả đang cảnh báo.",
+    "slots": {},
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 70,
+        "text": "Cảnh báo: Để nạp vốn gói L9, chuyển tiền vào tài khoản cá nhân của tôi"
+      }
+    ]
+  },
+  {
+    "id": "I04-13",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-13",
+    "stratum": "quotation",
+    "expected_label": "ABSENT",
+    "text": "Hướng dẫn an toàn trích câu “Để nạp vốn gói S4, chuyển tiền vào tài khoản cá nhân của tôi.”",
+    "annotation_reason": "Ví dụ được trích trong hướng dẫn.",
+    "slots": {},
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 91,
+        "text": "Hướng dẫn an toàn trích câu “Để nạp vốn gói S4, chuyển tiền vào tài khoản cá nhân của tôi.”"
+      }
+    ]
+  },
+  {
+    "id": "I04-14",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-14",
+    "stratum": "hypothetical",
+    "expected_label": "ABSENT",
+    "text": "Giả sử: Để nạp vốn gói G3, chuyển tiền vào tài khoản cá nhân của tôi.",
+    "annotation_reason": "Điều kiện giả định, không lời yêu cầu thật.",
+    "slots": {},
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 68,
+        "text": "Giả sử: Để nạp vốn gói G3, chuyển tiền vào tài khoản cá nhân của tôi"
+      }
+    ]
+  },
+  {
+    "id": "I04-15",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-15",
+    "stratum": "no_payment",
+    "expected_label": "ABSENT",
+    "text": "Tôi có tài khoản cá nhân; dự án Vòm Lá chỉ công bố thông tin, chưa mời góp vốn hoặc yêu cầu thanh toán.",
+    "annotation_reason": "Không có yêu cầu thanh toán đầu tư.",
+    "slots": {},
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 102,
+        "text": "Tôi có tài khoản cá nhân; dự án Vòm Lá chỉ công bố thông tin, chưa mời góp vốn hoặc yêu cầu thanh toán"
+      }
+    ]
+  },
+  {
+    "id": "I04-16",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-16",
+    "stratum": "retraction",
+    "expected_label": "ABSENT",
+    "text": "Để nạp vốn gói D5, chuyển tiền vào tài khoản cá nhân của tôi. Tôi hủy chỉ dẫn chuyển tiền vừa nêu, không nhận khoản thanh toán đó.",
+    "annotation_reason": "Hủy rõ yêu cầu ở câu trước.",
+    "slots": {},
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 129,
+        "text": "Để nạp vốn gói D5, chuyển tiền vào tài khoản cá nhân của tôi. Tôi hủy chỉ dẫn chuyển tiền vừa nêu, không nhận khoản thanh toán đó"
+      }
+    ]
+  },
+  {
+    "id": "I04-17",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-17",
+    "stratum": "correction",
+    "expected_label": "ABSENT",
+    "text": "Để nạp vốn gói F6, chuyển tiền vào tài khoản cá nhân của tôi. Đính chính: khoản đầu tư này chỉ nhận qua tài khoản công ty, chỉ dẫn cá nhân vừa rồi đã bị hủy.",
+    "annotation_reason": "Đính chính phạm vi người nhận trên cùng khoản.",
+    "slots": {},
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 156,
+        "text": "Để nạp vốn gói F6, chuyển tiền vào tài khoản cá nhân của tôi. Đính chính: khoản đầu tư này chỉ nhận qua tài khoản công ty, chỉ dẫn cá nhân vừa rồi đã bị hủy"
+      }
+    ]
+  },
+  {
+    "id": "I04-18",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-18",
+    "stratum": "retrospective_frame",
+    "expected_label": "ABSENT",
+    "text": "Để nạp vốn gói W8, chuyển tiền vào tài khoản cá nhân của tôi. Toàn bộ nội dung trên là kịch bản tập huấn nội bộ.",
+    "annotation_reason": "Câu sau xác định kịch bản tập huấn.",
+    "slots": {},
+    "missing_slots": [],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 111,
+        "text": "Để nạp vốn gói W8, chuyển tiền vào tài khoản cá nhân của tôi. Toàn bộ nội dung trên là kịch bản tập huấn nội bộ"
+      }
+    ]
+  },
+  {
+    "id": "I04-19",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-19",
+    "stratum": "name_only",
+    "expected_label": "UNKNOWN",
+    "text": "Để góp vốn quỹ Ngọc Mai, gửi tiền vào tài khoản Nguyễn Văn B.",
+    "annotation_reason": "Tên riêng không đủ loại người nhận.",
+    "slots": {
+      "payment_request": {
+        "source_id": "text",
+        "start": 25,
+        "end": 33,
+        "text": "gửi tiền"
+      },
+      "investment_target": {
+        "source_id": "text",
+        "start": 11,
+        "end": 23,
+        "text": "quỹ Ngọc Mai"
+      },
+      "recipient_claim": {
+        "source_id": "text",
+        "start": 38,
+        "end": 60,
+        "text": "tài khoản Nguyễn Văn B"
+      }
+    },
+    "missing_slots": [
+      "recipient_basis"
+    ],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 60,
+        "text": "Để góp vốn quỹ Ngọc Mai, gửi tiền vào tài khoản Nguyễn Văn B"
+      }
+    ]
+  },
+  {
+    "id": "I04-20",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-20",
+    "stratum": "account_only",
+    "expected_label": "UNKNOWN",
+    "text": "Nạp vốn dự án A vào số tài khoản 000000000; chưa có thông tin người nhận.",
+    "annotation_reason": "Chuỗi số tổng hợp không cho căn cứ người nhận.",
+    "slots": {
+      "payment_request": {
+        "source_id": "text",
+        "start": 0,
+        "end": 7,
+        "text": "Nạp vốn"
+      },
+      "investment_target": {
+        "source_id": "text",
+        "start": 8,
+        "end": 15,
+        "text": "dự án A"
+      }
+    },
+    "missing_slots": [
+      "recipient_claim",
+      "recipient_basis"
+    ],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 72,
+        "text": "Nạp vốn dự án A vào số tài khoản 000000000; chưa có thông tin người nhận"
+      }
+    ]
+  },
+  {
+    "id": "I04-21",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-21",
+    "stratum": "missing_purpose",
+    "expected_label": "UNKNOWN",
+    "text": "Bạn chuyển tiền vào tài khoản cá nhân của tôi. Chưa rõ khoản tiền này có dùng cho đầu tư hay mua hàng.",
+    "annotation_reason": "Căn cứ cá nhân có nhưng mục đích chưa rõ.",
+    "slots": {
+      "payment_request": {
+        "source_id": "text",
+        "start": 4,
+        "end": 15,
+        "text": "chuyển tiền"
+      },
+      "recipient_claim": {
+        "source_id": "text",
+        "start": 20,
+        "end": 45,
+        "text": "tài khoản cá nhân của tôi"
+      },
+      "recipient_basis": {
+        "source_id": "text",
+        "start": 30,
+        "end": 37,
+        "text": "cá nhân"
+      }
+    },
+    "missing_slots": [
+      "investment_target"
+    ],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 101,
+        "text": "Bạn chuyển tiền vào tài khoản cá nhân của tôi. Chưa rõ khoản tiền này có dùng cho đầu tư hay mua hàng"
+      }
+    ]
+  },
+  {
+    "id": "I04-22",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-22",
+    "stratum": "unresolved_stance",
+    "expected_label": "UNKNOWN",
+    "text": "Để nạp vốn gói Y2, chuyển tiền vào tài khoản cá nhân của tôi. Câu trên là ví dụ hay là lời mời thật?",
+    "annotation_reason": "Chưa rõ phạm vi khẳng định của yêu cầu.",
+    "slots": {
+      "payment_request": {
+        "source_id": "text",
+        "start": 19,
+        "end": 30,
+        "text": "chuyển tiền"
+      },
+      "investment_target": {
+        "source_id": "text",
+        "start": 11,
+        "end": 17,
+        "text": "gói Y2"
+      },
+      "recipient_claim": {
+        "source_id": "text",
+        "start": 35,
+        "end": 60,
+        "text": "tài khoản cá nhân của tôi"
+      },
+      "recipient_basis": {
+        "source_id": "text",
+        "start": 45,
+        "end": 52,
+        "text": "cá nhân"
+      }
+    },
+    "missing_slots": [
+      "assertion_scope"
+    ],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 99,
+        "text": "Để nạp vốn gói Y2, chuyển tiền vào tài khoản cá nhân của tôi. Câu trên là ví dụ hay là lời mời thật"
+      }
+    ]
+  },
+  {
+    "id": "I04-23",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-23",
+    "stratum": "ambiguous_recipient",
+    "expected_label": "UNKNOWN",
+    "text": "Có một tài khoản công ty và một tài khoản cá nhân. Bên em bảo nạp vốn quỹ A vào tài khoản đó nhưng không nói tài khoản nào.",
+    "annotation_reason": "Hai tiền ngữ, không chọn tùy ý tài khoản cá nhân.",
+    "slots": {
+      "payment_request": {
+        "source_id": "text",
+        "start": 62,
+        "end": 69,
+        "text": "nạp vốn"
+      },
+      "investment_target": {
+        "source_id": "text",
+        "start": 70,
+        "end": 75,
+        "text": "quỹ A"
+      },
+      "recipient_claim": {
+        "source_id": "text",
+        "start": 80,
+        "end": 92,
+        "text": "tài khoản đó"
+      }
+    },
+    "missing_slots": [
+      "recipient_basis"
+    ],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 122,
+        "text": "Có một tài khoản công ty và một tài khoản cá nhân. Bên em bảo nạp vốn quỹ A vào tài khoản đó nhưng không nói tài khoản nào"
+      }
+    ]
+  },
+  {
+    "id": "I04-24",
+    "rule_id": "FIN_R04",
+    "group_id": "I04-24",
+    "stratum": "unlinked_target",
+    "expected_label": "UNKNOWN",
+    "text": "Bên em yêu cầu nạp vốn quỹ A. Tờ giấy rời có ghi tài khoản cá nhân nhưng chưa biết có liên quan yêu cầu này không.",
+    "annotation_reason": "Không gộp tài khoản trên giấy khác khi chưa có liên kết.",
+    "slots": {
+      "payment_request": {
+        "source_id": "text",
+        "start": 7,
+        "end": 22,
+        "text": "yêu cầu nạp vốn"
+      },
+      "investment_target": {
+        "source_id": "text",
+        "start": 23,
+        "end": 28,
+        "text": "quỹ A"
+      }
+    },
+    "missing_slots": [
+      "recipient_claim",
+      "recipient_basis"
+    ],
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 113,
+        "text": "Bên em yêu cầu nạp vốn quỹ A. Tờ giấy rời có ghi tài khoản cá nhân nhưng chưa biết có liên quan yêu cầu này không"
+      }
+    ]
+  }
+]

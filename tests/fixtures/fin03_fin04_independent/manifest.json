@@ -1,0 +1,38 @@
+{
+  "dataset_id": "fin03-fin04-independent-e2-v1",
+  "material": "SYNTHETIC_ONLY",
+  "annotation_author": "PROJECT_AGENT",
+  "independent_review": "PENDING",
+  "baseline_commit": "491bfa264387f0c70aefde832b843372204fe40a",
+  "locked_before_first_replay": true,
+  "no_detector_tuning": true,
+  "counts": {
+    "FIN_R03": {
+      "PRESENT": 8,
+      "ABSENT": 10,
+      "UNKNOWN": 6
+    },
+    "FIN_R04": {
+      "PRESENT": 8,
+      "ABSENT": 10,
+      "UNKNOWN": 6
+    }
+  },
+  "data_sha256": {
+    "cases.json": "a42a4cb43d7d3c693f42ab62b645dbf5eebf786826f0cde6faa077978d9ff8d0",
+    "ANNOTATION.md": "13fd25a191d3921cd9a4711ad9ca6d7e2285d944f44367f997ed8d25cf30f46a"
+  },
+  "baseline_source_sha256": {
+    "src/eng01/domain/fin_candidates.py": "88002bf762e9339d99ce968f0794c95028fb4085eb3e919e4e20ac5f5cd863c5",
+    "src/eng01/infrastructure/fin_url_extractor.py": "e5b791f2634b68a4586f7be2e1be873a74e1e1764228557c1e47f0a9a4e8d634",
+    "src/eng01/domain/normalization.py": "2f21ad0ed9e8832fa76702e58d872ad3605e865fc4c0ea5c34bc9fba47d9a706",
+    "src/eng01/application/services.py": "d5e15e693c2c75b7cd8024fcfaf38ea7b9b8213f1d5af2ef82431f6849aed309",
+    "src/eng01/rulebase/catalog.json": "69476efc307c15d870b1a230ad5cbb6114ed31a0e456c4e80004b4508b48b1bb",
+    "src/eng01/rulebase/validation.py": "a7c138bf89054ffe0f210865142a588e80196e0806f251e8863885e88cfa9421",
+    "docs/rulebase/v0.2/FIN_R03.md": "dbdc59e19ac5e2a046bf2c2d09afafe23010405813ee15c25a4fcb870d0b738e",
+    "docs/rulebase/v0.2/FIN_R04.md": "86a69b974fdf6b6f0983e42b9ba90dfb6acf958c6d59d970b47b5069ea5c1a29"
+  },
+  "preflight_corrections": [
+    "I03-08/I04-08: UTF-16 builder offsets converted to source code points before first detector replay; labels/text unchanged."
+  ]
+}
