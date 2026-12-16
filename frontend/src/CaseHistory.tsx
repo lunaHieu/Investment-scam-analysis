@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { AssessmentEditor } from './AssessmentEditor'
+import type { Intake } from './assessment-api'
 import { ApiError, request } from './agent-api'
 import { casePath, downloadCase, feedback, readFeedback, readHistory } from './case-api'
 import type { Feedback, HistoryItem, Page } from './case-api'
@@ -36,6 +38,8 @@ export function CaseHistory() {
   const [pending,setPending]=useState<Pending|null>(null)
   const [deleting,setDeleting]=useState(false)
   const [stale,setStale]=useState(false)
+  const [draft,setDraft]=useState(false)
+  const onDraft=useCallback((value:boolean)=>setDraft(value),[])
   const [busy,setBusy]=useState(false)
   const [error,setError]=useState('')
   const [notice,setNotice]=useState('')
@@ -51,7 +55,7 @@ export function CaseHistory() {
 
   function clearCase() {
     setSelected(null);setFeedbacks({items:[],next_cursor:null});setPending(null)
-    setNote('');setReason('');setLabel('');setStale(false);setDeleting(false);setReview(null)
+    setNote('');setReason('');setLabel('');setStale(false);setDeleting(false);setReview(null);setDraft(false)
   }
   function logout() {
     generation.current++;setToken('');setCredential('');setHistory({items:[],next_cursor:null})
@@ -101,6 +105,14 @@ export function CaseHistory() {
     }else setReview(result)
     setNotice('Đã lưu phản hồi.')
   }
+  async function created(result:Intake) {
+    clearCase()
+    const latest=await readHistory(token)
+    setHistory(latest)
+    const item=latest.items.find(x=>x.request_id===result.request_id)
+    if(item)await open(item)
+    setNotice('Đã tạo assessment mới. Phiếu trước được giữ trong lịch sử.')
+  }
   async function readReview(tokenValue=token) {
     const item=feedback(await request('/api/v1/scam/feedback/'+encodeURIComponent(lookup.trim()),tokenValue))
     if(item.feedback_id!==lookup.trim())throw Error('Mã phản hồi không khớp.')
@@ -130,11 +142,14 @@ export function CaseHistory() {
     </div>}
     {error&&<p role="alert" className="error">{error}</p>}<p role="status" aria-live="polite">{notice}</p>
     {stale&&<p role="alert" className="error">Phiên bản đã thay đổi. Tải lại để đối chiếu trước khi ghi tiếp.</p>}
-    {token&&mode==='owner'&&<div className="case-layout">
+    {token&&mode==='owner'&&<>
+      {!selected&&<AssessmentEditor key="new" token={token} parent={null} onDirty={onDraft} onCreated={created} />}
+      <div className="case-layout">
       <nav aria-label="Lịch sử hồ sơ">
+        <button disabled={busy||draft||!!pending||!!note} onClick={()=>clearCase()}>Nhập assessment khác</button>
         {!history.items.length&&<p>Chưa có hồ sơ thuộc tài khoản.</p>}
         {history.items.map(item=><div className="history-row" key={item.request_id}>
-          <button className="secondary" disabled={busy||!!pending||!!note} aria-current={selected?.request_id===item.request_id?'page':undefined}
+          <button className="secondary" disabled={busy||draft||!!pending||!!note} aria-current={selected?.request_id===item.request_id?'page':undefined}
             onClick={()=>void perform(()=>open(item))}>{item.label||item.request_id}</button>
           <p className="hint">{time(item.created_at)} · {item.expired?'Đã hết hạn':'Đầu vào v'+item.input_revision}</p>
         </div>)}
@@ -147,6 +162,8 @@ export function CaseHistory() {
         <h3>{selected.label||'Hồ sơ đầu tư'}</h3><code>{selected.request_id}</code>
         <p className="hint">Đầu vào phiên bản {selected.input_revision} · {selected.expires_at?'Hết hạn '+time(selected.expires_at):'Chưa có hạn dùng'}</p>
         {stale&&<button disabled={busy} onClick={()=>void perform(()=>open(selected))}>Mở phiên bản hiện hành</button>}
+        <AssessmentEditor key={selected.request_id} token={token} parent={selected} onDirty={onDraft} onCreated={created} />
+        {draft&&<p className="draft-warning" role="status">Đang sửa nội dung. Phản hồi của phiếu đã lưu tạm khóa.</p>}
         {!selected.expired&&<>
           <p>P1 tham chiếu <strong>{selected.p1?.calibrated_risk_score?.toFixed(2)??'Chưa có điểm'}</strong></p>
           <form onSubmit={e=>{e.preventDefault();void perform(async()=>{
@@ -155,27 +172,29 @@ export function CaseHistory() {
           })}}>
             <label htmlFor="case-label">Tên hồ sơ</label>
             <input id="case-label" name="case-label" autoComplete="off" maxLength={100} value={label}
-              disabled={busy||stale||!!pending} onChange={e=>setLabel(e.target.value)} />
-            <button disabled={busy||stale||!!pending||label===selected.label}>Lưu tên hồ sơ</button>
+              disabled={busy||draft||stale||!!pending} onChange={e=>setLabel(e.target.value)} />
+            <button disabled={busy||draft||stale||!!pending||label===selected.label}>Lưu tên hồ sơ</button>
           </form>
-          <button disabled={busy||!!pending||stale} onClick={()=>void perform(async()=>{
+          <button disabled={busy||draft||!!pending||stale} onClick={()=>void perform(async()=>{
             downloadCase(await request(casePath(selected.request_id)+'/export',token),selected.request_id)
             setNotice('Đã tải bản xuất JSON.')
           })}>Xuất hồ sơ JSON</button>
-          <h4>Gửi phản hồi</h4>
+          {selected.p1&&<><h4>Gửi phản hồi</h4>
           <form onSubmit={e=>{e.preventDefault();void perform(()=>submit({
             path:casePath(selected.request_id)+'/feedback',body:{input_revision:selected.input_revision,category,note},
             key:crypto.randomUUID(),requestId:selected.request_id,
           }))}}>
             <label htmlFor="feedback-category">Nội dung cần rà soát</label>
-            <select id="feedback-category" disabled={busy||stale||!!pending} value={category} onChange={e=>setCategory(e.target.value)}>
+            <select id="feedback-category" disabled={busy||draft||stale||!!pending} value={category} onChange={e=>setCategory(e.target.value)}>
               {Object.entries(categoryNames).map(([k,v])=><option key={k} value={k}>{v}</option>)}
             </select>
             <label htmlFor="feedback-note">Ý kiến của bạn</label>
             <textarea id="feedback-note" name="feedback-note" rows={4} maxLength={1000} required value={note}
-              disabled={busy||stale||!!pending} onChange={e=>setNote(e.target.value)} />
-            <button disabled={busy||stale||!!pending||!note.trim()}>Gửi phản hồi</button>
+              disabled={busy||draft||stale||!!pending} onChange={e=>setNote(e.target.value)} />
+            <button disabled={busy||draft||stale||!!pending||!note.trim()}>Gửi phản hồi</button>
           </form>
+          </>}
+          {!selected.p1&&<p className="hint">Bạn có thể bổ sung đầu vào trong lúc chờ kết quả P1.</p>}
           <h4>Phản hồi của hồ sơ</h4>
           {!feedbacks.items.length&&<p>Chưa có phản hồi.</p>}
           {feedbacks.items.map(item=><div key={item.feedback_id}>
@@ -186,7 +205,7 @@ export function CaseHistory() {
             setFeedbacks({items:[...feedbacks.items,...more.items.filter(x=>!feedbacks.items.some(y=>x.feedback_id===y.feedback_id))],next_cursor:more.next_cursor})
           })}>Xem phản hồi cũ hơn</button>}
         </>}
-        {!deleting?<button className="secondary" disabled={busy||!!pending} onClick={()=>setDeleting(true)}>Xóa hồ sơ</button>:
+        {!deleting?<button className="secondary" disabled={busy||draft||!!pending} onClick={()=>setDeleting(true)}>Xóa hồ sơ</button>:
           <div role="group" aria-label="Xác nhận xóa" className="delete-confirm"><p>Xóa hồ sơ sẽ xóa dữ liệu và lịch sử phản hồi liên quan.</p>
             <div className="actions"><button disabled={busy} onClick={()=>void perform(async()=>{
               await request(casePath(selected.request_id),token,'DELETE');clearCase()
@@ -194,7 +213,7 @@ export function CaseHistory() {
             })}>Xác nhận xóa hồ sơ</button><button className="secondary" disabled={busy} onClick={()=>setDeleting(false)}>Giữ lại hồ sơ</button></div>
           </div>}
       </section>}
-    </div>}
+    </div></>}
     {token&&mode==='reviewer'&&review&&<section aria-label="Rà soát phản hồi">
       <FeedbackCard item={review} />
       {review.status==='OPEN'&&<form onSubmit={e=>{e.preventDefault();void perform(()=>submit({
@@ -202,12 +221,12 @@ export function CaseHistory() {
         body:{expected_revision:review.revision,reason,conclusion},key:crypto.randomUUID(),requestId:review.request_id,
       }))}}>
         <label htmlFor="review-conclusion">Kết luận</label>
-        <select id="review-conclusion" disabled={busy||stale||!!pending} value={conclusion} onChange={e=>setConclusion(e.target.value)}>
+        <select id="review-conclusion" disabled={busy||draft||stale||!!pending} value={conclusion} onChange={e=>setConclusion(e.target.value)}>
           {Object.entries(conclusionNames).map(([k,v])=><option key={k} value={k}>{v}</option>)}
         </select>
         <label htmlFor="review-reason">Lý do</label><textarea id="review-reason" name="review-reason" rows={4} required maxLength={1000}
-          disabled={busy||stale||!!pending} value={reason} onChange={e=>setReason(e.target.value)} />
-        <button disabled={busy||stale||!!pending||!reason.trim()}>Lưu kết luận</button>
+          disabled={busy||draft||stale||!!pending} value={reason} onChange={e=>setReason(e.target.value)} />
+        <button disabled={busy||draft||stale||!!pending||!reason.trim()}>Lưu kết luận</button>
       </form>}
     </section>}
     {pending&&!stale&&<div className="retry"><p>Yêu cầu đang chờ xác nhận. Gửi lại dùng cùng mã và nội dung.</p>

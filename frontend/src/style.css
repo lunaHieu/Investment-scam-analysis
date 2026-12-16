@@ -21,3 +21,9 @@
 .history-row button[aria-current=page]{background:#204d3b;color:white}.case-detail{min-width:0;border-left:1px solid #dce3dc;padding-left:24px}
 .delete-confirm{margin:20px 0;padding:16px;border:1px solid #ae5d37}.case-detail>button{margin:14px 10px 14px 0}
 @media(max-width:700px){.case-layout{grid-template-columns:1fr}.case-detail{border-left:0;border-top:1px solid #dce3dc;padding:22px 0 0}.history-row button{min-height:44px}}
+
+.assessment-editor{margin:20px 0;padding:18px 0;border-bottom:1px solid #dce3dc}
+.draft-warning{padding:14px;background:#fff3d6;color:#674d12;line-height:1.65}
+.agent .confirm-intake{display:flex;align-items:center;gap:10px;line-height:1.6}.agent .confirm-intake input{width:20px;height:20px;flex:none}
+.source-detail pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:13px;line-height:1.8}
+.source-detail mark{background:#ffe59a;color:#2d301e}

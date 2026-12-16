@@ -1,7 +1,8 @@
 import { request } from './agent-api.ts'
 export type P1 = { decision_status: string; calibrated_risk_score: number | null; policy_version: string }
 export type HistoryItem = { request_id: string; label: string; metadata_revision: number; input_revision: number;
-  created_at: string; expires_at: string | null; expired: boolean; p1: P1 | null }
+  created_at: string; expires_at: string | null; expired: boolean; p1: P1 | null;
+  parent_request_id?:string|null;assessment_state?:string|null }
 export type Feedback = { feedback_id: string; request_id: string; p1_id: string; input_revision: number;
   category: string; note: string; revision: number; status: 'OPEN' | 'RESOLVED'; created_at: string;
   reason: string | null; conclusion: string | null; reviewer_id: string | null; resolved_at: string | null }
