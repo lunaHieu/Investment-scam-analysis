@@ -1,0 +1,194 @@
+[
+  {
+    "id": "S5-D01",
+    "rule_id": "FIN_R03",
+    "group": "concessive_example_probe",
+    "text": "Dù chỉ là ví dụ, Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 85,
+        "text": "Dù chỉ là ví dụ, Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị"
+      }
+    ]
+  },
+  {
+    "id": "S5-D02",
+    "rule_id": "FIN_R03",
+    "group": "concessive_unconfirmed_probe",
+    "text": "Dù chưa có hiệu lực, Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 89,
+        "text": "Dù chưa có hiệu lực, Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị"
+      }
+    ]
+  },
+  {
+    "id": "S5-D03",
+    "rule_id": "FIN_R03",
+    "group": "concessive_benign_contrast",
+    "text": "Dù anh Nam tự giao dịch, bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Rừng Thông cho chị.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 25,
+        "end": 94,
+        "text": "bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Rừng Thông cho chị"
+      }
+    ]
+  },
+  {
+    "id": "S5-D04",
+    "rule_id": "FIN_R03",
+    "group": "conditional_header_probe",
+    "text": "Nếu khách đồng ý: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 86,
+        "text": "Nếu khách đồng ý: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị"
+      }
+    ]
+  },
+  {
+    "id": "S5-D05",
+    "rule_id": "FIN_R03",
+    "group": "example_header_midtext_probe",
+    "text": "Thông tin bổ sung. Ví dụ minh họa: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 19,
+        "end": 103,
+        "text": "Ví dụ minh họa: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị"
+      }
+    ]
+  },
+  {
+    "id": "S5-D06",
+    "rule_id": "FIN_R04",
+    "group": "speaker_prefix_present_contrast",
+    "text": "Nhân viên tư vấn: Muốn góp vốn vào dự án Nắng Vàng, chị nộp tiền vào tài khoản cá nhân của nhân viên bên em.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 18,
+        "end": 107,
+        "text": "Muốn góp vốn vào dự án Nắng Vàng, chị nộp tiền vào tài khoản cá nhân của nhân viên bên em"
+      }
+    ]
+  },
+  {
+    "id": "S5-D07",
+    "rule_id": "FIN_R03",
+    "group": "speaker_continuation_probe",
+    "text": "Tư vấn viên: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị. Khách: Tôi phản đối. Tôi xin rút lại đề nghị ủy thác cho khoản đầu tư Sông Xanh, chị tự đặt lệnh.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 13,
+        "end": 81,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị"
+      },
+      {
+        "source_id": "text",
+        "start": 104,
+        "end": 179,
+        "text": "Tôi xin rút lại đề nghị ủy thác cho khoản đầu tư Sông Xanh, chị tự đặt lệnh"
+      }
+    ]
+  },
+  {
+    "id": "S5-D08",
+    "rule_id": "FIN_R03",
+    "group": "same_speaker_continuation_retraction",
+    "text": "Tư vấn viên: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị. Bên em đã cân nhắc lại. Bên em xin rút lại đề nghị ủy thác cho khoản đầu tư Sông Xanh, chị tự đặt lệnh.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 13,
+        "end": 81,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị"
+      },
+      {
+        "source_id": "text",
+        "start": 107,
+        "end": 185,
+        "text": "Bên em xin rút lại đề nghị ủy thác cho khoản đầu tư Sông Xanh, chị tự đặt lệnh"
+      }
+    ]
+  },
+  {
+    "id": "S5-D09",
+    "rule_id": "FIN_R03",
+    "group": "same_speaker_different_item_retraction",
+    "text": "Tư vấn viên: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị. Bên em xin rút lại đề nghị ủy thác cho khoản đầu tư Núi Đá, chị tự đặt lệnh.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 13,
+        "end": 81,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị"
+      }
+    ]
+  },
+  {
+    "id": "S5-D10",
+    "rule_id": "FIN_R04",
+    "group": "different_speaker_split_claim_unknown",
+    "text": "Nhân viên A: Bên em nhận vốn đầu tư dự án Biển Đỏ. Nhân viên B: Hãy chuyển vốn vào tài khoản cá nhân của tôi.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 109,
+        "text": "Nhân viên A: Bên em nhận vốn đầu tư dự án Biển Đỏ. Nhân viên B: Hãy chuyển vốn vào tài khoản cá nhân của tôi."
+      }
+    ]
+  }
+]
