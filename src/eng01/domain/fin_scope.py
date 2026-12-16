@@ -84,6 +84,21 @@ def _tail_state(rule, text, question):
     return None
 
 
+def _quote_ranges(text):
+    ranges = []
+    opened = None
+    closers = {'"': '"', "'": "'", "“": "”", "‘": "’"}
+    for index, char in enumerate(text):
+        if opened is None and char in closers:
+            opened = (index, closers[char])
+        elif opened is not None and char == opened[1]:
+            ranges.append((opened[0], index+1))
+            opened = None
+    if opened is not None:
+        ranges.append((opened[0], len(text)))
+    return ranges
+
+
 def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScopeAssessment, ...]:
     """Only confirmed bounded claims are PRESENT; unsupported text remains UNKNOWN."""
     def evidence(start, end, role):
@@ -108,18 +123,18 @@ def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScop
     full = evidence(0, len(text), "CONTEXT_ONLY")
     source_frame = re.match(r"(?:canh bao|vi du|gia su|trich dan|ho nhan|ho noi|toi ke lai)\b", _fold(text))
     document_frame = re.match(r"(?:theo (?:ho so|tai lieu|bien ban)|trong thoa thuan)\b", _fold(text))
-    quoted = any(c in text for c in ('"', "“", "”", "‘", "’", "'"))
+    quoted = _quote_ranges(text)
     for rule in ("FIN_R03", "FIN_R04"):
         if source_frame:
             output.append(FinScopeAssessment(rule, "EXCLUDED", "EXPLICIT_SOURCE_FRAME", (full,)))
             continue
-        if document_frame or quoted:
+        if document_frame:
             output.append(FinScopeAssessment(rule, "UNKNOWN", "ATTRIBUTION_REQUIRES_REVIEW", (full,),
                                              ("assertion_scope",)))
             continue
         found = False
         for index, (body, start, end, question) in enumerate(sentences):
-            if not claim_matcher(rule, body):
+            if any(qs < end and qe > start for qs, qe in quoted) or not claim_matcher(rule, body):
                 continue
             found = True
             state = "UNKNOWN" if question else "PRESENT"
@@ -127,6 +142,8 @@ def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScop
             proof = [evidence(start, end, "CLAIM")]
             targets = set(_TARGET.findall(_fold(body)))
             for follow_index, (tail, ts, te, tq) in enumerate(sentences[index+1:], index+1):
+                if any(qs < te and qe > ts for qs, qe in quoted):
+                    continue
                 folded = _fold(tail)
                 action = _tail_state(rule, folded, tq)
                 if not action:
@@ -142,6 +159,7 @@ def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScop
             missing = ("assertion_scope",) if state == "UNKNOWN" else ()
             output.append(FinScopeAssessment(rule, state, reason, tuple(proof), missing))
         if not found:
-            output.append(FinScopeAssessment(rule, "UNKNOWN", "UNSUPPORTED_OR_INCOMPLETE_CLAIM", (full,),
+            output.append(FinScopeAssessment(rule, "UNKNOWN",
+                                             "ATTRIBUTION_REQUIRES_REVIEW" if quoted else "UNSUPPORTED_OR_INCOMPLETE_CLAIM", (full,),
                                              ("assertion_or_required_slots",)))
     return tuple(output)

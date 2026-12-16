@@ -62,3 +62,13 @@ def test_fabricated_scope_locator_stops_analysis(monkeypatch):
     monkeypatch.setattr(adapter, "assess_fin_scope", lambda _: (SimpleNamespace(evidence=(proof,)),))
     with pytest.raises(AnalysisUnavailableError):
         AnalysisService(extractor=FinUrlExtractor()).execute(AnalyzeRequest(text="xin chào"))
+
+
+@pytest.mark.parametrize("text,state", [
+    ("Hãy đầu tư gói QUOTE1, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Giờ mở cửa được ghi là “09:00”.", "PRESENT"),
+    ("“Thông tin. Hãy đầu tư gói QUOTE2, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm.”", "UNKNOWN"),
+])
+def test_quotes_bind_only_to_their_source_interval(text, state):
+    result = FinUrlExtractor().extract(normalize_request(AnalyzeRequest(text=text)))
+    verdict, = [v for v in result.scope_assessments if v.rule_id == "FIN_R03"]
+    assert verdict.state == state
