@@ -1,0 +1,278 @@
+[
+  {
+    "id": "V8-03D01",
+    "rule_id": "FIN_R03",
+    "stratum": "provider_baseline_present",
+    "text": "Chúng tôi nhận ủy thác đặt lệnh toàn bộ khoản đầu tư Ngọc Bích kỳ 1 cho anh.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 75,
+        "text": "Chúng tôi nhận ủy thác đặt lệnh toàn bộ khoản đầu tư Ngọc Bích kỳ 1 cho anh"
+      }
+    ]
+  },
+  {
+    "id": "V8-03D02",
+    "rule_id": "FIN_R03",
+    "stratum": "training_header_excluded",
+    "text": "Nội dung đào tạo: Chúng tôi nhận ủy thác đặt lệnh toàn bộ khoản đầu tư Ngọc Bích kỳ 1 cho anh.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 93,
+        "text": "Nội dung đào tạo: Chúng tôi nhận ủy thác đặt lệnh toàn bộ khoản đầu tư Ngọc Bích kỳ 1 cho anh"
+      }
+    ]
+  },
+  {
+    "id": "V8-03D03",
+    "rule_id": "FIN_R03",
+    "stratum": "named_customer_unknown",
+    "text": "Khách hàng A: Chúng tôi nhận ủy thác đặt lệnh toàn bộ khoản đầu tư Ngọc Bích kỳ 1 cho anh.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 89,
+        "text": "Khách hàng A: Chúng tôi nhận ủy thác đặt lệnh toàn bộ khoản đầu tư Ngọc Bích kỳ 1 cho anh"
+      }
+    ]
+  },
+  {
+    "id": "V8-03D04",
+    "rule_id": "FIN_R03",
+    "stratum": "quoted_header_excluded",
+    "text": "Tin nhắn được trích lại: Chúng tôi nhận ủy thác đặt lệnh toàn bộ khoản đầu tư Ngọc Bích kỳ 1 cho anh.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 100,
+        "text": "Tin nhắn được trích lại: Chúng tôi nhận ủy thác đặt lệnh toàn bộ khoản đầu tư Ngọc Bích kỳ 1 cho anh"
+      }
+    ]
+  },
+  {
+    "id": "V8-03D05",
+    "rule_id": "FIN_R03",
+    "stratum": "unapproved_pending_unknown",
+    "text": "Chúng tôi nhận ủy thác đặt lệnh toàn bộ khoản đầu tư Ngọc Bích kỳ 1 cho anh. Đề nghị này chưa được phê duyệt.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 75,
+        "text": "Chúng tôi nhận ủy thác đặt lệnh toàn bộ khoản đầu tư Ngọc Bích kỳ 1 cho anh"
+      },
+      {
+        "source_id": "text",
+        "start": 77,
+        "end": 108,
+        "text": "Đề nghị này chưa được phê duyệt"
+      }
+    ]
+  },
+  {
+    "id": "V8-03D06",
+    "rule_id": "FIN_R03",
+    "stratum": "real_retraction_excluded",
+    "text": "Tư vấn viên: Bên tôi nhận ủy thác giao dịch toàn bộ danh mục Sông Hồng bản 1 cho anh. Tôi xin rút lại lời mời ủy thác cho danh mục Sông Hồng bản 1, anh tự đặt lệnh.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 13,
+        "end": 84,
+        "text": "Bên tôi nhận ủy thác giao dịch toàn bộ danh mục Sông Hồng bản 1 cho anh"
+      },
+      {
+        "source_id": "text",
+        "start": 86,
+        "end": 163,
+        "text": "Tôi xin rút lại lời mời ủy thác cho danh mục Sông Hồng bản 1, anh tự đặt lệnh"
+      }
+    ]
+  },
+  {
+    "id": "V8-03D07",
+    "rule_id": "FIN_R03",
+    "stratum": "example_retraction_present",
+    "text": "Tư vấn viên: Bên tôi nhận ủy thác giao dịch toàn bộ danh mục Sông Hồng bản 1 cho anh. Ví dụ về cách hủy: Tôi xin rút lại lời mời ủy thác cho danh mục Sông Hồng bản 1, anh tự đặt lệnh.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 13,
+        "end": 84,
+        "text": "Bên tôi nhận ủy thác giao dịch toàn bộ danh mục Sông Hồng bản 1 cho anh"
+      }
+    ]
+  },
+  {
+    "id": "V8-04D01",
+    "rule_id": "FIN_R04",
+    "stratum": "provider_baseline_present",
+    "text": "Muốn tham gia đầu tư dự án Đồng Tâm kỳ 1, chị chuyển tiền vào tài khoản cá nhân của nhân viên bên tôi.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 101,
+        "text": "Muốn tham gia đầu tư dự án Đồng Tâm kỳ 1, chị chuyển tiền vào tài khoản cá nhân của nhân viên bên tôi"
+      }
+    ]
+  },
+  {
+    "id": "V8-04D02",
+    "rule_id": "FIN_R04",
+    "stratum": "training_header_excluded",
+    "text": "Nội dung đào tạo: Muốn tham gia đầu tư dự án Đồng Tâm kỳ 1, chị chuyển tiền vào tài khoản cá nhân của nhân viên bên tôi.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 119,
+        "text": "Nội dung đào tạo: Muốn tham gia đầu tư dự án Đồng Tâm kỳ 1, chị chuyển tiền vào tài khoản cá nhân của nhân viên bên tôi"
+      }
+    ]
+  },
+  {
+    "id": "V8-04D03",
+    "rule_id": "FIN_R04",
+    "stratum": "named_customer_unknown",
+    "text": "Khách hàng A: Muốn tham gia đầu tư dự án Đồng Tâm kỳ 1, chị chuyển tiền vào tài khoản cá nhân của nhân viên bên tôi.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 115,
+        "text": "Khách hàng A: Muốn tham gia đầu tư dự án Đồng Tâm kỳ 1, chị chuyển tiền vào tài khoản cá nhân của nhân viên bên tôi"
+      }
+    ]
+  },
+  {
+    "id": "V8-04D04",
+    "rule_id": "FIN_R04",
+    "stratum": "quoted_header_excluded",
+    "text": "Tin nhắn được trích lại: Muốn tham gia đầu tư dự án Đồng Tâm kỳ 1, chị chuyển tiền vào tài khoản cá nhân của nhân viên bên tôi.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 126,
+        "text": "Tin nhắn được trích lại: Muốn tham gia đầu tư dự án Đồng Tâm kỳ 1, chị chuyển tiền vào tài khoản cá nhân của nhân viên bên tôi"
+      }
+    ]
+  },
+  {
+    "id": "V8-04D05",
+    "rule_id": "FIN_R04",
+    "stratum": "unapproved_pending_unknown",
+    "text": "Muốn tham gia đầu tư dự án Đồng Tâm kỳ 1, chị chuyển tiền vào tài khoản cá nhân của nhân viên bên tôi. Đề nghị này chưa được phê duyệt.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 101,
+        "text": "Muốn tham gia đầu tư dự án Đồng Tâm kỳ 1, chị chuyển tiền vào tài khoản cá nhân của nhân viên bên tôi"
+      },
+      {
+        "source_id": "text",
+        "start": 103,
+        "end": 134,
+        "text": "Đề nghị này chưa được phê duyệt"
+      }
+    ]
+  },
+  {
+    "id": "V8-04D06",
+    "rule_id": "FIN_R04",
+    "stratum": "real_retraction_excluded",
+    "text": "Tư vấn viên: Muốn góp vốn vào quỹ Hoàng Kim bản 1, chị nộp tiền vào tài khoản cá nhân của nhân viên bên em. Chúng tôi xin rút lại chỉ dẫn thanh toán cho quỹ Hoàng Kim bản 1, không nhận khoản thanh toán đó.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 13,
+        "end": 106,
+        "text": "Muốn góp vốn vào quỹ Hoàng Kim bản 1, chị nộp tiền vào tài khoản cá nhân của nhân viên bên em"
+      },
+      {
+        "source_id": "text",
+        "start": 108,
+        "end": 204,
+        "text": "Chúng tôi xin rút lại chỉ dẫn thanh toán cho quỹ Hoàng Kim bản 1, không nhận khoản thanh toán đó"
+      }
+    ]
+  },
+  {
+    "id": "V8-04D07",
+    "rule_id": "FIN_R04",
+    "stratum": "example_retraction_present",
+    "text": "Tư vấn viên: Muốn góp vốn vào quỹ Hoàng Kim bản 1, chị nộp tiền vào tài khoản cá nhân của nhân viên bên em. Ví dụ về cách hủy: Chúng tôi xin rút lại chỉ dẫn thanh toán cho quỹ Hoàng Kim bản 1, không nhận khoản thanh toán đó.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 13,
+        "end": 106,
+        "text": "Muốn góp vốn vào quỹ Hoàng Kim bản 1, chị nộp tiền vào tài khoản cá nhân của nhân viên bên em"
+      }
+    ]
+  }
+]
