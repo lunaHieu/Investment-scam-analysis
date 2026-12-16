@@ -12,3 +12,9 @@ from .verification import VerificationService, VerifyConflict, VerifyMissing, Ve
 from .case_access import CaseAccessService, CaseUnauthenticated
 
 from .assessment import CaseAssessmentService
+
+from .core_routing import (
+    AgentOutput, AgentPort, CoreSession, DefaultExplanationPort, ExplanationPort,
+    FusionOutput, FusionPort, KnOutput, KnPort, MlInputCheck, MlOutput, MlPort,
+    RoutingConfig,
+)

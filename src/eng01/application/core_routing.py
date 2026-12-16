@@ -1,0 +1,1021 @@
+"""Offline v0.3 CORE routing orchestrator (B2-B5) with trace, gates, budget, and replay."""
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from hashlib import sha256
+import json
+from typing import Literal, Protocol
+
+from eng01.contracts import (
+    ActionRecommendation, CaseInput, CaseRoutingResult, ComponentVersions,
+    GateResult, GatesSnapshot, MlStatus, ProcessingStatus, RiskLevel, RiskMaturity,
+    TargetResult, TraceEvent,
+)
+from eng01.domain import CoreCaseEvaluation, CoreTargetEvaluation, evaluate_core_case
+
+
+@dataclass(frozen=True)
+class RoutingConfig:
+    config_version: str = "rb03-shadow-02"
+    ml_enabled: bool = True
+    ml_config_present: bool = True
+    fusion_config_present: bool = True
+    low_early_exit_authorized: bool = True
+    medium_off_ml_finalize_authorized: bool = False
+    disagreement_policy_approved: bool = False
+
+
+@dataclass(frozen=True)
+class MlInputCheck:
+    input_valid: bool
+    reason: str = "OK"
+    missing_user_field: str | None = None
+    internal_error: bool = False
+
+
+@dataclass(frozen=True)
+class MlOutput:
+    status: Literal["VALID", "TIMEOUT", "INVALID"]
+    score: float | None = None
+    model_version: str = "ml-stub-1"
+    calibration_version: str = "cal-stub-1"
+    error_code: str | None = None
+
+
+@dataclass(frozen=True)
+class FusionOutput:
+    status: Literal["VALID", "ERROR"]
+    proposed_level: RiskLevel | None = None
+    fusion_version: str = "fusion-stub-1"
+    error_code: str | None = None
+
+
+@dataclass(frozen=True)
+class AgentOutput:
+    status: Literal["SUFFICIENT", "NEEDS_INPUT", "CONFLICT", "ERROR"]
+    proposed_question_field: str | None = None
+    proposed_question_prompt: str | None = None
+    missing_facts: tuple[str, ...] = ()
+    conflicts: tuple[str, ...] = ()
+    evidence_ids: tuple[str, ...] = ()
+    proposed_label: RiskLevel | None = None
+    proposed_score: int | None = None
+    downgrade_requested: bool = False
+    downgrade_evidence_provenance: str = "SELF_DECLARED"
+    error_code: str | None = None
+    agent_version: str = "agent-stub-1"
+
+
+@dataclass(frozen=True)
+class KnOutput:
+    status: Literal["VALID", "DEMO_ONLY", "ERROR"]
+    source_id: str | None = None
+    version: str | None = None
+    supports_downgrade: bool = False
+    error_code: str | None = None
+
+
+class MlPort(Protocol):
+    def check_input(self, target: CoreTargetEvaluation, snapshot_hash: str) -> MlInputCheck: ...
+    def predict(self, target: CoreTargetEvaluation, snapshot_hash: str) -> MlOutput: ...
+
+
+class FusionPort(Protocol):
+    def fuse(self, target: CoreTargetEvaluation, ml_output: MlOutput, snapshot_hash: str) -> FusionOutput: ...
+
+
+class AgentPort(Protocol):
+    def review(
+        self,
+        target: CoreTargetEvaluation,
+        *,
+        provisional_level: RiskLevel,
+        fusion_output: FusionOutput | None,
+        kn_output: KnOutput | None,
+        asked_fields: frozenset[str],
+        turns_remaining: int,
+        snapshot_hash: str,
+    ) -> AgentOutput: ...
+
+
+class KnPort(Protocol):
+    def verify(self, target: CoreTargetEvaluation, snapshot_hash: str) -> KnOutput: ...
+
+
+class ExplanationPort(Protocol):
+    def render(self, target_result: TargetResult) -> str: ...
+
+
+class DefaultExplanationPort:
+    def render(self, target_result: TargetResult) -> str:
+        level = target_result.risk_level or "UNKNOWN"
+        return (
+            f"Khoản {target_result.target_id}: trạng thái {target_result.processing_status} "
+            f"({target_result.processing_reason}), mức {level}."
+        )
+
+
+def _snapshot_hash(case: CaseInput, fact_version: int, prefix_count: int | None) -> str:
+    payload = {
+        "case_id": case.case_id,
+        "revision": case.revision,
+        "fact_version": fact_version,
+        "prefix_count": prefix_count,
+        "sources": [(cs.source.source_id, cs.provenance, cs.source.content) for cs in case.sources],
+        "messages": [(m.message_id, m.source_id, m.speaker) for m in case.messages],
+    }
+    return sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
+
+
+def _p_gate_and_actions(
+    target: CoreTargetEvaluation,
+    prev_actions: tuple[ActionRecommendation, ...],
+) -> tuple[GateResult, tuple[ActionRecommendation, ...], tuple[ActionRecommendation, ...]]:
+    ev_ids = tuple(e.evidence_id for e in target.evidence)
+    if target.has_immediate_payment and not target.retracted and (
+        "FIN_R05" in target.matched_rules or "C01" in target.matched_combinations or "C02" in target.matched_combinations
+    ):
+        p_gate = GateResult(gate="P", status="PASS", reason="IMMEDIATE_TRANSFER_REQUIRED", evidence_ids=ev_ids)
+        dest_key = "|".join(target.obligations) or target.target_id
+        action_id = f"act_{target.target_id}_{dest_key}"
+        if not prev_actions:
+            act = ActionRecommendation(
+                action_id=action_id,
+                target_id=target.target_id,
+                template_code="PAUSE_AND_VERIFY_INDEPENDENTLY",
+                message="Tạm dừng chuyển thêm và kiểm tra điều kiện rút qua kênh độc lập.",
+                evidence_ids=ev_ids,
+                lifecycle="KEEP",
+            )
+            return p_gate, (act,), ()
+        prev = prev_actions[0]
+        if prev.action_id == action_id:
+            kept = prev.model_copy(update={"lifecycle": "KEEP", "evidence_ids": ev_ids})
+            return p_gate, (kept,), ()
+        replaced_old = prev.model_copy(update={"lifecycle": "REMOVE"})
+        new_act = ActionRecommendation(
+            action_id=action_id,
+            target_id=target.target_id,
+            template_code="PAUSE_AND_VERIFY_INDEPENDENTLY",
+            message="Tạm dừng chuyển thêm cho đích mới và kiểm tra điều kiện rút qua kênh độc lập.",
+            evidence_ids=ev_ids,
+            lifecycle="REPLACE",
+        )
+        return p_gate, (new_act,), (replaced_old,)
+
+    p_gate = GateResult(gate="P", status="FAIL", reason="NO_IMMEDIATE_PAYMENT", evidence_ids=ev_ids)
+    removed = tuple(a.model_copy(update={"lifecycle": "REMOVE"}) for a in prev_actions)
+    return p_gate, (), removed
+
+
+def _render_explanation(
+    target_result: TargetResult,
+    explanation_port: ExplanationPort | None,
+) -> TargetResult:
+    port = explanation_port or DefaultExplanationPort()
+    try:
+        text = port.render(target_result)
+        if not text or not text.strip():
+            raise ValueError("Empty explanation")
+        return target_result.model_copy(update={"explanation": text, "explanation_fallback_used": False})
+    except Exception:
+        fallback = (
+            f"[Dự phòng] Khoản {target_result.target_id}: {target_result.processing_status} "
+            f"({target_result.processing_reason})."
+        )
+        return target_result.model_copy(update={"explanation": fallback, "explanation_fallback_used": True})
+
+
+@dataclass
+class CoreSession:
+    """Stateful offline session supporting B2-B5 routing, budget, concurrency, and replay."""
+    case_id: str
+    owner_id: str
+    config: RoutingConfig = field(default_factory=RoutingConfig)
+    ml_port: MlPort | None = None
+    fusion_port: FusionPort | None = None
+    agent_port: AgentPort | None = None
+    kn_port: KnPort | None = None
+    explanation_port: ExplanationPort | None = None
+
+    revision: int = 0
+    fact_version: int = 0
+    assessment_counter: int = 0
+    turns_used: int = 0
+    max_turns: int = 3
+    session_closed: bool = False
+    asked_keys: set[tuple[str, str]] = field(default_factory=set)
+    pending_question: tuple[str, str, str] | None = None  # (target_id, field, question_id)
+    idempotency_store: dict[tuple[str, str], tuple[str, CaseRoutingResult]] = field(default_factory=dict)
+    last_result: CaseRoutingResult | None = None
+    prev_actions_by_target: dict[str, tuple[ActionRecommendation, ...]] = field(default_factory=dict)
+    removed_actions_by_target: dict[str, list[ActionRecommendation]] = field(default_factory=dict)
+    trace: list[TraceEvent] = field(default_factory=list)
+    _trace_seq: int = 0
+
+    def _append_trace(
+        self,
+        *,
+        assessment_id: str,
+        target_id: str,
+        snapshot_hash: str,
+        step_code: str,
+        event_type: str,
+        reason: str,
+        versions: ComponentVersions,
+        ml_calls: int = 0,
+        fusion_calls: int = 0,
+        agent_calls: int = 0,
+        kn_calls: int = 0,
+        question_id: str | None = None,
+        evidence_ids: tuple[str, ...] = (),
+        error_code: str | None = None,
+    ) -> None:
+        self._trace_seq += 1
+        prev_id = self.trace[-1].trace_id if self.trace else None
+        self.trace.append(
+            TraceEvent(
+                trace_id=f"tr-{self._trace_seq}",
+                previous_event_id=prev_id,
+                assessment_id=assessment_id,
+                target_id=target_id,
+                revision=self.revision,
+                fact_version=self.fact_version,
+                snapshot_hash=snapshot_hash,
+                step_code=step_code,
+                event_type=event_type,
+                reason=reason,
+                config_version=self.config.config_version,
+                component_versions=versions,
+                ml_calls=ml_calls,
+                fusion_calls=fusion_calls,
+                agent_calls=agent_calls,
+                kn_calls=kn_calls,
+                turns_used=self.turns_used,
+                question_id=question_id,
+                evidence_ids=evidence_ids,
+                error_code=error_code,
+            )
+        )
+
+    def _record_rejection(
+        self,
+        *,
+        owner_id: str,
+        step_code: str,
+        event_type: str,
+        reason: str,
+        target_id: str = "CASE",
+    ) -> CaseRoutingResult:
+        if owner_id != self.owner_id:
+            self._append_trace(
+                assessment_id=self.last_result.assessment_id if self.last_result else "asm-0",
+                target_id=target_id,
+                snapshot_hash=self.last_result.snapshot_hash if self.last_result else "none",
+                step_code="ACCESS_DENIED",
+                event_type="ACCESS_DENIED",
+                reason="OWNER_MISMATCH",
+                versions=ComponentVersions(policy_version=self.config.config_version),
+            )
+            raise PermissionError("ACCESS_DENIED")
+        self._append_trace(
+            assessment_id=self.last_result.assessment_id if self.last_result else "asm-0",
+            target_id=target_id,
+            snapshot_hash=self.last_result.snapshot_hash if self.last_result else "none",
+            step_code=step_code,
+            event_type=event_type,
+            reason=reason,
+            versions=ComponentVersions(policy_version=self.config.config_version),
+        )
+        assert self.last_result is not None
+        return self.last_result.model_copy(update={"trace": tuple(self.trace)})
+
+    def evaluate_case(
+        self,
+        case: CaseInput,
+        *,
+        owner_id: str,
+        speaker_roles: Mapping[str, str] | None = None,
+        prefix_count: int | None = None,
+        out_of_scope: bool = False,
+        extraction_error: bool = False,
+        reopen: bool = False,
+        reopen_authorized: bool = False,
+    ) -> CaseRoutingResult:
+        if owner_id != self.owner_id:
+            return self._record_rejection(owner_id=owner_id, step_code="ACCESS_DENIED", event_type="ACCESS_DENIED", reason="OWNER_MISMATCH")
+        if self.session_closed:
+            if not reopen:
+                return self._record_rejection(owner_id=owner_id, step_code="CLOSED", event_type="CLOSED", reason="SESSION_CLOSED")
+            if not reopen_authorized:
+                return self._record_rejection(owner_id=owner_id, step_code="CLOSED", event_type="REOPEN_DENIED", reason="REOPEN_NOT_AUTHORIZED")
+            self.session_closed = False
+            self._append_trace(
+                assessment_id=f"asm-{self.assessment_counter + 1}",
+                target_id="CASE",
+                snapshot_hash="reopen",
+                step_code="REOPEN",
+                event_type="REOPEN",
+                reason="OWNER_REOPEN_WITH_NEW_EVIDENCE",
+                versions=ComponentVersions(policy_version=self.config.config_version),
+            )
+
+        if self.pending_question is not None:
+            pq_target, pq_field, pq_qid = self.pending_question
+            self._append_trace(
+                assessment_id=f"asm-{self.assessment_counter + 1}",
+                target_id=pq_target,
+                snapshot_hash=self.last_result.snapshot_hash if self.last_result else "none",
+                step_code="INVALIDATE",
+                event_type="INVALIDATE",
+                reason=f"SUPERSEDED_BY_NEW_FACT:{pq_field}",
+                versions=ComponentVersions(policy_version=self.config.config_version),
+                question_id=pq_qid,
+            )
+            self.pending_question = None
+
+        self.revision += 1
+        self.fact_version += 1
+        self.assessment_counter += 1
+        assessment_id = f"asm-{self.assessment_counter}"
+        snap_hash = _snapshot_hash(case, self.fact_version, prefix_count)
+
+        evaluation: CoreCaseEvaluation = evaluate_core_case(
+            case,
+            speaker_roles=speaker_roles,
+            prefix_count=prefix_count,
+            out_of_scope=out_of_scope,
+            extraction_error=extraction_error,
+        )
+
+        versions = ComponentVersions(policy_version=self.config.config_version)
+        if not evaluation.extraction_ok:
+            self._append_trace(
+                assessment_id=assessment_id, target_id="CASE", snapshot_hash=snap_hash,
+                step_code="07a", event_type="EXTRACTION_ERROR", reason="EXTRACTION_LOST_CORE_EVIDENCE",
+                versions=versions, error_code="EXTRACTION_ERROR",
+            )
+            result = CaseRoutingResult(
+                case_id=case.case_id, assessment_id=assessment_id, revision=self.revision,
+                fact_version=self.fact_version, snapshot_hash=snap_hash,
+                config_version=self.config.config_version,
+                processing_status="UNAVAILABLE", processing_reason="EXTRACTION_ERROR",
+                turns_used=self.turns_used, targets=(), trace=tuple(self.trace),
+            )
+            self.last_result = result
+            return result
+
+        if not evaluation.in_scope:
+            self._append_trace(
+                assessment_id=assessment_id, target_id="CASE", snapshot_hash=snap_hash,
+                step_code="01b", event_type="OUT_OF_SCOPE", reason="OUT_OF_SCOPE",
+                versions=versions,
+            )
+            result = CaseRoutingResult(
+                case_id=case.case_id, assessment_id=assessment_id, revision=self.revision,
+                fact_version=self.fact_version, snapshot_hash=snap_hash,
+                config_version=self.config.config_version,
+                processing_status="OUT_OF_SCOPE", processing_reason="OUT_OF_SCOPE",
+                session_closed=True, turns_used=self.turns_used, targets=(), trace=tuple(self.trace),
+            )
+            self.session_closed = True
+            self.last_result = result
+            return result
+
+        target_results: list[TargetResult] = []
+        for target in evaluation.targets:
+            tr = self._route_target(target, assessment_id=assessment_id, snap_hash=snap_hash)
+            tr = _render_explanation(tr, self.explanation_port)
+            target_results.append(tr)
+
+        case_status, case_reason, any_closed = _aggregate_case_status(target_results)
+        if any_closed and all(t.processing_status in ("COMPLETED", "INCONCLUSIVE", "OUT_OF_SCOPE") for t in target_results):
+            self.session_closed = True
+
+        result = CaseRoutingResult(
+            case_id=case.case_id,
+            assessment_id=assessment_id,
+            revision=self.revision,
+            fact_version=self.fact_version,
+            snapshot_hash=snap_hash,
+            config_version=self.config.config_version,
+            processing_status=case_status,
+            processing_reason=case_reason,
+            session_closed=self.session_closed,
+            case_score=evaluation.case_score,
+            case_level=evaluation.case_level,
+            turns_used=self.turns_used,
+            targets=tuple(target_results),
+            trace=tuple(self.trace),
+        )
+        self.last_result = result
+        return result
+
+    def _route_target(self, target: CoreTargetEvaluation, *, assessment_id: str, snap_hash: str) -> TargetResult:
+        versions = ComponentVersions(policy_version=self.config.config_version)
+        ev_ids = tuple(e.evidence_id for e in target.evidence)
+        prev_actions = self.prev_actions_by_target.get(target.target_id, ())
+        p_gate, active_actions, removed_now = _p_gate_and_actions(target, prev_actions)
+        self.prev_actions_by_target[target.target_id] = active_actions
+        if removed_now:
+            self.removed_actions_by_target.setdefault(target.target_id, []).extend(removed_now)
+        all_removed = tuple(self.removed_actions_by_target.get(target.target_id, ()))
+
+        self._append_trace(
+            assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+            step_code="02", event_type="RB_AND_P", reason=f"RB_{target.rb_level}_{target.score}",
+            versions=versions, evidence_ids=ev_ids,
+        )
+
+        # LOW path
+        if target.rb_level == "LOW":
+            l_pass = (
+                target.is_complete
+                and not target.has_unresolved_withdrawal_request
+                and not target.missing_facts
+                and p_gate.status != "PASS"
+            )
+            if l_pass and self.config.low_early_exit_authorized:
+                l_gate = GateResult(gate="L", status="PASS", reason="LOW_COMPLETE_NO_UNRESOLVED_SIGNALS", evidence_ids=ev_ids)
+                m_gate = GateResult(gate="M", status="SKIPPED_BY_POLICY", reason="LOW_EARLY_EXIT")
+                d_gate = GateResult(gate="D", status="SKIPPED_BY_POLICY", reason="LOW_EARLY_EXIT")
+                self._append_trace(
+                    assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+                    step_code="10", event_type="LOW_EARLY_EXIT", reason="L_PASSED", versions=versions,
+                )
+                return TargetResult(
+                    target_id=target.target_id, processing_status="COMPLETED", processing_reason="LOW_EARLY_EXIT",
+                    session_closed=True, risk_level="LOW", risk_maturity="FINAL",
+                    rb_score=target.score, rb_level="LOW", ml_status="NOT_RUN",
+                    matched_rules=target.matched_rules, matched_combinations=target.matched_combinations,
+                    gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                    actions=active_actions, removed_actions=all_removed,
+                )
+            # L failed -> LOW cannot use MEDIUM's off-ML shortcut (G02b)
+            l_gate = GateResult(gate="L", status="FAIL", reason="UNRESOLVED_SIGNAL_OR_INCOMPLETE", evidence_ids=ev_ids)
+            if not self.config.ml_config_present or not self.config.ml_enabled:
+                m_gate = GateResult(gate="M", status="UNKNOWN", reason="ML_REQUIRED_FOR_UNRESOLVED_LOW")
+                d_gate = GateResult(gate="D", status="FAIL", reason="ML_UNAVAILABLE_FOR_LOW")
+                self._append_trace(
+                    assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+                    step_code="07b", event_type="UNAVAILABLE", reason="LOW_CANNOT_SKIP_ML",
+                    versions=versions, error_code="ML_UNAVAILABLE",
+                )
+                return TargetResult(
+                    target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason="ML_UNAVAILABLE",
+                    risk_level="LOW", risk_maturity="PROVISIONAL", rb_score=target.score, rb_level="LOW",
+                    ml_status="NOT_RUN", matched_rules=target.matched_rules,
+                    matched_combinations=target.matched_combinations, missing_facts=target.missing_facts,
+                    gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                    actions=active_actions, removed_actions=all_removed,
+                )
+            return self._run_ml_fusion_agent(
+                target, assessment_id=assessment_id, snap_hash=snap_hash,
+                p_gate=p_gate, l_gate=l_gate, active_actions=active_actions, all_removed=all_removed,
+            )
+
+        # MEDIUM path
+        if target.rb_level == "MEDIUM":
+            l_gate = GateResult(gate="L", status="SKIPPED_BY_POLICY", reason="MEDIUM_ROUTE")
+            if not self.config.ml_config_present:
+                m_gate = GateResult(gate="M", status="UNKNOWN", reason="MISSING_CONFIG")
+                d_gate = GateResult(gate="D", status="FAIL", reason="MISSING_CONFIG")
+                self._append_trace(
+                    assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+                    step_code="07b", event_type="UNAVAILABLE", reason="MISSING_CONFIG",
+                    versions=versions, error_code="MISSING_CONFIG",
+                )
+                return TargetResult(
+                    target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason="MISSING_CONFIG",
+                    risk_level="MEDIUM", risk_maturity="PROVISIONAL", rb_score=target.score, rb_level="MEDIUM",
+                    ml_status="NOT_RUN", matched_rules=target.matched_rules,
+                    matched_combinations=target.matched_combinations, missing_facts=target.missing_facts,
+                    gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                    actions=active_actions, removed_actions=all_removed,
+                )
+            if not self.config.ml_enabled:
+                # Approved rev 2 path: 03 -> 05 (0 ML calls, 0 Fusion calls)
+                m_gate = GateResult(gate="M", status="SKIPPED_BY_POLICY", reason="DISABLED_BY_CONFIG")
+                self._append_trace(
+                    assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+                    step_code="03", event_type="NOT_RUN", reason="DISABLED_BY_CONFIG", versions=versions,
+                )
+                return self._run_agent_and_finalize(
+                    target, assessment_id=assessment_id, snap_hash=snap_hash,
+                    m_gate=m_gate, p_gate=p_gate, l_gate=l_gate,
+                    ml_status="NOT_RUN", ml_score=None, fusion_output=None,
+                    active_actions=active_actions, all_removed=all_removed,
+                    off_ml_medium=True,
+                )
+            return self._run_ml_fusion_agent(
+                target, assessment_id=assessment_id, snap_hash=snap_hash,
+                p_gate=p_gate, l_gate=l_gate, active_actions=active_actions, all_removed=all_removed,
+            )
+
+        # HIGH path (including C01/C02): skips ML, always goes to Agent
+        m_gate = GateResult(gate="M", status="SKIPPED_BY_POLICY", reason="HIGH_ROUTE")
+        l_gate = GateResult(gate="L", status="SKIPPED_BY_POLICY", reason="HIGH_ROUTE")
+        return self._run_agent_and_finalize(
+            target, assessment_id=assessment_id, snap_hash=snap_hash,
+            m_gate=m_gate, p_gate=p_gate, l_gate=l_gate,
+            ml_status="NOT_RUN", ml_score=None, fusion_output=None,
+            active_actions=active_actions, all_removed=all_removed,
+            off_ml_medium=False,
+        )
+
+    def _run_ml_fusion_agent(
+        self,
+        target: CoreTargetEvaluation,
+        *,
+        assessment_id: str,
+        snap_hash: str,
+        p_gate: GateResult,
+        l_gate: GateResult,
+        active_actions: tuple[ActionRecommendation, ...],
+        all_removed: tuple[ActionRecommendation, ...],
+    ) -> TargetResult:
+        versions = ComponentVersions(policy_version=self.config.config_version)
+        if self.ml_port is None:
+            m_gate = GateResult(gate="M", status="UNKNOWN", reason="ML_PORT_MISSING")
+            d_gate = GateResult(gate="D", status="FAIL", reason="ML_UNAVAILABLE")
+            return TargetResult(
+                target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason="ML_UNAVAILABLE",
+                risk_level=target.rb_level, risk_maturity="PROVISIONAL", rb_score=target.score, rb_level=target.rb_level,
+                ml_status="UNAVAILABLE", matched_rules=target.matched_rules,
+                matched_combinations=target.matched_combinations,
+                gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                actions=active_actions, removed_actions=all_removed,
+            )
+
+        ml_check = self.ml_port.check_input(target, snap_hash)
+        if ml_check.internal_error:
+            m_gate = GateResult(gate="M", status="FAIL", reason=ml_check.reason)
+            d_gate = GateResult(gate="D", status="FAIL", reason="INTERNAL_FEATURE_ERROR")
+            self._append_trace(
+                assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+                step_code="07b", event_type="UNAVAILABLE", reason=ml_check.reason,
+                versions=versions, error_code="FEATURE_ERROR",
+            )
+            return TargetResult(
+                target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason="FEATURE_ERROR",
+                risk_level=target.rb_level, risk_maturity="PROVISIONAL", rb_score=target.score, rb_level=target.rb_level,
+                ml_status="INVALID_INPUT", matched_rules=target.matched_rules,
+                matched_combinations=target.matched_combinations,
+                gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                actions=active_actions, removed_actions=all_removed,
+            )
+
+        if not ml_check.input_valid:
+            m_gate = GateResult(gate="M", status="FAIL", reason=ml_check.reason)
+            d_gate = GateResult(gate="D", status="UNKNOWN", reason="NEEDS_M_INPUT")
+            field_name = ml_check.missing_user_field or "input"
+            return self._ask_question_or_stop(
+                target, assessment_id=assessment_id, snap_hash=snap_hash,
+                m_gate=m_gate, p_gate=p_gate, l_gate=l_gate, d_gate=d_gate,
+                field_name=field_name, prompt=f"Vui lòng bổ sung thông tin: {field_name}.",
+                ml_status="INVALID_INPUT", active_actions=active_actions, all_removed=all_removed,
+                step_code="04",
+            )
+
+        m_gate = GateResult(gate="M", status="PASS", reason="INPUT_VALID")
+        ml_out = self.ml_port.predict(target, snap_hash)
+        versions = versions.model_copy(update={"ml_version": ml_out.model_version, "calibration_version": ml_out.calibration_version})
+        self._append_trace(
+            assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+            step_code="04", event_type="ML", reason=ml_out.status, versions=versions, ml_calls=1,
+            error_code=ml_out.error_code,
+        )
+        if ml_out.status != "VALID" or ml_out.score is None or isinstance(ml_out.score, bool) or not isinstance(ml_out.score, (int, float)):
+            d_gate = GateResult(gate="D", status="FAIL", reason=f"ML_{ml_out.status}")
+            self._append_trace(
+                assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+                step_code="07b", event_type="UNAVAILABLE", reason="ML_INVALID_OR_TIMEOUT",
+                versions=versions, error_code=ml_out.error_code or "ML_ERROR",
+            )
+            return TargetResult(
+                target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason=ml_out.error_code or "ML_ERROR",
+                risk_level=target.rb_level, risk_maturity="PROVISIONAL", rb_score=target.score, rb_level=target.rb_level,
+                ml_status="UNAVAILABLE", ml_score=None, matched_rules=target.matched_rules,
+                matched_combinations=target.matched_combinations,
+                gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                actions=active_actions, removed_actions=all_removed,
+            )
+
+        if not self.config.fusion_config_present or self.fusion_port is None:
+            d_gate = GateResult(gate="D", status="FAIL", reason="FUSION_NOT_CONFIGURED")
+            self._append_trace(
+                assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+                step_code="07b", event_type="UNAVAILABLE", reason="FUSION_NOT_CONFIGURED",
+                versions=versions, error_code="FUSION_NOT_CONFIGURED",
+            )
+            return TargetResult(
+                target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason="FUSION_NOT_CONFIGURED",
+                risk_level=target.rb_level, risk_maturity="PROVISIONAL", rb_score=target.score, rb_level=target.rb_level,
+                ml_status="VALID", ml_score=float(ml_out.score), matched_rules=target.matched_rules,
+                matched_combinations=target.matched_combinations,
+                gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                actions=active_actions, removed_actions=all_removed,
+            )
+
+        fusion_out = self.fusion_port.fuse(target, ml_out, snap_hash)
+        versions = versions.model_copy(update={"fusion_version": fusion_out.fusion_version})
+        self._append_trace(
+            assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+            step_code="04", event_type="FUSION", reason=fusion_out.status, versions=versions, fusion_calls=1,
+            error_code=fusion_out.error_code,
+        )
+        if fusion_out.status != "VALID":
+            d_gate = GateResult(gate="D", status="FAIL", reason="FUSION_ERROR")
+            return TargetResult(
+                target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason="FUSION_ERROR",
+                risk_level=target.rb_level, risk_maturity="PROVISIONAL", rb_score=target.score, rb_level=target.rb_level,
+                ml_status="VALID", ml_score=float(ml_out.score), matched_rules=target.matched_rules,
+                matched_combinations=target.matched_combinations,
+                gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                actions=active_actions, removed_actions=all_removed,
+            )
+
+        return self._run_agent_and_finalize(
+            target, assessment_id=assessment_id, snap_hash=snap_hash,
+            m_gate=m_gate, p_gate=p_gate, l_gate=l_gate,
+            ml_status="VALID", ml_score=float(ml_out.score), fusion_output=fusion_out,
+            active_actions=active_actions, all_removed=all_removed,
+            off_ml_medium=False,
+        )
+
+    def _run_agent_and_finalize(
+        self,
+        target: CoreTargetEvaluation,
+        *,
+        assessment_id: str,
+        snap_hash: str,
+        m_gate: GateResult,
+        p_gate: GateResult,
+        l_gate: GateResult,
+        ml_status: MlStatus,
+        ml_score: float | None,
+        fusion_output: FusionOutput | None,
+        active_actions: tuple[ActionRecommendation, ...],
+        all_removed: tuple[ActionRecommendation, ...],
+        off_ml_medium: bool,
+    ) -> TargetResult:
+        versions = ComponentVersions(
+            policy_version=self.config.config_version,
+            fusion_version=fusion_output.fusion_version if fusion_output else None,
+        )
+        disagreement = bool(
+            fusion_output is not None
+            and fusion_output.proposed_level is not None
+            and fusion_output.proposed_level != target.rb_level
+        )
+        kn_out: KnOutput | None = None
+        kn_calls = 0
+        if self.kn_port is not None:
+            kn_out = self.kn_port.verify(target, snap_hash)
+            kn_calls = 1
+            versions = versions.model_copy(update={"kn_version": kn_out.version})
+            if kn_out.status == "ERROR":
+                d_gate = GateResult(gate="D", status="FAIL", reason=kn_out.error_code or "KN_ERROR")
+                self._append_trace(
+                    assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+                    step_code="07b", event_type="UNAVAILABLE", reason="KN_ERROR",
+                    versions=versions, kn_calls=kn_calls, error_code=kn_out.error_code or "KN_ERROR",
+                )
+                return TargetResult(
+                    target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason="KN_ERROR",
+                    risk_level=target.rb_level, risk_maturity="PROVISIONAL", rb_score=target.score, rb_level=target.rb_level,
+                    ml_status=ml_status, ml_score=ml_score,
+                    fusion_proposed_level=fusion_output.proposed_level if fusion_output else None,
+                    disagreement=disagreement, matched_rules=target.matched_rules,
+                    matched_combinations=target.matched_combinations,
+                    gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                    actions=active_actions, removed_actions=all_removed,
+                )
+
+        if self.agent_port is None:
+            d_gate = GateResult(gate="D", status="FAIL", reason="AGENT_UNAVAILABLE")
+            return TargetResult(
+                target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason="AGENT_UNAVAILABLE",
+                risk_level=target.rb_level, risk_maturity="PROVISIONAL", rb_score=target.score, rb_level=target.rb_level,
+                ml_status=ml_status, ml_score=ml_score,
+                fusion_proposed_level=fusion_output.proposed_level if fusion_output else None,
+                disagreement=disagreement, matched_rules=target.matched_rules,
+                matched_combinations=target.matched_combinations,
+                gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                actions=active_actions, removed_actions=all_removed,
+            )
+
+        asked_for_target = frozenset(f for (t, f) in self.asked_keys if t == target.target_id)
+        agent_out = self.agent_port.review(
+            target,
+            provisional_level=target.rb_level,
+            fusion_output=fusion_output,
+            kn_output=kn_out,
+            asked_fields=asked_for_target,
+            turns_remaining=max(0, self.max_turns - self.turns_used),
+            snapshot_hash=snap_hash,
+        )
+        versions = versions.model_copy(update={"agent_version": agent_out.agent_version})
+        self._append_trace(
+            assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+            step_code="05", event_type="AGENT", reason=agent_out.status,
+            versions=versions, agent_calls=1, kn_calls=kn_calls, error_code=agent_out.error_code,
+        )
+
+        # G22: Agent must never write risk labels or scores
+        if agent_out.proposed_label is not None or agent_out.proposed_score is not None:
+            d_gate = GateResult(gate="D", status="FAIL", reason="AGENT_CONTRACT_VIOLATION")
+            self._append_trace(
+                assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+                step_code="07b", event_type="CONTRACT_VIOLATION", reason="AGENT_CANNOT_SET_LABEL_OR_SCORE",
+                versions=versions, error_code="AGENT_CONTRACT_VIOLATION",
+            )
+            return TargetResult(
+                target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason="AGENT_CONTRACT_VIOLATION",
+                risk_level=target.rb_level, risk_maturity="PROVISIONAL", rb_score=target.score, rb_level=target.rb_level,
+                ml_status=ml_status, ml_score=ml_score,
+                fusion_proposed_level=fusion_output.proposed_level if fusion_output else None,
+                disagreement=disagreement, matched_rules=target.matched_rules,
+                matched_combinations=target.matched_combinations,
+                gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                actions=active_actions, removed_actions=all_removed,
+            )
+
+        if agent_out.status == "ERROR":
+            d_gate = GateResult(gate="D", status="FAIL", reason=agent_out.error_code or "AGENT_ERROR")
+            self._append_trace(
+                assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+                step_code="07b", event_type="UNAVAILABLE", reason="AGENT_ERROR",
+                versions=versions, error_code=agent_out.error_code or "AGENT_ERROR",
+            )
+            return TargetResult(
+                target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason=agent_out.error_code or "AGENT_ERROR",
+                risk_level=target.rb_level, risk_maturity="PROVISIONAL", rb_score=target.score, rb_level=target.rb_level,
+                ml_status=ml_status, ml_score=ml_score,
+                fusion_proposed_level=fusion_output.proposed_level if fusion_output else None,
+                disagreement=disagreement, matched_rules=target.matched_rules,
+                matched_combinations=target.matched_combinations,
+                gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                actions=active_actions, removed_actions=all_removed,
+            )
+
+        # G11: Demo-only KN source cannot finalize
+        if kn_out is not None and kn_out.status == "DEMO_ONLY":
+            d_gate = GateResult(gate="D", status="FAIL", reason="DEMO_SOURCE_ONLY")
+            return TargetResult(
+                target_id=target.target_id, processing_status="INCONCLUSIVE", processing_reason="DEMO_SOURCE_ONLY",
+                session_closed=True, risk_level=target.rb_level, risk_maturity="PROVISIONAL",
+                rb_score=target.score, rb_level=target.rb_level,
+                ml_status=ml_status, ml_score=ml_score,
+                fusion_proposed_level=fusion_output.proposed_level if fusion_output else None,
+                disagreement=disagreement, matched_rules=target.matched_rules,
+                matched_combinations=target.matched_combinations,
+                gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                actions=active_actions, removed_actions=all_removed,
+            )
+
+        # Downgrade guard: never downgrade based solely on SELF_DECLARED / USER_REPORTED
+        if agent_out.downgrade_requested and agent_out.downgrade_evidence_provenance in ("SELF_DECLARED", "USER_REPORTED"):
+            d_gate = GateResult(gate="D", status="FAIL", reason="SELF_DECLARED_CANNOT_DOWNGRADE")
+            return TargetResult(
+                target_id=target.target_id, processing_status="INCONCLUSIVE", processing_reason="SELF_DECLARED_CANNOT_DOWNGRADE",
+                session_closed=True, risk_level=target.rb_level, risk_maturity="PROVISIONAL",
+                rb_score=target.score, rb_level=target.rb_level,
+                ml_status=ml_status, ml_score=ml_score,
+                fusion_proposed_level=fusion_output.proposed_level if fusion_output else None,
+                disagreement=disagreement, matched_rules=target.matched_rules,
+                matched_combinations=target.matched_combinations, conflicts=agent_out.conflicts,
+                gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                actions=active_actions, removed_actions=all_removed,
+            )
+
+        if agent_out.status == "NEEDS_INPUT" and agent_out.proposed_question_field:
+            d_gate = GateResult(gate="D", status="FAIL", reason="MISSING_DECIDING_FACT")
+            return self._ask_question_or_stop(
+                target, assessment_id=assessment_id, snap_hash=snap_hash,
+                m_gate=m_gate, p_gate=p_gate, l_gate=l_gate, d_gate=d_gate,
+                field_name=agent_out.proposed_question_field,
+                prompt=agent_out.proposed_question_prompt or f"Cần làm rõ: {agent_out.proposed_question_field}",
+                ml_status=ml_status, ml_score=ml_score,
+                fusion_proposed_level=fusion_output.proposed_level if fusion_output else None,
+                disagreement=disagreement, active_actions=active_actions, all_removed=all_removed,
+                step_code="06",
+            )
+
+        if agent_out.status == "CONFLICT":
+            d_gate = GateResult(gate="D", status="FAIL", reason="UNRESOLVED_CONFLICT")
+            return TargetResult(
+                target_id=target.target_id, processing_status="INCONCLUSIVE", processing_reason="UNRESOLVED_CONFLICT",
+                session_closed=True, risk_level=target.rb_level, risk_maturity="PROVISIONAL",
+                rb_score=target.score, rb_level=target.rb_level,
+                ml_status=ml_status, ml_score=ml_score,
+                fusion_proposed_level=fusion_output.proposed_level if fusion_output else None,
+                disagreement=disagreement, matched_rules=target.matched_rules,
+                matched_combinations=target.matched_combinations, conflicts=agent_out.conflicts,
+                gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                actions=active_actions, removed_actions=all_removed,
+            )
+
+        # Policy checks before finalizing
+        if off_ml_medium and not self.config.medium_off_ml_finalize_authorized:
+            d_gate = GateResult(gate="D", status="FAIL", reason="POLICY_PENDING")
+            self._append_trace(
+                assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+                step_code="07c", event_type="POLICY_PENDING", reason="MEDIUM_OFF_ML_LACKS_FINAL_AUTHORITY",
+                versions=versions,
+            )
+            return TargetResult(
+                target_id=target.target_id, processing_status="INCONCLUSIVE", processing_reason="POLICY_PENDING",
+                session_closed=True, risk_level=target.rb_level, risk_maturity="PROVISIONAL",
+                rb_score=target.score, rb_level=target.rb_level,
+                ml_status="NOT_RUN", ml_score=None, fusion_proposed_level=None, disagreement=False,
+                matched_rules=target.matched_rules, matched_combinations=target.matched_combinations,
+                gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                actions=active_actions, removed_actions=all_removed,
+            )
+
+        if disagreement and not self.config.disagreement_policy_approved:
+            d_gate = GateResult(gate="D", status="FAIL", reason="POLICY_PENDING")
+            self._append_trace(
+                assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+                step_code="07c", event_type="POLICY_PENDING", reason="DISAGREEMENT_POLICY_PENDING",
+                versions=versions,
+            )
+            return TargetResult(
+                target_id=target.target_id, processing_status="INCONCLUSIVE", processing_reason="POLICY_PENDING",
+                session_closed=True, risk_level=target.rb_level, risk_maturity="PROVISIONAL",
+                rb_score=target.score, rb_level=target.rb_level,
+                ml_status=ml_status, ml_score=ml_score,
+                fusion_proposed_level=fusion_output.proposed_level if fusion_output else None,
+                disagreement=True, matched_rules=target.matched_rules,
+                matched_combinations=target.matched_combinations,
+                gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                actions=active_actions, removed_actions=all_removed,
+            )
+
+        d_gate = GateResult(gate="D", status="PASS", reason="AGENT_VERIFIED_SUFFICIENT")
+        self._append_trace(
+            assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+            step_code="10", event_type="COMPLETED", reason="D_PASSED", versions=versions,
+        )
+        return TargetResult(
+            target_id=target.target_id, processing_status="COMPLETED", processing_reason="D_PASSED",
+            session_closed=True, risk_level=target.rb_level, risk_maturity="FINAL",
+            rb_score=target.score, rb_level=target.rb_level,
+            ml_status=ml_status, ml_score=ml_score,
+            fusion_proposed_level=fusion_output.proposed_level if fusion_output else None,
+            disagreement=disagreement, matched_rules=target.matched_rules,
+            matched_combinations=target.matched_combinations,
+            gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+            actions=active_actions, removed_actions=all_removed,
+        )
+
+    def _ask_question_or_stop(
+        self,
+        target: CoreTargetEvaluation,
+        *,
+        assessment_id: str,
+        snap_hash: str,
+        m_gate: GateResult,
+        p_gate: GateResult,
+        l_gate: GateResult,
+        d_gate: GateResult,
+        field_name: str,
+        prompt: str,
+        ml_status: MlStatus,
+        active_actions: tuple[ActionRecommendation, ...],
+        all_removed: tuple[ActionRecommendation, ...],
+        step_code: str,
+        ml_score: float | None = None,
+        fusion_proposed_level: RiskLevel | None = None,
+        disagreement: bool = False,
+    ) -> TargetResult:
+        versions = ComponentVersions(policy_version=self.config.config_version)
+        key = (target.target_id, field_name)
+        if key in self.asked_keys or self.turns_used >= self.max_turns:
+            self._append_trace(
+                assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+                step_code="07c", event_type="STOP_NO_TURNS", reason="BUDGET_EXHAUSTED_OR_ALREADY_ASKED",
+                versions=versions,
+            )
+            return TargetResult(
+                target_id=target.target_id, processing_status="INCONCLUSIVE",
+                processing_reason="BUDGET_EXHAUSTED_OR_ALREADY_ASKED",
+                session_closed=True, risk_level=target.rb_level, risk_maturity="PROVISIONAL",
+                rb_score=target.score, rb_level=target.rb_level, ml_status=ml_status, ml_score=ml_score,
+                fusion_proposed_level=fusion_proposed_level, disagreement=disagreement,
+                matched_rules=target.matched_rules, matched_combinations=target.matched_combinations,
+                missing_facts=(field_name,), gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                actions=active_actions, removed_actions=all_removed,
+            )
+        self.turns_used += 1
+        self.asked_keys.add(key)
+        qid = f"q-{self.turns_used}-{field_name}"
+        self.pending_question = (target.target_id, field_name, qid)
+        self._append_trace(
+            assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+            step_code=step_code, event_type="DISPLAY", reason=f"ASK:{field_name}",
+            versions=versions, question_id=qid,
+        )
+        return TargetResult(
+            target_id=target.target_id, processing_status="NEEDS_INPUT", processing_reason=f"ASK:{field_name}",
+            risk_level=target.rb_level, risk_maturity="PROVISIONAL",
+            rb_score=target.score, rb_level=target.rb_level, ml_status=ml_status, ml_score=ml_score,
+            fusion_proposed_level=fusion_proposed_level, disagreement=disagreement,
+            matched_rules=target.matched_rules, matched_combinations=target.matched_combinations,
+            missing_facts=(field_name,), gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+            actions=active_actions, removed_actions=all_removed,
+            pending_question_id=qid, pending_question_field=field_name, pending_question_prompt=prompt,
+        )
+
+    def confirm_display_retry(self, *, owner_id: str, question_id: str) -> CaseRoutingResult:
+        if owner_id != self.owner_id:
+            return self._record_rejection(owner_id=owner_id, step_code="ACCESS_DENIED", event_type="ACCESS_DENIED", reason="OWNER_MISMATCH")
+        if self.pending_question and self.pending_question[2] == question_id:
+            self._append_trace(
+                assessment_id=self.last_result.assessment_id if self.last_result else "asm-0",
+                target_id=self.pending_question[0],
+                snapshot_hash=self.last_result.snapshot_hash if self.last_result else "none",
+                step_code="DISPLAY_REPLAY", event_type="DISPLAY_REPLAY", reason="IDEMPOTENT_DISPLAY_RETRY",
+                versions=ComponentVersions(policy_version=self.config.config_version),
+                question_id=question_id,
+            )
+        assert self.last_result is not None
+        return self.last_result.model_copy(update={"trace": tuple(self.trace)})
+
+    def submit_answer(
+        self,
+        *,
+        owner_id: str,
+        submission_id: str,
+        expected_revision: int,
+        question_id: str,
+        answer_value: str,
+    ) -> CaseRoutingResult:
+        if owner_id != self.owner_id:
+            return self._record_rejection(owner_id=owner_id, step_code="ACCESS_DENIED", event_type="ACCESS_DENIED", reason="OWNER_MISMATCH")
+        payload_hash = sha256(f"{question_id}:{answer_value}".encode("utf-8")).hexdigest()[:16]
+        idem_key = (self.case_id, submission_id)
+        if idem_key in self.idempotency_store:
+            prev_hash, prev_receipt = self.idempotency_store[idem_key]
+            if prev_hash != payload_hash:
+                return self._record_rejection(owner_id=owner_id, step_code="KEY_CONFLICT", event_type="KEY_CONFLICT", reason="SUBMISSION_ID_REUSED_WITH_DIFFERENT_CONTENT")
+            self._append_trace(
+                assessment_id=prev_receipt.assessment_id, target_id="CASE",
+                snapshot_hash=prev_receipt.snapshot_hash,
+                step_code="REPLAY", event_type="REPLAY", reason="IDEMPOTENT_REPLAY",
+                versions=ComponentVersions(policy_version=self.config.config_version),
+                question_id=question_id,
+            )
+            return prev_receipt.model_copy(update={"trace": tuple(self.trace)})
+        if self.session_closed:
+            return self._record_rejection(owner_id=owner_id, step_code="CLOSED", event_type="CLOSED", reason="SESSION_CLOSED")
+        if expected_revision != self.revision:
+            return self._record_rejection(owner_id=owner_id, step_code="REVISION_CONFLICT", event_type="REVISION_CONFLICT", reason=f"EXPECTED_{expected_revision}_GOT_{self.revision}")
+
+        self.revision += 1
+        self.pending_question = None
+        self._append_trace(
+            assessment_id=self.last_result.assessment_id if self.last_result else "asm-0",
+            target_id="CASE",
+            snapshot_hash=self.last_result.snapshot_hash if self.last_result else "none",
+            step_code="06", event_type="ANSWER", reason=f"ANSWER:{answer_value}",
+            versions=ComponentVersions(policy_version=self.config.config_version),
+            question_id=question_id,
+        )
+        assert self.last_result is not None
+        receipt = self.last_result.model_copy(update={"revision": self.revision, "trace": tuple(self.trace)})
+        self.idempotency_store[idem_key] = (payload_hash, receipt)
+        self.last_result = receipt
+        return receipt
+
+    def reject_stale_async_result(
+        self,
+        *,
+        owner_id: str,
+        kind: Literal["ML", "KN", "Q"],
+        result_fact_version: int,
+    ) -> CaseRoutingResult:
+        if owner_id != self.owner_id:
+            return self._record_rejection(owner_id=owner_id, step_code="ACCESS_DENIED", event_type="ACCESS_DENIED", reason="OWNER_MISMATCH")
+        if result_fact_version != self.fact_version:
+            return self._record_rejection(
+                owner_id=owner_id, step_code="STALE_RESULT",
+                event_type=f"STALE_{kind}", reason=f"STALE_FACT_VERSION_{result_fact_version}_CURRENT_{self.fact_version}",
+            )
+        assert self.last_result is not None
+        return self.last_result
+
+
+def _aggregate_case_status(targets: list[TargetResult]) -> tuple[ProcessingStatus, str, bool]:
+    statuses = {t.processing_status for t in targets}
+    if "NEEDS_INPUT" in statuses:
+        return "NEEDS_INPUT", "TARGET_NEEDS_INPUT", False
+    if "UNAVAILABLE" in statuses:
+        return "UNAVAILABLE", "TARGET_UNAVAILABLE", False
+    if "INCONCLUSIVE" in statuses:
+        return "INCONCLUSIVE", "TARGET_INCONCLUSIVE", True
+    if statuses == {"OUT_OF_SCOPE"}:
+        return "OUT_OF_SCOPE", "OUT_OF_SCOPE", True
+    if statuses == {"COMPLETED"}:
+        return "COMPLETED", "ALL_TARGETS_COMPLETED", True
+    return "RUNNING", "IN_PROGRESS", False
