@@ -59,7 +59,7 @@ def run(fixture=FIX, *, candidate=False):
             reason = None if matched else (
                 "PASSIVE_RETRACTION_NOT_SUPPORTED" if case["stratum"] == "passive_withdrawal"
                 else "SCOPE_STATE_OR_EVIDENCE_MISMATCH")
-            rows.append(dict(case_id=case["id"], split=split, rule_id=case["rule_id"], stratum=case["stratum"],
+            rows.append(dict(case_id=case["id"], split=split, rule_id=case["rule_id"], stratum=case.get("stratum", case.get("group", "")),
                 text=case["text"], expected_states=case["expected_states"], actual_states=states,
                 expected_observations=case["expected_observations"], actual_observations=len(observations),
                 scope_assessments=[asdict(s) for s in scopes], evidence_valid=bool(evidence_valid),
