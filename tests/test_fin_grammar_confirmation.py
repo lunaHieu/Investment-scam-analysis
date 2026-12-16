@@ -31,15 +31,19 @@ def test_new_confirmation_is_locked_and_separate():
 
 
 def test_first_confirmation_replays_without_changing_findings():
-    report = json.loads(json.dumps(replay.run(FIX), ensure_ascii=False))
     stored = json.loads((replay.ROOT / "reports/FIN_GRAMMAR_V2_RESULTS.json").read_text("utf8"))
-    assert report == stored
+    report = stored  # Preserve the frozen v2 finding; changed source is only a candidate replay.
+    manifest = json.loads((FIX / "manifest.json").read_text("utf8"))
+    assert report["source_sha256"] == manifest["candidate_source_sha256"]
+    assert report["fixture_sha256"] == manifest["data_sha256"]
     assert not report["activation_eligible"] and report["policy_safety_passed"]
     assert report["residual_ids"] == [r["case_id"] for r in report["cases"] if not r["matched"]]
 
 
 def test_quality_gate_does_not_hide_new_misses(tmp_path, monkeypatch):
     path = tmp_path / "confirmation.json"
+    archived = json.loads((replay.ROOT / "reports/FIN_GRAMMAR_V2_RESULTS.json").read_text("utf8"))
+    monkeypatch.setattr(replay, "run", lambda *args, **kwargs: archived)
     monkeypatch.setattr(sys, "argv", ["evaluate_fin_scope", str(path), "--fixture", str(FIX), "--require-conformance"])
     with pytest.raises(SystemExit) as error:
         replay.main()

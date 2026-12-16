@@ -105,7 +105,7 @@ def test_bootstrap_reports_configuration_without_enabling_rules():
     from eng01.bootstrap import create_application
     client=TestClient(create_application())
     state=client.get("/api/v1/scam/health").json()
-    assert state["extractor_version"]=="eng01-fin-url-extractor-1.2"
+    assert state["extractor_version"]=="eng01-fin-url-extractor-1.3"
     assert len(state["configured_rule_coverage"])==9 and not state["rule_detectors_ready"]
     for body in ({"text":"xin chào"},{"url":"https://example.org"}):
         result=client.post("/api/v1/scam/analyze",json=body)

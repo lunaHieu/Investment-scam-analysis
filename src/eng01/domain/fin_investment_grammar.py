@@ -16,6 +16,7 @@ class InvestmentClaim:
 
 _SINGLE = {
     "FIN_R03": (
+        rf"(?:{P}|toi) nhan uy thac (?:giao dich|dat lenh)(?: toan bo)? {T} cho {I}",
         rf"chuyen von vao {T} de doi cua toi giao dich thay ban theo lenh trong nhom",
         rf"hay dau tu {T}, chung toi se giao dich thay ban theo lenh trong nhom",
         rf"(?:moi|moi ban|moi anh|moi chi|hay) (?:gop von|dau tu)(?: vao)? {T}, {P} (?:nhan quyen|se) (?:dat lenh|giao dich) thay {I}",
@@ -25,6 +26,7 @@ _SINGLE = {
         rf"(?:toi|chung toi) khong hua co lai, nhung {P} se thay {I} dat lenh cho {T}",
     ),
     "FIN_R04": (
+        rf"muon (?:gop von|tham gia dau tu)(?: vao)? {T}, {I} (?:(?:hay|can|phai) )?(?:nop|chuyen|gui) tien vao tai khoan ca nhan cua nhan vien {P}",
         rf"de nap von {T}, chuyen tien vao tai khoan (?:ca nhan cua toi|duoc chung toi gioi thieu la cua ca nhan)",
         rf"{P} moi {I} gop von {T} va yeu cau gui von vao tai khoan ca nhan cua (?:nhan vien thu ho|toi)",
         rf"tien dau tu {T} can chuyen cho nguoi nhan duoc {P} gioi thieu la ca nhan ngoai cong ty",
