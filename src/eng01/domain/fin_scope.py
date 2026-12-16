@@ -127,17 +127,32 @@ def _quote_ranges(text):
     return ranges
 
 
-_NON_SPEAKER_LABELS = {"dinh chinh", "canh bao", "vi du", "gia su", "trich dan", "luu y"}
-_CLAUSE_LEAD = re.compile(
-    r"(?:(?:ngoai ra|hon nua|dong thoi|ben canh do)|du [a-z0-9 ]{2,40}|khong nhan qua tai khoan cong ty),"
+_NON_SPEAKER_EXACT = {"dinh chinh", "canh bao", "vi du", "gia su", "trich dan", "luu y"}
+_NON_SPEAKER_PREFIXES = (
+    "vi du", "minh hoa", "tap huan", "dien tap", "canh bao", "gia su", "trich dan", "dinh chinh", "luu y",
+    "neu ", "khi ", "truong hop", "dieu kien", "thong tin", "ghi chu", "huong dan", "tom tat", "ket luan",
+    "pham vi", "muc ", "phan ", "buoc ",
 )
+_ADDITIVE_LEAD = re.compile(r"(?:ngoai ra|hon nua|dong thoi|ben canh do),")
+_CONCESSIVE_LEAD = re.compile(r"du [a-z0-9 ]{2,40},")
+_EXAMPLE_CUE = re.compile(r"\b(?:vi du|minh hoa|tap huan|dien tap|gia su|trich dan)\b")
+_UNCONFIRMED_CUE = re.compile(r"\b(?:chua|doi|neu|co the)\b")
+_BLOCKED_CONCESSIVE_CUE = re.compile(r"\b(?:khong|huy|rut lai|thu hoi|dinh chinh)\b")
+_CONDITIONAL_HEADER = re.compile(r"(?:neu|khi|truong hop) [a-z0-9 ]{2,40}\s*:")
+_EXAMPLE_HEADER = re.compile(r"(?:vi du(?: minh hoa)?|minh hoa|kich ban tap huan|noi dung dien tap)\s*:")
+
+
+def _is_speaker_label(label):
+    if not re.fullmatch(r"[a-z][a-z0-9 ]{1,29}", label) or label in _NON_SPEAKER_EXACT:
+        return False
+    return not any(label.startswith(prefix) for prefix in _NON_SPEAKER_PREFIXES)
 
 
 def _strip_speaker(body, start):
     colon = body.find(":")
     if 0 < colon <= 30 and colon + 1 < len(body) and body[colon + 1].isspace():
         label = _fold(body[:colon])
-        if re.fullmatch(r"[a-z][a-z0-9 ]{1,29}", label) and label not in _NON_SPEAKER_LABELS:
+        if _is_speaker_label(label):
             rest = body[colon + 1 :].lstrip()
             offset = len(body) - len(rest)
             return label, rest, start + offset
@@ -148,11 +163,33 @@ def _strip_clause_lead(body, start):
     comma = body.find(",")
     if 0 < comma <= 48:
         lead = _fold(body[: comma + 1])
-        if _CLAUSE_LEAD.fullmatch(lead):
-            rest = body[comma + 1 :].lstrip()
-            offset = len(body) - len(rest)
-            return rest, start + offset
-    return body, start
+        rest = body[comma + 1 :].lstrip()
+        offset = len(body) - len(rest)
+        if _ADDITIVE_LEAD.fullmatch(lead) or lead == "khong nhan qua tai khoan cong ty,":
+            return None, None, rest, start + offset
+        if _CONCESSIVE_LEAD.fullmatch(lead):
+            inner = lead[:-1]
+            if _EXAMPLE_CUE.search(inner):
+                return "EXCLUDED", "EXPLICIT_EXAMPLE_OR_TRAINING", rest, start + offset
+            if _UNCONFIRMED_CUE.search(inner):
+                return "UNKNOWN", "UNCONFIRMED_SCOPE_CONDITION", rest, start + offset
+            if _BLOCKED_CONCESSIVE_CUE.search(inner):
+                return None, None, body, start
+            return None, None, rest, start + offset
+    return None, None, body, start
+
+
+def _header_frame_split(body, start):
+    folded = _fold(body)
+    if _EXAMPLE_HEADER.match(folded):
+        colon = body.find(":")
+        rest = body[colon + 1 :].lstrip()
+        return "EXCLUDED", "EXPLICIT_EXAMPLE_OR_TRAINING", rest, start + len(body) - len(rest)
+    if _CONDITIONAL_HEADER.match(folded):
+        colon = body.find(":")
+        rest = body[colon + 1 :].lstrip()
+        return "UNKNOWN", "UNCONFIRMED_SCOPE_CONDITION", rest, start + len(body) - len(rest)
+    return None, None, body, start
 
 
 def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScopeAssessment, ...]:
@@ -164,6 +201,7 @@ def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScop
 
     text = context.normalized_text
     sentences = []
+    active_speaker = None
     for match in _SENTENCE.finditer(text):
         raw = match.group()
         body = raw.lstrip()
@@ -176,16 +214,23 @@ def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScop
         if body:
             orig_start = start
             speaker, unprefixed, unprefixed_start = _strip_speaker(body, start)
-            claim_body, claim_start = _strip_clause_lead(unprefixed, unprefixed_start)
+            if speaker is not None:
+                active_speaker = speaker
+            effective_speaker = speaker if speaker is not None else active_speaker
+            lead_state, lead_reason, claim_body, claim_start = _header_frame_split(unprefixed, unprefixed_start)
+            if lead_state is None:
+                lead_state, lead_reason, claim_body, claim_start = _strip_clause_lead(unprefixed, unprefixed_start)
             sentences.append((
                 claim_body.lower(),
                 claim_start,
                 start + len(body),
                 "?" in raw[-3:],
-                speaker,
+                effective_speaker,
                 unprefixed.lower(),
                 unprefixed_start,
                 orig_start,
+                lead_state,
+                lead_reason,
             ))
     output = []
     full = evidence(0, len(text), "CONTEXT_ONLY")
@@ -203,10 +248,10 @@ def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScop
                                              ("assertion_scope",)))
             continue
         found = False
-        for index, (body, start, end, question, speaker, _, _, _) in enumerate(sentences):
+        for index, (body, start, end, question, speaker, _, _, orig_start, lead_state, lead_reason) in enumerate(sentences):
             if any(qs < end and qe > start for qs, qe in quoted):
                 continue
-            previous = sentences[index - 1] if index and sentences[index - 1][4] == speaker else None
+            previous = sentences[index - 1] if index and sentences[index - 1][4] == speaker and sentences[index - 1][8] is None else None
             claim = claim_matcher(rule, _fold(body), _fold(previous[0]) if previous else None)
             if claim is None:
                 continue
@@ -215,12 +260,18 @@ def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScop
                     continue
                 start = previous[1]
             found = True
+            if lead_state is not None:
+                missing = ("assertion_scope",) if lead_state == "UNKNOWN" else ()
+                output.append(FinScopeAssessment(
+                    rule, lead_state, lead_reason, (evidence(orig_start, end, "CLAIM"),), missing, claim.targets
+                ))
+                continue
             state = "UNKNOWN" if question else "PRESENT"
             reason = ("CLAIM_QUESTION" if question else
                       "EXPLICIT_ADJACENT_LINK_PILOT_ONLY" if claim.uses_previous else "DIRECT_CLAIM_PILOT_ONLY")
             proof = [evidence(start, end, "CLAIM")]
             targets = set(claim.targets)
-            for follow_index, (_, _, te, tq, tail_speaker, tail, ts, tail_orig_start) in enumerate(sentences[index+1:], index+1):
+            for follow_index, (_, _, te, tq, tail_speaker, tail, ts, tail_orig_start, _, _) in enumerate(sentences[index+1:], index+1):
                 if any(qs < te and qe > ts for qs, qe in quoted):
                     continue
                 folded = _fold(tail)
