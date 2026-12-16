@@ -22,3 +22,5 @@ from .verification import VerificationAnswer, VerificationChange, VerificationRe
 from .case_access import (
     CaseDeletion, CaseExport, CaseOperations, CaseRename, CaseVerificationToken, OwnedCase, TokenRevocation,
 )
+
+from .feedback import FeedbackCreate, FeedbackReceipt, FeedbackResolve

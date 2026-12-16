@@ -11,6 +11,7 @@ from eng01.application import (
 )
 from .verification import register_verification
 from .case_access import register_case_access
+from .feedback import register_feedback
 
 from eng01.contracts import AnalyzeRequest, EngineResponse, KnowledgeAnswer, KnowledgeQuestion, Problem
 
@@ -76,5 +77,6 @@ def create_app(
 
     if case_access_service is not None:
         register_case_access(app, case_access_service)
+        register_feedback(app, case_access_service)
 
     return app

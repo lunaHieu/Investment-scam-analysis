@@ -25,3 +25,13 @@ class CaseAccessService:
         if issued:
             result["token"] = issued
         return result
+
+    def feedback(self, action, credential, request_id, feedback_id, key, payload):
+        result = self.store.feedback(
+            credential=digest(credential), action=action, request_id=request_id, feedback_id=feedback_id,
+            key=digest(key) if key else None, payload=payload.model_dump(mode="json") if payload else None,
+        )
+        errors = {"UNAUTHENTICATED": CaseUnauthenticated, "NOT_FOUND": VerifyMissing, "CONFLICT": VerifyConflict}
+        if "error" in result:
+            raise errors[result["error"]]()
+        return result

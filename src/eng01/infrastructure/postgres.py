@@ -13,10 +13,11 @@ APPLICATION_TABLES = frozenset({
     "analysis_sources", "knowledge_releases", "knowledge_active_release", "knowledge_release_events",
 })
 
-SCHEMA_REVISION = "0009_case_ownership"
+SCHEMA_REVISION = "0010_case_feedback"
 PILOT_TABLES = frozenset({"agent_verification_cases", "agent_verification_sessions",
                           "agent_verification_events", "agent_context_snapshots"})
-OWNERSHIP_TABLES = frozenset({"case_principals", "case_owners", "case_verify_tokens", "case_access_audit"})
+OWNERSHIP_TABLES = frozenset({"case_principals", "case_owners", "case_verify_tokens", "case_access_audit",
+                              "case_reviewers", "case_feedback"})
 
 
 def make_verification_store(settings: Settings):

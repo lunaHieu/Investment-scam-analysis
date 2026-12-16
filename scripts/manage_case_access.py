@@ -14,11 +14,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     create = sub.add_parser("create-principal")
-    create.add_argument("role", choices=("OWNER", "OPS_ADMIN"))
+    create.add_argument("role", choices=("OWNER", "OPS_ADMIN", "CASE_REVIEWER"))
     create.add_argument("--hours", type=int, choices=range(1, 25), default=8, metavar="1..24")
     bind = sub.add_parser("bind-case")
     bind.add_argument("request_id")
     bind.add_argument("principal_id", type=UUID)
+    review = sub.add_parser("assign-reviewer")
+    review.add_argument("request_id")
+    review.add_argument("principal_id", type=UUID)
     revoke = sub.add_parser("revoke-principal")
     revoke.add_argument("principal_id", type=UUID)
     args = parser.parse_args()
@@ -46,6 +49,15 @@ def main():
                       AND r.expires_at > clock_timestamp() AND p.principal_id = :id
                       AND p.role = 'OWNER' AND NOT p.revoked AND p.expires_at > clock_timestamp()
                     ON CONFLICT (request_id) DO NOTHING
+                """), dict(request=args.request_id, id=args.principal_id))
+            elif args.command == "assign-reviewer":
+                outcome = c.execute(text("""
+                    INSERT INTO case_reviewers(request_id,principal_id)
+                    SELECT r.request_id,p.principal_id FROM analysis_requests r CROSS JOIN case_principals p
+                    WHERE r.request_id=:request AND r.expires_at>clock_timestamp()
+                      AND p.principal_id=:id AND p.role='CASE_REVIEWER'
+                      AND NOT p.revoked AND p.expires_at>clock_timestamp()
+                    ON CONFLICT DO NOTHING
                 """), dict(request=args.request_id, id=args.principal_id))
             else:
                 outcome = c.execute(text("UPDATE case_principals SET revoked=TRUE WHERE principal_id=:id"),
