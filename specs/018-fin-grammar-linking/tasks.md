@@ -1,7 +1,7 @@
 # Nghiệm thu
 
-- [ ] Dev khóa, tái hiện trước sửa.
-- [ ] Hủy bị động có scope/authority guard.
-- [ ] Ngữ pháp, target và liên kết có evidence.
-- [ ] Confirmation mới và các bộ cũ.
-- [ ] Fail-closed, báo cáo/backlog, commit nhỏ.
+- [X] Dev khóa, tái hiện trước sửa.
+- [X] Hủy bị động có scope/authority guard.
+- [X] Ngữ pháp, target và liên kết có evidence.
+- [X] Confirmation mới và các bộ cũ.
+- [X] Fail-closed, báo cáo/backlog, commit nhỏ.
