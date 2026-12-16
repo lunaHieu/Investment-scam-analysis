@@ -45,7 +45,7 @@ _NOTICE = re.compile(r"(?:[✅🔔📢⚠]\ufe0f?\s+)+")
 _FRAME = re.compile(
     r"(?:(?:toan bo )?(?:noi dung|cau|loi moi|yeu cau|chi dan) (?:tren|vua neu|vua roi)|day) "
     r"(?:(?:chi )?la (?:vi du(?: minh hoa)?|kich ban tap huan(?: noi bo)?|noi dung dien tap)"
-    r"|chi (?:dung (?:de|trong)|phuc vu) (?:minh hoa|dien tap(?: an toan)?))"
+    r"|chi (?:dung (?:de|trong)|phuc vu) (?:minh hoa|tap huan(?: noi bo)?|dien tap(?: an toan)?))"
 )
 _UNCLEAR = re.compile(
     r"(?:(?:chua ro|co phai) )?(?:(?:cau|loi moi|yeu cau|de nghi|noi dung) (?:tren|vua neu|vua roi)|day) "
