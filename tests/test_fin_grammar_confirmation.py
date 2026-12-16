@@ -30,7 +30,7 @@ def test_new_confirmation_is_locked_and_separate():
     assert not {r["text"] for r in dev} & {r["text"] for r in CASES}
 
 
-def test_first_confirmation_replays_without_changing_findings():
+def test_archived_v2_confirmation_is_not_relabeled_with_current_source():
     stored = json.loads((replay.ROOT / "reports/FIN_GRAMMAR_V2_RESULTS.json").read_text("utf8"))
     report = stored  # Preserve the frozen v2 finding; changed source is only a candidate replay.
     manifest = json.loads((FIX / "manifest.json").read_text("utf8"))
@@ -40,7 +40,7 @@ def test_first_confirmation_replays_without_changing_findings():
     assert report["residual_ids"] == [r["case_id"] for r in report["cases"] if not r["matched"]]
 
 
-def test_quality_gate_does_not_hide_new_misses(tmp_path, monkeypatch):
+def test_quality_gate_rejects_a_failed_archived_report(tmp_path, monkeypatch):
     path = tmp_path / "confirmation.json"
     archived = json.loads((replay.ROOT / "reports/FIN_GRAMMAR_V2_RESULTS.json").read_text("utf8"))
     monkeypatch.setattr(replay, "run", lambda *args, **kwargs: archived)

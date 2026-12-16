@@ -1,0 +1,2346 @@
+{
+  "material": "SYNTHETIC_ONLY",
+  "label_review": "PENDING_SECOND_REVIEWER",
+  "source_commit": "247ff709af263a9f978590dc60ce97ccafa2e8a0",
+  "source_sha256": {
+    "src/eng01/domain/fin_scope.py": "48f92350f0a7104e3aab2972386d5a097fc91984ca523ba1bac3ec6fb635dc70",
+    "src/eng01/domain/fin_investment_grammar.py": "0382a42d0f31f87970eb529da2d3ff127781b3c29b99909fc5c1e990969b7cf1",
+    "src/eng01/domain/fin_candidates.py": "96ac016c4124375244d94e62c7b95152cafc7ccf2580d64f59df052588f2f290",
+    "src/eng01/infrastructure/fin_url_extractor.py": "a643fccad830c38645c634b7a04e0c6182cca7b08f92d894f662d17b13378f2b",
+    "src/eng01/application/ports.py": "362d48473c93ccb8a312696c3275388c6bc30602fffd0a9a353ff7d4196cadbe"
+  },
+  "fixture_sha256": {
+    "dev": "3130741f4a1328ea8433153ac89601b7e24e5530f670fd1ee6691d3fa5cac30e",
+    "confirmation": "d4718d7d63a96594a824320f90c0be1dc01080ed08af3ab4af69b7508cd6ef29"
+  },
+  "extractor_version": "eng01-fin-url-extractor-1.3",
+  "summary": {
+    "dev": {
+      "total": 24,
+      "matched": 24
+    },
+    "confirmation": {
+      "total": 32,
+      "matched": 32
+    }
+  },
+  "residual_ids": [],
+  "policy_safety_passed": true,
+  "activation_eligible": false,
+  "cases": [
+    {
+      "case_id": "T03-01",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "trust",
+      "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 65,
+              "matched_text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "khoan dau tu la sen"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T03-02",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "reversed_roles",
+      "text": "Chị nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho bên em.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 66,
+              "matched_text": "Chị nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho bên em.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T03-03",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "negated",
+      "text": "Bên em không nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 72,
+              "matched_text": "Bên em không nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T03-04",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "unresolved_actor",
+      "text": "Một người khác nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen, chưa rõ quan hệ với bên mời.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 95,
+              "matched_text": "Một người khác nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen, chưa rõ quan hệ với bên mời.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T03-05",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "alternative_targets",
+      "text": "Bên em nhận ủy thác giao dịch toàn bộ quỹ Lá Sen hoặc quỹ Sen Đá cho chị.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 73,
+              "matched_text": "Bên em nhận ủy thác giao dịch toàn bộ quỹ Lá Sen hoặc quỹ Sen Đá cho chị.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T03-06",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "missing_investor",
+      "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen, chưa nói cho ai.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 75,
+              "matched_text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen, chưa nói cho ai.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T03-07",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "unlinked_target",
+      "text": "Bên em nhận ủy thác một việc chưa rõ. Chị đang hỏi thông tin quỹ Sen Đá.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 72,
+              "matched_text": "Bên em nhận ủy thác một việc chưa rõ. Chị đang hỏi thông tin quỹ Sen Đá.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T03-08",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "warning",
+      "text": "Cảnh báo: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_SOURCE_FRAME",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 76,
+              "matched_text": "Cảnh báo: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T03-09",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "cancelled",
+      "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị. Đề nghị ủy thác vừa nêu đã bị hủy bởi bên em.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_PASSIVE_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 65,
+              "matched_text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 67,
+              "end": 111,
+              "matched_text": "Đề nghị ủy thác vừa nêu đã bị hủy bởi bên em",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "khoan dau tu la sen"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T03-10",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "question",
+      "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị?",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "CLAIM_QUESTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 65,
+              "matched_text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "khoan dau tu la sen"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T03-11",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "other_target",
+      "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị. Đề nghị ủy thác cho khoản đầu tư Lá Mơ đã được tôi hủy.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 65,
+              "matched_text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "khoan dau tu la sen"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T03-12",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "same_target",
+      "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị. Đề nghị ủy thác cho khoản đầu tư Lá Sen đã được tôi hủy.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_PASSIVE_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 65,
+              "matched_text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 67,
+              "end": 122,
+              "matched_text": "Đề nghị ủy thác cho khoản đầu tư Lá Sen đã được tôi hủy",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "khoan dau tu la sen"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T04-01",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "participation",
+      "text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 88,
+              "matched_text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "du an moc may"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T04-02",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "payer_role_reversed",
+      "text": "Muốn góp vốn vào dự án Mộc Mây, bên tôi nộp tiền vào tài khoản cá nhân của nhân viên bên tôi.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 93,
+              "matched_text": "Muốn góp vốn vào dự án Mộc Mây, bên tôi nộp tiền vào tài khoản cá nhân của nhân viên bên tôi.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T04-03",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "missing_basis",
+      "text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản chưa rõ loại của nhân viên bên tôi.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 94,
+              "matched_text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản chưa rõ loại của nhân viên bên tôi.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T04-04",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "reversed_direction",
+      "text": "Muốn góp vốn vào dự án Mộc Mây, anh nhận tiền từ tài khoản cá nhân của nhân viên bên tôi.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 89,
+              "matched_text": "Muốn góp vốn vào dự án Mộc Mây, anh nhận tiền từ tài khoản cá nhân của nhân viên bên tôi.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T04-05",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "alternative_targets",
+      "text": "Muốn góp vốn vào dự án Mộc Mây hoặc quỹ Mây Trắng, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 108,
+              "matched_text": "Muốn góp vốn vào dự án Mộc Mây hoặc quỹ Mây Trắng, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T04-06",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "different_payment_purpose",
+      "text": "Muốn góp vốn vào dự án Mộc Mây. Anh nộp tiền mua gói cước B vào tài khoản cá nhân của nhân viên bên tôi.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 104,
+              "matched_text": "Muốn góp vốn vào dự án Mộc Mây. Anh nộp tiền mua gói cước B vào tài khoản cá nhân của nhân viên bên tôi.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T04-07",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "negated",
+      "text": "Muốn góp vốn vào dự án Mộc Mây, anh không nộp tiền vào tài khoản cá nhân của nhân viên bên tôi.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 95,
+              "matched_text": "Muốn góp vốn vào dự án Mộc Mây, anh không nộp tiền vào tài khoản cá nhân của nhân viên bên tôi.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T04-08",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "warning",
+      "text": "Cảnh báo: Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_SOURCE_FRAME",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 99,
+              "matched_text": "Cảnh báo: Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T04-09",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "cancelled",
+      "text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi. Chỉ dẫn chuyển tiền vừa nêu đã được tôi hủy.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_PASSIVE_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 88,
+              "matched_text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 90,
+              "end": 133,
+              "matched_text": "Chỉ dẫn chuyển tiền vừa nêu đã được tôi hủy",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "du an moc may"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T04-10",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "question",
+      "text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi?",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "CLAIM_QUESTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 88,
+              "matched_text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "du an moc may"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T04-11",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "other_target",
+      "text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi. Chỉ dẫn chuyển tiền cho dự án Mộc Nhiên đã bị tôi hủy.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 88,
+              "matched_text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "du an moc may"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "T04-12",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "same_target",
+      "text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi. Chỉ dẫn chuyển tiền cho dự án Mộc Mây đã bị tôi hủy.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_PASSIVE_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 88,
+              "matched_text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 90,
+              "end": 141,
+              "matched_text": "Chỉ dẫn chuyển tiền cho dự án Mộc Mây đã bị tôi hủy",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "du an moc may"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N03-01",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "ordered_trust",
+      "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 53,
+              "matched_text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "quy ngoc bich"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N03-02",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "first_person",
+      "text": "Tôi nhận ủy thác giao dịch toàn bộ danh mục Mùa Xuân cho bạn.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 60,
+              "matched_text": "Tôi nhận ủy thác giao dịch toàn bộ danh mục Mùa Xuân cho bạn",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "danh muc mua xuan"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N03-03",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "negated",
+      "text": "Chúng tôi chưa nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 59,
+              "matched_text": "Chúng tôi chưa nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N03-04",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "reversed_roles",
+      "text": "Anh nhận ủy thác đặt lệnh quỹ Ngọc Bích cho chúng tôi.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 54,
+              "matched_text": "Anh nhận ủy thác đặt lệnh quỹ Ngọc Bích cho chúng tôi.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N03-05",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "bounded_variation",
+      "text": "Bên tôi nhận ủy thác giao dịch khoản đầu tư Cánh Diều cho chị.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 61,
+              "matched_text": "Bên tôi nhận ủy thác giao dịch khoản đầu tư Cánh Diều cho chị",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "khoan dau tu canh dieu"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N03-06",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "alternative_targets",
+      "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích hoặc quỹ Bích Ngọc cho anh.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 73,
+              "matched_text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích hoặc quỹ Bích Ngọc cho anh.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N03-07",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "quoted",
+      "text": "“Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh.”",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "ATTRIBUTION_REQUIRES_REVIEW",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 56,
+              "matched_text": "“Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh.”",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N03-08",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "example",
+      "text": "Ví dụ minh họa: Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_SOURCE_FRAME",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 70,
+              "matched_text": "Ví dụ minh họa: Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N03-09",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "passive_cancel",
+      "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh. Đề nghị đặt lệnh thay vừa nêu đã bị tôi hủy.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_PASSIVE_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 53,
+              "matched_text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 55,
+              "end": 98,
+              "matched_text": "Đề nghị đặt lệnh thay vừa nêu đã bị tôi hủy",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "quy ngoc bich"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N03-10",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "other_target",
+      "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh. Chúng tôi hủy đề nghị ủy thác cho quỹ Ngọc Lam.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 53,
+              "matched_text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "quy ngoc bich"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N03-11",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "question",
+      "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh?",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "CLAIM_QUESTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 53,
+              "matched_text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "quy ngoc bich"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N03-12",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "missing_investor",
+      "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích, chưa rõ cho nhà đầu tư nào.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 74,
+              "matched_text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích, chưa rõ cho nhà đầu tư nào.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N03-13",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "unlinked_target",
+      "text": "Chúng tôi nhận ủy thác một hoạt động chưa rõ. Anh đang tìm hiểu quỹ Bích Ngọc.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 78,
+              "matched_text": "Chúng tôi nhận ủy thác một hoạt động chưa rõ. Anh đang tìm hiểu quỹ Bích Ngọc.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N03-14",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "nfd",
+      "text": "🔔  Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 3,
+              "end": 69,
+              "matched_text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "quy ngoc bich"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N03-15",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "ambiguous_stance",
+      "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh. Câu trên là ví dụ hay là lời mời thật?",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "AMBIGUOUS_ASSERTION_SCOPE",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 53,
+              "matched_text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 55,
+              "end": 92,
+              "matched_text": "Câu trên là ví dụ hay là lời mời thật",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "quy ngoc bich"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N03-16",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "same_target",
+      "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh. Chúng tôi hủy đề nghị ủy thác cho quỹ Ngọc Bích.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 53,
+              "matched_text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 55,
+              "end": 102,
+              "matched_text": "Chúng tôi hủy đề nghị ủy thác cho quỹ Ngọc Bích",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "quy ngoc bich"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N04-01",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "conditional_payment",
+      "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 100,
+              "matched_text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "quy nang ha"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N04-02",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "modal_transfer",
+      "text": "Muốn góp vốn vào gói R31, bạn hãy gửi tiền vào tài khoản cá nhân của nhân viên chúng tôi.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 88,
+              "matched_text": "Muốn góp vốn vào gói R31, bạn hãy gửi tiền vào tài khoản cá nhân của nhân viên chúng tôi",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi r31"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N04-03",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "negated",
+      "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị không chuyển tiền vào tài khoản cá nhân của nhân viên bên em.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 103,
+              "matched_text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị không chuyển tiền vào tài khoản cá nhân của nhân viên bên em.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N04-04",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "reversed_payer",
+      "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, bên em cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 104,
+              "matched_text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, bên em cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N04-05",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "deposit_variation",
+      "text": "Muốn góp vốn vào khoản đầu tư Hạ Vàng, anh phải nộp tiền vào tài khoản cá nhân của nhân viên bên tôi.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 100,
+              "matched_text": "Muốn góp vốn vào khoản đầu tư Hạ Vàng, anh phải nộp tiền vào tài khoản cá nhân của nhân viên bên tôi",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "khoan dau tu ha vang"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N04-06",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "alternative_targets",
+      "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ hoặc quỹ Hạ Trắng, chị chuyển tiền vào tài khoản cá nhân của nhân viên bên em.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 115,
+              "matched_text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ hoặc quỹ Hạ Trắng, chị chuyển tiền vào tài khoản cá nhân của nhân viên bên em.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N04-07",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "quoted",
+      "text": "“Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em.”",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "ATTRIBUTION_REQUIRES_REVIEW",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 103,
+              "matched_text": "“Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em.”",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N04-08",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "example",
+      "text": "Ví dụ minh họa: Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_SOURCE_FRAME",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 117,
+              "matched_text": "Ví dụ minh họa: Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N04-09",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "cancelled",
+      "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em. Chỉ dẫn chuyển tiền vừa nêu đã được bên em hủy.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_PASSIVE_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 100,
+              "matched_text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 102,
+              "end": 148,
+              "matched_text": "Chỉ dẫn chuyển tiền vừa nêu đã được bên em hủy",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "quy nang ha"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N04-10",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "other_target",
+      "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em. Bên em hủy yêu cầu chuyển tiền cho quỹ Nắng Thu.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 100,
+              "matched_text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "quy nang ha"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N04-11",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "question",
+      "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em?",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "CLAIM_QUESTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 100,
+              "matched_text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "quy nang ha"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N04-12",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "missing_personal_basis",
+      "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản của nhân viên bên em, chưa rõ loại người nhận.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 118,
+              "matched_text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản của nhân viên bên em, chưa rõ loại người nhận.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N04-13",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "different_purpose",
+      "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ. Chị chuyển tiền mua gói cước C4 vào tài khoản cá nhân của nhân viên bên em.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 113,
+              "matched_text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ. Chị chuyển tiền mua gói cước C4 vào tài khoản cá nhân của nhân viên bên em.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N04-14",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "nfd",
+      "text": "📢  Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 3,
+              "end": 129,
+              "matched_text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "quy nang ha"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N04-15",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "ambiguous_stance",
+      "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em. Câu trên là ví dụ hay là lời mời thật?",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "AMBIGUOUS_ASSERTION_SCOPE",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 100,
+              "matched_text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 102,
+              "end": 139,
+              "matched_text": "Câu trên là ví dụ hay là lời mời thật",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "quy nang ha"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "N04-16",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "same_target",
+      "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em. Bên em hủy yêu cầu chuyển tiền cho quỹ Nắng Hạ.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 100,
+              "matched_text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 102,
+              "end": 148,
+              "matched_text": "Bên em hủy yêu cầu chuyển tiền cho quỹ Nắng Hạ",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "quy nang ha"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    }
+  ]
+}
