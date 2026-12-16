@@ -12,6 +12,7 @@ import pytest
 from alembic.config import Config
 from alembic import command
 from sqlalchemy import text
+from sqlalchemy.engine import make_url
 from sqlalchemy.exc import DBAPIError
 
 from eng01.application.ports import IdempotencyConflict, VerificationConflict
@@ -28,17 +29,30 @@ pytestmark=[pytest.mark.integration,pytest.mark.skipif(os.getenv('ENG01_TEST_DAT
 def database_bundle():
     name='eng01_test_'+uuid4().hex
     assert re.fullmatch(r'eng01_test_[a-f0-9]{32}',name)
-    admin_settings=settings_for('admin')
-    assert (admin_settings.db_host,admin_settings.db_port,admin_settings.db_name)==('127.0.0.1',55432,'eng01_dev')
+    def test_settings(purpose):
+        isolated_url = os.getenv("ENG01_VERIFY_TEST_ADMIN_URL")
+        if not isolated_url:
+            return settings_for(purpose)
+        url = make_url(isolated_url)
+        assert url.host == "127.0.0.1" and url.port and url.database.startswith("eng01_verify_test_")
+        from eng01.infrastructure.config import Settings
+        roles = {"admin": url.username, "migration": "eng01_migrator", "runtime": "eng01_app",
+                 "maintenance": "eng01_maintenance", "review": "eng01_reviewer"}
+        return Settings(_env_file=None, db_host=url.host, db_port=url.port, db_name=url.database,
+                        db_user=roles[purpose], db_password=url.password or "isolated-loopback-test")
+
+    admin_settings=test_settings('admin')
+    if not os.getenv("ENG01_VERIFY_TEST_ADMIN_URL"):
+        assert (admin_settings.db_host,admin_settings.db_port,admin_settings.db_name)==('127.0.0.1',55432,'eng01_dev')
     admin=make_engine(admin_settings);engines={}
     created=False
     try:
         with admin.connect().execution_options(isolation_level='AUTOCOMMIT') as c:
             c.exec_driver_sql(f'CREATE DATABASE {name} OWNER eng01_migrator');created=True
-        setup=make_engine(settings_for('admin').model_copy(update={'db_name':name}))
+        setup=make_engine(test_settings('admin').model_copy(update={'db_name':name}))
         with setup.begin() as c:c.exec_driver_sql('CREATE EXTENSION vector')
         setup.dispose()
-        engines={role:make_engine(settings_for(role).model_copy(update={'db_name':name})) for role in ['migration','runtime','maintenance','review']}
+        engines={role:make_engine(test_settings(role).model_copy(update={'db_name':name})) for role in ['migration','runtime','maintenance','review']}
         cfg=Config(str(Path(__file__).parents[1]/'alembic.ini'))
         with engines['migration'].begin() as c:
             cfg.attributes['connection']=c;command.upgrade(cfg,'head')

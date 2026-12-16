@@ -5,6 +5,7 @@ from uuid import uuid4
 
 import pytest
 from sqlalchemy import text
+from sqlalchemy.engine import make_url
 from sqlalchemy.exc import DBAPIError
 
 from eng01.infrastructure.postgres import make_engine, check_database
@@ -17,8 +18,15 @@ pytestmark = [pytest.mark.integration,
 
 @pytest.fixture
 def connection():
-    settings=settings_for('migration')
-    assert settings.db_name=='eng01_dev', 'Integration fixtures are restricted to eng01_dev'
+    isolated_url = os.getenv("ENG01_VERIFY_TEST_ADMIN_URL")
+    if isolated_url:
+        url = make_url(isolated_url)
+        assert url.host == "127.0.0.1" and url.port and url.database.startswith("eng01_verify_test_")
+        settings = Settings(_env_file=None, db_host=url.host, db_port=url.port, db_name=url.database,
+                            db_user="eng01_migrator", db_password=url.password or "isolated-loopback-test")
+    else:
+        settings = settings_for("migration")
+        assert settings.db_name == "eng01_dev", "Integration fixtures are restricted to eng01_dev"
     assert check_database(settings)['ready']
     engine=make_engine(settings)
     with engine.connect() as conn:

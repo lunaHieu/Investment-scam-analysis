@@ -1,5 +1,30 @@
-"""Reserved boundary for deterministic context verification; not implemented.
+"""Agent policies and deterministic composition of retrieved evidence."""
+from datetime import date
 
-Owns conversation state and P2 policy execution, never P1 scoring or provider calls.
-I/O adapters must be passed through application-owned ports.
-"""
+from eng01.contracts import KnowledgeAnswer, KnowledgeCitation, KnowledgeClause
+
+
+def compose_knowledge_answer(
+    release: str, as_of: date, citations: tuple[KnowledgeCitation, ...], clauses: tuple[KnowledgeClause, ...],
+) -> KnowledgeAnswer:
+    paragraphs = [
+        f"[{source.chunk_id}] {source.instrument} ({source.instrument_number}), "
+        f"{source.article}. {source.summary}"
+        for source in citations
+    ]
+    gaps = [str(index) for index, clause in enumerate(clauses, start=1)
+            if clause.status != "CANDIDATE_RETURNED"]
+    if not citations:
+        status = "NO_EVIDENCE"
+        paragraphs.append("Kho tri thức chưa có đoạn căn cứ phù hợp cho câu hỏi này.")
+    elif gaps:
+        status = "PARTIAL_EVIDENCE"
+        paragraphs.append(f"Chưa đủ căn cứ cho vế hỏi số {', '.join(gaps)}.")
+    else:
+        status = "EVIDENCE_FOUND"
+    return KnowledgeAnswer(release=release, as_of=as_of, status=status, answer="\n\n".join(paragraphs),
+                           citations=citations, clauses=clauses)
+
+
+from .questions import Observation, Plan, Question, Scope, Snapshot, select_questions
+from .context import Answer, reduce_session

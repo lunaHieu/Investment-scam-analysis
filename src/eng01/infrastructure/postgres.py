@@ -2,7 +2,9 @@
 
 from sqlalchemy import create_engine, text
 
-from eng01.infrastructure.config import Settings
+from eng01.infrastructure.config import PROJECT_ROOT, Settings
+from .knowledge_preview import FusionKnowledgeRetriever
+from .verification_pilot import PilotVerificationStore
 
 APPLICATION_TABLES = frozenset({
     "analysis_requests", "extracted_features", "model_predictions", "p1_assessments",
@@ -10,12 +12,34 @@ APPLICATION_TABLES = frozenset({
     "knowledge_base", "question_bank", "kb_candidates", "audit_and_integration_logs",
     "analysis_sources", "knowledge_releases", "knowledge_active_release", "knowledge_release_events",
 })
-SCHEMA_REVISION = "0007_security_boundaries"
+
+SCHEMA_REVISION = "0009_case_ownership"
+PILOT_TABLES = frozenset({"agent_verification_cases", "agent_verification_sessions",
+                          "agent_verification_events", "agent_context_snapshots"})
+OWNERSHIP_TABLES = frozenset({"case_principals", "case_owners", "case_verify_tokens", "case_access_audit"})
+
+
+def make_verification_store(settings: Settings):
+    # Resolve credentials lazily so an unavailable database does not prevent startup.
+    return PilotVerificationStore(lambda: make_engine(settings))
 
 
 def make_engine(settings: Settings):
     return create_engine(settings.database_url(), pool_pre_ping=True, hide_parameters=True,
                          connect_args={"connect_timeout": settings.db_connect_timeout})
+
+
+def make_knowledge_retriever(settings: Settings):
+    def query(statement, documents, queries):
+        engine = make_engine(settings)
+        try:
+            with engine.begin() as connection:
+                connection.exec_driver_sql("SET LOCAL statement_timeout = '5s'")
+                return connection.execute(text(statement), {"documents": documents, "queries": queries}).scalar_one()
+        finally:
+            engine.dispose()
+
+    return FusionKnowledgeRetriever(PROJECT_ROOT / "data/reference/kn_uts_vlc_v1", query)
 
 
 def check_database(settings: Settings) -> dict:
@@ -26,11 +50,11 @@ def check_database(settings: Settings) -> dict:
             version_num = int(connection.execute(text("SHOW server_version_num")).scalar_one())
             vector = connection.execute(text("SELECT extversion FROM pg_extension WHERE extname='vector'")).scalar_one_or_none()
             tables = set(connection.execute(text(
-                "SELECT table_name FROM information_schema.tables WHERE table_schema='public'"
+                "SELECT c.relname FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relkind IN ('r','p')"
             )).scalars())
             revision = connection.execute(text("SELECT version_num FROM alembic_version")).scalar_one_or_none() if "alembic_version" in tables else None
             role = dict(connection.execute(text("SELECT current_user AS name,rolsuper,rolcreatedb,rolcreaterole,rolbypassrls FROM pg_roles WHERE rolname=current_user")).mappings().one())
-        missing = sorted(APPLICATION_TABLES - tables)
+        missing = sorted((APPLICATION_TABLES | PILOT_TABLES | OWNERSHIP_TABLES) - tables)
         safe_role = not any(role[k] for k in ("rolsuper", "rolcreatedb", "rolcreaterole", "rolbypassrls"))
         ready = version_num >= 150000 and bool(vector) and not missing and revision == SCHEMA_REVISION and safe_role
         return {"ready": ready, "server_version_num": version_num, "pgvector_version": vector,
