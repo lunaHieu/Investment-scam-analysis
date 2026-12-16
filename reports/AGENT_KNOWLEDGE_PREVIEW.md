@@ -31,7 +31,7 @@ L02, K04, K09, J02/J08/J09, F03 và VLC-21/26/27 tiếp tục đủ căn cứ. H
 
 - `src/eng01/infrastructure/knowledge_retrieval.py` và `scripts/evaluate_kn_r0.py` → truy xuất SQL dùng chung và tách vế M04.
 - `src/eng01/contracts/`, `agent/`, `application/` → hợp đồng truy vấn, cổng đọc và dựng câu trả lời dựa trên nguồn.
-- `src/eng01/infrastructure/knowledge_preview.py`, `postgres.py`, `config.py`, `bootstrap.py` và `interfaces/http/app.py` → adapter đọc release ghim, cờ tắt mặc định và endpoint thử nghiệm.
+- `src/eng01/infrastructure/knowledge_preview.py`, `postgres.py`, `config.py`, `bootstrap.py` và `interfaces/http/app.py` → adapter đọc release ghim, cờ bật mặc định có thể tắt và endpoint thử nghiệm.
 - `scripts/evaluate_agent_knowledge.py` và `reports/AGENT_KNOWLEDGE_PREVIEW*` → đánh giá HTTP và hồ sơ kết quả.
 
 ## Xác nhận sau khi bật mặc định

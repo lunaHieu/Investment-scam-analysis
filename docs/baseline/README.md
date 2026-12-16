@@ -10,6 +10,7 @@ Bộ bổ sung đã được chủ đề tài xác nhận áp dụng ngày 13/12
 | [03 Nghiệm thu và minh chứng](03_NGHIEM_THU_VA_MINH_CHUNG.md) | Điều kiện kiểm tra và báo cáo |
 | [04 Phạm vi hồ sơ tình huống](04_PHAM_VI_HO_SO_TINH_HUONG.md) | ADD-04 v1.0, phương án B đã được chủ đề tài chấp thuận; case/hội thoại/sự kiện/snapshot, mock và evaluation |
 | [05 Nâng cấp rulebase](05_NANG_CAP_RULEBASE.md) | ADD-05 v1.0, thiết kế 0.2 theo yêu cầu nâng cấp ngày 14/12; D17–D21, chưa activation runtime |
+| [06 Chỉ số ngữ cảnh](06_AGENT_CONTEXT_PILOT.md) | ADD-06, phương án B ngoại tuyến cho 010 V1–V3 |
 | [Acceptance tracker](ACCEPTANCE_TRACKER.md) | Bản xem 58 ca; nguồn theo dõi là CSV cùng tên |
 | [Claim register](CLAIM_REGISTER.md) | Tuyên bố và tình trạng minh chứng |
 | [Examples](examples/) | Fixture JSON giả lập cho adapter |

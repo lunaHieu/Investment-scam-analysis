@@ -12,6 +12,10 @@ Ngày 13/12/2026. Baseline kỹ thuật: ADD-01/02/03 v1.0.
 | EngineResponse 4.0 của ZIP và OperationsSnapshot 4.1 | Phân biệt kết quả phân tích và dữ liệu quan sát. Chỉ sinh contract runtime từ [schema Python](../src/eng01/contracts/schemas.py). API Admin ở tài liệu 17 là đề xuất. Khi đổi wire cần đối chiếu consumer, quyền theo đối tượng và test adapter. |
 | Sửa input, đáp án, feedback hoặc KB | Sửa input làm phiếu cũ hết hiệu lực cho nội dung mới. Phân tích mới có lineage. Đáp án chỉ tính lại P2 từ fact hiện hành. Feedback và KB giữ P1 cũ. ABSTAINED giữ P2 null. |
 
+## Agent · đối chiếu ngày 16/12/2026
+
+[009](../reports/AGENT_KNOWLEDGE_PREVIEW.md) bật fusion mặc định ở API tra cứu riêng trong checkout cục bộ. Mô tả chưa có KN tại Feature 003 bên dưới phản ánh luồng analyze. [010](../specs/010-agent-verification/spec.md) đã duyệt B cho V1–V3 theo [ADD-06](baseline/06_AGENT_CONTEXT_PILOT.md). ADD-01 §5 vẫn có hiệu lực ngoài thử nghiệm. P2 runtime vẫn null. [Kế hoạch tương thích](../specs/010-agent-verification/plan.md) giữ nguyên dữ liệu và hợp đồng cũ.
+
 ## Các quyết định khởi tạo
 
 1. Python 3.12 và codebase riêng trong thư mục eng01. Không sửa hoặc đặt logic vào các prototype HTML cũ.

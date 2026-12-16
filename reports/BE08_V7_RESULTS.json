@@ -1,0 +1,597 @@
+{
+  "postgresql": "17.5",
+  "pgvector": "0.8.0",
+  "kn_cases": [
+    {
+      "query_id": "KN-R0-M01",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "sec-134",
+        "invest-51"
+      ],
+      "actual": [
+        "invest-51",
+        "sec-134"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M02",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "electronic-10",
+        "procedure-87"
+      ],
+      "actual": [
+        "electronic-10",
+        "procedure-87"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M03",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "digital-46",
+        "civil-131"
+      ],
+      "actual": [
+        "digital-46",
+        "civil-131"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M04",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "digital-46",
+        "procedure-145"
+      ],
+      "actual": [
+        "digital-46",
+        "procedure-145"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M05",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "procedure-87",
+        "sec-134"
+      ],
+      "actual": [
+        "procedure-87",
+        "sec-134"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M06",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "consumer-3",
+        "procedure-144"
+      ],
+      "actual": [
+        "consumer-3",
+        "procedure-144"
+      ],
+      "actual_status": "PARTIAL_EVIDENCE"
+    },
+    {
+      "query_id": "KN-R0-M07",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "sec-70",
+        "pilot-7"
+      ],
+      "actual": [
+        "pilot-7",
+        "sec-70"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M08",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "consumer-10",
+        "digital-47"
+      ],
+      "actual": [
+        "consumer-10",
+        "digital-47"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M09",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "sec-70",
+        "consumer-37"
+      ],
+      "actual": [
+        "sec-70",
+        "consumer-37"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M10",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "electronic-9",
+        "sec-70"
+      ],
+      "actual": [
+        "electronic-9",
+        "sec-70"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M11",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "invest-7",
+        "digital-46"
+      ],
+      "actual": [
+        "invest-7",
+        "digital-46"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M12",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "digital-47",
+        "electronic-8"
+      ],
+      "actual": [
+        "electronic-8",
+        "digital-47"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M13",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "electronic-11",
+        "procedure-145"
+      ],
+      "actual": [
+        "electronic-11",
+        "procedure-145"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M14",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "civil-131",
+        "sec-12"
+      ],
+      "actual": [
+        "civil-131",
+        "sec-12"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M15",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "criminal-174",
+        "procedure-87"
+      ],
+      "actual": [
+        "criminal-174",
+        "procedure-87"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M16",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "electronic-10",
+        "invest-51"
+      ],
+      "actual": [
+        "electronic-10",
+        "invest-51"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M17",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "digital-46",
+        "consumer-37",
+        "procedure-145"
+      ],
+      "actual": [
+        "digital-46",
+        "consumer-37",
+        "procedure-145"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M18",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "sec-134",
+        "digital-46",
+        "electronic-8"
+      ],
+      "actual": [
+        "sec-134",
+        "digital-46",
+        "electronic-8"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M19",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "civil-127",
+        "civil-131"
+      ],
+      "actual": [
+        "civil-127",
+        "civil-131"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M20",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "sec-70",
+        "sec-72"
+      ],
+      "actual": [
+        "sec-70",
+        "sec-72"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M21",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "procedure-87",
+        "procedure-99"
+      ],
+      "actual": [
+        "procedure-87",
+        "procedure-99"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M22",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "electronic-9",
+        "electronic-10"
+      ],
+      "actual": [
+        "electronic-9",
+        "electronic-10"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M23",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "procedure-99"
+      ],
+      "actual": [
+        "procedure-99"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M24",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [
+        "consumer-37"
+      ],
+      "actual": [
+        "consumer-37"
+      ],
+      "actual_status": "EVIDENCE_FOUND"
+    },
+    {
+      "query_id": "KN-R0-M25",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [],
+      "actual": [],
+      "actual_status": "NO_EVIDENCE"
+    },
+    {
+      "query_id": "KN-R0-M26",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [],
+      "actual": [],
+      "actual_status": "NO_EVIDENCE"
+    },
+    {
+      "query_id": "KN-R0-M27",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [],
+      "actual": [],
+      "actual_status": "NO_EVIDENCE"
+    },
+    {
+      "query_id": "KN-R0-M28",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [],
+      "actual": [],
+      "actual_status": "NO_EVIDENCE"
+    },
+    {
+      "query_id": "KN-R0-M29",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [],
+      "actual": [],
+      "actual_status": "NO_EVIDENCE"
+    },
+    {
+      "query_id": "KN-R0-M30",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [],
+      "actual": [],
+      "actual_status": "NO_EVIDENCE"
+    },
+    {
+      "query_id": "KN-R0-M31",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [],
+      "actual": [],
+      "actual_status": "NO_EVIDENCE"
+    },
+    {
+      "query_id": "KN-R0-M32",
+      "status_off": 200,
+      "status_on": 200,
+      "off_matches_psql": true,
+      "on_matches_psql": true,
+      "required": [],
+      "actual": [],
+      "actual_status": "NO_EVIDENCE"
+    }
+  ],
+  "risk_http": {
+    "false": {
+      "text": {
+        "status": 503,
+        "code": "MODEL_UNAVAILABLE"
+      },
+      "url": {
+        "status": 503,
+        "code": "MODEL_UNAVAILABLE"
+      },
+      "text_url": {
+        "status": 503,
+        "code": "MODEL_UNAVAILABLE"
+      },
+      "no_explanation": {
+        "status": 503,
+        "code": "MODEL_UNAVAILABLE"
+      },
+      "missing_input": {
+        "status": 422,
+        "code": "VALIDATION_ERROR"
+      },
+      "bad_url": {
+        "status": 422,
+        "code": "VALIDATION_ERROR"
+      },
+      "extra_field": {
+        "status": 422,
+        "code": "VALIDATION_ERROR"
+      },
+      "invalid_json": {
+        "status": 400,
+        "code": "INVALID_JSON"
+      }
+    },
+    "true": {
+      "text": {
+        "status": 503,
+        "code": "MODEL_UNAVAILABLE"
+      },
+      "url": {
+        "status": 503,
+        "code": "MODEL_UNAVAILABLE"
+      },
+      "text_url": {
+        "status": 503,
+        "code": "MODEL_UNAVAILABLE"
+      },
+      "no_explanation": {
+        "status": 503,
+        "code": "MODEL_UNAVAILABLE"
+      },
+      "missing_input": {
+        "status": 422,
+        "code": "VALIDATION_ERROR"
+      },
+      "bad_url": {
+        "status": 422,
+        "code": "VALIDATION_ERROR"
+      },
+      "extra_field": {
+        "status": 422,
+        "code": "VALIDATION_ERROR"
+      },
+      "invalid_json": {
+        "status": 400,
+        "code": "INVALID_JSON"
+      }
+    }
+  },
+  "risk_decisions": {
+    "false": {
+      "safe": {
+        "decision_status": "SAFE",
+        "decision_reason": "SCORE_LOW"
+      },
+      "warning": {
+        "decision_status": "WARNING",
+        "decision_reason": "SCORE_WARNING"
+      },
+      "high_risk": {
+        "decision_status": "HIGH_RISK",
+        "decision_reason": "SCORE_HIGH"
+      },
+      "ambiguous": {
+        "decision_status": "ABSTAINED",
+        "decision_reason": "MODEL_UNCERTAINTY"
+      },
+      "insufficient_context": {
+        "decision_status": "ABSTAINED",
+        "decision_reason": "INSUFFICIENT_CONTEXT"
+      },
+      "with_rule": {
+        "decision_status": "WARNING",
+        "decision_reason": "HIGH_RULE_REVIEW"
+      }
+    },
+    "true": {
+      "safe": {
+        "decision_status": "SAFE",
+        "decision_reason": "SCORE_LOW"
+      },
+      "warning": {
+        "decision_status": "WARNING",
+        "decision_reason": "SCORE_WARNING"
+      },
+      "high_risk": {
+        "decision_status": "HIGH_RISK",
+        "decision_reason": "SCORE_HIGH"
+      },
+      "ambiguous": {
+        "decision_status": "ABSTAINED",
+        "decision_reason": "MODEL_UNCERTAINTY"
+      },
+      "insufficient_context": {
+        "decision_status": "ABSTAINED",
+        "decision_reason": "INSUFFICIENT_CONTEXT"
+      },
+      "with_rule": {
+        "decision_status": "WARNING",
+        "decision_reason": "HIGH_RULE_REVIEW"
+      }
+    }
+  },
+  "existing_openapi_equal": true,
+  "risk_sql_count": 0,
+  "kn_sql_count": 64
+}
