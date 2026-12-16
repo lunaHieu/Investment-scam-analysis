@@ -24,3 +24,6 @@ from .case_access import (
 )
 
 from .feedback import FeedbackCreate, FeedbackReceipt, FeedbackResolve
+
+from .case_access import CaseHistoryPage
+from .feedback import FeedbackPage

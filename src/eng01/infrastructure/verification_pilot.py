@@ -93,6 +93,17 @@ class PilotVerificationStore:
         except SQLAlchemyError as exc:
             raise VerifyUnavailable() from exc
 
+    def history(self, credential, request_id, cursor, feedback_cursor):
+        try:
+            with self.engine.begin() as c:
+                c.exec_driver_sql("SET LOCAL statement_timeout = '5s'")
+                return c.execute(text("""
+                    SELECT public.eng01_case_history(:credential,:request_id,:cursor,:feedback_cursor)
+                """), dict(credential=credential, request_id=request_id, cursor=cursor,
+                           feedback_cursor=feedback_cursor)).scalar_one()
+        except SQLAlchemyError as exc:
+            raise VerifyUnavailable() from exc
+
     def metrics(self):
         """Compute metrics for retained sessions inside a single database snapshot."""
         with self.engine.connect() as connection:

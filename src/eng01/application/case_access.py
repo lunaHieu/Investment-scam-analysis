@@ -35,3 +35,11 @@ class CaseAccessService:
         if "error" in result:
             raise errors[result["error"]]()
         return result
+
+    def history(self, credential, request_id=None, cursor=None, feedback_cursor=None):
+        result = self.store.history(digest(credential), request_id, cursor, feedback_cursor)
+        if result.get("error") == "UNAUTHENTICATED":
+            raise CaseUnauthenticated()
+        if result.get("error") == "NOT_FOUND":
+            raise VerifyMissing()
+        return result

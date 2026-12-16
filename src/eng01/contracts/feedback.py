@@ -38,3 +38,8 @@ class FeedbackReceipt(Contract):
     conclusion: Conclusion | None
     reviewer_id: UUID | None
     resolved_at: datetime | None
+
+
+class FeedbackPage(Contract):
+    items: tuple[FeedbackReceipt, ...]
+    next_cursor: UUID | None
