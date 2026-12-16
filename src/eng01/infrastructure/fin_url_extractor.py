@@ -5,7 +5,7 @@ from eng01.application.ports import ExtractionResult
 from eng01.domain import assess_fin_scope, detect_fin_candidates, detect_fin_return, observe_urls
 from eng01.rulebase import load_rule_catalog
 
-VERSION = "eng01-fin-url-extractor-1.5"
+VERSION = "eng01-fin-url-extractor-1.6"
 
 
 @dataclass(frozen=True)

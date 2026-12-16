@@ -27,9 +27,17 @@ class FinScopeAssessment:
     targets: tuple[str, ...] = ()
 
 
+def _clean_accented(text):
+    cleaned = "".join(c for c in unicodedata.normalize("NFC", text.lower()) if unicodedata.category(c) != "Cf")
+    return " ".join(cleaned.split())
+
+
 def _fold(text):
-    return "".join(c for c in unicodedata.normalize("NFD", text.lower().replace("đ", "d"))
-                   if not unicodedata.combining(c))
+    cleaned = "".join(
+        c for c in unicodedata.normalize("NFD", text.lower().replace("đ", "d"))
+        if not unicodedata.combining(c) and unicodedata.category(c) != "Cf"
+    )
+    return " ".join(cleaned.split())
 
 
 _SENTENCE = re.compile(r".+?(?:(?:[.!?;]+)(?=\s|$)|$)")
@@ -44,7 +52,8 @@ _UNCLEAR = re.compile(
     r"(?:la vi du hay (?:la )?loi moi that|chi la vi du(?: khong)?)"
 )
 _PENDING = re.compile(
-    r"(?:de nghi|yeu cau|quyen) (?:tren|nay) chi co hieu luc neu .*(?:chua|doi) .+"
+    r"(?:de nghi|yeu cau|quyen) (?:tren|nay|vua neu|vua roi) "
+    r"(?:chi co hieu luc neu .*(?:chua|cho doi) .+|(?:van )?chua (?:co hieu luc|duoc duyet|duoc xac nhan))"
 )
 _RETRACT = {
     "FIN_R03": re.compile(
@@ -131,21 +140,43 @@ _NON_SPEAKER_EXACT = {"dinh chinh", "canh bao", "vi du", "gia su", "trich dan", 
 _NON_SPEAKER_PREFIXES = (
     "vi du", "minh hoa", "tap huan", "dien tap", "canh bao", "gia su", "trich dan", "dinh chinh", "luu y",
     "neu ", "khi ", "truong hop", "dieu kien", "thong tin", "ghi chu", "huong dan", "tom tat", "ket luan",
-    "pham vi", "muc ", "phan ", "buoc ",
+    "pham vi", "muc ", "phan ", "buoc ", "theo ", "trong ", "ho noi", "ho nhan", "toi ke lai", "kich ban",
 )
+_NON_PROVIDER_SPEAKERS = {"khach", "khach hang", "nha dau tu", "nguoi xem", "nguoi mua", "nguoi hoi", "nguoi nghe"}
 _ADDITIVE_LEAD = re.compile(r"(?:ngoai ra|hon nua|dong thoi|ben canh do),")
 _CONCESSIVE_LEAD = re.compile(r"du [a-z0-9 ]{2,40},")
-_EXAMPLE_CUE = re.compile(r"\b(?:vi du|minh hoa|tap huan|dien tap|gia su|trich dan)\b")
-_UNCONFIRMED_CUE = re.compile(r"\b(?:chua|doi|neu|co the)\b")
+_EXAMPLE_CUE = re.compile(r"\b(?:vi du|minh hoa|tap huan|dien tap|gia su|trich dan|kich ban|mau cau)\b")
+_REPORTED_CUE = re.compile(r"\b(?:canh bao|ho nhan|ho noi|toi ke lai|nguoi khac noi)\b")
+_DOCUMENT_CUE = re.compile(r"\b(?:theo ho so|theo tai lieu|theo bien ban|trong thoa thuan)\b")
+_UNCONFIRMED_ACCENTED = re.compile(r"\b(?:chưa|đợi|chờ|nếu|có thể)\b")
+_UNCONFIRMED_FOLDED = re.compile(r"\b(?:chua|cho doi|neu|co the)\b")
 _BLOCKED_CONCESSIVE_CUE = re.compile(r"\b(?:khong|huy|rut lai|thu hoi|dinh chinh)\b")
-_CONDITIONAL_HEADER = re.compile(r"(?:neu|khi|truong hop) [a-z0-9 ]{2,40}\s*:")
-_EXAMPLE_HEADER = re.compile(r"(?:vi du(?: minh hoa)?|minh hoa|kich ban tap huan|noi dung dien tap)\s*:")
+_CONDITIONAL_HEADER = re.compile(r"(?:neu|khi|truong hop) [a-z0-9 ]{2,40}")
 
 
 def _is_speaker_label(label):
     if not re.fullmatch(r"[a-z][a-z0-9 ]{1,29}", label) or label in _NON_SPEAKER_EXACT:
         return False
+    if _EXAMPLE_CUE.search(label) or _REPORTED_CUE.search(label) or _DOCUMENT_CUE.search(label):
+        return False
     return not any(label.startswith(prefix) for prefix in _NON_SPEAKER_PREFIXES)
+
+
+def _header_frame_split(body, start):
+    colon = body.find(":")
+    if 0 < colon <= 48 and colon + 1 < len(body) and body[colon + 1].isspace():
+        label = _fold(body[:colon])
+        rest = body[colon + 1 :].lstrip()
+        next_start = start + len(body) - len(rest)
+        if _EXAMPLE_CUE.search(label):
+            return "EXCLUDED", "EXPLICIT_EXAMPLE_OR_TRAINING", rest, next_start
+        if _REPORTED_CUE.search(label):
+            return "EXCLUDED", "EXPLICIT_SOURCE_FRAME", rest, next_start
+        if _DOCUMENT_CUE.search(label):
+            return "UNKNOWN", "ATTRIBUTION_REQUIRES_REVIEW", rest, next_start
+        if _CONDITIONAL_HEADER.fullmatch(label):
+            return "UNKNOWN", "UNCONFIRMED_SCOPE_CONDITION", rest, next_start
+    return None, None, body, start
 
 
 def _strip_speaker(body, start):
@@ -169,9 +200,10 @@ def _strip_clause_lead(body, start):
             return None, None, rest, start + offset
         if _CONCESSIVE_LEAD.fullmatch(lead):
             inner = lead[:-1]
+            inner_accented = _clean_accented(body[:comma])
             if _EXAMPLE_CUE.search(inner):
                 return "EXCLUDED", "EXPLICIT_EXAMPLE_OR_TRAINING", rest, start + offset
-            if _UNCONFIRMED_CUE.search(inner):
+            if _UNCONFIRMED_ACCENTED.search(inner_accented) or _UNCONFIRMED_FOLDED.search(inner):
                 return "UNKNOWN", "UNCONFIRMED_SCOPE_CONDITION", rest, start + offset
             if _BLOCKED_CONCESSIVE_CUE.search(inner):
                 return None, None, body, start
@@ -179,27 +211,7 @@ def _strip_clause_lead(body, start):
     return None, None, body, start
 
 
-def _header_frame_split(body, start):
-    folded = _fold(body)
-    if _EXAMPLE_HEADER.match(folded):
-        colon = body.find(":")
-        rest = body[colon + 1 :].lstrip()
-        return "EXCLUDED", "EXPLICIT_EXAMPLE_OR_TRAINING", rest, start + len(body) - len(rest)
-    if _CONDITIONAL_HEADER.match(folded):
-        colon = body.find(":")
-        rest = body[colon + 1 :].lstrip()
-        return "UNKNOWN", "UNCONFIRMED_SCOPE_CONDITION", rest, start + len(body) - len(rest)
-    return None, None, body, start
-
-
-def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScopeAssessment, ...]:
-    """Only confirmed bounded claims are PRESENT; unsupported text remains UNKNOWN."""
-    def evidence(start, end, role):
-        span = original_span(context, start, end)
-        return ScopeEvidence(context.source.source_id, span.start, span.end,
-                             context.source.content[span.start:span.end], role)
-
-    text = context.normalized_text
+def _parse_sentences(text):
     sentences = []
     active_speaker = None
     for match in _SENTENCE.finditer(text):
@@ -211,27 +223,44 @@ def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScop
             start += notice.end()
             body = body[notice.end():]
         body = body.rstrip(".!?; ")
-        if body:
-            orig_start = start
+        if not body:
+            continue
+        orig_start = start
+        lead_state, lead_reason, unprefixed, unprefixed_start = _header_frame_split(body, start)
+        speaker = None
+        if lead_state is None:
             speaker, unprefixed, unprefixed_start = _strip_speaker(body, start)
             if speaker is not None:
                 active_speaker = speaker
-            effective_speaker = speaker if speaker is not None else active_speaker
-            lead_state, lead_reason, claim_body, claim_start = _header_frame_split(unprefixed, unprefixed_start)
-            if lead_state is None:
-                lead_state, lead_reason, claim_body, claim_start = _strip_clause_lead(unprefixed, unprefixed_start)
-            sentences.append((
-                claim_body.lower(),
-                claim_start,
-                start + len(body),
-                "?" in raw[-3:],
-                effective_speaker,
-                unprefixed.lower(),
-                unprefixed_start,
-                orig_start,
-                lead_state,
-                lead_reason,
-            ))
+        effective_speaker = speaker if speaker is not None else active_speaker
+        if lead_state is None:
+            lead_state, lead_reason, claim_body, claim_start = _strip_clause_lead(unprefixed, unprefixed_start)
+        else:
+            claim_body, claim_start = unprefixed, unprefixed_start
+        sentences.append((
+            claim_body.lower(),
+            claim_start,
+            start + len(body),
+            "?" in raw[-3:],
+            effective_speaker,
+            unprefixed.lower(),
+            unprefixed_start,
+            orig_start,
+            lead_state,
+            lead_reason,
+        ))
+    return sentences
+
+
+def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScopeAssessment, ...]:
+    """Only confirmed bounded claims are PRESENT; unsupported text remains UNKNOWN."""
+    def evidence(start, end, role):
+        span = original_span(context, start, end)
+        return ScopeEvidence(context.source.source_id, span.start, span.end,
+                             context.source.content[span.start:span.end], role)
+
+    text = context.normalized_text
+    sentences = _parse_sentences(text)
     output = []
     full = evidence(0, len(text), "CONTEXT_ONLY")
     source_frame = re.match(r"(?:canh bao|vi du|gia su|trich dan|ho nhan|ho noi|toi ke lai)\b", _fold(text))
@@ -264,6 +293,12 @@ def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScop
                 missing = ("assertion_scope",) if lead_state == "UNKNOWN" else ()
                 output.append(FinScopeAssessment(
                     rule, lead_state, lead_reason, (evidence(orig_start, end, "CLAIM"),), missing, claim.targets
+                ))
+                continue
+            if speaker in _NON_PROVIDER_SPEAKERS:
+                output.append(FinScopeAssessment(
+                    rule, "UNKNOWN", "SPEAKER_ROLE_NOT_PROVIDER",
+                    (evidence(orig_start, end, "CLAIM"),), ("assertion_scope",), claim.targets
                 ))
                 continue
             state = "UNKNOWN" if question else "PRESENT"

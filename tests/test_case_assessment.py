@@ -31,7 +31,7 @@ def test_intake_validation_and_capability_states(backend):
     a=create(client,token,{"text":"xin chào"})
     assert a.status_code==200,a.text
     body=a.json()
-    assert body["extractor_version"]=="eng01-fin-url-extractor-1.5"
+    assert body["extractor_version"]=="eng01-fin-url-extractor-1.6"
     assert len(body["rule_coverage"])==9
     assert all(not row["enabled"] and not row["policy_eligible"] for row in body["rule_coverage"])
     assert body["state"]=="CONTEXT_REVIEW_REQUIRED" and body["gate1"]=="UNDETERMINED" and body["result"] is None

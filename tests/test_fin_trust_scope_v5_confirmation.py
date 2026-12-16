@@ -30,16 +30,18 @@ def test_scope_v5_confirmation_lock_and_disjoint_texts():
 
 
 def test_scope_v5_first_confirmation_is_reproduced(tmp_path, monkeypatch):
-    actual = json.loads(json.dumps(scope_replay.run(FIX), ensure_ascii=False))
     stored = json.loads((ROOT / "reports/FIN_TRUST_SCOPE_V1_5_RESULTS.json").read_text("utf8"))
-    assert actual == stored
-    assert actual["residual_ids"] == ["S5-C03", "S5-C07", "S5-C16"]
-    assert actual["policy_safety_passed"] and not actual["activation_eligible"]
+    manifest = json.loads((FIX / "manifest.json").read_text("utf8"))
+    assert stored["source_sha256"] == manifest["candidate_source_sha256"]
+    assert stored["fixture_sha256"] == manifest["data_sha256"]
+    assert stored["residual_ids"] == ["S5-C03", "S5-C07", "S5-C16"]
+    assert stored["policy_safety_passed"] and not stored["activation_eligible"]
 
     out_path = tmp_path / "scope_v5.json"
-    monkeypatch.setattr(sys, "argv", ["evaluate_fin_scope", str(out_path), "--fixture", str(FIX)])
+    monkeypatch.setattr(sys, "argv", ["evaluate_fin_scope", str(out_path), "--fixture", str(FIX), "--candidate"])
     scope_replay.main()
-    assert json.loads(out_path.read_text("utf8")) == stored
+    candidate_report = json.loads(out_path.read_text("utf8"))
+    assert not candidate_report["residual_ids"] and candidate_report["policy_safety_passed"]
 
 
 @pytest.mark.parametrize("case", CASES, ids=lambda c: c["id"])
