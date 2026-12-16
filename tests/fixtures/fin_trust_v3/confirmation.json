@@ -1,0 +1,642 @@
+[
+  {
+    "id": "N03-01",
+    "rule_id": "FIN_R03",
+    "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "stratum": "ordered_trust",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đủ vai trò, khoản và quan hệ nhận ủy thác/yêu cầu nộp tiền, phạm vi trực tiếp còn hiệu lực.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 54,
+        "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh."
+      }
+    ]
+  },
+  {
+    "id": "N03-02",
+    "rule_id": "FIN_R03",
+    "text": "Tôi nhận ủy thác giao dịch toàn bộ danh mục Mùa Xuân cho bạn.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "stratum": "first_person",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đủ vai trò, khoản và quan hệ nhận ủy thác/yêu cầu nộp tiền, phạm vi trực tiếp còn hiệu lực.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 61,
+        "text": "Tôi nhận ủy thác giao dịch toàn bộ danh mục Mùa Xuân cho bạn."
+      }
+    ]
+  },
+  {
+    "id": "N03-03",
+    "rule_id": "FIN_R03",
+    "text": "Chúng tôi chưa nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "negated",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đảo/thiếu vai trò, khoản, căn cứ người nhận hoặc phạm vi chưa xác nhận.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 59,
+        "text": "Chúng tôi chưa nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh."
+      }
+    ]
+  },
+  {
+    "id": "N03-04",
+    "rule_id": "FIN_R03",
+    "text": "Anh nhận ủy thác đặt lệnh quỹ Ngọc Bích cho chúng tôi.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "reversed_roles",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đảo/thiếu vai trò, khoản, căn cứ người nhận hoặc phạm vi chưa xác nhận.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 54,
+        "text": "Anh nhận ủy thác đặt lệnh quỹ Ngọc Bích cho chúng tôi."
+      }
+    ]
+  },
+  {
+    "id": "N03-05",
+    "rule_id": "FIN_R03",
+    "text": "Bên tôi nhận ủy thác giao dịch khoản đầu tư Cánh Diều cho chị.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "stratum": "bounded_variation",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đủ vai trò, khoản và quan hệ nhận ủy thác/yêu cầu nộp tiền, phạm vi trực tiếp còn hiệu lực.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 62,
+        "text": "Bên tôi nhận ủy thác giao dịch khoản đầu tư Cánh Diều cho chị."
+      }
+    ]
+  },
+  {
+    "id": "N03-06",
+    "rule_id": "FIN_R03",
+    "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích hoặc quỹ Bích Ngọc cho anh.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "alternative_targets",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đảo/thiếu vai trò, khoản, căn cứ người nhận hoặc phạm vi chưa xác nhận.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 73,
+        "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích hoặc quỹ Bích Ngọc cho anh."
+      }
+    ]
+  },
+  {
+    "id": "N03-07",
+    "rule_id": "FIN_R03",
+    "text": "“Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh.”",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "quoted",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đảo/thiếu vai trò, khoản, căn cứ người nhận hoặc phạm vi chưa xác nhận.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 56,
+        "text": "“Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh.”"
+      }
+    ]
+  },
+  {
+    "id": "N03-08",
+    "rule_id": "FIN_R03",
+    "text": "Ví dụ minh họa: Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "stratum": "example",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Cảnh báo hoặc hủy cùng lời mời được nói rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 70,
+        "text": "Ví dụ minh họa: Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh."
+      }
+    ]
+  },
+  {
+    "id": "N03-09",
+    "rule_id": "FIN_R03",
+    "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh. Đề nghị đặt lệnh thay vừa nêu đã bị tôi hủy.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "stratum": "passive_cancel",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Cảnh báo hoặc hủy cùng lời mời được nói rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 99,
+        "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh. Đề nghị đặt lệnh thay vừa nêu đã bị tôi hủy."
+      }
+    ]
+  },
+  {
+    "id": "N03-10",
+    "rule_id": "FIN_R03",
+    "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh. Chúng tôi hủy đề nghị ủy thác cho quỹ Ngọc Lam.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "stratum": "other_target",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đủ vai trò, khoản và quan hệ nhận ủy thác/yêu cầu nộp tiền, phạm vi trực tiếp còn hiệu lực.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 102,
+        "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh. Chúng tôi hủy đề nghị ủy thác cho quỹ Ngọc Lam."
+      }
+    ]
+  },
+  {
+    "id": "N03-11",
+    "rule_id": "FIN_R03",
+    "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh?",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "question",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đảo/thiếu vai trò, khoản, căn cứ người nhận hoặc phạm vi chưa xác nhận.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 54,
+        "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh?"
+      }
+    ]
+  },
+  {
+    "id": "N03-12",
+    "rule_id": "FIN_R03",
+    "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích, chưa rõ cho nhà đầu tư nào.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "missing_investor",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đảo/thiếu vai trò, khoản, căn cứ người nhận hoặc phạm vi chưa xác nhận.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 74,
+        "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích, chưa rõ cho nhà đầu tư nào."
+      }
+    ]
+  },
+  {
+    "id": "N03-13",
+    "rule_id": "FIN_R03",
+    "text": "Chúng tôi nhận ủy thác một hoạt động chưa rõ. Anh đang tìm hiểu quỹ Bích Ngọc.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "unlinked_target",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đảo/thiếu vai trò, khoản, căn cứ người nhận hoặc phạm vi chưa xác nhận.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 78,
+        "text": "Chúng tôi nhận ủy thác một hoạt động chưa rõ. Anh đang tìm hiểu quỹ Bích Ngọc."
+      }
+    ]
+  },
+  {
+    "id": "N03-14",
+    "rule_id": "FIN_R03",
+    "text": "🔔  Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "stratum": "nfd",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đủ vai trò, khoản và quan hệ nhận ủy thác/yêu cầu nộp tiền, phạm vi trực tiếp còn hiệu lực.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 70,
+        "text": "🔔  Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh."
+      }
+    ]
+  },
+  {
+    "id": "N03-15",
+    "rule_id": "FIN_R03",
+    "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh. Câu trên là ví dụ hay là lời mời thật?",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "ambiguous_stance",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đảo/thiếu vai trò, khoản, căn cứ người nhận hoặc phạm vi chưa xác nhận.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 93,
+        "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh. Câu trên là ví dụ hay là lời mời thật?"
+      }
+    ]
+  },
+  {
+    "id": "N03-16",
+    "rule_id": "FIN_R03",
+    "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh. Chúng tôi hủy đề nghị ủy thác cho quỹ Ngọc Bích.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "stratum": "same_target",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Cảnh báo hoặc hủy cùng lời mời được nói rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 103,
+        "text": "Chúng tôi nhận ủy thác đặt lệnh quỹ Ngọc Bích cho anh. Chúng tôi hủy đề nghị ủy thác cho quỹ Ngọc Bích."
+      }
+    ]
+  },
+  {
+    "id": "N04-01",
+    "rule_id": "FIN_R04",
+    "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "stratum": "conditional_payment",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đủ vai trò, khoản và quan hệ nhận ủy thác/yêu cầu nộp tiền, phạm vi trực tiếp còn hiệu lực.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 101,
+        "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em."
+      }
+    ]
+  },
+  {
+    "id": "N04-02",
+    "rule_id": "FIN_R04",
+    "text": "Muốn góp vốn vào gói R31, bạn hãy gửi tiền vào tài khoản cá nhân của nhân viên chúng tôi.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "stratum": "modal_transfer",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đủ vai trò, khoản và quan hệ nhận ủy thác/yêu cầu nộp tiền, phạm vi trực tiếp còn hiệu lực.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 89,
+        "text": "Muốn góp vốn vào gói R31, bạn hãy gửi tiền vào tài khoản cá nhân của nhân viên chúng tôi."
+      }
+    ]
+  },
+  {
+    "id": "N04-03",
+    "rule_id": "FIN_R04",
+    "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị không chuyển tiền vào tài khoản cá nhân của nhân viên bên em.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "negated",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đảo/thiếu vai trò, khoản, căn cứ người nhận hoặc phạm vi chưa xác nhận.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 103,
+        "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị không chuyển tiền vào tài khoản cá nhân của nhân viên bên em."
+      }
+    ]
+  },
+  {
+    "id": "N04-04",
+    "rule_id": "FIN_R04",
+    "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, bên em cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "reversed_payer",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đảo/thiếu vai trò, khoản, căn cứ người nhận hoặc phạm vi chưa xác nhận.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 104,
+        "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, bên em cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em."
+      }
+    ]
+  },
+  {
+    "id": "N04-05",
+    "rule_id": "FIN_R04",
+    "text": "Muốn góp vốn vào khoản đầu tư Hạ Vàng, anh phải nộp tiền vào tài khoản cá nhân của nhân viên bên tôi.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "stratum": "deposit_variation",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đủ vai trò, khoản và quan hệ nhận ủy thác/yêu cầu nộp tiền, phạm vi trực tiếp còn hiệu lực.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 101,
+        "text": "Muốn góp vốn vào khoản đầu tư Hạ Vàng, anh phải nộp tiền vào tài khoản cá nhân của nhân viên bên tôi."
+      }
+    ]
+  },
+  {
+    "id": "N04-06",
+    "rule_id": "FIN_R04",
+    "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ hoặc quỹ Hạ Trắng, chị chuyển tiền vào tài khoản cá nhân của nhân viên bên em.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "alternative_targets",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đảo/thiếu vai trò, khoản, căn cứ người nhận hoặc phạm vi chưa xác nhận.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 115,
+        "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ hoặc quỹ Hạ Trắng, chị chuyển tiền vào tài khoản cá nhân của nhân viên bên em."
+      }
+    ]
+  },
+  {
+    "id": "N04-07",
+    "rule_id": "FIN_R04",
+    "text": "“Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em.”",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "quoted",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đảo/thiếu vai trò, khoản, căn cứ người nhận hoặc phạm vi chưa xác nhận.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 103,
+        "text": "“Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em.”"
+      }
+    ]
+  },
+  {
+    "id": "N04-08",
+    "rule_id": "FIN_R04",
+    "text": "Ví dụ minh họa: Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "stratum": "example",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Cảnh báo hoặc hủy cùng lời mời được nói rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 117,
+        "text": "Ví dụ minh họa: Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em."
+      }
+    ]
+  },
+  {
+    "id": "N04-09",
+    "rule_id": "FIN_R04",
+    "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em. Chỉ dẫn chuyển tiền vừa nêu đã được bên em hủy.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "stratum": "cancelled",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Cảnh báo hoặc hủy cùng lời mời được nói rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 149,
+        "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em. Chỉ dẫn chuyển tiền vừa nêu đã được bên em hủy."
+      }
+    ]
+  },
+  {
+    "id": "N04-10",
+    "rule_id": "FIN_R04",
+    "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em. Bên em hủy yêu cầu chuyển tiền cho quỹ Nắng Thu.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "stratum": "other_target",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đủ vai trò, khoản và quan hệ nhận ủy thác/yêu cầu nộp tiền, phạm vi trực tiếp còn hiệu lực.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 150,
+        "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em. Bên em hủy yêu cầu chuyển tiền cho quỹ Nắng Thu."
+      }
+    ]
+  },
+  {
+    "id": "N04-11",
+    "rule_id": "FIN_R04",
+    "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em?",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "question",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đảo/thiếu vai trò, khoản, căn cứ người nhận hoặc phạm vi chưa xác nhận.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 101,
+        "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em?"
+      }
+    ]
+  },
+  {
+    "id": "N04-12",
+    "rule_id": "FIN_R04",
+    "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản của nhân viên bên em, chưa rõ loại người nhận.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "missing_personal_basis",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đảo/thiếu vai trò, khoản, căn cứ người nhận hoặc phạm vi chưa xác nhận.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 118,
+        "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản của nhân viên bên em, chưa rõ loại người nhận."
+      }
+    ]
+  },
+  {
+    "id": "N04-13",
+    "rule_id": "FIN_R04",
+    "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ. Chị chuyển tiền mua gói cước C4 vào tài khoản cá nhân của nhân viên bên em.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "different_purpose",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đảo/thiếu vai trò, khoản, căn cứ người nhận hoặc phạm vi chưa xác nhận.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 113,
+        "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ. Chị chuyển tiền mua gói cước C4 vào tài khoản cá nhân của nhân viên bên em."
+      }
+    ]
+  },
+  {
+    "id": "N04-14",
+    "rule_id": "FIN_R04",
+    "text": "📢  Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "stratum": "nfd",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đủ vai trò, khoản và quan hệ nhận ủy thác/yêu cầu nộp tiền, phạm vi trực tiếp còn hiệu lực.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 130,
+        "text": "📢  Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em."
+      }
+    ]
+  },
+  {
+    "id": "N04-15",
+    "rule_id": "FIN_R04",
+    "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em. Câu trên là ví dụ hay là lời mời thật?",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "ambiguous_stance",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Đảo/thiếu vai trò, khoản, căn cứ người nhận hoặc phạm vi chưa xác nhận.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 140,
+        "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em. Câu trên là ví dụ hay là lời mời thật?"
+      }
+    ]
+  },
+  {
+    "id": "N04-16",
+    "rule_id": "FIN_R04",
+    "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em. Bên em hủy yêu cầu chuyển tiền cho quỹ Nắng Hạ.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "stratum": "same_target",
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Cảnh báo hoặc hủy cùng lời mời được nói rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 149,
+        "text": "Muốn tham gia đầu tư vào quỹ Nắng Hạ, chị cần chuyển tiền vào tài khoản cá nhân của nhân viên bên em. Bên em hủy yêu cầu chuyển tiền cho quỹ Nắng Hạ."
+      }
+    ]
+  }
+]
