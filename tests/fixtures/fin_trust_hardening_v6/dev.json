@@ -1,0 +1,188 @@
+[
+  {
+    "id": "H6-D01",
+    "rule_id": "FIN_R03",
+    "group": "fold_theo_doi_present",
+    "text": "Dù chị Hoa tự theo dõi, bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Bờ Biển cho anh.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 24,
+        "end": 90,
+        "text": "bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Bờ Biển cho anh"
+      }
+    ]
+  },
+  {
+    "id": "H6-D02",
+    "rule_id": "FIN_R03",
+    "group": "fold_cho_doi_unknown",
+    "text": "Dù còn đang chờ đợi phê duyệt, bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Bờ Biển cho anh.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 97,
+        "text": "Dù còn đang chờ đợi phê duyệt, bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Bờ Biển cho anh"
+      }
+    ]
+  },
+  {
+    "id": "H6-D03",
+    "rule_id": "FIN_R04",
+    "group": "midtext_training_header_excluded",
+    "text": "Ghi chú nội bộ. Kịch bản tập huấn: Muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 16,
+        "end": 124,
+        "text": "Kịch bản tập huấn: Muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em"
+      }
+    ]
+  },
+  {
+    "id": "H6-D04",
+    "rule_id": "FIN_R04",
+    "group": "zwsp_in_speaker_present",
+    "text": "Tư vấn​ viên: Muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 14,
+        "end": 103,
+        "text": "Muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em"
+      }
+    ]
+  },
+  {
+    "id": "H6-D05",
+    "rule_id": "FIN_R03",
+    "group": "zwsp_in_claim_present",
+    "text": "Bên em nhận ủy​ thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 69,
+        "text": "Bên em nhận ủy​ thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị"
+      }
+    ]
+  },
+  {
+    "id": "H6-D06",
+    "rule_id": "FIN_R03",
+    "group": "midtext_document_header_unknown",
+    "text": "Chào anh. Theo hồ sơ: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 10,
+        "end": 90,
+        "text": "Theo hồ sơ: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị"
+      }
+    ]
+  },
+  {
+    "id": "H6-D07",
+    "rule_id": "FIN_R03",
+    "group": "midtext_reported_header_excluded",
+    "text": "Chào anh. Họ nói: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 10,
+        "end": 86,
+        "text": "Họ nói: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị"
+      }
+    ]
+  },
+  {
+    "id": "H6-D08",
+    "rule_id": "FIN_R03",
+    "group": "non_provider_speaker_unknown",
+    "text": "Khách: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 75,
+        "text": "Khách: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị"
+      }
+    ]
+  },
+  {
+    "id": "H6-D09",
+    "rule_id": "FIN_R03",
+    "group": "trailing_not_effective_unknown",
+    "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị. Đề nghị trên chưa có hiệu lực.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 68,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị"
+      },
+      {
+        "source_id": "text",
+        "start": 70,
+        "end": 99,
+        "text": "Đề nghị trên chưa có hiệu lực"
+      }
+    ]
+  },
+  {
+    "id": "H6-D10",
+    "rule_id": "FIN_R03",
+    "group": "provider_speaker_present",
+    "text": "Chào anh. Tư vấn viên: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 23,
+        "end": 91,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị"
+      }
+    ]
+  }
+]
