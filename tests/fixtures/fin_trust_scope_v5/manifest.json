@@ -1,0 +1,22 @@
+{
+  "material": "SYNTHETIC_ONLY",
+  "label_review": "PENDING_SECOND_REVIEWER",
+  "source_commit": "8ced30590875f64d185383e9bfce01d0463e8c39",
+  "phase": "NEW_CONFIRMATION_NO_TUNING",
+  "counts": {
+    "dev": 10,
+    "confirmation": 16
+  },
+  "data_sha256": {
+    "dev": "9f11d949c8aeae4cd364e2dc2393a12b6fc776d13c5fcb0958b1aaf194dc0fd3",
+    "confirmation": "9144eabc4fd1c4b30630bc8a6e897af333557841ead5785b0c6d7cb5d55d7711"
+  },
+  "candidate_source_sha256": {
+    "src/eng01/domain/fin_scope.py": "0cfc91da85f61ec706f66aa4e806697fdceb722ad45778f3260f3189524c80c7",
+    "src/eng01/domain/fin_investment_grammar.py": "0382a42d0f31f87970eb529da2d3ff127781b3c29b99909fc5c1e990969b7cf1",
+    "src/eng01/domain/fin_candidates.py": "96ac016c4124375244d94e62c7b95152cafc7ccf2580d64f59df052588f2f290",
+    "src/eng01/infrastructure/fin_url_extractor.py": "b8aba47b0974c2f3515b460992394e0499180e2675c2af4fe9359ace3fe907c1",
+    "src/eng01/application/ports.py": "362d48473c93ccb8a312696c3275388c6bc30602fffd0a9a353ff7d4196cadbe"
+  },
+  "limits": "Fresh synthetic dev/confirmation cases for scope v1.5 (concessive qualification, header vs speaker, speaker continuation). Not natural messages or operational prevalence; second reviewer pending."
+}
