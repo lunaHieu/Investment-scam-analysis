@@ -75,8 +75,8 @@
     function updateModeDesc() {
       const checked = document.getElementById('flagExplanation').checked;
       document.getElementById('modeDesc').textContent = checked
-        ? "Đang bật (true): Chế độ KLTN độc lập — Chạy đủ Khối 1 + Local RAG + XAI Tầng 2 (Fast LLM)."
-        : "Đang tắt (false): Chế độ NCKH MFI-01 — Chỉ chạy Khối 1 + Local RAG (< 300ms), nhường XAI Tầng 2 cho Shared Agent.";
+        ? "Đang bật (true): Chế độ ENG01 độc lập — Chạy đủ Khối 1 + Local RAG + XAI Tầng 2 (Fast LLM)."
+        : "Đang tắt (false): Chế độ MFI MFI-01 — Chỉ chạy Khối 1 + Local RAG (< 300ms), nhường XAI Tầng 2 cho Shared Agent.";
       document.getElementById('callerBadge').textContent = checked ? "caller: kltn_workbench" : "caller: mfi01_orc01";
     }
 
@@ -383,7 +383,7 @@
         genBadge.textContent = 'SKIPPED (MFI-01 MODE)';
         genBadge.className = 'badge badge-abstain';
         expBody.innerHTML = `<p style="font-size:0.88rem;color:var(--muted);margin:6px 0;">
-          <strong>Chế độ NCKH (<code>include_explanation = false</code>):</strong> ENG-01 đã bỏ qua bước gọi Fast LLM cục bộ và xuất trực tiếp JSON OpenAPI 3.1.0 đầy đủ (kèm <code>dimension_scores</code>, <code>evidence_spans</code> và <code>retrieved_precedents</code>) sang tầng điều phối <code>ORC-01</code> để Shared Agent của MFI-01 tổng hợp đa miền.
+          <strong>Chế độ MFI (<code>include_explanation = false</code>):</strong> ENG-01 đã bỏ qua bước gọi Fast LLM cục bộ và xuất trực tiếp JSON OpenAPI 3.1.0 đầy đủ (kèm <code>dimension_scores</code>, <code>evidence_spans</code> và <code>retrieved_precedents</code>) sang tầng điều phối <code>ORC-01</code> để Shared Agent của MFI-01 tổng hợp đa miền.
         </p>`;
       } else {
         stage2Title.textContent = "Nhịp 2: XAI Tầng 2 — Phiếu Thẩm định Rủi ro AI";

@@ -4,7 +4,7 @@
 
 ENG01 hỗ trợ đọc lời mời đầu tư, chỉ ra dấu hiệu cần kiểm chứng và giúp người dùng chọn bước đối chiếu độc lập. Đơn vị phân tích là một bản nội dung tại một thời điểm, có định danh và phiên bản đầu vào. Bản v4.1 mở rộng workbench thành hành trình User–Admin liên thông, đồng thời giữ đề tài nghiên cứu về cảnh báo và giải thích rủi ro lừa đảo đầu tư trực tuyến.
 
-Tác giả và hướng dẫn đã ẩn danh theo vai trò ENG01 và GVHD. Việc ghi lại thông tin tác giả không hàm ý phê duyệt bản nâng cấp. Tài liệu này thay PRD v4.0 về phạm vi prototype; không biến thiết kế backend thành chức năng đã triển khai.
+Tác giả và hướng dẫn đã ẩn danh theo vai trò ENG01 và người rà soát. Việc ghi lại thông tin tác giả không hàm ý phê duyệt bản nâng cấp. Tài liệu này thay PRD v4.0 về phạm vi prototype; không biến thiết kế backend thành chức năng đã triển khai.
 
 Sản phẩm hiện có là `ENG01_Workbench_v4.1.html`, mở trực tiếp trong trình duyệt. Quy tắc M0 chạy bằng JavaScript; dữ liệu ở bộ nhớ tab. Không cần máy chủ hoặc API key để dùng bản đóng gói. Model M1–M3, calibration, cơ sở dữ liệu, xác thực và provider LLM chưa được triển khai trong HTML. Hợp đồng `ENG01_OpenAPI_v4.0.json` và schema phản hồi v4.0 được giữ để tương thích.
 

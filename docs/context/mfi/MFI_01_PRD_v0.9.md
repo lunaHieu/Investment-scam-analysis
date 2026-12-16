@@ -19,7 +19,7 @@ MFI_01_PRD (v0.9) — NỀN TẢNG RÀ SOÁT & GIẢI THÍCH RỦI RO LỪA Đ�
 
 ## 1. Tầm nhìn T-shaped & Ba lớp phạm vi
 
-Giữ nguyên cấu trúc T-shaped từ v0.8: (1) Tầm nhìn sản phẩm; (2) Phạm vi phiên bản NCKH (tích hợp 3 Engine, OCR P1, Agent V2 tập trung, KN-First); (3) Phạm vi 3 KLTN độc lập (bảo toàn 100% đề cương và timeline KLTN trước NCKH).
+Giữ nguyên cấu trúc T-shaped từ v0.8: (1) Tầm nhìn sản phẩm; (2) Phạm vi phiên bản MFI (tích hợp 3 Engine, OCR P1, Agent V2 tập trung, KN-First); (3) Phạm vi 3 ENG01 độc lập (bảo toàn 100% kế hoạch dự án và timeline ENG01 trước MFI).
 
 ## 2. Điểm nâng cấp cốt lõi từ v0.8 → v0.9
 

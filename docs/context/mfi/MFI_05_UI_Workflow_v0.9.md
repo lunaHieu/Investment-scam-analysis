@@ -8,7 +8,7 @@ SHA-256 nguồn: `eb3b18603a8b5755244e0d268ef8adb86e33836634848455e83e95c02e886b
 
 **Phạm vi v0.9:** Agent V2 tập trung, KN-First, ngân sách 0–1 lần LLM/analysis_id và duyệt kb_candidates là yêu cầu thiết kế cam kết v0.9. COMMITTED_V09 không đồng nghĩa đã triển khai hoặc nghiệm thu. Prototype chỉ mô phỏng cục bộ. Feedback opt-in (CaseFeedback) là phần mở rộng P2 riêng; P2 Shadow là tên điểm ngữ cảnh, không phải mức ưu tiên phạm vi.
 
-### T-shaped: tầm nhìn, phiên bản và khóa luận
+### T-shaped: tầm nhìn, phiên bản và dự án
 
 TẦM NHÌN SẢN PHẨM
 
@@ -26,7 +26,7 @@ BA KHÓA LUẬN
 
 #### Độc lập và có bàn giao
 
-Mỗi track theo đề cương và thực nghiệm riêng; tích hợp dùng chung theo PID. Không giao toàn bộ tầm nhìn sản phẩm cho từng sinh viên.
+Mỗi track theo kế hoạch dự án và thực nghiệm riêng; tích hợp dùng chung theo PID. Không giao toàn bộ tầm nhìn sản phẩm cho từng thành viên dự án.
 
 PRD §1.1/§4.1 · PID §3.1/§8.1 · Core Features §4.1 và Phụ lục A.6. Chiều sâu phải có so sánh đóng góp; số mô hình hoặc định dạng không tự chứng minh chất lượng.
 
@@ -157,7 +157,7 @@ MFI-01 v0.9 / WF-02
 
 Ranh giới Scope
 
-Cùng một giao diện; ba khóa luận vẫn độc lập
+Cùng một giao diện; ba dự án vẫn độc lập
 
 Hợp lệ
 
@@ -238,7 +238,7 @@ CF01; AT01–AT03, AT23 — Sơ đồ yêu cầu; chưa phải kết quả thự
 CLIENT = có mã UI; FIXTURE / TK / P2 ≠ backend đã nghiệm thu
 
 **Ranh giới hành vi · WF-02**
-Tách ba lớp phạm vi: tầm nhìn sản phẩm, phiên bản và đề cương từng khóa luận. Audio/document độc lập chưa được cam kết; đầu vào ngoài capability phải báo giới hạn.
+Tách ba lớp phạm vi: tầm nhìn sản phẩm, phiên bản và kế hoạch dự án từng dự án. Audio/document độc lập chưa được cam kết; đầu vào ngoài capability phải báo giới hạn.
 
 **Nhãn trong sơ đồ nguồn**
 
@@ -997,7 +997,7 @@ AT25; Implementation Status / Gate Evidence v0.9 — Sơ đồ yêu cầu; chưa
 CLIENT = có mã UI; FIXTURE / TK / P2 ≠ backend đã nghiệm thu
 
 **Ranh giới hành vi · WF-11**
-Owner đề xuất không phải đóng góp đã xác nhận. Nhiệm vụ mỗi track theo đề cương; phần chung và thay đổi cần owner, phụ thuộc và phê duyệt theo PID.
+Owner đề xuất không phải đóng góp đã xác nhận. Nhiệm vụ mỗi track theo kế hoạch dự án; phần chung và thay đổi cần owner, phụ thuộc và phê duyệt theo PID.
 
 **Nhãn trong sơ đồ nguồn**
 
@@ -1009,9 +1009,9 @@ Tối đa hai câu hỏi; xếp cảnh báo ngữ cảnh chưa xác minh, không
 
 P2 DEMO / ĐỀ XUẤT
 
-P2 DEMO / ĐỀ XUẤT — NCKH thiếu ngữ cảnh — ABSTAINED / DEGRADED; Hoặc chưa rõ nguồn gửi
+P2 DEMO / ĐỀ XUẤT — MFI thiếu ngữ cảnh — ABSTAINED / DEGRADED; Hoặc chưa rõ nguồn gửi
 
-NCKH thiếu ngữ cảnh
+MFI thiếu ngữ cảnh
 
 ABSTAINED / DEGRADED
 

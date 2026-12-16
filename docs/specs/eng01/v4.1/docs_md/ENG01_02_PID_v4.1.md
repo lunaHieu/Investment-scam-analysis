@@ -8,7 +8,7 @@ Nền hiện có gồm năm trang User, 17 trang Admin kể cả Lô CSV, bộ q
 
 ## 2. Lộ trình kế thừa và cách sử dụng
 
-Khung 10/12/2026–10/02/2027, mốc báo cáo 08–09/01/2027 và định hướng tích hợp MFI-01 sau KLTN được giữ từ PID nguồn. Đây là lịch đề xuất, không xác nhận lịch bảo vệ hay thời gian công việc đã diễn ra. Mỗi mốc nghiên cứu vẫn NOT_VERIFIED cho đến khi có artifact và biên bản tương ứng; không đánh dấu hoàn thành chỉ vì ngày đã đến.
+Khung 10/12/2026–10/02/2027, mốc báo cáo 08–09/01/2027 và định hướng tích hợp MFI-01 sau ENG01 được giữ từ PID nguồn. Đây là lịch đề xuất, không xác nhận lịch trình bày hay thời gian công việc đã diễn ra. Mỗi mốc nghiên cứu vẫn NOT_VERIFIED cho đến khi có artifact và biên bản tương ứng; không đánh dấu hoàn thành chỉ vì ngày đã đến.
 
 | Khoảng dự kiến | Đầu ra cần đạt | Cổng quyết định |
 |---|---|---|
@@ -51,7 +51,7 @@ G0 yêu cầu manifest có nguồn, quyền, label và group. Chia nhóm liên t
 
 G1 yêu cầu M0 và M1 có đầu vào, cấu hình, seed, môi trường và predictions tái lập. M2 chỉ mở khi cần kiểm giả thuyết ngữ nghĩa cụ thể. M3 cần dự đoán ngoài fold theo nhóm và calibrator độc lập; embedding không phải xác suất. So sánh phải giữ cùng phạm vi, cùng holdout và cùng cách xử lý abstention.
 
-G2 khóa ứng viên, ngưỡng, phương pháp hiệu chuẩn và kế hoạch phân tích trước khi xem final test. G3 báo cả FPR, recall, coverage và sai số theo nhóm; Brier không thay toàn bộ đánh giá calibration. Nếu lợi ích hybrid chưa thuyết phục hoặc vượt tài nguyên, giữ baseline đơn giản hơn. KLTN không đòi M3 phải thắng.
+G2 khóa ứng viên, ngưỡng, phương pháp hiệu chuẩn và kế hoạch phân tích trước khi xem final test. G3 báo cả FPR, recall, coverage và sai số theo nhóm; Brier không thay toàn bộ đánh giá calibration. Nếu lợi ích hybrid chưa thuyết phục hoặc vượt tài nguyên, giữ baseline đơn giản hơn. ENG01 không đòi M3 phải thắng.
 
 ## 6. Rủi ro và phương án điều chỉnh
 

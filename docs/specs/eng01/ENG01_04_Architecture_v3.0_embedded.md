@@ -19,11 +19,11 @@
           </defs>&#13;
 &#13;
           <rect x="20" y="25" width="230" height="68" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>&#13;
-          <text x="135" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">KLTN Investigation UI</text>&#13;
+          <text x="135" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">ENG01 Investigation UI</text>&#13;
           <text x="135" y="70" text-anchor="middle" font-size="11" fill="#334155">include_explanation = true</text>&#13;
 &#13;
           <rect x="20" y="115" width="230" height="68" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>&#13;
-          <text x="135" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">NCKH MFI-01 (ORC-01)</text>&#13;
+          <text x="135" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">MFI MFI-01 (ORC-01)</text>&#13;
           <text x="135" y="160" text-anchor="middle" font-size="11" fill="#334155">include_explanation = false</text>&#13;
 &#13;
           <rect x="300" y="55" width="200" height="100" rx="10" fill="#0f172a" stroke="#1d4ed8" stroke-width="2"/>&#13;

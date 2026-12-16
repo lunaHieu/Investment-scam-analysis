@@ -1,10 +1,10 @@
 # Nguồn nghiên cứu điều chỉnh phạm vi ENG01
 
-Ngày tra cứu: 13/12/2026, Asia/Saigon. Phục vụ [phương án phạm vi](../proposals/2026-12-13-scope-and-evaluation-proposal.md). Nguồn công khai được đọc bằng công cụ web; không tải dataset/model, không đăng ký tài khoản sàn hoặc thực hiện giao dịch. Các nhận định thiết kế trong phương án là đề xuất của người phân tích, không phải yêu cầu do nguồn bên ngoài ban hành cho KLTN.
+Ngày tra cứu: 13/12/2026, Asia/Saigon. Phục vụ [phương án phạm vi](../proposals/2026-12-13-scope-and-evaluation-proposal.md). Nguồn công khai được đọc bằng công cụ web; không tải dataset/model, không đăng ký tài khoản sàn hoặc thực hiện giao dịch. Các nhận định thiết kế trong phương án là đề xuất của người phân tích, không phải yêu cầu do nguồn bên ngoài ban hành cho ENG01.
 
-## S0 — Đề cương nội bộ hiện có
+## S0 — Kế hoạch dự án nội bộ hiện có
 
-[Đề cương KLTN](../context/thesis-proposal.md), tên đề tài, §2.1, §4 và §5. Tên tập trung lừa đảo đầu tư trực tuyến; mục tiêu hiện ưu tiên trước quyết định đầu tư, đầu vào text/URL/cam kết tài chính. Dữ liệu hành vi tài khoản chưa thuộc phần bắt buộc. Bản đang đọc là Markdown chuyển từ Word, không tự chứng minh trạng thái đã được trường/GVHD duyệt.
+[Kế hoạch dự án ENG01](../context/project-proposal.md), tên đề tài, §2.1, §4 và §5. Tên tập trung lừa đảo đầu tư trực tuyến; mục tiêu hiện ưu tiên trước quyết định đầu tư, đầu vào text/URL/cam kết tài chính. Dữ liệu hành vi tài khoản chưa thuộc phần bắt buộc. Bản đang đọc là Markdown chuyển từ Word, không tự chứng minh trạng thái đã được nhóm dự án duyệt.
 
 ## S1 — Bộ Công an, 04/05/2024
 
@@ -34,13 +34,13 @@ Nguồn bao quát nhiều sản phẩm đầu tư và các cách chào mời nh�
 
 M. Muzammil, A. Pitumpe, X. Li, A. Rahmati, N. Nikiforakis. *The Poorest Man in Babylon: A Longitudinal Study of Cryptocurrency Investment Scams*. [Bản tác giả](https://www.securitee.org/files/crimson_www2025.pdf), [DOI](https://doi.org/10.1145/3696410.3714588). Trạng thái: READ bản tác giả, 12 trang; DOI là locator thư mục, không tuyên bố đã đọc toàn văn từ ACM.
 
-Locator: §2.2–2.4, hình pipeline và §5 Limitations. Hệ thống nghiên cứu website đầu tư crypto dùng nội dung được thu thập, OCR và phân loại hỗ trợ LLM; có thành phần đăng ký/đăng nhập để tìm dữ liệu sau xác thực và phân tích ví. Phạm vi và dữ liệu khác với việc người dùng nộp tin nhắn tiếng Việt. Dùng làm căn cứ tách phân tích URL, nội dung trang và điều tra hoạt động sau đăng nhập; không sao chép toàn bộ pipeline vào KLTN và không chuyển số liệu của bài thành kết quả ENG01. Tác giả cũng nêu hạn chế liên quan phân loại và truy cập trang.
+Locator: §2.2–2.4, hình pipeline và §5 Limitations. Hệ thống nghiên cứu website đầu tư crypto dùng nội dung được thu thập, OCR và phân loại hỗ trợ LLM; có thành phần đăng ký/đăng nhập để tìm dữ liệu sau xác thực và phân tích ví. Phạm vi và dữ liệu khác với việc người dùng nộp tin nhắn tiếng Việt. Dùng làm căn cứ tách phân tích URL, nội dung trang và điều tra hoạt động sau đăng nhập; không sao chép toàn bộ pipeline vào ENG01 và không chuyển số liệu của bài thành kết quả ENG01. Tác giả cũng nêu hạn chế liên quan phân loại và truy cập trang.
 
 ## S6 — FCA Synthetic Data Expert Group, 08/2025
 
 [Generating and Using Synthetic Data for Models in Financial Services: Governance Considerations](https://www.fca.org.uk/publication/corporate/synthetic-data-models-financial-services-governance.pdf). Trạng thái: READ, 46 trang PDF. Locator: §4.7–4.20, §4.39–4.45; trang PDF 28–33.
 
-Nguồn phân biệt tương đồng thống kê với chất lượng sử dụng downstream; đề cập Train-Synthetic-Test-Real và nguy cơ leakage/không khớp cấu trúc khi đánh giá. Dùng để tách kiểm thử phần mềm bằng mock khỏi xác nhận chất lượng ngoài thực tế. Không đòi KLTN phải có dữ liệu ngân hàng thật; nếu thiếu dữ liệu thật tương ứng thì giới hạn suy luận phải được công bố. Đây là thảo luận governance, không phải chứng nhận dataset mô phỏng của dự án.
+Nguồn phân biệt tương đồng thống kê với chất lượng sử dụng downstream; đề cập Train-Synthetic-Test-Real và nguy cơ leakage/không khớp cấu trúc khi đánh giá. Dùng để tách kiểm thử phần mềm bằng mock khỏi xác nhận chất lượng ngoài thực tế. Không đòi ENG01 phải có dữ liệu ngân hàng thật; nếu thiếu dữ liệu thật tương ứng thì giới hạn suy luận phải được công bố. Đây là thảo luận governance, không phải chứng nhận dataset mô phỏng của dự án.
 
 ## S7 — NIST AI RMF 1.0, 2023
 

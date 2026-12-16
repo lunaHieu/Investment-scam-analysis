@@ -12,10 +12,10 @@
 {
   "modules": {
     "workbench": {
-      "title": "KLTN Standalone Workbench",
+      "title": "ENG01 Standalone Workbench",
       "sub": "Single Investigation · Batch CSV · Model Inspector (+ ABSTAINED Card)",
       "status": "infra",
-      "role": "Giao diện Web SPA gồm 3 Tab điều hướng chính và 1 Thẻ ngữ cảnh ABSTAINED chuyên biệt phục vụ kiểm thử, trình diễn bảo vệ Khóa luận Tốt nghiệp độc lập và phân tích sai số.",
+      "role": "Giao diện Web SPA gồm 3 Tab điều hướng chính và 1 Thẻ ngữ cảnh ABSTAINED chuyên biệt phục vụ kiểm thử, trình diễn trình bày Dự án Tốt nghiệp độc lập và phân tích sai số.",
       "inputs": [
         "Văn bản tin nhắn, bài đăng mạng xã hội, kịch bản hội thoại hoặc URL đáng ngờ",
         "Tệp CSV hàng loạt tối đa 200 mẫu (Batch Audit) có hoặc không có cột ground-truth"
@@ -41,10 +41,10 @@
       "ref": "ENG01_05_UI_Workflow_v3.0.html (3 Tab chính + Thẻ ngữ cảnh ABSTAINED)"
     },
     "mfi01": {
-      "title": "NCKH MFI-01 / ORC-01 Orchestrator",
+      "title": "MFI MFI-01 / ORC-01 Orchestrator",
       "sub": "Hệ thống đa phương thức · Text + Image OCR + Audio",
       "status": "infra",
-      "role": "Hệ thống điều phối trung tâm của dự án NCKH, gọi ENG-01 như một microservice chuyên trách phân tích rủi ro văn bản.",
+      "role": "Hệ thống điều phối trung tâm của dự án MFI, gọi ENG-01 như một microservice chuyên trách phân tích rủi ro văn bản.",
       "inputs": [
         "Văn bản gốc người dùng nhập hoặc văn bản trích xuất từ ảnh chụp màn hình (source_channel='ocr_extracted')",
         "Cấu hình include_explanation=false để tối ưu độ trễ"
@@ -256,7 +256,7 @@
         "retrieved_cases[] (case_id, title, authority, similarity_score, summary)"
       ],
       "guards": [
-        "Chạy cục bộ hoàn toàn trong < 45ms; hoàn tất ở cuối Nhịp 1 nên phục vụ được cả chế độ include_explanation=false của NCKH và giữ nguyên retrieved_precedents khi ABSTAINED",
+        "Chạy cục bộ hoàn toàn trong < 45ms; hoàn tất ở cuối Nhịp 1 nên phục vụ được cả chế độ include_explanation=false của MFI và giữ nguyên retrieved_precedents khi ABSTAINED",
         "Độ tương đồng RAG chỉ dùng làm căn cứ tham chiếu, không làm thay đổi calibrated_risk_score"
       ],
       "links": [
@@ -357,7 +357,7 @@
       "title": "Offline Training, Calibration & M1–M4 Benchmark",
       "sub": "Huấn luyện · Hiệu chỉnh xác suất · Kiểm định đối chứng",
       "status": "v20",
-      "role": "Quy trình huấn luyện ngoại tuyến và đánh giá thực nghiệm 4 cấu hình đối chứng (M1 → M4) cho Khóa luận.",
+      "role": "Quy trình huấn luyện ngoại tuyến và đánh giá thực nghiệm 4 cấu hình đối chứng (M1 → M4) cho Dự án.",
       "inputs": [
         "Tập dữ liệu tin nhắn/bài đăng lừa đảo tài chính tiếng Việt đã gán nhãn và chia tách không rò rỉ (No Data Leakage)"
       ],
@@ -385,7 +385,7 @@
   "views": {
     "overview": {
       "title": "01 · Kiến trúc Tổng quan (Single Codebase · Dual Mode)",
-      "desc": "Cùng một lõi FastAPI + PostgreSQL phục vụ cả KLTN Workbench (include_explanation=true) và NCKH MFI-01/ORC-01 (include_explanation=false, P95 < 300ms).",
+      "desc": "Cùng một lõi FastAPI + PostgreSQL phục vụ cả ENG01 Workbench (include_explanation=true) và MFI MFI-01/ORC-01 (include_explanation=false, P95 < 300ms).",
       "w": 1120,
       "h": 760,
       "lanes": [
@@ -394,7 +394,7 @@
           12,
           1096,
           175,
-          "01  ·  CLIENT & INTEGRATION LAYER (KLTN WORKBENCH + NCKH MFI-01)",
+          "01  ·  CLIENT & INTEGRATION LAYER (ENG01 WORKBENCH + MFI MFI-01)",
           "online"
         ],
         [
@@ -1589,9 +1589,9 @@ function simulation() {
       : 'PostgreSQL (tsvector + pgvector) Search trả về 0 cảnh báo tương đồng trong 21 ms.');
 
     if (mode === 'false') {
-      add('mfi01', 'Chế độ NCKH (include_explanation=false): Ngắt luồng ngay sau RAG, trả JSON định lượng về ORC-01.');
+      add('mfi01', 'Chế độ MFI (include_explanation=false): Ngắt luồng ngay sau RAG, trả JSON định lượng về ORC-01.');
       add('PostgreSQL', 'Ghi 5 bảng PostgreSQL (WAL mode) kèm độ trễ từng chặng.');
-      statusBadge = isHigh ? 'HIGH_RISK (NCKH Fast)' : 'SAFE (NCKH Fast)';
+      statusBadge = isHigh ? 'HIGH_RISK (MFI Fast)' : 'SAFE (MFI Fast)';
       estLatency = '184 ms (< 300ms)';
     } else {
       llmCalls = 1;
@@ -1605,9 +1605,9 @@ function simulation() {
         add('llm_explainer', 'Fast LLM (1 call) tổng hợp Phiếu thẩm định 4 mục; Whitelist Validator xác nhận 100% mã luật & case_id hợp lệ.');
         estLatency = '1,120 ms';
       }
-      add('workbench', 'Hiển thị Phiếu thẩm định 4 mục + Tô sáng bằng chứng trên KLTN Workbench.');
+      add('workbench', 'Hiển thị Phiếu thẩm định 4 mục + Tô sáng bằng chứng trên ENG01 Workbench.');
       add('PostgreSQL', 'Lưu vết đầy đủ theo 11 bảng PostgreSQL của Protocol, gồm P1/P2 và audit_and_integration_logs.');
-      statusBadge = isHigh ? 'HIGH_RISK (KLTN XAI)' : 'SAFE (KLTN XAI)';
+      statusBadge = isHigh ? 'HIGH_RISK (ENG01 XAI)' : 'SAFE (ENG01 XAI)';
     }
   }
 

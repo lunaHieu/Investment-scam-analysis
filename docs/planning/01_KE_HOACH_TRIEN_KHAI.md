@@ -1,12 +1,12 @@
 # Kế hoạch triển khai ENG01 từ đầu
 
-Phiên bản 1.0; ngày 13/12/2026. Baseline: ENG01 v3.0 và ADD-01/02/03 v1.0 đã được chủ đề tài chọn áp dụng.
+Phiên bản 1.0; ngày 13/12/2026. Baseline: ENG01 v3.0 và ADD-01/02/03 v1.0 đã được chủ dự án chọn áp dụng.
 
 **Cập nhật 16/12/2026.** [Ma trận v4.1](../specs/eng01/v4.1/README.md) gắn User/Admin với [backlog hiện hành](BACKLOG.md). Ưu tiên BE-11 và BE-10 trước khi có model. Phần dưới ghi lại điểm xuất phát và các mốc dự kiến của kế hoạch gốc.
 
 ## 1. Mục tiêu và điểm xuất phát
 
-Xây dựng ENG01 thành một hệ thống KLTN chạy độc lập: tiếp nhận nội dung đầu tư và URL, tính P1 theo mô hình/policy đã khóa, đưa ra bằng chứng, hướng dẫn khi chưa đủ căn cứ, hỏi xác minh qua Agent và sinh giải thích theo KN-First. Sau khi KLTN ổn định, bàn giao adapter để tích hợp MFI-01.
+Xây dựng ENG01 thành một hệ thống ENG01 chạy độc lập: tiếp nhận nội dung đầu tư và URL, tính P1 theo mô hình/policy đã khóa, đưa ra bằng chứng, hướng dẫn khi chưa đủ căn cứ, hỏi xác minh qua Agent và sinh giải thích theo KN-First. Sau khi ENG01 ổn định, bàn giao adapter để tích hợp MFI-01.
 
 Người dùng xác nhận bắt đầu mới. Chưa có mã nguồn hoặc dữ liệu đã chuẩn bị; chưa xác định GPU và thời gian làm việc mỗi tuần. Vì vậy, kế hoạch chốt thứ tự và đầu ra, còn mốc ngày là mục tiêu điều hành cần cập nhật theo kết quả thực tế. Không mặc định có 16.202 bản ghi hoặc mô hình đạt chỉ số trong prototype.
 
@@ -23,12 +23,12 @@ Người dùng xác nhận bắt đầu mới. Chưa có mã nguồn hoặc dữ
 | BE | Backend, PostgreSQL và vận hành | API phân tích, batch, truy xuất, phiên xác minh; 11 bảng/migration theo lộ trình; TTL, lỗi, audit và đóng gói chạy | FND; CORE; hợp đồng Agent |
 | AGK | Agent, Knowledge và giải thích | Question bank, state machine tối đa 3 câu, P2 Shadow, KN search, template, một lần thử LLM và candidate review | CORE; BE; nguồn tri thức |
 | FE | Frontend Workbench | Nhập text/URL, kết quả/bằng chứng, guidance, hỏi đáp, batch và model inspector đọc số thật | Schema BE; endpoints thật |
-| VAL | Kiểm thử, thực nghiệm và hồ sơ KLTN | 58 ca nghiệm thu, benchmark M1–M4, calibration/coverage/XAI/latency, hướng dẫn tái lập và Chương 5 | Thực hiện xuyên suốt; đầu ra các phần |
-| INT | Adapter và chuyển giao NCKH | Mapping EngineResponse→AnalysisChannel, source/UTF-16, metadata Agent/KN, kiểm tra no-LLM và bàn giao | CORE/BE ổn định; phối hợp MFI |
+| VAL | Kiểm thử, thực nghiệm và hồ sơ ENG01 | 58 ca nghiệm thu, benchmark M1–M4, calibration/coverage/XAI/latency, hướng dẫn tái lập và Chương 5 | Thực hiện xuyên suốt; đầu ra các phần |
+| INT | Adapter và chuyển giao MFI | Mapping EngineResponse→AnalysisChannel, source/UTF-16, metadata Agent/KN, kiểm tra no-LLM và bàn giao | CORE/BE ổn định; phối hợp MFI |
 
 MLOps quản lý vòng đời dữ liệu và mô hình: từ dữ liệu đến artifact có thể tái lập. CORE tải artifact để suy luận trực tuyến. BE điều phối và lưu trữ; FE hiển thị kết quả từ BE. Agent không thay mô hình chấm điểm và không gọi LLM để tính P1/P2. INT chuyển đổi hợp đồng, không huấn luyện lại hoặc cộng điểm với engine khác.
 
-Các phần có thể chia cho nhiều người về sau, nhưng kế hoạch hiện tại không mặc định có nhân lực bổ sung hoặc gán việc của ENG01 cho ENG02/ENG03. Phần NCKH chung chỉ chốt trách nhiệm khi có bàn giao thực tế.
+Các phần có thể chia cho nhiều người về sau, nhưng kế hoạch hiện tại không mặc định có nhân lực bổ sung hoặc gán việc của ENG01 cho ENG02/ENG03. Phần MFI chung chỉ chốt trách nhiệm khi có bàn giao thực tế.
 
 ## 3. Thứ tự thực hiện và đường phụ thuộc
 
@@ -39,7 +39,7 @@ Thứ tự dưới đây là kế hoạch ban đầu ngày 13/12. Từ 15/12, d�
 3. Train/calibrate baseline, nạp artifact vào CORE và nối API với FE: đây là luồng đầu–cuối đầu tiên dùng kết quả thật.
 4. Hoàn thiện evidence, batch, log và kiểm thử để khóa bản core trước báo cáo tiến độ.
 5. Bổ sung encoder/hybrid và Agent/KN theo hợp đồng đã chốt; thực nghiệm từng thành phần.
-6. Đóng băng cấu hình, chạy đánh giá cuối, hoàn thiện báo cáo và bàn giao adapter NCKH.
+6. Đóng băng cấu hình, chạy đánh giá cuối, hoàn thiện báo cáo và bàn giao adapter MFI.
 
 Luồng phụ thuộc chính: dữ liệu → split → train/calibrate → artifact → inference → API → FE kết quả thật → nghiệm thu. Agent phụ thuộc P1 và service phiên; giải thích phụ thuộc evidence/KN. Không để FE hoặc LLM trở thành nơi tự tạo score khi backend chưa sẵn sàng.
 
@@ -101,7 +101,7 @@ Batch và Model Inspector làm sau luồng đơn. Inspector đọc run records/m
 
 FE không chấm điểm, không sửa quyết định và không suy luận nguồn chỉ từ tên miền chính thức. UI cần dùng được với bàn phím, màn hình nhỏ và nội dung dài; phần highlight escape HTML và kiểm tra locator.
 
-### 4.7. VAL: chất lượng và hồ sơ KLTN
+### 4.7. VAL: chất lượng và hồ sơ ENG01
 
 Viết kiểm thử gắn với ranh giới có rủi ro: policy, offset, schema, lưu P1, fact trùng, ngân sách LLM, TTL và lỗi từng phần. Dùng 58 ca ADD-03 làm sổ nghiệm thu, không thay thế mọi unit/integration test cần cho implementation.
 
@@ -109,11 +109,11 @@ Thực nghiệm chính: M1_STAT/M2_ENC/M3_RULE/M4_HYBRID, calibration, selective
 
 Viết song song: Chương 1–2 khi chốt bài toán/phương pháp; Chương 3 khi khóa dữ liệu/kiến trúc; Chương 4 khi có release; Chương 5 theo run records. Mỗi hình/bảng số liệu phải truy được về run và phiên bản.
 
-### 4.8. INT: chuẩn bị tích hợp, triển khai sau KLTN
+### 4.8. INT: chuẩn bị tích hợp, triển khai sau ENG01
 
-Thiết kế adapter và fixture sớm để ENG01 không khóa cứng UI/API theo một wire contract sai. Trong giai đoạn KLTN, chỉ làm phần tương thích và kiểm tra độc lập thuộc ENG01.
+Thiết kế adapter và fixture sớm để ENG01 không khóa cứng UI/API theo một wire contract sai. Trong giai đoạn ENG01, chỉ làm phần tương thích và kiểm tra độc lập thuộc ENG01.
 
-Sau khi core ổn định, viết projection thực sang AnalysisChannel, metadata câu hỏi/KN, source mapping và UTF-16. Tích hợp end-to-end với ORC-01/02 sau bàn giao KLTN và khi bên MFI có dịch vụ thật; không coi fixture là bằng chứng đã tích hợp cả ba engine.
+Sau khi core ổn định, viết projection thực sang AnalysisChannel, metadata câu hỏi/KN, source mapping và UTF-16. Tích hợp end-to-end với ORC-01/02 sau bàn giao ENG01 và khi bên MFI có dịch vụ thật; không coi fixture là bằng chứng đã tích hợp cả ba engine.
 
 ## 5. Lộ trình theo mốc
 
@@ -123,12 +123,12 @@ Sau khi core ổn định, viết projection thực sang AnalysisChannel, metada
 | S1 — Dữ liệu, rules và baseline | 16–22/12/2026 | Data/split manifest, FIN/URL đầu tiên, M1/calibration chạy thử trên validation | Có pipeline tái lập; nếu nguồn không đạt phải quyết định thay dữ liệu trong chặng này. |
 | S2 — Luồng core thật | 23–31/12/2026 | CORE+API+PostgreSQL+FE Single Investigation dùng artifact thật; batch cơ bản | Đầu vào→P1→evidence→UI đúng schema/policy; không còn điểm fixture trong luồng thật. |
 | S3 — Khóa bản báo cáo tiến độ | 01–07/01/2027 | Release eng01-v1.5-core, demo, kiểm thử cổng/offset/lỗi, báo cáo validation hiện có | Có thể chạy lại trên môi trường sạch; nêu rõ capability còn thiếu. |
-| Mốc báo cáo | 08–09/01/2027 | Demo core và hồ sơ tiến độ | Đây là mốc trong tài liệu đề cương/PID, cần đối chiếu lịch thực tế của trường khi được thông báo. |
+| Mốc báo cáo | 08–09/01/2027 | Demo core và hồ sơ tiến độ | Đây là mốc trong tài liệu kế hoạch dự án/PID, cần đối chiếu lịch thực tế của trường khi được thông báo. |
 | S4 — Nâng cấp có đối chứng | 10–22/01/2027 | Encoder/hybrid, Agent, KN-First và giải thích; cập nhật FE | Chỉ phát hành thành phần có artifact/tests; core ổn định vẫn được giữ để demo. |
-| Mốc rà soát với GVHD | 23–26/01/2027 | Sản phẩm và bản thảo hiện có để GVHD xem xét | Theo kế hoạch đề cương; chưa mặc định được xác nhận đủ điều kiện. |
+| Mốc rà soát với người rà soát | 23–26/01/2027 | Sản phẩm và bản thảo hiện có để người rà soát xem xét | Theo kế hoạch kế hoạch dự án; chưa mặc định được xác nhận đủ điều kiện. |
 | S5 — Thực nghiệm cuối và báo cáo | 23/01–10/02/2027 | Khóa model/policy, test cuối, Chương 5, tài liệu chạy | Test độc lập và số liệu có minh chứng; thay đổi sau khóa phải ghi phiên bản. |
-| S6 — Hoàn thiện hồ sơ KLTN | 11–25/02/2027, dự kiến | Sửa bản thảo, demo ổn định, hồ sơ theo yêu cầu khoa | Không tiếp tục mở thêm feature làm lệch kết quả đã báo cáo. |
-| S7 — Tích hợp NCKH | Sau bàn giao KLTN; dự kiến 03/2027 | Adapter thật và tích hợp ORC theo readiness chung | Có artifact/release và người nhận bàn giao; điều chỉnh lịch theo nghiệm thu KLTN thực tế. |
+| S6 — Hoàn thiện hồ sơ ENG01 | 11–25/02/2027, dự kiến | Sửa bản thảo, demo ổn định, hồ sơ theo yêu cầu khoa | Không tiếp tục mở thêm feature làm lệch kết quả đã báo cáo. |
+| S7 — Tích hợp MFI | Sau bàn giao ENG01; dự kiến 03/2027 | Adapter thật và tích hợp ORC theo readiness chung | Có artifact/release và người nhận bàn giao; điều chỉnh lịch theo nghiệm thu ENG01 thực tế. |
 
 S4 có nhiều việc độc lập nhưng không mặc định một người có thể hoàn thành tất cả trong 13 ngày. Ngày 22/12 và 07/01 phải rà soát lại dữ liệu, phần cứng, tốc độ làm và khối lượng còn lại để điều chỉnh. Nếu encoder/hybrid trễ, giữ core, ghi phần chưa đạt và trao đổi phạm vi thực tế; không thay bằng chỉ số mục tiêu.
 

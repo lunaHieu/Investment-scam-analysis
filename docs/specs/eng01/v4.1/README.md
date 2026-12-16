@@ -1,4 +1,4 @@
-# ENG01 v4.1 · Từ prototype đến hệ thống KLTN
+# ENG01 v4.1 · Từ prototype đến hệ thống ENG01
 
 Ngày nhập 16/12/2026, bản nguồn `2026-12-15-complete-01`. [Mở Workbench ngoại tuyến](ENG01_Workbench_v4.1.html) · [Xem 9 hành trình](ENG01_05_UI_Workflow_v4.1.html) · [Tra 22 màn hình](ENG01_04_Architecture_Explorer_v4.1.html) · [Đọc thứ tự triển khai của repo](../../../NEXT_STEPS.md)
 

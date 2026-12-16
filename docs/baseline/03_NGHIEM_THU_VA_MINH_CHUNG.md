@@ -105,9 +105,9 @@ Call counter phải lấy ở lớp gọi provider hoặc fake provider có ki�
 | EXP-04 | Dashboard lấy số từ fixture | Hiển thị FIXTURE/TARGET rõ ràng; không xuất vào bảng kết quả thực nghiệm thật. |
 | EXP-05 | Model thay hoặc policy threshold thay | Tăng version, ghi run mới, giữ kết quả cũ có nguồn. |
 
-## 6. Giao thức thực nghiệm KLTN
+## 6. Giao thức thực nghiệm ENG01
 
-Khóa bài toán và ý nghĩa nhãn trước khi báo cáo. Nhãn nội dung đáng ngờ, vụ việc đã xác minh, cảnh báo tham chiếu và thông tin đăng ký tổ chức phải được phân biệt. Bộ đề cương/ENG01 chưa tự chứng minh liên hệ giữa tất cả bản ghi và vụ lừa đảo đầu tư thực tế.
+Khóa bài toán và ý nghĩa nhãn trước khi báo cáo. Nhãn nội dung đáng ngờ, vụ việc đã xác minh, cảnh báo tham chiếu và thông tin đăng ký tổ chức phải được phân biệt. Bộ kế hoạch dự án/ENG01 chưa tự chứng minh liên hệ giữa tất cả bản ghi và vụ lừa đảo đầu tư thực tế.
 
 Tách train, validation và test theo nhóm trường hợp/thực thể/tên miền khi có căn cứ. Calibrator được fit trên phân vùng tách biệt hoặc dự đoán out-of-fold có thiết kế rõ; không fit và đánh giá trên cùng các nhãn. Khi làm stacking, meta-model phải dùng dự đoán out-of-fold hoặc tập riêng, tránh học từ dự đoán in-sample của nhánh con.
 
@@ -126,14 +126,14 @@ Khoảng tin cậy nếu báo cáo phải có phương pháp bootstrap phù hợ
 
 Random split so với group split là phân tích nhạy cảm về rò rỉ, không tự chứng minh group split hoàn toàn không rò rỉ. M4 không tăng chất lượng vẫn là kết quả hợp lệ; báo chi phí, lỗi, coverage và giới hạn. P2 theo delta heuristic cần đánh giá riêng như chính sách ưu tiên xác minh; không dùng Brier của P1 để tuyên bố P2 được hiệu chỉnh.
 
-H1 A/B, AB/BA và ELA thuộc đánh giá NCKH về giá trị giải thích đối với người dùng. Chúng không là điều kiện bắt buộc để hoàn thành phần thực nghiệm ENG01 độc lập. Khi thực hiện H1 thật, giữ cùng snapshot/điểm/trạng thái giữa A và B, khóa lựa chọn trước bước định vị ELA và dùng giao thức nghiên cứu đã được rà soát; không thay can thiệp bằng Agent/LLM mới giữa chừng.
+H1 A/B, AB/BA và ELA thuộc đánh giá MFI về giá trị giải thích đối với người dùng. Chúng không là điều kiện bắt buộc để hoàn thành phần thực nghiệm ENG01 độc lập. Khi thực hiện H1 thật, giữ cùng snapshot/điểm/trạng thái giữa A và B, khóa lựa chọn trước bước định vị ELA và dùng giao thức nghiên cứu đã được rà soát; không thay can thiệp bằng Agent/LLM mới giữa chừng.
 
 ## 7. Gate bàn giao không cần sửa tài liệu gốc
 
 | Gate bổ sung | Đầu ra để kiểm tra | Điều kiện qua |
 | --- | --- | --- |
 | A0 — Baseline đặc tả | ADD-01/02/03, source manifest, danh sách issue | Người thực hiện biết nguồn chuẩn; không còn mơ hồ về policy/adapter trong phạm vi đã chốt. |
-| A1 — Core KLTN | Artifact thật, extractor, policy và API ENG01 | Ca POL đạt; phản hồi không dùng số fixture; dữ liệu/split có truy vết. |
+| A1 — Core ENG01 | Artifact thật, extractor, policy và API ENG01 | Ca POL đạt; phản hồi không dùng số fixture; dữ liệu/split có truy vết. |
 | A2 — Giải thích và xác minh độc lập | Evidence, attribution nếu có, KN/fallback, Agent | Ca tương ứng đạt; thiếu thành phần phải giảm phạm vi tuyên bố, không giả hoàn thành. |
 | A3 — Tích hợp MFI | Adapter thật, schema/semantic validation, snapshot | Ca ADP/Agent/KN tích hợp đạt; không gọi LLM chồng chéo; không cộng điểm ba engine. |
 | A4 — Báo cáo thực nghiệm | Manifest, raw predictions, run records, bảng kết quả | Mã cấu hình nhất quán; số liệu truy được về run; hạn chế được công bố. |

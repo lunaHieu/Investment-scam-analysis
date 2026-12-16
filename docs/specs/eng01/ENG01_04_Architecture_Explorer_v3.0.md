@@ -8,16 +8,16 @@ SHA-256 nguồn: `d1765201fbb2d18a4f93f442ec1df8935ef0005c31bf9a5842d8e7273713c2
 
 E01
 
-KLTN · ENG-01 v3.0 · NCKH MFI-01 READY
+ENG01 · ENG-01 v3.0 · MFI MFI-01 READY
 
 ## Architecture Explorer · Text Scam & Financial Claim Risk Engine
 
-Kiến trúc Lai (Neuro-Symbolic) · Dual-Mode (Standalone KLTN & Plug-in ORC-01) · 2-Gate ABSTAINED
+Kiến trúc Lai (Neuro-Symbolic) · Dual-Mode (Standalone ENG01 & Plug-in ORC-01) · 2-Gate ABSTAINED
 
 OpenAPI 3.1.0 · PostgreSQL 11 bảng
 In sơ đồ
 
-**Single Codebase · Dual Mode**true (KLTN XAI) · false (NCKH < 300ms)
+**Single Codebase · Dual Mode**true (ENG01 XAI) · false (MFI < 300ms)
 
 **2-Gate ABSTAINED**Cổng 1 Thiếu ngữ cảnh · Cổng 2 Bất định [0.42, 0.58]
 
@@ -47,12 +47,12 @@ Interactive Decision Walkthrough
 
 ### Mô phỏng Luồng Quyết định & Kiểm soát 2 Cổng ABSTAINED
 
-Kiểm thử hành vi định tuyến của ENG-01 theo chế độ gọi (KLTN vs NCKH), loại đầu vào văn bản và tình huống sự cố LLM.
+Kiểm thử hành vi định tuyến của ENG-01 theo chế độ gọi (ENG01 vs MFI), loại đầu vào văn bản và tình huống sự cố LLM.
 
 Chế độ gọi API (include_explanation)
 
-true — KLTN Standalone Workbench (Đầy đủ Phiếu XAI 4 mục)
-false — NCKH MFI-01 / ORC-01 Plug-in (Tối ưu P95 < 300ms)
+true — ENG01 Standalone Workbench (Đầy đủ Phiếu XAI 4 mục)
+false — MFI MFI-01 / ORC-01 Plug-in (Tối ưu P95 < 300ms)
 
 Kịch bản đầu vào văn bản
 
@@ -69,9 +69,9 @@ LLM sinh mã luật / trích dẫn ngoài Whitelist
 
 Nguyên tắc bất biến: Mọi điểm số, nhãn rủi ro và trạng thái ABSTAINED được chốt xong ở Khối 1 trước khi gọi LLM.
 
-#### Chiến lược Tích hợp & Phân tầng Rủi ro (KLTN ↔ NCKH)
+#### Chiến lược Tích hợp & Phân tầng Rủi ro (ENG01 ↔ MFI)
 
-ENG-01 được thiết kế theo nguyên lý **Single Codebase · Dual Mode**: dùng chung một nhân xử lý FastAPI và PostgreSQL duy nhất. Khi phục vụ bảo vệ KLTN độc lập, cờ `include_explanation=true` kích hoạt trọn vẹn 9 bước kèm Phiếu thẩm định 4 mục; khi tích hợp làm *Text Risk Engine* cho hệ thống đa phương thức `MFI-01 / ORC-01` của nhóm NCKH, cờ `include_explanation=false` ngắt luồng ngay sau bước Local RAG để trả JSON định lượng trong < 300ms, tránh trùng lặp tầng tổng hợp ngôn ngữ.
+ENG-01 được thiết kế theo nguyên lý **Single Codebase · Dual Mode**: dùng chung một nhân xử lý FastAPI và PostgreSQL duy nhất. Khi phục vụ trình bày ENG01 độc lập, cờ `include_explanation=true` kích hoạt trọn vẹn 9 bước kèm Phiếu thẩm định 4 mục; khi tích hợp làm *Text Risk Engine* cho hệ thống đa phương thức `MFI-01 / ORC-01` của nhóm MFI, cờ `include_explanation=false` ngắt luồng ngay sau bước Local RAG để trả JSON định lượng trong < 300ms, tránh trùng lặp tầng tổng hợp ngôn ngữ.
 
 Lộ trình phát triển chia 2 pha: **v1.5-core** (khóa trước 08/01/2027) đảm bảo toàn bộ API, 9 luật miền, 2 cổng từ chối và PostgreSQL chạy thông suốt; **v3.0-hybrid** (trước 22/01/2027) nâng cấp lên PhoBERT/BGE-M3, Isotonic Calibration và XAI 2 tầng.
 
@@ -85,15 +85,15 @@ PostgreSQL 15+ (11 Bảng Chuẩn hóa): 1. analysis_requests, 2. extracted_feat
 
 ## Các khối kiến trúc từ dữ liệu nhúng
 
-### workbench — KLTN Standalone Workbench
+### workbench — ENG01 Standalone Workbench
 
-**title:** KLTN Standalone Workbench
+**title:** ENG01 Standalone Workbench
 
 **sub:** Single Investigation · Batch CSV · Model Inspector (+ ABSTAINED Card)
 
 **status:** infra
 
-**role:** Giao diện Web SPA gồm 3 Tab điều hướng chính và 1 Thẻ ngữ cảnh ABSTAINED chuyên biệt phục vụ kiểm thử, trình diễn bảo vệ Khóa luận Tốt nghiệp độc lập và phân tích sai số.
+**role:** Giao diện Web SPA gồm 3 Tab điều hướng chính và 1 Thẻ ngữ cảnh ABSTAINED chuyên biệt phục vụ kiểm thử, trình diễn trình bày Dự án Tốt nghiệp độc lập và phân tích sai số.
 
 **inputs**
 
@@ -124,15 +124,15 @@ PostgreSQL 15+ (11 Bảng Chuẩn hóa): 1. analysis_requests, 2. extracted_feat
 
 **ref:** ENG01_05_UI_Workflow_v3.0.html (3 Tab chính + Thẻ ngữ cảnh ABSTAINED)
 
-### mfi01 — NCKH MFI-01 / ORC-01 Orchestrator
+### mfi01 — MFI MFI-01 / ORC-01 Orchestrator
 
-**title:** NCKH MFI-01 / ORC-01 Orchestrator
+**title:** MFI MFI-01 / ORC-01 Orchestrator
 
 **sub:** Hệ thống đa phương thức · Text + Image OCR + Audio
 
 **status:** infra
 
-**role:** Hệ thống điều phối trung tâm của dự án NCKH, gọi ENG-01 như một microservice chuyên trách phân tích rủi ro văn bản.
+**role:** Hệ thống điều phối trung tâm của dự án MFI, gọi ENG-01 như một microservice chuyên trách phân tích rủi ro văn bản.
 
 **inputs**
 
@@ -419,7 +419,7 @@ PostgreSQL 15+ (11 Bảng Chuẩn hóa): 1. analysis_requests, 2. extracted_feat
 
 **guards**
 
-- Chạy cục bộ hoàn toàn trong < 45ms; hoàn tất ở cuối Nhịp 1 nên phục vụ được cả chế độ include_explanation=false của NCKH và giữ nguyên retrieved_precedents khi ABSTAINED
+- Chạy cục bộ hoàn toàn trong < 45ms; hoàn tất ở cuối Nhịp 1 nên phục vụ được cả chế độ include_explanation=false của MFI và giữ nguyên retrieved_precedents khi ABSTAINED
 - Độ tương đồng RAG chỉ dùng làm căn cứ tham chiếu, không làm thay đổi calibrated_risk_score
 
 **links**
@@ -555,7 +555,7 @@ PostgreSQL 15+ (11 Bảng Chuẩn hóa): 1. analysis_requests, 2. extracted_feat
 
 **status:** v20
 
-**role:** Quy trình huấn luyện ngoại tuyến và đánh giá thực nghiệm 4 cấu hình đối chứng (M1 → M4) cho Khóa luận.
+**role:** Quy trình huấn luyện ngoại tuyến và đánh giá thực nghiệm 4 cấu hình đối chứng (M1 → M4) cho Dự án.
 
 **inputs**
 
@@ -589,12 +589,12 @@ PostgreSQL 15+ (11 Bảng Chuẩn hóa): 1. analysis_requests, 2. extracted_feat
 
 ### overview — 01 · Kiến trúc Tổng quan (Single Codebase · Dual Mode)
 
-Cùng một lõi FastAPI + PostgreSQL phục vụ cả KLTN Workbench (include_explanation=true) và NCKH MFI-01/ORC-01 (include_explanation=false, P95 < 300ms).
+Cùng một lõi FastAPI + PostgreSQL phục vụ cả ENG01 Workbench (include_explanation=true) và MFI MFI-01/ORC-01 (include_explanation=false, P95 < 300ms).
 
 | Khối trong góc nhìn | Tên |
 | --- | --- |
-| workbench | KLTN Standalone Workbench |
-| mfi01 | NCKH MFI-01 / ORC-01 Orchestrator |
+| workbench | ENG01 Standalone Workbench |
+| mfi01 | MFI MFI-01 / ORC-01 Orchestrator |
 | gateway | FastAPI Gateway &amp; Router |
 | batch_worker | Batch Audit Worker (CSV) |
 | normalizer | Bước 01 · Text &amp; URL Normalizer |
@@ -642,8 +642,8 @@ Chi tiết luồng thực thi từ chuẩn hóa văn bản, đánh giá lai, ki�
 | rag | Bước 06 · Local Knowledge Base &amp; Hybrid RAG |
 | llm_explainer | Bước 07 · Controlled XAI Tầng 2 (Fast LLM + Validator) |
 | PostgreSQL | PostgreSQL 11 bảng + tsvector/pgvector + WAL Mode |
-| mfi01 | NCKH MFI-01 / ORC-01 Orchestrator |
-| workbench | KLTN Standalone Workbench |
+| mfi01 | MFI MFI-01 / ORC-01 Orchestrator |
+| workbench | ENG01 Standalone Workbench |
 
 | Từ | Đến | Nhãn | Loại |
 | --- | --- | --- | --- |

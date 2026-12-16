@@ -38,7 +38,7 @@ VAL-01,VAL,Sổ nghiệm thu và tests policy/schema/offset,FND-02,S1-S3,58 ca A
 VAL-02,VAL,Khóa core và diễn tập báo cáo tiến độ,BE-07;FE-03;VAL-01,S3,Release core và danh sách capability còn thiếu; demo tái lập,NOT_STARTED,,,,
 VAL-03,VAL,Ablation/calibration/coverage/XAI/latency trên cấu hình khóa,CORE-06;AGK-07;FE-05,S5,"Raw predictions, run records, test holdout và mẫu số đầy đủ. Gắn RQ1–RQ6 với minh chứng và phần chưa đo",NOT_STARTED,,,,
 VAL-04,VAL,Viết Chương 1-4 và hồ sơ dữ liệu/thiết kế,MLO-01;FND-02,S1-S5,Bản thảo cập nhật theo đầu ra thực; không chờ cuối kỳ,NOT_STARTED,,,,
-VAL-05,VAL,"Chương 5, hướng dẫn tái lập và đóng băng KLTN",VAL-03;VAL-04,S5-S6,Mỗi bảng số liệu truy được về run; giới hạn/capability chưa đạt công khai,NOT_STARTED,,,,
+VAL-05,VAL,"Chương 5, hướng dẫn tái lập và đóng băng ENG01",VAL-03;VAL-04,S5-S6,Mỗi bảng số liệu truy được về run; giới hạn/capability chưa đạt công khai,NOT_STARTED,,,,
 INT-01,INT,Thiết kế mapping adapter và fixture riêng,FND-02,S1,EngineResponse và AnalysisChannel tách rõ; metadata Agent/KN không nhét vào wire,NOT_STARTED,,,,
 INT-02,INT,Viết adapter thật và kiểm tra semantic/schema/no-LLM,BE-03;INT-01,Sau core ổn định,"Score không đổi, UTF-16 đúng, ABSTAINED projection đúng",NOT_STARTED,,,,
 INT-03,INT,Bàn giao release và tích hợp ORC khi MFI sẵn sàng,INT-02;VAL-05,S7,"Biên bản bàn giao, test backend thật; không claim từ fixture",NOT_STARTED,,,,

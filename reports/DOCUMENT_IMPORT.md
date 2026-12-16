@@ -4,7 +4,7 @@ Ngày 13/12/2026. Kết quả: PASS. Điểm bắt đầu: [docs/README.md](../d
 
 ## Phạm vi
 
-- Chuyển 14 tài liệu nguồn sang Markdown: 7 ENG01 v3.0, 6 MFI-01 v0.9 và đề cương KLTN.
+- Chuyển 14 tài liệu nguồn sang Markdown: 7 ENG01 v3.0, 6 MFI-01 v0.9 và kế hoạch dự án ENG01.
 - Đưa bộ bổ sung v1.0, kế hoạch v1.0, backlog, acceptance tracker, claim register và 4 fixture JSON vào repo.
 - Giữ 7 phụ lục Markdown cho dữ liệu/mã/sơ đồ nhúng từ HTML. Nội dung JavaScript chỉ được trích xuất, không thực thi.
 - Thêm mục lục phân biệt đặc tả, baseline, kế hoạch, bối cảnh và hướng dẫn triển khai. Có 42 tệp Markdown trong docs, bao gồm 5 hướng dẫn đã có.

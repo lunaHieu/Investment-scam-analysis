@@ -60,7 +60,7 @@ Các rủi ro khác là nhóm gần trùng chưa phát hiện, ngưỡng chọn 
 
 Source registry ACTIVE là trạng thái cấu hình tự khai, không xác thực nguồn. Feedback không tự là ground truth. Các số 16.202 bản ghi, 838 mẫu và metric v3 là LEGACY_UNVERIFIED đến khi có artifact tái lập. Không suy giảm mất tiền hoặc hiệu quả trên dân số từ việc hoàn thành một tác vụ prototype.
 
-## 7. Bố cục KLTN và thứ tự tiếp theo
+## 7. Bố cục ENG01 và thứ tự tiếp theo
 
 | Chương | Nội dung cần thể hiện |
 |---|---|
@@ -76,4 +76,4 @@ Source registry ACTIVE là trạng thái cấu hình tự khai, không xác th�
 
 Đối chiếu `ENG01_01_PRD_v4.1.docx`, `ENG01_06_Data_and_ML_Experiment_v4.1.docx`, `ENG01_10_AgentOps_and_Evaluation_v4.1.docx`, `ENG01_11_Testing_and_Acceptance_v4.1.docx`, `ENG01_12_Knowledge_Update_v4.1.docx` và `validation/VALIDATION_REPORT.md`.
 
-V4.1 cập nhật phần hệ thống đã hoàn thành, số kiểm thử và trạng thái từng RQ; giữ thiết kế đối chứng và mối đe dọa tính hợp lệ. Chưa khẳng định tính mới thuật toán, hiệu quả thực tế hoặc đáp ứng toàn bộ quy chuẩn trình bày KLTN của trường.
+V4.1 cập nhật phần hệ thống đã hoàn thành, số kiểm thử và trạng thái từng RQ; giữ thiết kế đối chứng và mối đe dọa tính hợp lệ. Chưa khẳng định tính mới thuật toán, hiệu quả thực tế hoặc đáp ứng toàn bộ quy chuẩn trình bày ENG01 của trường.

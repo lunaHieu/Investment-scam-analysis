@@ -8,7 +8,7 @@ MFI_03_CORE_FEATURES (v0.9) — ĐẶC TẢ CHỨC NĂNG, AGENT TẬP TRUNG & KN
 
 Bảo toàn CF01–CF13, AT01–AT30, CASE-01–CASE-18 · Nâng cấp ORC-01/ORC-02, PostgreSQL & Knowledge Promotion
 
-## 1. Kiến trúc Nối Agent KLTN lên NCKH (0–1 LLM Call/Phiên)
+## 1. Kiến trúc Nối Agent ENG01 lên MFI (0–1 LLM Call/Phiên)
 
 Bước 1 (P1 Parallel): ORC-01 gọi song song /api/v1/scam/analyze, /api/v1/phishing/analyze, /api/v1/deepfake/analyze với include_explanation=false (tắt hoàn toàn LLM ở 3 ENG). Các ENG trả EngineResponse gồm P1 bất biến, XAI Tầng 1 và candidate_questions[].
 

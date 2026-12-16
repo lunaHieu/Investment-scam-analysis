@@ -44,7 +44,7 @@ P1 là điểm rủi ro kỹ thuật bất biến. Khi 0.35 ≤ P1 < 0.85 hoặc
 
 2) LLM 1-Shot (khi KN MISS & include_explanation=true): Gọi Fast LLM tối đa 1 lần (timeout 3.0s, fallback Deterministic Template) qua Whitelist Validator; đồng thời tách chữ ký mẫu đã khử PII ghi vào bảng kb_candidates (status='PENDING_REVIEW').
 
-3) Offline Knowledge Update: Quản trị viên/GVHD duyệt từ kb_candidates → publish vào knowledge_base & question_bank (gắn kb_version). Lần sau gặp biến thể tương tự sẽ HIT trực tiếp KN mà không gọi LLM.
+3) Offline Knowledge Update: Quản trị viên/người rà soát duyệt từ kb_candidates → publish vào knowledge_base & question_bank (gắn kb_version). Lần sau gặp biến thể tương tự sẽ HIT trực tiếp KN mà không gọi LLM.
 
 ## 4. Lược đồ PostgreSQL 15+ (11 Bảng Chuẩn hóa)
 
@@ -66,16 +66,16 @@ P1 là điểm rủi ro kỹ thuật bất biến. Khi 0.35 ≤ P1 < 0.85 hoặc
 ## 5. Hợp đồng OpenAPI 3.1.0 & Chuẩn EngineResponse (Plug-and-Play MFI-01)
 
 
-| Method &amp; Endpoint | Vai trò | Ghi chú KLTN / NCKH |
+| Method &amp; Endpoint | Vai trò | Ghi chú ENG01 / MFI |
 | --- | --- | --- |
 | GET /api/v1/scam/health | Kiểm tra sức khỏe &amp; kết nối PostgreSQL | Trả engine_id='ENG-01', version='3.0.0', db='postgresql', kb_version |
-| POST /api/v1/scam/analyze | Phân tích đơn lẻ (Text/URL) → EngineResponse | include_explanation=true (KLTN) &#124; false (MFI-01 ORC-01) |
+| POST /api/v1/scam/analyze | Phân tích đơn lẻ (Text/URL) → EngineResponse | include_explanation=true (ENG01) &#124; false (MFI-01 ORC-01) |
 | POST /api/v1/scam/analyze/batch | Phân tích hàng loạt CSV (Ablation/Audit) | include_explanation=false mặc định; file tạm có TTL tự dọn |
-| POST /api/v1/scam/verify/start | Mở phiên Agent V2 (KLTN độc lập) | Trả câu hỏi đầu tiên từ question_bank (0 LLM) |
+| POST /api/v1/scam/verify/start | Mở phiên Agent V2 (ENG01 độc lập) | Trả câu hỏi đầu tiên từ question_bank (0 LLM) |
 | POST /api/v1/scam/verify/answer | Gửi trả lời &amp; tính P2 Shadow | Không ghi đè p1_assessment |
 | GET /api/v1/scam/assessments/{request_id} | Truy xuất hồ sơ P1, P2 Shadow &amp; Trace | Phục vụ Workbench &amp; kiểm toán |
 
-// RESPONSE SCHEMA CHUẨN HÓA (EngineResponse — Dùng chung cho KLTN & MFI-01)
+// RESPONSE SCHEMA CHUẨN HÓA (EngineResponse — Dùng chung cho ENG01 & MFI-01)
 {
   "request_id": "req_20261212_001",
   "engine_id": "ENG-01",

@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Hoàn thành ENG01 chạy độc lập cho KLTN, có phân tích và thực nghiệm thật; sau đó bàn giao adapter MFI theo ADD-02.
+**Goal:** Hoàn thành ENG01 chạy độc lập cho ENG01, có phân tích và thực nghiệm thật; sau đó bàn giao adapter MFI theo ADD-02.
 
 **Architecture:** Giữ modular monolith hiện có. MLOps xử lý dữ liệu/train ngoại tuyến; application điều phối domain và các port, infrastructure nạp model/DB/provider, HTTP và FE chỉ chuyển giao và hiển thị kết quả. Triển khai core trước, sau đó hybrid, Agent/Knowledge và tích hợp MFI.
 
@@ -10,9 +10,9 @@
 
 **Spec:** [PRD](../../specs/eng01/ENG01_01_PRD_v3.0.md), [PID](../../specs/eng01/ENG01_02_PID_v3.0.md), [ADD-01](../../baseline/01_QUYET_DINH_THONG_NHAT.md), [ADD-02](../../baseline/02_HOP_DONG_TICH_HOP.md), [ADD-03](../../baseline/03_NGHIEM_THU_VA_MINH_CHUNG.md).
 
-Ngày lập: 13/12/2026. Đây là kế hoạch điều hành từ hiện trạng repo, bổ sung cho [kế hoạch ban đầu](../../planning/01_KE_HOACH_TRIEN_KHAI.md). Không ước lượng theo giờ/tuần. Các mốc lấy từ PID/đề cương, chưa xác nhận là lịch chính thức của trường.
+Ngày lập: 13/12/2026. Đây là kế hoạch điều hành từ hiện trạng repo, bổ sung cho [kế hoạch ban đầu](../../planning/01_KE_HOACH_TRIEN_KHAI.md). Không ước lượng theo giờ/tuần. Các mốc lấy từ PID/kế hoạch dự án, chưa xác nhận là lịch chính thức của trường.
 
-**Điều chỉnh phạm vi ngày 13/12/2026:** Theo yêu cầu chủ đề tài, phần ML có người khác tìm dataset và thực hiện nên tạm hoãn trong luồng công việc hiện tại. Không tiếp tục acquisition, làm sạch/split, train/calibration hoặc encoder/fusion. Giữ các task này làm yêu cầu bàn giao; ưu tiên contract, normalizer/rules, backend, frontend và chính sách Agent/Knowledge có thể kiểm thử độc lập. Chưa có ngày bàn giao ML nên các mốc phát hành có model dưới đây là có điều kiện.
+**Điều chỉnh phạm vi ngày 13/12/2026:** Theo yêu cầu chủ dự án, phần ML có người khác tìm dataset và thực hiện nên tạm hoãn trong luồng công việc hiện tại. Không tiếp tục acquisition, làm sạch/split, train/calibration hoặc encoder/fusion. Giữ các task này làm yêu cầu bàn giao; ưu tiên contract, normalizer/rules, backend, frontend và chính sách Agent/Knowledge có thể kiểm thử độc lập. Chưa có ngày bàn giao ML nên các mốc phát hành có model dưới đây là có điều kiện.
 
 **Rà soát kỹ thuật trước khi tiếp tục:** Bốn quyết định được chốt về phương pháp trong [ADR index](../../adr/README.md), winner thực nghiệm còn chờ ML/KB evaluation. Đọc [audit rulebase](../../reviews/2026-12-13-rulebase-audit.md) trước khi viết/bật detector; rà độ rộng, ngữ cảnh, precision/prevalence và tác động severity. Chưa đổi catalog/weights/policy hoặc mở lại ML.
 
@@ -67,7 +67,7 @@ Không dựng lại setup/DB đã có. Không đổi trạng thái backlog chỉ
 Ba mức bàn giao:
 
 1. **Core cho báo cáo tiến độ:** data/split manifest, M1/calibrator, detector được nghiệm thu, policy, API, lưu/truy xuất, FE đơn, batch cơ bản và demo tái lập.
-2. **KLTN hoàn chỉnh:** các nhánh hybrid có đối chứng, Agent/P2, KN/template/fallback, luồng LLM có kiểm soát, báo cáo thực nghiệm và tài liệu tái lập. Thành phần chưa đạt phải được công khai; thay phạm vi cam kết cần quyết định riêng.
+2. **ENG01 hoàn chỉnh:** các nhánh hybrid có đối chứng, Agent/P2, KN/template/fallback, luồng LLM có kiểm soát, báo cáo thực nghiệm và tài liệu tái lập. Thành phần chưa đạt phải được công khai; thay phạm vi cam kết cần quyết định riêng.
 3. **MFI-ready:** adapter và bàn giao kiểm chứng với phía nhận; không xây thay ENG02/03 hay ORC.
 
 ## 2. Lộ trình và cổng chuyển chặng
@@ -80,10 +80,10 @@ Ba mức bàn giao:
 | S3 | 01–07/01/2027 | Task 7 theo capability đã có; tích hợp artifact nếu được bàn giao | Chỉ khóa release core có score khi artifact hợp lệ và end-to-end đã đạt; nếu chưa có thì bàn giao bản không ML |
 | Báo cáo | 08–09/01/2027 | Demo phần đã hoàn thành và trạng thái chờ bàn giao ML | Không cam kết demo model thật khi chưa nhận artifact; theo lịch PID |
 | S4 | 10–22/01/2027 | Hoàn thiện Task 8–9; tích hợp baseline/hybrid nếu ML bàn giao | Chính sách độc lập có thể nghiệm thu bằng harness; runtime có score phải có model thật |
-| Rà soát GVHD | 23–26/01/2027 | Bản thảo và kết quả hiện có | Ghi nhận góp ý thực tế, không tự nhận đã được duyệt |
+| Rà soát người rà soát | 23–26/01/2027 | Bản thảo và kết quả hiện có | Ghi nhận góp ý thực tế, không tự nhận đã được duyệt |
 | S5 | 23/01–10/02/2027 | Task 11 phần hệ thống/báo cáo; thực nghiệm ML khi có bàn giao | Đánh giá model chờ artifact/data/split/run records; phần hệ thống tiếp tục độc lập |
 | S6 | 11–25/02/2027, dự kiến | Sửa bản thảo, đóng gói và diễn tập | Bộ bàn giao tái lập, feature freeze |
-| S7 | Sau nghiệm thu KLTN, dự kiến 03/2027 | Task 12 | Test adapter và biên bản nhận bàn giao thực tế |
+| S7 | Sau nghiệm thu ENG01, dự kiến 03/2027 | Task 12 | Test adapter và biên bản nhận bàn giao thực tế |
 
 Đường ưu tiên hiện tại: **contract input/Source và inference port → normalizer/mapping → rules → backend/persistence → FE/batch → Agent/Knowledge → tích hợp artifact khi bàn giao**. Task 1 phần dữ liệu, Task 2, Task 4 và Task 10 tạm hoãn. Giữ tối đa hai đầu việc đang mở; không khởi động đồng thời cả chín workstream.
 
@@ -224,7 +224,7 @@ Backlog: MLO-05/06, CORE-06. Phụ thuộc baseline/split ổn định; không c
 - [ ] So sánh M1_STAT/M2_ENC/M3_RULE/M4_HYBRID trên cùng tập đủ tín hiệu và báo coverage; thiếu encoder thì gọi biến thể M4_CORE.
 - [ ] Verify inference/evaluation parity và latency; chỉ phát hành version mới khi artifact/test đủ. Không có cải thiện thì báo nguyên kết quả, giữ cấu hình core để demo.
 
-### Task 11 — Thực nghiệm cuối và hồ sơ KLTN
+### Task 11 — Thực nghiệm cuối và hồ sơ ENG01
 
 Backlog: VAL-03/04/05. Viết Chương 1–4 xuyên suốt; phần thực nghiệm cuối phụ thuộc cấu hình đã khóa ở Task 8–10.
 

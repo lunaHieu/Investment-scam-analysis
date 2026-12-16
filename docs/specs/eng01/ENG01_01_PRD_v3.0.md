@@ -6,17 +6,17 @@ SHA-256 nguồn: `4aa306bdd08e3261e0aa62d52355c5f3a87df309796d4b9e97f650571fdb42
 
 ENG01_01_PRD (v3.0) — INVESTMENT SCAM INTELLIGENCE ENGINE
 
-Tài liệu Đặc tả Yêu cầu Sản phẩm · Chuẩn hóa KLTN & Plug-and-Play NCKH MFI-01 (PostgreSQL · Agent V2 · KN-First)
+Tài liệu Đặc tả Yêu cầu Sản phẩm · Chuẩn hóa ENG01 & Plug-and-Play MFI MFI-01 (PostgreSQL · Agent V2 · KN-First)
 
 
 | Thuộc tính | Giá trị chuẩn hóa (v3.0) |
 | --- | --- |
 | Mã Engine / Tài liệu | ENG-01 / ENG01_01_PRD (Phiên bản 3.0 — Đồng bộ ENG-02, ENG-03 &amp; MFI-01) |
-| Đề tài KLTN | Nghiên cứu và xây dựng hệ thống trí tuệ nhân tạo hỗ trợ cảnh báo sớm và giải thích rủi ro lừa đảo đầu tư trực tuyến |
-| Sinh viên thực hiện | Phụ trách ENG01 — Mã SV: [MSSV đã ẩn] — Lớp [Lớp đã ẩn] — Khoa CNTT (HUNRE) |
-| Giảng viên hướng dẫn | ThS. Giảng viên hướng dẫn (Quy chuẩn trình bày theo Quyết định 5398) |
+| Đề tài ENG01 | Nghiên cứu và xây dựng hệ thống trí tuệ nhân tạo hỗ trợ cảnh báo sớm và giải thích rủi ro lừa đảo đầu tư trực tuyến |
+| Thành viên dự án thực hiện | Phụ trách ENG01  |
+| Người rà soát |  Người rà soát (Quy chuẩn trình bày theo Quyết định 5398) |
 | Lưu trữ &amp; Giao thức | PostgreSQL 15+ (JSONB, tsvector/pgvector) · OpenAPI 3.1.0 REST Contract |
-| Tương thích hệ sinh thái | Độc lập cho KLTN (include_explanation=true) &amp; Plug-and-Play vào MFI-01 (include_explanation=false) |
+| Tương thích hệ sinh thái | Độc lập cho ENG01 (include_explanation=true) &amp; Plug-and-Play vào MFI-01 (include_explanation=false) |
 
 ## 1. Bối cảnh Bài toán & Định vị Sản phẩm
 
@@ -27,9 +27,9 @@ Lừa đảo đầu tư trực tuyến thường giả danh công ty quản lý 
 
 | Tác nhân | Bối cảnh sử dụng | Giá trị nhận được |
 | --- | --- | --- |
-| Nhà đầu tư cá nhân (KLTN) | Kiểm tra tin nhắn, bài quảng cáo hoặc URL sàn/quỹ trước khi chuyển tiền. | Nhận điểm P1 hiệu chỉnh (&lt; 300ms), bằng chứng tô sáng, câu hỏi xác minh Agent V2 và phiếu thẩm định 4 mục dễ hiểu. |
-| Hội đồng Đánh giá KLTN | Kiểm thử độ chính xác, calibration (Brier Score), ABSTAINED 2 cổng và XAI 2 tầng. | Theo dõi đối chứng thực nghiệm M1–M4, biểu đồ 4 trục tín hiệu, luồng cập nhật tri thức KN và Audit Log PostgreSQL. |
-| Orchestrator NCKH (MFI-01) | Gọi POST /api/v1/scam/analyze với include_explanation=false. | Nhận EngineResponse chuẩn hóa (&lt; 300ms) gồm P1, XAI Tầng 1 và candidate_questions để MFI-01 tổng hợp liên kênh. |
+| Nhà đầu tư cá nhân (ENG01) | Kiểm tra tin nhắn, bài quảng cáo hoặc URL sàn/quỹ trước khi chuyển tiền. | Nhận điểm P1 hiệu chỉnh (&lt; 300ms), bằng chứng tô sáng, câu hỏi xác minh Agent V2 và phiếu thẩm định 4 mục dễ hiểu. |
+| Hội đồng Đánh giá ENG01 | Kiểm thử độ chính xác, calibration (Brier Score), ABSTAINED 2 cổng và XAI 2 tầng. | Theo dõi đối chứng thực nghiệm M1–M4, biểu đồ 4 trục tín hiệu, luồng cập nhật tri thức KN và Audit Log PostgreSQL. |
+| Orchestrator MFI (MFI-01) | Gọi POST /api/v1/scam/analyze với include_explanation=false. | Nhận EngineResponse chuẩn hóa (&lt; 300ms) gồm P1, XAI Tầng 1 và candidate_questions để MFI-01 tổng hợp liên kênh. |
 
 ## 3. Yêu cầu Chức năng Chi tiết (FR-01 – FR-07)
 
@@ -42,7 +42,7 @@ Lừa đảo đầu tư trực tuyến thường giả danh công ty quản lý 
 | FR-04 | Cổng bất định 2 tầng (ABSTAINED) | Kích hoạt ABSTAINED + abstention_guidance tại 2 cổng: (1) Input Sufficiency (&lt; 15 từ / &lt; 75 ký tự VÀ không URL VÀ không kích hoạt FIN_R*); (2) Score Uncertainty (P1 trong [0.42, 0.58] VÀ không có luật HIGH). |
 | FR-05 | Agent V2 (CTX_R01–R07) &amp; P2 Shadow | State Machine (0 LLM calls) chọn tối đa 3 câu hỏi từ question_bank khi P1 ở vùng bất định/cần bổ sung bối cảnh; thu FactObservation (user_reported/UNVERIFIED) tính P2 Shadow mà tuyệt đối không ghi đè P1. |
 | FR-06 | Luồng KN-First &amp; LLM 1-Shot | Tra cứu knowledge_base/question_bank trước: HIT thì dùng mẫu đã duyệt (0 LLM). Nếu MISS (case mới) và include_explanation=true, gọi Fast LLM tối đa 1 lần (Whitelist + Fallback), đồng thời ghi ứng viên đã khử PII vào kb_candidates (PENDING_REVIEW) để duyệt publish lên KN. |
-| FR-07 | Chuyển đổi KLTN / NCKH | Cờ include_explanation (boolean): false khi MFI-01 gọi để tắt LLM cục bộ, tránh gọi chồng chéo và giữ P95 &lt; 300ms. |
+| FR-07 | Chuyển đổi ENG01 / MFI | Cờ include_explanation (boolean): false khi MFI-01 gọi để tắt LLM cục bộ, tránh gọi chồng chéo và giữ P95 &lt; 300ms. |
 
 ## 4. Yêu cầu Phi chức năng & Ràng buộc An toàn (NFR)
 

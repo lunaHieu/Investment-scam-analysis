@@ -21,8 +21,8 @@ Không bổ sung endpoint hoặc trường lạ vào AnalysisChannel trong lần
 | scope=eng01 hoặc nckh ở DirectScamRequest | Không dùng làm đặc trưng | MFI kiểm tra scope; scope chỉ điều phối. |
 | text | text, giữ bản gốc | Có thể bỏ nếu có URL; không cắt hoặc viết lại nội dung ngầm. |
 | url | url đã kiểm tra cú pháp | HTTP(S), tối đa 2.048 code point; URL độc lập được phép. |
-| source_provenance ở envelope NCKH | Metadata nội bộ của adapter | Không gửi vào vector đặc trưng hoặc request trực tiếp nếu ENG01 không hỗ trợ. |
-| Cấu hình do server quản lý | include_explanation=false | Không để người dùng bật LLM ENG01 từ luồng NCKH. |
+| source_provenance ở envelope MFI | Metadata nội bộ của adapter | Không gửi vào vector đặc trưng hoặc request trực tiếp nếu ENG01 không hỗ trợ. |
+| Cấu hình do server quản lý | include_explanation=false | Không để người dùng bật LLM ENG01 từ luồng MFI. |
 
 Text tuyến ENG01 tối đa 10.000 code point. Nếu vượt ở bước kiểm tra trước tiếp nhận lượt MFI, trả 422 cho request không phù hợp tuyến; không âm thầm bỏ text. Nếu lượt đa kênh đã tiếp nhận và phát hiện lỗi cục bộ sau đó, kênh ENG01 trả ERROR với reason rõ ràng, các kênh hợp lệ vẫn tiếp tục. Không trả lỗi toàn lượt chỉ vì lỗi một kênh sau khi đã nhận job.
 
@@ -89,7 +89,7 @@ Attribution phải có attribution_id, evidence_ids, method, label, value_label 
 
 Các hệ số 0,45/0,35/0,20 trong cấu hình hybrid hoặc phần trăm demo không chứng minh đóng góp từng mẫu. Với phương pháp attribution chưa triển khai, attributions=[] và thông điệp phù hợp. XAI thiếu không được che bằng cách lặp lại văn bản LLM.
 
-Phiếu giải thích ENG01 thuộc xai_tier2 nhưng không chuyển thành MFI attributions. Trong NCKH, ORC-02 dựng giải thích riêng từ bằng chứng và reference hợp lệ. Trạng thái include_explanation=false phải tương ứng generation_mode=SKIPPED hoặc không phát hành báo cáo cục bộ theo contract ENG01; không phát sinh provider call dù KN MISS.
+Phiếu giải thích ENG01 thuộc xai_tier2 nhưng không chuyển thành MFI attributions. Trong MFI, ORC-02 dựng giải thích riêng từ bằng chứng và reference hợp lệ. Trạng thái include_explanation=false phải tương ứng generation_mode=SKIPPED hoặc không phát hành báo cáo cục bộ theo contract ENG01; không phát sinh provider call dù KN MISS.
 
 KN HIT yêu cầu mẫu còn hiệu lực, phiên bản nguồn phù hợp và evidence/reference đủ hỗ trợ câu được render. LLM chỉ dùng dữ liệu đã được cho phép, schema/whitelist và fallback. Khi reference thiếu, renderer phải nói rõ giới hạn; không điền mã nguồn mặc định UBCKNN hoặc similarity=0,89.
 

@@ -51,7 +51,7 @@ Constitution sau triển khai: I PASS (increment input + tracking, không rewrit
 
 ## Giới hạn và tiếp theo
 
-Chưa có relation extractor/normalizer case, case API/DB/FE timeline, sửa đổi TTL, Agent mới hoặc model. Các capability đó có task CAS-03–08 và các task core/Agent đã có; không gọi B0–B4 hoàn tất. Bên ML đang tìm nguồn theo thông tin chủ đề tài, chưa nhận artifact và không train trong feature này.
+Chưa có relation extractor/normalizer case, case API/DB/FE timeline, sửa đổi TTL, Agent mới hoặc model. Các capability đó có task CAS-03–08 và các task core/Agent đã có; không gọi B0–B4 hoàn tất. Bên ML đang tìm nguồn theo thông tin chủ dự án, chưa nhận artifact và không train trong feature này.
 
 ## Change Ledger
 

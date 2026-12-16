@@ -1,6 +1,6 @@
 # Quyết định kỹ thuật — đợt rà soát 13/12/2026
 
-Phạm vi: giải quyết bốn quyết định trước khi tiếp tục detector/ML, sau đó rà rulebase theo yêu cầu chủ đề tài. Đây là quyết định làm việc và phương án đánh giá, không phải kết quả benchmark hoặc phê duyệt của GVHD. ML vẫn tạm hoãn; không tải model/dataset, không cài dependency, không đổi runtime trong đợt này.
+Phạm vi: giải quyết bốn quyết định trước khi tiếp tục detector/ML, sau đó rà rulebase theo yêu cầu chủ dự án. Đây là quyết định làm việc và phương án đánh giá, không phải kết quả benchmark hoặc phê duyệt của người rà soát. ML vẫn tạm hoãn; không tải model/dataset, không cài dependency, không đổi runtime trong đợt này.
 
 | Quyết định | Chốt làm việc | Chưa được kết luận |
 | --- | --- | --- |

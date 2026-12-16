@@ -44,7 +44,7 @@
           <text x="600" y="157" font-size="10.5" fill="#334155">Thay khung LLM bằng Thẻ Hướng dẫn Xác minh trung tính (lý do từ chối, tín hiệu thiếu &amp; câu hỏi cần hỏi).</text>&#13;
 &#13;
           <rect x="580" y="199" width="460" height="72" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>&#13;
-          <text x="600" y="223" font-size="12" font-weight="700" fill="#b45309">Nhánh C: include_explanation = false (Chế độ NCKH MFI-01 / Batch CSV)</text>&#13;
+          <text x="600" y="223" font-size="12" font-weight="700" fill="#b45309">Nhánh C: include_explanation = false (Chế độ MFI MFI-01 / Batch CSV)</text>&#13;
           <text x="600" y="244" font-size="10.5" fill="#334155">Bỏ qua thẻ LLM, xuất JSON OpenAPI 3.1.0 đầy đủ sang tầng điều phối ORC-01 hoặc xuất CSV.</text>&#13;
         </svg>
 ```
