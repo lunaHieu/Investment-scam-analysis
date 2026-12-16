@@ -1,10 +1,15 @@
 """Public business-policy boundary. No HTTP, persistence or training imports."""
 from .decision import ModelUnavailableError, decide, requires_more_context
+from .fin_return import detect_fin_return, extract_fin_return_context
 from .normalization import (
     NormalizedInput, UrlOccurrence, normalize_request, normalize_text, original_span,
 )
 
 __all__ = [
     "ModelUnavailableError", "decide", "requires_more_context", "NormalizedInput", "UrlOccurrence",
-    "normalize_request", "normalize_text", "original_span",
+    "normalize_request", "normalize_text", "original_span", "detect_fin_return", "extract_fin_return_context",
+    "detect_fin_candidates", "observe_urls",
 ]
+
+from .fin_candidates import detect_fin_candidates
+from .url_observations import observe_urls
