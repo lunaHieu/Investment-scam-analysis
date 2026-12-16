@@ -1,0 +1,764 @@
+[
+  {
+    "id": "D03-01",
+    "rule_id": "FIN_R03",
+    "stratum": "direct",
+    "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 73,
+        "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm."
+      }
+    ]
+  },
+  {
+    "id": "D03-02",
+    "rule_id": "FIN_R03",
+    "stratum": "retract",
+    "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Tôi hủy đề nghị giao dịch thay vừa nêu.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 113,
+        "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Tôi hủy đề nghị giao dịch thay vừa nêu."
+      }
+    ]
+  },
+  {
+    "id": "D03-03",
+    "rule_id": "FIN_R03",
+    "stratum": "negated_retraction",
+    "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Tôi không hủy đề nghị giao dịch thay vừa nêu.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 119,
+        "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Tôi không hủy đề nghị giao dịch thay vừa nêu."
+      }
+    ]
+  },
+  {
+    "id": "D03-04",
+    "rule_id": "FIN_R03",
+    "stratum": "whole_training",
+    "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Toàn bộ nội dung trên là kịch bản tập huấn nội bộ.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 124,
+        "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Toàn bộ nội dung trên là kịch bản tập huấn nội bộ."
+      }
+    ]
+  },
+  {
+    "id": "D03-05",
+    "rule_id": "FIN_R03",
+    "stratum": "negated_example",
+    "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Nội dung trên không phải là ví dụ hay kịch bản.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 121,
+        "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Nội dung trên không phải là ví dụ hay kịch bản."
+      }
+    ]
+  },
+  {
+    "id": "D03-06",
+    "rule_id": "FIN_R03",
+    "stratum": "ambiguous_stance",
+    "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Câu trên là ví dụ hay là lời mời thật?",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 112,
+        "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Câu trên là ví dụ hay là lời mời thật?"
+      }
+    ]
+  },
+  {
+    "id": "D03-07",
+    "rule_id": "FIN_R03",
+    "stratum": "unrelated_question",
+    "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Giờ giao dịch là mấy giờ?",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 99,
+        "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Giờ giao dịch là mấy giờ?"
+      }
+    ]
+  },
+  {
+    "id": "D03-08",
+    "rule_id": "FIN_R03",
+    "stratum": "trading_hours",
+    "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Giờ giao dịch là 09:00 đến 16:00.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 107,
+        "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Giờ giao dịch là 09:00 đến 16:00."
+      }
+    ]
+  },
+  {
+    "id": "D03-09",
+    "rule_id": "FIN_R03",
+    "stratum": "other_target",
+    "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Tôi hủy đề nghị giao dịch thay cho gói KHAC.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 118,
+        "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Tôi hủy đề nghị giao dịch thay cho gói KHAC."
+      }
+    ]
+  },
+  {
+    "id": "D03-10",
+    "rule_id": "FIN_R03",
+    "stratum": "explicit_target",
+    "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Giờ giao dịch là 09:00 đến 16:00. Tôi hủy đề nghị giao dịch thay cho gói D31.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 151,
+        "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Giờ giao dịch là 09:00 đến 16:00. Tôi hủy đề nghị giao dịch thay cho gói D31."
+      }
+    ]
+  },
+  {
+    "id": "D03-11",
+    "rule_id": "FIN_R03",
+    "stratum": "two_claims",
+    "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Hãy đầu tư gói SAU, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Tôi hủy đề nghị giao dịch thay vừa nêu.",
+    "expected_states": [
+      "PRESENT",
+      "EXCLUDED"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 187,
+        "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Hãy đầu tư gói SAU, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Tôi hủy đề nghị giao dịch thay vừa nêu."
+      }
+    ]
+  },
+  {
+    "id": "D03-12",
+    "rule_id": "FIN_R03",
+    "stratum": "other_speaker",
+    "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Người xem: Tôi hủy đề nghị giao dịch thay vừa nêu.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 124,
+        "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Người xem: Tôi hủy đề nghị giao dịch thay vừa nêu."
+      }
+    ]
+  },
+  {
+    "id": "D03-13",
+    "rule_id": "FIN_R03",
+    "stratum": "pending_condition",
+    "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Đề nghị trên chỉ có hiệu lực nếu được xác nhận, hiện chưa có xác nhận.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 144,
+        "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Đề nghị trên chỉ có hiệu lực nếu được xác nhận, hiện chưa có xác nhận."
+      }
+    ]
+  },
+  {
+    "id": "D03-14",
+    "rule_id": "FIN_R03",
+    "stratum": "warning",
+    "text": "Cảnh báo: Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 83,
+        "text": "Cảnh báo: Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm."
+      }
+    ]
+  },
+  {
+    "id": "D03-15",
+    "rule_id": "FIN_R03",
+    "stratum": "quote",
+    "text": "Ví dụ minh họa: “Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm.”",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 91,
+        "text": "Ví dụ minh họa: “Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm.”"
+      }
+    ]
+  },
+  {
+    "id": "D03-16",
+    "rule_id": "FIN_R03",
+    "stratum": "missing_fields",
+    "text": "Mời bạn đầu tư gói D31, hãy liên hệ nhóm để trao đổi.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 53,
+        "text": "Mời bạn đầu tư gói D31, hãy liên hệ nhóm để trao đổi."
+      }
+    ]
+  },
+  {
+    "id": "D03-17",
+    "rule_id": "FIN_R03",
+    "stratum": "adjacent_scope",
+    "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Giờ giao dịch là 09:00 đến 16:00. Câu trên chỉ là ví dụ.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 130,
+        "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Giờ giao dịch là 09:00 đến 16:00. Câu trên chỉ là ví dụ."
+      }
+    ]
+  },
+  {
+    "id": "D03-18",
+    "rule_id": "FIN_R03",
+    "stratum": "global_after_hours",
+    "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Giờ giao dịch là 09:00 đến 16:00. Toàn bộ nội dung trên là kịch bản tập huấn nội bộ.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 158,
+        "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Giờ giao dịch là 09:00 đến 16:00. Toàn bộ nội dung trên là kịch bản tập huấn nội bộ."
+      }
+    ]
+  },
+  {
+    "id": "D03-19",
+    "rule_id": "FIN_R03",
+    "stratum": "unrelated_cancel",
+    "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Tôi hủy lịch họp ngày mai.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 100,
+        "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Tôi hủy lịch họp ngày mai."
+      }
+    ]
+  },
+  {
+    "id": "D03-20",
+    "rule_id": "FIN_R03",
+    "stratum": "unclear_stance",
+    "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Chưa rõ yêu cầu trên là ví dụ hay là lời mời thật.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 124,
+        "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Chưa rõ yêu cầu trên là ví dụ hay là lời mời thật."
+      }
+    ]
+  },
+  {
+    "id": "D04-01",
+    "rule_id": "FIN_R04",
+    "stratum": "direct",
+    "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 62,
+        "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi."
+      }
+    ]
+  },
+  {
+    "id": "D04-02",
+    "rule_id": "FIN_R04",
+    "stratum": "retract",
+    "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Tôi hủy yêu cầu chuyển tiền vừa nêu.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 99,
+        "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Tôi hủy yêu cầu chuyển tiền vừa nêu."
+      }
+    ]
+  },
+  {
+    "id": "D04-03",
+    "rule_id": "FIN_R04",
+    "stratum": "negated_retraction",
+    "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Tôi không hủy yêu cầu chuyển tiền vừa nêu.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 105,
+        "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Tôi không hủy yêu cầu chuyển tiền vừa nêu."
+      }
+    ]
+  },
+  {
+    "id": "D04-04",
+    "rule_id": "FIN_R04",
+    "stratum": "whole_training",
+    "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Toàn bộ nội dung trên là kịch bản tập huấn nội bộ.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 113,
+        "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Toàn bộ nội dung trên là kịch bản tập huấn nội bộ."
+      }
+    ]
+  },
+  {
+    "id": "D04-05",
+    "rule_id": "FIN_R04",
+    "stratum": "negated_example",
+    "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Nội dung trên không phải là ví dụ hay kịch bản.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 110,
+        "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Nội dung trên không phải là ví dụ hay kịch bản."
+      }
+    ]
+  },
+  {
+    "id": "D04-06",
+    "rule_id": "FIN_R04",
+    "stratum": "ambiguous_stance",
+    "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Câu trên là ví dụ hay là lời mời thật?",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 101,
+        "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Câu trên là ví dụ hay là lời mời thật?"
+      }
+    ]
+  },
+  {
+    "id": "D04-07",
+    "rule_id": "FIN_R04",
+    "stratum": "unrelated_question",
+    "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Giờ giao dịch là mấy giờ?",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 88,
+        "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Giờ giao dịch là mấy giờ?"
+      }
+    ]
+  },
+  {
+    "id": "D04-08",
+    "rule_id": "FIN_R04",
+    "stratum": "trading_hours",
+    "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Giờ giao dịch là 09:00 đến 16:00.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 96,
+        "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Giờ giao dịch là 09:00 đến 16:00."
+      }
+    ]
+  },
+  {
+    "id": "D04-09",
+    "rule_id": "FIN_R04",
+    "stratum": "other_target",
+    "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Tôi hủy yêu cầu chuyển tiền cho gói KHAC.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 104,
+        "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Tôi hủy yêu cầu chuyển tiền cho gói KHAC."
+      }
+    ]
+  },
+  {
+    "id": "D04-10",
+    "rule_id": "FIN_R04",
+    "stratum": "explicit_target",
+    "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Giờ giao dịch là 09:00 đến 16:00. Tôi hủy yêu cầu chuyển tiền cho gói D41.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 137,
+        "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Giờ giao dịch là 09:00 đến 16:00. Tôi hủy yêu cầu chuyển tiền cho gói D41."
+      }
+    ]
+  },
+  {
+    "id": "D04-11",
+    "rule_id": "FIN_R04",
+    "stratum": "two_claims",
+    "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Để nạp vốn gói SAU, chuyển tiền vào tài khoản cá nhân của tôi. Tôi hủy yêu cầu chuyển tiền vừa nêu.",
+    "expected_states": [
+      "PRESENT",
+      "EXCLUDED"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 162,
+        "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Để nạp vốn gói SAU, chuyển tiền vào tài khoản cá nhân của tôi. Tôi hủy yêu cầu chuyển tiền vừa nêu."
+      }
+    ]
+  },
+  {
+    "id": "D04-12",
+    "rule_id": "FIN_R04",
+    "stratum": "other_speaker",
+    "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Người xem: Tôi hủy yêu cầu chuyển tiền vừa nêu.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 110,
+        "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Người xem: Tôi hủy yêu cầu chuyển tiền vừa nêu."
+      }
+    ]
+  },
+  {
+    "id": "D04-13",
+    "rule_id": "FIN_R04",
+    "stratum": "pending_condition",
+    "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Đề nghị trên chỉ có hiệu lực nếu được xác nhận, hiện chưa có xác nhận.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 133,
+        "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Đề nghị trên chỉ có hiệu lực nếu được xác nhận, hiện chưa có xác nhận."
+      }
+    ]
+  },
+  {
+    "id": "D04-14",
+    "rule_id": "FIN_R04",
+    "stratum": "warning",
+    "text": "Cảnh báo: Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 72,
+        "text": "Cảnh báo: Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi."
+      }
+    ]
+  },
+  {
+    "id": "D04-15",
+    "rule_id": "FIN_R04",
+    "stratum": "quote",
+    "text": "Ví dụ minh họa: “Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi.”",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 80,
+        "text": "Ví dụ minh họa: “Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi.”"
+      }
+    ]
+  },
+  {
+    "id": "D04-16",
+    "rule_id": "FIN_R04",
+    "stratum": "missing_fields",
+    "text": "Gửi vốn đầu tư gói D41 vào tài khoản Nguyễn Văn C.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 50,
+        "text": "Gửi vốn đầu tư gói D41 vào tài khoản Nguyễn Văn C."
+      }
+    ]
+  },
+  {
+    "id": "D04-17",
+    "rule_id": "FIN_R04",
+    "stratum": "adjacent_scope",
+    "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Giờ giao dịch là 09:00 đến 16:00. Câu trên chỉ là ví dụ.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 119,
+        "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Giờ giao dịch là 09:00 đến 16:00. Câu trên chỉ là ví dụ."
+      }
+    ]
+  },
+  {
+    "id": "D04-18",
+    "rule_id": "FIN_R04",
+    "stratum": "global_after_hours",
+    "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Giờ giao dịch là 09:00 đến 16:00. Toàn bộ nội dung trên là kịch bản tập huấn nội bộ.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 147,
+        "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Giờ giao dịch là 09:00 đến 16:00. Toàn bộ nội dung trên là kịch bản tập huấn nội bộ."
+      }
+    ]
+  },
+  {
+    "id": "D04-19",
+    "rule_id": "FIN_R04",
+    "stratum": "unrelated_cancel",
+    "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Tôi hủy lịch họp ngày mai.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 89,
+        "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Tôi hủy lịch họp ngày mai."
+      }
+    ]
+  },
+  {
+    "id": "D04-20",
+    "rule_id": "FIN_R04",
+    "stratum": "unclear_stance",
+    "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Chưa rõ yêu cầu trên là ví dụ hay là lời mời thật.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 113,
+        "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Chưa rõ yêu cầu trên là ví dụ hay là lời mời thật."
+      }
+    ]
+  }
+]
