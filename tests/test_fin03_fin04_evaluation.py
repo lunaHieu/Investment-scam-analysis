@@ -42,6 +42,8 @@ def test_changed_detector_cannot_be_called_the_locked_baseline(monkeypatch):
 def test_quality_cli_fails_even_when_safety_passes(tmp_path, monkeypatch):
     import sys
     output = tmp_path / "quality.json"
+    archived = json.loads((replay.ROOT / "reports/FIN03_FIN04_INDEPENDENT_RESULTS.json").read_text("utf8"))
+    monkeypatch.setattr(replay, "run", lambda *args, **kwargs: archived)
     monkeypatch.setattr(sys, "argv", ["evaluate_fin03_fin04", str(output), "--require-conformance", "--candidate"])
     with pytest.raises(SystemExit) as failure:
         replay.main()

@@ -80,7 +80,8 @@ def run(fixture=FIX, *, candidate=False):
     if not candidate and actual_hashes != manifest["baseline_source_sha256"]:
         raise ValueError("Baseline source changed; do not relabel this replay as the locked baseline")
     if candidate:
-        actual_hashes["src/eng01/domain/fin_scope.py"] = digest(ROOT / "src/eng01/domain/fin_scope.py")
+        for name in ("src/eng01/domain/fin_scope.py", "src/eng01/domain/fin_investment_grammar.py"):
+            actual_hashes[name] = digest(ROOT / name)
     extractor = FinUrlExtractor()
     service = AnalysisService(extractor=extractor)
     rows = []

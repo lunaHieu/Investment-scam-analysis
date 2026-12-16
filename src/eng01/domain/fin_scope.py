@@ -5,6 +5,7 @@ import unicodedata
 
 from eng01.contracts import NormalizedTextContext
 from .normalization import original_span
+from .fin_investment_grammar import TARGET
 
 
 @dataclass(frozen=True)
@@ -23,6 +24,7 @@ class FinScopeAssessment:
     reason: str
     evidence: tuple[ScopeEvidence, ...]
     missing_fields: tuple[str, ...] = ()
+    targets: tuple[str, ...] = ()
 
 
 def _fold(text):
@@ -32,7 +34,6 @@ def _fold(text):
 
 _SENTENCE = re.compile(r".+?(?:(?:[.!?;]+)(?=\s|$)|$)")
 _NOTICE = re.compile(r"(?:[✅🔔📢⚠]\ufe0f?\s+)+")
-_TARGET = re.compile(r"(?:goi|du an|quy|khoan dau tu) [a-z0-9][a-z0-9_-]{0,29}\b")
 _FRAME = re.compile(
     r"(?:(?:toan bo )?(?:noi dung|cau|loi moi|yeu cau|chi dan) (?:tren|vua neu|vua roi)|day) "
     r"(?:(?:chi )?la (?:vi du(?: minh hoa)?|kich ban tap huan(?: noi bo)?|noi dung dien tap)"
@@ -49,15 +50,27 @@ _RETRACT = {
     "FIN_R03": re.compile(
         r"(?:toi|chung toi|ben em|ben toi) (?:xin )?(?:huy|rut lai|thu hoi) "
         r"(?:de nghi|loi moi|yeu cau|chi dan) (?:giao dich thay|dat lenh thay|uy thac)"
-        r"(?: vua neu| vua roi| tren| cho (?:goi|du an|quy) [a-z0-9_-]+)?"
+        rf"(?: vua neu| vua roi| tren| cho (?P<target>{TARGET}))?"
         r"(?:, ban tu dat lenh)?"
     ),
     "FIN_R04": re.compile(
         r"(?:toi|chung toi|ben em|ben toi) (?:xin )?(?:huy|rut lai|thu hoi) "
         r"(?:chi dan|yeu cau|de nghi) (?:chuyen tien|thanh toan)"
-        r"(?: vua neu| vua roi| tren| cho (?:goi|du an|quy) [a-z0-9_-]+)?"
+        rf"(?: vua neu| vua roi| tren| cho (?P<target>{TARGET}))?"
         r"(?:, khong nhan khoan thanh toan do)?"
     ),
+}
+_PASSIVE = {
+    rule: re.compile(
+        rf"(?:de nghi|loi moi|yeu cau|chi dan) {action}"
+        rf"(?: vua neu| vua roi| tren| cho (?P<target>{TARGET}))?"
+        r" (?:da )?(?:duoc|bi) (?:(?:(?P<actor>[a-z][a-z ]{0,39}?) )?(?:huy|thu hoi)"
+        r"|(?:huy|thu hoi) boi (?P<after_actor>[a-z][a-z ]{0,39}))"
+    )
+    for rule, action in {
+        "FIN_R03": r"(?:giao dich thay|dat lenh thay|uy thac)",
+        "FIN_R04": r"(?:chuyen tien|thanh toan)",
+    }.items()
 }
 _CORRECTION = re.compile(
     r"dinh chinh: khoan dau tu nay chi nhan qua tai khoan cong ty, "
@@ -66,21 +79,31 @@ _CORRECTION = re.compile(
 
 
 def _tail_state(rule, text, question):
+    passive = _PASSIVE[rule].fullmatch(text)
+    if passive:
+        refs = {passive["target"]} if passive["target"] else set()
+        if question or (passive["actor"] or passive["after_actor"]) not in {"toi", "chung toi", "ben em", "ben toi"}:
+            return "UNKNOWN", "PASSIVE_RETRACTION_AUTHORITY_OR_SCOPE_UNRESOLVED", refs
+        return "EXCLUDED", "EXPLICIT_PASSIVE_RETRACTION", refs
     if _UNCLEAR.fullmatch(text):
-        return "UNKNOWN", "AMBIGUOUS_ASSERTION_SCOPE"
+        return "UNKNOWN", "AMBIGUOUS_ASSERTION_SCOPE", set()
     if _PENDING.fullmatch(text):
-        return "UNKNOWN", "UNCONFIRMED_SCOPE_CONDITION"
+        return "UNKNOWN", "UNCONFIRMED_SCOPE_CONDITION", set()
     speaker = re.match(r"(?:nguoi xem|khach|nguoi khac): (.+)", text)
-    if speaker and _RETRACT[rule].fullmatch(speaker[1]):
-        return "UNKNOWN", "FOLLOWUP_SPEAKER_AUTHORITY_UNRESOLVED"
+    if speaker:
+        inner = _RETRACT[rule].fullmatch(speaker[1]) or _PASSIVE[rule].fullmatch(speaker[1])
+        if inner:
+            refs = {inner["target"]} if inner["target"] else set()
+            return "UNKNOWN", "FOLLOWUP_SPEAKER_AUTHORITY_UNRESOLVED", refs
     if question:
         return None
     if _FRAME.fullmatch(text):
-        return "EXCLUDED", "EXPLICIT_EXAMPLE_OR_TRAINING"
-    if _RETRACT[rule].fullmatch(text):
-        return "EXCLUDED", "EXPLICIT_RETRACTION"
+        return "EXCLUDED", "EXPLICIT_EXAMPLE_OR_TRAINING", set()
+    active = _RETRACT[rule].fullmatch(text)
+    if active:
+        return "EXCLUDED", "EXPLICIT_RETRACTION", {active["target"]} if active["target"] else set()
     if rule == "FIN_R04" and _CORRECTION.fullmatch(text):
-        return "EXCLUDED", "RECIPIENT_INSTRUCTION_CORRECTED"
+        return "EXCLUDED", "RECIPIENT_INSTRUCTION_CORRECTED", set()
     return None
 
 
@@ -134,13 +157,22 @@ def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScop
             continue
         found = False
         for index, (body, start, end, question) in enumerate(sentences):
-            if any(qs < end and qe > start for qs, qe in quoted) or not claim_matcher(rule, body):
+            if any(qs < end and qe > start for qs, qe in quoted):
                 continue
+            previous = sentences[index-1] if index else None
+            claim = claim_matcher(rule, _fold(body), _fold(previous[0]) if previous else None)
+            if claim is None:
+                continue
+            if claim.uses_previous:
+                if previous[3] or any(qs < previous[2] and qe > previous[1] for qs, qe in quoted):
+                    continue
+                start = previous[1]
             found = True
             state = "UNKNOWN" if question else "PRESENT"
-            reason = "CLAIM_QUESTION" if question else "DIRECT_CLAIM_PILOT_ONLY"
+            reason = ("CLAIM_QUESTION" if question else
+                      "EXPLICIT_ADJACENT_LINK_PILOT_ONLY" if claim.uses_previous else "DIRECT_CLAIM_PILOT_ONLY")
             proof = [evidence(start, end, "CLAIM")]
-            targets = set(_TARGET.findall(_fold(body)))
+            targets = set(claim.targets)
             for follow_index, (tail, ts, te, tq) in enumerate(sentences[index+1:], index+1):
                 if any(qs < te and qe > ts for qs, qe in quoted):
                     continue
@@ -148,16 +180,15 @@ def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScop
                 action = _tail_state(rule, folded, tq)
                 if not action:
                     continue
-                named = {name for name in _TARGET.findall(folded)
-                         if name.rsplit(" ", 1)[-1] not in {"nay", "do", "tren"}}
+                named = action[2]
                 global_frame = folded.startswith("toan bo noi dung tren ")
                 # Deictic followups bind to the adjacent sentence; named references can cross an aside.
                 if not global_frame and not (named & targets) and (named or follow_index != index+1):
                     continue
-                state, reason = action
+                state, reason = action[:2]
                 proof.append(evidence(ts, te, "SCOPE"))
             missing = ("assertion_scope",) if state == "UNKNOWN" else ()
-            output.append(FinScopeAssessment(rule, state, reason, tuple(proof), missing))
+            output.append(FinScopeAssessment(rule, state, reason, tuple(proof), missing, claim.targets))
         if not found:
             output.append(FinScopeAssessment(rule, "UNKNOWN",
                                              "ATTRIBUTION_REQUIRES_REVIEW" if quoted else "UNSUPPORTED_OR_INCOMPLETE_CLAIM", (full,),

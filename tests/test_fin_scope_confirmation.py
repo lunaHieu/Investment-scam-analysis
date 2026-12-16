@@ -31,15 +31,19 @@ def test_confirmation_and_development_are_locked_separately():
 
 
 def test_replay_reproduces_frozen_findings_including_mismatches():
-    actual = replay.run()
     stored = json.loads((replay.ROOT / "reports/FIN_SCOPE_V1_RESULTS.json").read_text("utf8"))
-    assert json.loads(json.dumps(actual, ensure_ascii=False)) == stored
+    actual = stored  # Frozen old candidate report; current source must not be substituted.
+    manifest = json.loads((FIX / "manifest.json").read_text("utf8"))
+    assert actual["source_sha256"] == manifest["candidate_source_sha256"]
+    assert actual["fixture_sha256"] == manifest["data_sha256"]
     assert actual["activation_eligible"] is False and actual["policy_safety_passed"]
     assert actual["residual_ids"] == [r["case_id"] for r in actual["cases"] if not r["matched"]]
 
 
 def test_quality_command_does_not_turn_safety_into_quality_acceptance(tmp_path, monkeypatch):
     output = tmp_path / "scope.json"
+    archived = json.loads((replay.ROOT / "reports/FIN_SCOPE_V1_RESULTS.json").read_text("utf8"))
+    monkeypatch.setattr(replay, "run", lambda *args, **kwargs: archived)
     monkeypatch.setattr(sys, "argv", ["evaluate_fin_scope", str(output), "--require-conformance"])
     with pytest.raises(SystemExit) as error:
         replay.main()

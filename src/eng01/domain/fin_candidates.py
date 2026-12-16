@@ -9,6 +9,7 @@ from eng01.contracts import NormalizedTextContext
 
 from .normalization import original_span
 from .fin_scope import assess_scope
+from .fin_investment_grammar import match_investment_claim
 
 
 @dataclass(frozen=True)
@@ -213,8 +214,7 @@ def _legacy_fin_candidates(context: NormalizedTextContext) -> tuple[FinCandidate
 
 
 def assess_fin_scope(context: NormalizedTextContext):
-    patterns = {"FIN_R03": _DELEGATED_TRADING, "FIN_R04": _PERSONAL_RECIPIENT}
-    return assess_scope(context, lambda rule, body: _matches(patterns[rule], body))
+    return assess_scope(context, match_investment_claim)
 
 
 def detect_fin_candidates(context: NormalizedTextContext) -> tuple[FinCandidate, ...]:

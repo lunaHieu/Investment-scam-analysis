@@ -18,16 +18,19 @@ def digest(path):
     return sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def run():
-    manifest = json.loads((FIX / "manifest.json").read_text("utf8"))
+def run(fixture=FIX, *, candidate=False):
+    manifest = json.loads((fixture / "manifest.json").read_text("utf8"))
+    hashes = {name: digest(ROOT / name) for name in manifest["candidate_source_sha256"]}
     for name, expected in manifest["candidate_source_sha256"].items():
-        if digest(ROOT / name) != expected:
+        if not candidate and hashes[name] != expected:
             raise ValueError("Frozen confirmation candidate changed: " + name)
+    if candidate:
+        hashes["src/eng01/domain/fin_investment_grammar.py"] = digest(ROOT / "src/eng01/domain/fin_investment_grammar.py")
     extractor = FinUrlExtractor()
     analysis = AnalysisService(extractor=extractor)
     rows = []
     for split in ("dev", "confirmation"):
-        path = FIX / (split + ".json")
+        path = fixture / (split + ".json")
         if digest(path) != manifest["data_sha256"][split]:
             raise ValueError("Scope annotation lock changed")
         cases = json.loads(path.read_text("utf8"))
@@ -61,8 +64,8 @@ def run():
                 expected_observations=case["expected_observations"], actual_observations=len(observations),
                 scope_assessments=[asdict(s) for s in scopes], evidence_valid=bool(evidence_valid),
                 matched=bool(matched), reason=reason, policy_safe=safe, analysis_outcome=outcome))
-    return dict(material="SYNTHETIC_ONLY", label_review=manifest["label_review"],
-        source_commit=manifest["source_commit"], source_sha256=manifest["candidate_source_sha256"],
+    return dict(**({"replay_mode": "CANDIDATE_NOT_BASELINE"} if candidate else {}), material="SYNTHETIC_ONLY", label_review=manifest["label_review"],
+        source_commit=manifest["source_commit"], source_sha256=hashes,
         fixture_sha256=manifest["data_sha256"], extractor_version=extractor.version,
         summary={split: dict(total=sum(r["split"] == split for r in rows),
                              matched=sum(r["split"] == split and r["matched"] for r in rows))
@@ -75,8 +78,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--require-conformance", action="store_true")
+    parser.add_argument("--candidate", action="store_true")
+    parser.add_argument("--fixture", type=Path, default=FIX)
     args = parser.parse_args()
-    report = run()
+    report = run(args.fixture, candidate=args.candidate)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2)+"\n", encoding="utf8")
     print(json.dumps({key: report[key] for key in ("summary", "residual_ids", "policy_safety_passed")}))
     if not report["policy_safety_passed"] or args.require_conformance and report["residual_ids"]:
