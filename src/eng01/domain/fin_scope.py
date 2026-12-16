@@ -51,7 +51,7 @@ _RETRACT = {
         r"(?:toi|chung toi|ben em|ben toi) (?:xin )?(?:huy|rut lai|thu hoi) "
         r"(?:de nghi|loi moi|yeu cau|chi dan) (?:giao dich thay|dat lenh thay|uy thac)"
         rf"(?: vua neu| vua roi| tren| cho (?P<target>{TARGET}))?"
-        r"(?:, ban tu dat lenh)?"
+        r"(?:, (?:ban|anh|chi) tu dat lenh)?"
     ),
     "FIN_R04": re.compile(
         r"(?:toi|chung toi|ben em|ben toi) (?:xin )?(?:huy|rut lai|thu hoi) "
@@ -78,7 +78,12 @@ _CORRECTION = re.compile(
 )
 
 
-def _tail_state(rule, text, question):
+def _tail_state(rule, text, question, claim_speaker=None, tail_speaker=None):
+    if tail_speaker is not None and tail_speaker != claim_speaker:
+        inner = _RETRACT[rule].fullmatch(text) or _PASSIVE[rule].fullmatch(text)
+        if inner:
+            refs = {inner["target"]} if inner["target"] else set()
+            return "UNKNOWN", "FOLLOWUP_SPEAKER_AUTHORITY_UNRESOLVED", refs
     passive = _PASSIVE[rule].fullmatch(text)
     if passive:
         refs = {passive["target"]} if passive["target"] else set()
@@ -122,6 +127,34 @@ def _quote_ranges(text):
     return ranges
 
 
+_NON_SPEAKER_LABELS = {"dinh chinh", "canh bao", "vi du", "gia su", "trich dan", "luu y"}
+_CLAUSE_LEAD = re.compile(
+    r"(?:(?:ngoai ra|hon nua|dong thoi|ben canh do)|du [a-z0-9 ]{2,40}|khong nhan qua tai khoan cong ty),"
+)
+
+
+def _strip_speaker(body, start):
+    colon = body.find(":")
+    if 0 < colon <= 30 and colon + 1 < len(body) and body[colon + 1].isspace():
+        label = _fold(body[:colon])
+        if re.fullmatch(r"[a-z][a-z0-9 ]{1,29}", label) and label not in _NON_SPEAKER_LABELS:
+            rest = body[colon + 1 :].lstrip()
+            offset = len(body) - len(rest)
+            return label, rest, start + offset
+    return None, body, start
+
+
+def _strip_clause_lead(body, start):
+    comma = body.find(",")
+    if 0 < comma <= 48:
+        lead = _fold(body[: comma + 1])
+        if _CLAUSE_LEAD.fullmatch(lead):
+            rest = body[comma + 1 :].lstrip()
+            offset = len(body) - len(rest)
+            return rest, start + offset
+    return body, start
+
+
 def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScopeAssessment, ...]:
     """Only confirmed bounded claims are PRESENT; unsupported text remains UNKNOWN."""
     def evidence(start, end, role):
@@ -141,10 +174,24 @@ def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScop
             body = body[notice.end():]
         body = body.rstrip(".!?; ")
         if body:
-            sentences.append((body.lower(), start, start+len(body), "?" in raw[-3:]))
+            orig_start = start
+            speaker, unprefixed, unprefixed_start = _strip_speaker(body, start)
+            claim_body, claim_start = _strip_clause_lead(unprefixed, unprefixed_start)
+            sentences.append((
+                claim_body.lower(),
+                claim_start,
+                start + len(body),
+                "?" in raw[-3:],
+                speaker,
+                unprefixed.lower(),
+                unprefixed_start,
+                orig_start,
+            ))
     output = []
     full = evidence(0, len(text), "CONTEXT_ONLY")
     source_frame = re.match(r"(?:canh bao|vi du|gia su|trich dan|ho nhan|ho noi|toi ke lai)\b", _fold(text))
+    if not source_frame and sentences and sentences[0][4] is not None:
+        source_frame = re.match(r"(?:canh bao|vi du|gia su|trich dan|ho nhan|ho noi|toi ke lai)\b", _fold(sentences[0][5]))
     document_frame = re.match(r"(?:theo (?:ho so|tai lieu|bien ban)|trong thoa thuan)\b", _fold(text))
     quoted = _quote_ranges(text)
     for rule in ("FIN_R03", "FIN_R04"):
@@ -156,10 +203,10 @@ def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScop
                                              ("assertion_scope",)))
             continue
         found = False
-        for index, (body, start, end, question) in enumerate(sentences):
+        for index, (body, start, end, question, speaker, _, _, _) in enumerate(sentences):
             if any(qs < end and qe > start for qs, qe in quoted):
                 continue
-            previous = sentences[index-1] if index else None
+            previous = sentences[index - 1] if index and sentences[index - 1][4] == speaker else None
             claim = claim_matcher(rule, _fold(body), _fold(previous[0]) if previous else None)
             if claim is None:
                 continue
@@ -173,11 +220,11 @@ def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScop
                       "EXPLICIT_ADJACENT_LINK_PILOT_ONLY" if claim.uses_previous else "DIRECT_CLAIM_PILOT_ONLY")
             proof = [evidence(start, end, "CLAIM")]
             targets = set(claim.targets)
-            for follow_index, (tail, ts, te, tq) in enumerate(sentences[index+1:], index+1):
+            for follow_index, (_, _, te, tq, tail_speaker, tail, ts, tail_orig_start) in enumerate(sentences[index+1:], index+1):
                 if any(qs < te and qe > ts for qs, qe in quoted):
                     continue
                 folded = _fold(tail)
-                action = _tail_state(rule, folded, tq)
+                action = _tail_state(rule, folded, tq, claim_speaker=speaker, tail_speaker=tail_speaker)
                 if not action:
                     continue
                 named = action[2]
@@ -186,7 +233,8 @@ def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScop
                 if not global_frame and not (named & targets) and (named or follow_index != index+1):
                     continue
                 state, reason = action[:2]
-                proof.append(evidence(ts, te, "SCOPE"))
+                ev_start = tail_orig_start if reason == "FOLLOWUP_SPEAKER_AUTHORITY_UNRESOLVED" else ts
+                proof.append(evidence(ev_start, te, "SCOPE"))
             missing = ("assertion_scope",) if state == "UNKNOWN" else ()
             output.append(FinScopeAssessment(rule, state, reason, tuple(proof), missing, claim.targets))
         if not found:

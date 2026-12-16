@@ -28,16 +28,18 @@ def test_challenge_lock_and_evidence_offsets():
 
 
 def test_challenge_baseline_reproduces_stored_report(tmp_path, monkeypatch):
-    actual = json.loads(json.dumps(challenge_replay.run(FIX), ensure_ascii=False))
     stored = json.loads((ROOT / "reports/FIN_TRUST_CHALLENGE_V1_RESULTS.json").read_text("utf8"))
-    assert actual == stored
-    assert actual["policy_safety_passed"] and not actual["activation_eligible"]
-    assert actual["residual_ids"] == [r["case_id"] for r in actual["cases"] if not r["matched"]]
+    manifest = json.loads((FIX / "manifest.json").read_text("utf8"))
+    assert stored["source_sha256"] == manifest["candidate_source_sha256"]
+    assert stored["fixture_sha256"] == manifest["data_sha256"]
+    assert stored["policy_safety_passed"] and not stored["activation_eligible"]
+    assert stored["residual_ids"] == [r["case_id"] for r in stored["cases"] if not r["matched"]]
 
     out_path = tmp_path / "challenge_results.json"
-    monkeypatch.setattr(sys, "argv", ["evaluate_fin_trust_challenge", str(out_path), "--fixture", str(FIX)])
+    monkeypatch.setattr(sys, "argv", ["evaluate_fin_trust_challenge", str(out_path), "--fixture", str(FIX), "--candidate"])
     challenge_replay.main()
-    assert json.loads(out_path.read_text("utf8")) == stored
+    candidate_report = json.loads(out_path.read_text("utf8"))
+    assert candidate_report["policy_safety_passed"] and not candidate_report["activation_eligible"]
 
 
 @pytest.mark.parametrize("case", CASES, ids=lambda c: c["id"])

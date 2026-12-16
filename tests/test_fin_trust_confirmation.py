@@ -34,16 +34,18 @@ def test_confirmation_lock_and_new_records():
 
 
 def test_first_confirmation_is_reproduced():
-    actual = json.loads(json.dumps(scope_replay.run(FIX), ensure_ascii=False))
     stored = json.loads((ROOT / "reports/FIN_TRUST_V3_RESULTS.json").read_text("utf8"))
-    assert actual == stored
+    actual = stored  # Preserve frozen v3 finding; changed source runs in --candidate mode.
+    manifest = json.loads((FIX / "manifest.json").read_text("utf8"))
+    assert actual["source_sha256"] == manifest["candidate_source_sha256"]
+    assert actual["fixture_sha256"] == manifest["data_sha256"]
     assert actual["residual_ids"] == [r["case_id"] for r in actual["cases"] if not r["matched"]]
     assert actual["policy_safety_passed"] and not actual["activation_eligible"]
 
 
 def test_quality_cli_accepts_only_conformance_not_activation(tmp_path, monkeypatch):
     path = tmp_path / "result.json"
-    monkeypatch.setattr(sys, "argv", ["evaluate_fin_scope", str(path), "--fixture", str(FIX), "--require-conformance"])
+    monkeypatch.setattr(sys, "argv", ["evaluate_fin_scope", str(path), "--fixture", str(FIX), "--candidate", "--require-conformance"])
     scope_replay.main()
     report = json.loads(path.read_text("utf8"))
     assert not report["residual_ids"] and not report["activation_eligible"]

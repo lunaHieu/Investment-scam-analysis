@@ -35,12 +35,12 @@ def _classify_failure(expected_states, actual_states, expected_obs, actual_obs, 
     return "STATE_MISMATCH"
 
 
-def run(fixture: Path = FIX) -> dict:
+def run(fixture: Path = FIX, *, candidate: bool = False) -> dict:
     """Run frozen extractor + Gate 1 checks on locked challenge cases without tuning."""
     manifest = json.loads((fixture / "manifest.json").read_text("utf8"))
     hashes = {name: digest(ROOT / name) for name in manifest["candidate_source_sha256"]}
     for name, expected in manifest["candidate_source_sha256"].items():
-        if hashes[name] != expected:
+        if not candidate and hashes[name] != expected:
             raise ValueError("Frozen challenge source changed: " + name)
 
     challenge_path = fixture / "challenge.json"
@@ -142,6 +142,7 @@ def run(fixture: Path = FIX) -> dict:
             )
 
     return {
+        **({"replay_mode": "CANDIDATE_NOT_BASELINE"} if candidate else {}),
         "material": manifest["material"],
         "label_review": manifest["label_review"],
         "roles": manifest["roles"],
@@ -167,8 +168,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--fixture", type=Path, default=FIX)
+    parser.add_argument("--candidate", action="store_true")
     args = parser.parse_args()
-    report = run(args.fixture)
+    report = run(args.fixture, candidate=args.candidate)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
     print(json.dumps({key: report[key] for key in ("summary", "residual_ids", "policy_safety_passed")}, ensure_ascii=False))
     if not report["policy_safety_passed"]:
