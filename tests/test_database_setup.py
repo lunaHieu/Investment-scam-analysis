@@ -11,7 +11,7 @@ def test_password_is_redacted_and_missing_configuration_is_honest():
     settings=Settings(_env_file=None,db_password='private-test-value')
     assert 'private-test-value' not in repr(settings)
     assert 'private-test-value' not in str(settings.database_url())
-    assert check_database(Settings(_env_file=None))['ready'] is False
+    assert check_database(Settings(_env_file=None, db_password=None))['ready'] is False
 
 
 def test_migration_declares_all_11_tables_and_p1_protection():

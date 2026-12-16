@@ -1,0 +1,31 @@
+{
+  "version": "ctx-index-pilot-1",
+  "scope": ["request-A", 1, "p1-A", "investment-A", "event-A", "period-A"],
+  "source": "message-A",
+  "answers": ["YES", "NO", "UNKNOWN", "SKIPPED"],
+  "expected": {
+    "CTX_R01": [0.10, 0, null, null],
+    "CTX_R02": [0.15, 0, null, null],
+    "CTX_R03": [0.18, 0, null, null],
+    "CTX_R04": [0.12, 0, null, null],
+    "CTX_R05": [0, 0.05, null, null],
+    "CTX_R06": [0.18, 0, null, null],
+    "CTX_R07": [0.20, 0, null, null]
+  },
+  "gates": [
+    ["SAFE", 0.3499, false], ["SAFE", 0.35, true],
+    ["HIGH_RISK", 0.8499, true], ["HIGH_RISK", 0.849999, true],
+    ["HIGH_RISK", 0.85, false], ["ABSTAINED", null, true],
+    ["ABSTAINED", 0.5, true]
+  ],
+  "offers": [
+    [[], []], [[1], [1]], [[1, 2], [2, 1]], [[1, 2, 3], [2, 3, 1]],
+    [[1, 2, 3, 4], [2, 3, 4]], [[7, 7, 6, 2, 3], [7, 6, 2]]
+  ],
+  "histories": [
+    ["edits", [7, 6], [[7,"YES",0.20],[6,"YES",0.38],[7,"UNKNOWN",0.18],[6,"NO",0],[6,"SKIPPED",null]]],
+    ["replace", [2], [[2,"YES",0.15],[2,"NO",0],[2,"YES",0.15],[2,"YES",0.15]]],
+    ["neutral", [3, 4], [[3,"UNKNOWN",null],[4,"SKIPPED",null],[3,"NO",0],[4,"YES",0.12]]],
+    ["three", [7, 6, 2], [[7,"YES",0.20],[6,"YES",0.38],[2,"YES",0.53],[6,"UNKNOWN",0.35]]]
+  ]
+}

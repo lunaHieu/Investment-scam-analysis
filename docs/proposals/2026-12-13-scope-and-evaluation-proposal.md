@@ -1,6 +1,6 @@
-# Phương án phạm vi và đánh giá KLTN ENG01
+# Phương án phạm vi và đánh giá ENG01 ENG01
 
-Ngày: 13/12/2026. Trạng thái: **PROPOSED — nghiên cứu và phương án để chốt phạm vi**, chưa thay baseline/đề cương đã có. Theo yêu cầu chủ đề tài: tra nguồn uy tín, đánh giá phần nên bổ sung và phần có thể mock. ML tiếp tục tạm hoãn.
+Ngày: 13/12/2026. Trạng thái: **PROPOSED — nghiên cứu và phương án để chốt phạm vi**, chưa thay baseline/kế hoạch dự án đã có. Theo yêu cầu chủ dự án: tra nguồn uy tín, đánh giá phần nên bổ sung và phần có thể mock. ML tiếp tục tạm hoãn.
 
 **Cập nhật quyết định ngày 13/12/2026:** Chủ đề tài đã chấp thuận phương án B và yêu cầu dùng tài liệu bổ sung. **Bản áp dụng hiện hành là [ADD-04 v1.0](../baseline/04_PHAM_VI_HO_SO_TINH_HUONG.md)**. Các chữ PROPOSED/chưa chốt và mô tả thời điểm ML hoãn bên dưới giữ như hồ sơ phân tích ban đầu, không còn là trạng thái adoption hiện tại. Bên ML đã được báo tìm dataset; chưa có dữ liệu/model bàn giao được xác minh hoặc training trong worktree.
 
@@ -29,7 +29,7 @@ Các nguồn không cung cấp bộ classifier tiếng Việt, rule precision ho
 | --- | --- | --- | --- |
 | A — Giữ lõi | Một nội dung + URL + cam kết + giải thích | Ít thay contract/data nhất, dễ có baseline đối chứng; bỏ qua liên hệ nhiều bước | Giữ làm baseline và bản dự phòng |
 | B — Hồ sơ tình huống có giới hạn | A + hội thoại/sự kiện do người dùng cung cấp + reference/snapshot website | Thêm relation/temporal evidence, testable bằng case; cần schema/annotation/version cho case | **Khuyến nghị** |
-| C — Điều tra sàn/dòng tiền toàn diện | B + bank integration, graph ngân hàng/blockchain, crawl/login, hành vi tài khoản | Thêm nhiều nguồn và bài toán độc lập; mock có thể tạo demo lớn nhưng ít chứng cứ xác nhận mô hình thật | Để hướng mở rộng, không đặt làm core KLTN |
+| C — Điều tra sàn/dòng tiền toàn diện | B + bank integration, graph ngân hàng/blockchain, crawl/login, hành vi tài khoản | Thêm nhiều nguồn và bài toán độc lập; mock có thể tạo demo lớn nhưng ít chứng cứ xác nhận mô hình thật | Để hướng mở rộng, không đặt làm core ENG01 |
 
 Đây là đánh giá kỹ thuật về trade-off trong repo hiện tại, không phải bảng điểm nghiên cứu hoặc cam kết thời gian. Phương án B có đường lui A nếu dữ liệu/case evaluation chưa đủ; không gọi phiên bản A là đã hoàn thành toàn bộ phạm vi B.
 
@@ -80,7 +80,7 @@ Giới hạn hiện hành text 10.000 code point/URL 2.048 vẫn giữ cho API c
 2. **Snapshot/text người dùng cung cấp**: đọc các claim, policies và dấu hiệu thấy trong nội dung, coi đây là tài liệu do người dùng cung cấp/chưa được xác minh live. Thiếu trang hoặc phần sau đăng nhập thì ghi không quan sát được.
 3. **Public fetch, optional**: chỉ khi core/snapshot đã ổn; một feature I/O riêng kiểm tra đích public/redirect/DNS, giới hạn tài nguyên, không đăng nhập/chạy app hay đặt lệnh. Cần kiểm thử SSRF theo S8; cú pháp URL hợp lệ không đủ cho quyền truy cập mạng. Trang là dữ liệu không tin cậy, không phải lệnh cho hệ thống/LLM.
 
-Không suy hiệu quả giao dịch, khả năng thanh toán hay tiền thật từ ảnh lãi/số dư hoặc text trang. Đây là ranh giới giữa hỗ trợ rà soát và điều tra sàn toàn diện. Phương án KLTN chọn mức 1 + mức 2; mức 3 không là phụ thuộc demo cuối.
+Không suy hiệu quả giao dịch, khả năng thanh toán hay tiền thật từ ảnh lãi/số dư hoặc text trang. Đây là ranh giới giữa hỗ trợ rà soát và điều tra sàn toàn diện. Phương án ENG01 chọn mức 1 + mức 2; mức 3 không là phụ thuộc demo cuối.
 
 ## 8. Rulebase cần chuyển từ từ khóa sang observation và quan hệ
 
@@ -94,7 +94,7 @@ Giữ FIN/URL/CTX và policy cũ làm baseline, không bật/thay weights trong 
 
 Độ phổ biến cần corpus có mẫu số độc lập theo case/time/locale; không ước lượng từ số bài cảnh báo. Độ chính xác cần annotation observation/relation và hard negatives; hai câu hỏi này tiếp tục riêng như [audit](../reviews/2026-12-13-rulebase-audit.md).
 
-## 9. Thiết kế thực nghiệm để KLTN có đóng góp đo được
+## 9. Thiết kế thực nghiệm để ENG01 có đóng góp đo được
 
 ### Các câu hỏi
 
@@ -124,22 +124,22 @@ Phải có các nhóm kịch bản: hứa lãi và phí cản rút; thông báo 
 
 | Tài liệu | Sửa đổi cần thiết | Phần phải giữ |
 | --- | --- | --- |
-| Đề cương §2.1/§4/§5/kết quả dự kiến | Từ chỉ trước đầu tư sang trước các quyết định bỏ vốn/nạp thêm và khi rà soát yêu cầu rút; nêu case/events/snapshot, mock và cách đánh giá | Tên đầu tư, mục tiêu hỗ trợ/giải thích, dữ liệu/nhãn đúng nguồn; lưu bản gốc và trao đổi GVHD về phạm vi mới |
+| Kế hoạch dự án §2.1/§4/§5/kết quả dự kiến | Từ chỉ trước đầu tư sang trước các quyết định bỏ vốn/nạp thêm và khi rà soát yêu cầu rút; nêu case/events/snapshot, mock và cách đánh giá | Tên đầu tư, mục tiêu hỗ trợ/giải thích, dữ liệu/nhãn đúng nguồn; lưu bản gốc và trao đổi người rà soát về phạm vi mới |
 | PRD/UI | Case intake, timeline, provenance/verification, missing states, single-input vẫn dùng được | Không để UI tự tạo score, trạng thái thiếu model/lỗi rõ |
 | Protocol/contracts | Case/message/event/relation DTO và analysis snapshot/version, giới hạn input, compatibility | P1 bất biến, P2 riêng, max3 câu/LLM budget, MFI adapter đúng schema |
 | Architecture/DB/TTL | Case service qua ports, locator/source links, timestamp/order; migration chỉ khi cần, retention rõ | Modular monolith, raw TTL không tự kéo dài, roles/review tách biệt |
 | Rulebase/evaluation | Rule cards relation/negation/UNKNOWN và E1/E2/E3 + prefix evaluation | Không đổi severity/threshold/weights khi chưa version/kiểm chứng |
 | Backlog và plan | Tách core A, extension B và optional network/bank demo; dependencies theo dữ liệu | Không đánh DONE từ việc viết proposal; ML hoãn cho tới khi được mở lại |
 
-Trong lần này chỉ tạo đề xuất có thể review và nguồn đối chiếu; chưa sửa đề cương nguồn, public schema, DB, catalog, code hoặc dependency. Trạng thái phê duyệt học thuật không được suy từ đồng ý triển khai phần mềm.
+Trong lần này chỉ tạo đề xuất có thể review và nguồn đối chiếu; chưa sửa kế hoạch dự án nguồn, public schema, DB, catalog, code hoặc dependency. Trạng thái phê duyệt chuyên môn không được suy từ đồng ý triển khai phần mềm.
 
 ## 11. Thứ tự thực hiện được khuyến nghị
 
-1. **Khóa phạm vi B có giới hạn:** chốt core/optional, semantics evidence/UNKNOWN và đoạn mục tiêu đề cương cần đổi. Giữ A làm đường demo đơn và nhóm đối chứng.
+1. **Khóa phạm vi B có giới hạn:** chốt core/optional, semantics evidence/UNKNOWN và đoạn mục tiêu kế hoạch dự án cần đổi. Giữ A làm đường demo đơn và nhóm đối chứng.
 2. **Lõi có thể kiểm chứng:** hoàn thiện normalizer wiring, rule cards/detectors và errors; xây form nhập text/URL + evidence view. Nhận artifact thật sau bàn giao ML; không chờ model để làm validation/nguồn/lỗi.
 3. **Case extension:** thêm hội thoại và sự kiện tự khai, relations, timeline snapshots và E2; không tạo bank connector chỉ để làm đẹp demo. Làm registry/snapshot theo nguồn có quyền trước live lookup/fetch.
 4. **Đánh giá:** nhận E1 từ ML; chuẩn bị E3 khi có quyền và annotation phù hợp. So C0/C1/C2/prefix trên protocol khóa; không đủ E3 thì công bố limitation phần case, không đổi E2 thành dữ liệu thật.
-5. **Optional sau core:** public fetch hoặc mock bank adapter chỉ khi đã có tiêu chí riêng và không làm mất thời gian đánh giá lõi. Full platform investigation là hướng phát triển sau KLTN.
+5. **Optional sau core:** public fetch hoặc mock bank adapter chỉ khi đã có tiêu chí riêng và không làm mất thời gian đánh giá lõi. Full platform investigation là hướng phát triển sau ENG01.
 
 Không ấn định số giờ/tuần hoặc hứa hoàn tất các module trước ngày chưa có dữ liệu. Các mốc PID hiện có là tham chiếu cần cập nhật sau khi chọn phạm vi; không tự coi lịch mới đã được trường chấp nhận.
 
@@ -147,7 +147,7 @@ Không ấn định số giờ/tuần hoặc hứa hoàn tất các module trư�
 
 Giữ tên đề tài, không mở sang mọi lừa đảo giao dịch; chọn B làm phương án khuyến nghị. Phân tích sàn chỉ đến URL + snapshot/nội dung được cung cấp; ngân hàng không là phụ thuộc. Mock hợp lệ cho dữ liệu/kịch bản, không hợp thức hóa score/ground truth. Quy định case/P1 mới khi đầu vào đổi, giữ TTL hiện tại và tách ba bộ evaluation. Bốn ADR lựa chọn model/retrieval/calibration vẫn có hiệu lực về protocol, chưa có model winner.
 
-Chưa chốt adoption của B, phê duyệt đề cương, nguồn E1/E3/hardware và operating point precision/FPR/latency. Đây là những đầu vào cần cho implementation/evaluation, không cản việc bàn giao phương án nghiên cứu này.
+Chưa chốt adoption của B, phê duyệt kế hoạch dự án, nguồn E1/E3/hardware và operating point precision/FPR/latency. Đây là những đầu vào cần cho implementation/evaluation, không cản việc bàn giao phương án nghiên cứu này.
 
 ## 13. Constitution Check và Change Ledger
 

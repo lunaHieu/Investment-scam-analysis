@@ -78,6 +78,64 @@
           }
         }
       }
+    },
+    "/api/v1/agent/knowledge-preview": {
+      "post": {
+        "summary": "Knowledge Preview",
+        "operationId": "knowledge_preview_api_v1_agent_knowledge_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KnowledgeQuestion"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeAnswer"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -329,6 +387,173 @@
           "generation_mode"
         ],
         "title": "Explanation"
+      },
+      "KnowledgeAnswer": {
+        "properties": {
+          "release": {
+            "type": "string",
+            "title": "Release"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "EVIDENCE_FOUND",
+              "PARTIAL_EVIDENCE",
+              "NO_EVIDENCE"
+            ],
+            "title": "Status"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/KnowledgeCitation"
+            },
+            "type": "array",
+            "title": "Citations"
+          },
+          "clauses": {
+            "items": {
+              "$ref": "#/components/schemas/KnowledgeClause"
+            },
+            "type": "array",
+            "title": "Clauses"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "release",
+          "as_of",
+          "status",
+          "answer",
+          "citations",
+          "clauses"
+        ],
+        "title": "KnowledgeAnswer"
+      },
+      "KnowledgeCitation": {
+        "properties": {
+          "chunk_id": {
+            "type": "string",
+            "title": "Chunk Id"
+          },
+          "instrument": {
+            "type": "string",
+            "title": "Instrument"
+          },
+          "instrument_number": {
+            "type": "string",
+            "title": "Instrument Number"
+          },
+          "article": {
+            "type": "string",
+            "title": "Article"
+          },
+          "official_url": {
+            "type": "string",
+            "title": "Official Url"
+          },
+          "effective_from": {
+            "type": "string",
+            "format": "date",
+            "title": "Effective From"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "chunk_id",
+          "instrument",
+          "instrument_number",
+          "article",
+          "official_url",
+          "effective_from",
+          "summary"
+        ],
+        "title": "KnowledgeCitation"
+      },
+      "KnowledgeClause": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "CANDIDATE_RETURNED",
+              "PARTIAL_MATCH",
+              "NO_CANDIDATE_RETURNED"
+            ],
+            "title": "Status"
+          },
+          "citation_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Citation Ids"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "question",
+          "status",
+          "citation_ids"
+        ],
+        "title": "KnowledgeClause"
+      },
+      "KnowledgeQuestion": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Question"
+          },
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "KnowledgeQuestion"
       },
       "Latency": {
         "properties": {

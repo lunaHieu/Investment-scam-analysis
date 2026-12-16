@@ -6,6 +6,7 @@ from .schemas import (
 )
 from .source import NormalizedTextContext, Source, SourceInterval
 from .case import CaseEvent, CaseInput, CaseMessage, CaseSource, CaseTime, CaseWebSnapshot
+from .knowledge import KnowledgeAnswer, KnowledgeCitation, KnowledgeClause, KnowledgeQuestion
 
 __all__ = [
     "AbstentionGuidance", "AgentContext", "AnalyzeRequest", "DecisionStatus", "EngineResponse",
@@ -13,4 +14,11 @@ __all__ = [
     "Profile", "RuleId", "RuleMatch", "Score", "Version", "XaiTier1", "validate_url",
     "NormalizedTextContext", "Source", "SourceInterval",
     "CaseEvent", "CaseInput", "CaseMessage", "CaseSource", "CaseTime", "CaseWebSnapshot",
+    "KnowledgeAnswer", "KnowledgeCitation", "KnowledgeClause", "KnowledgeQuestion",
 ]
+
+from .verification import VerificationAnswer, VerificationChange, VerificationReceipt, VerificationStart
+
+from .case_access import (
+    CaseDeletion, CaseExport, CaseOperations, CaseRename, CaseVerificationToken, OwnedCase, TokenRevocation,
+)

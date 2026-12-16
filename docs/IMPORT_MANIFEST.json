@@ -226,11 +226,11 @@
       }
     },
     {
-      "source": "THESIS_PROPOSAL_PRIVATE.docx",
+      "source": "PROJECT_PROPOSAL_SOURCE.docx",
       "source_directory": "<PRIVATE_SOURCE>",
       "source_sha256": "3caeeb6ed382bec222b365f15aebcc1ae21945be18b14a2b00c807cfd06c2e5b",
       "source_bytes": 36117,
-      "target": "docs/context/thesis-proposal.md",
+      "target": "docs/context/project-proposal.md",
       "conversion": {
         "paragraphs": 117,
         "table_cells": 40

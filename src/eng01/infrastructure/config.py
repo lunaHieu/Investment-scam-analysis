@@ -23,6 +23,8 @@ class Settings(BaseSettings):
     db_user: str = "eng01_app"
     db_password: SecretStr | None = None
     db_connect_timeout: int = Field(default=3, ge=1, le=10)
+    agent_knowledge_preview: bool = True
+    agent_verification: bool = False
 
     def database_url(self) -> URL:
         if self.db_password is None or self.db_password.get_secret_value() == "CHANGE_ME_USE_SETUP":

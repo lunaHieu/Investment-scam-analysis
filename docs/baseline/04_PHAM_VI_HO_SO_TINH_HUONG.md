@@ -2,7 +2,7 @@
 
 **Mã:** ADD-04. **Phiên bản:** 1.0. **Ngày:** 13/12/2026.
 
-**Trạng thái:** ACCEPTED_FOR_IMPLEMENTATION_BY_PROJECT_OWNER — chủ đề tài đã đồng ý phương án B trong cuộc trao đổi và yêu cầu cập nhật bằng tài liệu bổ sung. Đây là xác nhận phạm vi làm việc, không thay phê duyệt đề cương của GVHD/nhà trường, không xác nhận tính năng hoặc kết quả nghiệm thu đã tồn tại.
+**Trạng thái:** ACCEPTED_FOR_IMPLEMENTATION_BY_PROJECT_OWNER — chủ dự án đã đồng ý phương án B trong cuộc trao đổi và yêu cầu cập nhật bằng tài liệu bổ sung. Đây là xác nhận phạm vi làm việc, không thay phê duyệt kế hoạch dự án của người rà soát/đơn vị quản lý dự án, không xác nhận tính năng hoặc kết quả nghiệm thu đã tồn tại.
 
 **Change ID:** CHG-SCOPE-20261213-01. **Căn cứ:** [phương án đã được chọn](../proposals/2026-12-13-scope-and-evaluation-proposal.md), [nguồn nghiên cứu](../research/2026-12-13-scope-sources.md), [audit rulebase](../reviews/2026-12-13-rulebase-audit.md), [ADR lựa chọn kỹ thuật](../adr/README.md).
 
@@ -14,23 +14,23 @@ Giữ ENG01 v3.0 và ADD-01/02/03 cho những phần chưa được bổ sung t�
 | --- | --- | --- |
 | D10 — Thời điểm hỗ trợ | Chủ yếu trước quyết định đầu tư | Trước quyết định bỏ vốn, nạp thêm và khi rà soát yêu cầu liên quan rút tiền trong tình huống đầu tư |
 | D11 — Đơn vị đầu vào | Một nội dung text/URL | Giữ luồng đơn; thêm hồ sơ nhiều message/observation/event có liên kết nguồn và snapshot |
-| D12 — Nền tảng đầu tư | URL và dấu hiệu cấu trúc | Thêm text/HTML snapshot được cung cấp; public fetch trực tiếp là optional, không phải điều kiện hoàn thành KLTN |
+| D12 — Nền tảng đầu tư | URL và dấu hiệu cấu trúc | Thêm text/HTML snapshot được cung cấp; public fetch trực tiếp là optional, không phải điều kiện hoàn thành ENG01 |
 | D13 — Mock | Fixture kỹ thuật theo từng thành phần | Cho phép dữ liệu hội thoại/sự kiện/registry/website mô phỏng có nhãn provenance; analyzer chạy thật, không đọc đáp án/score có sẵn |
 | D14 — Đánh giá | Phân loại, extraction, giải thích và vận hành | Bổ sung relation/timeline/prefix evaluation; tách E1 tự nhiên, E2 mô phỏng và E3 bằng chứng được rà soát |
 | D15 — Phạm vi ngân hàng | Không phải dữ liệu bắt buộc | Tiếp tục không yêu cầu bank integration/dòng tiền thật; mock connector chỉ optional, không xác nhận giao dịch ngoài đời |
-| D16 — Tái sử dụng NCKH | ENG01 tích hợp MFI qua adapter | Tái sử dụng case/source/evidence qua hợp đồng; ENG01 vẫn chỉ miền đầu tư, không tự nhận trách nhiệm các mô thức/engine khác |
+| D16 — Tái sử dụng MFI | ENG01 tích hợp MFI qua adapter | Tái sử dụng case/source/evidence qua hợp đồng; ENG01 vẫn chỉ miền đầu tư, không tự nhận trách nhiệm các mô thức/engine khác |
 
 Các source Word/HTML và Markdown đã import, manifests/checksum và báo cáo lịch sử được giữ nguyên. ADD-04 là tài liệu mới trong repo; không thêm nó vào manifest nhập bộ nguồn cũ để giả định đã có từ lần nhập trước.
 
-## 2. Tên, mục tiêu và ranh giới KLTN/NCKH
+## 2. Tên, mục tiêu và ranh giới ENG01/MFI
 
-**Tên KLTN giữ nguyên:** Nghiên cứu và xây dựng hệ thống trí tuệ nhân tạo hỗ trợ cảnh báo sớm và giải thích rủi ro lừa đảo đầu tư trực tuyến.
+**Tên ENG01 giữ nguyên:** Nghiên cứu và xây dựng hệ thống trí tuệ nhân tạo hỗ trợ cảnh báo sớm và giải thích rủi ro lừa đảo đầu tư trực tuyến.
 
 **Mục tiêu làm việc bổ sung:** tiếp nhận nội dung/hồ sơ tình huống do người dùng cung cấp; phân tích lời chào mời, cam kết, dấu hiệu URL/nội dung nền tảng và quan hệ với yêu cầu/sự kiện nạp-rút; đưa ra dấu hiệu cần rà soát, giải thích truy vết và trạng thái thiếu căn cứ. Mục đích là hỗ trợ quyết định bỏ vốn/nạp thêm và nhận diện yêu cầu liên quan rút tiền; không xác nhận một vụ án, hiệu quả đầu tư hoặc khả năng thanh toán của sàn.
 
-**Tên NCKH theo chủ đề tài cung cấp:** Nghiên cứu và xây dựng nền tảng trí tuệ nhân tạo đa mô thức có khả năng giải thích để phát hiện, đánh giá rủi ro và cảnh báo lừa đảo số trên mạng xã hội.
+**Tên MFI theo chủ dự án cung cấp:** Nghiên cứu và xây dựng nền tảng trí tuệ nhân tạo đa mô thức có khả năng giải thích để phát hiện, đánh giá rủi ro và cảnh báo lừa đảo số trên mạng xã hội.
 
-Tên NCKH rộng hơn không làm mọi loại lừa đảo trở thành đầu việc ENG01. MFI điều phối/phối hợp các thành phần và nguồn đa mô thức theo trách nhiệm được bàn giao thực tế; ENG01 không xây lại phishing, OCR/vision hoặc deepfake. Cấu trúc case/evidence cần tái sử dụng qua adapter/service boundary, không ép các engine sửa P1 hoặc dùng chung một xác suất.
+Tên MFI rộng hơn không làm mọi loại lừa đảo trở thành đầu việc ENG01. MFI điều phối/phối hợp các thành phần và nguồn đa mô thức theo trách nhiệm được bàn giao thực tế; ENG01 không xây lại phishing, OCR/vision hoặc deepfake. Cấu trúc case/evidence cần tái sử dụng qua adapter/service boundary, không ép các engine sửa P1 hoặc dùng chung một xác suất.
 
 Đầu tư trong bổ sung này có quan hệ bỏ vốn/ủy thác/giao dịch vốn với kỳ vọng sinh lời. Không tự mở sang lừa mua hàng, đặt cọc hàng hóa, tuyển dụng, vay tiền, giả biên lai hay bất thường thanh toán ngân hàng khi không có ngữ cảnh đầu tư.
 
@@ -53,7 +53,7 @@ Các năng lực bắt buộc ở trên là yêu cầu cần làm, chưa là tr�
 
 **Optional, chỉ triển khai thành feature riêng sau lõi:** tải trang public trực tiếp, live lookup registry, mock bank adapter để minh họa I/O, ANN/BM25/reranker khi evaluation cho thấy cần. Tạo phần optional không thay điều kiện nghiệm thu lõi bằng demo dịch vụ giả.
 
-**Ngoài scope KLTN này:** kết nối ngân hàng thật, model chống gian lận thanh toán/AML, điều tra graph dòng tiền, truy cập tài khoản/sàn sau đăng nhập, đặt lệnh/chuyển/rút tiền thật, crawler quy mô Internet, phân tích APK và xác minh hoạt động tài chính nội bộ của sàn. OCR/âm thanh/video trong NCKH tuân hợp đồng/nhóm phụ trách tương ứng; chưa đưa thành yêu cầu phát triển mới của ENG01.
+**Ngoài scope ENG01 này:** kết nối ngân hàng thật, model chống gian lận thanh toán/AML, điều tra graph dòng tiền, truy cập tài khoản/sàn sau đăng nhập, đặt lệnh/chuyển/rút tiền thật, crawler quy mô Internet, phân tích APK và xác minh hoạt động tài chính nội bộ của sàn. OCR/âm thanh/video trong MFI tuân hợp đồng/nhóm phụ trách tương ứng; chưa đưa thành yêu cầu phát triển mới của ENG01.
 
 ## 5. Mock và provenance
 
@@ -106,7 +106,7 @@ Mọi khả năng lưu case lâu dài cần retention/consent/quyền đọc/xó
 
 ## 9. Dữ liệu và bàn giao ML/Agent/Knowledge
 
-**Trạng thái theo chủ đề tài:** bên phụ trách ML đã được báo tìm dataset. Chưa có bằng chứng dữ liệu/model bàn giao mới và chưa train trong worktree này. Việc tìm dataset ở phía ML đã bắt đầu theo thông tin người dùng; không còn mô tả toàn dự án là cấm mọi khảo sát dataset. Quyết định trước về không acquisition/train trong luồng assistant vẫn áp dụng cho tới nhiệm vụ triển khai tương ứng.
+**Trạng thái theo chủ dự án:** bên phụ trách ML đã được báo tìm dataset. Chưa có bằng chứng dữ liệu/model bàn giao mới và chưa train trong worktree này. Việc tìm dataset ở phía ML đã bắt đầu theo thông tin người dùng; không còn mô tả toàn dự án là cấm mọi khảo sát dataset. Quyết định trước về không acquisition/train trong luồng assistant vẫn áp dụng cho tới nhiệm vụ triển khai tương ứng.
 
 | Nguồn dữ liệu | Ưu tiên và trách nhiệm ngữ nghĩa | Tiêu chí trước khi dùng |
 | --- | --- | --- |
@@ -166,15 +166,15 @@ Các mã CAS-AT dưới đây là **định nghĩa ca, chưa chạy (NOT_RUN)**.
 | B1 — Lõi đơn | Normalizer wiring, rule cards/detectors đủ điều kiện, API/FE evidence và lỗi thật | Dataset/artifact chỉ chặn scoring thật; không chặn phần thuần/validation |
 | B2 — Case extension | Message/event intake, relation, snapshot/lineage, timeline/provenance và bộ ca E2 | B0, B1 và kiểm tra invariant P1/P2/TTL; giữ luồng đơn |
 | B3 — Đánh giá | E1 từ ML, E3 khi có nguồn/annotation; C0/C1/C2 và prefix run records | Không thay dữ liệu thật bằng mock khi thiếu; công khai capability chưa đánh giá |
-| B4 — Tích hợp NCKH/optional | Case/source mapping, adapter test với phía nhận; optional fetch/bank mock nếu cần | Core ổn định và có nhận bàn giao; không lấy fixture thay backend tích hợp thật |
+| B4 — Tích hợp MFI/optional | Case/source mapping, adapter test với phía nhận; optional fetch/bank mock nếu cần | Core ổn định và có nhận bàn giao; không lấy fixture thay backend tích hợp thật |
 
-Ước lượng trao đổi cho phần tăng thêm B là 15–25 ngày công tập trung, mức sơ bộ, không là thời gian hoàn tất toàn dự án từ trạng thái repo và chưa tính chờ ML/nguồn hoặc thành phần NCKH khác. Không đổi lịch trường/GVHD/PID thành lịch đã được xác nhận.
+Ước lượng trao đổi cho phần tăng thêm B là 15–25 ngày công tập trung, mức sơ bộ, không là thời gian hoàn tất toàn dự án từ trạng thái repo và chưa tính chờ ML/nguồn hoặc thành phần MFI khác. Không đổi lịch dự án/người rà soát/PID thành lịch đã được xác nhận.
 
-Tên đề tài không đổi; khi làm bản thảo nộp, dùng nội dung mục tiêu/phạm vi/evaluation ở ADD-04 để đối chiếu đề cương và ghi đúng trạng thái trao đổi học thuật. Không sửa lại bản đề cương nguồn đã lưu để xóa lịch sử.
+Tên đề tài không đổi; khi làm bản thảo nộp, dùng nội dung mục tiêu/phạm vi/evaluation ở ADD-04 để đối chiếu kế hoạch dự án và ghi đúng trạng thái trao đổi chuyên môn. Không sửa lại bản kế hoạch dự án nguồn đã lưu để xóa lịch sử.
 
 ## 13. Trạng thái thay đổi và kiểm chứng tài liệu
 
-ADD-04 chốt phạm vi phương án B đã được chủ đề tài đồng ý. Proposal gốc tiếp tục là hồ sơ phân tích A/B/C; phần chưa được chọn và các giới hạn nghiên cứu giữ để đối chiếu. Winner ML/retrieval/calibration, dữ liệu E1/E3, schema feature cuối và kết quả CAS-AT chưa tồn tại/chưa được nghiệm thu chỉ vì ADD-04 được chấp thuận.
+ADD-04 chốt phạm vi phương án B đã được chủ dự án đồng ý. Proposal gốc tiếp tục là hồ sơ phân tích A/B/C; phần chưa được chọn và các giới hạn nghiên cứu giữ để đối chiếu. Winner ML/retrieval/calibration, dữ liệu E1/E3, schema feature cuối và kết quả CAS-AT chưa tồn tại/chưa được nghiệm thu chỉ vì ADD-04 được chấp thuận.
 
 **Constitution Check:** I PASS — chỉ thêm addendum và cập nhật status/liên kết tài liệu làm việc; II PASS — giữ ARC-01/ADD-01/02/03, thay contract/DB là feature sau; III PASS — không thêm/cài dependency hoặc train; IV PASS sau khi kiểm tra links, unique CAS-FR/CAS-AT IDs, invariants và hash bộ nguồn/code/tracker trong lần bàn giao. Không chạy application/DB/FE tests vì không đổi code/schema.
 

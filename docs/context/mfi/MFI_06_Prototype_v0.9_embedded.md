@@ -3903,7 +3903,7 @@
       function demoDialog() {
         dialog(
           "Thử các trạng thái sản phẩm",
-          `<p>Prototype giao diện v0.9 dùng để trình diễn trải nghiệm và tình huống giả lập. Audio độc lập, Agent, cloud, lịch sử và các không gian quản trị minh họa định hướng sản phẩm; không tự trở thành phạm vi bàn giao của ba khóa luận. Các lựa chọn chỉ đổi kịch bản cho thao tác tiếp theo; không chạy mô hình hoặc xác minh quan hệ bằng chứng thật.</p><div class="demo-grid">${Object.entries(
+          `<p>Prototype giao diện v0.9 dùng để trình diễn trải nghiệm và tình huống giả lập. Audio độc lập, Agent, cloud, lịch sử và các không gian quản trị minh họa định hướng sản phẩm; không tự trở thành phạm vi bàn giao của ba dự án. Các lựa chọn chỉ đổi kịch bản cho thao tác tiếp theo; không chạy mô hình hoặc xác minh quan hệ bằng chứng thật.</p><div class="demo-grid">${Object.entries(
             SCENARIOS,
           )
             .map(

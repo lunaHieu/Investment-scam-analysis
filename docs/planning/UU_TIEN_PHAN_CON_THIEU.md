@@ -1,6 +1,8 @@
 # ENG01 còn thiếu gì và nên làm theo thứ tự nào?
 
-Đối chiếu ngày 16/12/2026. Trong 66 đầu việc của [backlog](BACKLOG.md), 7 đã hoàn thành, 13 đang làm và 46 chưa bắt đầu. Có 59 đầu việc còn mở. Tra [22 màn hình v4.1](../specs/eng01/v4.1/README.md) theo mã U/A và [đặc tả vận hành 003](../../specs/003-pipeline-operations/spec.md) theo mã FR. Các mức ưu tiên dưới đây áp dụng cho repo.
+Đối chiếu ngày 16/12/2026. Trong 66 đầu việc của [backlog](BACKLOG.md), 8 đã hoàn thành, 19 đang làm và 39 chưa bắt đầu. Có 58 đầu việc còn mở. Tra [22 màn hình v4.1](../specs/eng01/v4.1/README.md) theo mã U/A và [đặc tả vận hành 003](../../specs/003-pipeline-operations/spec.md) theo mã FR. Các mức ưu tiên dưới đây áp dụng cho repo.
+
+**Agent trong checkout cục bộ.** [Fusion](../../reports/AGENT_KNOWLEDGE_PREVIEW.md) đã bật ở API tra cứu riêng. [Đối chiếu 010](../../specs/010-agent-verification/plan.md) phân biệt phần đã có với prototype. AGK-01/02 đã qua [V1–V3 ngoại tuyến](../../reports/AGENT_CONTEXT_PILOT.md). [V4–V7](../../reports/AGENT_VERIFICATION_INTEGRATION.md) đã kiểm trên backend thử nghiệm. [BE-08](../../reports/BE08_CASE_ACCESS.md) đã nghiệm thu quyền chủ hồ sơ bằng tài khoản được cấp trước và chạy lại V4–V7 trên pgvector thật. Tích hợp giao diện vẫn mở. ML tạm hoãn. Các phụ thuộc của backlog áp dụng khi nghiệm thu tích hợp.
 
 **Nền đã có để dùng lại:** môi trường (FND-01), normalizer và mapping nguồn (CORE-01), migration và repository nền (BE-02), catalog luật (RUL-01) và thiết kế rulebase 0.2 (RUL-05), contract và DTO hồ sơ (CAS-01, CAS-02). Ví dụ, có catalog luật vẫn cần viết detector, có DTO hồ sơ vẫn cần nối lưu trữ và giao diện.
 
@@ -43,7 +45,7 @@ Các dòng dưới có điều kiện mở việc riêng. Có thể chuẩn bị
 | Thu thập thực tế, làm sạch và chia tập | Khi có quyền và quyết định mở acquisition. Nếu cần crawl định kỳ, chỉ lấy nguồn đã duyệt, giữ điểm tiếp tục và thống kê mới/trùng/lỗi. Kiểm nhãn, ngôn ngữ, nhóm case/chiến dịch, split và test khóa. | MLO-01, MLO-02, MLO-03, FR-004, FR-005 |
 | Baseline ML, calibration và inference thật | Sau bàn giao dữ liệu, chốt model theo ADR. Kiểm artifact, preprocessing, calibrator, profile, Cổng 2 và phiên bản phát hành. Báo riêng text, text kèm URL, URL đơn và tiếng Việt theo dữ liệu có thật. | FND-03, FND-04, MLO-04, CORE-03, CORE-04, FR-009 |
 | MLOps, Model Inspector và giám sát model | Lần theo run → data/split hash → artifact → release. Diễn tập rollback. Inspector đọc kết quả thật. Khi có dữ liệu vận hành, đối chiếu drift/coverage theo cửa sổ. Chỉ kết luận suy giảm chất lượng khi đủ nhãn. | FE-04, FR-008, FR-010 |
-| Thực nghiệm, XAI và hồ sơ KLTN | Trên E1, đo recall tại ngân sách FPR, calibration, coverage, P95 và tài nguyên. Kiểm attribution bằng đoạn evidence gán nhãn, báo riêng E2/E3. Khóa cấu hình, ghi cách tái lập và hoàn tất Chương 5. | CORE-05, CAS-07, VAL-03, VAL-04, VAL-05 |
+| Thực nghiệm, XAI và hồ sơ ENG01 | Trên E1, đo recall tại ngân sách FPR, calibration, coverage, P95 và tài nguyên. Kiểm attribution bằng đoạn evidence gán nhãn, báo riêng E2/E3. Khóa cấu hình, ghi cách tái lập và hoàn tất Chương 5. | CORE-05, CAS-07, VAL-03, VAL-04, VAL-05 |
 | Tích hợp MFI | Khi contract lõi ổn định có thể làm mapping và fixture. Khi có bên nhận, kiểm adapter thật về offset UTF-16, metadata case/source, đầu ra ABSTAINED và quota LLM. | INT-01, INT-02, INT-03, CAS-08 |
 
 ## Ưu tiên 3 — chỉ mở rộng sau khi có kết quả đối chứng

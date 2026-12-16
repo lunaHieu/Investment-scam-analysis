@@ -5,11 +5,22 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from eng01.application import AnalysisService, HealthService, ModelUnavailableError
-from eng01.contracts import AnalyzeRequest, EngineResponse, Problem
+from eng01.application import (
+    AgentKnowledgeService, AnalysisService, AnalysisUnavailableError, CaseAccessService, HealthService,
+    KnowledgeUnavailableError, ModelUnavailableError, UnsupportedProfileError, VerificationService,
+)
+from .verification import register_verification
+from .case_access import register_case_access
+
+from eng01.contracts import AnalyzeRequest, EngineResponse, KnowledgeAnswer, KnowledgeQuestion, Problem
 
 
-def create_app(health_service: HealthService, analysis_service: AnalysisService) -> FastAPI:
+def create_app(
+    health_service: HealthService, analysis_service: AnalysisService,
+    agent_knowledge_service: AgentKnowledgeService | None = None,
+    verification_service: VerificationService | None = None,
+    case_access_service: CaseAccessService | None = None,
+) -> FastAPI:
     app = FastAPI(title="ENG01", version=health_service.engine_version)
     app.openapi_version = "3.1.0"
 
@@ -40,5 +51,30 @@ def create_app(health_service: HealthService, analysis_service: AnalysisService)
             return JSONResponse(status_code=503, content=Problem(
                 code="MODEL_UNAVAILABLE", message="No trained and calibrated model has been installed."
             ).model_dump())
+        except UnsupportedProfileError:
+            return JSONResponse(status_code=422, content=Problem(
+                code="UNSUPPORTED_PROFILE", message="The installed model does not support this input profile."
+            ).model_dump())
+        except AnalysisUnavailableError:
+            return JSONResponse(status_code=503, content=Problem(
+                code="ANALYSIS_UNAVAILABLE", message="Required analysis components are unavailable or returned an invalid result."
+            ).model_dump())
+
+    if agent_knowledge_service is not None:
+        @app.post("/api/v1/agent/knowledge-preview", response_model=KnowledgeAnswer,
+                  responses={400: {"model": Problem}, 422: {"model": Problem}, 503: {"model": Problem}})
+        def knowledge_preview(payload: KnowledgeQuestion):
+            try:
+                return agent_knowledge_service.execute(payload)
+            except KnowledgeUnavailableError:
+                return JSONResponse(status_code=503, content=Problem(
+                    code="KNOWLEDGE_UNAVAILABLE", message="The knowledge release could not be queried."
+                ).model_dump())
+
+    if verification_service is not None:
+        register_verification(app, verification_service)
+
+    if case_access_service is not None:
+        register_case_access(app, case_access_service)
 
     return app

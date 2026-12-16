@@ -12,6 +12,15 @@ class ModelUnavailableError(RuntimeError):
     pass
 
 
+def requires_more_context(*, word_count: int, char_count: int, has_url: bool, has_fin_rule: bool) -> bool:
+    """Gate 1; absence flags require complete extraction, not missing detectors."""
+    if type(word_count) is not int or type(char_count) is not int or min(word_count, char_count) < 0:
+        raise ValueError("Counts must be nonnegative integers")
+    if any(type(v) is not bool for v in (has_url, has_fin_rule)):
+        raise ValueError("Feature flags must be booleans")
+    return (word_count < _POLICY.min_words or char_count < _POLICY.min_characters) and not has_url and not has_fin_rule
+
+
 def decide(*, word_count: int, char_count: int, has_url: bool,
            has_fin_rule: bool, has_high_rule: bool,
            calibrated_score: float | None) -> P1Assessment:
@@ -20,11 +29,11 @@ def decide(*, word_count: int, char_count: int, has_url: bool,
     A score supplied here is not evidence of calibration. API bootstrap deliberately
     does not expose this function as an injectable scoring endpoint.
     """
-    if type(word_count) is not int or type(char_count) is not int or min(word_count, char_count) < 0:
-        raise ValueError("Counts must be nonnegative integers")
-    if any(type(v) is not bool for v in (has_url, has_fin_rule, has_high_rule)):
+    insufficient = requires_more_context(word_count=word_count, char_count=char_count,
+                                         has_url=has_url, has_fin_rule=has_fin_rule)
+    if type(has_high_rule) is not bool:
         raise ValueError("Feature flags must be booleans")
-    if (word_count < _POLICY.min_words or char_count < _POLICY.min_characters) and not has_url and not has_fin_rule:
+    if insufficient:
         return P1Assessment(decision_status="ABSTAINED", decision_reason="INSUFFICIENT_CONTEXT")
     if calibrated_score is None:
         raise ModelUnavailableError("A supported calibrated model is required")

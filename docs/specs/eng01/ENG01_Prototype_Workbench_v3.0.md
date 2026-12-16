@@ -12,7 +12,7 @@ ENG-01 · Investigation Workbench Prototype (v3.0)
 
 
 
-Hệ thống AI Cảnh báo Sớm & Giải thích Rủi ro Lừa đảo Đầu tư Trực tuyến (KLTN HUNRE · Đồng bộ OpenAPI 3.1.0)
+Hệ thống AI Cảnh báo Sớm & Giải thích Rủi ro Lừa đảo Đầu tư Trực tuyến (ENG01 · Đồng bộ OpenAPI 3.1.0)
 
 
 
@@ -43,7 +43,7 @@ Tham gia nhóm VIP cam kết lợi nhuận 18%/tuần, bao lỗ 100%, chuyên gi
 
 
 **Cờ `include_explanation` (Chế độ vận hành)**
-Đang bật (true): Chế độ KLTN độc lập — Chạy đủ Khối 1 + Local RAG + XAI Tầng 2 (Fast LLM).
+Đang bật (true): Chế độ ENG01 độc lập — Chạy đủ Khối 1 + Local RAG + XAI Tầng 2 (Fast LLM).
 
 
 

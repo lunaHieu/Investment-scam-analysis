@@ -3,10 +3,26 @@ from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
 from eng01.api import app
+from eng01.bootstrap import create_application
 from eng01.contracts import AnalyzeRequest, EngineResponse, P1Assessment, RuleMatch
+from eng01.infrastructure.config import Settings
 from eng01.integrations.mfi import to_utf16_span
 
 client = TestClient(app)
+
+
+@pytest.mark.parametrize("override,enabled", [(None, True), ("false", False)])
+def test_agent_knowledge_preview_default_and_opt_out(monkeypatch, override, enabled):
+    if override is None:
+        monkeypatch.delenv("ENG01_AGENT_KNOWLEDGE_PREVIEW", raising=False)
+    else:
+        monkeypatch.setenv("ENG01_AGENT_KNOWLEDGE_PREVIEW", override)
+    monkeypatch.setattr("eng01.bootstrap.Settings", lambda: Settings(_env_file=None))
+    route = "/api/v1/agent/knowledge-preview"
+    with TestClient(create_application()) as test_client:
+        assert (route in test_client.get("/openapi.json").json()["paths"]) is enabled
+        response = test_client.post(route, json={"question": " "})
+        assert response.status_code == (422 if enabled else 404)
 
 
 @pytest.mark.parametrize("payload", [{},{"text":"  "},{"url":"javascript:alert(1)"},

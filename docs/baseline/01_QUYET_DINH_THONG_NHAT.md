@@ -2,11 +2,11 @@
 
 Mã: ADD-01; Phiên bản: 1.0; Ngày: 13/12/2026.
 
-Baseline đặc tả bổ sung theo yêu cầu chủ đề tài. Chưa xác nhận triển khai hoặc nghiệm thu. Policy triển khai đề xuất: eng01-policy-1.0; adapter: eng01-mfi-adapter-1.0.
+Baseline đặc tả bổ sung theo yêu cầu chủ dự án. Chưa xác nhận triển khai hoặc nghiệm thu. Policy triển khai đề xuất: eng01-policy-1.0; adapter: eng01-mfi-adapter-1.0.
 
 ## 1. Mục đích và thứ tự áp dụng
 
-ENG01 là thiết kế chính cho KLTN của Phụ trách ENG01. MFI-01 cung cấp bối cảnh tích hợp NCKH. Đề cương KLTN giám sát mục tiêu, phạm vi và tiến độ; bộ bổ sung không tự mở rộng sang OCR, mô hình thị giác hoặc thu thập mạng xã hội cho KLTN.
+ENG01 là thiết kế chính cho ENG01 của Phụ trách ENG01. MFI-01 cung cấp bối cảnh tích hợp MFI. Kế hoạch dự án ENG01 giám sát mục tiêu, phạm vi và tiến độ; bộ bổ sung không tự mở rộng sang OCR, mô hình thị giác hoặc thu thập mạng xã hội cho ENG01.
 
 Với những điểm được nêu rõ trong tài liệu này, dùng ADD-01 cùng ADD-02 và ADD-03 thay cho các mô tả khác nhau trong bộ gốc. Các phần khác tiếp tục theo tài liệu gốc. Nếu phát hiện xung đột mới ngoài bảng ở mục 2, ghi issue và quyết định bổ sung theo phiên bản; không tự coi toàn bộ tài liệu gốc đã bị thay thế.
 
@@ -28,9 +28,9 @@ Với những điểm được nêu rõ trong tài liệu này, dùng ADD-01 cù
 
 ## 3. Phạm vi và trách nhiệm
 
-KLTN: ENG01 chạy độc lập với văn bản, URL hoặc cả hai; có lõi phân tích, cơ chế chưa đủ căn cứ, bằng chứng, giải thích và báo cáo thực nghiệm. Lộ trình core trước, hybrid sau vẫn giữ; deep encoder chưa đạt không được làm mất khả năng chạy bản core có đánh giá riêng.
+ENG01: ENG01 chạy độc lập với văn bản, URL hoặc cả hai; có lõi phân tích, cơ chế chưa đủ căn cứ, bằng chứng, giải thích và báo cáo thực nghiệm. Lộ trình core trước, hybrid sau vẫn giữ; deep encoder chưa đạt không được làm mất khả năng chạy bản core có đánh giá riêng.
 
-NCKH: MFI-01 điều phối ENG01/02/03, OCR đã được người dùng rà soát, Agent tập trung, KN-First và giao diện chung. ENG01 không phải xây lại engine phishing hoặc deepfake. Cùng URL được hai engine đánh giá ở hai miền khác nhau không tự tạo mâu thuẫn hay bằng chứng độc lập.
+MFI: MFI-01 điều phối ENG01/02/03, OCR đã được người dùng rà soát, Agent tập trung, KN-First và giao diện chung. ENG01 không phải xây lại engine phishing hoặc deepfake. Cùng URL được hai engine đánh giá ở hai miền khác nhau không tự tạo mâu thuẫn hay bằng chứng độc lập.
 
 | Lớp | Trách nhiệm thiết kế | Giới hạn |
 | --- | --- | --- |
@@ -122,7 +122,7 @@ Giải thích phải khớp bằng chứng của đúng lượt. Mã nguồn tr�
 
 Đơn vị ngân sách là một lượt phân tích gốc: request_id ở ENG01 độc lập; analysis_id ở MFI-01. Khi người dùng hỏi bổ sung hoặc revision đổi trong cùng lượt, ngân sách không được đặt lại. Một lượt mới phải gắn đầu vào/version mới và quan hệ với lượt trước.
 
-KLTN: KN HIT dùng mẫu được duyệt phù hợp với bằng chứng, 0 LLM; KN MISS và include_explanation=true, không ABSTAINED thì tối đa 1 lần thử. MFI: mọi engine nhận include_explanation=false qua adapter; chỉ ORC-02 có quyền đặt chỗ 1 lần thử chung. Verify, polling, retry HTTP và đổi góc nhìn không tạo lần thử mới. Tính cả timeout/lỗi/hủy vào ngân sách đã dùng.
+ENG01: KN HIT dùng mẫu được duyệt phù hợp với bằng chứng, 0 LLM; KN MISS và include_explanation=true, không ABSTAINED thì tối đa 1 lần thử. MFI: mọi engine nhận include_explanation=false qua adapter; chỉ ORC-02 có quyền đặt chỗ 1 lần thử chung. Verify, polling, retry HTTP và đổi góc nhìn không tạo lần thử mới. Tính cả timeout/lỗi/hủy vào ngân sách đã dùng.
 
 Giữ ENG01 standalone timeout tối đa 3 giây theo PRD. ORC-02 dùng timeout cấu hình riêng, giá trị 1 giây trong MFI là đề xuất, chưa phải kết quả đạt được. Các mục tiêu P95 <300 ms, <1,8 s hoặc ≤1,5/5 s chỉ được nghiệm thu khi công bố rõ điểm bắt đầu/kết thúc, phần cứng, tải và timeout. Không cộng/trộn các mục tiêu của chế độ khác nhau.
 
@@ -153,7 +153,7 @@ Mỗi kết quả ghi model_version, policy_version, data/split/calibration mani
 
 Nguồn nội bộ: ENG01_01_PRD_v3.0.docx (FR/NFR); ENG01_02_PID_v3.0.docx (sprint và thực nghiệm); ENG01_03_Core_Features_and_Protocol_v3.0.docx (§1–5); ENG01_04_Architecture_v3.0.html; ENG01_04_Architecture_Explorer_v3.0.html (module gate/mlops); ENG01_05_UI_Workflow_v3.0.html; ENG01_Prototype_Workbench_v3.0.html.
 
-Nguồn tích hợp: MFI_01_PRD_v0.9.docx; MFI_02_PID_v0.9.docx; MFI_03_Core_Features_v0.9.docx; MFI_04_Architecture_v0.9.html (Contract/API, OpenAPI nhúng, registry); MFI_05_UI_Workflow_v0.9.html; MFI_06_Prototype_v0.9.html. Đề cương KLTN được dùng đối chiếu mục tiêu/phạm vi, không làm hợp đồng API.
+Nguồn tích hợp: MFI_01_PRD_v0.9.docx; MFI_02_PID_v0.9.docx; MFI_03_Core_Features_v0.9.docx; MFI_04_Architecture_v0.9.html (Contract/API, OpenAPI nhúng, registry); MFI_05_UI_Workflow_v0.9.html; MFI_06_Prototype_v0.9.html. Kế hoạch dự án ENG01 được dùng đối chiếu mục tiêu/phạm vi, không làm hợp đồng API.
 
 Các đường dẫn và SHA-256 cụ thể nằm trong SOURCE_MANIFEST.json. Locator ở đây là tên mục/module, không phải số trang Word được suy đoán. Không xác nhận đã đọc các tài liệu ngoài bộ này chỉ vì tài liệu gốc có trích dẫn chúng.
 

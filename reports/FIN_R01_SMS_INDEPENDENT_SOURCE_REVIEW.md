@@ -29,14 +29,14 @@ Các bản sao của bộ 2.991 dòng đã dùng đứng ngoài lần chọn nà
 
 ## Phần còn thiếu trước khi khóa
 
-Cần SMS tiếng Việt nguyên gốc đã che định danh, kèm quyền dùng trong KLTN và khả năng truy lại từng dòng. Tập phải có ít nhất nhóm `PRESENT` với tỷ lệ và kỳ tính gắn đúng khoản, và nhóm `UNKNOWN` với dữ kiện thiếu được ghi rõ. Nguồn ưu tiên là hỏi nhóm SMSVN về phần tài chính và bất động sản. Nếu nhận được dữ liệu thì lọc trùng với hai tập đã có, gán mỗi nhãn từ câu chữ, khóa phiên bản và gửi phiếu rà trước khi chạy FIN_R01.
+Cần SMS tiếng Việt nguyên gốc đã che định danh, kèm quyền dùng trong ENG01 và khả năng truy lại từng dòng. Tập phải có ít nhất nhóm `PRESENT` với tỷ lệ và kỳ tính gắn đúng khoản, và nhóm `UNKNOWN` với dữ kiện thiếu được ghi rõ. Nguồn ưu tiên là hỏi nhóm SMSVN về phần tài chính và bất động sản. Nếu nhận được dữ liệu thì lọc trùng với hai tập đã có, gán mỗi nhãn từ câu chữ, khóa phiên bản và gửi phiếu rà trước khi chạy FIN_R01.
 
 ### Bản nháp xin quyền truy cập SMSVN
 
 Chào nhóm tác giả,
 
-Nhóm em đang thực hiện khóa luận về phát hiện và giải thích dấu hiệu trong lời mời đầu tư bằng tin nhắn tiếng Việt. Em xin hỏi nhóm có thể chia sẻ bản SMSVN đã ẩn danh, hoặc một phần các SMS thuộc nhóm tài chính và bất động sản, để đánh giá ngoại tuyến nội bộ không ạ?
+Nhóm em đang thực hiện dự án về phát hiện và giải thích dấu hiệu trong lời mời đầu tư bằng tin nhắn tiếng Việt. Em xin hỏi nhóm có thể chia sẻ bản SMSVN đã ẩn danh, hoặc một phần các SMS thuộc nhóm tài chính và bất động sản, để đánh giá ngoại tuyến nội bộ không ạ?
 
-Bọn em cần cả lời chào có tỷ lệ và kỳ tính rõ, lẫn lời chào có nhắc sinh lời nhưng thiếu tỷ lệ, kỳ tính hoặc chưa rõ cam kết. Nếu có thể chia sẻ, nhóm cho em biết cách ghi công và phạm vi được phép sử dụng trong khóa luận, bao gồm việc có được trích đoạn đã ẩn danh trong phụ lục hay không. Bọn em sẽ giữ dữ liệu gốc ngoài kho mã công khai.
+Bọn em cần cả lời chào có tỷ lệ và kỳ tính rõ, lẫn lời chào có nhắc sinh lời nhưng thiếu tỷ lệ, kỳ tính hoặc chưa rõ cam kết. Nếu có thể chia sẻ, nhóm cho em biết cách ghi công và phạm vi được phép sử dụng trong dự án, bao gồm việc có được trích đoạn đã ẩn danh trong phụ lục hay không. Bọn em sẽ giữ dữ liệu gốc ngoài kho mã công khai.
 
 Em cảm ơn nhóm.

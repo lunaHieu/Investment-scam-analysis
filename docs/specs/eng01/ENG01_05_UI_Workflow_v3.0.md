@@ -16,7 +16,7 @@ ENG01_05_UI_WORKFLOW (v3.0) · USER EXPERIENCE & INTERFACE WORKFLOW SPECIFICATIO
 
 
 
-Thiết kế trải nghiệm Hiển thị Tiến trình 2 Nhịp (Two-Stage Progressive UX), điều hướng trạng thái đơn trang (3 Tab điều hướng chính + 1 Thẻ trạng thái ABSTAINED chuyên biệt) phục vụ bảo vệ KLTN.
+Thiết kế trải nghiệm Hiển thị Tiến trình 2 Nhịp (Two-Stage Progressive UX), điều hướng trạng thái đơn trang (3 Tab điều hướng chính + 1 Thẻ trạng thái ABSTAINED chuyên biệt) phục vụ trình bày ENG01.
 
 
 
@@ -55,7 +55,7 @@ Nhánh B: Trạng thái ABSTAINED (2-Gate Selective Prediction)
 
 Thay khung LLM bằng Thẻ Hướng dẫn Xác minh trung tính (lý do từ chối, tín hiệu thiếu & câu hỏi cần hỏi).
 
-Nhánh C: include_explanation = false (Chế độ NCKH MFI-01 / Batch CSV)
+Nhánh C: include_explanation = false (Chế độ MFI MFI-01 / Batch CSV)
 
 Bỏ qua thẻ LLM, xuất JSON OpenAPI 3.1.0 đầy đủ sang tầng điều phối ORC-01 hoặc xuất CSV.
 
@@ -116,7 +116,7 @@ Bỏ qua thẻ LLM, xuất JSON OpenAPI 3.1.0 đầy đủ sang tầng điều p
 
 
 
-- **Đối tượng phục vụ:** Hội đồng đánh giá KLTN kiểm tra tính minh bạch và cơ sở khoa học của hệ thống.
+- **Đối tượng phục vụ:** Hội đồng đánh giá ENG01 kiểm tra tính minh bạch và cơ sở khoa học của hệ thống.
 
 
 - **Ghi nhãn minh bạch dữ liệu:** Gắn rõ nhãn `BENCHMARK TARGET / MOCKUP DATA`, phân tách rõ chỉ số `M1 Baseline (Đã đo kiểm toán 838 mẫu: Macro-F1 = 0.706)` với các chỉ số mục tiêu `M2–M4` sẽ cập nhật từ log Sprint 2–4.

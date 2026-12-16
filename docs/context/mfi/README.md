@@ -2,7 +2,7 @@
 
 | Tài liệu | Nội dung |
 | --- | --- |
-| [01 PRD](MFI_01_PRD_v0.9.md) | Yêu cầu sản phẩm NCKH |
+| [01 PRD](MFI_01_PRD_v0.9.md) | Yêu cầu sản phẩm MFI |
 | [02 PID](MFI_02_PID_v0.9.md) | Tổ chức dự án và minh chứng |
 | [03 Core Features](MFI_03_Core_Features_v0.9.md) | Các tính năng chính |
 | [04 Architecture](MFI_04_Architecture_v0.9.md) | Module, hợp đồng và góc nhìn hệ thống |

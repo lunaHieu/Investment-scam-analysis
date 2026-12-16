@@ -12,6 +12,10 @@ Ngày 13/12/2026. Baseline kỹ thuật: ADD-01/02/03 v1.0.
 | EngineResponse 4.0 của ZIP và OperationsSnapshot 4.1 | Phân biệt kết quả phân tích và dữ liệu quan sát. Chỉ sinh contract runtime từ [schema Python](../src/eng01/contracts/schemas.py). API Admin ở tài liệu 17 là đề xuất. Khi đổi wire cần đối chiếu consumer, quyền theo đối tượng và test adapter. |
 | Sửa input, đáp án, feedback hoặc KB | Sửa input làm phiếu cũ hết hiệu lực cho nội dung mới. Phân tích mới có lineage. Đáp án chỉ tính lại P2 từ fact hiện hành. Feedback và KB giữ P1 cũ. ABSTAINED giữ P2 null. |
 
+## Agent · đối chiếu ngày 16/12/2026
+
+[009](../reports/AGENT_KNOWLEDGE_PREVIEW.md) bật fusion mặc định ở API tra cứu riêng trong checkout cục bộ. Mô tả chưa có KN tại Feature 003 bên dưới phản ánh luồng analyze. [010](../specs/010-agent-verification/spec.md) đã duyệt B cho V1–V3 theo [ADD-06](baseline/06_AGENT_CONTEXT_PILOT.md). ADD-01 §5 vẫn có hiệu lực ngoài thử nghiệm. P2 runtime vẫn null. [Kế hoạch tương thích](../specs/010-agent-verification/plan.md) giữ nguyên dữ liệu và hợp đồng cũ.
+
 ## Các quyết định khởi tạo
 
 1. Python 3.12 và codebase riêng trong thư mục eng01. Không sửa hoặc đặt logic vào các prototype HTML cũ.
@@ -29,7 +33,7 @@ Ngày 13/12/2026. Baseline kỹ thuật: ADD-01/02/03 v1.0.
 10. Source/SourceInterval/NormalizedTextContext là DTO nội bộ mới; AnalyzeRequest và EngineResponse hiện chưa đổi. Source giữ content gốc; source_id `text`/`url` có phạm vi trong một lượt. Khi tích hợp MFI phải ánh xạ sang ID của analysis MFI, không coi ID này là duy nhất toàn hệ thống.
 11. `domain.normalize_text` tạo NFC, trim/gộp whitespace và mapping theo code point. Ký tự cùng đơn vị NFC dùng chung khoảng gốc; span chuẩn hóa ánh xạ về khoảng bao phủ các đơn vị. Dấu tổ hợp/Hangul có thể cần nhiều code point gốc, nên mapping không được giả định một-một. Luôn lấy matched_text từ Source gốc trước khi chuyển UTF-16.
 12. `domain.normalize_request` nhận diện URL riêng/nhúng bằng parse cục bộ; từng lần xuất hiện giữ Source/offset, không fetch, không gộp mất provenance. Trích URL nhúng dùng quy ước bỏ dấu câu cuối token được mô tả tại `specs/001-input-normalization/spec.md`; URL trường riêng giữ nguyên. Profile phản ánh hình thức đầu vào, không chứng minh model hỗ trợ. Rules và score không được suy ra chỉ từ việc tìm thấy URL.
-13. ML tạm hoãn theo yêu cầu chủ đề tài. Feature này chưa nối normalizer vào AnalysisService, chưa bật detector; mọi input hợp lệ gửi analyze vẫn nhận 503 MODEL_UNAVAILABLE như chặng bootstrap. Inference port và tích hợp Cổng 1 là công việc tiếp theo theo feature riêng.
+13. ML tạm hoãn theo yêu cầu chủ dự án. Feature này chưa nối normalizer vào AnalysisService, chưa bật detector; mọi input hợp lệ gửi analyze vẫn nhận 503 MODEL_UNAVAILABLE như chặng bootstrap. Inference port và tích hợp Cổng 1 là công việc tiếp theo theo feature riêng.
 14. Review Feature 001 phát hiện `urlsplit` chưa đủ để xác nhận cú pháp URL. Validator chung bổ sung kiểm tra IDNA/IPv6 host, percent escape và ký tự cấm/control; URL sai bị từ chối tại AnalyzeRequest/Source hoặc không được tính has_url khi trích từ text. Đây là thay đổi validation có chủ đích, không đổi request/response schema. URL có dấu bao khớp giữ nguyên dấu câu thuộc path/query/fragment; quy ước bỏ dấu câu cuối chỉ dành cho URL trần trong câu văn.
 
 ## Rà lựa chọn kỹ thuật và rulebase (13/12/2026)
@@ -39,7 +43,7 @@ Ngày 13/12/2026. Baseline kỹ thuật: ADD-01/02/03 v1.0.
 
 ## Chấp thuận phạm vi hồ sơ tình huống (13/12/2026)
 
-17. Chủ đề tài đã đồng ý phương án B và chọn cập nhật bằng tài liệu bổ sung [ADD-04 v1.0](baseline/04_PHAM_VI_HO_SO_TINH_HUONG.md). Áp dụng scope D10–D16: hội thoại/sự kiện nạp-rút/snapshot và provenance, giữ luồng đơn/P1/P2/TTL/adapter. Public fetch/live registry/bank mock connector optional, không tự thêm case fields vào wire cũ. Ghi nhận này không thay phê duyệt học thuật hoặc nghiệm thu phần mềm.
+17. Chủ đề tài đã đồng ý phương án B và chọn cập nhật bằng tài liệu bổ sung [ADD-04 v1.0](baseline/04_PHAM_VI_HO_SO_TINH_HUONG.md). Áp dụng scope D10–D16: hội thoại/sự kiện nạp-rút/snapshot và provenance, giữ luồng đơn/P1/P2/TTL/adapter. Public fetch/live registry/bank mock connector optional, không tự thêm case fields vào wire cũ. Ghi nhận này không thay phê duyệt chuyên môn hoặc nghiệm thu phần mềm.
 18. Phía ML đã được người dùng báo tìm dataset text đầu tư có nhãn, URL/HTML bổ sung nếu có; Agent/question bank và KN là nguồn dữ liệu riêng theo ADD-04 §9. Chưa có dữ liệu/model bàn giao mới hoặc quyền train/cài dependency trong luồng hiện tại. Mô tả ML hoãn ở các báo cáo trước phản ánh thời điểm trước, không cấm việc khảo sát dataset đã được giao phía ML.
 
 ## Feature 002 — Case input foundation

@@ -104,7 +104,7 @@ Ví dụ một môi trường backend riêng có thể cài .[api,postgres] và 
 
 Frontend chỉ giao tiếp qua HTTP; source import phải nằm trong frontend hoặc package JS đã khai báo. Không import Python, raw data, checkpoint hoặc bí mật từ thư mục ngoài frontend. Việc sinh type TypeScript từ schema nếu cần phải có script/version rõ, không đọc các file backend trực tiếp khi chạy UI.
 
-MFI gọi backend ENG01 đã phát hành. Frontend KLTN, script training và raw dataset không phải thành phần cần đưa vào hệ thống MFI. integrations/mfi hiện chỉ có converter offset; đây là vị trí kiểm tra tương thích, không chứng minh adapter đầy đủ đã hoàn thành. Theo ADD-02, phép chuyển EngineResponse sang AnalysisChannel và việc giữ metadata riêng phải được nghiệm thu trước khi tuyên bố tích hợp.
+MFI gọi backend ENG01 đã phát hành. Frontend ENG01, script training và raw dataset không phải thành phần cần đưa vào hệ thống MFI. integrations/mfi hiện chỉ có converter offset; đây là vị trí kiểm tra tương thích, không chứng minh adapter đầy đủ đã hoàn thành. Theo ADD-02, phép chuyển EngineResponse sang AnalysisChannel và việc giữ metadata riêng phải được nghiệm thu trước khi tuyên bố tích hợp.
 
 ## 7. Kiểm soát tự động
 

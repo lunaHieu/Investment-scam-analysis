@@ -2,7 +2,7 @@
 from psycopg import sql
 from sqlalchemy import text
 from eng01.infrastructure.config import settings_for
-from eng01.infrastructure.postgres import make_engine, APPLICATION_TABLES
+from eng01.infrastructure.postgres import make_engine, APPLICATION_TABLES, OWNERSHIP_TABLES, PILOT_TABLES
 
 
 def main():
@@ -29,7 +29,7 @@ def main():
             connection.exec_driver_sql("GRANT CONNECT ON DATABASE eng01_dev TO eng01_migrator,eng01_app,eng01_maintenance,eng01_reviewer")
             connection.exec_driver_sql("GRANT CREATE ON DATABASE eng01_dev TO eng01_migrator")
             connection.exec_driver_sql("GRANT USAGE ON SCHEMA public TO eng01_app,eng01_maintenance,eng01_reviewer")
-            names = set(APPLICATION_TABLES) | {"alembic_version", "analysis_sources", "knowledge_releases", "knowledge_active_release", "knowledge_release_events"}
+            names = set(APPLICATION_TABLES | PILOT_TABLES | OWNERSHIP_TABLES) | {"alembic_version", "analysis_sources", "knowledge_releases", "knowledge_active_release", "knowledge_release_events"}
             existing = connection.execute(text("SELECT tablename FROM pg_tables WHERE schemaname='public'")).scalars()
             for name in existing:
                 if name in names:

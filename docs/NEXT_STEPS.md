@@ -2,7 +2,7 @@
 
 **Cập nhật 16/12/2026 theo [v4.1](specs/eng01/v4.1/README.md).** Bắt đầu bằng detector có ca đối chứng, BE-11 cho Cổng 1 và BE-10 cho trace từng lượt. Khi thử hai chủ hồ sơ, cần BE-08 kiểm quyền trước khi mở lịch sử, phản hồi và export. Đợt kế tiếp nối U03 → A13 → U03 để người dùng xem kết luận trên đúng phiếu. Kế hoạch chọn model vẫn chờ bàn giao.
 
-Ngày 13/12/2026: chủ đề tài đã chấp thuận phương án B tại [ADD-04](baseline/04_PHAM_VI_HO_SO_TINH_HUONG.md). Phía ML đã được báo tìm dataset; chưa có bàn giao dữ liệu/model được xác minh. Worktree hiện tại tiếp tục phần không ML, chưa acquisition/train. [Kế hoạch điều chỉnh](superpowers/plans/2026-12-13-eng01-project-execution.md) và chặng B0–B4 của ADD-04 xác định thứ tự làm việc.
+Ngày 13/12/2026: chủ dự án đã chấp thuận phương án B tại [ADD-04](baseline/04_PHAM_VI_HO_SO_TINH_HUONG.md). Phía ML đã được báo tìm dataset; chưa có bàn giao dữ liệu/model được xác minh. Worktree hiện tại tiếp tục phần không ML, chưa acquisition/train. [Kế hoạch điều chỉnh](superpowers/plans/2026-12-13-eng01-project-execution.md) và chặng B0–B4 của ADD-04 xác định thứ tự làm việc.
 
 Trước khi tiếp tục detector/ML, áp dụng [bốn ADR lựa chọn kỹ thuật](adr/README.md), [audit lịch sử](reviews/2026-12-13-rulebase-audit.md) và bản nâng cấp [ADD-05](baseline/05_NANG_CAP_RULEBASE.md). Catalog 0.2 DESIGN_ONLY có [27 rule cards](rulebase/v0.2/README.md), [source register](research/2026-12-14-rulebase-sources.md) và guard cấu hình. Phần xác nhận chất lượng còn chờ dữ liệu/evaluation; không bật rule chỉ vì đã có nguồn hoặc ca ví dụ.
 
@@ -34,4 +34,4 @@ Chủ đề tài sẽ chọn model sau. Dùng bảng này để lấy việc t�
 5. Chuẩn bị question bank/state machine/P2 thuần và KN/template/fallback; luồng có P1/P2 số thật chờ model.
 6. Khi phía ML bàn giao, kiểm tra quyền/checksum/data/split/calibrator/artifact/preprocessing/label mapping và supported profiles trước tích hợp. URL_ONLY/tiếng Việt cần đánh giá riêng; không phục hồi URL anonymize hoặc suy capability từ prototype.
 
-Chín phần chính của dự án: nền tảng; dữ liệu/MLOps; Rulebase; CORE; BE; Agent/Knowledge; FE; kiểm thử/thực nghiệm; adapter NCKH. Rulebase quản lý định nghĩa/config/source/version; CORE và Agent thực thi các nhóm luật tương ứng.
+Chín phần chính của dự án: nền tảng; dữ liệu/MLOps; Rulebase; CORE; BE; Agent/Knowledge; FE; kiểm thử/thực nghiệm; adapter MFI. Rulebase quản lý định nghĩa/config/source/version; CORE và Agent thực thi các nhóm luật tương ứng.

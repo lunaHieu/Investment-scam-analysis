@@ -16,7 +16,7 @@ ENG01_04_ARCHITECTURE (v3.0) · SYSTEM & DATA ARCHITECTURE SPECIFICATION
 
 
 
-Thiết kế kiến trúc thành phần C4, luồng xử lý 9 bước phân tách 2 nhịp, cơ chế cổng bất định 2 tầng (ABSTAINED), lược đồ PostgreSQL 11 bảng (JSONB + KN) và chuyển đổi chế độ KLTN / NCKH MFI-01.
+Thiết kế kiến trúc thành phần C4, luồng xử lý 9 bước phân tách 2 nhịp, cơ chế cổng bất định 2 tầng (ABSTAINED), lược đồ PostgreSQL 11 bảng (JSONB + KN) và chuyển đổi chế độ ENG01 / MFI MFI-01.
 
 
 
@@ -27,11 +27,11 @@ Thiết kế kiến trúc thành phần C4, luồng xử lý 9 bước phân tá
 
 **Nhãn trong sơ đồ nguồn**
 
-KLTN Investigation UI
+ENG01 Investigation UI
 
 include_explanation = true
 
-NCKH MFI-01 (ORC-01)
+MFI MFI-01 (ORC-01)
 
 include_explanation = false
 
@@ -93,7 +93,7 @@ PostgreSQL PERSISTENCE & AUDIT STORE (11 bảng)
 
 
 
-**Nguyên tắc Tách bạch (Decoupling Principle):** Khối 1 hoàn toàn độc lập với LLM. Khi hệ thống NCKH MFI-01 gọi ENG-01 với `include_explanation=false`, luồng xử lý kết thúc ngay sau bước Local Knowledge RAG (< 300ms), trả về bộ tín hiệu cấu trúc hóa sạch, `retrieved_precedents` và `abstention_guidance` để Shared Agent ở tầng trên thực hiện suy luận liên miền.
+**Nguyên tắc Tách bạch (Decoupling Principle):** Khối 1 hoàn toàn độc lập với LLM. Khi hệ thống MFI MFI-01 gọi ENG-01 với `include_explanation=false`, luồng xử lý kết thúc ngay sau bước Local Knowledge RAG (< 300ms), trả về bộ tín hiệu cấu trúc hóa sạch, `retrieved_precedents` và `abstention_guidance` để Shared Agent ở tầng trên thực hiện suy luận liên miền.
 
 
 

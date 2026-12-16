@@ -10,7 +10,7 @@ SHA-256 nguồn: `0c7e9dfef6af3193a9457368d524509b23e4d0b251f43a9592fcb76b12f22e
 
 **Trạng thái theo từng khối:** CLIENT CÓ MÃ = hiện có client; CHỈ FIXTURE = mô phỏng; MỚI HỢP ĐỒNG = chưa chứng minh dịch vụ; ĐỀ XUẤT P2 = hướng phát triển; CHƯA CÓ MINH CHỨNG = chưa xác nhận huấn luyện/triển khai. SYNC/ASYNC và P0/P1/P2 là thiết kế, không phải tiến độ. [Báo cáo G1–G5 và minh chứng đóng góp](<MFI_02_PID_v0.9.md>).
 
-### T-shaped: tầm nhìn, phiên bản và khóa luận
+### T-shaped: tầm nhìn, phiên bản và dự án
 
 TẦM NHÌN SẢN PHẨM
 
@@ -28,7 +28,7 @@ BA KHÓA LUẬN
 
 #### Độc lập và có bàn giao
 
-Mỗi track theo đề cương và thực nghiệm riêng; tích hợp dùng chung theo PID. Không giao toàn bộ tầm nhìn sản phẩm cho từng sinh viên.
+Mỗi track theo kế hoạch dự án và thực nghiệm riêng; tích hợp dùng chung theo PID. Không giao toàn bộ tầm nhìn sản phẩm cho từng thành viên dự án.
 
 PRD §1.1/§4.1 · PID §3.1/§8.1 · Core Features §4.1 và Phụ lục A.6. Chiều sâu phải có so sánh đóng góp; số mô hình hoặc định dạng không tự chứng minh chất lượng.
 
@@ -82,7 +82,7 @@ AI SECURITY / MFI-01 · C4 MODEL, ORCHESTRATOR & XAI FORENSICS
 
 
 
-Kiến trúc Hệ thống, Điều phối NCKH & Giải thích Rủi ro Lừa đảo Đa phương thức (v0.9)
+Kiến trúc Hệ thống, Điều phối MFI & Giải thích Rủi ro Lừa đảo Đa phương thức (v0.9)
 
 
 
@@ -95,7 +95,7 @@ In / Xuất PDF sơ đồ
 4 Key Architecture Summary Stats 
 
 **C4 Levels 1 → 3**
-Ngữ cảnh · Runtime · Orchestrator · 3 Lõi KLTN
+Ngữ cảnh · Runtime · Orchestrator · 3 Lõi ENG01
 
 
 
@@ -139,11 +139,11 @@ Vừa khung
 
 
 Tác nhân (Actors)
-Lõi KLTN theo đề cương cần xác nhận
-Mở rộng & Điều phối NCKH
+Lõi ENG01 theo kế hoạch dự án cần xác nhận
+Mở rộng & Điều phối MFI
 Design Patterns, An toàn & Registry
 Luồng đồng bộ (Sync)
-Bất đồng bộ / NCKH
+Bất đồng bộ / MFI
 Hạ cấp / Frozen Weights
 
 
@@ -180,7 +180,7 @@ Technical Footnotes
 
 
 
-Thiết kế v0.9 trình bày **C4 Levels 1–3** cùng **6 mẫu thiết kế hệ thống** đặc thù cho MFI-01: *Scope-Driven Strategy* (khóa ranh giới KLTN vs. NCKH), *Scatter-Gather & URL Parallel Router*, *Non-Intrusive Triage Matrix* (không cộng gộp điểm), *Hybrid Sync/Async + Progressive UI*, *Bulkhead Isolation & giới hạn hàng đợi (circuit breaker là phương án nâng cao)* và *Parser tĩnh không egress*.
+Thiết kế v0.9 trình bày **C4 Levels 1–3** cùng **6 mẫu thiết kế hệ thống** đặc thù cho MFI-01: *Scope-Driven Strategy* (khóa ranh giới ENG01 vs. MFI), *Scatter-Gather & URL Parallel Router*, *Non-Intrusive Triage Matrix* (không cộng gộp điểm), *Hybrid Sync/Async + Progressive UI*, *Bulkhead Isolation & giới hạn hàng đợi (circuit breaker là phương án nâng cao)* và *Parser tĩnh không egress*.
 
 
 
@@ -230,7 +230,7 @@ Tài liệu này tập hợp chi tiết kỹ thuật được chuyển khỏi PI
 | ScamResult (ENG-01) | AnalysisChannel với engine ENG-01, status, score_type, score, evidence[], attributions[] | COMPLETED/DEGRADED dùng calibrated_probability. ABSTAINED: score_type/score/priority/threshold=null và evidence/attributions=[]. |
 | PhishingResult (ENG-02) | AnalysisChannel với engine ENG-02, mode (B0/B1/B3), score, threshold, evidence[], attributions[] | Dùng suspicion_score. B3 thiếu HTML hoặc lỗi giải mã thì trả B1/DEGRADED khi URL hợp lệ. |
 | DeepfakeResult (ENG-03) | AnalysisChannel với engine ENG-03, mode, audio, forgery_category, evidence[], warnings[] | VISUAL_ONLY: audio NOT_EVALUATED; AUDIO_ONLY: audio EVALUATED; cả hai nhãn tổ hợp null. AUDIO_VISUAL mới có nhãn bốn nhóm khi đã đánh giá đủ. |
-| AnalysisSnapshot (NCKH) | analysis_id, scope, revision, done, expires_at, channels[3], sources, triage, verification_actions | Đúng ba engine, ID duy nhất và tham chiếu hợp lệ. done tương đương hết kênh chạy. Ưu tiên lấy mức cao nhất; không tính trùng nguồn. |
+| AnalysisSnapshot (MFI) | analysis_id, scope, revision, done, expires_at, channels[3], sources, triage, verification_actions | Đúng ba engine, ID duy nhất và tham chiếu hợp lệ. done tương đương hết kênh chạy. Ưu tiên lấy mức cao nhất; không tính trùng nguồn. |
 
 2.2. Danh mục Endpoints FastAPI & Quy tắc định tuyến Scope
 
@@ -239,7 +239,7 @@ Tài liệu này tập hợp chi tiết kỹ thuật được chuyển khỏi PI
 | POST /api/v1/scam/analyze | ENG-01 (ENG01) | eng01, nckh | Nhận văn bản hoặc URL. Trả AnalysisChannel của ENG-01. |
 | POST /api/v1/phishing/analyze | ENG-02 (ENG02) | eng02, nckh | Nhận URL, HTML tĩnh tùy chọn và B0/B1/B3. Trả AnalysisChannel của ENG-02. |
 | POST /api/v1/deepfake/analyze | ENG-03 (ENG03) | eng03, nckh | Nhận video MP4/MOV dạng multipart/form-data. Trả AnalysisChannel của ENG-03. |
-| POST /api/v1/analyze | Orchestrator (NCKH) | nckh, eng01, eng02, eng03 | Nhận AnalysisRequest; trả 202 và AnalysisSnapshot đầy đủ. Location và Retry-After: 1. Có thể done=true nếu mọi kênh đã kết thúc. |
+| POST /api/v1/analyze | Orchestrator (MFI) | nckh, eng01, eng02, eng03 | Nhận AnalysisRequest; trả 202 và AnalysisSnapshot đầy đủ. Location và Retry-After: 1. Có thể done=true nếu mọi kênh đã kết thúc. |
 | GET /api/v1/analyze/{analysis_id} | Orchestrator | Tất cả | 200 snapshot đầy đủ; 404 nếu không có mã hoặc hết hạn. Không gia hạn TTL khi GET. |
 | POST /api/v1/ocr | Adapter OCR (P1) | nckh | JSON OcrRequest gồm scope=nckh và ImageInput Base64. 200 OcrResult; người dùng sửa và áp dụng trước phân tích. |
 
@@ -258,7 +258,7 @@ Tài liệu này tập hợp chi tiết kỹ thuật được chuyển khỏi PI
 | Ví dụ /api/v1/deepfake/analyze (multipart/form-data)<br>scope = eng03<br>video = tệp MP4/MOV thực tế, &lt;=30 MiB và &lt;=30 giây.<br>Response đầy đủ: AnalysisChannel ENG-03 trong CASE-05.snapshot.channels của Core Features — Phụ lục B.<br>CASE-11: AUDIO_ONLY; CASE-09: không giải mã được. Không dùng request_template chưa gắn media để gọi backend. |
 | --- |
 
-2.6. Ví dụ hợp đồng — Endpoint Hợp nhất NCKH: POST /api/v1/analyze
+2.6. Ví dụ hợp đồng — Endpoint Hợp nhất MFI: POST /api/v1/analyze
 
 | Ví dụ request /api/v1/analyze (JSON)<br>{<br>"scope": "nckh",<br>"text": "Cam kết lợi nhuận cố định 18% mỗi tháng. Vui lòng chuyển tiền vào tài khoản cá nhân để giữ suất.",<br>"url": "https://kiem-tra-tai-khoan.example/xac-minh"<br>}<br>HTTP 202 phải trả AnalysisSnapshot đầy đủ theo Architecture — Contract/API.<br>Snapshot đủ ba kênh và nguồn tham chiếu: xem CASE-01.early_snapshot/snapshot trong Core Features — Phụ lục B (cần gắn video thật để tái hiện toàn ca).<br>GET /api/v1/analyze/{analysis_id}: 200; không tồn tại/hết hạn:404. Chỉ nhận revision mới hơn, dừng khi done=true hoặc hết hạn. |
 | --- |
@@ -299,7 +299,7 @@ Architecture — Danh mục lỗi tập trung code, phân loại lỗi bắt bu�
 
 Giữ nguyên DirectScamRequest, DirectPhishingRequest, DirectDeepfakeRequest và AnalysisChannel của ba lõi. Adapter OCR/nguồn mới chỉ chuẩn hóa về text, url, static_html hoặc media hợp lệ; không thay kiến trúc lõi, không tạo thang điểm hay rulebase mới. Phân tích HTML dùng đúng Source chuẩn hóa LF như v0.6.
 
-Contract kế thừa từ v0.7 có source_provenance tùy chọn trong envelope AnalysisRequest ở Scope nckh và trong Source. Giá trị có thể gồm raw_text, pasted_url, static_html, uploaded_video, ocr_extracted, user_edited_ocr. Đây là nguồn do client/adapter khai báo, không phải xác minh danh tính hoặc nội dung; trường này không được đưa vào core input/feature vector. Chỉ cho key của hiện vật có trong request, KLTN riêng không nhận metadata NCKH.
+Contract kế thừa từ v0.7 có source_provenance tùy chọn trong envelope AnalysisRequest ở Scope nckh và trong Source. Giá trị có thể gồm raw_text, pasted_url, static_html, uploaded_video, ocr_extracted, user_edited_ocr. Đây là nguồn do client/adapter khai báo, không phải xác minh danh tính hoặc nội dung; trường này không được đưa vào core input/feature vector. Chỉ cho key của hiện vật có trong request, ENG01 riêng không nhận metadata MFI.
 
 Cùng URL trong chat và ảnh OCR dùng chung source_id trong một analysis; Source hợp các origin, hai kênh vẫn giữ bằng chứng riêng nhưng triage chỉ dẫn một lần cho nguồn đó. Chuẩn hóa bảo thủ: scheme/host lowercase, bỏ port mặc định; giữ scheme http/https, path case, query/thứ tự và fragment. Không tự xóa tracking params, gộp www/subdomain hoặc coi hai trang khác nhau là một nguồn. So sánh/dedup không truy cập mạng.
 
@@ -321,7 +321,7 @@ CF08: OCR endpoint riêng trả OcrResult; UNAVAILABLE bắt buộc text="", url
 
 CF09: snapshot có đúng ba engine; dùng mức cao nhất của kênh COMPLETED/DEGRADED để xếp ưu tiên, không cộng điểm. Mỗi source_id chỉ dẫn một evidence trong triage. Khi chưa có kết quả hợp lệ và còn chạy: PENDING; đã xong: INSUFFICIENT_EVIDENCE. Chỉ một kênh được nộp không bị phạt vì thiếu hai kênh khác.
 
-FactObservation/ContextReview/AdviceDraft thuộc COMMITTED_V09; CaseFeedback opt-in giữ PROPOSED_P2. Contract bổ sung POST /api/v1/verify/start, /api/v1/verify/answer và /api/v1/explanations; chưa có minh chứng backend nghiệm thu. Metadata NCKH không trở thành đặc trưng lõi. Error Catalog phân loại lỗi bắt buộc và suy giảm tùy chọn; kiểm soát server thật phải được nghiệm thu riêng.
+FactObservation/ContextReview/AdviceDraft thuộc COMMITTED_V09; CaseFeedback opt-in giữ PROPOSED_P2. Contract bổ sung POST /api/v1/verify/start, /api/v1/verify/answer và /api/v1/explanations; chưa có minh chứng backend nghiệm thu. Metadata MFI không trở thành đặc trưng lõi. Error Catalog phân loại lỗi bắt buộc và suy giảm tùy chọn; kiểm soát server thật phải được nghiệm thu riêng.
 
 #### 8. Ranh giới mở rộng quan hệ bằng chứng
 
@@ -371,7 +371,7 @@ OpenAPI chuẩn — nhúng trong Architecture
 "info": {
 "title": "MFI-01 — Rà soát rủi ro lừa đảo đa phương thức",
 "version": "0.9.0",
-"description": "Bản hợp nhất v0.9 để rà soát G0. Hợp đồng đề xuất; không phải backend hay kết quả thực nghiệm. Client tích hợp dự kiến dùng AnalysisSnapshot; prototype giao diện hiện tại chỉ mô phỏng cục bộ, không kết nối API. Xem đặc tả MFI-03 và bộ nghiệm thu cùng phiên bản. Contract kế thừa v0.7 bổ sung provenance; v0.9 giữ contract phân tích hiện có và bổ sung contract Agent/KN-First. Provenance ở envelope NCKH; ba hợp đồng lõi độc lập giữ nguyên. Agent V2/KN-First là contract thiết kế cam kết v0.9 với /verify/start, /verify/answer, /explanations; chưa có minh chứng backend nghiệm thu. CaseFeedback opt-in vẫn là đề xuất P2. Các schema không được tham chiếu bởi paths không phải API đã mở."
+"description": "Bản hợp nhất v0.9 để rà soát G0. Hợp đồng đề xuất; không phải backend hay kết quả thực nghiệm. Client tích hợp dự kiến dùng AnalysisSnapshot; prototype giao diện hiện tại chỉ mô phỏng cục bộ, không kết nối API. Xem đặc tả MFI-03 và bộ nghiệm thu cùng phiên bản. Contract kế thừa v0.7 bổ sung provenance; v0.9 giữ contract phân tích hiện có và bổ sung contract Agent/KN-First. Provenance ở envelope MFI; ba hợp đồng lõi độc lập giữ nguyên. Agent V2/KN-First là contract thiết kế cam kết v0.9 với /verify/start, /verify/answer, /explanations; chưa có minh chứng backend nghiệm thu. CaseFeedback opt-in vẫn là đề xuất P2. Các schema không được tham chiếu bởi paths không phải API đã mở."
 },
 "servers": [
 {
@@ -385,23 +385,23 @@ OpenAPI chuẩn — nhúng trong Architecture
 "description": "Luồng điều phối đa kênh và phân quyền Scope (POST 202 + GET polling theo analysis_id)."
 },
 {
-"name": "OCR (NCKH Only)",
+"name": "OCR (MFI Only)",
 "description": "Cầu nối PaddleOCR (ADP-03) trích xuất văn bản và URL từ ảnh chụp màn hình/poster để người dùng rà soát trước khi phân tích."
 },
 {
-"name": "KLTN Independent",
-"description": "Ba endpoint chạy độc lập giữ nguyên ranh giới, thang đo và mô hình lõi của 03 Khóa luận tốt nghiệp."
+"name": "ENG01 Independent",
+"description": "Ba endpoint chạy độc lập giữ nguyên ranh giới, thang đo và mô hình lõi của 03 Dự án."
 }
 ],
 "paths": {
 "/api/v1/ocr": {
 "post": {
 "tags": [
-"OCR (NCKH Only)"
+"OCR (MFI Only)"
 ],
 "operationId": "extractOcr",
 "summary": "Trích xuất văn bản & URL từ ảnh để người dùng rà soát trong Scope nckh (ADP-03 / CF08)",
-"description": "Chỉ khả dụng trong phạm vi NCKH. Kết quả trích xuất được trả về Workbench để người dùng xác nhận/chỉnh sửa trước khi gọi /api/v1/analyze. Ảnh mờ không đọc được chữ trả status=UNAVAILABLE và không tự suy diễn.",
+"description": "Chỉ khả dụng trong phạm vi MFI. Kết quả trích xuất được trả về Workbench để người dùng xác nhận/chỉnh sửa trước khi gọi /api/v1/analyze. Ảnh mờ không đọc được chữ trả status=UNAVAILABLE và không tự suy diễn.",
 "requestBody": {
 "required": true,
 "content": {
@@ -588,10 +588,10 @@ OpenAPI chuẩn — nhúng trong Architecture
 "/api/v1/scam/analyze": {
 "post": {
 "tags": [
-"KLTN Independent"
+"ENG01 Independent"
 ],
 "operationId": "analyzeScam",
-"summary": "Phân tích độc lập KLTN 1 — Investment Scam (ENG-01 · ENG01)",
+"summary": "Phân tích độc lập ENG01 1 — Investment Scam (ENG-01 · ENG01)",
 "description": "Vận hành độc lập qua ADP-01 (tự xử lý văn bản và đặc trưng URL cơ bản khi scope=eng01, không phụ thuộc ADP-02). Xuất xác suất đã hiệu chỉnh (calibrated_probability) hoặc ABSTAINED với score=null.",
 "requestBody": {
 "required": true,
@@ -656,10 +656,10 @@ OpenAPI chuẩn — nhúng trong Architecture
 "/api/v1/phishing/analyze": {
 "post": {
 "tags": [
-"KLTN Independent"
+"ENG01 Independent"
 ],
 "operationId": "analyzePhishing",
-"summary": "Phân tích độc lập KLTN 2 — Phishing Web Tĩnh (ENG-02 · ENG02)",
+"summary": "Phân tích độc lập ENG01 2 — Phishing Web Tĩnh (ENG-02 · ENG02)",
 "description": "Phân tích URL và HTML tĩnh trong Zero-Trust Sandbox DOM (BeautifulSoup/lxml + nh3, không mở URL sống, không chạy JS). Hỗ trợ chế độ B0/B1/B3 và tự động hạ cấp an toàn B3 → B1 (status=DEGRADED) khi thiếu/lỗi HTML.",
 "requestBody": {
 "required": true,
@@ -724,10 +724,10 @@ OpenAPI chuẩn — nhúng trong Architecture
 "/api/v1/deepfake/analyze": {
 "post": {
 "tags": [
-"KLTN Independent"
+"ENG01 Independent"
 ],
 "operationId": "analyzeDeepfake",
-"summary": "Phân tích độc lập KLTN 3 — Deepfake Hình–Tiếng (ENG-03 · ENG03)",
+"summary": "Phân tích độc lập ENG01 3 — Deepfake Hình–Tiếng (ENG-03 · ENG03)",
 "description": "Nhận tệp video ngắn qua multipart/form-data. Hỗ trợ AUDIO_VISUAL (4 nhóm FakeAVCeleb), tự động hạ cấp VISUAL_ONLY (audio=NOT_EVALUATED, forgery_category=null) khi mất luồng tiếng và gắn cảnh báo nén mờ nếu chất lượng thấp.",
 "requestBody": {
 "required": true,
@@ -1240,7 +1240,7 @@ OpenAPI chuẩn — nhúng trong Architecture
 "eng02",
 "eng03"
 ],
-"description": "Chế độ phạm vi thực thi: nckh (đa kênh hợp nhất) hoặc eng01/eng02/eng03 (cô lập đúng 1 KLTN)."
+"description": "Chế độ phạm vi thực thi: nckh (đa kênh hợp nhất) hoặc eng01/eng02/eng03 (cô lập đúng 1 ENG01)."
 },
 "text": {
 "type": "string",
@@ -1286,7 +1286,7 @@ OpenAPI chuẩn — nhúng trong Architecture
 "$ref": "#/components/schemas/SourceProvenance"
 }
 },
-"description": "Metadata NCKH tùy chọn. Không gửi vào DirectScamRequest/DirectPhishingRequest hoặc vector đặc trưng mô hình. Key chỉ được xuất hiện khi có trường hiện vật tương ứng; server kiểm tra ở tầng ứng dụng."
+"description": "Metadata MFI tùy chọn. Không gửi vào DirectScamRequest/DirectPhishingRequest hoặc vector đặc trưng mô hình. Key chỉ được xuất hiện khi có trường hiện vật tương ứng; server kiểm tra ở tầng ứng dụng."
 }
 },
 "required": [
@@ -3640,7 +3640,7 @@ Trạng thái triển khai — dữ liệu hồ sơ, chưa nghiệm thu mới
 "title": "Feedback opt-in",
 "state": "PROPOSED_P2",
 "label": "ĐỀ XUẤT P2",
-"proposed_owner": "ENG01; giảng viên duyệt (đề xuất)",
+"proposed_owner": "ENG01; người rà soát duyệt (đề xuất)",
 "verified_contributors": [],
 "contribution_evidence": [],
 "evidence": [
@@ -3691,7 +3691,7 @@ Trạng thái triển khai — dữ liệu hồ sơ, chưa nghiệm thu mới
 "title": "Phát hành tham chiếu / rollback",
 "state": "COMMITTED_V09",
 "label": "CHỐT THIẾT KẾ v0.9 / CHƯA NGHIỆM THU",
-"proposed_owner": "ENG02; giảng viên duyệt (đề xuất)",
+"proposed_owner": "ENG02; người rà soát duyệt (đề xuất)",
 "verified_contributors": [],
 "contribution_evidence": [],
 "evidence": [
@@ -3806,29 +3806,29 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **title:** Hội đồng & Chuyên viên
 
-**sub:** Đánh giá KLTN 1/2/3 & NCKH
+**sub:** Đánh giá ENG01 1/2/3 & MFI
 
 **status:** actor
 
-**role:** Thành viên Hội đồng bảo vệ Khóa luận tốt nghiệp và nhà nghiên cứu cần thẩm định ranh giới từng đề cương, thông số kỹ thuật và cơ chế xử lý biên.
+**role:** Người rà soát dự án cần thẩm định ranh giới từng kế hoạch dự án, thông số kỹ thuật và cơ chế xử lý biên.
 
 **inputs**
 
-- Chế độ phạm vi (Scope Mode: NCKH / KLTN 1 / KLTN 2 / KLTN 3) và góc nhìn Hội đồng (Council View)
+- Chế độ phạm vi (Scope Mode: MFI / ENG01 1 / ENG01 2 / ENG01 3) và góc nhìn Hội đồng (Council View)
 
 **steps**
 
-- Chuyển đổi Scope trên thanh công cụ để khóa/mở đúng phạm vi tính năng của từng KLTN
+- Chuyển đổi Scope trên thanh công cụ để khóa/mở đúng phạm vi tính năng của từng ENG01
 - Kiểm tra bảng hồ sơ đánh giá mô hình (Brier Score; ngưỡng τ, baseline B0, độ trễ Sync/Async) và JSON API Contract
 - Kiểm thử các kịch bản biên (CASE-01 đến CASE-12) để xác minh cơ chế hạ cấp an toàn
 
 **outputs**
 
-- Quyết định nghiệm thu Gate 0–G5 và đánh giá tính trung thực khoa học của từng KLTN
+- Quyết định nghiệm thu Gate 0–G5 và đánh giá tính trung thực khoa học của từng ENG01
 
 **guards**
 
-- Chế độ KLTN 1/2/3 bắt buộc ẩn hoàn toàn các adapter mở rộng của đề tài NCKH
+- Chế độ ENG01 1/2/3 bắt buộc ẩn hoàn toàn các adapter mở rộng của đề tài MFI
 
 **links**
 
@@ -3865,7 +3865,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **sub:** Nguyên mẫu cục bộ · phiên có TTL
 
-**status:** kltn
+**status:** project
 
 **role:** Nguyên mẫu rà soát ba miền lõi theo phạm vi phiên bản. Tầm nhìn sản phẩm và năng lực mục tiêu được phân biệt với triển khai hiện có.
 
@@ -3887,7 +3887,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 **guards**
 
 - Hiện vật/snapshot trong RAM tối đa 10 phút; polling không gia hạn, hết hạn thu hồi và dừng xử lý. Không lưu bền vững mặc định.
-- Giữ phạm vi từng đề cương. Khả năng mục tiêu không tự thành nhiệm vụ khóa luận hoặc dịch vụ đã nghiệm thu.
+- Giữ phạm vi từng kế hoạch dự án. Khả năng mục tiêu không tự thành nhiệm vụ dự án hoặc dịch vụ đã nghiệm thu.
 
 **links**
 
@@ -4048,13 +4048,13 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **sub:** Mendeley V2 · PhreshPhish · FakeAVCeleb
 
-**status:** kltn
+**status:** project
 
-**role:** Nguồn dữ liệu học thuật tiêu chuẩn được sử dụng độc lập ở luồng ngoại tuyến (Offline) để huấn luyện và đánh giá 03 mô hình KLTN.
+**role:** Nguồn dữ liệu chuyên môn tiêu chuẩn được sử dụng độc lập ở luồng ngoại tuyến (Offline) để huấn luyện và đánh giá 03 mô hình ENG01.
 
 **inputs**
 
-- Mendeley V2 (KLTN 1), PhreshPhish & PhiUSIIL (KLTN 2), FakeAVCeleb (KLTN 3)
+- Mendeley V2 (ENG01 1), PhreshPhish & PhiUSIIL (ENG01 2), FakeAVCeleb (ENG01 3)
 
 **steps**
 
@@ -4112,7 +4112,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **inputs**
 
-- Các yêu cầu vượt ngoài phạm vi sandbox học thuật
+- Các yêu cầu vượt ngoài phạm vi sandbox chuyên môn
 
 **steps**
 
@@ -4164,7 +4164,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **sub:** Hội thoại · bằng chứng · phiên cục bộ
 
-**status:** kltn
+**status:** project
 
 **role:** Prototype giao diện dựa trên bản mfi_02_ui_ux_prototype.html do người dùng chỉ định. Trình diễn hành trình và các trạng thái, không gọi backend/API hoặc mô hình thật.
 
@@ -4186,7 +4186,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 **guards**
 
 - Prototype này không phải client kết nối API. Endpoint, Scope, TTL và 18 CASE trong Architecture là đặc tả/fixture tích hợp riêng.
-- Các giới hạn chọn tệp ở UI có thể rộng hơn contract phiên bản; không suy thành cam kết hỗ trợ phương thức hoặc phạm vi khóa luận.
+- Các giới hạn chọn tệp ở UI có thể rộng hơn contract phiên bản; không suy thành cam kết hỗ trợ phương thức hoặc phạm vi dự án.
 
 **links**
 
@@ -4226,7 +4226,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **sub:** /scam · /phishing · /deepfake · /analyze
 
-**status:** kltn
+**status:** project
 
 **role:** Cổng tiếp nhận API thống nhất, kiểm soát phân quyền theo Scope và điều phối thực thi bất đồng bộ giữa các phân hệ.
 
@@ -4243,7 +4243,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **outputs**
 
-- AnalysisChannel cho endpoint KLTN; AnalysisSnapshot cho POST/GET hợp nhất
+- AnalysisChannel cho endpoint ENG01; AnalysisSnapshot cho POST/GET hợp nhất
 
 **guards**
 
@@ -4289,9 +4289,9 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **title:** ADP-03 · Cầu nối PaddleOCR
 
-**sub:** NCKH Only · Screenshot / Poster → Text & URL
+**sub:** MFI Only · Screenshot / Poster → Text & URL
 
-**status:** nckh
+**status:** project
 
 **role:** Trích chữ/URL để người dùng xác nhận trước khi gửi vào miền phân tích phù hợp; không kiểm định tính xác thực của ảnh.
 
@@ -4307,7 +4307,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **outputs**
 
-- text/url theo contract lõi; source_provenance ở envelope NCKH và Source, không làm đặc trưng mô hình.
+- text/url theo contract lõi; source_provenance ở envelope MFI và Source, không làm đặc trưng mô hình.
 
 **guards**
 
@@ -4351,21 +4351,21 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **title:** ADP-01 · Chuẩn hóa Văn bản
 
-**sub:** Tách cụm cam kết · Hành vi NCKH
+**sub:** Tách cụm cam kết · Hành vi MFI
 
-**status:** kltn
+**status:** project
 
 **role:** Tiền xử lý văn bản chào mời và trích xuất các mẫu ngôn ngữ cam kết lợi nhuận, bảo toàn vốn cho phân hệ ENG-01.
 
 **inputs**
 
-- Văn bản gốc người dùng nhập hoặc chuỗi văn bản từ PaddleOCR; cờ hành vi tùy chọn (khi ở Scope NCKH)
+- Văn bản gốc người dùng nhập hoặc chuỗi văn bản từ PaddleOCR; cờ hành vi tùy chọn (khi ở Scope MFI)
 
 **steps**
 
 - Chuẩn hóa Unicode tiếng Việt/Anh nhưng bảo toàn chỉ số ký tự gốc để tô sáng XAI Tầng 1
 - Nhận diện các cụm cam kết phi thực tế (lãi suất cố định cao, bảo toàn vốn 100%, chuyển tiền cá nhân)
-- Hợp nhất ngữ cảnh văn bản với các chỉ báo hành vi tùy chọn (ADP-04) nếu đang ở chế độ NCKH
+- Hợp nhất ngữ cảnh văn bản với các chỉ báo hành vi tùy chọn (ADP-04) nếu đang ở chế độ MFI
 
 **outputs**
 
@@ -4477,13 +4477,13 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **sub:** ROI khuôn mặt · Phổ 16kHz · Đo nén
 
-**status:** kltn
+**status:** project
 
-**role:** Tiền xử lý tệp video ngắn (hoặc ảnh tĩnh/audio rời ở chế độ NCKH) và kiểm tra suy giảm chất lượng nén trước khi suy luận.
+**role:** Tiền xử lý tệp video ngắn (hoặc ảnh tĩnh/audio rời ở chế độ MFI) và kiểm tra suy giảm chất lượng nén trước khi suy luận.
 
 **inputs**
 
-- Tệp video ngắn có khuôn mặt đang nói (KLTN 3), hoặc ảnh tĩnh / ghi âm rời (NCKH)
+- Tệp video ngắn có khuôn mặt đang nói (ENG01 3), hoặc ảnh tĩnh / ghi âm rời (MFI)
 
 **steps**
 
@@ -4535,11 +4535,11 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **title:** ENG-01 · Investment Scam
 
-**sub:** KLTN 1 · ENG01 · Brier & Abstention
+**sub:** ENG01 1 · ENG01 · Brier & Abstention
 
 **badge:** CHƯA CÓ MINH CHỨNG
 
-**status:** kltn
+**status:** project
 
 **role:** Rà soát dấu hiệu chào mời đầu tư trong miền lõi được duyệt. Đầu tư rủi ro cao chưa đồng nghĩa có căn cứ kết luận lừa đảo.
 
@@ -4549,7 +4549,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **steps**
 
-- Phương án kế thừa: đặc trưng văn bản, cụm cam kết và mô hình đã hiệu chỉnh; cấu hình phải đối chiếu đề cương.
+- Phương án kế thừa: đặc trưng văn bản, cụm cam kết và mô hình đã hiệu chỉnh; cấu hình phải đối chiếu kế hoạch dự án.
 - Trả kết quả đúng score_type, bằng chứng định vị và trạng thái thiếu căn cứ theo quy tắc đã duyệt.
 - NOT_FOUND trong danh sách không xác minh an toàn, cấp phép hoặc người gửi là đại diện hợp lệ.
 - Ngữ nghĩa/ngữ cảnh, trích tuyên bố và quan hệ nguồn là hướng nâng chiều sâu; phải có baseline/đối chứng, chưa mặc định đã thực hiện.
@@ -4560,7 +4560,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **guards**
 
-- Đề cương, phương pháp hiệu chỉnh, dữ liệu và chia tập cần duyệt tại G0/G1.
+- Kế hoạch dự án, phương pháp hiệu chỉnh, dữ liệu và chia tập cần duyệt tại G0/G1.
 - ABSTAINED: score_type/score/priority/threshold=null; evidence/attributions=[].
 
 **links**
@@ -4594,11 +4594,11 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **title:** ENG-02 · Phishing Web Tĩnh
 
-**sub:** KLTN 2 · ENG02 · B0/B1/B3 · SHAP
+**sub:** ENG01 2 · ENG02 · B0/B1/B3 · SHAP
 
 **badge:** CHƯA CÓ MINH CHỨNG
 
-**status:** kltn
+**status:** project
 
 **role:** Phân hệ phát hiện website phishing thông qua đối chứng B0 (quy tắc), B1 (Chỉ URL) và B3 (URL + HTML tĩnh).
 
@@ -4652,11 +4652,11 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **title:** ENG-03 · Deepfake Hình–Tiếng
 
-**sub:** KLTN 3 · ENG03 · 4 nhóm · Grad-CAM
+**sub:** ENG01 3 · ENG03 · 4 nhóm · Grad-CAM
 
 **badge:** CHƯA CÓ MINH CHỨNG
 
-**status:** kltn
+**status:** project
 
 **role:** Rà soát video ngắn trong phạm vi lõi được bàn giao. Timeline/vùng chú ý không tự chứng minh mô hình hiểu thời gian hoặc đồng bộ hình–tiếng.
 
@@ -4888,7 +4888,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **sub:** Kết quả theo kênh · không cộng điểm
 
-**status:** nckh
+**status:** project
 
 **role:** Điều phối và tổng hợp ưu tiên theo contract hiện có. Khử trùng nguồn không đồng nghĩa hiểu quan hệ bằng chứng.
 
@@ -5081,7 +5081,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **sub:** Cập nhật từng thẻ độc lập · Liên kết 2 chiều
 
-**status:** kltn
+**status:** project
 
 **role:** Hiển thị các kết quả/tác vụ mô phỏng trong hội thoại và bảng bằng chứng của prototype gốc; kết quả tích hợp backend còn cần nghiệm thu riêng.
 
@@ -5139,13 +5139,13 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **title:** Pattern 01 · Scope-Driven Strategy
 
-**sub:** Pydantic Middleware · Khóa ranh giới KLTN
+**sub:** Pydantic Middleware · Khóa ranh giới ENG01
 
 **badge:** MỚI HỢP ĐỒNG
 
 **status:** safe
 
-**role:** Mẫu thiết kế kiểm soát phạm vi ngay tại tầng tiếp nhận API để bảo đảm tính độc lập tuyệt đối của 03 Khóa luận tốt nghiệp.
+**role:** Mẫu thiết kế kiểm soát phạm vi ngay tại tầng tiếp nhận API để bảo đảm tính độc lập tuyệt đối của 03 Dự án.
 
 **inputs**
 
@@ -5154,16 +5154,16 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 **steps**
 
 - Kiểm tra scope tại Pydantic Validator trước khi khởi tạo bất kỳ pipeline xử lý nào
-- Nếu scope thuộc {eng01, eng02, eng03}: từ chối các trường mở rộng NCKH (ocr_image, behavior_flags)
-- Định tuyến thẳng tới đúng 1 Engine mục tiêu với tham số τ và calibrator đã khóa cứng của KLTN đó
+- Nếu scope thuộc {eng01, eng02, eng03}: từ chối các trường mở rộng MFI (ocr_image, behavior_flags)
+- Định tuyến thẳng tới đúng 1 Engine mục tiêu với tham số τ và calibrator đã khóa cứng của ENG01 đó
 
 **outputs**
 
-- ScopedExecutionContext cô lập hoàn toàn giữa bảo vệ KLTN và demo hợp nhất NCKH
+- ScopedExecutionContext cô lập hoàn toàn giữa trình bày ENG01 và demo hợp nhất MFI
 
 **guards**
 
-- Không bao giờ kích hoạt chéo các phân hệ khác khi người dùng đang ở chế độ bảo vệ KLTN đơn lẻ
+- Không bao giờ kích hoạt chéo các phân hệ khác khi người dùng đang ở chế độ trình bày ENG01 đơn lẻ
 
 **links**
 
@@ -5322,7 +5322,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **badge:** MỚI HỢP ĐỒNG
 
-**status:** nckh
+**status:** project
 
 **role:** Mẫu điều phối phát tán đồng thời tác vụ tới các phân hệ phù hợp và thu thập kết quả không đồng đều về mặt thời gian.
 
@@ -5382,9 +5382,9 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **badge:** MỚI HỢP ĐỒNG
 
-**status:** nckh
+**status:** project
 
-**role:** Mẫu tổng hợp quyết định bảo toàn nguyên vẹn thang đo toán học khác nhau của 03 Khóa luận tốt nghiệp.
+**role:** Mẫu tổng hợp quyết định bảo toàn nguyên vẹn thang đo toán học khác nhau của 03 Dự án.
 
 **inputs**
 
@@ -5501,17 +5501,17 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **sub:** Mendeley V2 · PhreshPhish · FakeAVCeleb
 
-**status:** kltn
+**status:** project
 
-**role:** Nguồn dữ liệu chuẩn hóa độc lập cho 03 Khóa luận tốt nghiệp, tách biệt hoàn toàn khỏi luồng sử dụng của người dùng cuối.
+**role:** Nguồn dữ liệu chuẩn hóa độc lập cho 03 Dự án, tách biệt hoàn toàn khỏi luồng sử dụng của người dùng cuối.
 
 **inputs**
 
-- KLTN 1: Mendeley V2; KLTN 2: PhreshPhish & PhiUSIIL; KLTN 3: FakeAVCeleb
+- ENG01 1: Mendeley V2; ENG01 2: PhreshPhish & PhiUSIIL; ENG01 3: FakeAVCeleb
 
 **steps**
 
-- Làm sạch dữ liệu, loại bỏ bản ghi trùng lặp và chuẩn hóa nhãn gốc theo đúng đề cương từng KLTN
+- Làm sạch dữ liệu, loại bỏ bản ghi trùng lặp và chuẩn hóa nhãn gốc theo đúng kế hoạch dự án từng ENG01
 - Kiểm tra tính hợp lệ bản quyền và lưu trữ phiên bản dữ liệu cố định phục vụ tái lập
 - Feedback chỉ nhận sau opt-in, cách ly và human review; không tự đưa vào train/test.
 
@@ -5565,9 +5565,9 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **steps**
 
-- KLTN 1: Chia GroupKFold theo thực thể/chiến dịch chào mời để tránh trùng mẫu
-- KLTN 2: Tách tập kiểm thử tên miền chưa từng thấy (unseen domains) độc lập với tập train
-- KLTN 3: Chia tập không trùng người nói (subject-disjoint) và tạo tập kiểm thử nén video
+- ENG01 1: Chia GroupKFold theo thực thể/chiến dịch chào mời để tránh trùng mẫu
+- ENG01 2: Tách tập kiểm thử tên miền chưa từng thấy (unseen domains) độc lập với tập train
+- ENG01 3: Chia tập không trùng người nói (subject-disjoint) và tạo tập kiểm thử nén video
 
 **outputs**
 
@@ -5610,7 +5610,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **sub:** B0→B3 · Đánh giá Brier · Khóa ngưỡng τ
 
-**status:** kltn
+**status:** project
 
 **role:** Thực nghiệm đối chứng lũy tiến từ baseline đơn giản đến mô hình hoàn chỉnh và hiệu chỉnh độ tin cậy trên tập Validation.
 
@@ -5630,7 +5630,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **guards**
 
-- Bảo toàn 100% kiến trúc mô hình và tham số đã phê duyệt trong 03 đề cương KLTN
+- Bảo toàn 100% kiến trúc mô hình và tham số đã phê duyệt trong 03 kế hoạch dự án ENG01
 
 **links**
 
@@ -5684,7 +5684,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **guards**
 
-- Phân phối artifact cho cả 3 lõi KLTN; tuyệt đối không tự cập nhật trọng số từ phiên sử dụng web
+- Phân phối artifact cho cả 3 lõi ENG01; tuyệt đối không tự cập nhật trọng số từ phiên sử dụng web
 - Candidate/reference release cần reviewer, manifest/checksum, test khóa độc lập và rollback.
 
 **links**
@@ -5722,7 +5722,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **sub:** KN-First + LLM 0–1 lần thử [COMMITTED_V09]
 
-**status:** nckh
+**status:** project
 
 **role:** Agent V2 tập trung v0.9: tối đa 3 câu hỏi đã duyệt, khử trùng theo fact và map riêng từng Engine.
 
@@ -5781,7 +5781,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **sub:** KN-First + LLM 0–1 lần thử [COMMITTED_V09]
 
-**status:** nckh
+**status:** project
 
 **role:** KN-First v0.9: HIT dùng mẫu duyệt; MISS tối đa 1 lần thử LLM/analysis_id; lỗi dùng fallback.
 
@@ -5840,7 +5840,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **sub:** Opt-in metadata-only · QUARANTINED_UNREVIEWED
 
-**status:** nckh
+**status:** project
 
 **role:** Mở rộng P2, tách TTL hiện vật và cách ly chờ duyệt.
 
@@ -5879,7 +5879,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
   "title": "CF13 · Feedback tự nguyện [P2]",
   "state": "PROPOSED_P2",
   "label": "ĐỀ XUẤT P2",
-  "proposed_owner": "ENG01; giảng viên duyệt (đề xuất)",
+  "proposed_owner": "ENG01; người rà soát duyệt (đề xuất)",
   "verified_contributors": [],
   "contribution_evidence": [],
   "evidence": [
@@ -5899,7 +5899,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **sub:** KN-First + LLM 0–1 lần thử [COMMITTED_V09]
 
-**status:** nckh
+**status:** project
 
 **role:** Kho kb_candidates v0.9 cách ly ứng viên tri thức; feedback opt-in là nguồn P2 riêng.
 
@@ -5957,7 +5957,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **sub:** KN-First + LLM 0–1 lần thử [COMMITTED_V09]
 
-**status:** nckh
+**status:** project
 
 **role:** Đã chốt vào phạm vi v0.9 (COMMITTED_V09): KN-First + tối đa 1 lần LLM khi MISS, lưu kb_candidates.
 
@@ -6016,7 +6016,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **sub:** KN-First + LLM 0–1 lần thử [COMMITTED_V09]
 
-**status:** nckh
+**status:** project
 
 **role:** Đã chốt vào phạm vi v0.9 (COMMITTED_V09): KN-First + tối đa 1 lần LLM khi MISS, lưu kb_candidates.
 
@@ -6055,7 +6055,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
   "title": "Reference release / rollback [P2]",
   "state": "COMMITTED_V09",
   "label": "CHỐT THIẾT KẾ v0.9 / CHƯA NGHIỆM THU",
-  "proposed_owner": "ENG02; giảng viên duyệt (đề xuất)",
+  "proposed_owner": "ENG02; người rà soát duyệt (đề xuất)",
   "verified_contributors": [],
   "contribution_evidence": [],
   "evidence": [
@@ -6075,7 +6075,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **sub:** MỤC TIÊU · chưa cam kết triển khai
 
-**status:** nckh
+**status:** project
 
 **badge:** MỤC TIÊU CHƯA CAM KẾT
 
@@ -6088,7 +6088,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 **steps**
 
 - Xác định tác vụ theo đầu vào × tình huống × hành trình.
-- Chọn capability theo giá trị và nguồn lực, không tự tăng đề cương.
+- Chọn capability theo giá trị và nguồn lực, không tự tăng kế hoạch dự án.
 
 **outputs**
 
@@ -6096,7 +6096,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **guards**
 
-- Không đổi schema/điểm lõi hoặc tự tăng phạm vi khóa luận.
+- Không đổi schema/điểm lõi hoặc tự tăng phạm vi dự án.
 
 **links**
 
@@ -6124,7 +6124,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **sub:** MỤC TIÊU · chưa cam kết triển khai
 
-**status:** nckh
+**status:** project
 
 **badge:** MỤC TIÊU CHƯA CAM KẾT
 
@@ -6145,7 +6145,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **guards**
 
-- Không đổi schema/điểm lõi hoặc tự tăng phạm vi khóa luận.
+- Không đổi schema/điểm lõi hoặc tự tăng phạm vi dự án.
 
 **links**
 
@@ -6173,7 +6173,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **sub:** MỤC TIÊU · chưa cam kết triển khai
 
-**status:** nckh
+**status:** project
 
 **badge:** MỤC TIÊU CHƯA CAM KẾT
 
@@ -6194,7 +6194,7 @@ Kiểm tra bố cục Word, liên kết và dữ liệu nhúng; chưa xác nhậ
 
 **guards**
 
-- Không đổi schema/điểm lõi hoặc tự tăng phạm vi khóa luận.
+- Không đổi schema/điểm lõi hoặc tự tăng phạm vi dự án.
 
 **links**
 
@@ -6241,7 +6241,7 @@ Toàn cảnh ranh giới hệ thống MFI-01, hai nhóm người dùng mục ti�
 | sys_mfi | ext_verify | khuyến nghị xác minh | safe |
 | ext_oos | sys_mfi | chặn truy cập ngoài | safe |
 
-### c4_runtime — 01 · Kiến trúc Runtime & Điều phối NCKH (C4 Level 2 — Container & Flow)
+### c4_runtime — 01 · Kiến trúc Runtime & Điều phối MFI (C4 Level 2 — Container & Flow)
 
 Đặc tả phiên bản: Scope → adapter có xác nhận → lõi được bàn giao → snapshot/ưu tiên/bằng chứng. Không suy trạng thái triển khai từ nhãn Sync/Async.
 
@@ -6264,7 +6264,7 @@ Toàn cảnh ranh giới hệ thống MFI-01, hai nhóm người dùng mục ti�
 | Từ | Đến | Nhãn | Loại |
 | --- | --- | --- | --- |
 | client | api | AnalysisRequest | normal |
-| api | adp_ocr | ảnh (NCKH) | nckh |
+| api | adp_ocr | ảnh (MFI) | nckh |
 | api | adp_text | raw_text + flags | normal |
 | api | adp_web | url + static_html | normal |
 | api | adp_av | video / audio | nckh |
@@ -6283,7 +6283,7 @@ Toàn cảnh ranh giới hệ thống MFI-01, hai nhóm người dùng mục ti�
 
 ### c4_patterns — 02 · Orchestrator & 6 Mẫu Thiết kế Hệ thống (System Design Patterns)
 
-Kiến trúc kỹ thuật giúp hợp nhất 03 Khóa luận tốt nghiệp mà không làm biến dạng thang đo: Scope Strategy, Bulkhead, Zero-Trust AST, Scatter-Gather, Non-Intrusive Triage & Progressive UI.
+Kiến trúc kỹ thuật giúp hợp nhất 03 Dự án mà không làm biến dạng thang đo: Scope Strategy, Bulkhead, Zero-Trust AST, Scatter-Gather, Non-Intrusive Triage & Progressive UI.
 
 | Khối trong góc nhìn | Tên |
 | --- | --- |
@@ -6306,9 +6306,9 @@ Kiến trúc kỹ thuật giúp hợp nhất 03 Khóa luận tốt nghiệp mà 
 | xai | out | evidence_id ↔ attribution_id | safe |
 | out | pat_prog | POST 202 + GET | normal |
 
-### c4_engines — 03 · Ba Lõi KLTN & Cơ chế Hạ cấp An toàn (C4 Level 3 — Components)
+### c4_engines — 03 · Ba Lõi ENG01 & Cơ chế Hạ cấp An toàn (C4 Level 3 — Components)
 
-Chi tiết thành phần bên trong 03 Khóa luận tốt nghiệp: kỷ luật thuật ngữ đầu ra, cơ chế hạ cấp khi thiếu/lỗi dữ liệu và XAI 2 tầng.
+Chi tiết thành phần bên trong 03 Dự án: kỷ luật thuật ngữ đầu ra, cơ chế hạ cấp khi thiếu/lỗi dữ liệu và XAI 2 tầng.
 
 | Khối trong góc nhìn | Tên |
 | --- | --- |

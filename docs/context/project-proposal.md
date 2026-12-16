@@ -1,28 +1,4 @@
-# THESIS_PROPOSAL_PRIVATE
-
-> Bản chuyển Markdown ngày 13/12/2026 từ `THESIS_PROPOSAL_PRIVATE.docx`. Đây là tài liệu nguồn; các mô tả, trạng thái và số liệu trong nguồn không chứng minh tính năng đã triển khai. Áp dụng [bộ bổ sung](<../baseline/00_DOC_TRUOC.md>) cho các xung đột D01–D09. Xem [mục lục](<../README.md>) để tra cứu tài liệu vận hành hiện tại.
-
-SHA-256 nguồn: `3caeeb6ed382bec222b365f15aebcc1ae21945be18b14a2b00c807cfd06c2e5b`.
-
-
-| TRƯỜNG ĐẠI HỌC<br>TÀI NGUYÊN VÀ MÔI TRƯỜNG HÀ NỘI<br>KHOA CÔNG NGHỆ THÔNG TIN | CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM<br>Độc lập – Tự do – Hạnh phúc<br>Hà Nội, ngày 21 tháng 11 năm 2026 |
-| --- | --- |
-
-ĐỀ CƯƠNG KHÓA LUẬN TỐT NGHIỆP ĐẠI HỌC
-
-TÊN ĐỀ TÀI:  Nghiên cứu và xây dựng hệ thống trí tuệ nhân tạo hỗ trợ cảnh báo sớm và giải thích rủi ro lừa đảo đầu tư trực tuyến
-
-Giảng viên hướng dẫn	: ThS. Giảng viên hướng dẫn
-
-Sinh viên thực hiện	: Phụ trách ENG01
-
-Mã sinh viên		: [MSSV đã ẩn]
-
-Lớp				: [Lớp đã ẩn]
-
-Ngành/Chuyên ngành	: Công nghệ Thông tin
-
-Khoa				: Công nghệ Thông tin
+# Mô tả dự án ENG01
 
 ## 1. Lý do lựa chọn đề tài
 
@@ -38,11 +14,11 @@ Bài toán đặt ra là xây dựng một quy trình phân tích có thể kế
 
 C. Khoảng trống trong các giải pháp hiện nay
 
-Nhiều cách tiếp cận phân loại nội dung tập trung vào kết quả có hoặc không có rủi ro, trong khi nguồn gốc nhãn, mối liên hệ giữa nội dung và trường hợp đã được xác minh, cũng như lý do cảnh báo chưa luôn được thể hiện rõ. Đối với nội dung đầu tư, những cụm từ như “lợi nhuận”, “nhà đầu tư” hoặc “đăng ký” có thể xuất hiện cả trong thông tin hợp pháp. Vì vậy, việc phân tích tín hiệu cần gắn với ngữ cảnh, bằng chứng và đánh giá lỗi trên những nguồn dữ liệu khác nhau. Bộ dữ liệu Mendeley V2 cung cấp nhãn nội dung lừa dối hoặc đáng ngờ để nghiên cứu, nhưng không xác nhận từng bản ghi là một vụ lừa đảo đầu tư [3]. Nghiên cứu Crimson tập trung phát hiện website lừa đảo đầu tư tiền mã hóa [4]; phạm vi đó cũng khác với việc đánh giá một nội dung chào mời do người dùng cung cấp. Vì vậy, khóa luận cần nêu rõ ý nghĩa của từng nguồn dữ liệu và giới hạn suy luận từ kết quả mô hình.
+Nhiều cách tiếp cận phân loại nội dung tập trung vào kết quả có hoặc không có rủi ro, trong khi nguồn gốc nhãn, mối liên hệ giữa nội dung và trường hợp đã được xác minh, cũng như lý do cảnh báo chưa luôn được thể hiện rõ. Đối với nội dung đầu tư, những cụm từ như “lợi nhuận”, “nhà đầu tư” hoặc “đăng ký” có thể xuất hiện cả trong thông tin hợp pháp. Vì vậy, việc phân tích tín hiệu cần gắn với ngữ cảnh, bằng chứng và đánh giá lỗi trên những nguồn dữ liệu khác nhau. Bộ dữ liệu Mendeley V2 cung cấp nhãn nội dung lừa dối hoặc đáng ngờ để nghiên cứu, nhưng không xác nhận từng bản ghi là một vụ lừa đảo đầu tư [3]. Nghiên cứu Crimson tập trung phát hiện website lừa đảo đầu tư tiền mã hóa [4]; phạm vi đó cũng khác với việc đánh giá một nội dung chào mời do người dùng cung cấp. Vì vậy, dự án cần nêu rõ ý nghĩa của từng nguồn dữ liệu và giới hạn suy luận từ kết quả mô hình.
 
 D. Lý do chọn đề tài
 
-Đề tài cho phép vận dụng kiến thức về xử lý ngôn ngữ tự nhiên, học máy, trích xuất thông tin và thiết kế hệ thống vào một bài toán cụ thể. Phạm vi khóa luận tập trung vào ba nhóm đầu vào có thể triển khai và đánh giá: nội dung văn bản, URL và các cam kết tài chính. Việc kết hợp các thành phần này hướng tới một sản phẩm chạy được, đồng thời tạo nền tảng để bổ sung những dạng dữ liệu khác trong tương lai.
+Đề tài cho phép vận dụng kiến thức về xử lý ngôn ngữ tự nhiên, học máy, trích xuất thông tin và thiết kế hệ thống vào một bài toán cụ thể. Phạm vi dự án tập trung vào ba nhóm đầu vào có thể triển khai và đánh giá: nội dung văn bản, URL và các cam kết tài chính. Việc kết hợp các thành phần này hướng tới một sản phẩm chạy được, đồng thời tạo nền tảng để bổ sung những dạng dữ liệu khác trong tương lai.
 
 E. Ý nghĩa khoa học
 
@@ -106,7 +82,7 @@ Nghiên cứu và xây dựng hệ thống trí tuệ nhân tạo hỗ trợ sà
 
 Nhãn của bộ dữ liệu công khai được sử dụng theo đúng ý nghĩa và giới hạn của nguồn; nhãn nội dung đáng ngờ không tự động trở thành nhãn lừa đảo đã xác nhận. Thông tin đăng ký tổ chức từ IAPD [7] hoặc sự xuất hiện của URL trong danh sách cảnh báo chỉ là thông tin tham chiếu, không tự động quyết định nhãn cho mọi nội dung liên quan. Hệ thống có thể trả trạng thái chưa đủ căn cứ khi thiếu hoặc có bằng chứng mâu thuẫn.
 
-Khóa luận không đặt mục tiêu bắt buộc về xử lý ảnh, nhận dạng ký tự quang học (OCR), mô hình thị giác, dữ liệu hành vi tài khoản hoặc thu thập trực tiếp quy mô lớn từ mạng xã hội. Các nội dung này được xem là hướng mở rộng sau khi phần lõi đã được hoàn thiện và đánh giá.
+Dự án không đặt mục tiêu bắt buộc về xử lý ảnh, nhận dạng ký tự quang học (OCR), mô hình thị giác, dữ liệu hành vi tài khoản hoặc thu thập trực tiếp quy mô lớn từ mạng xã hội. Các nội dung này được xem là hướng mở rộng sau khi phần lõi đã được hoàn thiện và đánh giá.
 
 ## 5. Phương pháp nghiên cứu
 
@@ -124,15 +100,15 @@ Phương pháp kiểm thử: Kiểm thử chức năng của từng thành phầ
 
 1. Sản phẩm công nghệ: Một hệ thống chạy thử (kèm tài liệu hướng dẫn sử dụng và tái lập thực nghiệm) có khả năng tiếp nhận nội dung đầu tư trực tuyến và URL, phân tích các dấu hiệu trong văn bản và cam kết tài chính, đưa ra mức ưu tiên cảnh báo kèm giải thích truy vết và trạng thái chưa đủ căn cứ khi thiếu thông tin.
 
-2. Báo cáo khóa luận tốt nghiệp: Trình bày đầy đủ cơ sở lý thuyết, bộ quy tắc xử lý dữ liệu có truy vết nguồn gốc, thiết kế kiến trúc, quá trình triển khai, báo cáo thực nghiệm so sánh các phương án, kiểm thử chức năng, phân tích lỗi và giới hạn của hệ thống.
+2. Báo cáo dự án: Trình bày đầy đủ cơ sở lý thuyết, bộ quy tắc xử lý dữ liệu có truy vết nguồn gốc, thiết kế kiến trúc, quá trình triển khai, báo cáo thực nghiệm so sánh các phương án, kiểm thử chức năng, phân tích lỗi và giới hạn của hệ thống.
 
-## 7. Bố cục của Khóa luận (dự kiến)
+## 7. Bố cục của Dự án (dự kiến)
 
-Khóa luận dự kiến được trình bày theo 5 chương chính, kèm phần mở đầu, kết luận và tài liệu tham khảo. Cấu trúc cụ thể như sau:
+Dự án dự kiến được trình bày theo 5 chương chính, kèm phần mở đầu, kết luận và tài liệu tham khảo. Cấu trúc cụ thể như sau:
 
 MỞ ĐẦU
 
-Lý do chọn đề tài; mục tiêu nghiên cứu; nội dung nghiên cứu; phạm vi nghiên cứu; phương pháp nghiên cứu và bố cục khóa luận.
+Lý do chọn đề tài; mục tiêu nghiên cứu; nội dung nghiên cứu; phạm vi nghiên cứu; phương pháp nghiên cứu và bố cục dự án.
 
 CHƯƠNG 1. TỔNG QUAN ĐỀ TÀI
 
@@ -213,17 +189,11 @@ TÀI LIỆU THAM KHẢO
 
 | Nội dung công việc | Thời gian thực hiện | Kết quả dự kiến |
 | --- | --- | --- |
-| Nhận quyết định, biểu mẫu KLTN; thống nhất tên đề tài, phạm vi và yêu cầu với GVHD, CBHD; thu thập tài liệu liên quan. | 10/11 – 21/11/2026 | Xác định tên đề tài, phạm vi nghiên cứu; bản dự thảo đề cương gửi GVHD góp ý. |
-| Hoàn thiện đề cương KLTN theo góp ý của GVHD; nộp Bộ môn xét duyệt và chỉnh sửa theo kết quả xét duyệt (nếu có). | 22/11 – 30/11/2026 | Đề cương KLTN được phê duyệt. |
 | Hoàn thiện thiết kế dữ liệu, bài toán, tiêu chí đánh giá và kiến trúc bản chạy thử. | 01/12 – 15/12/2026 | Tài liệu thiết kế và phương án thực nghiệm. |
 | Xây dựng luồng tiếp nhận đầu vào, phân tích văn bản và hiển thị kết quả sơ bộ. | 16/12 – 31/12/2026 | Phiên bản chạy thử lõi. |
 | Kiểm thử phiên bản lõi, tổng hợp kết quả hiện có phục vụ báo cáo tiến độ. | 01/01 – 07/01/2027 | Sẵn sàng sản phẩm và báo cáo tiến độ. |
-| Báo cáo tiến độ thực hiện Thực tập KLTN. | 08/01 – 09/01/2027 | Được xác nhận tiến độ thực hiện đúng kế hoạch. |
 | Hoàn thiện phân tích URL, cam kết tài chính và giải thích; tiến hành thực nghiệm và đánh giá mô hình. | 10/01 – 22/01/2027 | Phiên bản tích hợp và kết quả thực nghiệm ban đầu. |
-| GVHD xem xét sản phẩm, nội dung KLTN và xác nhận cho phép bảo vệ. | 23/01 – 26/01/2027 | Được xác nhận đủ điều kiện bảo vệ KLTN. |
-| Phân tích lỗi, hoàn thiện hệ thống và viết báo cáo khóa luận tốt nghiệp. | 27/01 – 14/02/2027 | Sản phẩm hoàn chỉnh và bản thảo báo cáo khóa luận. |
-| Hoàn thiện hồ sơ (giấy xác nhận kết quả thực tập, nhật ký thực tập, nhận xét của GVHD) và nộp báo cáo KLTN về Khoa. | 15/02 – 25/02/2027 (dự kiến) | Hoàn thành hồ sơ nộp Khoa đúng hạn. |
-| Chấm báo cáo KLTN; chỉnh sửa theo nhận xét, hoàn thành xác nhận và nộp quyển KLTN theo yêu cầu của Khoa. | 01/03 – 05/03/2027 (dự kiến) | Báo cáo đã chỉnh sửa và hồ sơ nộp đúng thời hạn. |
+| Phân tích lỗi, hoàn thiện hệ thống và viết báo cáo dự án. | 27/01 – 14/02/2027 | Sản phẩm hoàn chỉnh và bản thảo báo cáo dự án. |
 
 ## 9. Tài liệu tham khảo
 
@@ -258,5 +228,4 @@ B. TÀI LIỆU TIẾNG ANH
 [13] scikit-learn developers (không ghi năm). CalibratedClassifierCV: API Reference. https://scikit-learn.org/stable/modules/generated/sklearn.calibration.CalibratedClassifierCV.html (truy cập ngày 21/11/2026).
 
 
-| GIẢNG VIÊN HƯỚNG DẪN<br>(Ký và ghi rõ họ tên)<br>ThS. Giảng viên hướng dẫn | SINH VIÊN THỰC HIỆN<br>(Ký và ghi rõ họ tên)<br>Phụ trách ENG01 |
 | --- | --- |
