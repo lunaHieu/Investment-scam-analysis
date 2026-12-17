@@ -89,3 +89,8 @@ def test_unrecognized_boolean_and_missing_internal_field_are_not_guessed():
 def test_reference_provenance_rejected_at_case_boundary():
     with pytest.raises(ValueError,match="Reference evidence"):
         case_with(POS,NEG,provenance="REFERENCE")
+
+def test_interrogative_answer_is_not_a_positive_assertion():
+    out=review(target(reported_answers=(("fee","Có?"),("fee","Không"))))
+    assert not out.conflicts
+    assert any(":UNPARSED:" in reason for reason in out.reasons)

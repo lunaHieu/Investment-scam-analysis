@@ -53,7 +53,7 @@ def review_core_context(target: CoreTargetEvaluation, *, case: CaseInput,
     for field,answer in target.reported_answers:
         if field not in _ORDER:
             continue
-        normalized=_normal(answer).rstrip(".!?")
+        normalized=_normal(answer).removesuffix(".")
         value=True if normalized in _YES else False if normalized in _NO else None
         fingerprint=sha256((field+"\0"+answer).encode("utf8")).hexdigest()[:20]
         state="POSITIVE" if value is True else "NEGATIVE" if value is False else "UNPARSED"
