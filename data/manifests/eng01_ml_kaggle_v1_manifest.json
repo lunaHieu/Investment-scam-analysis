@@ -1,0 +1,65 @@
+{
+  "data_manifest_id": "eng01_ml_kaggle_v1",
+  "created_at_utc": "2026-12-17T08:31:12.802240+00:00",
+  "gate_verdict": "EXPERIMENT_ONLY",
+  "gate_verdict_reasons": [
+    "Mendeley V2 labels are weak inherited labels (bot/spam/phishing/fake_profile_post), not adjudicated investment scam gold labels.",
+    "Crypto v7 is synthetic data (CC0).",
+    "Corpus is overwhelmingly English/ASCII; insufficient Vietnamese samples to certify Vietnamese or multilingual capability.",
+    "No two-human independent adjudication completed (only single-AI preliminary review on v6 sample)."
+  ],
+  "source_inputs": {
+    "mendeley_v2.csv": "a4b336074176efb5746d1981506c1f1faba19a1b0a20f3b9e95dc8be94ea2504",
+    "crypto-v7.zip": "887829a8a32bff157aafef3212f46fa674f67ea7d334dce1082c9fb52a0074dd"
+  },
+  "v6_quarantine_accounting": {
+    "v6_train_total_rows": 10000,
+    "v6_train_unprovenanced_quarantined": 9279,
+    "v6_train_weights_unknown_formula_quarantined": 10000,
+    "v6_test_reference_only_excluded": 538
+  },
+  "raw_records_loaded": 26668,
+  "quarantine_counts": {
+    "corrupted_u_fffd": 14,
+    "v6_test_reference_overlap_excluded": 620,
+    "unprocessed_spaced_contact_pii": 391,
+    "empty_or_under_3_tokens": 22,
+    "exact_normalized_label_conflict": 3,
+    "near_dup_component_label_conflict": 601
+  },
+  "exact_duplicates_collapsed": 7944,
+  "near_duplicate_pairs_085": 1046,
+  "max_component_size": 7,
+  "final_kept_rows": 17073,
+  "final_unique_components": 16768,
+  "artifact_checks_after_gate": {
+    "FAKE": {},
+    ".invalid": {},
+    "markup": {},
+    "U+FFFD": {},
+    "spaced_email": {}
+  },
+  "source_label_distribution": {
+    "crypto_v7": {
+      "total": 9865,
+      "pos": 5090,
+      "neg": 4775
+    },
+    "mendeley_v2": {
+      "total": 7208,
+      "pos": 4950,
+      "neg": 2258
+    }
+  },
+  "feature_allowlist": [
+    "text"
+  ],
+  "forbidden_features": [
+    "sample_id",
+    "component_id",
+    "partition",
+    "source_family",
+    "source_subdataset",
+    "label"
+  ]
+}

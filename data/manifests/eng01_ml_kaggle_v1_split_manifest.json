@@ -1,0 +1,74 @@
+{
+  "split_manifest_id": "eng01_ml_kaggle_v1_split_seed_20261217",
+  "data_manifest_id": "eng01_ml_kaggle_v1",
+  "seed": 20261217,
+  "grouping_unit": "component_id (exact normalized + word-trigram Jaccard >= 0.85)",
+  "cross_partition_overlaps": {
+    "sample_id": 0,
+    "component_id": 0,
+    "normalized_text_sha256": 0,
+    "near_dup_085_pairs": 0,
+    "v6_test_538_overlap": 0
+  },
+  "partitions": {
+    "train.csv": {
+      "sha256": "0db18766a54377de1521889d9c04b4fd0e181d2292df1222daa823e7679fa170",
+      "rows": 10244,
+      "pos": 6024,
+      "neg": 4220,
+      "components": 10056,
+      "by_source_family": {
+        "mendeley_v2": 4325,
+        "crypto_v7": 5919
+      },
+      "by_language_bucket": {
+        "en_or_ascii": 10231,
+        "vi_or_mixed": 13
+      }
+    },
+    "validation.csv": {
+      "sha256": "de8f8439a845a47783fa9ee8716aa5a2897cdcee155949f7c212bdf2c926857f",
+      "rows": 2561,
+      "pos": 1506,
+      "neg": 1055,
+      "components": 2533,
+      "by_source_family": {
+        "crypto_v7": 1479,
+        "mendeley_v2": 1082
+      },
+      "by_language_bucket": {
+        "en_or_ascii": 2556,
+        "vi_or_mixed": 5
+      }
+    },
+    "calibration.csv": {
+      "sha256": "60d5de65c1cc7d67c20247eedd9f0d2503a8a13abfdb3f1472a35e065154b5c8",
+      "rows": 1709,
+      "pos": 1005,
+      "neg": 704,
+      "components": 1677,
+      "by_source_family": {
+        "crypto_v7": 988,
+        "mendeley_v2": 721
+      },
+      "by_language_bucket": {
+        "en_or_ascii": 1707,
+        "vi_or_mixed": 2
+      }
+    },
+    "test.csv": {
+      "sha256": "77e0f3aa6e7295cba3a308beda4fe42bab5a095915e4a5240d866c45f44c1e23",
+      "rows": 2559,
+      "pos": 1505,
+      "neg": 1054,
+      "components": 2502,
+      "by_source_family": {
+        "crypto_v7": 1479,
+        "mendeley_v2": 1080
+      },
+      "by_language_bucket": {
+        "en_or_ascii": 2559
+      }
+    }
+  }
+}
