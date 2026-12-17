@@ -1,6 +1,9 @@
 # Thứ tự ưu tiên triển khai ENG01
 
-**CORE 023 đã nối Agent kiểm ngữ cảnh cụ thể.** [Báo cáo](../reports/CORE_023_ACCEPTANCE.md): bộ kiểm tất định theo khoản, trace, thiếu dữ kiện/mâu thuẫn, giữ binding khi append và tương thích checkpoint cũ. Kiểm trên05e7e62; API, luật và ML thật vẫn tắt mặc định. Chưa có LLM/connector xác minh độc lập. Đề xuất block tiếp theo cần duyệt: nối KN có căn cứ vào Agent, phân biệt rõ tri thức tham chiếu với xác minh vụ việc; không dùng retrieval tự hạ rủi ro.
+**CORE 024 đã nối KN tham chiếu vào Context Agent.** [Báo cáo](../reports/CORE_024_ACCEPTANCE.md): truy xuất fusion hiện có, metadata/citations riêng theo khoản và snapshot, UI tách khỏi evidence vụ việc. Không thay risk/gates từ reference; C09/KnPort xác minh không được thay bằng điều luật. Chủ đề hiện giới hạn thông tin/chi phí giao dịch từ xa, chưa chứng nhận áp dụng pháp luật cho khoản cụ thể. Luật, ML thật và CORE API giữ tắt mặc định. Bước đề xuất cần duyệt: kiểm độ phù hợp/chọn chủ đề KN trên tập tình huống mới nhiều khoản trước khi mở thêm chủ đề.
+
+
+**CORE 023 đã nối Agent kiểm ngữ cảnh cụ thể.** [Báo cáo](../reports/CORE_023_ACCEPTANCE.md): bộ kiểm tất định theo khoản, trace, thiếu dữ kiện/mâu thuẫn, giữ binding khi append và tương thích checkpoint cũ. Kiểm trên05e7e62; API, luật và ML thật vẫn tắt mặc định. Chưa có LLM/connector xác minh độc lập. Phần nối KN có giới hạn được thực hiện tại CORE024 bên trên; chưa hoàn thiện Agent/KN tổng quát.
 
 
 **CORE 022 đã hoàn thành phần mềm nội bộ.** [Báo cáo giao diện hồ sơ/timeline](../reports/CORE_022_ACCEPTANCE.md): trạng thái tạm, câu hỏi đang chờ và bằng chứng theo khoản, gửi lại an toàn và kiểm thử qua PostgreSQL thật. API thử, luật và ML thật vẫn tắt mặc định; tại thời điểm CORE022 chưa có Agent cụ thể (đã nối có giới hạn ở CORE023). CAS-06 còn IN_PROGRESS vì chưa có giao diện event/snapshot và kho lịch sử đầu vào đầy đủ. Phần nối Agent tiếp tục ở CORE023 phía trên, không đồng nghĩa Agent/KN đã hoàn thiện tổng quát.
