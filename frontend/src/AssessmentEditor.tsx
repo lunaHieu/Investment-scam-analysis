@@ -5,8 +5,8 @@ import type { InputSource, Intake, PendingIntake } from './assessment-api'
 import type { HistoryItem } from './case-api'
 
 const names={CONTEXT_REVIEW_REQUIRED:'Cần bổ sung ngữ cảnh',MODEL_UNAVAILABLE:'Đang chờ thành phần phân tích',ABSTAINED:'Chưa đủ ngữ cảnh để đánh giá'}
-export function AssessmentEditor({token,parent,onDirty,onCreated}:{token:string;parent:HistoryItem|null;
- onDirty:(dirty:boolean)=>void;onCreated:(result:Intake)=>Promise<void>}) {
+export function AssessmentEditor({token,parent,onDirty,onCreated,externalBlocked=false}:{token:string;parent:HistoryItem|null;
+ onDirty:(dirty:boolean)=>void;onCreated:(result:Intake)=>Promise<void>;externalBlocked?:boolean}) {
   const [text,setText]=useState('')
   const [url,setUrl]=useState('')
   const [original,setOriginal]=useState({text:'',url:''})
@@ -62,7 +62,7 @@ export function AssessmentEditor({token,parent,onDirty,onCreated}:{token:string;
       setError(e instanceof Error?e.message:'Không thể lưu assessment.')
     }finally{lock.current=false;if(version===current.current)setBusy(false)}
   }
-  const blocked=busy||!!pending
+  const blocked=busy||!!pending||externalBlocked
   return <section aria-label="Đầu vào assessment" className="assessment-editor">
     <h3>{parent?'Đầu vào và kết quả':'Tạo assessment mới'}</h3>
     {error&&<p className="error" role="alert">{error}</p>}
@@ -73,7 +73,7 @@ export function AssessmentEditor({token,parent,onDirty,onCreated}:{token:string;
     {sources.map(source=><details key={source.source_id} className="source-detail"><summary>Nguồn {source.kind==='TEXT'?'văn bản':'URL'} gốc</summary>
       <pre>{sourceSegments(source,stored?.result?.xai_tier1.evidence_spans??[]).map((part,i)=>
         part.marked?<mark key={i}>{part.text}</mark>:<span key={i}>{part.text}</span>)}</pre></details>)}
-    {parent&&!parent.expired&&!editing&&<button disabled={busy} className="secondary" onClick={()=>{setEditing(true);setConfirmed(false)}}>Sửa đầu vào thành assessment mới</button>}
+    {parent&&!parent.expired&&!editing&&<button disabled={busy||externalBlocked} className="secondary" onClick={()=>{setEditing(true);setConfirmed(false)}}>Sửa đầu vào thành assessment mới</button>}
     {editing&&!parent?.expired&&<form onSubmit={e=>{e.preventDefault();void submit()}}>
       {parent&&<p className="draft-warning" role="status">Bản nháp cho assessment mới. Kết quả trên phiếu trước chỉ áp dụng cho nội dung đã lưu.</p>}
       {parent&&!sources.length&&<p className="hint">Nhập nội dung mới để tạo phiên bản tiếp theo của hồ sơ này.</p>}
