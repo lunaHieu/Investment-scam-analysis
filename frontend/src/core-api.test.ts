@@ -9,6 +9,7 @@ test('timeline binds request, case, versions, targets and exact codepoint eviden
  assert.equal(x.offset_unit,'CODE_POINT')
  const changes=[
   (v:any)=>{v.request_id='foreign'},
+  (v:any)=>{const e=v.targets[0].evidence[0];e.availability='EXTERNAL';e.matched_text=null;e.reference.source_id='missing-source';e.reference.provenance='USER_PROVIDED'},
   (v:any)=>{v.receipt.state_version=99},
   (v:any)=>{v.receipt.result.case_id='foreign'},
   (v:any)=>{v.targets[0].target_id='foreign'},

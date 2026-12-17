@@ -97,6 +97,8 @@ class CoreSessionService:
                     content = sources.get(reference.source_id)
                     quote = None
                     availability = "EXTERNAL"
+                    if content is None and reference.provenance in ("USER_PROVIDED", "USER_REPORTED"):
+                        raise CoreUnavailable()
                     if content is not None:
                         if not 0 <= reference.start < reference.end <= len(content):
                             raise CoreUnavailable()

@@ -109,7 +109,7 @@ export function parseTimeline(value:unknown,requestId:string):Timeline {
    if(e.availability==='AVAILABLE'){
     if(!source||r.start<0||r.end<=r.start||r.end>Array.from(source.source.content).length
      ||Array.from(source.source.content).slice(r.start,r.end).join('')!==e.matched_text)return fail()
-   }else if(e.availability!=='EXTERNAL'||e.matched_text!==null||source)return fail()
+   }else if(e.availability!=='EXTERNAL'||e.matched_text!==null||source||['USER_PROVIDED','USER_REPORTED'].includes(r.provenance))return fail()
   }
  }
  return v

@@ -68,3 +68,15 @@ def test_external_demo_reference_keeps_provenance_and_no_case_quote():
     evidence = svc.timeline("request-A", "token").targets[0].evidence[-1]
     assert evidence.matched_text is None and evidence.availability == "EXTERNAL"
     assert evidence.reference.provenance == "SIMULATED"
+
+
+def test_missing_user_source_is_a_broken_binding_not_external_reference():
+    store,svc,create,receipt=opened()
+    from eng01.application.core_snapshot import restore_session
+    s=restore_session(store.row["snapshot"],create,receipt.result.case_id,"owner")
+    target=s._evaluation.targets[0]
+    broken=target.evidence[0].model_copy(update={"source_id":"missing-case-source","provenance":"USER_PROVIDED"})
+    s._evaluation=replace(s._evaluation,targets=(replace(target,evidence=(broken,)),))
+    store.row["snapshot"]=freeze_session(s)
+    with pytest.raises(CoreUnavailable):
+        svc.timeline("request-A","token")
