@@ -103,3 +103,81 @@ def test_low_without_exclusion_cannot_be_finalized_by_agreement():
                  fusion_port=SpyFusionPort(FusionOutput("VALID", "LOW")), agent_port=SpyAgentPort())
     assert r.targets[0].gates.L.status == "FAIL"
     assert r.processing_status == "INCONCLUSIVE"
+
+
+def ask(field="fee"):
+    return SpyAgentPort(AgentOutput("NEEDS_INPUT", proposed_question_field=field))
+
+
+def answer(session, result, value="UNKNOWN", key="first"):
+    q, = (t.pending_question_id for t in result.targets if t.pending_question_id)
+    return session.submit_answer(owner_id="owner", submission_id=key, expected_revision=result.revision,
+                                 question_id=q, answer_value=value)
+
+
+def test_future_tails_do_not_affect_snapshot_or_answer():
+    snapshots = set()
+    for case in (_c01_case(), _c01_case(False)):
+        session = CoreSession(case.case_id, "owner", ml_port=SpyMlPort(), fusion_port=SpyFusionPort(), agent_port=ask())
+        first = session.evaluate_case(case, owner_id="owner", prefix_count=1, speaker_roles={"m2": "CLIENT"})
+        snapshots.add(first.snapshot_hash)
+        assert len(session.last_case_input.sources) == len(session.last_case_input.messages) == 1
+        second = answer(session, first, "Tôi chưa rõ cách thu.")
+        assert second.case_score == 0 and "C01" not in second.targets[0].matched_combinations
+    assert len(snapshots) == 1
+
+
+@pytest.mark.parametrize("value", ["UNKNOWN", " skip ", "Không biết"])
+def test_no_new_fact_does_not_repeat_ml(value):
+    session, first = route(_case(DEMAND), ml_port=SpyMlPort(), fusion_port=SpyFusionPort(), agent_port=ask())
+    second = answer(session, first, value)
+    assert second.revision == first.revision + 1
+    assert second.fact_version == first.fact_version and second.snapshot_hash == first.snapshot_hash
+    assert session.ml_port.calls == session.fusion_port.calls == 1
+    assert second.processing_status == "INCONCLUSIVE" and second.turns_used == 1
+
+
+@pytest.mark.parametrize("reverse", [True, False])
+@pytest.mark.parametrize("budget", [1, 3])
+def test_single_display_and_shared_budget(reverse, budget):
+    texts = [DEMAND, DEMAND.replace("Alpha", "Beta")]
+    if reverse:
+        texts.reverse()
+    session, first = route(pair(texts[1], first=texts[0]), ml_port=SpyMlPort(),
+                           fusion_port=SpyFusionPort(), agent_port=ask(), max_turns=budget)
+    assert sum(bool(t.pending_question_id) for t in first.targets) == first.turns_used == 1
+    assert sum(e.event_type == "DISPLAY" for e in first.trace) == 1
+    second = answer(session, first)
+    assert session.ml_port.calls == session.fusion_port.calls == 2
+    assert second.turns_used == min(budget, 2)
+    if budget == 1:
+        assert second.session_closed and session.pending_question is None
+    else:
+        assert second.targets[1].pending_question_id == session.pending_question[2]
+        assert answer(session, second, key="second").session_closed
+
+
+def test_source_only_answer_keeps_prior_payment_and_does_not_expose_text():
+    case = _case(DEMAND).model_copy(update={"messages": ()})
+    session, r = route(case, agent_port=ask(), config=RoutingConfig(ml_enabled=False))
+    receipt = answer(session, r, "Khấu trừ. PRIVATE_ANSWER")
+    assert receipt.case_score == 60 and receipt.targets[0].actions
+    assert "PRIVATE_ANSWER" not in receipt.model_dump_json()
+
+
+def test_invalid_answer_does_not_consume_pending_question():
+    session, r = route(_c01_case(), agent_port=ask())
+    for value in ("  ", "x" * 10001):
+        rejected = answer(session, r, value)
+        assert rejected.revision == r.revision and session.pending_question
+    assert answer(session, r).revision == r.revision + 1
+
+
+def test_role_change_and_extraction_failure_invalidate_cached_decision():
+    case = _c01_case()
+    session, first = route(case, agent_port=ask())
+    changed = session.evaluate_case(case, owner_id="owner", speaker_roles={"m1": "CLIENT"})
+    assert changed.case_score == 60 and first.snapshot_hash != changed.snapshot_hash
+    failed = session.evaluate_case(case, owner_id="owner", extraction_error=True)
+    assert failed.processing_status == "UNAVAILABLE" and not failed.targets
+    assert session.evaluate_case(case, owner_id="owner").case_score == 85

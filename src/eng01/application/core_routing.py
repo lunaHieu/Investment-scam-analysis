@@ -1,6 +1,8 @@
 """Offline v0.3 CORE routing orchestrator (B2-B5) with trace, gates, budget, and replay."""
 from collections.abc import Mapping
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
+from functools import wraps
+from threading import RLock
 from hashlib import sha256
 import json
 from typing import Literal, Protocol
@@ -159,16 +161,51 @@ class DefaultExplanationPort:
         )
 
 
-def _snapshot_hash(case: CaseInput, fact_version: int, prefix_count: int | None) -> str:
-    payload = {
-        "case_id": case.case_id,
-        "revision": case.revision,
-        "fact_version": fact_version,
-        "prefix_count": prefix_count,
-        "sources": [(cs.source.source_id, cs.provenance, cs.source.content) for cs in case.sources],
-        "messages": [(m.message_id, m.source_id, m.speaker) for m in case.messages],
-    }
-    return sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
+def _visible_input(case: CaseInput, prefix: int | None, roles: Mapping[str, str] | None):
+    if prefix is not None:
+        if type(prefix) is not int or not 1 <= prefix <= len(case.messages or case.sources):
+            raise ValueError("Invalid observed prefix")
+        messages = case.messages[:prefix]
+        ids = {m.source_id for m in messages}
+        sources = (tuple(cs for cs in case.sources if cs.source.source_id in ids)
+                   if messages else case.sources[:prefix])
+        # Unordered auxiliary records cannot be assigned to an earlier prefix.
+        case = case.model_copy(update=dict(messages=messages, sources=sources, events=(), web_snapshots=()))
+    keys = ({key for m in case.messages for key in (m.message_id, m.speaker)}
+            if case.messages else {f"msg_{cs.source.source_id}" for cs in case.sources})
+    return case, {k: v for k, v in (roles or {}).items() if k in keys}
+
+
+def _digest(*values) -> str:
+    return sha256(json.dumps(values, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:32]
+
+
+def _serialized(method):
+    """Keep revision checks, turn allocation and receipt publication atomic per offline session."""
+    @wraps(method)
+    def run(self, *args, **kwargs):
+        with self._lock:
+            return method(self, *args, **kwargs)
+    return run
+
+
+def _with_answer(case, answer, version):
+    sources = {cs.source.source_id for cs in case.sources}
+    nodes = ({m.message_id for m in case.messages} | {e.event_id for e in case.events}
+             | {s.snapshot_id for s in case.web_snapshots})
+    while f"ans_{version}" in sources or f"m_ans_{version}" in nodes:
+        version += 1
+    sid, mid = f"ans_{version}", f"m_ans_{version}"
+    messages = case.messages or tuple(
+        CaseMessage(message_id=f"msg_{cs.source.source_id}", source_id=cs.source.source_id)
+        for cs in case.sources if cs.source.kind == "TEXT"
+    )
+    source = CaseSource(source=Source(source_id=sid, kind="TEXT", content=answer), provenance="USER_REPORTED")
+    message = CaseMessage(message_id=mid, source_id=sid, speaker="Khách hàng")
+    updated = CaseInput.model_validate({
+        **case.model_dump(), "sources": (*case.sources, source), "messages": (*messages, message),
+    })
+    return updated, mid
 
 
 def _p_gate_and_actions(
@@ -260,6 +297,14 @@ class CoreSession:
     removed_actions_by_target: dict[str, list[ActionRecommendation]] = field(default_factory=dict)
     trace: list[TraceEvent] = field(default_factory=list)
     _trace_seq: int = 0
+    _lock: RLock = field(default_factory=RLock, init=False, repr=False)
+    _evaluation: CoreCaseEvaluation | None = field(default=None, init=False)
+    _fusion: dict[str, FusionOutput] = field(default_factory=dict, init=False)
+    _questions: dict[str, tuple[str, str, str]] = field(default_factory=dict, init=False)
+
+    def _input_digest(self, case, roles, hints, out_of_scope=False, extraction_error=False):
+        return _digest(case.model_dump(mode="json"), roles, hints, asdict(self.config),
+                       out_of_scope, extraction_error)
 
     def _append_trace(
         self,
@@ -338,6 +383,7 @@ class CoreSession:
         assert self.last_result is not None
         return self.last_result.model_copy(update={"trace": tuple(self.trace)})
 
+    @_serialized
     def evaluate_case(
         self,
         case: CaseInput,
@@ -369,8 +415,10 @@ class CoreSession:
                 processing_status="UNAVAILABLE", processing_reason="CASE_ID_MISMATCH",
                 turns_used=self.turns_used, targets=(), trace=tuple(self.trace),
             )
+        case, speaker_roles = _visible_input(case, prefix_count, speaker_roles)
+        content_hash = self._input_digest(case, speaker_roles, {}, out_of_scope, extraction_error)
         if self.session_closed:
-            if not reopen:
+            if not reopen or self.last_input_hash == content_hash:
                 return self._record_rejection(owner_id=owner_id, step_code="CLOSED", event_type="CLOSED", reason="SESSION_CLOSED")
             if not reopen_authorized:
                 return self._record_rejection(owner_id=owner_id, step_code="CLOSED", event_type="REOPEN_DENIED", reason="REOPEN_NOT_AUTHORIZED")
@@ -385,8 +433,7 @@ class CoreSession:
                 versions=ComponentVersions(policy_version=self.config.config_version),
             )
 
-        content_hash = _snapshot_hash(case, 0, prefix_count)
-        if not reopen and self.last_input_hash == content_hash and self.last_result is not None:
+        if self.last_input_hash == content_hash and self.last_result is not None:
             return self.last_result.model_copy(update={"trace": tuple(self.trace)})
 
         if self.pending_question is not None:
@@ -407,13 +454,18 @@ class CoreSession:
         self.fact_version += 1
         self.assessment_counter += 1
         assessment_id = f"asm-{self.assessment_counter}"
-        snap_hash = _snapshot_hash(case, self.fact_version, prefix_count)
+        self.message_target_hints.clear()
+        self._questions.clear()
+        self._fusion.clear()
+        self.last_case_input = case
+        self.last_speaker_roles = speaker_roles
+        self.last_input_hash = content_hash
+        snap_hash = _digest(content_hash, self.fact_version)
 
         evaluation: CoreCaseEvaluation = evaluate_core_case(
             case,
             speaker_roles=speaker_roles,
             message_target_hints=self.message_target_hints,
-            prefix_count=prefix_count,
             out_of_scope=out_of_scope,
             extraction_error=extraction_error,
         )
@@ -466,18 +518,42 @@ class CoreSession:
             self.last_result = result
             return result
 
-        target_results: list[TargetResult] = []
+        return self._finish(evaluation, assessment_id, snap_hash)
+
+    def _finish(self, evaluation, assessment_id, snap_hash, *, answered=None, unchanged=False):
+        self._evaluation = evaluation
+        prior = {t.target_id: t for t in self.last_result.targets} if answered else {}
+        target_results = []
         for target in evaluation.targets:
-            tr = self._route_target(target, assessment_id=assessment_id, snap_hash=snap_hash)
-            tr = _render_explanation(tr, self.explanation_port)
+            old = prior.get(target.target_id)
+            if old and target.target_id != answered:
+                tr = old
+            elif unchanged and old and old.ml_status == "VALID":
+                tr = self._run_agent_and_finalize(
+                    target, assessment_id=assessment_id, snap_hash=snap_hash,
+                    m_gate=old.gates.M, p_gate=old.gates.P, l_gate=old.gates.L,
+                    ml_status=old.ml_status, ml_score=old.ml_score, fusion_output=self._fusion[target.target_id],
+                    active_actions=old.actions, all_removed=old.removed_actions, off_ml_medium=False,
+                )
+            elif unchanged and old and old.ml_status == "INVALID_INPUT":
+                tr = old.model_copy(update=dict(processing_status="INCONCLUSIVE", session_closed=True,
+                    processing_reason="MISSING_M_INPUT", pending_question_field=None,
+                    pending_question_prompt=None, pending_question_id=None))
+            else:
+                tr = self._route_target(target, assessment_id=assessment_id, snap_hash=snap_hash)
             target_results.append(tr)
+        self._display_next(target_results, assessment_id, snap_hash)
+        target_results = [
+            t if t is prior.get(t.target_id) else _render_explanation(t, self.explanation_port)
+            for t in target_results
+        ]
 
         case_status, case_reason, any_closed = _aggregate_case_status(target_results)
         if any_closed and all(t.processing_status in ("COMPLETED", "INCONCLUSIVE", "OUT_OF_SCOPE") for t in target_results):
             self.session_closed = True
 
         result = CaseRoutingResult(
-            case_id=case.case_id,
+            case_id=self.case_id,
             assessment_id=assessment_id,
             revision=self.revision,
             fact_version=self.fact_version,
@@ -492,9 +568,6 @@ class CoreSession:
             targets=tuple(target_results),
             trace=tuple(self.trace),
         )
-        self.last_input_hash = content_hash
-        self.last_case_input = case
-        self.last_speaker_roles = dict(speaker_roles) if speaker_roles else None
         self.last_result = result
         return result
 
@@ -783,6 +856,7 @@ class CoreSession:
                 actions=active_actions, removed_actions=all_removed,
             )
 
+        self._fusion[target.target_id] = fusion_out
         return self._run_agent_and_finalize(
             target, assessment_id=assessment_id, snap_hash=snap_hash,
             m_gate=m_gate, p_gate=p_gate, l_gate=l_gate,
@@ -1125,26 +1199,48 @@ class CoreSession:
                 missing_facts=(field_name,), gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
                 actions=active_actions, removed_actions=all_removed,
             )
-        self.turns_used += 1
-        self.asked_keys.add(key)
-        qid = f"q-{self.turns_used}-{field_name}"
-        self.pending_question = (target.target_id, field_name, qid)
-        self._append_trace(
-            assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
-            step_code=step_code, event_type="DISPLAY", reason=f"ASK:{field_name}",
-            versions=versions, question_id=qid,
-        )
+        self._questions[target.target_id] = (field_name, prompt, step_code)
         return TargetResult(
-            target_id=target.target_id, processing_status="NEEDS_INPUT", processing_reason=f"ASK:{field_name}",
+            target_id=target.target_id, processing_status="RUNNING", processing_reason="QUEUED",
             risk_level=target.rb_level, risk_maturity="PROVISIONAL",
             rb_score=target.score, rb_level=target.rb_level, ml_status=ml_status, ml_score=ml_score,
             fusion_proposed_level=fusion_proposed_level, disagreement=disagreement,
             matched_rules=target.matched_rules, matched_combinations=target.matched_combinations,
             missing_facts=(field_name,), gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
             actions=active_actions, removed_actions=all_removed,
-            pending_question_id=qid, pending_question_field=field_name, pending_question_prompt=prompt,
         )
 
+    def _display_next(self, results, assessment_id, snap_hash):
+        positions = {t.target_id: i for i, t in enumerate(results)}
+        for tid in list(self._questions):
+            field_name, prompt, step = self._questions.pop(tid)
+            idx = positions[tid]
+            if self.turns_used >= self.max_turns:
+                results[idx] = results[idx].model_copy(update=dict(
+                    processing_status="INCONCLUSIVE", processing_reason="BUDGET_EXHAUSTED", session_closed=True,
+                ))
+                self._append_trace(
+                    assessment_id=assessment_id, target_id=tid, snapshot_hash=snap_hash,
+                    step_code="07c", event_type="STOP_NO_TURNS", reason="BUDGET_EXHAUSTED",
+                    versions=ComponentVersions(policy_version=self.config.config_version),
+                )
+                continue
+            self.turns_used += 1
+            self.asked_keys.add((tid, field_name))
+            qid = f"q-{self.turns_used}-{field_name}"
+            self.pending_question = (tid, field_name, qid)
+            self._append_trace(
+                assessment_id=assessment_id, target_id=tid, snapshot_hash=snap_hash,
+                step_code=step, event_type="DISPLAY", reason=f"ASK:{field_name}",
+                versions=ComponentVersions(policy_version=self.config.config_version), question_id=qid,
+            )
+            results[idx] = results[idx].model_copy(update=dict(
+                processing_status="NEEDS_INPUT", processing_reason=f"ASK:{field_name}",
+                pending_question_id=qid, pending_question_field=field_name, pending_question_prompt=prompt,
+            ))
+            break
+
+    @_serialized
     def confirm_display_retry(self, *, owner_id: str, question_id: str) -> CaseRoutingResult:
         if owner_id != self.owner_id:
             return self._record_rejection(owner_id=owner_id, step_code="ACCESS_DENIED", event_type="ACCESS_DENIED", reason="OWNER_MISMATCH")
@@ -1160,6 +1256,7 @@ class CoreSession:
         assert self.last_result is not None
         return self.last_result.model_copy(update={"trace": tuple(self.trace)})
 
+    @_serialized
     def submit_answer(
         self,
         *,
@@ -1171,7 +1268,10 @@ class CoreSession:
     ) -> CaseRoutingResult:
         if owner_id != self.owner_id:
             return self._record_rejection(owner_id=owner_id, step_code="ACCESS_DENIED", event_type="ACCESS_DENIED", reason="OWNER_MISMATCH")
-        payload_hash = sha256(f"{question_id}:{answer_value}".encode("utf-8")).hexdigest()[:16]
+        if not all(map(_text, (question_id, answer_value, submission_id))):
+            return self._record_rejection(owner_id=owner_id, step_code="INVALID_ANSWER",
+                                          event_type="INVALID_ANSWER", reason="EMPTY_ANSWER_OR_KEY")
+        payload_hash = _digest(question_id, answer_value)
         idem_key = (self.case_id, submission_id)
         if idem_key in self.idempotency_store:
             prev_hash, prev_receipt = self.idempotency_store[idem_key]
@@ -1193,69 +1293,43 @@ class CoreSession:
             return self._record_rejection(owner_id=owner_id, step_code="QUESTION_MISMATCH", event_type="QUESTION_MISMATCH", reason="WRONG_OR_STALE_QUESTION_ID")
 
         pq_target, pq_field, _ = self.pending_question
+        assert self.last_result and self.last_case_input and self._evaluation
+        evaluation = self._evaluation
+        snap_hash = self.last_result.snapshot_hash
+        unchanged = answer_value.strip().casefold() in {"unknown", "skip", "không biết", "bỏ qua"}
+        if not unchanged:
+            try:
+                updated, mid = _with_answer(self.last_case_input, answer_value, self.fact_version + 1)
+            except ValueError:
+                return self._record_rejection(owner_id=owner_id, step_code="INVALID_ANSWER",
+                                              event_type="INVALID_ANSWER", reason="ANSWER_OUTSIDE_CONTRACT")
+            hints = {**self.message_target_hints, mid: pq_target}
+            evaluation = evaluate_core_case(updated, speaker_roles=self.last_speaker_roles,
+                                            message_target_hints=hints)
+            other = lambda result: tuple(t for t in result.targets if t.target_id != pq_target)
+            if other(evaluation) != other(self._evaluation):
+                return self._record_rejection(owner_id=owner_id, step_code="INVALID_ANSWER",
+                                              event_type="INVALID_ANSWER", reason="ANSWER_TARGET_MISMATCH")
+            self.message_target_hints = hints
+            self.last_case_input = updated
+            self.fact_version += 1
+            self.last_input_hash = self._input_digest(updated, self.last_speaker_roles, hints)
+            snap_hash = _digest(self.last_input_hash, self.fact_version)
         self.revision += 1
-        self.fact_version += 1
         self.pending_question = None
         self._append_trace(
-            assessment_id=self.last_result.assessment_id if self.last_result else "asm-0",
-            target_id=pq_target,
-            snapshot_hash=self.last_result.snapshot_hash if self.last_result else "none",
-            step_code="06", event_type="ANSWER", reason=f"ANSWER_RECORDED:{pq_field}",
-            versions=ComponentVersions(policy_version=self.config.config_version),
-            question_id=question_id,
+            assessment_id=self.last_result.assessment_id, target_id=pq_target,
+            snapshot_hash=snap_hash, step_code="06", event_type="ANSWER",
+            reason=f"NO_NEW_FACT:{pq_field}" if unchanged else f"ANSWER_RECORDED:{pq_field}",
+            versions=ComponentVersions(policy_version=self.config.config_version), question_id=question_id,
         )
-        assert self.last_result is not None
-        if self.last_case_input is not None:
-            ans_src_id = f"ans_{self.fact_version}"
-            ans_msg_id = f"m_ans_{self.fact_version}"
-            updated_sources = self.last_case_input.sources + (
-                CaseSource(source=Source(source_id=ans_src_id, kind="TEXT", content=answer_value), provenance="USER_REPORTED"),
-            )
-            updated_messages = self.last_case_input.messages + (
-                CaseMessage(message_id=ans_msg_id, source_id=ans_src_id, speaker="Khách hàng"),
-            )
-            updated_case = self.last_case_input.model_copy(update={"sources": updated_sources, "messages": updated_messages})
-            self.message_target_hints[ans_msg_id] = pq_target
-            self.last_case_input = updated_case
-            self.last_input_hash = _snapshot_hash(updated_case, 0, None)
-            snap_hash = _snapshot_hash(updated_case, self.fact_version, None)
-            evaluation = evaluate_core_case(
-                updated_case,
-                speaker_roles=self.last_speaker_roles,
-                message_target_hints=self.message_target_hints,
-            )
-            target_results: list[TargetResult] = []
-            for target in evaluation.targets:
-                tr = self._route_target(target, assessment_id=self.last_result.assessment_id, snap_hash=snap_hash)
-                tr = _render_explanation(tr, self.explanation_port)
-                target_results.append(tr)
-            case_status, case_reason, any_closed = _aggregate_case_status(target_results)
-            if any_closed and all(t.processing_status in ("COMPLETED", "INCONCLUSIVE", "OUT_OF_SCOPE") for t in target_results):
-                self.session_closed = True
-            receipt = CaseRoutingResult(
-                case_id=self.case_id,
-                assessment_id=self.last_result.assessment_id,
-                revision=self.revision,
-                fact_version=self.fact_version,
-                snapshot_hash=snap_hash,
-                config_version=self.config.config_version,
-                processing_status=case_status,
-                processing_reason=case_reason,
-                session_closed=self.session_closed,
-                case_score=evaluation.case_score,
-                case_level=evaluation.case_level,
-                turns_used=self.turns_used,
-                targets=tuple(target_results),
-                trace=tuple(self.trace),
-            )
-        else:
-            receipt = self.last_result.model_copy(
-                update={"revision": self.revision, "fact_version": self.fact_version, "trace": tuple(self.trace)}
-            )
+        receipt = self._finish(evaluation, self.last_result.assessment_id, snap_hash,
+                               answered=pq_target, unchanged=unchanged)
         self.idempotency_store[idem_key] = (payload_hash, receipt)
         self.last_result = receipt
         return receipt
 
+    @_serialized
     def reject_stale_async_result(
         self,
         *,

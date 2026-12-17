@@ -134,7 +134,7 @@ def test_b4_g15_g16_g17_g21_budget_idempotency_concurrency_and_access():
 
     # Submit answer 1 -> re-evaluates and asks Question 2 (time), turns_used=2
     a1 = session.submit_answer(owner_id="owner-1", submission_id="sub-1", expected_revision=r1.revision, question_id=q1, answer_value="UNKNOWN")
-    assert a1.turns_used == 2 and a1.fact_version == r1.fact_version + 1
+    assert a1.turns_used == 2 and a1.fact_version == r1.fact_version and a1.revision == r1.revision + 1
     assert "SECRET_TOKEN_X" not in a1.model_dump_json()
 
     a1_replay = session.submit_answer(owner_id="owner-1", submission_id="sub-1", expected_revision=r1.revision, question_id=q1, answer_value="UNKNOWN")
