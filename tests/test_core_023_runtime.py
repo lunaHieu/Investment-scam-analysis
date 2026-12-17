@@ -110,3 +110,32 @@ def test_append_preserves_answer_target_binding_only_with_unchanged_interpretati
         assert s.message_target_hints==hints
         assert s._evaluation==before
         assert {t.target_id for t in s._evaluation.targets}=={t.target_id for t in before.targets}
+
+def test_largest_message_count_and_long_source_ids_fit_checkpoint_and_trace_limits():
+    from eng01.contracts import CaseInput,CaseSource,Source,CaseMessage
+    from tests.test_core_023_context import POS
+    c=_c01_case()
+    added=tuple(CaseSource(source=Source(source_id=f"claim-{i}-"+"x"*145,kind="TEXT",content=POS),provenance="USER_REPORTED") for i in range(48))
+    messages=tuple(CaseMessage(message_id=f"extra-{i}",source_id=cs.source.source_id,speaker="Khách hàng") for i,cs in enumerate(added))
+    c=CaseInput(case_id=c.case_id,sources=c.sources+added,messages=c.messages+messages)
+    s=context_session(c.case_id,"owner");result=s.evaluate_case(c,owner_id="owner")
+    assert result.processing_status!="UNAVAILABLE"
+    assert len(c.messages)==50 and sum(e.event_type=="CONTEXT_REVIEW" for e in result.trace)>=48
+    restored=restore_session(freeze_session(s),context_session,c.case_id,"owner")
+    assert restored.last_result==result
+
+def test_four_target_questions_share_global_budget_across_restart():
+    from eng01.contracts import CaseInput,CaseSource,Source,CaseMessage
+    sources=tuple(CaseSource(source=Source(source_id=f"s{i}",kind="TEXT",
+        content=f"Lệnh rút vốn gói Target-{i} bị giữ. Phải nộp thêm phí mở khóa từ ngoài số dư mới được rút."),
+        provenance="USER_REPORTED") for i in range(4))
+    c=CaseInput(case_id="many",sources=sources,messages=tuple(CaseMessage(message_id=f"m{i}",source_id=cs.source.source_id,speaker="Chuyên viên tư vấn A") for i,cs in enumerate(sources)))
+    s=context_session(c.case_id,"owner");r=s.evaluate_case(c,owner_id="owner")
+    asked=[]
+    while s.pending_question:
+        target,field,qid=s.pending_question;asked.append((target,field))
+        s=restore_session(freeze_session(s),context_session,c.case_id,"owner")
+        r=s.submit_answer(owner_id="owner",submission_id=str(len(asked)),expected_revision=s.revision,question_id=qid,answer_value="UNKNOWN")
+    assert len(asked)==len(set(asked))==r.turns_used==3
+    assert all(t.processing_status=="INCONCLUSIVE" for t in r.targets)
+    assert any(t.processing_reason=="BUDGET_EXHAUSTED" for t in r.targets)
