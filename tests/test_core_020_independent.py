@@ -110,6 +110,62 @@ def test_source_reuse_does_not_authenticate_two_different_speakers():
     c = c.model_copy(update={"messages": (m1, m2.model_copy(update={"speaker": "Đại diện Nga"}))})
     assert evaluate_core_case(c).case_score == 60
 
+
+@pytest.mark.parametrize("operation", ["answer", "retry", "late"])
+def test_no_active_assessment(operation):
+    s = CoreSession("fresh", "owner")
+    try:
+        if operation == "answer":
+            r = s.submit_answer(owner_id="owner", submission_id="empty", expected_revision=0,
+                                question_id="stale", answer_value="SKIP")
+        elif operation == "late":
+            r = s.reject_stale_async_result(owner_id="owner", kind="Q", result_fact_version=9)
+        else:
+            r = s.confirm_display_retry(owner_id="owner", question_id="stale")
+    except ValueError:
+        pass
+    else:
+        assert r.processing_status == "UNAVAILABLE" and not r.targets
+    assert s.revision == s.turns_used == 0 and s.last_result is None
+
+
+@pytest.mark.parametrize("setting", [dict(ml_enabled="false"), dict(kn_required=None),
+                                     dict(medium_off_ml_finalize_authorized="false")])
+def test_invalid_flags(setting):
+    with pytest.raises((ValueError, TypeError)):
+        start(PAY, config=RoutingConfig(**setting))
+
+
+@pytest.mark.parametrize("budget", [4, -1, True])
+def test_budget_bounds(budget):
+    with pytest.raises((ValueError, TypeError)):
+        start(PAY, max_turns=budget)
+
+
+def test_undelivered_question_cannot_be_answered():
+    s = CoreSession("fresh", "owner", agent_port=SpyAgentPort(AgentOutput("NEEDS_INPUT", "fee")))
+    r = s.evaluate_case(case(FREE, PAY), owner_id="owner", defer_display=True)
+    rejected = s.submit_answer(owner_id="owner", expected_revision=r.revision, submission_id="b",
+                               question_id="unseen", answer_value="SKIP")
+    assert rejected.trace[-1].event_type == "QUESTION_MISMATCH" and not s.turns_used
+
+
+def test_invalid_feature_profile_never_prompts():
+    s = CoreSession("fresh", "owner", ml_port=SpyMlPort(check=MlInputCheck(False, "UNSUPPORTED_PROFILE", "fee")))
+    r = s.evaluate_case(case(PAY), owner_id="owner")
+    assert r.processing_status == "UNAVAILABLE" and r.turns_used == 0
+
+
+def test_stale_revision_for_question_without_fact_change():
+    s = CoreSession("fresh", "owner", agent_port=SpyAgentPort(AgentOutput("NEEDS_INPUT", "fee")))
+    r = s.evaluate_case(case(FREE, PAY), owner_id="owner")
+    s.agent_port.output = AgentOutput("NEEDS_INPUT", "source")
+    s.submit_answer(owner_id="owner", expected_revision=r.revision, submission_id="one",
+                    question_id=s.pending_question[2], answer_value="UNKNOWN")
+    result = s.reject_stale_async_result(owner_id="owner", kind="Q", result_fact_version=r.fact_version,
+                                         result_revision=r.revision)
+    assert result.trace[-1].step_code == "STALE_RESULT" and s.turns_used == 2
+
 def test_explicit_no_extra_payment():
     _, r = start("Gói Sen rút tiền không cần nộp thêm.", PAY)
     assert r.case_score == 85

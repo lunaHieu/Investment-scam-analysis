@@ -1,6 +1,6 @@
 """Offline v0.3 CORE routing orchestrator (B2-B5) with trace, gates, budget, and replay."""
 from collections.abc import Mapping
-from dataclasses import asdict, dataclass, field, replace
+from dataclasses import asdict, dataclass, field, fields, replace
 from functools import wraps
 from threading import RLock
 from uuid import uuid4
@@ -32,6 +32,17 @@ class RoutingConfig:
     agent_version: str = "agent-stub-1"
     kn_version: str = "v1"
     user_fields: tuple[str, ...] = ("actor", "time", "source", "recipient", "fee", "target", "obligation")
+
+
+    def __post_init__(self):
+        for spec in fields(self):
+            value = getattr(self, spec.name)
+            if spec.type is bool and type(value) is not bool:
+                raise TypeError(f"{spec.name} requires an explicit boolean")
+            if spec.type is str and not _text(value):
+                raise ValueError(f"Missing version: {spec.name}")
+        if not isinstance(self.user_fields, tuple) or not all(map(_text, self.user_fields)):
+            raise ValueError("Invalid user field registry")
 
 
 @dataclass(frozen=True)
@@ -96,7 +107,9 @@ def _validate_port(value, expected_type, config: RoutingConfig) -> None:
         if (type(value.input_valid) is not bool or type(value.internal_error) is not bool
                 or not _text(value.reason)
                 or (value.missing_user_field is not None
-                    and (value.input_valid or value.missing_user_field not in config.user_fields))):
+                    and (value.input_valid or value.missing_user_field not in config.user_fields
+                         or value.reason not in ("MISSING", "MISSING_USER_FIELD",
+                                                 f"MISSING_{str(value.missing_user_field).upper()}")))):
             raise ValueError("Invalid input check")
         return
 
@@ -314,6 +327,16 @@ class CoreSession:
     _fusion: dict[str, FusionOutput] = field(default_factory=dict, init=False)
     _answers: dict[str, list[tuple[str, str]]] = field(default_factory=dict, init=False, repr=False)
     _questions: dict[str, tuple[str, str, str]] = field(default_factory=dict, init=False)
+
+    def __post_init__(self):
+        if type(self.max_turns) is not int or not 0 <= self.max_turns <= 3:
+            raise ValueError("Session budget must be between zero and three")
+        if type(self.turns_used) is not int or not 0 <= self.turns_used <= self.max_turns:
+            raise ValueError("Invalid initial turn count")
+
+    def _require_assessment(self):
+        if self.last_result is None:
+            raise ValueError("NO_ACTIVE_ASSESSMENT")
 
     def _input_digest(self, case, roles, hints, out_of_scope=False, extraction_error=False):
         return _digest(case.model_dump(mode="json"), roles, hints, asdict(self.config),
@@ -1292,6 +1315,7 @@ class CoreSession:
     def confirm_display_retry(self, *, owner_id: str, question_id: str) -> CaseRoutingResult:
         if owner_id != self.owner_id:
             return self._record_rejection(owner_id=owner_id, step_code="ACCESS_DENIED", event_type="ACCESS_DENIED", reason="OWNER_MISMATCH")
+        self._require_assessment()
         if self.pending_question and self.pending_question[2] == question_id:
             self._append_trace(
                 assessment_id=self.last_result.assessment_id if self.last_result else "asm-0",
@@ -1316,6 +1340,7 @@ class CoreSession:
     ) -> CaseRoutingResult:
         if owner_id != self.owner_id:
             return self._record_rejection(owner_id=owner_id, step_code="ACCESS_DENIED", event_type="ACCESS_DENIED", reason="OWNER_MISMATCH")
+        self._require_assessment()
         if not all(map(_text, (question_id, answer_value, submission_id))):
             return self._record_rejection(owner_id=owner_id, step_code="INVALID_ANSWER",
                                           event_type="INVALID_ANSWER", reason="EMPTY_ANSWER_OR_KEY")
@@ -1335,7 +1360,7 @@ class CoreSession:
             return prev_receipt.model_copy(update={"trace": tuple(self.trace)})
         if self.session_closed:
             return self._record_rejection(owner_id=owner_id, step_code="CLOSED", event_type="CLOSED", reason="SESSION_CLOSED")
-        if expected_revision != self.revision:
+        if type(expected_revision) is not int or expected_revision != self.revision:
             return self._record_rejection(owner_id=owner_id, step_code="REVISION_CONFLICT", event_type="REVISION_CONFLICT", reason=f"EXPECTED_{expected_revision}_GOT_{self.revision}")
         if self.pending_question is None or question_id != self.pending_question[2]:
             return self._record_rejection(owner_id=owner_id, step_code="QUESTION_MISMATCH", event_type="QUESTION_MISMATCH", reason="WRONG_OR_STALE_QUESTION_ID")
@@ -1390,10 +1415,18 @@ class CoreSession:
         owner_id: str,
         kind: Literal["ML", "KN", "Q"],
         result_fact_version: int,
+        result_revision: int | None = None,
     ) -> CaseRoutingResult:
         if owner_id != self.owner_id:
             return self._record_rejection(owner_id=owner_id, step_code="ACCESS_DENIED", event_type="ACCESS_DENIED", reason="OWNER_MISMATCH")
-        if result_fact_version != self.fact_version:
+        self._require_assessment()
+        # An UNKNOWN answer consumes a question but leaves fact_version unchanged.
+        if kind == "Q" and (type(result_revision) is not int or result_revision != self.revision):
+            return self._record_rejection(
+                owner_id=owner_id, step_code="STALE_RESULT", event_type="STALE_Q",
+                reason="MISSING_OR_STALE_QUESTION_REVISION",
+            )
+        if type(result_fact_version) is not int or result_fact_version != self.fact_version:
             return self._record_rejection(
                 owner_id=owner_id, step_code="STALE_RESULT",
                 event_type=f"STALE_{kind}", reason=f"STALE_FACT_VERSION_{result_fact_version}_CURRENT_{self.fact_version}",
