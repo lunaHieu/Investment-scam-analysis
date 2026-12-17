@@ -2,7 +2,7 @@
 
 Đã hoàn tất block được duyệt trong phạm vi thử nghiệm nội bộ. Mã nguồn và kiểm thử được xác minh từ bản xuất Git của commit **bfc7b5b** trên nhánh **core-021-session**, gốc **40dc054**. Các commit tài liệu sau đó không thay mã được kiểm. [Kết quả máy đọc](CORE_021_RESULTS.json).
 
-Source và tài liệu nằm trong checkout CORE riêng trên ổ E, tên thư mục Investment-scam-analysis-core021. Checkout Investment-scam-analysis của Anti giữ nguyên HEAD 40dc054 ở lần kiểm cuối, không chuyển nhánh hoặc ghi đè file. Không merge/push, không chạy migration trên database hiện có.
+Source và tài liệu nằm trong checkout CORE riêng trên ổ E, tên thư mục Investment-scam-analysis-core021. Checkout Investment-scam-analysis của Anti không bị chuyển nhánh hoặc ghi đè file. Anti có thể tiếp tục tạo commit riêng; nhánh CORE xuất phát từ 40dc054, chưa hợp nhất các commit Anti phát sinh sau mốc đó. Không merge/push, không chạy migration trên database hiện có.
 
 ## Đầu ra đã có
 
