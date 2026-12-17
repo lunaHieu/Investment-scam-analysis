@@ -1,0 +1,49 @@
+"""Opt-in integration through the actual CORE gates with zero inference."""
+import json
+
+import pytest
+from eng01.application.core_scenario_session import ScenarioSession
+from eng01.application.core_routing import RoutingConfig,AgentOutput
+from tests.test_core_020_b2_b3 import SpyAgentPort,SpyMlPort,SpyFusionPort,SpyKnPort
+from tests.test_core_020_extensions import make,PROFILES,transaction,reference
+from eng01.domain.core_extensions import ExtensionConfig
+
+
+@pytest.mark.parametrize("code",list(PROFILES))
+def test_full_core_route(code):
+    c=make(PROFILES[code])
+    kw={}
+    if code in ("C06","C09"):kw.update(transaction_json=json.dumps(transaction()),transaction_links=(("m0","Q"),))
+    if code=="C10":kw["extension_config"]=ExtensionConfig(references=(reference(),))
+    ml,fusion,agent=SpyMlPort(),SpyFusionPort(),SpyAgentPort()
+    s=ScenarioSession(c.case_id,"owner",config=RoutingConfig(ml_enabled=False),
+        ml_port=ml,fusion_port=fusion,agent_port=agent,kn_port=SpyKnPort(),**kw)
+    r=s.evaluate_case(c,owner_id="owner")
+    assert code in {x for t in r.targets for x in t.matched_combinations}
+    assert not ml.calls and not fusion.calls and agent.calls
+    assert all(t.risk_maturity!="FINAL" for t in r.targets if t.risk_level=="MEDIUM")
+    assert any(e.step_code=="05" for e in r.trace)
+    assert r.case_score>0
+
+
+def test_question_still_runs_with_new_context_and_idempotent_answer():
+    c=make(PROFILES["C07"])
+    agent=SpyAgentPort(AgentOutput("NEEDS_INPUT",proposed_question_field="source"))
+    s=ScenarioSession(c.case_id,"owner",config=RoutingConfig(ml_enabled=False),agent_port=agent)
+    first=s.evaluate_case(c,owner_id="owner")
+    q=s.pending_question[2]
+    receipt=s.submit_answer(owner_id="owner",submission_id="one",expected_revision=first.revision,
+                           question_id=q,answer_value="UNKNOWN")
+    replay=s.submit_answer(owner_id="owner",submission_id="one",expected_revision=first.revision,
+                           question_id=q,answer_value="UNKNOWN")
+    assert receipt.fact_version==first.fact_version and s.turns_used==1
+    assert replay.trace[-1].event_type=="REPLAY"
+
+
+@pytest.mark.parametrize("mode",["rank","max","sum_capped"])
+def test_experimental_scores_do_not_grant_finalization(mode):
+    c=make(PROFILES["C04"])
+    s=ScenarioSession(c.case_id,"owner",score_mode=mode,
+        config=RoutingConfig(ml_enabled=False),agent_port=SpyAgentPort())
+    result=s.evaluate_case(c,owner_id="owner")
+    assert all(t.risk_maturity!="FINAL" for t in result.targets)

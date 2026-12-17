@@ -338,6 +338,9 @@ class CoreSession:
         if self.last_result is None:
             raise ValueError("NO_ACTIVE_ASSESSMENT")
 
+    def _evaluate_domain(self, case, **kwargs):
+        return evaluate_core_case(case, **kwargs)
+
     def _input_digest(self, case, roles, hints, out_of_scope=False, extraction_error=False):
         return _digest(case.model_dump(mode="json"), roles, hints, asdict(self.config),
                        out_of_scope, extraction_error)
@@ -516,7 +519,7 @@ class CoreSession:
         self.last_input_hash = content_hash
         snap_hash = _digest(content_hash, self.fact_version)
 
-        evaluation: CoreCaseEvaluation = evaluate_core_case(
+        evaluation: CoreCaseEvaluation = self._evaluate_domain(
             case,
             speaker_roles=speaker_roles,
             message_target_hints=self.message_target_hints,
@@ -1378,7 +1381,7 @@ class CoreSession:
                 return self._record_rejection(owner_id=owner_id, step_code="INVALID_ANSWER",
                                               event_type="INVALID_ANSWER", reason="ANSWER_OUTSIDE_CONTRACT")
             hints = {**self.message_target_hints, mid: pq_target}
-            evaluation = evaluate_core_case(updated, speaker_roles=self.last_speaker_roles,
+            evaluation = self._evaluate_domain(updated, speaker_roles=self.last_speaker_roles,
                                             message_target_hints=hints)
             def other(result):
                 return tuple(t for t in result.targets if t.target_id != pq_target)
