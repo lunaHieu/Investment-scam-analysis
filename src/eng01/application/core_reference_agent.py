@@ -1,5 +1,6 @@
 """Optional legal reference enrichment; deliberately NOT KnPort.verify."""
 from dataclasses import replace
+from datetime import datetime,timedelta,timezone
 from eng01.contracts import CoreReferenceContext,KnowledgeQuestion
 from .core_context_agent import ContextAgent,context_session
 from .core_routing import CoreSession,RoutingConfig
@@ -13,6 +14,7 @@ class ReferenceContextAgent(ContextAgent):
     def __init__(self,session,knowledge):
         super().__init__(lambda:session.last_case_input)
         self.session,self.knowledge=session,knowledge
+        self.lookup_cache=None
 
     def review(self,target,**kwargs):
         result=super().review(target,**kwargs)
@@ -28,19 +30,25 @@ class ReferenceContextAgent(ContextAgent):
         else:
             old=next((t.reference_context for t in self.session.last_result.targets
                 if t.target_id==target.target_id),None) if self.session.last_result else None
-            if (old and old.snapshot_hash==snapshot and old.question==REFERENCE_QUERY
+            if self.lookup_cache and self.lookup_cache.snapshot_hash==snapshot:
+                ref=self.lookup_cache.model_copy(update={"target_id":target.target_id})
+            elif (old and old.snapshot_hash==snapshot and old.question==REFERENCE_QUERY
                     and old.status in ("FOUND","PARTIAL","EMPTY") and old.release==REFERENCE_RELEASE):
                 ref=old
             else:
                 calls=1
                 try:
-                    answer=self.knowledge.execute(KnowledgeQuestion(question=REFERENCE_QUERY))
-                    if answer.release!=REFERENCE_RELEASE:raise ValueError("Reference release mismatch")
+                    as_of=datetime.now(timezone(timedelta(hours=7))).date()
+                    answer=self.knowledge.execute(KnowledgeQuestion(question=REFERENCE_QUERY,as_of=as_of))
+                    if answer.release!=REFERENCE_RELEASE or answer.as_of!=as_of:
+                        raise ValueError("Reference release/date mismatch")
                     status={"EVIDENCE_FOUND":"FOUND","PARTIAL_EVIDENCE":"PARTIAL","NO_EVIDENCE":"EMPTY"}[answer.status]
                     ref=CoreReferenceContext(status=status,as_of=answer.as_of,release=answer.release,
                         citations=answer.citations,clauses=answer.clauses,**base)
                 except Exception:
                     ref=CoreReferenceContext(status="UNAVAILABLE",**base)
+        if ref.status in ("FOUND","PARTIAL","EMPTY","UNAVAILABLE"):
+            self.lookup_cache=ref
         return replace(result,agent_version=REFERENCE_VERSION,reference_context=ref,reference_calls=calls)
 
 def reference_factory(knowledge):

@@ -55,10 +55,17 @@ try{
  assert.equal(actual.case_input.messages.length,first.case_input.messages.length+1)
  assert(actual.receipt.result.turns_used<=3)
  if(process.env.ENG01_E2E_CONTEXT==='true'){
-  assert(actual.receipt.result.trace.some(e=>e.event_type==='CONTEXT_REVIEW'&&e.component_versions.agent_version==='core-context-1'))
+  assert(actual.receipt.result.trace.some(e=>e.event_type==='CONTEXT_REVIEW'&&e.component_versions.agent_version===(process.env.ENG01_E2E_REFERENCE==='true'?'core-context-kn-1':'core-context-1')))
   assert(actual.receipt.result.targets.every(t=>t.risk_maturity!=='FINAL'))
  }
  assert.equal(await js("document.querySelectorAll('.core-target').length"),actual.receipt.result.targets.length)
+ if(process.env.ENG01_E2E_REFERENCE==='true'){
+  assert(actual.receipt.result.targets.some(t=>t.reference_context?.status==='FOUND'))
+  assert(await js("document.querySelector('.core-reference')?.innerText.includes('Không phải bằng chứng xác minh vụ việc')"))
+  assert(await js("document.querySelectorAll('.core-reference a').length>0"))
+  assert.equal(await js("document.querySelectorAll('.core-evidence a').length"),0)
+  assert.equal(actual.receipt.result.trace.filter(e=>e.event_type==='REFERENCE_LOOKUP').reduce((n,e)=>n+e.kn_calls,0),1)
+ }
  const quote=actual.targets.flatMap(t=>t.evidence).find(e=>e.availability==='AVAILABLE')
  if(quote)assert(await js(`document.querySelector('[data-testid=core-timeline]').innerText.includes(${JSON.stringify(quote.matched_text)})`))
  await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true})

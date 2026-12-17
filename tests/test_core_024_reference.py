@@ -89,3 +89,37 @@ def test_reference_found_does_not_resolve_customer_conflict():
     t=first.result.targets[0]
     assert t.conflicts and t.reference_context.status=="FOUND"
     assert t.pending_question_field=="fee" and t.risk_maturity=="PROVISIONAL"
+
+def test_previous_context_checkpoint_keeps_pinned_agent_and_does_not_retrieve():
+    from eng01.application import runtime_core_service
+    store=Store()
+    old=runtime_core_service(store).execute("EVALUATE","req","token","s",CoreEvaluate(expected_version=0,case_input=reported()))
+    r=Retriever()
+    assert reference_service(store,AgentKnowledgeService(r)).execute("READ","req","token")==old
+    assert reference_service(store,AgentKnowledgeService(r)).timeline("req","token").receipt==old
+    assert old.result.targets[0].reference_context is None and r.calls==[]
+
+@pytest.mark.parametrize("kind",["found","error"])
+def test_shared_general_query_is_executed_once_for_multiple_targets(kind):
+    from eng01.contracts import CaseInput,CaseSource,Source,CaseMessage
+    c=reported()
+    sources=tuple(CaseSource(source=Source(source_id=f"s{i}",kind="TEXT",content=c.sources[0].source.content.replace("Alpha-01",f"Item-{i}")),provenance="USER_REPORTED") for i in range(4))
+    c=CaseInput(case_id=c.case_id,sources=sources,messages=tuple(CaseMessage(message_id=f"m{i}",source_id=s.source.source_id,speaker="Chuyên viên tư vấn A") for i,s in enumerate(sources)))
+    r=Retriever(kind);result=reference_service(Store(),AgentKnowledgeService(r)).execute("EVALUATE","req","token","s",CoreEvaluate(expected_version=0,case_input=c))
+    assert len(r.calls)==1
+    assert all(t.reference_context.target_id==t.target_id for t in result.result.targets)
+    assert len({t.reference_context.target_id for t in result.result.targets})==4
+
+def test_general_kn_cannot_replace_required_independent_kn_port():
+    from dataclasses import replace
+    from eng01.domain import evaluate_core_case
+    from eng01.application.core_reference_agent import reference_factory
+    r=Retriever();session=reference_factory(AgentKnowledgeService(r))("c-c01","owner")
+    base=evaluate_core_case(_c01_case())
+    target=replace(base.targets[0],matched_combinations=("C09",))
+    session._evaluate_domain=lambda *a,**kw:replace(base,targets=(target,))
+    result=session.evaluate_case(_c01_case(),owner_id="owner")
+    assert result.targets[0].processing_status=="UNAVAILABLE"
+    assert result.targets[0].processing_reason=="KN_ERROR"
+    assert result.targets[0].reference_context is None
+    assert r.calls==[] and session.kn_port is None

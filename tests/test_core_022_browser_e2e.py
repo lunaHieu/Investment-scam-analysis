@@ -34,7 +34,7 @@ def free_port():
         return sock.getsockname()[1]
 
 
-@pytest.mark.parametrize("provider",["scripted","context"])
+@pytest.mark.parametrize("provider",["scripted","context","reference"])
 def test_browser_through_real_api_and_postgres(db,provider):
     admin,runtime=db
     root=Path(__file__).resolve().parents[1]
@@ -53,6 +53,11 @@ def test_browser_through_real_api_and_postgres(db,provider):
     if provider=="context":
         from eng01.application import context_session
         session=context_session
+    if provider=="reference":
+        from eng01.application.core_reference_agent import reference_factory
+        from eng01.application import AgentKnowledgeService
+        from tests.test_core_024_postgres import retriever
+        session=reference_factory(AgentKnowledgeService(retriever(runtime)))
     store=PilotVerificationStore(lambda:runtime)
     settings=Settings(_env_file=None)
     extractor=make_rule_extractor()
@@ -86,7 +91,7 @@ def test_browser_through_real_api_and_postgres(db,provider):
         env.update(ENG01_API_TARGET=f"http://127.0.0.1:{api_port}",
                    ENG01_VITE_CACHE=str(output/"vite-cache"),
                    ENG01_WORKBENCH_URL=f"http://127.0.0.1:{vite_port}",
-                   ENG01_BROWSER_ARTIFACTS=str(output),ENG01_E2E_TOKEN=credential,ENG01_E2E_REQUEST=request_id,ENG01_E2E_CONTEXT=str(provider=="context").lower())
+                   ENG01_BROWSER_ARTIFACTS=str(output),ENG01_E2E_TOKEN=credential,ENG01_E2E_REQUEST=request_id,ENG01_E2E_CONTEXT=str(provider in ("context","reference")).lower(),ENG01_E2E_REFERENCE=str(provider=="reference").lower())
         with (output/"vite.txt").open("w",encoding="utf8") as log:
             process=subprocess.Popen([node,str(vite),"--host","127.0.0.1","--port",str(vite_port),"--strictPort","--configLoader","native"],
                 cwd=root/"frontend",env=env,stdout=log,stderr=subprocess.STDOUT,creationflags=subprocess.CREATE_NO_WINDOW if os.name=="nt" else 0)
@@ -105,8 +110,8 @@ def test_browser_through_real_api_and_postgres(db,provider):
             assert c.execute(text("SELECT count(*) FROM core_commands WHERE request_id=:r"),{"r":request_id}).scalar_one()==3
             snapshot=c.execute(text("SELECT snapshot FROM core_sessions WHERE request_id=:r"),{"r":request_id}).scalar_one()
             assert snapshot["context"]["config"]["ml_enabled"] is False
-            if provider=="context":
-                assert snapshot["context"]["config"]["agent_version"]=="core-context-1"
+            if provider in ("context","reference"):
+                assert snapshot["context"]["config"]["agent_version"]==("core-context-kn-1" if provider=="reference" else "core-context-1")
                 assert any(e["event_type"]=="CONTEXT_REVIEW" for e in snapshot["state"]["trace"])
             assert snapshot["state"]["turns_used"]<=3
     finally:
