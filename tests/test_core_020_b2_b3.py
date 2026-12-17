@@ -245,8 +245,8 @@ def test_g10_g11_g18_g22_guards_on_agent_and_kn():
     assert r10.targets[0].risk_level == "HIGH"
     assert r10.targets[0].risk_maturity == "PROVISIONAL"
 
-    # G11: Demo-only KN source
-    s11 = CoreSession("c-g11", "u1", kn_port=SpyKnPort(output=KnOutput(status="DEMO_ONLY")), agent_port=SpyAgentPort())
+    # G11: Demo-only KN source when KN verification is required
+    s11 = CoreSession("c-g11", "u1", config=RoutingConfig(kn_required=True), kn_port=SpyKnPort(output=KnOutput(status="DEMO_ONLY")), agent_port=SpyAgentPort())
     r11 = s11.evaluate_case(_c01_case(), owner_id="u1")
     assert r11.processing_status == "INCONCLUSIVE"
     assert r11.targets[0].processing_reason == "DEMO_SOURCE_ONLY"
@@ -263,3 +263,58 @@ def test_g10_g11_g18_g22_guards_on_agent_and_kn():
     r22 = s22.evaluate_case(_c01_case(), owner_id="u1")
     assert r22.processing_status == "UNAVAILABLE"
     assert r22.targets[0].processing_reason == "AGENT_CONTRACT_VIOLATION"
+
+
+@pytest.mark.parametrize("score,should_pass", [
+    (0.0, True),
+    (1.0, True),
+    (-0.01, False),
+    (1.7, False),
+    (float("nan"), False),
+    (float("inf"), False),
+])
+def test_b2_ml_score_bounds_and_finiteness(score, should_pass):
+    f05 = _case("Lệnh rút vốn gói Alpha-01 bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư mới được rút.")
+    fusion = SpyFusionPort()
+    session = CoreSession("c-bounds", "u1", ml_port=SpyMlPort(output=MlOutput(status="VALID", score=score)), fusion_port=fusion, agent_port=SpyAgentPort())
+    res = session.evaluate_case(f05, owner_id="u1")
+    if should_pass:
+        assert res.processing_status == "COMPLETED"
+        assert fusion.calls == 1
+    else:
+        assert res.processing_status == "UNAVAILABLE"
+        assert fusion.calls == 0
+        assert res.targets[0].ml_score is None
+
+
+def test_b2_b3_port_exceptions_optional_kn_and_core_d_self_checks():
+    f05_imm = _case("Lệnh rút vốn gói Alpha-01 bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút.")
+
+    class RaisingMl(SpyMlPort):
+        def predict(self, target, snapshot_hash):
+            raise TimeoutError("synthetic timeout")
+
+    res_ml_exc = CoreSession("c-exc", "u1", ml_port=RaisingMl(), fusion_port=SpyFusionPort(), agent_port=SpyAgentPort()).evaluate_case(f05_imm, owner_id="u1")
+    assert res_ml_exc.processing_status == "UNAVAILABLE"
+    assert res_ml_exc.targets[0].gates.P.status == "PASS" and len(res_ml_exc.targets[0].actions) == 1
+
+    # Optional KN is not called on C01 and does not block Agent
+    kn_err = SpyKnPort(output=KnOutput(status="ERROR"))
+    agent_ok = SpyAgentPort()
+    res_kn_opt = CoreSession("c-kn-opt", "u1", kn_port=kn_err, agent_port=agent_ok).evaluate_case(_c01_case(), owner_id="u1")
+    assert res_kn_opt.processing_status == "COMPLETED"
+    assert kn_err.calls == 0 and agent_ok.calls == 1
+
+    # D self-checks: NEEDS_INPUT without field, SUFFICIENT with conflicts/missing_facts, non-investment text
+    for bad_agent in (
+        AgentOutput(status="NEEDS_INPUT", missing_facts=("recipient",)),
+        AgentOutput(status="SUFFICIENT", conflicts=("fee",)),
+        AgentOutput(status="SUFFICIENT", missing_facts=("actor",)),
+    ):
+        res_bad = CoreSession("c-bad-d", "u1", agent_port=SpyAgentPort(output=bad_agent)).evaluate_case(_c01_case(), owner_id="u1")
+        assert res_bad.targets[0].gates.D.status != "PASS"
+        assert res_bad.processing_status != "COMPLETED"
+
+    res_oos = CoreSession("c-oos", "u1", agent_port=SpyAgentPort()).evaluate_case(_case("Tôi có một câu hỏi."), owner_id="u1")
+    assert res_oos.processing_status == "OUT_OF_SCOPE"
+    assert res_oos.case_level is None

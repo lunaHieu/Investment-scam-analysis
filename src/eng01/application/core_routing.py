@@ -3,6 +3,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from hashlib import sha256
 import json
+import math
 from typing import Literal, Protocol
 
 from eng01.contracts import (
@@ -22,6 +23,7 @@ class RoutingConfig:
     low_early_exit_authorized: bool = True
     medium_off_ml_finalize_authorized: bool = False
     disagreement_policy_approved: bool = False
+    kn_required: bool = False
 
 
 @dataclass(frozen=True)
@@ -430,6 +432,8 @@ class CoreSession:
         if target.rb_level == "LOW":
             l_pass = (
                 target.is_complete
+                and target.has_positive_exclusion_basis
+                and target.has_explicit_target
                 and not target.has_unresolved_withdrawal_request
                 and not target.missing_facts
                 and p_gate.status != "PASS"
@@ -546,7 +550,24 @@ class CoreSession:
                 actions=active_actions, removed_actions=all_removed,
             )
 
-        ml_check = self.ml_port.check_input(target, snap_hash)
+        try:
+            ml_check = self.ml_port.check_input(target, snap_hash)
+        except Exception:
+            m_gate = GateResult(gate="M", status="UNKNOWN", reason="ML_INPUT_CHECK_ERROR")
+            d_gate = GateResult(gate="D", status="FAIL", reason="ML_INPUT_CHECK_ERROR")
+            self._append_trace(
+                assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+                step_code="07b", event_type="UNAVAILABLE", reason="ML_INPUT_CHECK_ERROR",
+                versions=versions, error_code="ML_INPUT_CHECK_ERROR",
+            )
+            return TargetResult(
+                target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason="ML_INPUT_CHECK_ERROR",
+                risk_level=target.rb_level, risk_maturity="PROVISIONAL", rb_score=target.score, rb_level=target.rb_level,
+                ml_status="UNAVAILABLE", matched_rules=target.matched_rules,
+                matched_combinations=target.matched_combinations,
+                gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                actions=active_actions, removed_actions=all_removed,
+            )
         if ml_check.internal_error:
             m_gate = GateResult(gate="M", status="FAIL", reason=ml_check.reason)
             d_gate = GateResult(gate="D", status="FAIL", reason="INTERNAL_FEATURE_ERROR")
@@ -577,18 +598,42 @@ class CoreSession:
             )
 
         m_gate = GateResult(gate="M", status="PASS", reason="INPUT_VALID")
-        ml_out = self.ml_port.predict(target, snap_hash)
+        try:
+            ml_out = self.ml_port.predict(target, snap_hash)
+        except Exception:
+            d_gate = GateResult(gate="D", status="FAIL", reason="ML_EXCEPTION")
+            self._append_trace(
+                assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+                step_code="07b", event_type="UNAVAILABLE", reason="ML_EXCEPTION",
+                versions=versions, ml_calls=1, error_code="ML_EXCEPTION",
+            )
+            return TargetResult(
+                target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason="ML_EXCEPTION",
+                risk_level=target.rb_level, risk_maturity="PROVISIONAL", rb_score=target.score, rb_level=target.rb_level,
+                ml_status="UNAVAILABLE", ml_score=None, matched_rules=target.matched_rules,
+                matched_combinations=target.matched_combinations,
+                gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                actions=active_actions, removed_actions=all_removed,
+            )
         versions = versions.model_copy(update={"ml_version": ml_out.model_version, "calibration_version": ml_out.calibration_version})
         self._append_trace(
             assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
             step_code="04", event_type="ML", reason=ml_out.status, versions=versions, ml_calls=1,
             error_code=ml_out.error_code,
         )
-        if ml_out.status != "VALID" or ml_out.score is None or isinstance(ml_out.score, bool) or not isinstance(ml_out.score, (int, float)):
-            d_gate = GateResult(gate="D", status="FAIL", reason=f"ML_{ml_out.status}")
+        valid_score = (
+            ml_out.status == "VALID"
+            and ml_out.score is not None
+            and not isinstance(ml_out.score, bool)
+            and isinstance(ml_out.score, (int, float))
+            and math.isfinite(float(ml_out.score))
+            and 0.0 <= float(ml_out.score) <= 1.0
+        )
+        if not valid_score:
+            d_gate = GateResult(gate="D", status="FAIL", reason=f"ML_{ml_out.status}_OR_RANGE")
             self._append_trace(
                 assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
-                step_code="07b", event_type="UNAVAILABLE", reason="ML_INVALID_OR_TIMEOUT",
+                step_code="07b", event_type="UNAVAILABLE", reason="ML_INVALID_OR_OUT_OF_RANGE",
                 versions=versions, error_code=ml_out.error_code or "ML_ERROR",
             )
             return TargetResult(
@@ -616,14 +661,30 @@ class CoreSession:
                 actions=active_actions, removed_actions=all_removed,
             )
 
-        fusion_out = self.fusion_port.fuse(target, ml_out, snap_hash)
+        try:
+            fusion_out = self.fusion_port.fuse(target, ml_out, snap_hash)
+        except Exception:
+            d_gate = GateResult(gate="D", status="FAIL", reason="FUSION_EXCEPTION")
+            self._append_trace(
+                assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+                step_code="07b", event_type="UNAVAILABLE", reason="FUSION_EXCEPTION",
+                versions=versions, fusion_calls=1, error_code="FUSION_EXCEPTION",
+            )
+            return TargetResult(
+                target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason="FUSION_EXCEPTION",
+                risk_level=target.rb_level, risk_maturity="PROVISIONAL", rb_score=target.score, rb_level=target.rb_level,
+                ml_status="VALID", ml_score=float(ml_out.score), matched_rules=target.matched_rules,
+                matched_combinations=target.matched_combinations,
+                gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                actions=active_actions, removed_actions=all_removed,
+            )
         versions = versions.model_copy(update={"fusion_version": fusion_out.fusion_version})
         self._append_trace(
             assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
             step_code="04", event_type="FUSION", reason=fusion_out.status, versions=versions, fusion_calls=1,
             error_code=fusion_out.error_code,
         )
-        if fusion_out.status != "VALID":
+        if fusion_out.status != "VALID" or fusion_out.proposed_level not in ("LOW", "MEDIUM", "HIGH"):
             d_gate = GateResult(gate="D", status="FAIL", reason="FUSION_ERROR")
             return TargetResult(
                 target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason="FUSION_ERROR",
@@ -669,8 +730,12 @@ class CoreSession:
         )
         kn_out: KnOutput | None = None
         kn_calls = 0
-        if self.kn_port is not None:
-            kn_out = self.kn_port.verify(target, snap_hash)
+        kn_required = self.config.kn_required or ("C09" in target.matched_combinations)
+        if self.kn_port is not None and kn_required:
+            try:
+                kn_out = self.kn_port.verify(target, snap_hash)
+            except Exception:
+                kn_out = KnOutput(status="ERROR", error_code="KN_EXCEPTION")
             kn_calls = 1
             versions = versions.model_copy(update={"kn_version": kn_out.version})
             if kn_out.status == "ERROR":
@@ -705,15 +770,33 @@ class CoreSession:
             )
 
         asked_for_target = frozenset(f for (t, f) in self.asked_keys if t == target.target_id)
-        agent_out = self.agent_port.review(
-            target,
-            provisional_level=target.rb_level,
-            fusion_output=fusion_output,
-            kn_output=kn_out,
-            asked_fields=asked_for_target,
-            turns_remaining=max(0, self.max_turns - self.turns_used),
-            snapshot_hash=snap_hash,
-        )
+        try:
+            agent_out = self.agent_port.review(
+                target,
+                provisional_level=target.rb_level,
+                fusion_output=fusion_output,
+                kn_output=kn_out,
+                asked_fields=asked_for_target,
+                turns_remaining=max(0, self.max_turns - self.turns_used),
+                snapshot_hash=snap_hash,
+            )
+        except Exception:
+            d_gate = GateResult(gate="D", status="FAIL", reason="AGENT_EXCEPTION")
+            self._append_trace(
+                assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+                step_code="07b", event_type="UNAVAILABLE", reason="AGENT_EXCEPTION",
+                versions=versions, agent_calls=1, kn_calls=kn_calls, error_code="AGENT_EXCEPTION",
+            )
+            return TargetResult(
+                target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason="AGENT_EXCEPTION",
+                risk_level=target.rb_level, risk_maturity="PROVISIONAL", rb_score=target.score, rb_level=target.rb_level,
+                ml_status=ml_status, ml_score=ml_score,
+                fusion_proposed_level=fusion_output.proposed_level if fusion_output else None,
+                disagreement=disagreement, matched_rules=target.matched_rules,
+                matched_combinations=target.matched_combinations,
+                gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                actions=active_actions, removed_actions=all_removed,
+            )
         versions = versions.model_copy(update={"agent_version": agent_out.agent_version})
         self._append_trace(
             assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
@@ -721,8 +804,12 @@ class CoreSession:
             versions=versions, agent_calls=1, kn_calls=kn_calls, error_code=agent_out.error_code,
         )
 
-        # G22: Agent must never write risk labels or scores
-        if agent_out.proposed_label is not None or agent_out.proposed_score is not None:
+        # G22: Agent must never write risk labels, scores, or unknown statuses
+        if (
+            agent_out.status not in ("SUFFICIENT", "NEEDS_INPUT", "CONFLICT", "ERROR")
+            or agent_out.proposed_label is not None
+            or agent_out.proposed_score is not None
+        ):
             d_gate = GateResult(gate="D", status="FAIL", reason="AGENT_CONTRACT_VIOLATION")
             self._append_trace(
                 assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
@@ -788,12 +875,30 @@ class CoreSession:
                 actions=active_actions, removed_actions=all_removed,
             )
 
-        if agent_out.status == "NEEDS_INPUT" and agent_out.proposed_question_field:
+        if agent_out.status == "NEEDS_INPUT":
+            if not agent_out.proposed_question_field or not agent_out.proposed_question_field.strip():
+                d_gate = GateResult(gate="D", status="FAIL", reason="INVALID_AGENT_QUESTION_SPEC")
+                self._append_trace(
+                    assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+                    step_code="07b", event_type="UNAVAILABLE", reason="NEEDS_INPUT_MISSING_FIELD",
+                    versions=versions, error_code="INVALID_AGENT_QUESTION_SPEC",
+                )
+                return TargetResult(
+                    target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason="INVALID_AGENT_QUESTION_SPEC",
+                    risk_level=target.rb_level, risk_maturity="PROVISIONAL",
+                    rb_score=target.score, rb_level=target.rb_level,
+                    ml_status=ml_status, ml_score=ml_score,
+                    fusion_proposed_level=fusion_output.proposed_level if fusion_output else None,
+                    disagreement=disagreement, matched_rules=target.matched_rules,
+                    matched_combinations=target.matched_combinations, missing_facts=agent_out.missing_facts,
+                    gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                    actions=active_actions, removed_actions=all_removed,
+                )
             d_gate = GateResult(gate="D", status="FAIL", reason="MISSING_DECIDING_FACT")
             return self._ask_question_or_stop(
                 target, assessment_id=assessment_id, snap_hash=snap_hash,
                 m_gate=m_gate, p_gate=p_gate, l_gate=l_gate, d_gate=d_gate,
-                field_name=agent_out.proposed_question_field,
+                field_name=agent_out.proposed_question_field.strip(),
                 prompt=agent_out.proposed_question_prompt or f"Cần làm rõ: {agent_out.proposed_question_field}",
                 ml_status=ml_status, ml_score=ml_score,
                 fusion_proposed_level=fusion_output.proposed_level if fusion_output else None,
@@ -801,7 +906,7 @@ class CoreSession:
                 step_code="06",
             )
 
-        if agent_out.status == "CONFLICT":
+        if agent_out.status == "CONFLICT" or agent_out.conflicts:
             d_gate = GateResult(gate="D", status="FAIL", reason="UNRESOLVED_CONFLICT")
             return TargetResult(
                 target_id=target.target_id, processing_status="INCONCLUSIVE", processing_reason="UNRESOLVED_CONFLICT",
@@ -811,6 +916,21 @@ class CoreSession:
                 fusion_proposed_level=fusion_output.proposed_level if fusion_output else None,
                 disagreement=disagreement, matched_rules=target.matched_rules,
                 matched_combinations=target.matched_combinations, conflicts=agent_out.conflicts,
+                gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                actions=active_actions, removed_actions=all_removed,
+            )
+
+        if agent_out.missing_facts or target.missing_facts or not target.is_complete:
+            d_gate = GateResult(gate="D", status="FAIL", reason="MISSING_DECIDING_FACT")
+            return TargetResult(
+                target_id=target.target_id, processing_status="INCONCLUSIVE", processing_reason="MISSING_DECIDING_FACT",
+                session_closed=True, risk_level=target.rb_level, risk_maturity="PROVISIONAL",
+                rb_score=target.score, rb_level=target.rb_level,
+                ml_status=ml_status, ml_score=ml_score,
+                fusion_proposed_level=fusion_output.proposed_level if fusion_output else None,
+                disagreement=disagreement, matched_rules=target.matched_rules,
+                matched_combinations=target.matched_combinations,
+                missing_facts=tuple(dict.fromkeys((*target.missing_facts, *agent_out.missing_facts))),
                 gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
                 actions=active_actions, removed_actions=all_removed,
             )
