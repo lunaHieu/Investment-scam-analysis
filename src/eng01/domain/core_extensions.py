@@ -157,7 +157,11 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
         target,action,recipient=_binding(text)
         role=_infer_role(speaker,mid,speaker_roles)
         party=_identity(speaker) if speaker and role=="PROMOTER" else None
+        source_actions=set(re.findall(r"(?:yeu cau|ma thanh toan) ([a-z][a-z0-9_-]*[0-9][a-z0-9_-]*)",_fold(text)))
+        ambiguous_actions=len(source_actions)>1
+        if ambiguous_actions:recipient=None
         active_target,active_action=target,action
+        active_recipient=recipient
         # Clauses advance scope only on explicit target/request markers.
         for match in re.finditer(r"[^.!?;]+[.!?;]?",text):
             part=match.group().strip()
@@ -165,13 +169,15 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
             start=match.start()+len(match.group())-len(match.group().lstrip())
             f=_fold(part)
             local_target,local_action,local_recipient=_binding(part)
-            if local_target and active_target and _identity(local_target)!=_identity(active_target):
+            if (local_target and active_target and _identity(local_target)!=_identity(active_target)) or (local_action and active_action and local_action!=active_action):
                 active_action=None
+                active_recipient=None
             active_target=local_target or active_target
             active_action=local_action or active_action
             bound=active_target
             action=active_action
-            recv=local_recipient or recipient
+            active_recipient=local_recipient or active_recipient
+            recv=active_recipient
             ref=_evidence(ctx,start,match.end())
             refs=(ref.model_copy(update={"role":role,"provenance":cs.provenance}),)
             excluded=bool(NEGATIVE.search(_fold(text))) or bool(re.search('[“”"]',text))
@@ -188,8 +194,7 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
                     "SCOPE_EXCLUDED" if excluded else "EXPLICIT_ACTION" if complete else "MISSING_ACTION_CONTEXT",
                     cs.provenance,recipient=recv,amount=Decimal(money[1].replace(",",".")) if money else None,
                     currency=money[2] if money else None)
-        source_actions=set(re.findall(r"yeu cau ([a-z][a-z0-9_-]*[0-9][a-z0-9_-]*)",_fold(text)))
-        if len(source_actions)>1:action=None
+        if ambiguous_actions:action=None
         for m in migrated:
             if m.message_id!=mid:continue
             add(m.rule_id,m.state,m.target_id,party,action,turn,m.evidence,
@@ -219,14 +224,19 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
                     state="MATCHED" if labels[-1] in config.tlds else "EXCLUDED"
                 elif rule=="URL_R03" and configured and registrable and config.subdomain_brands:
                     sub=host[:-len(registrable)].strip(".").split(".")
-                    state="MATCHED" if any(b in sub for b in config.subdomain_brands) else "EXCLUDED"
+                    candidates=[b for b in config.subdomain_brands if b in sub]
+                    official={b.casefold():h for b,h in config.brand_hosts}
+                    if all(b in official for b in candidates):
+                        state="MATCHED" if any(registrable!=official[b] for b in candidates) else "EXCLUDED"
                 elif rule=="URL_R04" and configured and config.shorteners:
                     state="MATCHED" if host in config.shorteners else "EXCLUDED"
                 add(rule,state,target,party,action,turn,refs,"VERSIONED_URL_REFERENCE" if state!="NOT_CONFIGURED" else "URL_REFERENCE_MISSING",cs.provenance,recipient=recipient)
     for target,party,action,turn,refs,provenance in cancellations:
         if not all((target,party,action)) or provenance!="USER_PROVIDED":continue
         signals=[replace(s,state="EXCLUDED",reason="AUTHORIZED_ACTION_RETRACTION",evidence=(*s.evidence,*refs))
-                 if s.turn<turn and s.target and _identity(s.target)==_identity(target)
+                 if ((s.turn<turn and (not case.messages or _precedes(s.turn-1,turn-1,[m.occurred for m in case.messages])))
+                     or (s.turn==turn and all(e.source_id==refs[0].source_id and e.end<=refs[0].start for e in s.evidence)))
+                 and s.target and _identity(s.target)==_identity(target)
                  and s.party==party and s.action==action else s for s in signals]
     # Domain T outputs must bind to an observed, explicit payment request with the same target/recipient.
     if transactions is not None and "T" not in disabled_groups:
@@ -241,7 +251,9 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
             payments=[s for s in signals if s.turn==turn and s.rule_id=="PAY" and s.state=="MATCHED"
                       and s.target and _fold(s.target)==_fold(q["target"]) and s.recipient==q["recipient"].lower()]
             if not payments:continue
+            if len({(p.target,p.party,p.action,p.recipient) for p in payments})!=1:continue
             p=payments[0]
+            if q.get("action_id") and _fold(q["action_id"])!=p.action:continue
             if p.amount is not None and (Decimal(str(p.amount))!=Decimal(str(q.get("amount"))) or p.currency!=str(q.get("currency","")).lower()):
                 continue
             for t in evaluate_transactions(transactions,qid):
@@ -288,7 +300,7 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
         for s in tuple(signals):
             if s.rule_id!=trigger or s.state=="EXCLUDED":continue
             related=[x for x in signals if (x.target,x.party,x.action)==(s.target,s.party,s.action)]
-            known={"party_role":bool(s.party),"guarantee_scope":s.state=="MATCHED",
+            known={"party_role":bool(s.party),"guarantee_scope":False,
                    "installation_route":s.state=="MATCHED","pressure":any(x.rule_id=="OBS_R02" and x.state=="MATCHED" for x in related),
                    "independent_authority":any(x.rule_id=="REL_R03" and x.state=="MATCHED" for x in related),
                    "recipient_role":any(x.rule_id=="FIN_R04" and x.state=="MATCHED" for x in related),

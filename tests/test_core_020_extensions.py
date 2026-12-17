@@ -161,3 +161,62 @@ def test_authority_reference_fails_closed(field,value):
     ref[field]=value
     _,scenarios=run(PROFILES["C10"],config=ExtensionConfig(references=(ref,)))
     assert "C10" not in {s.code for s in scenarios}
+
+def test_telephone_verb_does_not_invent_an_investment_target():
+    text=PROFILES["C05"][0].replace("Cấm liên hệ","Không được gọi")
+    signals,scenarios=run([text])
+    assert all(not s.target or s.target.lower()=="gói a" for s in signals)
+    assert "C05" in {s.code for s in scenarios}
+
+@pytest.mark.parametrize("same_message", [True,False])
+def test_cancellation_is_ordered_by_evidence_and_time(same_message):
+    cancellation="Gói A, yêu cầu P01. Hủy yêu cầu P01."
+    texts=[PROFILES["C07"][0]+" "+cancellation] if same_message else [PROFILES["C07"][0],cancellation]
+    c=make(texts)
+    if not same_message:
+        c=c.model_copy(update={"messages":(c.messages[0],c.messages[1].model_copy(update={
+            "occurred":c.messages[0].occurred.model_copy(update={"at":datetime.fromisoformat("2026-11-18T00:00:00+07:00")})}))})
+    _,scenarios=evaluate_extensions(c)
+    assert ("C07" in {s.code for s in scenarios}) == (not same_message)
+
+@pytest.mark.parametrize("code,text,party",[
+ ("CTX_R01","Mời bạn đầu tư gói A, yêu cầu P01.","Người chưa rõ"),
+ ("CTX_R02","Hãy đầu tư gói A, chúng tôi cam kết bao lỗ toàn bộ.","Đại diện Nam"),
+ ("CTX_R03","Gói A, yêu cầu P01. Có ứng dụng Lotus.","Đại diện Nam"),
+ ("CTX_R04","Gói A, yêu cầu P01. Phải chuyển tiền đầu tư.","Đại diện Nam"),
+ ("CTX_R05","Gói A, yêu cầu P01. Tôi đại diện công ty Orion.","Đại diện Nam"),
+ ("CTX_R06","Gói A, yêu cầu P01. Phải chuyển tiền đầu tư.","Đại diện Nam"),
+ ("CTX_R07","Lệnh rút gói A bị chặn vì phí xử lý.","Đại diện Nam"),
+])
+def test_each_context_has_a_relevant_missing_field(code,text,party):
+    signals,_=evaluate_extensions(make([text],party=party))
+    assert any(s.rule_id==code and s.state=="MATCHED" for s in signals)
+
+
+@pytest.mark.parametrize("delta,expected",[(-1,"EXCLUDED"),(0,"EXCLUDED"),(1,"MATCHED")])
+def test_relation_amount_comparison(delta,expected):
+    texts=["Gói A, yêu cầu P01. Bạn đã nhận khoản rút 100 VND.",
+           f"Gói A, yêu cầu P01. Bạn phải nạp {100+delta} VND nếu không mất quyền hưởng."]
+    signals,_=run(texts)
+    assert next(s for s in signals if s.rule_id=="REL_R02").state==expected
+
+
+def test_usd_vnd_cannot_form_increase_relation():
+    texts=["Gói A, yêu cầu P01. Bạn đã nhận khoản rút 100 USD.",
+           "Gói A, yêu cầu P01. Bạn phải nạp 200 VND nếu không mất quyền hưởng."]
+    signals,scenarios=run(texts)
+    assert next(s for s in signals if s.rule_id=="REL_R02").state=="UNKNOWN"
+    assert "C03" not in {s.code for s in scenarios}
+
+def test_recipient_does_not_cross_request_boundary():
+    text=("Gói A, yêu cầu P01, tài khoản BANKX:AX. Gói A, yêu cầu P02. "
+          "Phải chuyển tiền đầu tư. Tài khoản BANKX:OTHER.")
+    signals,scenarios=run([text],transactions=transaction(),transaction_links={"m0":"Q"})
+    assert "C09" not in {s.code for s in scenarios}
+    assert not any(s.rule_id=="T04" and s.state=="MATCHED" for s in signals)
+
+def test_brand_subdomain_on_its_official_domain_is_excluded():
+    cfg=ExtensionConfig(url_version="v1",suffixes=("test",),brand_hosts=(("orion","official.test"),),
+                        subdomain_brands=("orion",))
+    signals,_=run(["Gói A, yêu cầu P01. Tôi đại diện Orion. Xem https://orion.official.test/path"],config=cfg)
+    assert next(s for s in signals if s.rule_id=="URL_R03").state=="EXCLUDED"

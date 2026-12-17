@@ -62,7 +62,9 @@ class ScenarioSession(CoreSession):
             observed=[s for s in signals if s.target and _identity(s.target)==key]
             paths={s.code:s.score for s in selected}
             # All experimental modes use the identical routing gates. No authorization from rank.
-            scores=[t.score,*paths.values()]
+            standalone={"FIN_R01":15,"FIN_R02":25,"FIN_R03":20,"FIN_R04":30,"FIN_R05":60,"FIN_R06":35,"FIN_R07":50}
+            singles=[standalone[s.rule_id] for s in observed if s.state=="MATCHED" and s.rule_id in standalone]
+            scores=[t.score,*paths.values(),*singles]
             score=max(scores)
             if self.score_mode=="sum_capped":
                 occupied=set()
@@ -73,10 +75,18 @@ class ScenarioSession(CoreSession):
                     total+=path.score
                     occupied.update(keys)
                 # An accepted AB score is already represented by its scenario path.
+                # Standalone facts already contained in a scenario cannot add a second vote.
+                for observation in sorted(observed,key=lambda s:-standalone.get(s.rule_id,0)):
+                    if observation.state!="MATCHED" or observation.rule_id not in standalone:continue
+                    keys={(e.source_id,e.start,e.end) for e in observation.evidence}
+                    if keys & occupied:continue
+                    total+=standalone[observation.rule_id]
+                    occupied.update(keys)
                 score=max(t.score,min(100,total))
             level="HIGH" if score>=80 else "MEDIUM" if score>=20 else "LOW"
             refs={(e.source_id,e.start,e.end):e for e in t.evidence}
             refs.update({(e.source_id,e.start,e.end):e for s in selected for e in s.evidence})
+            refs.update({(e.source_id,e.start,e.end):e for s in observed if s.state=="MATCHED" for e in s.evidence})
             incomplete=bool(observed) and (not selected or any(s.state=="UNKNOWN" for s in observed))
             # No validated full-catalog LOW exit has been granted to these new observations.
             incomplete=incomplete or bool(observed and score<20) or any(s.demo_only for s in selected)

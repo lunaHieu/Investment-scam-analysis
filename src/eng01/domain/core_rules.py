@@ -133,6 +133,8 @@ def _extract_target_id(raw_text: str, folded_text: str) -> tuple[str, bool]:
     raw = list(token.finditer(unicodedata.normalize("NFC", raw_text)))
     count = len(match.group().split())
     candidate = " ".join(m.group() for m in raw[index:index + count])
+    if candidate.split() and candidate.split()[0].casefold() in ("gọi","quỷ"):
+        return "DEFAULT_TARGET", False
     if _fold(candidate) == match.group():
         return candidate, True
     return match.group(), True

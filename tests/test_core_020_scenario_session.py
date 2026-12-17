@@ -64,3 +64,18 @@ def test_simulated_authority_cannot_finalize_even_when_adapter_says_valid():
         agent_port=SpyAgentPort(),kn_port=SpyKnPort(),transaction_json=json.dumps(transaction()),transaction_links=(("m0","Q"),))
     r=s.evaluate_case(c,owner_id="owner")
     assert r.targets[0].risk_maturity=="PROVISIONAL" and r.targets[0].risk_level=="HIGH"
+
+@pytest.mark.parametrize("text,score",[
+ ("Gói A, yêu cầu P01. Tuyển người đầu tư để nhận hoa hồng từ vốn góp của cấp gián tiếp.",35),
+ ("Gói A, yêu cầu P01. Phải chuyển tiền đầu tư và nói dối mục đích với ngân hàng.",50),
+ ("Hãy đầu tư gói A, chúng tôi cam kết bao lỗ toàn bộ.",25),
+ ("Hãy đầu tư gói A, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm.",20),
+ ("Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi.",30),
+])
+def test_standalone_fin_routes_medium_to_agent(text,score):
+    c=make([text])
+    agent=SpyAgentPort()
+    s=ScenarioSession(c.case_id,"owner",config=RoutingConfig(ml_enabled=False),agent_port=agent)
+    r=s.evaluate_case(c,owner_id="owner")
+    assert r.case_score==score and r.targets[0].rb_level=="MEDIUM" and agent.calls==1
+    assert r.targets[0].ml_status=="NOT_RUN" and r.targets[0].risk_maturity=="PROVISIONAL"
