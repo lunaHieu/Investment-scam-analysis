@@ -2,10 +2,15 @@
 from dataclasses import dataclass, field, replace, asdict
 from hashlib import sha256
 import json
+import unicodedata
 
 from eng01.application.core_routing import CoreSession
-from eng01.domain.core_extensions import evaluate_extensions, ExtensionConfig
-from eng01.domain.core_rules import CoreCaseEvaluation, CoreTargetEvaluation, evaluate_core_case, _identity
+from eng01.domain import (evaluate_extensions, ExtensionConfig, CoreCaseEvaluation,
+                          CoreTargetEvaluation, evaluate_core_case)
+
+
+def _identity(value):
+    return unicodedata.normalize("NFC", " ".join(value.split()).casefold())
 
 
 @dataclass
@@ -26,6 +31,13 @@ class ScenarioSession(CoreSession):
                             self.disabled_groups,self.score_mode],sort_keys=True)
         digest=sha256(payload.encode()).hexdigest()[:16]
         self.config=replace(self.config,config_version=self.config.config_version+"-ce-"+digest)
+
+    def _input_digest(self, case, roles, hints, out_of_scope=False, extraction_error=False):
+        context=json.dumps([asdict(self.extension_config),self.transaction_json,self.transaction_links,
+                            self.disabled_groups,self.score_mode],sort_keys=True)
+        if not self.config.config_version.endswith(sha256(context.encode()).hexdigest()[:16]):
+            raise ValueError("Offline context changed; construct a new session")
+        return super()._input_digest(case,roles,hints,out_of_scope,extraction_error)
 
     def _evaluate_domain(self, case, **kwargs):
         base=evaluate_core_case(case,**kwargs)
@@ -51,13 +63,23 @@ class ScenarioSession(CoreSession):
             paths={s.code:s.score for s in selected}
             # All experimental modes use the identical routing gates. No authorization from rank.
             scores=[t.score,*paths.values()]
-            score=min(100,sum(set(scores))) if self.score_mode=="sum_capped" else max(scores)
+            score=max(scores)
+            if self.score_mode=="sum_capped":
+                occupied=set()
+                total=0
+                for path in sorted(selected,key=lambda p:(-p.score,p.code)):
+                    keys={(e.source_id,e.start,e.end) for e in path.evidence}
+                    if keys & occupied:continue
+                    total+=path.score
+                    occupied.update(keys)
+                # An accepted AB score is already represented by its scenario path.
+                score=max(t.score,min(100,total))
             level="HIGH" if score>=80 else "MEDIUM" if score>=20 else "LOW"
             refs={(e.source_id,e.start,e.end):e for e in t.evidence}
             refs.update({(e.source_id,e.start,e.end):e for s in selected for e in s.evidence})
             incomplete=bool(observed) and (not selected or any(s.state=="UNKNOWN" for s in observed))
             # No validated full-catalog LOW exit has been granted to these new observations.
-            incomplete=incomplete or bool(observed and score<20)
+            incomplete=incomplete or bool(observed and score<20) or any(s.demo_only for s in selected)
             targets.append(replace(t,score=score,rb_level=level,
                 matched_rules=tuple(sorted(set(t.matched_rules)|{s.rule_id for s in observed if s.state=="MATCHED"})),
                 matched_combinations=tuple(sorted(set(t.matched_combinations)|set(paths))),

@@ -47,3 +47,20 @@ def test_experimental_scores_do_not_grant_finalization(mode):
         config=RoutingConfig(ml_enabled=False),agent_port=SpyAgentPort())
     result=s.evaluate_case(c,owner_id="owner")
     assert all(t.risk_maturity!="FINAL" for t in result.targets)
+
+def test_offline_context_change_cannot_reuse_cached_snapshot():
+    c=make(PROFILES["C04"])
+    s=ScenarioSession(c.case_id,"owner",config=RoutingConfig(ml_enabled=False),agent_port=SpyAgentPort())
+    first=s.evaluate_case(c,owner_id="owner")
+    s.score_mode="sum_capped"
+    with pytest.raises(ValueError,match="context changed"):
+        s.evaluate_case(c,owner_id="owner")
+    assert s.revision==first.revision
+
+
+def test_simulated_authority_cannot_finalize_even_when_adapter_says_valid():
+    c=make(PROFILES["C09"])
+    s=ScenarioSession(c.case_id,"owner",config=RoutingConfig(ml_enabled=False),
+        agent_port=SpyAgentPort(),kn_port=SpyKnPort(),transaction_json=json.dumps(transaction()),transaction_links=(("m0","Q"),))
+    r=s.evaluate_case(c,owner_id="owner")
+    assert r.targets[0].risk_maturity=="PROVISIONAL" and r.targets[0].risk_level=="HIGH"

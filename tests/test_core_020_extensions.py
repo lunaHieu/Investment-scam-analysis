@@ -129,3 +129,35 @@ def test_cancellation_authority(speaker):
     c=c.model_copy(update={"messages":(*c.messages[:-1],c.messages[-1].model_copy(update={"speaker":speaker}))})
     _,scenarios=evaluate_extensions(c)
     assert ("C07" in [s.code for s in scenarios]) == (speaker!="Đại diện Nam")
+
+RULE_CASES=json.loads((F/"rule_dev.json").read_text("utf8"))
+
+
+@pytest.mark.parametrize("rule",list(RULE_CASES))
+@pytest.mark.parametrize("variant,expected",[("pos","MATCHED"),("neg","EXCLUDED"),("unknown","UNKNOWN")])
+def test_single_rule_states(rule,variant,expected):
+    signals,_=run([RULE_CASES[rule][variant]])
+    rows=[s for s in signals if s.rule_id==rule]
+    assert rows and expected in {s.state for s in rows}
+
+
+@pytest.mark.parametrize("provenance",["USER_REPORTED","SIMULATED"])
+def test_non_direct_recruitment_not_promoted(provenance):
+    c=make(PROFILES["C07"])
+    c=c.model_copy(update={"sources":tuple(s.model_copy(update={"provenance":provenance}) for s in c.sources)})
+    _,scenarios=evaluate_extensions(c)
+    assert not any(s.code=="C07" for s in scenarios)
+
+
+def test_unchanged_recipient_is_not_replacement():
+    signals,_=run(["Gói A, yêu cầu P01. Đổi tài khoản BANKX:AX sang BANKX:AX."])
+    assert not any(s.rule_id=="OBS_R10" and s.state=="MATCHED" for s in signals)
+
+
+@pytest.mark.parametrize("field,value",[("authorized","true"),("scope","OTHER"),("version",""),
+    ("valid_until","2026-11-19T12:00:00+07:00"),("revoked_at","2026-11-19T12:00:00+07:00")])
+def test_authority_reference_fails_closed(field,value):
+    ref=reference()
+    ref[field]=value
+    _,scenarios=run(PROFILES["C10"],config=ExtensionConfig(references=(ref,)))
+    assert "C10" not in {s.code for s in scenarios}

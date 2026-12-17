@@ -1,0 +1,57 @@
+{
+  "FIN_R06": {
+    "pos": "Gói A, yêu cầu P01. Tuyển người đầu tư để nhận hoa hồng từ vốn góp của cấp gián tiếp.",
+    "neg": "Gói A, yêu cầu P01. Ví dụ: tuyển người đầu tư để nhận hoa hồng từ vốn góp của cấp gián tiếp.",
+    "unknown": "Gói A, yêu cầu P01. Chương trình F1 F2 cho tuyến dưới."
+  },
+  "FIN_R07": {
+    "pos": "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư và nói dối mục đích với ngân hàng.",
+    "neg": "Gói A, yêu cầu P01. Cảnh báo: phải chuyển tiền đầu tư và nói dối mục đích với ngân hàng.",
+    "unknown": "Gói A, yêu cầu P01. Giữ riêng tư khi liên hệ ngân hàng."
+  },
+  "OBS_R01": {
+    "pos": "Gói A, yêu cầu P01. Bạn có thể rút vốn bất cứ lúc nào.",
+    "neg": "Gói A, yêu cầu P01. Ví dụ: bạn có thể rút vốn bất cứ lúc nào.",
+    "unknown": "Gói A, yêu cầu P01. Thông tin về rút vốn."
+  },
+  "OBS_R02": {
+    "pos": "Gói A, yêu cầu P01. Bạn phải nạp 200 VND nếu không mất quyền đầu tư.",
+    "neg": "Gói A, yêu cầu P01. Ví dụ: bạn phải nạp 200 VND nếu không mất quyền đầu tư.",
+    "unknown": "Gói A, yêu cầu P01. Bạn có thể nạp khi thuận tiện."
+  },
+  "OBS_R03": {
+    "pos": "Gói A, yêu cầu P01. Bạn phải cài ứng dụng Lotus từ liên kết đã gửi.",
+    "neg": "Gói A, yêu cầu P01. Cảnh báo: bạn phải cài ứng dụng Lotus từ liên kết đã gửi.",
+    "unknown": "Gói A, yêu cầu P01. Ứng dụng Lotus."
+  },
+  "OBS_R04": {
+    "pos": "Gói A, yêu cầu P01. Tôi đại diện công ty Orion.",
+    "neg": "Gói A, yêu cầu P01. Ví dụ: tôi đại diện công ty Orion.",
+    "unknown": "Gói A, yêu cầu P01. Công ty Orion."
+  },
+  "OBS_R05": {
+    "pos": "Gói A, yêu cầu P01. Số dư này làm bằng chứng để mời bạn đầu tư.",
+    "neg": "Gói A, yêu cầu P01. Ví dụ: số dư này làm bằng chứng để mời bạn đầu tư.",
+    "unknown": "Gói A, yêu cầu P01. Báo cáo số dư tháng trước."
+  },
+  "OBS_R06": {
+    "pos": "Gói A, yêu cầu P01. Bạn đã nhận khoản rút 100 VND.",
+    "neg": "Gói A, yêu cầu P01. Ví dụ: bạn đã nhận khoản rút 100 VND.",
+    "unknown": "Gói A, yêu cầu P01. Tôi vừa đặt lệnh rút."
+  },
+  "OBS_R07": {
+    "pos": "Gói A, yêu cầu P01. Tôi thu hồi tiền đầu tư đã mất, bạn phải trả phí trước.",
+    "neg": "Gói A, yêu cầu P01. Cảnh báo: tôi thu hồi tiền đầu tư đã mất, bạn phải trả phí trước.",
+    "unknown": "Gói A, yêu cầu P01. Tư vấn thu hồi tiền."
+  },
+  "OBS_R08": {
+    "pos": "Gói A, yêu cầu P01. Có suất mua cổ phiếu ưu đãi nhờ quan hệ với người cấp quyền.",
+    "neg": "Gói A, yêu cầu P01. Ví dụ: có suất mua cổ phiếu ưu đãi nhờ quan hệ với người cấp quyền.",
+    "unknown": "Gói A, yêu cầu P01. Cổ phiếu IPO ESOP có ưu đãi."
+  },
+  "OBS_R09": {
+    "pos": "Gói A, yêu cầu P01. Cấm liên hệ hotline công ty để kiểm tra trước giao dịch.",
+    "neg": "Gói A, yêu cầu P01. Ví dụ: cấm liên hệ hotline công ty để kiểm tra trước giao dịch.",
+    "unknown": "Gói A, yêu cầu P01. Giữ riêng tư trong lúc kiểm tra."
+  }
+}

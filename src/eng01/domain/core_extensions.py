@@ -30,12 +30,14 @@ PATTERNS = {
  "OBS_R05": (r"(?:loi nhuan|so du|lai)",r"(?:chung minh|lam bang chung|de moi|hay tham gia|hay dau tu)"),
  "OBS_R06": (r"(?:toi|ban) da nhan (?:duoc )?(?:tien|khoan) rut",),
  "OBS_R07": (r"(?:lay lai|thu hoi) (?:tien|von).*da mat",r"(?:phai|bat buoc) (?:tra|nop).*truoc"),
- "OBS_R08": (r"(?:quyen|suat) (?:mua|phan bo|uu dai)",r"(?:nho quan he|duoc .*cap quyen|co quan he voi)"),
+ "OBS_R08": (r"(?:quyen|suat) (?:mua|phan bo|uu dai)",r"(?:nho quan he|duoc .*cap quyen|co quan he voi)",r"(?:co phieu|trai phieu|token|tai san)"),
  "OBS_R09": (r"(?:cam|khong duoc|dung) (?:goi|lien he|kiem tra)",r"(?:kenh doc lap|hotline|ngan hang|cong ty).*kiem (?:tra|chung)|kiem (?:tra|chung).*kenh doc lap"),
+ "INVITATION": (r"(?:moi|hay) (?:ban )?(?:tham gia )?dau tu",),
  "PAY": (r"(?:phai|hay|yeu cau|bat buoc) (?:chuyen|nop|nap|thanh toan)",),
 }
 NEGATIVE = re.compile(r"\b(?:canh bao|vi du|gia su|dien tap|trich dan|khong (?:can |phai )?(?:cai|tuyen|khai sai|nap|chuyen)|khong cam)\b")
 HINTS = {
+ "INVITATION":r"(?:moi|hay).*dau tu",
  "FIN_R06":r"(?:tuyen nguoi|gioi thieu|f1|f2|tuyen duoi)",
  "FIN_R07":r"(?:ngan hang|khai sai|muc dich)",
  "OBS_R01":r"rut (?:von|tien)","OBS_R02":r"(?:nap|nop|chuyen)",
@@ -45,7 +47,7 @@ HINTS = {
  "OBS_R09":r"(?:kiem chung|kiem tra|hotline)","PAY":r"(?:chuyen|thanh toan|nop|nap)",
 }
 CONTEXT = {
- "CTX_R01":("PAY","party_role"),"CTX_R02":("FIN_R02","guarantee_scope"),
+ "CTX_R01":("INVITATION","party_role"),"CTX_R02":("FIN_R02","guarantee_scope"),
  "CTX_R03":("OBS_R03","installation_route"),"CTX_R04":("PAY","pressure"),
  "CTX_R05":("OBS_R04","independent_authority"),"CTX_R06":("PAY","recipient_role"),
  "CTX_R07":("FIN_R05","payment_method"),
@@ -252,7 +254,7 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
         at=msg.occurred.at if msg else None
         for ref in config.references:
             if (at is None or ref.get("scope")!="BENEFICIARY_AUTHORITY" or ref.get("provenance") not in ("REFERENCE","SIMULATED")
-                    or not ref.get("source_id") or not ref.get("version") or not ref.get("authorized")):continue
+                    or not ref.get("source_id") or not ref.get("version") or ref.get("authorized") is not True):continue
             if (ref.get("party"),ref.get("target"),ref.get("recipient"))!=(p.party,p.target,p.recipient):continue
             valid=lambda k:datetime.fromisoformat(ref[k])
             if not valid("published_at")<=at or not valid("valid_from")<=at<valid("valid_until"):continue
