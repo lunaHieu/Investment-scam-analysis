@@ -3,7 +3,6 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from hashlib import sha256
 import json
-import math
 from typing import Literal, Protocol
 
 from eng01.contracts import (
@@ -74,6 +73,50 @@ class KnOutput:
     version: str | None = None
     supports_downgrade: bool = False
     error_code: str | None = None
+
+
+def _text(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _validate_port(value, expected_type) -> None:
+    """Treat an invalid adapter return exactly like a failed adapter call."""
+    if not isinstance(value, expected_type):
+        raise ValueError("Wrong port response type")
+    if isinstance(value, MlInputCheck):
+        if (type(value.input_valid) is not bool or type(value.internal_error) is not bool
+                or not _text(value.reason)
+                or (value.missing_user_field is not None
+                    and (value.input_valid or not _text(value.missing_user_field)))):
+            raise ValueError("Invalid input check")
+        return
+
+    if value.error_code is not None and (not _text(value.error_code) or value.status in ("VALID", "SUFFICIENT")):
+        raise ValueError("Inconsistent error code")
+    if isinstance(value, MlOutput):
+        valid = (value.status in ("VALID", "TIMEOUT", "INVALID")
+                 and _text(value.model_version) and _text(value.calibration_version))
+    elif isinstance(value, FusionOutput):
+        valid = value.status in ("VALID", "ERROR") and (
+            value.status != "VALID" or value.proposed_level in ("LOW", "MEDIUM", "HIGH")
+        ) and _text(value.fusion_version)
+    elif isinstance(value, KnOutput):
+        valid = (value.status in ("VALID", "DEMO_ONLY", "ERROR")
+                 and type(value.supports_downgrade) is bool
+                 and (value.version is None or _text(value.version))
+                 and (value.status != "VALID" or (_text(value.source_id) and _text(value.version))))
+    else:
+        valid = (
+            value.status in ("SUFFICIENT", "NEEDS_INPUT", "CONFLICT", "ERROR")
+            and _text(value.agent_version) and type(value.downgrade_requested) is bool
+            and _text(value.downgrade_evidence_provenance)
+            and all(isinstance(items, tuple) and all(map(_text, items))
+                    for items in (value.missing_facts, value.conflicts, value.evidence_ids))
+            and all(item is None or (_text(item) and value.status == "NEEDS_INPUT")
+                    for item in (value.proposed_question_field, value.proposed_question_prompt))
+        )
+    if not valid:
+        raise ValueError("Invalid port response")
 
 
 class MlPort(Protocol):
@@ -176,7 +219,7 @@ def _render_explanation(
     port = explanation_port or DefaultExplanationPort()
     try:
         text = port.render(target_result)
-        if not text or not text.strip():
+        if not _text(text):
             raise ValueError("Empty explanation")
         return target_result.model_copy(update={"explanation": text, "explanation_fallback_used": False})
     except Exception:
@@ -595,6 +638,7 @@ class CoreSession:
 
         try:
             ml_check = self.ml_port.check_input(target, snap_hash)
+            _validate_port(ml_check, MlInputCheck)
         except Exception:
             m_gate = GateResult(gate="M", status="UNKNOWN", reason="ML_INPUT_CHECK_ERROR")
             d_gate = GateResult(gate="D", status="FAIL", reason="ML_INPUT_CHECK_ERROR")
@@ -611,7 +655,7 @@ class CoreSession:
                 gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
                 actions=active_actions, removed_actions=all_removed,
             )
-        if ml_check.internal_error:
+        if ml_check.internal_error or (not ml_check.input_valid and not ml_check.missing_user_field):
             m_gate = GateResult(gate="M", status="FAIL", reason=ml_check.reason)
             d_gate = GateResult(gate="D", status="FAIL", reason="INTERNAL_FEATURE_ERROR")
             self._append_trace(
@@ -631,7 +675,7 @@ class CoreSession:
         if not ml_check.input_valid:
             m_gate = GateResult(gate="M", status="FAIL", reason=ml_check.reason)
             d_gate = GateResult(gate="D", status="UNKNOWN", reason="NEEDS_M_INPUT")
-            field_name = ml_check.missing_user_field or "input"
+            field_name = ml_check.missing_user_field.strip()
             return self._ask_question_or_stop(
                 target, assessment_id=assessment_id, snap_hash=snap_hash,
                 m_gate=m_gate, p_gate=p_gate, l_gate=l_gate, d_gate=d_gate,
@@ -643,6 +687,7 @@ class CoreSession:
         m_gate = GateResult(gate="M", status="PASS", reason="INPUT_VALID")
         try:
             ml_out = self.ml_port.predict(target, snap_hash)
+            _validate_port(ml_out, MlOutput)
         except Exception:
             d_gate = GateResult(gate="D", status="FAIL", reason="ML_EXCEPTION")
             self._append_trace(
@@ -669,8 +714,7 @@ class CoreSession:
             and ml_out.score is not None
             and not isinstance(ml_out.score, bool)
             and isinstance(ml_out.score, (int, float))
-            and math.isfinite(float(ml_out.score))
-            and 0.0 <= float(ml_out.score) <= 1.0
+            and 0.0 <= ml_out.score <= 1.0
         )
         if not valid_score:
             d_gate = GateResult(gate="D", status="FAIL", reason=f"ML_{ml_out.status}_OR_RANGE")
@@ -706,6 +750,7 @@ class CoreSession:
 
         try:
             fusion_out = self.fusion_port.fuse(target, ml_out, snap_hash)
+            _validate_port(fusion_out, FusionOutput)
         except Exception:
             d_gate = GateResult(gate="D", status="FAIL", reason="FUSION_EXCEPTION")
             self._append_trace(
@@ -774,12 +819,16 @@ class CoreSession:
         kn_out: KnOutput | None = None
         kn_calls = 0
         kn_required = self.config.kn_required or ("C09" in target.matched_combinations)
-        if self.kn_port is not None and kn_required:
-            try:
-                kn_out = self.kn_port.verify(target, snap_hash)
-            except Exception:
-                kn_out = KnOutput(status="ERROR", error_code="KN_EXCEPTION")
-            kn_calls = 1
+        if kn_required:
+            if self.kn_port is None:
+                kn_out = KnOutput(status="ERROR", error_code="KN_PORT_MISSING")
+            else:
+                kn_calls = 1
+                try:
+                    kn_out = self.kn_port.verify(target, snap_hash)
+                    _validate_port(kn_out, KnOutput)
+                except Exception:
+                    kn_out = KnOutput(status="ERROR", error_code="KN_EXCEPTION")
             versions = versions.model_copy(update={"kn_version": kn_out.version})
             if kn_out.status == "ERROR":
                 d_gate = GateResult(gate="D", status="FAIL", reason=kn_out.error_code or "KN_ERROR")
@@ -823,6 +872,7 @@ class CoreSession:
                 turns_remaining=max(0, self.max_turns - self.turns_used),
                 snapshot_hash=snap_hash,
             )
+            _validate_port(agent_out, AgentOutput)
         except Exception:
             d_gate = GateResult(gate="D", status="FAIL", reason="AGENT_EXCEPTION")
             self._append_trace(
@@ -904,7 +954,11 @@ class CoreSession:
             )
 
         # Downgrade guard: never downgrade based solely on SELF_DECLARED / USER_REPORTED
-        if agent_out.downgrade_requested and agent_out.downgrade_evidence_provenance in ("SELF_DECLARED", "USER_REPORTED"):
+        if agent_out.downgrade_requested and not (
+            kn_out and kn_out.status == "VALID" and kn_out.supports_downgrade
+            and kn_out.source_id in agent_out.evidence_ids
+            and agent_out.downgrade_evidence_provenance not in ("SELF_DECLARED", "USER_REPORTED")
+        ):
             d_gate = GateResult(gate="D", status="FAIL", reason="SELF_DECLARED_CANNOT_DOWNGRADE")
             return TargetResult(
                 target_id=target.target_id, processing_status="INCONCLUSIVE", processing_reason="SELF_DECLARED_CANNOT_DOWNGRADE",
@@ -963,7 +1017,8 @@ class CoreSession:
                 actions=active_actions, removed_actions=all_removed,
             )
 
-        if agent_out.missing_facts or target.missing_facts or not target.is_complete:
+        if (agent_out.missing_facts or target.missing_facts or not target.is_complete
+                or (target.rb_level == "LOW" and not target.has_positive_exclusion_basis)):
             d_gate = GateResult(gate="D", status="FAIL", reason="MISSING_DECIDING_FACT")
             return TargetResult(
                 target_id=target.target_id, processing_status="INCONCLUSIVE", processing_reason="MISSING_DECIDING_FACT",

@@ -1,9 +1,11 @@
 """Cross-boundary regressions for offline CORE 020."""
 import pytest
 
-from eng01.application import CoreSession, RoutingConfig
+from eng01.application import (
+    AgentOutput, CoreSession, FusionOutput, KnOutput, MlInputCheck, MlOutput, RoutingConfig,
+)
 from eng01.domain import evaluate_core_case
-from tests.test_core_020_b2_b3 import SpyAgentPort, _case
+from tests.test_core_020_b2_b3 import SpyAgentPort, SpyFusionPort, SpyKnPort, SpyMlPort, _c01_case, _case
 from tests.test_core_020_b4_b5 import _case as conversation
 
 A = "Chuyên viên tư vấn A"
@@ -65,3 +67,39 @@ def test_ambiguous_fee_retraction_cannot_cancel_two_obligations():
     tail = source.model_copy(update={"content": source.content + " Hủy yêu cầu nộp phí gói Alpha."})
     updated = case.model_copy(update={"sources": (case.sources[0], case.sources[1].model_copy(update={"source": tail}))})
     assert evaluate_core_case(updated).case_score == 95
+
+
+@pytest.mark.parametrize("port", [None, SpyKnPort(None), SpyKnPort(KnOutput("VALID")), SpyKnPort(KnOutput("OTHER"))])
+def test_required_knowledge_cannot_be_skipped(port):
+    agent = SpyAgentPort()
+    _, r = route(_c01_case(), config=RoutingConfig(kn_required=True), kn_port=port, agent_port=agent)
+    assert r.processing_status == "UNAVAILABLE" and agent.calls == 0
+    assert r.targets[0].actions and r.targets[0].risk_maturity == "PROVISIONAL"
+    assert sum(e.kn_calls for e in r.trace) == int(port is not None)
+
+
+@pytest.mark.parametrize("port,value", [
+    ("check", None), ("check", MlInputCheck(False, "UNSUPPORTED_PROFILE")),
+    ("check", MlInputCheck(False, "MISSING", "  ")), ("check", MlInputCheck("yes")),
+    ("ml", None), ("ml", MlOutput("VALID", 0.5, model_version="")),
+    ("fusion", None), ("fusion", FusionOutput("VALID", "OTHER")),
+    ("agent", None), ("agent", AgentOutput("SUFFICIENT", conflicts=None)),
+    ("agent", AgentOutput("NEEDS_INPUT", proposed_question_field=42)),
+])
+def test_malformed_outputs_never_finalize_or_charge_a_turn(port, value):
+    ml, fusion, agent = SpyMlPort(), SpyFusionPort(), SpyAgentPort()
+    if port == "check":
+        ml.check = value
+    else:
+        {"ml": ml, "fusion": fusion, "agent": agent}[port].output = value
+    _, r = route(_case(DEMAND), ml_port=ml, fusion_port=fusion, agent_port=agent)
+    assert r.processing_status == "UNAVAILABLE" and r.turns_used == 0
+    assert r.targets[0].actions and r.targets[0].gates.D.status == "FAIL"
+    assert any(e.step_code == "07b" for e in r.trace)
+
+
+def test_low_without_exclusion_cannot_be_finalized_by_agreement():
+    _, r = route(_case("Tôi đầu tư gói Alpha."), ml_port=SpyMlPort(),
+                 fusion_port=SpyFusionPort(FusionOutput("VALID", "LOW")), agent_port=SpyAgentPort())
+    assert r.targets[0].gates.L.status == "FAIL"
+    assert r.processing_status == "INCONCLUSIVE"
