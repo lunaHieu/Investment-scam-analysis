@@ -220,3 +220,15 @@ def test_brand_subdomain_on_its_official_domain_is_excluded():
                         subdomain_brands=("orion",))
     signals,_=run(["Gói A, yêu cầu P01. Tôi đại diện Orion. Xem https://orion.official.test/path"],config=cfg)
     assert next(s for s in signals if s.rule_id=="URL_R03").state=="EXCLUDED"
+
+@pytest.mark.parametrize("provenance",["REFERENCE","SIMULATED"])
+def test_verified_authority_exception_preserves_provenance(provenance):
+    ref=reference()
+    ref.update(denies_collection=False,authorizes_collection=True,provenance=provenance)
+    _,scenarios=run(PROFILES["C04"],config=ExtensionConfig(references=(ref,)))
+    assert ("C04" in {s.code for s in scenarios}) == (provenance!="REFERENCE")
+
+def test_malformed_url_cannot_crash_or_be_classified_safe():
+    signals,_=run(["Gói A, yêu cầu P01. Hãy mở https://[invalid]/login"])
+    rows=[s for s in signals if s.rule_id.startswith("URL")]
+    assert len(rows)==4 and all(s.state=="UNKNOWN" and s.reason=="MALFORMED_URL" for s in rows)

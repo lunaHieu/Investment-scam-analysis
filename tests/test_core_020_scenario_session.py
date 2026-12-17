@@ -79,3 +79,10 @@ def test_standalone_fin_routes_medium_to_agent(text,score):
     r=s.evaluate_case(c,owner_id="owner")
     assert r.case_score==score and r.targets[0].rb_level=="MEDIUM" and agent.calls==1
     assert r.targets[0].ml_status=="NOT_RUN" and r.targets[0].risk_maturity=="PROVISIONAL"
+
+def test_ablation_removes_both_scenario_and_standalone_contribution():
+    c=make(["Gói A, yêu cầu P01. Tuyển người đầu tư để nhận hoa hồng từ vốn góp của cấp gián tiếp."])
+    s=ScenarioSession(c.case_id,"owner",disabled_groups=("FIN_R06",),
+        config=RoutingConfig(ml_enabled=False),agent_port=SpyAgentPort())
+    r=s.evaluate_case(c,owner_id="owner")
+    assert r.case_score==0

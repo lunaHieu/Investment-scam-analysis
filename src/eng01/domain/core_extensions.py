@@ -209,13 +209,18 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
         # Local URL evaluation is only configured by a versioned reference snapshot.
         for url in re.finditer(r"https?://[^\s<>]+",text):
             raw=url[0].rstrip(".,);")
-            host=(urlsplit(raw).hostname or "").encode("idna").decode("ascii").lower().rstrip(".")
+            try:
+                host=(urlsplit(raw).hostname or "").encode("idna").decode("ascii").lower().rstrip(".")
+                valid_host=bool(host) and all(part and len(part)<=63 for part in host.split("."))
+            except (ValueError,UnicodeError):
+                host=""
+                valid_host=False
             refs=(_evidence(ctx,url.start(),url.start()+len(raw)),)
             suffix=next((s for s in sorted(config.suffixes,key=len,reverse=True) if host.endswith("."+s)),None)
             labels=host.split(".")
             registrable=".".join(labels[-len(suffix.split("."))-1:]) if suffix else None
             for rule in ("URL_R01","URL_R02","URL_R03","URL_R04"):
-                configured=bool(config.url_version and target and party)
+                configured=bool(config.url_version and target and party and valid_host)
                 state="NOT_CONFIGURED"
                 if rule=="URL_R01":
                     brand=next(((b,h) for b,h in config.brand_hosts if re.search(r"\bdai dien\s+"+re.escape(_fold(b))+r"\b",folded)),None)
@@ -230,7 +235,9 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
                         state="MATCHED" if any(registrable!=official[b] for b in candidates) else "EXCLUDED"
                 elif rule=="URL_R04" and configured and config.shorteners:
                     state="MATCHED" if host in config.shorteners else "EXCLUDED"
-                add(rule,state,target,party,action,turn,refs,"VERSIONED_URL_REFERENCE" if state!="NOT_CONFIGURED" else "URL_REFERENCE_MISSING",cs.provenance,recipient=recipient)
+                if not valid_host:
+                    state="UNKNOWN"
+                add(rule,state,target,party,action,turn,refs,"MALFORMED_URL" if not valid_host else "VERSIONED_URL_REFERENCE" if state!="NOT_CONFIGURED" else "URL_REFERENCE_MISSING",cs.provenance,recipient=recipient)
     for target,party,action,turn,refs,provenance in cancellations:
         if not all((target,party,action)) or provenance!="USER_PROVIDED":continue
         signals=[replace(s,state="EXCLUDED",reason="AUTHORIZED_ACTION_RETRACTION",evidence=(*s.evidence,*refs))
@@ -267,10 +274,13 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
         for ref in config.references:
             if (at is None or ref.get("scope")!="BENEFICIARY_AUTHORITY" or ref.get("provenance") not in ("REFERENCE","SIMULATED")
                     or not ref.get("source_id") or not ref.get("version") or ref.get("authorized") is not True):continue
-            if (ref.get("party"),ref.get("target"),ref.get("recipient"))!=(p.party,p.target,p.recipient):continue
+            if tuple(_identity(str(ref.get(k,""))) for k in ("party","target","recipient"))!=tuple(_identity(x) for x in (p.party,p.target,p.recipient)):continue
             valid=lambda k:datetime.fromisoformat(ref[k])
             if not valid("published_at")<=at or not valid("valid_from")<=at<valid("valid_until"):continue
             if ref.get("revoked_at") and valid("revoked_at")<=at:continue
+            if ref.get("authorizes_collection") is True and ref["provenance"]=="REFERENCE":
+                signals=[replace(s,state="EXCLUDED",reason="VERIFIED_COLLECTION_AUTHORITY")
+                         if s.signal_id==p.signal_id else s for s in signals]
             if ref.get("denies_collection") is True:
                 add("REL_R03","MATCHED",p.target,p.party,p.action,p.turn,p.evidence,
                     "INDEPENDENT_BENEFICIARY_DENIAL",ref["provenance"],recipient=p.recipient,

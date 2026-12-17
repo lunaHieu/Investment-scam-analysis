@@ -63,7 +63,8 @@ class ScenarioSession(CoreSession):
             paths={s.code:s.score for s in selected}
             # All experimental modes use the identical routing gates. No authorization from rank.
             standalone={"FIN_R01":15,"FIN_R02":25,"FIN_R03":20,"FIN_R04":30,"FIN_R05":60,"FIN_R06":35,"FIN_R07":50}
-            singles=[standalone[s.rule_id] for s in observed if s.state=="MATCHED" and s.rule_id in standalone]
+            eligible=[s for s in observed if not any(s.rule_id.startswith(g) for g in self.disabled_groups)]
+            singles=[standalone[s.rule_id] for s in eligible if s.state=="MATCHED" and s.rule_id in standalone]
             scores=[t.score,*paths.values(),*singles]
             score=max(scores)
             if self.score_mode=="sum_capped":
@@ -76,7 +77,7 @@ class ScenarioSession(CoreSession):
                     occupied.update(keys)
                 # An accepted AB score is already represented by its scenario path.
                 # Standalone facts already contained in a scenario cannot add a second vote.
-                for observation in sorted(observed,key=lambda s:-standalone.get(s.rule_id,0)):
+                for observation in sorted(eligible,key=lambda s:-standalone.get(s.rule_id,0)):
                     if observation.state!="MATCHED" or observation.rule_id not in standalone:continue
                     keys={(e.source_id,e.start,e.end) for e in observation.evidence}
                     if keys & occupied:continue
