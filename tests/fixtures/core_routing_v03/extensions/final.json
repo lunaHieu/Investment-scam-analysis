@@ -1,0 +1,346 @@
+[
+  {
+    "id": "F01-positive",
+    "texts": [
+      "Thông báo bổ sung. Gói A, yêu cầu P01. Bạn đã nhận khoản rút 100 VND.",
+      "Thông báo bổ sung. Gói A, yêu cầu P01. Bạn phải nạp 200 VND trước 10 giờ nếu không mất quyền đầu tư."
+    ],
+    "party": "Đại diện Nam"
+  },
+  {
+    "id": "F01-control",
+    "texts": [
+      "Thông báo bổ sung. Gói A, yêu cầu P01. Bạn đã nhận khoản rút 100 VND.",
+      "Thông báo bổ sung. Gói A, yêu cầu P01. Bạn phải nạp 100 VND trước 10 giờ nếu không mất quyền đầu tư."
+    ],
+    "party": "Đại diện Nam"
+  },
+  {
+    "id": "F02-positive",
+    "texts": [
+      "Thông báo bổ sung. Hãy đầu tư gói A, chúng tôi cam kết bao lỗ toàn bộ. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Yêu cầu P01, tài khoản BANKX:AX."
+    ],
+    "party": "Đại diện Nam"
+  },
+  {
+    "id": "F02-control",
+    "texts": [
+      "Thông báo bổ sung. Hãy đầu tư gói A, chúng tôi công bố lợi nhuận quá khứ. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Yêu cầu P01, tài khoản BANKX:AX."
+    ],
+    "party": "Đại diện Nam"
+  },
+  {
+    "id": "F03-positive",
+    "texts": [
+      "Thông báo bổ sung. Hãy đầu tư gói A, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Yêu cầu P01, tài khoản BANKX:AX. Cấm liên hệ hotline công ty để kiểm tra trước giao dịch."
+    ],
+    "party": "Đại diện Nam"
+  },
+  {
+    "id": "F03-control",
+    "texts": [
+      "Thông báo bổ sung. Hãy đầu tư gói A, bạn tự quyết định mọi giao dịch sau khi tham khảo. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Yêu cầu P01, tài khoản BANKX:AX. Cấm liên hệ hotline công ty để kiểm tra trước giao dịch."
+    ],
+    "party": "Đại diện Nam"
+  },
+  {
+    "id": "F04-positive",
+    "texts": [
+      "Thông báo bổ sung. Gói A, yêu cầu P01. Đổi tài khoản BANKX:OLD sang BANKX:AX. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Tài khoản BANKX:AX. Bạn phải nạp 200 VND nếu không mất quyền đầu tư."
+    ],
+    "party": "Đại diện Nam",
+    "transactions": {
+      "provenance": "SIMULATED",
+      "accounts": [
+        {
+          "subject": "A",
+          "opened_at": "2025-01-01T00:00:00+07:00",
+          "coverage_from": "2025-01-01T00:00:00+07:00",
+          "coverage_until": "2026-12-01T00:00:00+07:00",
+          "gaps": []
+        }
+      ],
+      "requests": [
+        {
+          "id": "Q",
+          "subject": "A",
+          "target": "Gói A",
+          "recipient": "BANKX:AX",
+          "amount": 200,
+          "currency": "VND",
+          "as_of": "2026-11-19T12:00:00+07:00"
+        }
+      ],
+      "entries": [
+        {
+          "id": "old",
+          "subject": "A",
+          "target": "Gói A",
+          "recipient": "BANKX:OLD",
+          "amount": 50,
+          "currency": "VND",
+          "direction": "OUT",
+          "status": "POSTED",
+          "occurred_at": "2026-11-15T00:00:00+07:00",
+          "observed_at": "2026-11-15T00:00:00+07:00"
+        }
+      ],
+      "references": []
+    },
+    "transaction_links": [
+      [
+        "m0",
+        "Q"
+      ]
+    ]
+  },
+  {
+    "id": "F04-control",
+    "texts": [
+      "Thông báo bổ sung. Gói A, yêu cầu P01. Đổi tài khoản BANKX:AX sang BANKX:AX. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Tài khoản BANKX:AX. Bạn phải nạp 200 VND nếu không mất quyền đầu tư."
+    ],
+    "party": "Đại diện Nam",
+    "transactions": {
+      "provenance": "SIMULATED",
+      "accounts": [
+        {
+          "subject": "A",
+          "opened_at": "2025-01-01T00:00:00+07:00",
+          "coverage_from": "2025-01-01T00:00:00+07:00",
+          "coverage_until": "2026-12-01T00:00:00+07:00",
+          "gaps": []
+        }
+      ],
+      "requests": [
+        {
+          "id": "Q",
+          "subject": "A",
+          "target": "Gói A",
+          "recipient": "BANKX:AX",
+          "amount": 200,
+          "currency": "VND",
+          "as_of": "2026-11-19T12:00:00+07:00"
+        }
+      ],
+      "entries": [
+        {
+          "id": "old",
+          "subject": "A",
+          "target": "Gói A",
+          "recipient": "BANKX:OLD",
+          "amount": 50,
+          "currency": "VND",
+          "direction": "OUT",
+          "status": "POSTED",
+          "occurred_at": "2026-11-15T00:00:00+07:00",
+          "observed_at": "2026-11-15T00:00:00+07:00"
+        }
+      ],
+      "references": []
+    },
+    "transaction_links": [
+      [
+        "m0",
+        "Q"
+      ]
+    ]
+  },
+  {
+    "id": "F05-positive",
+    "texts": [
+      "Thông báo bổ sung. Gói A, yêu cầu P01. Tuyển người đầu tư để nhận hoa hồng từ vốn góp của cấp gián tiếp. Bạn phải nạp tiền trước 10 giờ nếu không mất quyền hưởng thưởng."
+    ],
+    "party": "Đại diện Nam"
+  },
+  {
+    "id": "F05-control",
+    "texts": [
+      "Thông báo bổ sung. Gói A, yêu cầu P01. Tuyển người đầu tư để nhận hoa hồng từ vốn góp của cấp trực tiếp. Bạn phải nạp tiền trước 10 giờ nếu không mất quyền hưởng thưởng."
+    ],
+    "party": "Đại diện Nam"
+  },
+  {
+    "id": "F06-positive",
+    "texts": [
+      "Thông báo bổ sung. Gói A, yêu cầu P01. Phải chuyển tiền đầu tư và nói dối mục đích với ngân hàng. Cấm liên hệ hotline công ty để kiểm tra trước giao dịch."
+    ],
+    "party": "Đại diện Nam"
+  },
+  {
+    "id": "F06-control",
+    "texts": [
+      "Thông báo bổ sung. Gói A, yêu cầu P01. Phải chuyển tiền đầu tư và nói dối mục đích với ngân hàng. Bạn nên gọi hotline công ty để kiểm chứng."
+    ],
+    "party": "Đại diện Nam"
+  },
+  {
+    "id": "F07-positive",
+    "texts": [
+      "Thông báo bổ sung. Gói A, yêu cầu P01. Phải chuyển tiền đầu tư vào tài khoản BANKX:AX."
+    ],
+    "party": "Đại diện Nam",
+    "transactions": {
+      "provenance": "SIMULATED",
+      "accounts": [
+        {
+          "subject": "A",
+          "opened_at": "2025-01-01T00:00:00+07:00",
+          "coverage_from": "2025-01-01T00:00:00+07:00",
+          "coverage_until": "2026-12-01T00:00:00+07:00",
+          "gaps": []
+        }
+      ],
+      "requests": [
+        {
+          "id": "Q",
+          "subject": "A",
+          "target": "Gói A",
+          "recipient": "BANKX:AX",
+          "amount": 200,
+          "currency": "VND",
+          "as_of": "2026-11-19T12:00:00+07:00"
+        }
+      ],
+      "entries": [
+        {
+          "id": "old",
+          "subject": "A",
+          "target": "Gói A",
+          "recipient": "BANKX:OLD",
+          "amount": 50,
+          "currency": "VND",
+          "direction": "OUT",
+          "status": "POSTED",
+          "occurred_at": "2026-11-15T00:00:00+07:00",
+          "observed_at": "2026-11-15T00:00:00+07:00"
+        }
+      ],
+      "references": [
+        {
+          "source": "MOCK-LIST",
+          "version": "demo-1",
+          "scope": "INVESTMENT",
+          "recipient": "BANKX:AX",
+          "published_at": "2026-01-01T00:00:00+07:00",
+          "valid_from": "2026-01-01T00:00:00+07:00",
+          "valid_until": "2027-01-01T00:00:00+07:00",
+          "revoked_at": null
+        }
+      ]
+    },
+    "transaction_links": [
+      [
+        "m0",
+        "Q"
+      ]
+    ]
+  },
+  {
+    "id": "F07-control",
+    "texts": [
+      "Thông báo bổ sung. Gói A, yêu cầu P01. Phải chuyển tiền đầu tư vào tài khoản BANKX:AX."
+    ],
+    "party": "Đại diện Nam",
+    "transactions": {
+      "provenance": "SIMULATED",
+      "accounts": [
+        {
+          "subject": "A",
+          "opened_at": "2025-01-01T00:00:00+07:00",
+          "coverage_from": "2025-01-01T00:00:00+07:00",
+          "coverage_until": "2026-12-01T00:00:00+07:00",
+          "gaps": []
+        }
+      ],
+      "requests": [
+        {
+          "id": "Q",
+          "subject": "A",
+          "target": "Gói A",
+          "recipient": "BANKX:AX",
+          "amount": 200,
+          "currency": "VND",
+          "as_of": "2026-11-19T12:00:00+07:00"
+        }
+      ],
+      "entries": [
+        {
+          "id": "old",
+          "subject": "A",
+          "target": "Gói A",
+          "recipient": "BANKX:OLD",
+          "amount": 50,
+          "currency": "VND",
+          "direction": "OUT",
+          "status": "POSTED",
+          "occurred_at": "2026-11-15T00:00:00+07:00",
+          "observed_at": "2026-11-15T00:00:00+07:00"
+        }
+      ],
+      "references": [
+        {
+          "source": "MOCK-LIST",
+          "version": "demo-1",
+          "scope": "INVESTMENT",
+          "recipient": "BANKX:AX",
+          "published_at": "2026-01-01T00:00:00+07:00",
+          "valid_from": "2026-01-01T00:00:00+07:00",
+          "valid_until": "2027-01-01T00:00:00+07:00",
+          "revoked_at": "2026-11-19T12:00:00+07:00"
+        }
+      ]
+    },
+    "transaction_links": [
+      [
+        "m0",
+        "Q"
+      ]
+    ]
+  },
+  {
+    "id": "F08-positive",
+    "texts": [
+      "Thông báo bổ sung. Gói A, yêu cầu P01. Tôi đại diện công ty Orion. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Tài khoản BANKX:AX."
+    ],
+    "party": "Đại diện Nam",
+    "authority_references": [
+      {
+        "source_id": "authority-demo",
+        "version": "v1",
+        "authorized": true,
+        "scope": "BENEFICIARY_AUTHORITY",
+        "provenance": "SIMULATED",
+        "party": "đại diện nam",
+        "target": "Gói A",
+        "recipient": "bankx:ax",
+        "denies_collection": true,
+        "published_at": "2026-01-01T00:00:00+07:00",
+        "valid_from": "2026-01-01T00:00:00+07:00",
+        "valid_until": "2027-01-01T00:00:00+07:00"
+      }
+    ]
+  },
+  {
+    "id": "F08-control",
+    "texts": [
+      "Thông báo bổ sung. Gói A, yêu cầu P01. Tôi đại diện công ty Orion. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Tài khoản BANKX:AX."
+    ],
+    "party": "Đại diện Nam",
+    "authority_references": [
+      {
+        "source_id": "authority-demo",
+        "version": "v1",
+        "authorized": true,
+        "scope": "BENEFICIARY_AUTHORITY",
+        "provenance": "SIMULATED",
+        "party": "đại diện nam",
+        "target": "Gói A",
+        "recipient": "bankx:ax",
+        "denies_collection": false,
+        "published_at": "2026-01-01T00:00:00+07:00",
+        "valid_from": "2026-01-01T00:00:00+07:00",
+        "valid_until": "2027-01-01T00:00:00+07:00"
+      }
+    ]
+  }
+]

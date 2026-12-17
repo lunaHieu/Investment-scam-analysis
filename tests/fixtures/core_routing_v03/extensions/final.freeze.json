@@ -1,0 +1,13 @@
+{
+  "phase": "FINAL_CHALLENGE_LOCK_BEFORE_EXECUTION",
+  "parent_commit": "d69617d703d59869c033da5849ec1ad8f87eb12b",
+  "selected_mode": "max",
+  "files": {
+    "src/eng01/domain/core_extensions.py": "4fa852685ec5a97bde138a7c529887263ba034085c1f437113d305801e8ca2bc",
+    "src/eng01/application/core_scenario_session.py": "29f940038ad83f2acf656c7fecfcc1b9f1f1c809849521a23d75de5c1d1d8017",
+    "scripts/evaluate_core_020_ce.py": "c870e3f705ac5b05aeb9aabff8e70e8891fb9a8d408bd58cd9b98f6f1fbd5122",
+    "tests\\fixtures\\core_routing_v03\\extensions\\final.json": "e87bce62123f9f3e53f1715a516d269661c1ed57d6f415df5d6ba228c01024ed",
+    "tests\\fixtures\\core_routing_v03\\extensions\\final.labels.json": "169867ea32017018cdb40cf099f2c2ebcdb25aaad840b9ac3898992eb31cf9ec"
+  },
+  "limitation": "Same-AI synthetic counterfactuals in eight existing families."
+}

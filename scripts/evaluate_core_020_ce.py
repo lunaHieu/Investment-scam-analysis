@@ -136,6 +136,11 @@ def evaluate(*,include_confirmation=True):
         results=[play(r) for r in rows]
         report["confirmation"]=dict(input_sha256=locked["input_sha256"],metrics=metrics(results,locked),results=results,
             sample_limit="24 synthetic cases, eight families; fewer than 30 original cases per rule/state. No activation qualification.")
+    if include_confirmation:
+        final_rows,final_gold=_load("final")
+        final_results=[play(r) for r in final_rows]
+        report["final_challenge"]=dict(input_sha256=final_gold["input_sha256"],metrics=metrics(final_results,final_gold),results=final_results,
+            limitation="New counterfactuals within the same eight synthetic families, not independent natural-channel qualification.")
     fixture=ROOT/"tests/fixtures/core_routing_v03/transactions"
     raw=json.loads((fixture/"input.json").read_text("utf8"))
     labels=json.loads((fixture/"labels.json").read_text("utf8"))
@@ -171,7 +176,8 @@ def main():
     print("Transaction deviations:",len(report["deviations"]))
     print("Development exact:",report["development_modes"]["max"]["metrics"]["exact_cases"],"/24")
     if "confirmation" in report:
-        print("Confirmation exact:",report["confirmation"]["metrics"]["exact_cases"],"/24")
+        print("Confirmation regression exact:",report["confirmation"]["metrics"]["exact_cases"],"/24")
+        print("Final challenge exact:",report["final_challenge"]["metrics"]["exact_cases"],"/16")
     # Measurements may have errors without qualifying activation. Fail only on a contract invariant.
     invariants=all(r["turns"]<=3 and r["ml_calls"]==r["fusion_calls"]==0
         for mode in report["development_modes"].values() for r in mode["results"])
