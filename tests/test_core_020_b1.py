@@ -146,4 +146,3 @@ def test_b1_cross_speaker_topup_out_of_scope_and_per_obligation_retraction():
     assert t_ac.matched_combinations == ()
     assert t_ac.has_immediate_payment is True
     assert t_ac.retracted is False
-
