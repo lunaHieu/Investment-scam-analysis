@@ -149,10 +149,16 @@ def _action_units(text: str):
         r"(?<=[.!?;])\s+|,\s+(?=(?:nhưng|còn|riêng)\b)|(?:,\s*|\s+và\s+)(?=(?:phí|thuế)\b)",
         text, re.I,
     ):
-        left = _fold(text[boundaries[-1]:separator.start()])
-        if (re.match(r"(?:phí|thuế)\b", text[separator.end():], re.I)
-                and not separator.group().isspace() and not _EXTERNAL_PAY_RE.search(left)):
-            continue
+        if not separator.group().isspace() and re.match(r"(?:phí|thuế)\b", text[separator.end():], re.I):
+            left = _fold(text[boundaries[-1]:separator.start()])
+            right = _fold(re.split(r"[.!?;,]", text[separator.end():], maxsplit=1)[0])
+            # Coordinated charges share one payment condition unless the next charge
+            # has its own terms. Do not cut the common deadline off the first item.
+            if not _EXTERNAL_PAY_RE.search(left) or not (
+                _OPTIONAL_FEE_RE.search(right) or _DEDUCTED_RE.search(right)
+                or _VOLUNTARY_TOPUP_RE.search(right) or re.search(r"\b(?:phai|can|yeu cau) nop\b", right)
+            ):
+                continue
         boundaries.append(separator.end())
     boundaries.append(len(text))
     pending = None
@@ -381,35 +387,37 @@ def evaluate_core_case(
             has_withdraw_or_block = bool(_WITHDRAW_RE.search(folded) or _BLOCK_RE.search(folded))
             has_external = bool(_EXTERNAL_PAY_RE.search(folded))
             has_mandatory_link = bool(_MANDATORY_PAY_LINK_RE.search(folded))
-            ob_match = _OBLIGATION_RE.search(folded)
-            obligation = ob_match.group("obligation") if ob_match else "unknown_obligation"
 
             if has_withdraw_or_block and has_external and has_mandatory_link:
                 is_reminder_or_installment = bool(_REMINDER_RE.search(folded) or _INSTALLMENT_RE.search(folded))
                 immediate = _requires_immediate_payment(part)
-                sig = (speaker_key, role, obligation, folded, immediate)
-                previous = next((e for e in bucket["fin_r05_events"]
-                                 if e["active"] and e["signature"] == sig), None)
                 _add_evidence(bucket, ev_ref)
-                if is_reminder_or_installment or (previous and (previous["direct"] or not direct)):
+                if is_reminder_or_installment:
                     continue
-                if previous:
-                    # Supersede the weaker copy at the original's own turn, never backdate it.
-                    previous["active"] = False
                 destination = _DESTINATION_RE.search(folded)
-                bucket["fin_r05_events"].append({
-                    "direct": direct,
-                    "evidence_id": ev_ref.evidence_id,
-                    "destination": sha256(destination[1].encode()).hexdigest()[:16] if destination else None,
-                    "signature": sig,
-                    "turn": turn_idx,
-                    "side": role,
-                    "speaker": speaker_key,
-                    "obligation": obligation,
-                    "has_block": bool(_BLOCK_RE.search(folded)),
-                    "immediate": immediate,
-                    "active": True,
-                })
+                obligations = dict.fromkeys(m.group() for m in _OBLIGATION_RE.finditer(folded))
+                for obligation in obligations or ("unknown_obligation",):
+                    sig = (speaker_key, role, obligation, folded, immediate)
+                    previous = next((e for e in bucket["fin_r05_events"]
+                                     if e["active"] and e["signature"] == sig), None)
+                    if previous and (previous["direct"] or not direct):
+                        continue
+                    if previous:
+                        # Supersede the weaker copy at the original's own turn, never backdate it.
+                        previous["active"] = False
+                    bucket["fin_r05_events"].append({
+                        "direct": direct,
+                        "evidence_id": ev_ref.evidence_id,
+                        "destination": sha256(destination[1].encode()).hexdigest()[:16] if destination else None,
+                        "signature": sig,
+                        "turn": turn_idx,
+                        "side": role,
+                        "speaker": speaker_key,
+                        "obligation": obligation,
+                        "has_block": bool(_BLOCK_RE.search(folded)),
+                        "immediate": immediate,
+                        "active": True,
+                    })
 
             elif (
                 has_withdraw_or_block
@@ -499,7 +507,7 @@ def evaluate_core_case(
                 obligations=obligations,
                 destination_keys=tuple(sorted({e["destination"] for e in active_events
                                                if e["immediate"] and e["destination"]})),
-                payment_evidence_ids=tuple(e["evidence_id"] for e in active_events if e["immediate"]),
+                payment_evidence_ids=tuple(dict.fromkeys(e["evidence_id"] for e in active_events if e["immediate"])),
                 retracted=retracted,
                 has_positive_exclusion_basis=bucket["positive_exclusion"] and not active_events and not bucket["unresolved_request"],
                 has_explicit_target=bucket["explicit_target"],

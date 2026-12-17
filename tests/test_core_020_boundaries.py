@@ -346,3 +346,13 @@ def test_self_reported_conflict_does_not_finalize_original_claim():
     receipt = answer(s, r, "Đã hủy yêu cầu nộp phí mở khóa.")
     assert receipt.processing_status == "INCONCLUSIVE"
     assert receipt.case_score == 85 and receipt.targets[0].actions
+
+
+@pytest.mark.parametrize("separator", [" và ", ", "])
+def test_joint_payment_keeps_deadline_and_partial_retraction_cannot_clear_it(separator):
+    debt = DEMAND.replace("thuế", "phí xác minh" + separator + "thuế")
+    initial = evaluate_core_case(_case(debt)).targets[0]
+    assert initial.has_immediate_payment and not initial.matched_combinations
+    assert set(initial.obligations) == {"phi xac minh", "thue"}
+    after = evaluate_core_case(pair("Hủy yêu cầu nộp phí xác minh gói Alpha.", first=debt)).targets[0]
+    assert after.obligations == ("thue",) and after.has_immediate_payment
