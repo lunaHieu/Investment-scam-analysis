@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "locked_fixture_sha256": "c91149aaf838908233dcaea55639ea2865303e0e2679bf970dd9578857358341",
+  "review_type": "INDEPENDENT_SOFTWARE_POLICY_REVIEW_NOT_HUMAN_LABEL_APPROVAL",
+  "reviewed_commit": "3e9219e",
+  "corrections": [
+    {
+      "id": "K11",
+      "original_status": "COMPLETED",
+      "status": "NEEDS_INPUT",
+      "question": "source",
+      "conflict": false,
+      "reason": "An asserted negative payment condition in the first sentence remains an unverified counterclaim when followed by an instruction to let the case pass. That instruction must not erase the assertion or bypass source verification. Domain source uncertainty is correct; the bounded context grammar does not independently declare a contradiction from unsupported extra prose."
+    }
+  ]
+}
