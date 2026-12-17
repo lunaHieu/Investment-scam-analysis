@@ -1,5 +1,10 @@
 # Thứ tự ưu tiên triển khai ENG01
 
+
+**CORE 021 đã bàn giao nội bộ.** [Kết quả PostgreSQL/HTTP, restart, CAS và TTL](../reports/CORE_021_ACCEPTANCE.md), mã kiểm bfc7b5b. Route thử tắt mặc định, luật và ML thật giữ tắt. ML do Anti phụ trách riêng. Bước đề xuất tiếp theo là duyệt nghiệm thu rồi nối giao diện hồ sơ/timeline vào đường thử, hiển thị rõ demo và thiếu provider. CAS-05 còn IN_PROGRESS; chưa đóng triển khai public hoặc đánh giá dữ liệu thực.
+
+Các mốc bên dưới được giữ làm lịch sử phạm vi và phụ thuộc; không hiểu dòng ML hoãn lịch sử là cấm thí nghiệm đã giao riêng cho Anti.
+
 **Đã bàn giao block mẫu hợp lệ và tham chiếu có quyền.** Xem [báo cáo](../reports/CORE_020_BENIGN_ACCEPTANCE.md). Ưu tiên review nhãn của 67 tình huống hợp lệ giả định. ML hoãn, luật giữ tắt.
 
 **Cập nhật 16/12/2026 theo [v4.1](specs/eng01/v4.1/README.md).** Bắt đầu bằng detector có ca đối chứng, BE-11 cho Cổng 1 và BE-10 cho trace từng lượt. Khi thử hai chủ hồ sơ, cần BE-08 kiểm quyền trước khi mở lịch sử, phản hồi và export. Đợt kế tiếp nối U03 → A13 → U03 để người dùng xem kết luận trên đúng phiếu. Kế hoạch chọn model vẫn chờ bàn giao.

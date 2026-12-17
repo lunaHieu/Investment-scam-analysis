@@ -10,7 +10,7 @@
 
 **Spec:** specs/020-core-routing/spec.md; specs/020-core-routing/acceptance-and-next.md; docs/rulebase/v0.3/07-routing.md; reports/CORE_020_BENIGN_ACCEPTANCE.md; AGENTS.md và constitution. Khi được duyệt tạo specs/021-core-session-persistence/{spec,plan,tasks}.md trước implementation.
 
-**Trạng thái:** ĐỀ XUẤT CHỜ DUYỆT. Chưa chạy migration, sửa source, tạo endpoint hoặc thay cấu hình.
+**Trạng thái:** Chủ dự án đã duyệt toàn block. Đã bàn giao thử nghiệm nội bộ, mã kiểm bfc7b5b; xem [báo cáo](../../../reports/CORE_021_ACCEPTANCE.md). Mặc định vận hành giữ nguyên.
 
 ## Hiện trạng và lý do chọn
 
@@ -129,4 +129,4 @@ Không quy đổi test phần mềm thành precision/recall kênh thật. Chất
 
 ## Change Ledger của lượt lập kế hoạch
 
-Chỉ tạo tài liệu đề xuất này và cập nhật HANDOFF local. Chưa sửa source, DB, API, backlog trạng thái hoặc cấu hình runtime.
+Tại thời điểm lập kế hoạch chỉ tạo tài liệu và HANDOFF. Khi thực thi đã bổ sung spec021, source, migration, API opt-in, kiểm thử và báo cáo theo phê duyệt; backlog cập nhật bằng minh chứng, không bật runtime.

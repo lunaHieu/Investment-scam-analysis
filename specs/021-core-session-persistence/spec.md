@@ -17,3 +17,6 @@ A request owns one original session; PUT preserves quota even reopening with cha
 Explicit typed data whitelist; schema, core config/dependency context digest and content checksum. No pickle, port, lock or arbitrary module names. Preserve original session identity, answers, cached fusion, evaluation, actions and trace. Reject unknown schema, config or inconsistent counters/results.
 ## Database
 Core session FK request+owner, command receipts keyed request/hash; runtime cannot read/write tables directly. Security-definer SQL functions recheck existing owner principals; read snapshot outside processing transaction; commit under request lock with generation CAS and final live checks. Expiry denies all access then bounded purge removes raw snapshots/receipts.
+
+## Delivery evidence
+Code bfc7b5b, reports/CORE_021_ACCEPTANCE.md and CORE_021_RESULTS.json. K1–K8 met in approved internal test scope; no operational release or empirical fraud-quality approval.
