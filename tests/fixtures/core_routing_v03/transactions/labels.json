@@ -1,0 +1,26 @@
+{
+  "Q1": [
+    "MATCHED",
+    "MATCHED",
+    "EXCLUDED",
+    "EXCLUDED",
+    "EXCLUDED",
+    "MATCHED"
+  ],
+  "Q2": [
+    "EXCLUDED",
+    "EXCLUDED",
+    "MATCHED",
+    "MATCHED",
+    "MATCHED",
+    "EXCLUDED"
+  ],
+  "Q3": [
+    "UNKNOWN",
+    "UNKNOWN",
+    "UNKNOWN",
+    "EXCLUDED",
+    "UNKNOWN",
+    "UNKNOWN"
+  ]
+}
