@@ -69,18 +69,24 @@ class ScenarioSession(CoreSession):
             score=max(scores)
             if self.score_mode=="sum_capped":
                 occupied=set()
+                represented=set()
+                def fact_key(s):
+                    return (s.rule_id,s.party,s.action,s.recipient,s.amount,s.currency,s.obligation)
+                by_signal={s.signal_id:s for s in eligible}
                 total=0
                 for path in sorted(selected,key=lambda p:(-p.score,p.code)):
                     keys={(e.source_id,e.start,e.end) for e in path.evidence}
                     if keys & occupied:continue
                     total+=path.score
                     occupied.update(keys)
+                    represented.update(fact_key(by_signal[x]) for x in path.signal_ids if x in by_signal)
                 # An accepted AB score is already represented by its scenario path.
                 # Standalone facts already contained in a scenario cannot add a second vote.
                 for observation in sorted(eligible,key=lambda s:-standalone.get(s.rule_id,0)):
                     if observation.state!="MATCHED" or observation.rule_id not in standalone:continue
                     keys={(e.source_id,e.start,e.end) for e in observation.evidence}
-                    if keys & occupied:continue
+                    if keys & occupied or fact_key(observation) in represented:continue
+                    represented.add(fact_key(observation))
                     total+=standalone[observation.rule_id]
                     occupied.update(keys)
                 score=max(t.score,min(100,total))
