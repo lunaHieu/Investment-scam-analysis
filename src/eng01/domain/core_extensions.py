@@ -1,5 +1,5 @@
 """Offline v0.3 observation and scenario evaluation with explicit evidence bindings."""
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, replace
 from datetime import datetime
 from decimal import Decimal
 from itertools import product
@@ -109,7 +109,7 @@ class ExtensionConfig:
 
 def _binding(text):
     target, explicit = _extract_target_id(text,_fold(text))
-    action=re.search(r"\b(?:yeu cau|ma thanh toan)\s+([a-z][a-z0-9_-]*)\b",_fold(text))
+    action=re.search(r"\b(?:yeu cau|ma thanh toan)\s+([a-z][a-z0-9_-]*[0-9][a-z0-9_-]*)\b",_fold(text))
     recipient=re.search(r"\b(?:tai khoan|nguoi nhan)\s+([a-z0-9]+:[a-z0-9]+)\b",_fold(text))
     replacement=re.search(r"doi tai khoan [a-z0-9]+:[a-z0-9]+ sang ([a-z0-9]+:[a-z0-9]+)",_fold(text))
     return target if explicit else None,action[1] if action else None,replacement[1] if replacement else recipient[1] if recipient else None
@@ -141,6 +141,7 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
            if case.messages else [(f"msg_{s.source.source_id}",s,None) for s in case.sources[:count]])
     signals=[]
     names={}
+    cancellations=[]
     def add(rule,state,target,party,action,turn,refs,reason,prov,**kw):
         target=names.setdefault(_identity(target),target) if target else None
         item=Signal(f"x{len(signals)+1}",rule,state,target,party,action,turn,refs,reason,prov,**kw)
@@ -154,18 +155,26 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
         target,action,recipient=_binding(text)
         role=_infer_role(speaker,mid,speaker_roles)
         party=_identity(speaker) if speaker and role=="PROMOTER" else None
-        # Clauses are separate action evidence. Binding is explicit in their source.
+        active_target,active_action=target,action
+        # Clauses advance scope only on explicit target/request markers.
         for match in re.finditer(r"[^.!?;]+[.!?;]?",text):
             part=match.group().strip()
             if not part:continue
             start=match.start()+len(match.group())-len(match.group().lstrip())
             f=_fold(part)
-            local_target,_,local_recipient=_binding(part)
-            bound=local_target or target
+            local_target,local_action,local_recipient=_binding(part)
+            if local_target and active_target and _identity(local_target)!=_identity(active_target):
+                active_action=None
+            active_target=local_target or active_target
+            active_action=local_action or active_action
+            bound=active_target
+            action=active_action
             recv=local_recipient or recipient
             ref=_evidence(ctx,start,match.end())
             refs=(ref.model_copy(update={"role":role,"provenance":cs.provenance}),)
             excluded=bool(NEGATIVE.search(_fold(text))) or bool(re.search('[“”"]',text))
+            if re.search(r"\bhuy yeu cau\b",f) and not re.search(r"\b(?:khong|chua|se|neu|de nghi)\b",f) and not excluded:
+                cancellations.append((bound,party,action,turn,refs,cs.provenance))
             for rule,patterns in PATTERNS.items():
                 if not re.search(HINTS[rule],f):continue
                 complete=all(re.search(p,f) for p in patterns)
@@ -177,6 +186,8 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
                     "SCOPE_EXCLUDED" if excluded else "EXPLICIT_ACTION" if complete else "MISSING_ACTION_CONTEXT",
                     cs.provenance,recipient=recv,amount=Decimal(money[1].replace(",",".")) if money else None,
                     currency=money[2] if money else None)
+        source_actions=set(re.findall(r"yeu cau ([a-z][a-z0-9_-]*[0-9][a-z0-9_-]*)",_fold(text)))
+        if len(source_actions)>1:action=None
         for m in migrated:
             if m.message_id!=mid:continue
             add(m.rule_id,m.state,m.target_id,party,action,turn,m.evidence,
@@ -210,6 +221,11 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
                 elif rule=="URL_R04" and configured and config.shorteners:
                     state="MATCHED" if host in config.shorteners else "EXCLUDED"
                 add(rule,state,target,party,action,turn,refs,"VERSIONED_URL_REFERENCE" if state!="NOT_CONFIGURED" else "URL_REFERENCE_MISSING",cs.provenance,recipient=recipient)
+    for target,party,action,turn,refs,provenance in cancellations:
+        if not all((target,party,action)) or provenance!="USER_PROVIDED":continue
+        signals=[replace(s,state="EXCLUDED",reason="AUTHORIZED_ACTION_RETRACTION",evidence=(*s.evidence,*refs))
+                 if s.turn<turn and s.target and _identity(s.target)==_identity(target)
+                 and s.party==party and s.action==action else s for s in signals]
     # Domain T outputs must bind to an observed, explicit payment request with the same target/recipient.
     if transactions is not None and "T" not in disabled_groups:
         for mid,qid in (transaction_links or {}).items():
@@ -217,10 +233,15 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
             turn=[i[0] for i in items].index(mid)+1
             q=next((q for q in transactions["requests"] if q["id"]==qid),None)
             if q is None:raise ValueError("Missing transaction request")
+            observed_at=case.messages[turn-1].occurred.at if case.messages else None
+            if observed_at is None or datetime.fromisoformat(q["as_of"])!=observed_at:
+                continue
             payments=[s for s in signals if s.turn==turn and s.rule_id=="PAY" and s.state=="MATCHED"
                       and s.target and _fold(s.target)==_fold(q["target"]) and s.recipient==q["recipient"].lower()]
             if not payments:continue
             p=payments[0]
+            if p.amount is not None and (Decimal(str(p.amount))!=Decimal(str(q.get("amount"))) or p.currency!=str(q.get("currency","")).lower()):
+                continue
             for t in evaluate_transactions(transactions,qid):
                 add(t.rule_id,t.state,p.target,p.party,p.action,turn,p.evidence,t.reason,"SIMULATED",
                     recipient=p.recipient,dependencies=t.locators)

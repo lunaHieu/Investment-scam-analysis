@@ -22,7 +22,7 @@ def make(texts,*,party="Đại diện Nam"):
 def transaction(recipient="BANKX:AX"):
     return dict(provenance="SIMULATED",accounts=[dict(subject="A",opened_at="2025-01-01T00:00:00+07:00",
          coverage_from="2025-01-01T00:00:00+07:00",coverage_until="2026-12-01T00:00:00+07:00",gaps=[])],
-        requests=[dict(id="Q",subject="A",target="Gói A",recipient=recipient,amount=100,currency="VND",as_of="2026-11-19T12:00:00+07:00")],
+        requests=[dict(id="Q",subject="A",target="Gói A",recipient=recipient,amount=200,currency="VND",as_of="2026-11-19T12:00:00+07:00")],
         entries=[dict(id="old",subject="A",target="Gói A",recipient="BANKX:OLD",amount=50,currency="VND",direction="OUT",
             status="POSTED",occurred_at="2026-11-15T00:00:00+07:00",observed_at="2026-11-15T00:00:00+07:00")],
         references=[dict(source="MOCK-LIST",version="demo-1",scope="INVESTMENT",recipient=recipient,
@@ -106,3 +106,26 @@ def test_url_exact_reference_and_brand_boundary():
 
 def test_registry_has_38_ids():
     assert len(RULE_IDS)==len(set(RULE_IDS))==38
+
+def test_two_actions_in_one_message_never_combine():
+    text=("Gói A, yêu cầu P01. Tuyển người đầu tư để nhận hoa hồng từ vốn góp của cấp gián tiếp. "
+          "Gói B, yêu cầu P02. Bạn phải nạp tiền nếu không mất quyền hưởng thưởng.")
+    _,scenarios=run([text])
+    assert "C07" not in [s.code for s in scenarios]
+
+
+def test_future_transaction_knowledge_does_not_create_warning():
+    data=transaction()
+    data["requests"][0]["as_of"]="2026-11-25T12:00:00+07:00"
+    data["references"][0]["published_at"]="2026-11-24T12:00:00+07:00"
+    _,scenarios=run(PROFILES["C09"],transactions=data,transaction_links={"m0":"Q"})
+    assert "C09" not in [s.code for s in scenarios]
+
+
+@pytest.mark.parametrize("speaker",["Đại diện Nam","Đại diện Nga","Khách hàng"])
+def test_cancellation_authority(speaker):
+    texts=PROFILES["C07"]+["Gói A, yêu cầu P01. Hủy yêu cầu nạp P01 và bỏ điều kiện nạp để hưởng thưởng."]
+    c=make(texts)
+    c=c.model_copy(update={"messages":(*c.messages[:-1],c.messages[-1].model_copy(update={"speaker":speaker}))})
+    _,scenarios=evaluate_extensions(c)
+    assert ("C07" in [s.code for s in scenarios]) == (speaker!="Đại diện Nam")
