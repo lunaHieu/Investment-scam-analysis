@@ -82,3 +82,46 @@ def test_ambiguous_latest_recipient():
     b.update(a);b.update(id="B",recipient="BANK-Z:AZ")
     d["entries"] += [a,b]
     assert evaluate_transactions(d,"Q1")[4].state=="UNKNOWN"
+
+
+@pytest.mark.parametrize("recipient",[None,""])
+def test_latest_unknown_recipient(recipient):
+    d=sample()
+    d["entries"][8]["recipient"]=recipient
+    d["entries"][8]["occurred_at"]="2026-11-20T11:00:00+07:00"
+    d["entries"][8]["observed_at"]="2026-11-20T11:00:00+07:00"
+    assert evaluate_transactions(d,"Q1")[4].state=="UNKNOWN"
+
+
+def test_future_correction_not_visible():
+    d=sample();original=evaluate_transactions(d,"Q1")
+    e=copy.deepcopy(d["entries"][0]);e["amount"]+=1
+    e["observed_at"]="2027-01-01T00:00:00+07:00"
+    d["entries"].append(e)
+    assert evaluate_transactions(d,"Q1")==original
+
+
+def test_no_previous_target_is_unknown():
+    d=sample()
+    for e in d["entries"]:e["target"]="OTHER"
+    assert evaluate_transactions(d,"Q1")[4].state=="UNKNOWN"
+
+
+def test_all_findings_trace_request_and_coverage():
+    for finding in evaluate_transactions(sample(),"Q2"):
+        assert finding.locators and any("requests" in ref for ref in finding.locators)
+        if finding.rule_id=="T04":assert any("references" in ref for ref in finding.locators)
+
+
+@pytest.mark.parametrize("field",["amount","currency"])
+def test_missing_amount_data_affects_only_t02(field):
+    d=sample();d["requests"][0].pop(field)
+    r=evaluate_transactions(d,"Q1")
+    assert r[0].state==r[5].state=="MATCHED" and r[1].state=="UNKNOWN"
+
+
+@pytest.mark.parametrize("value",[None,"NaN",True])
+def test_invalid_historical_amount_does_not_erase_other_observations(value):
+    d=sample();d["entries"][0]["amount"]=value
+    r=evaluate_transactions(d,"Q1")
+    assert r[0].state==r[5].state=="MATCHED" and r[1].state=="UNKNOWN"

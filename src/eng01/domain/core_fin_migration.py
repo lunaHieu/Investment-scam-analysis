@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from eng01.contracts import CaseInput, EvidenceRef
 from .core_rules import _extract_target_id, _fold, _infer_role
 from .fin_candidates import assess_fin_scope, detect_fin_candidates
-from .fin_return import extract_fin_return_context
+from .fin_return import FinReturnContext, extract_fin_return_context
 from .normalization import normalize_text
 
 
@@ -21,6 +21,7 @@ class MigratedFinObservation:
     evidence: tuple[EvidenceRef, ...]
     missing_facts: tuple[str, ...]
     provenance: str
+    return_context: FinReturnContext | None = None
 
 
 def migrate_fin_observations(case: CaseInput, *, prefix_count=None, speaker_roles=None):
@@ -38,7 +39,8 @@ def migrate_fin_observations(case: CaseInput, *, prefix_count=None, speaker_role
         claim=extract_fin_return_context(ctx)
         if claim:
             ob=claim.observation
-            raw.append(("FIN_R01",claim.status,[(ob.start,ob.end)],claim.missing_fields))
+            raw.append(("FIN_R01",claim.status,list(dict.fromkeys([(ob.start,ob.end), *((e.start,e.end) for e in claim.evidence)])),(*claim.missing_fields,*claim.conflicting_fields)))
+        claim_context = claim
         for candidate in detect_fin_candidates(ctx):
             if candidate.rule_id=="FIN_R02":
                 raw.append((candidate.rule_id,"PRESENT",[(candidate.start,candidate.end)],()))
@@ -57,5 +59,5 @@ def migrate_fin_observations(case: CaseInput, *, prefix_count=None, speaker_role
             if cs.provenance!="USER_PROVIDED":gaps.add("independent_source")
             mapped={"PRESENT":"MATCHED","EXCLUDED":"EXCLUDED","RETRACTED":"EXCLUDED","UNKNOWN":"UNKNOWN"}[state]
             if mapped=="MATCHED" and gaps:mapped="UNKNOWN"
-            out.append(MigratedFinObservation(rid,mapped,target if explicit else None,speaker,mid,refs,tuple(sorted(gaps)),cs.provenance))
+            out.append(MigratedFinObservation(rid,mapped,target if explicit else None,speaker,mid,refs,tuple(sorted(gaps)),cs.provenance,claim_context if rid=="FIN_R01" else None))
     return tuple(out)

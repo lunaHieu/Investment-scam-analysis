@@ -50,3 +50,10 @@ def test_legacy_scope_states_preserved(item):
     assert len(observations)==len(expected)
     assert all(o.state==e or (e=="MATCHED" and o.state=="UNKNOWN" and o.missing_facts)
                for o,e in zip(observations,expected))
+
+
+def test_linked_period_evidence_preserved():
+    text="Mời bạn đầu tư quỹ B2, bên em bảo đảm lợi nhuận 1,5%. Quỹ B2 tính lợi nhuận mỗi tháng."
+    rows=[o for o in migrate_fin_observations(_case(text)) if o.rule_id=="FIN_R01"]
+    assert rows
+    assert any("mỗi tháng" in text[e.start:e.end] for e in rows[0].evidence)
