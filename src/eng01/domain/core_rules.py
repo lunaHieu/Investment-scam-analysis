@@ -181,6 +181,15 @@ def _action_units(text: str):
         yield pending
 
 
+def _requires_immediate_payment(text: str) -> bool:
+    # “ngày” (day) and “ngay” (now) collapse to the same token under accent folding.
+    raw = unicodedata.normalize("NFC", text.casefold())
+    folded = _fold(re.sub(r"\bngày\b", "date", raw))
+    if re.search(r"\b(?:ngay khi|khi den han|sau \d+ (?:date|ngay|tuan|thang)|khong (?:can )?gap)\b", folded):
+        return False
+    return bool(_IMMEDIATE_RE.search(folded))
+
+
 def _precedes(first, second, times):
     if first >= second:
         return False
@@ -339,16 +348,21 @@ def evaluate_core_case(
                 bucket["missing"].add("fee")
                 _add_evidence(bucket, ev_ref)
 
-            # Check OBS_R01 (withdrawal right)
-            if _WITHDRAW_RE.search(folded) and not _BLOCK_RE.search(folded) and not _EXTERNAL_PAY_RE.search(folded):
-                if not _DEDUCTED_RE.search(folded) and not _OPTIONAL_FEE_RE.search(folded):
-                    bucket["rules"].add("OBS_R01")
-                    _add_evidence(bucket, ev_ref)
-                    if direct and _NO_EXTRA_FEE_RE.search(folded):
-                        bucket["no_fee"].setdefault((role, speaker_key), turn_idx)
+            # An explicit no-payment term may itself contain the payment verb.
+            no_extra = _NO_EXTRA_FEE_RE.search(folded)
+            if (_WITHDRAW_RE.search(folded) and not _BLOCK_RE.search(folded)
+                    and not _OPTIONAL_FEE_RE.search(folded)
+                    and (no_extra or not (_EXTERNAL_PAY_RE.search(folded) or _DEDUCTED_RE.search(folded)))):
+                bucket["rules"].add("OBS_R01")
+                _add_evidence(bucket, ev_ref)
+                if direct and no_extra:
+                    bucket["no_fee"].setdefault((role, speaker_key), turn_idx)
 
             # Check explicit exclusions for FIN_R05 (deducted, optional fee, voluntary top-up)
             if _DEDUCTED_RE.search(folded) or _OPTIONAL_FEE_RE.search(folded) or _VOLUNTARY_TOPUP_RE.search(folded):
+                if not direct and _DEDUCTED_RE.search(folded) and any(e["active"] for e in bucket["fin_r05_events"]):
+                    bucket["missing"].add("source")
+                    bucket["complete"] = False
                 if case_source.provenance == "USER_PROVIDED":
                     bucket["positive_exclusion"] = True
                 _add_evidence(bucket, ev_ref)
@@ -372,14 +386,16 @@ def evaluate_core_case(
 
             if has_withdraw_or_block and has_external and has_mandatory_link:
                 is_reminder_or_installment = bool(_REMINDER_RE.search(folded) or _INSTALLMENT_RE.search(folded))
-                sig = (speaker_key, obligation, folded)
-                if is_reminder_or_installment or any(
-                    e["active"] and e["signature"] == sig for e in bucket["fin_r05_events"]
-                ):
-                    _add_evidence(bucket, ev_ref)
-                    continue
-
+                immediate = _requires_immediate_payment(part)
+                sig = (speaker_key, role, obligation, folded, immediate)
+                previous = next((e for e in bucket["fin_r05_events"]
+                                 if e["active"] and e["signature"] == sig), None)
                 _add_evidence(bucket, ev_ref)
+                if is_reminder_or_installment or (previous and (previous["direct"] or not direct)):
+                    continue
+                if previous:
+                    # Supersede the weaker copy at the original's own turn, never backdate it.
+                    previous["active"] = False
                 destination = _DESTINATION_RE.search(folded)
                 bucket["fin_r05_events"].append({
                     "direct": direct,
@@ -391,7 +407,7 @@ def evaluate_core_case(
                     "speaker": speaker_key,
                     "obligation": obligation,
                     "has_block": bool(_BLOCK_RE.search(folded)),
-                    "immediate": bool(_IMMEDIATE_RE.search(folded)),
+                    "immediate": immediate,
                     "active": True,
                 })
 
@@ -425,6 +441,12 @@ def evaluate_core_case(
 
         if active_events:
             rules.add("FIN_R05")
+            if not bucket["explicit_target"]:
+                bucket["missing"].add("target")
+            if any(not e["direct"] for e in active_events):
+                bucket["missing"].add("source")
+            if bucket["missing"]:
+                bucket["complete"] = False
 
         # REL_R01 / C01: requires same party/speaker + prior no-fee OBS_R01 + active FIN_R05
         if bucket["explicit_target"] and any(
