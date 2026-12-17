@@ -96,7 +96,9 @@ class ScenarioSession(CoreSession):
                 matched_combinations=tuple(sorted(set(t.matched_combinations)|set(paths))),
                 evidence=tuple(refs.values()),is_complete=t.is_complete and not incomplete,
                 missing_facts=tuple(sorted(set(t.missing_facts)|({"context"} if incomplete else set()))),
-                has_positive_exclusion_basis=t.has_positive_exclusion_basis and not observed))
+                has_positive_exclusion_basis=t.has_positive_exclusion_basis and not observed,
+                reference_facts=tuple((s.rule_id,s.state,s.provenance,s.dependencies) for s in observed
+                                      if s.dependencies and (s.rule_id.startswith("T") or s.rule_id=="REL_R03"))))
         return CoreCaseEvaluation(base.case_id,base.in_scope,base.extraction_ok,tuple(targets),
             max((t.score for t in targets),default=0),
             max(targets,key=lambda t:t.score).rb_level if targets else None)

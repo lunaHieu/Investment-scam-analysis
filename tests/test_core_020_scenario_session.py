@@ -86,3 +86,17 @@ def test_ablation_removes_both_scenario_and_standalone_contribution():
         config=RoutingConfig(ml_enabled=False),agent_port=SpyAgentPort())
     r=s.evaluate_case(c,owner_id="owner")
     assert r.case_score==0
+
+def test_agent_receives_external_reference_locators_with_demo_provenance():
+    class InspectAgent(SpyAgentPort):
+        def review(self,target,**kwargs):
+            assert any(rule=="T04" and provenance=="SIMULATED" and any("/references/" in x for x in locators)
+                       for rule,state,provenance,locators in target.reference_facts)
+            return super().review(target,**kwargs)
+    c=make(PROFILES["C09"])
+    agent=InspectAgent()
+    s=ScenarioSession(c.case_id,"owner",config=RoutingConfig(ml_enabled=False),
+        agent_port=agent,kn_port=SpyKnPort(),transaction_json=json.dumps(transaction()),transaction_links=(("m0","Q"),))
+    r=s.evaluate_case(c,owner_id="owner")
+    assert agent.calls==1
+    assert r.targets[0].risk_maturity=="PROVISIONAL"

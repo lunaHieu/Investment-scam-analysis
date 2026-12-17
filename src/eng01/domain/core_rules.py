@@ -88,6 +88,8 @@ class CoreTargetEvaluation:
     has_explicit_target: bool = True
     destination_keys: tuple[str, ...] = ()
     payment_evidence_ids: tuple[str, ...] = ()
+    # Structured external locators retain their source provenance for offline adapters.
+    reference_facts: tuple[tuple[str, str, str, tuple[str, ...]], ...] = ()
     # Private session context for adapters only. Always self-declared.
     reported_answers: tuple[tuple[str, str], ...] = field(default=(), repr=False)
 
