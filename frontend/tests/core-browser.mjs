@@ -132,6 +132,7 @@ try{
  assert.equal(b.errors.length,0)
  console.log('CORE browser PASS: targets, original evidence, escaped HTML, pending draft guard, idempotent lost-response retry, new question focus, append, mobile, logout and late read, no storage, disabled endpoint, keyboard, conflict/reload, foreign data, failed read, known404,401, expiry.')
 }catch(error){
+ console.error(await js("JSON.stringify({calls:fixture.calls.map(c=>({path:c.path,method:c.method})),html:document.querySelector('[data-testid=core-timeline]')?.outerHTML})"));
  await b.screenshot('core-failure.png').catch(()=>{})
  await writeFile(dir+'/core-failure.txt',await js('document.body.innerText').catch(()=>''),'utf8')
  throw error

@@ -1,4 +1,4 @@
-import {useEffect,useLayoutEffect,useId,useMemo,useRef,useState} from 'react'
+import {useEffect,useId,useMemo,useRef,useState} from 'react'
 import {ApiError} from './agent-api'
 import {readIntake} from './assessment-api'
 import {appendMessage,markedSource,readTimeline,seedCase,sendCore} from './core-api'
@@ -15,12 +15,17 @@ function declaredTime(m:Message){
  return m.occurred.at?new Date(m.occurred.at).toLocaleString('vi-VN'):'Chưa rõ thời điểm'
 }
 
-export function CoreTimeline({token,requestId,expiresAt,disabled=false,onDirty,onAuthLost,onUnavailable}:{
+type CoreTimelineProps={
  token:string;requestId:string;expiresAt:string|null;disabled?:boolean;onDirty:(value:boolean)=>void;
- onAuthLost:()=>void;onUnavailable:(reason:'EXPIRED'|'NOT_FOUND')=>void}) {
+ onAuthLost:()=>void;onUnavailable:(reason:'EXPIRED'|'NOT_FOUND')=>void}
+export function CoreTimeline(props:CoreTimelineProps){
+ return <CoreTimelineBody key={JSON.stringify([props.token,props.requestId])} {...props}/>
+}
+function CoreTimelineBody({token,requestId,expiresAt,disabled=false,onDirty,onAuthLost,onUnavailable}:CoreTimelineProps) {
  const uid=useId(),scope=useMemo(()=>Symbol(),[token,requestId])
  const scopeNow=useRef(scope);scopeNow.current=scope
  const [loaded,setLoaded]=useState<{scope:symbol;value:Timeline}|null>(null)
+ const [ready,setReady]=useState(false)
  const [opened,setOpened]=useState(false),[missing,setMissing]=useState(false)
  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('')
  const [answer,setAnswer]=useState(''),[message,setMessage]=useState(''),[speaker,setSpeaker]=useState('')
@@ -39,11 +44,12 @@ export function CoreTimeline({token,requestId,expiresAt,disabled=false,onDirty,o
   generation.current++;controller.current?.abort();controller.current=null;lock.current=false
   setLoaded(null);setPending(null);setAnswer('');setMessage('');setSpeaker('');setActive(null);setBusy(false)
  }
- useLayoutEffect(()=>{
-  clear();setOpened(false);setMissing(false);setError('');setNotice('');setNeedsReload(false)
-  seen.current=false;minimumVersion.current=0;setExpired(false)
-  return()=>{generation.current++;controller.current?.abort();callbacks.current.onDirty(false)}
- },[scope])
+ // A new owner/case gets a new keyed body. Effect replay must not erase a user command.
+ // Keep controls unavailable until passive setup (including StrictMode replay) has settled.
+ useEffect(()=>{
+  setReady(true)
+  return()=>{generation.current++;controller.current?.abort();lock.current=false;callbacks.current.onDirty(false)}
+ },[])
  useEffect(()=>{
   if(!Number.isFinite(deadline)){setExpired(true);return}
   let timer:ReturnType<typeof setTimeout>
@@ -69,7 +75,7 @@ export function CoreTimeline({token,requestId,expiresAt,disabled=false,onDirty,o
  },[active])
 
  function begin(){
-  if(lock.current||expired||disabled||!Number.isFinite(deadline)||deadline<=Date.now())return null
+  if(!ready||lock.current||expired||disabled||!Number.isFinite(deadline)||deadline<=Date.now())return null
   lock.current=true;setBusy(true);setOpened(true);setError('');setNotice('')
   controller.current?.abort();controller.current=new AbortController()
   const n=++generation.current
@@ -147,7 +153,7 @@ export function CoreTimeline({token,requestId,expiresAt,disabled=false,onDirty,o
    <span className="core-demo">Môi trường thử nghiệm</span></div>
   <p className="hint">Thông tin bạn cung cấp chưa được xác minh độc lập. Mức đánh giá không tự xác nhận một vụ lừa đảo.</p>
   {expired?<p role="status">{Number.isFinite(deadline)?'Hồ sơ đã hết hạn. Nội dung phiên đã được đóng.':'Chưa có thời hạn hợp lệ để mở phiên. Hãy tải lại hồ sơ.'}</p>:<div className="actions">
-   <button type="button" disabled={busy||disabled||!!pending||(!needsReload&&!!(answer.trim()||message.trim()||speaker.trim()))}
+   <button type="button" disabled={!ready||busy||disabled||!!pending||(!needsReload&&!!(answer.trim()||message.trim()||speaker.trim()))}
     onClick={()=>void load()}>{busy?'Đang xử lý…':opened?'Tải lại diễn biến':'Mở diễn biến'}</button>
    {opened&&missing&&!seen.current&&<button type="button" className="secondary" disabled={busy||disabled}
     onClick={()=>void start()}>Khởi tạo từ hồ sơ này</button>}
