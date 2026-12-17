@@ -1,0 +1,141 @@
+{
+  "input_sha256": "4e18f5c5dfe1e4e37b67d57e0c2662e7968ae46557e592641949f32afc4b5687",
+  "cases": {
+    "C01-positive": {
+      "expected_combinations": [
+        "C03"
+      ],
+      "family": "C03",
+      "expected_known": true
+    },
+    "C01-negative": {
+      "expected_combinations": [],
+      "family": "C03",
+      "expected_known": true
+    },
+    "C01-missing": {
+      "expected_combinations": [],
+      "family": "C03",
+      "expected_known": false
+    },
+    "C02-positive": {
+      "expected_combinations": [
+        "C04"
+      ],
+      "family": "C04",
+      "expected_known": true
+    },
+    "C02-negative": {
+      "expected_combinations": [],
+      "family": "C04",
+      "expected_known": true
+    },
+    "C02-missing": {
+      "expected_combinations": [],
+      "family": "C04",
+      "expected_known": false
+    },
+    "C03-positive": {
+      "expected_combinations": [
+        "C05"
+      ],
+      "family": "C05",
+      "expected_known": true
+    },
+    "C03-negative": {
+      "expected_combinations": [],
+      "family": "C05",
+      "expected_known": true
+    },
+    "C03-missing": {
+      "expected_combinations": [],
+      "family": "C05",
+      "expected_known": false
+    },
+    "C04-positive": {
+      "expected_combinations": [
+        "C06"
+      ],
+      "family": "C06",
+      "expected_known": true
+    },
+    "C04-negative": {
+      "expected_combinations": [],
+      "family": "C06",
+      "expected_known": true
+    },
+    "C04-missing": {
+      "expected_combinations": [],
+      "family": "C06",
+      "expected_known": false
+    },
+    "C05-positive": {
+      "expected_combinations": [
+        "C07"
+      ],
+      "family": "C07",
+      "expected_known": true
+    },
+    "C05-negative": {
+      "expected_combinations": [],
+      "family": "C07",
+      "expected_known": true
+    },
+    "C05-missing": {
+      "expected_combinations": [],
+      "family": "C07",
+      "expected_known": false
+    },
+    "C06-positive": {
+      "expected_combinations": [
+        "C08"
+      ],
+      "family": "C08",
+      "expected_known": true
+    },
+    "C06-negative": {
+      "expected_combinations": [],
+      "family": "C08",
+      "expected_known": true
+    },
+    "C06-missing": {
+      "expected_combinations": [],
+      "family": "C08",
+      "expected_known": false
+    },
+    "C07-positive": {
+      "expected_combinations": [
+        "C09"
+      ],
+      "family": "C09",
+      "expected_known": true
+    },
+    "C07-negative": {
+      "expected_combinations": [],
+      "family": "C09",
+      "expected_known": true
+    },
+    "C07-missing": {
+      "expected_combinations": [],
+      "family": "C09",
+      "expected_known": false
+    },
+    "C08-positive": {
+      "expected_combinations": [
+        "C10"
+      ],
+      "family": "C10",
+      "expected_known": true
+    },
+    "C08-negative": {
+      "expected_combinations": [],
+      "family": "C10",
+      "expected_known": true
+    },
+    "C08-missing": {
+      "expected_combinations": [],
+      "family": "C10",
+      "expected_known": false
+    }
+  }
+}
