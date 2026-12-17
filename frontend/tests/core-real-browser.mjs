@@ -11,7 +11,7 @@ const timeline=async()=>{
  assert.equal(r.status,200);return r.json()
 }
 try{
- await cmd('Page.enable');await cmd('Network.enable')
+ await cmd('Page.enable');await cmd('Runtime.enable');await cmd('Network.enable')
  await cmd('Page.navigate',{url:base})
  await wait("document.querySelector('#history-credential')")
  await input('#history-credential',token);await click('Mở lịch sử')

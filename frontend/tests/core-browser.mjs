@@ -38,7 +38,7 @@ window.fetch=async(path,init={})=>{
 };
 `
 try{
- await cmd('Page.enable');await cmd('Page.addScriptToEvaluateOnNewDocument',{source:mock})
+ await cmd('Page.enable');await cmd('Runtime.enable');await cmd('Page.addScriptToEvaluateOnNewDocument',{source:mock})
  await cmd('Page.navigate',{url:process.env.ENG01_WORKBENCH_URL||'http://127.0.0.1:5187'})
  await wait("document.querySelector('#history-credential')")
  await input('#history-credential','owner')
@@ -52,6 +52,9 @@ try{
  await js("document.querySelector('.core-evidence button').click()")
  await wait("document.querySelector('.core-messages mark')")
  assert(await js("document.querySelector('.core-messages mark').textContent.length>0"))
+ await js("document.querySelectorAll('.core-target')[1].querySelector('.core-evidence button').click()")
+ await wait("document.activeElement?.dataset.coreSource?.startsWith('b')")
+ assert(await js("[...document.querySelectorAll('.core-messages mark')].every(m=>m.closest('[data-core-source]').dataset.coreSource.startsWith('b'))"))
  await input('[data-core-answer]','Thông tin đang soạn')
  await wait("document.querySelector('.history-row button').disabled")
  assert(await js("[...document.querySelectorAll('button')].find(x=>x.textContent==='Sửa đầu vào thành assessment mới').disabled"))
@@ -126,6 +129,7 @@ try{
  assert(await js("document.body.innerText.includes('Hồ sơ đã hết hạn')"))
  assert.equal(await js("document.querySelectorAll('.core-target,[data-core-answer],.core-messages').length"),0)
  assert.equal(await js("localStorage.length+sessionStorage.length"),0)
+ assert.equal(b.errors.length,0)
  console.log('CORE browser PASS: targets, original evidence, escaped HTML, pending draft guard, idempotent lost-response retry, new question focus, append, mobile, logout and late read, no storage, disabled endpoint, keyboard, conflict/reload, foreign data, failed read, known404,401, expiry.')
 }catch(error){
  await b.screenshot('core-failure.png').catch(()=>{})
