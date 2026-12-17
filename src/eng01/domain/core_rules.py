@@ -191,6 +191,20 @@ def _action_units(text: str):
         yield pending
 
 
+def _asserted_counterclaim(text: str) -> bool:
+    """Do not turn examples/questions/quoted or modal text into counterevidence.
+
+    A later instruction does not erase an earlier asserted condition: this check
+    is applied to the current action unit, never by scanning subsequent units.
+    """
+    folded = _fold(text).strip()
+    if re.search(r'[?？"“”«»]', text):
+        return False
+    if re.match(r"(?:vi du|gia su|neu|trich dan|canh bao)\b", folded):
+        return False
+    return not re.search(r"\b(?:co the|co le|chua ro|gia dinh)\b", folded)
+
+
 def _requires_immediate_payment(text: str) -> bool:
     # “ngày” (day) and “ngay” (now) collapse to the same token under accent folding.
     raw = unicodedata.normalize("NFC", text.casefold())
@@ -370,6 +384,8 @@ def evaluate_core_case(
 
             # Check explicit exclusions for FIN_R05 (deducted, optional fee, voluntary top-up)
             if _DEDUCTED_RE.search(folded) or _OPTIONAL_FEE_RE.search(folded) or _VOLUNTARY_TOPUP_RE.search(folded):
+                if not _asserted_counterclaim(part):
+                    continue
                 if not direct and _DEDUCTED_RE.search(folded) and any(e["active"] for e in bucket["fin_r05_events"]):
                     bucket["missing"].add("source")
                     bucket["complete"] = False

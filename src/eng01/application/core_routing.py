@@ -459,7 +459,19 @@ class CoreSession:
                 turns_used=self.turns_used, targets=(), trace=tuple(self.trace),
             )
         case, speaker_roles = _visible_input(case, prefix_count, speaker_roles)
-        content_hash = self._input_digest(case, speaker_roles, {}, out_of_scope, extraction_error)
+        previous = self.last_case_input
+        prior_keys = ({key for m in previous.messages for key in (m.message_id, m.speaker)}
+                      if previous and previous.messages else
+                      {f"msg_{cs.source.source_id}" for cs in previous.sources} if previous else set())
+        old_roles = {k: v for k, v in (self.last_speaker_roles or {}).items() if k in prior_keys}
+        new_roles = {k: v for k, v in (speaker_roles or {}).items() if k in prior_keys}
+        append_only = bool(previous
+            and case.sources[:len(previous.sources)] == previous.sources
+            and case.messages[:len(previous.messages)] == previous.messages
+            and case.events == previous.events and case.web_snapshots == previous.web_snapshots
+            and old_roles == new_roles)
+        hints = dict(self.message_target_hints) if append_only else {}
+        content_hash = self._input_digest(case, speaker_roles, hints, out_of_scope, extraction_error)
         if self.session_closed:
             if not reopen or self.last_input_hash == content_hash:
                 return self._record_rejection(owner_id=owner_id, step_code="CLOSED", event_type="CLOSED", reason="SESSION_CLOSED")
@@ -507,7 +519,7 @@ class CoreSession:
         self.fact_version += 1
         self.assessment_counter += 1
         assessment_id = f"asm-{self.assessment_counter}"
-        self.message_target_hints.clear()
+        self.message_target_hints = hints
         for tid, (question_field, _, _) in self._questions.items():
             self._append_trace(
                 assessment_id=assessment_id, target_id=tid, snapshot_hash=self.last_result.snapshot_hash,
@@ -515,11 +527,6 @@ class CoreSession:
                 versions=ComponentVersions(policy_version=self.config.config_version),
             )
         self._questions.clear()
-        previous = self.last_case_input
-        append_only = bool(previous
-            and case.sources[:len(previous.sources)] == previous.sources
-            and case.messages[:len(previous.messages)] == previous.messages
-            and case.events == previous.events and case.web_snapshots == previous.web_snapshots)
         if not append_only:
             self._answers.clear()
         self._fusion.clear()

@@ -89,3 +89,24 @@ def test_append_keeps_report_history_but_replacement_clears_it():
     replacement=_c01_case().model_copy(update={"revision":appended.revision+1})
     s.evaluate_case(replacement,owner_id="owner",reopen=True,reopen_authorized=True)
     assert s._answers=={}
+
+@pytest.mark.parametrize("roles_changed",[False,True])
+def test_append_preserves_answer_target_binding_only_with_unchanged_interpretation(roles_changed):
+    from eng01.contracts import CaseInput,CaseSource,Source,CaseMessage
+    c=case_with(POS,NEG);s=context_session(c.case_id,"owner")
+    first=s.evaluate_case(c,owner_id="owner");t=first.targets[0]
+    s.submit_answer(owner_id="owner",submission_id="a",expected_revision=s.revision,
+        question_id=t.pending_question_id,answer_value="Có")
+    old=s.last_case_input;hints=dict(s.message_target_hints);before=s._evaluation
+    assert hints
+    added=CaseInput(case_id=c.case_id,revision=old.revision+1,
+        sources=(*old.sources,CaseSource(source=Source(source_id="extra",kind="TEXT",content="Gói Alpha-01, thông tin bổ sung."),provenance="USER_PROVIDED")),
+        messages=(*old.messages,CaseMessage(message_id="m-extra",source_id="extra",speaker="Khách hàng")))
+    s.evaluate_case(added,owner_id="owner",reopen=True,reopen_authorized=True,
+        speaker_roles={"m1":"CLIENT"} if roles_changed else None)
+    if roles_changed:
+        assert s._answers=={} and s.message_target_hints=={}
+    else:
+        assert s.message_target_hints==hints
+        assert s._evaluation==before
+        assert {t.target_id for t in s._evaluation.targets}=={t.target_id for t in before.targets}
