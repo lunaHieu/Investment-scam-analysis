@@ -62,3 +62,7 @@ Kiểm tích hợp trên DB riêng, nguồn thật có quyền sử dụng và n
 ## Tiến độ sau khi duyệt
 
 Đã bàn giao triển khai và đánh giá C–E ngoại tuyến, nguồn kiểm tại commit 5713f95. Xem [báo cáo D2–D3/E](../../reports/CORE_020_DE_ACCEPTANCE.md). Chờ review của chủ dự án, chưa đủ điều kiện bật luật. Giữ riêng mốc A1–B5 đã nghiệm thu.
+
+## Review trên 627829d
+
+Đã sửa lỗi từ tập mới và kiểm lại tại 4e1e08e. Xem [báo cáo review](../../reports/CORE_020_DE_REVIEW_627829D.md). Chưa cấp quyền bật luật, chưa thay mốc A1–B5 đã nghiệm thu.

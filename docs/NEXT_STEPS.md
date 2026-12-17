@@ -1,6 +1,6 @@
 # Thứ tự ưu tiên triển khai ENG01
 
-**CORE 020 đã bàn giao D2–D3/E ngoại tuyến.** Xem [báo cáo](../reports/CORE_020_DE_ACCEPTANCE.md) và [kế hoạch đã duyệt](../specs/020-core-routing/acceptance-and-next.md). Ưu tiên review bàn giao và bổ sung minh chứng chất lượng trước khi xét bật. ML tiếp tục hoãn.
+**CORE 020 đã sửa sau review D2–D3/E trên 627829d.** Xem [review và bản sửa](../reports/CORE_020_DE_REVIEW_627829D.md), ưu tiên chốt bản sửa và bộ mẫu chất lượng. ML hoãn, luật giữ tắt.
 
 **Cập nhật 16/12/2026 theo [v4.1](specs/eng01/v4.1/README.md).** Bắt đầu bằng detector có ca đối chứng, BE-11 cho Cổng 1 và BE-10 cho trace từng lượt. Khi thử hai chủ hồ sơ, cần BE-08 kiểm quyền trước khi mở lịch sử, phản hồi và export. Đợt kế tiếp nối U03 → A13 → U03 để người dùng xem kết luận trên đúng phiếu. Kế hoạch chọn model vẫn chờ bàn giao.
 
