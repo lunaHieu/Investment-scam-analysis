@@ -1,6 +1,6 @@
 """Offline v0.3 CORE routing orchestrator (B2-B5) with trace, gates, budget, and replay."""
 from collections.abc import Mapping
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from functools import wraps
 from threading import RLock
 from hashlib import sha256
@@ -300,6 +300,7 @@ class CoreSession:
     _lock: RLock = field(default_factory=RLock, init=False, repr=False)
     _evaluation: CoreCaseEvaluation | None = field(default=None, init=False)
     _fusion: dict[str, FusionOutput] = field(default_factory=dict, init=False)
+    _answers: dict[str, list[tuple[str, str]]] = field(default_factory=dict, init=False, repr=False)
     _questions: dict[str, tuple[str, str, str]] = field(default_factory=dict, init=False)
 
     def _input_digest(self, case, roles, hints, out_of_scope=False, extraction_error=False):
@@ -456,6 +457,7 @@ class CoreSession:
         assessment_id = f"asm-{self.assessment_counter}"
         self.message_target_hints.clear()
         self._questions.clear()
+        self._answers.clear()
         self._fusion.clear()
         self.last_case_input = case
         self.last_speaker_roles = speaker_roles
@@ -520,20 +522,23 @@ class CoreSession:
 
         return self._finish(evaluation, assessment_id, snap_hash)
 
-    def _finish(self, evaluation, assessment_id, snap_hash, *, answered=None, unchanged=False):
+    def _finish(self, evaluation, assessment_id, snap_hash, *, answered=None, unchanged=False, context_only=False):
         self._evaluation = evaluation
         prior = {t.target_id: t for t in self.last_result.targets} if answered else {}
         target_results = []
         for target in evaluation.targets:
             old = prior.get(target.target_id)
+            if target.target_id in self._answers:
+                target = replace(target, reported_answers=tuple(self._answers[target.target_id]))
             if old and target.target_id != answered:
                 tr = old
-            elif unchanged and old and old.ml_status == "VALID":
+            elif (unchanged or context_only) and old and old.ml_status != "INVALID_INPUT":
                 tr = self._run_agent_and_finalize(
                     target, assessment_id=assessment_id, snap_hash=snap_hash,
                     m_gate=old.gates.M, p_gate=old.gates.P, l_gate=old.gates.L,
-                    ml_status=old.ml_status, ml_score=old.ml_score, fusion_output=self._fusion[target.target_id],
-                    active_actions=old.actions, all_removed=old.removed_actions, off_ml_medium=False,
+                    ml_status=old.ml_status, ml_score=old.ml_score, fusion_output=self._fusion.get(target.target_id),
+                    active_actions=old.actions, all_removed=old.removed_actions,
+                    off_ml_medium=target.rb_level == "MEDIUM" and not self.config.ml_enabled,
                 )
             elif unchanged and old and old.ml_status == "INVALID_INPUT":
                 tr = old.model_copy(update=dict(processing_status="INCONCLUSIVE", session_closed=True,
@@ -1297,6 +1302,7 @@ class CoreSession:
         evaluation = self._evaluation
         snap_hash = self.last_result.snapshot_hash
         unchanged = answer_value.strip().casefold() in {"unknown", "skip", "không biết", "bỏ qua"}
+        context_only = False
         if not unchanged:
             try:
                 updated, mid = _with_answer(self.last_case_input, answer_value, self.fact_version + 1)
@@ -1306,10 +1312,14 @@ class CoreSession:
             hints = {**self.message_target_hints, mid: pq_target}
             evaluation = evaluate_core_case(updated, speaker_roles=self.last_speaker_roles,
                                             message_target_hints=hints)
-            other = lambda result: tuple(t for t in result.targets if t.target_id != pq_target)
+            def other(result):
+                return tuple(t for t in result.targets if t.target_id != pq_target)
+
             if other(evaluation) != other(self._evaluation):
                 return self._record_rejection(owner_id=owner_id, step_code="INVALID_ANSWER",
                                               event_type="INVALID_ANSWER", reason="ANSWER_TARGET_MISMATCH")
+            context_only = evaluation == self._evaluation
+            self._answers.setdefault(pq_target, []).append((pq_field, answer_value))
             self.message_target_hints = hints
             self.last_case_input = updated
             self.fact_version += 1
@@ -1320,11 +1330,12 @@ class CoreSession:
         self._append_trace(
             assessment_id=self.last_result.assessment_id, target_id=pq_target,
             snapshot_hash=snap_hash, step_code="06", event_type="ANSWER",
-            reason=f"NO_NEW_FACT:{pq_field}" if unchanged else f"ANSWER_RECORDED:{pq_field}",
+            reason=f"NO_NEW_FACT:{pq_field}" if unchanged else (
+                f"CONTEXT_ONLY:{pq_field}" if context_only else f"ANSWER_RECORDED:{pq_field}"),
             versions=ComponentVersions(policy_version=self.config.config_version), question_id=question_id,
         )
         receipt = self._finish(evaluation, self.last_result.assessment_id, snap_hash,
-                               answered=pq_target, unchanged=unchanged)
+                               answered=pq_target, unchanged=unchanged, context_only=context_only)
         self.idempotency_store[idem_key] = (payload_hash, receipt)
         self.last_result = receipt
         return receipt

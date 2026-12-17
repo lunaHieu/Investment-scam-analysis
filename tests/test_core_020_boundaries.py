@@ -181,3 +181,40 @@ def test_role_change_and_extraction_failure_invalidate_cached_decision():
     failed = session.evaluate_case(case, owner_id="owner", extraction_error=True)
     assert failed.processing_status == "UNAVAILABLE" and not failed.targets
     assert session.evaluate_case(case, owner_id="owner").case_score == 85
+
+
+def test_agent_receives_context_without_repeating_inference_or_exposing_answers():
+    class Review:
+        def review(self, target, **kwargs):
+            if target.reported_answers:
+                assert target.reported_answers == (("actor", "PRIVATE_CONTEXT"),)
+                return AgentOutput("SUFFICIENT")
+            return AgentOutput("NEEDS_INPUT", proposed_question_field="actor")
+
+    s, r = route(_case(DEMAND), ml_port=SpyMlPort(), fusion_port=SpyFusionPort(), agent_port=Review())
+    result = answer(s, r, "PRIVATE_CONTEXT")
+    assert result.processing_status == "COMPLETED"
+    assert result.fact_version == r.fact_version + 1 and result.snapshot_hash != r.snapshot_hash
+    assert s.ml_port.calls == s.fusion_port.calls == 1
+    assert "PRIVATE_CONTEXT" not in result.model_dump_json()
+
+
+def test_changed_payment_rechecks_route_and_does_not_change_other_target():
+    s, r = route(pair(DEMAND.replace("Alpha", "Beta")), ml_port=SpyMlPort(),
+                 fusion_port=SpyFusionPort(), agent_port=ask())
+    rejected = answer(s, r, "Hủy yêu cầu nộp thuế gói Beta.")
+    assert rejected.revision == r.revision and rejected.trace[-1].reason == "ANSWER_TARGET_MISMATCH"
+    accepted = answer(s, r, "Lệnh rút bị chặn. Phải nộp thêm phí xác minh từ ngoài số dư.")
+    assert s.ml_port.calls == 3 and accepted.targets[1].rb_score == 60
+    assert accepted.targets[0].gates.P.status == "PASS"
+
+
+def test_concurrent_submissions_only_one_writer():
+    from concurrent.futures import ThreadPoolExecutor
+
+    session, r = route(_c01_case(), agent_port=ask())
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(lambda k: answer(session, r, key=k), ("a", "b")))
+    assert session.revision == r.revision + 1
+    assert sum(result.trace[-1].event_type == "CLOSED" for result in results) == 1
+    assert sum(event.event_type == "ANSWER" for event in session.trace) == 1

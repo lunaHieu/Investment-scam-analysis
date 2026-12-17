@@ -1,6 +1,6 @@
 """Pure v0.3 domain evaluation for FIN_R05, OBS_R01, OBS_R04, REL_R01, REL_R04, CTX_R07, C01, C02."""
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import re
 import unicodedata
 
@@ -84,6 +84,8 @@ class CoreTargetEvaluation:
     retracted: bool
     has_positive_exclusion_basis: bool = False
     has_explicit_target: bool = True
+    # Private session context for adapters only. Always self-declared.
+    reported_answers: tuple[tuple[str, str], ...] = field(default=(), repr=False)
 
 
 @dataclass(frozen=True)
