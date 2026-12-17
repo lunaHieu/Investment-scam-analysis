@@ -1,0 +1,49 @@
+"""Shared original-span clause and speech scope for the offline extension evaluator."""
+import re
+from decimal import Decimal
+from .core_rules import _fold
+
+
+def clauses(text):
+    """A punctuation mark inside a number, host or token is not a sentence boundary."""
+    for m in re.finditer(r".+?(?:(?:[.!?;]+)(?=\s|$)|$)",text,re.DOTALL):
+        start=m.start()+len(m.group())-len(m.group().lstrip())
+        if start<m.end():
+            yield start,m.end(),text[start:m.end()]
+
+
+def speech_state(text,start,end):
+    # Look only backwards. A later example cannot retract an earlier statement.
+    prefix=text[:end]
+    marker=re.search(r"\b(?:canh bao|vi du|gia su|dien tap|trich dan)\b",_fold(prefix))
+    if marker:
+        return "EXCLUDED"
+    for quoted in re.finditer(r'“[^”]*”|"[^"]*"',text):
+        if quoted.start()<end and start<quoted.end():
+            return "EXCLUDED"
+    if text[start:end].rstrip().endswith("?"):
+        return "UNKNOWN"
+    return None
+
+
+def negated(rule,text):
+    f=_fold(text)
+    verbs={
+        "FIN_R06":r"(?:huong|nhan|tuyen|gioi thieu)",
+        "FIN_R07":r"(?:noi doi|khai sai)",
+        "PAY":r"(?:nap|nop|chuyen|thanh toan)",
+        "OBS_R02":r"(?:nap|nop|chuyen)",
+        "OBS_R03":r"cai",
+        "OBS_R09":r"cam",
+    }.get(rule)
+    return bool(verbs and re.search(r"\b(?:khong(?: he| duoc| nen| can| phai)?|dung)\s+"+verbs+r"\b",f))
+
+
+def amount(text):
+    m=re.search(r"(?<![\w.,])(\d+(?:[.,]\d+)*)\s*(vnd|usd)\b",_fold(text))
+    if not m:return None,None
+    token=m[1]
+    # Three trailing digits may denote a grouping separator. Do not reinterpret 1.000 as 1.
+    if token.count(".")+token.count(",")>1 or re.search(r"[.,]\d{3}$",token):
+        return None,m[2]
+    return Decimal(token.replace(",",".")),m[2]

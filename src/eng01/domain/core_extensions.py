@@ -11,6 +11,7 @@ from .core_rules import _extract_target_id, _fold, _identity, _infer_role, _prec
 from .core_fin_migration import migrate_fin_observations
 from .normalization import normalize_text, original_span
 from .transaction_rules import evaluate_transactions
+from .core_extension_scope import clauses, speech_state, negated, amount
 
 RULE_IDS = tuple(
     [f"FIN_R{i:02}" for i in range(1,8)] + [f"OBS_R{i:02}" for i in range(1,11)]
@@ -112,9 +113,10 @@ class ExtensionConfig:
 def _binding(text):
     target, explicit = _extract_target_id(text,_fold(text))
     action=re.search(r"\b(?:yeu cau|ma thanh toan)\s+([a-z][a-z0-9_-]*[0-9][a-z0-9_-]*)\b",_fold(text))
-    recipient=re.search(r"\b(?:tai khoan|nguoi nhan)\s+([a-z0-9]+:[a-z0-9]+)\b",_fold(text))
+    recipients=re.findall(r"\b(?:tai khoan|nguoi nhan)\s+([a-z0-9_-]+:[a-z0-9_-]+)(?![\w:-])",_fold(text))
+    recipient=recipients[0] if len(set(recipients))==1 else None
     replacement=re.search(r"doi tai khoan [a-z0-9]+:[a-z0-9]+ sang ([a-z0-9]+:[a-z0-9]+)",_fold(text))
-    return target if explicit else None,action[1] if action else None,replacement[1] if replacement else recipient[1] if recipient else None
+    return target if explicit else None,action[1] if action else None,replacement[1] if replacement else recipient
 
 
 def _evidence(ctx,start,end):
@@ -159,14 +161,14 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
         party=_identity(speaker) if speaker and role=="PROMOTER" else None
         source_actions=set(re.findall(r"(?:yeu cau|ma thanh toan) ([a-z][a-z0-9_-]*[0-9][a-z0-9_-]*)",_fold(text)))
         ambiguous_actions=len(source_actions)>1
-        if ambiguous_actions:recipient=None
+        source_clauses=list(clauses(text))
+        source_targets={_identity(t) for _,_,part in source_clauses if (t:=_binding(part)[0])}
+        if ambiguous_actions or len(source_targets)>1:recipient=None
+        contexts=[]
         active_target,active_action=target,action
         active_recipient=recipient
         # Clauses advance scope only on explicit target/request markers.
-        for match in re.finditer(r"[^.!?;]+[.!?;]?",text):
-            part=match.group().strip()
-            if not part:continue
-            start=match.start()+len(match.group())-len(match.group().lstrip())
+        for start,end,part in source_clauses:
             f=_fold(part)
             local_target,local_action,local_recipient=_binding(part)
             if (local_target and active_target and _identity(local_target)!=_identity(active_target)) or (local_action and active_action and local_action!=active_action):
@@ -178,33 +180,42 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
             action=active_action
             active_recipient=local_recipient or active_recipient
             recv=active_recipient
-            ref=_evidence(ctx,start,match.end())
+            contexts.append((start,end,bound,action,recv))
+            ref=_evidence(ctx,start,end)
             refs=(ref.model_copy(update={"role":role,"provenance":cs.provenance}),)
-            excluded=bool(NEGATIVE.search(_fold(text))) or bool(re.search('[“”"]',text))
-            if re.search(r"\bhuy yeu cau\b",f) and not re.search(r"\b(?:khong|chua|se|neu|de nghi)\b",f) and not excluded:
+            scope=speech_state(text,start,end)
+            excluded=scope=="EXCLUDED"
+            if re.search(r"\bhuy yeu cau\b",f) and not re.search(r"\b(?:khong|chua|se|neu|de nghi)\b",f) and not scope:
                 cancellations.append((bound,party,action,turn,refs,cs.provenance))
             for rule,patterns in PATTERNS.items():
                 if not re.search(HINTS[rule],f):continue
                 complete=all(re.search(p,f) for p in patterns)
-                state="EXCLUDED" if excluded else "MATCHED" if complete else "UNKNOWN"
+                state=scope or ("EXCLUDED" if negated(rule,part) else "MATCHED" if complete else "UNKNOWN")
                 if state=="MATCHED" and (not bound or not party or cs.provenance!="USER_PROVIDED"):
                     state="UNKNOWN"
-                money=re.search(r"\b(\d+(?:[.,]\d+)?)\s*(vnd|usd)\b",f)
+                value,currency=amount(part)
                 add(rule,state,bound,party,action,turn,refs,
                     "SCOPE_EXCLUDED" if excluded else "EXPLICIT_ACTION" if complete else "MISSING_ACTION_CONTEXT",
-                    cs.provenance,recipient=recv,amount=Decimal(money[1].replace(",",".")) if money else None,
-                    currency=money[2] if money else None)
+                    cs.provenance,recipient=recv,amount=value,currency=currency)
         if ambiguous_actions:action=None
         for m in migrated:
             if m.message_id!=mid:continue
-            add(m.rule_id,m.state,m.target_id,party,action,turn,m.evidence,
-                "MIGRATED_"+m.state,m.provenance,recipient=recipient)
+            bound_contexts=[c for c in contexts if any(c[0]<e.end and e.start<c[1] for e in m.evidence)]
+            actions={c[3] for c in bound_contexts}
+            migrated_action=next(iter(actions)) if len(actions)==1 else None
+            recipients={c[4] for c in bound_contexts if c[4]}
+            migrated_recipient=next(iter(recipients)) if len(recipients)==1 else None
+            optional_context=" ".join(text[a:b] for a,b,_,act,_ in contexts if act==migrated_action)
+            optional=(m.rule_id=="FIN_R04" and re.search(r"(?:tu chon|co the chon|thay the)",_fold(optional_context))
+                      and "tai khoan cong ty" in _fold(optional_context))
+            add(m.rule_id,"EXCLUDED" if optional else m.state,m.target_id,party,migrated_action,turn,m.evidence,
+                "OPTIONAL_RECIPIENT" if optional else "MIGRATED_"+m.state,m.provenance,recipient=migrated_recipient)
         # Explicit payment replacement must describe old AND new instructions.
         folded=_fold(text)
         repl=re.search(r"doi tai khoan ([a-z0-9]+:[a-z0-9]+) sang ([a-z0-9]+:[a-z0-9]+)",folded)
         if repl:
             refs=(_evidence(ctx,0,len(text)),)
-            add("OBS_R10","MATCHED" if party and target and action and repl[1]!=repl[2] and not NEGATIVE.search(folded) and cs.provenance=="USER_PROVIDED" else "UNKNOWN",
+            add("OBS_R10","MATCHED" if party and target and action and repl[1]!=repl[2] and not speech_state(text,repl.start(),repl.end()) and cs.provenance=="USER_PROVIDED" else "UNKNOWN",
                 target,party,action,turn,refs,"EXPLICIT_REPLACEMENT",cs.provenance,recipient=repl[2],obligation=repl[1])
         # Local URL evaluation is only configured by a versioned reference snapshot.
         for url in re.finditer(r"https?://[^\s<>]+",text):
@@ -235,6 +246,8 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
                         state="MATCHED" if any(registrable!=official[b] for b in candidates) else "EXCLUDED"
                 elif rule=="URL_R04" and configured and config.shorteners:
                     state="MATCHED" if host in config.shorteners else "EXCLUDED"
+                scoped=speech_state(text,url.start(),url.start()+len(raw))
+                if scoped:state=scoped
                 if not valid_host:
                     state="UNKNOWN"
                 add(rule,state,target,party,action,turn,refs,"MALFORMED_URL" if not valid_host else "VERSIONED_URL_REFERENCE" if state!="NOT_CONFIGURED" else "URL_REFERENCE_MISSING",cs.provenance,recipient=recipient)
