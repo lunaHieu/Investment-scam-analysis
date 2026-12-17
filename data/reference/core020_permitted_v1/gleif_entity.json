@@ -1,0 +1,17 @@
+{
+  "lei": "5493001KJTIIGC8Y1R12",
+  "legal_name": "Bloomberg Finance L.P.",
+  "entity_status": "ACTIVE",
+  "registration_status": "ISSUED",
+  "last_update": "2026-01-05T14:20:40Z",
+  "scope": "ENTITY_IDENTITY",
+  "source": "GLEIF",
+  "provenance": "REFERENCE",
+  "rights": "CC0-1.0",
+  "does_not_establish": [
+    "bank_account_ownership",
+    "collection_authority",
+    "investment_license",
+    "safety"
+  ]
+}

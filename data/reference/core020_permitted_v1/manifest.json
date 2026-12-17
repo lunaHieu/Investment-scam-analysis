@@ -1,0 +1,43 @@
+{
+  "schema": "core020-permitted-references-1",
+  "retrieved_at": "2026-12-17T07:16:28.590937+00:00",
+  "runtime_enabled": false,
+  "files": [
+    {
+      "path": "public_suffix_subset.dat",
+      "url": "https://publicsuffix.org/list/public_suffix_list.dat",
+      "rights": "MPL-2.0",
+      "terms_url": "https://www.mozilla.org/MPL/2.0/",
+      "scope": "PUBLIC_SUFFIX",
+      "sha256": "7620f0a5e2dd7a2221be5b14e52419496d3910fcf0d04edbc7aed8f30bcc6f77",
+      "upstream_sha256": "12af601f296550410c767d4c24cb17e07185576d2aee8c6df8c46b8ff1303758"
+    },
+    {
+      "path": "gleif_entity.json",
+      "url": "https://api.gleif.org/api/v1/lei-records/5493001KJTIIGC8Y1R12",
+      "rights": "CC0-1.0",
+      "terms_url": "https://www.gleif.org/en/meta/lei-data-terms-of-use",
+      "scope": "ENTITY_IDENTITY",
+      "sha256": "e3158f19aa0be9a6154288948020679e4bf261700a1e738d641bb861a5f391d6",
+      "upstream_sha256": "634cdcdd9e7888e16536e641554f9ebd2ff7207e553e3abd91c6c757d3458126"
+    }
+  ],
+  "guidance": [
+    {
+      "id": "SEC-FEES",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/subscription-based-advisory-fees",
+      "usage": "Read for test design; synthetic Vietnamese messages authored independently. No raw page text copied."
+    },
+    {
+      "id": "SEC-ADV",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-71",
+      "usage": "Fee billing versus deduction as distinct cases. Original test wording only."
+    },
+    {
+      "id": "SEC-RIGHTS",
+      "url": "https://www.sec.gov/about/webmaster-frequently-asked-questions",
+      "usage": "Official government-created content reuse policy reviewed; stock imagery not used."
+    }
+  ],
+  "scope_limit": "Neither PSL nor entity identity data may authorize or deny a beneficiary or classify financial safety."
+}

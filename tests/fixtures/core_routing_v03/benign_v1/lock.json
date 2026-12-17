@@ -1,0 +1,12 @@
+{
+  "phase": "LOCKED_BEFORE_FIRST_EXECUTION",
+  "baseline_commit": "00b6fff",
+  "count": 47,
+  "benign_assumptions": 39,
+  "risk_regression_controls": 8,
+  "source_note": "All message text is project-authored synthetic Vietnamese. Reading official fee guidance did not establish the legality or safety of any actual offer.",
+  "files": {
+    "challenge.json": "4b24e77a5854bd60e590dbe7ea8908da6b304bf8be0f8be8f329ce124bed0e1b",
+    "challenge.labels.json": "7dfbc569be925db99e6f8222ba6ebd03481a164271157a141bf24d31c225769b"
+  }
+}
