@@ -127,6 +127,34 @@ def test_bundle_rejects_tampered_checksums_missing_files_and_calibrator_mismatch
         LoadedMlBundle.load(copy_dir)
 
 
+def test_strict_sklearn_version_guard_and_blinded_vi_annotation_sheet(tmp_path: Path):
+    if BUNDLE_DIR.exists():
+        copy_dir = tmp_path / "ver_bundle"
+        shutil.copytree(BUNDLE_DIR, copy_dir)
+        meta = json.loads((copy_dir / "bundle_metadata.json").read_text(encoding="utf-8"))
+        meta["environment"]["sklearn_version"] = "0.0.0-mismatch"
+        (copy_dir / "bundle_metadata.json").write_text(json.dumps(meta), encoding="utf-8")
+
+        loaded = LoadedMlBundle.load(copy_dir, strict_version=False)
+        assert loaded.sklearn_version_match is False
+        with pytest.raises(ValueError, match="scikit-learn version mismatch"):
+            LoadedMlBundle.load(copy_dir, strict_version=True)
+
+    from eng01.mlops.vi_challenge import build_vi_challenge_dataset
+    import csv
+
+    vi_data = tmp_path / "vi_data"
+    vi_man = tmp_path / "vi_man"
+    manifest = build_vi_challenge_dataset(out_data_dir=vi_data, out_manifest_dir=vi_man)
+    assert manifest["is_synthetic"] is True
+    assert manifest["review_status"] == "PRELIMINARY_AI_NEEDS_TWO_HUMAN_ADJUDICATION"
+    with (vi_data / "annotation_sheet_for_2_humans.csv").open(encoding="utf-8-sig", newline="") as f:
+        sheet = list(csv.DictReader(f))
+    assert len(sheet) == 36
+    assert "preliminary_ai_label" not in sheet[0]
+    assert all(r["annotator_1_label"] == "" and r["annotator_2_label"] == "" for r in sheet)
+
+
 def test_error_conditions_out_of_range_nan_timeout_and_inverted_classes():
     assert _positive_class_index([1, 0], positive_label=1) == 0
     with pytest.raises(ValueError, match="Non-finite"):

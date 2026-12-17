@@ -9,6 +9,7 @@ import hashlib
 import json
 import math
 import time
+import warnings
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
@@ -16,6 +17,7 @@ from typing import Any
 
 import joblib
 import numpy as np
+import sklearn
 
 from eng01.application import MlInputCheck, MlOutput, MlPort
 from eng01.application.ports import AnalysisUnavailableError, CalibratedInference, UnsupportedProfileError
@@ -64,9 +66,13 @@ class LoadedMlBundle:
     metadata: dict[str, Any]
     positive_class_index: int
     max_text_chars: int = 10000
+    trained_sklearn_version: str = "UNKNOWN"
+    runtime_sklearn_version: str = sklearn.__version__
+    sklearn_version_match: bool = True
+    load_warnings: tuple[str, ...] = ()
 
     @classmethod
-    def load(cls, bundle_dir: Path) -> LoadedMlBundle:
+    def load(cls, bundle_dir: Path, *, strict_version: bool = False) -> LoadedMlBundle:
         manifest_path = bundle_dir / "manifest.json"
         model_path = bundle_dir / "model.joblib"
         calibrator_path = bundle_dir / "calibrator.joblib"
@@ -84,8 +90,19 @@ class LoadedMlBundle:
         if _sha256_file(calibrator_path) != manifest.calibrator_sha256:
             raise ValueError("Calibrator artifact SHA-256 mismatch")
 
-        pipeline = joblib.load(model_path)
-        calibrator = joblib.load(calibrator_path)
+        trained_sk = str(metadata.get("environment", {}).get("sklearn_version", "UNKNOWN"))
+        runtime_sk = sklearn.__version__
+        version_match = trained_sk == runtime_sk
+        if strict_version and not version_match:
+            raise ValueError(
+                f"scikit-learn version mismatch: bundle trained with {trained_sk}, runtime has {runtime_sk}"
+            )
+
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            pipeline = joblib.load(model_path)
+            calibrator = joblib.load(calibrator_path)
+        load_warnings = tuple(f"{w.category.__name__}: {w.message}" for w in caught)
 
         if not isinstance(calibrator, dict) or calibrator.get("fit_split") != manifest.calibration_fit_split:
             raise ValueError("Calibrator fit_split disagrees with ModelManifest")
@@ -107,6 +124,10 @@ class LoadedMlBundle:
             metadata=metadata,
             positive_class_index=pos_idx,
             max_text_chars=int(metadata.get("max_text_chars", 10000)),
+            trained_sklearn_version=trained_sk,
+            runtime_sklearn_version=runtime_sk,
+            sklearn_version_match=version_match,
+            load_warnings=load_warnings,
         )
 
     def score_text(self, text: str, *, timeout_ms: float | None = None) -> float:
