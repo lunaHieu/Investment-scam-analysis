@@ -76,3 +76,10 @@ FINAL_ROWS,FINAL_GOLD=locked("final")
 @pytest.mark.parametrize("row",FINAL_ROWS,ids=lambda row:row["id"])
 def test_opened_final_counterexamples_are_retained(row):
     assert not assess(row,FINAL_GOLD["cases"][row["id"]])["deviations"]
+
+VALIDATION_ROWS,VALIDATION_GOLD=locked("validation")
+
+
+@pytest.mark.parametrize("row",VALIDATION_ROWS,ids=lambda row:row["id"])
+def test_new_validation_controls(row):
+    assert not assess(row,VALIDATION_GOLD["cases"][row["id"]])["deviations"]

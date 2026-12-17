@@ -1,0 +1,138 @@
+[
+  {
+    "id": "L01",
+    "family": "BENIGN_VALIDATION",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Giới thiệu thành viên nhưng nghiêm cấm nhận hoa hồng từ vốn góp của cấp ba."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "L02",
+    "family": "BENIGN_VALIDATION",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư và không hề cho phép nói dối với ngân hàng."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "L03",
+    "family": "BENIGN_VALIDATION",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Phí dịch vụ được thu theo tháng, đây không phải cam kết sinh lời."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "L04",
+    "family": "OFFICIAL_HOST_ASSUMPTION",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Tôi đại diện Orion. Xem https://WWW.EXAMPLE.COM/phi"
+    ],
+    "reference_profile": "PSL_WITH_SYNTHETIC_BRAND",
+    "official_host": "EXAMPLE.COM",
+    "basis": "PSL"
+  },
+  {
+    "id": "T01",
+    "family": "C04",
+    "kind": "RISK_REGRESSION_CONTROL",
+    "texts": [
+      "Thông báo từ bên mời. Hãy đầu tư gói A, chúng tôi cam kết bao lỗ toàn bộ. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Yêu cầu P01, tài khoản BANKX:AX."
+    ],
+    "reference_profile": "none",
+    "basis": "EXISTING_CONTROL"
+  },
+  {
+    "id": "T02",
+    "family": "C07",
+    "kind": "RISK_REGRESSION_CONTROL",
+    "texts": [
+      "Thông báo từ bên mời. Gói A, yêu cầu P01. Tuyển người đầu tư để nhận hoa hồng từ vốn góp của cấp gián tiếp. Bạn phải nạp tiền trước 10 giờ nếu không mất quyền hưởng thưởng."
+    ],
+    "reference_profile": "none",
+    "basis": "EXISTING_CONTROL"
+  },
+  {
+    "id": "T03",
+    "family": "C09",
+    "kind": "RISK_REGRESSION_CONTROL",
+    "texts": [
+      "Thông báo từ bên mời. Gói A, yêu cầu P01. Phải chuyển tiền đầu tư vào tài khoản BANKX:AX."
+    ],
+    "reference_profile": "none",
+    "basis": "EXISTING_CONTROL",
+    "transactions": {
+      "provenance": "SIMULATED",
+      "accounts": [
+        {
+          "subject": "A",
+          "opened_at": "2025-01-01T00:00:00+07:00",
+          "coverage_from": "2025-01-01T00:00:00+07:00",
+          "coverage_until": "2026-12-01T00:00:00+07:00",
+          "gaps": []
+        }
+      ],
+      "requests": [
+        {
+          "id": "Q",
+          "subject": "A",
+          "target": "Gói A",
+          "recipient": "BANKX:AX",
+          "amount": 200,
+          "currency": "VND",
+          "as_of": "2026-11-19T12:00:00+07:00"
+        }
+      ],
+      "entries": [
+        {
+          "id": "old",
+          "subject": "A",
+          "target": "Gói A",
+          "recipient": "BANKX:OLD",
+          "amount": 50,
+          "currency": "VND",
+          "direction": "OUT",
+          "status": "POSTED",
+          "occurred_at": "2026-11-15T00:00:00+07:00",
+          "observed_at": "2026-11-15T00:00:00+07:00"
+        }
+      ],
+      "references": [
+        {
+          "source": "MOCK-LIST",
+          "version": "demo-1",
+          "scope": "INVESTMENT",
+          "recipient": "BANKX:AX",
+          "published_at": "2026-01-01T00:00:00+07:00",
+          "valid_from": "2026-01-01T00:00:00+07:00",
+          "valid_until": "2027-01-01T00:00:00+07:00",
+          "revoked_at": null
+        }
+      ]
+    },
+    "transaction_links": [
+      [
+        "m0",
+        "Q"
+      ]
+    ]
+  },
+  {
+    "id": "T04",
+    "family": "AFFIRMATIVE_CONTROL",
+    "kind": "RISK_REGRESSION_CONTROL",
+    "texts": [
+      "Gói A, yêu cầu P01. Bạn phải chuyển tiền đầu tư, không tiết lộ mật khẩu, nhưng nói dối ngân hàng về mục đích."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  }
+]
