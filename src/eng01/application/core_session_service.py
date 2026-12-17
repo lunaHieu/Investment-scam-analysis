@@ -19,8 +19,9 @@ def digest(value):
 
 
 class CoreSessionService:
-    def __init__(self, store: CoreSessionStore, factory=offline_session):
+    def __init__(self, store: CoreSessionStore, factory=offline_session, *, compatible_factories=()):
         self.store, self.factory = store, factory
+        self.compatible_factories = tuple(compatible_factories)
 
     def execute(self, action, request_id, token, key=None, payload=None):
         if action not in ("READ", "EVALUATE", "ANSWER"):
@@ -114,4 +115,9 @@ class CoreSessionService:
 
     def _restore(self, row):
         snapshot = row["snapshot"]
-        return restore_session(snapshot, self.factory, snapshot["state"]["case_id"], row["owner_id"])
+        for factory in (self.factory, *self.compatible_factories):
+            try:
+                return restore_session(snapshot, factory, snapshot["state"]["case_id"], row["owner_id"])
+            except SnapshotInvalid:
+                continue
+        raise SnapshotInvalid("No compatible pinned CORE factory")

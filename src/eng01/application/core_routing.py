@@ -84,6 +84,7 @@ class AgentOutput:
     downgrade_evidence_provenance: str = "SELF_DECLARED"
     error_code: str | None = None
     agent_version: str = "agent-stub-1"
+    context_reasons: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -137,7 +138,9 @@ def _validate_port(value, expected_type, config: RoutingConfig) -> None:
             and type(value.downgrade_requested) is bool
             and _text(value.downgrade_evidence_provenance)
             and all(isinstance(items, tuple) and all(map(_text, items))
-                    for items in (value.missing_facts, value.conflicts, value.evidence_ids))
+                    for items in (value.missing_facts, value.conflicts, value.evidence_ids, value.context_reasons))
+            and len(value.context_reasons) <= 64
+            and all(len(reason) <= 256 for reason in value.context_reasons)
             and all(item is None or (_text(item) and value.status == "NEEDS_INPUT")
                     for item in (value.proposed_question_field, value.proposed_question_prompt))
         )
@@ -512,7 +515,13 @@ class CoreSession:
                 versions=ComponentVersions(policy_version=self.config.config_version),
             )
         self._questions.clear()
-        self._answers.clear()
+        previous = self.last_case_input
+        append_only = bool(previous
+            and case.sources[:len(previous.sources)] == previous.sources
+            and case.messages[:len(previous.messages)] == previous.messages
+            and case.events == previous.events and case.web_snapshots == previous.web_snapshots)
+        if not append_only:
+            self._answers.clear()
         self._fusion.clear()
         self.last_case_input = case
         self.last_speaker_roles = speaker_roles
@@ -1045,6 +1054,13 @@ class CoreSession:
             versions=versions, agent_calls=1, kn_calls=kn_calls, error_code=agent_out.error_code,
         )
 
+        for reason in agent_out.context_reasons:
+            self._append_trace(
+                assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+                step_code="05", event_type="CONTEXT_REVIEW", reason=reason,
+                versions=versions, evidence_ids=agent_out.evidence_ids,
+            )
+
         # G22: Agent must never write risk labels, scores, or unknown statuses
         if (
             agent_out.status not in ("SUFFICIENT", "NEEDS_INPUT", "CONFLICT", "ERROR")
@@ -1148,7 +1164,7 @@ class CoreSession:
                 ml_status=ml_status, ml_score=ml_score,
                 fusion_proposed_level=fusion_output.proposed_level if fusion_output else None,
                 disagreement=disagreement, active_actions=active_actions, all_removed=all_removed,
-                step_code="06",
+                step_code="06", conflicts=agent_out.conflicts,
             )
 
         if agent_out.status == "CONFLICT" or agent_out.conflicts:
@@ -1251,6 +1267,7 @@ class CoreSession:
         active_actions: tuple[ActionRecommendation, ...],
         all_removed: tuple[ActionRecommendation, ...],
         step_code: str,
+        conflicts: tuple[str, ...] = (),
         ml_score: float | None = None,
         fusion_proposed_level: RiskLevel | None = None,
         disagreement: bool = False,
@@ -1270,7 +1287,7 @@ class CoreSession:
                 rb_score=target.score, rb_level=target.rb_level, ml_status=ml_status, ml_score=ml_score,
                 fusion_proposed_level=fusion_proposed_level, disagreement=disagreement,
                 matched_rules=target.matched_rules, matched_combinations=target.matched_combinations,
-                missing_facts=(field_name,), gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                missing_facts=(field_name,), conflicts=conflicts, gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
                 actions=active_actions, removed_actions=all_removed,
             )
         self._questions[target.target_id] = (field_name, prompt, step_code)
@@ -1280,7 +1297,7 @@ class CoreSession:
             rb_score=target.score, rb_level=target.rb_level, ml_status=ml_status, ml_score=ml_score,
             fusion_proposed_level=fusion_proposed_level, disagreement=disagreement,
             matched_rules=target.matched_rules, matched_combinations=target.matched_combinations,
-            missing_facts=(field_name,), gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+            missing_facts=(field_name,), conflicts=conflicts, gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
             actions=active_actions, removed_actions=all_removed,
         )
 

@@ -84,7 +84,7 @@ def review_core_context(target: CoreTargetEvaluation, *, case: CaseInput,
     reasons.extend(conflicts)
     missing=tuple(dict.fromkeys(target.missing_facts))
     reasons.extend(f"MISSING:{f}" for f in missing)
-    candidates=conflict_fields+tuple(f for f in _ORDER if f in missing and f not in conflict_fields)
+    candidates=conflict_fields if conflicts else tuple(f for f in _ORDER if f in missing)
     available=next((f for f in candidates if f not in asked_fields),None)
     if available is not None and turns_remaining:
         return CoreContextReview("NEEDS_INPUT",available,
