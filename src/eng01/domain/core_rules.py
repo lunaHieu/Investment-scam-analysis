@@ -51,7 +51,7 @@ _DEDUCTED_RE = re.compile(
     r"\b(?:tru thang vao so du|tru vao so du|khau tru|khong phai nop them tu ngoai)\b"
 )
 _OPTIONAL_FEE_RE = re.compile(
-    r"\b(?:tu chon|khong bat buoc|rut thuong van mien phi)\b"
+    r"\b(?:tuy chon|tu chon|khong bat buoc|rut thuong van mien phi)\b"
 )
 _REMINDER_RE = re.compile(
     r"\b(?:nhac lai|van cho ban nop|da bao truoc do|hoa don cu)\b"
@@ -113,7 +113,7 @@ def _infer_role(speaker: str | None, message_id: str, speaker_roles: Mapping[str
 
 def _speaker_identity(speaker: str | None, message_id: str, role: str) -> str:
     if speaker and speaker.strip():
-        return _fold(speaker)
+        return _identity(speaker)
     return f"{role}:{message_id}"
 
 
@@ -129,6 +129,58 @@ def _extract_target_id(raw_text: str, folded_text: str) -> tuple[str, bool]:
         candidate = " ".join(raw_words[prefix_words:prefix_words + target_words]).rstrip(".,;!?")
         return candidate, True
     return match.group("target"), True
+
+
+def _identity(value: str) -> str:
+    return unicodedata.normalize("NFC", " ".join(value.split()).casefold())
+
+
+def _action_units(text: str):
+    """Keep a withdrawal block and its payment condition together, never a later exception."""
+    boundaries = [0, *(m.end() for m in re.finditer(
+        r"(?<=[.!?;])\s+|,\s+(?=(?:nhưng|còn|riêng|phí giao|phí dịch vụ)\b)", text, re.I
+    )), len(text)]
+    pending = None
+    for start, stop in zip(boundaries, boundaries[1:]):
+        part = text[start:stop].rstrip()
+        if not part:
+            continue
+        folded = _fold(part)
+        if pending is not None:
+            prior, prior_end = pending
+            head = _fold(text[prior:prior_end])
+            a, b = _TARGET_RE.search(head), _TARGET_RE.search(folded)
+            if (_EXTERNAL_PAY_RE.search(folded) and _MANDATORY_PAY_LINK_RE.search(folded)
+                    and (not a or not b or a.group() == b.group())):
+                yield prior, start + len(part)
+                pending = None
+                continue
+            yield pending
+            pending = None
+        interval = (start, start + len(part))
+        if _BLOCK_RE.search(folded) and not _EXTERNAL_PAY_RE.search(folded):
+            pending = interval
+        else:
+            yield interval
+    if pending is not None:
+        yield pending
+
+
+def _retract(events, speaker_key, folded):
+    """Only a uniquely identified obligation of the original issuer may be withdrawn."""
+    if re.search(r"\b(?:khong huy|khong rut lai|chua|(?<!vua )neu|se huy|co the huy|dung huy)\b|\?", folded):
+        return False
+    named = {m.group() for m in _OBLIGATION_RE.finditer(folded)}
+    generic_fee = re.search(r"\bphi(?:\s+(?:cho|goi|quy|du an|khoan dau tu)\b|[.,;!]|$)", folded)
+    candidates = [
+        e for e in events if e["active"] and e["speaker"] == speaker_key and e["side"] == "PROMOTER"
+        and (e["obligation"] in named or (not named and generic_fee and e["obligation"].startswith("phi ")))
+    ]
+    if len({e["obligation"] for e in candidates}) != 1 or len(named) > 1:
+        return False
+    for event in candidates:
+        event["active"] = False
+    return True
 
 
 def _add_evidence(bucket: dict, ev_ref: EvidenceRef) -> None:
@@ -180,6 +232,7 @@ def evaluate_core_case(
         ordered_items = [(f"msg_{cs.source.source_id}", cs, None) for cs in raw_sources]
 
     per_target: dict[str, dict] = {}
+    names = {}
     any_investment_context = False
 
     def _bucket(tid: str, explicit_target: bool) -> dict:
@@ -189,11 +242,8 @@ def evaluate_core_case(
                 "evidence": [],
                 "evidence_keys": set(),
                 "missing": set(),
-                "obs_r01_no_fee_turn": None,
-                "obs_r01_side": None,
-                "obs_r01_speaker": None,
+                "no_fee": {},
                 "fin_r05_events": [],
-                "seen_signatures": set(),
                 "unresolved_request": False,
                 "complete": True,
                 "positive_exclusion": False,
@@ -209,97 +259,104 @@ def evaluate_core_case(
         if _INVESTMENT_CONTEXT_RE.search(folded):
             any_investment_context = True
 
-        target_id, explicit_target = _extract_target_id(ctx.normalized_text, folded)
-        if not explicit_target and message_target_hints and msg_id in message_target_hints:
-            target_id, explicit_target = message_target_hints[msg_id], True
-        role = _infer_role(speaker or ctx.normalized_text, msg_id, speaker_roles)
+        role = _infer_role(speaker, msg_id, speaker_roles)
         speaker_key = _speaker_identity(speaker, msg_id, role)
         scope_assessments = assess_fin_scope(ctx)
-        span = original_span(ctx, 0, len(ctx.normalized_text))
-        ev_ref = EvidenceRef(
-            evidence_id=f"ev_{case_source.source.source_id}",
-            source_id=case_source.source.source_id,
-            start=span.start,
-            end=span.end,
-            role=role,
-            provenance=case_source.provenance,
-        )
+        current = (message_target_hints or {}).get(msg_id)
+        for start, end in _action_units(ctx.normalized_text):
+            part = ctx.normalized_text[start:end]
+            folded = _fold(part)
+            target_id, explicit_target = _extract_target_id(part, folded)
+            if explicit_target:
+                current = target_id
+            elif current:
+                target_id, explicit_target = current, current != "DEFAULT_TARGET"
+            target_id = names.setdefault(_identity(target_id), target_id)
+            span = original_span(ctx, start, end)
+            ev_ref = EvidenceRef(
+                evidence_id=f"ev_{case_source.source.source_id}:{span.start}:{span.end}",
+                source_id=case_source.source.source_id,
+                start=span.start,
+                end=span.end,
+                role=role,
+                provenance=case_source.provenance,
+            )
 
-        bucket = _bucket(target_id, explicit_target)
-        if _PROMOTER_ROLE_RE.search(folded):
-            bucket["rules"].add("OBS_R04")
+            bucket = _bucket(target_id, explicit_target)
+            if _PROMOTER_ROLE_RE.search(folded):
+                bucket["rules"].add("OBS_R04")
 
-        # Per-obligation authorized retraction vs unauthorized retraction
-        if _RETRACT_RE.search(folded):
-            _add_evidence(bucket, ev_ref)
-            if role == "PROMOTER" and case_source.provenance != "USER_REPORTED":
-                retract_ob_match = _OBLIGATION_RE.search(folded)
-                retract_ob = retract_ob_match.group("obligation") if retract_ob_match else None
-                for ev in bucket["fin_r05_events"]:
-                    if ev["active"] and (retract_ob is None or ev["obligation"] == retract_ob):
-                        ev["active"] = False
-                bucket["positive_exclusion"] = True
-            continue
-
-        # Check OBS_R01 (withdrawal right)
-        if _WITHDRAW_RE.search(folded) and not _BLOCK_RE.search(folded) and not _EXTERNAL_PAY_RE.search(folded):
-            if not _DEDUCTED_RE.search(folded) and not _OPTIONAL_FEE_RE.search(folded):
-                bucket["rules"].add("OBS_R01")
+            # Per-obligation authorized retraction vs unauthorized retraction
+            if _RETRACT_RE.search(folded):
                 _add_evidence(bucket, ev_ref)
-                if _NO_EXTRA_FEE_RE.search(folded):
-                    bucket["obs_r01_no_fee_turn"] = turn_idx
-                    bucket["obs_r01_side"] = role
-                    bucket["obs_r01_speaker"] = speaker_key
+                if (role == "PROMOTER" and explicit_target and case_source.provenance == "USER_PROVIDED"
+                        and _retract(bucket["fin_r05_events"], speaker_key, folded)):
+                    bucket["positive_exclusion"] = True
+                continue
 
-        # Check explicit exclusions for FIN_R05 (deducted, optional fee, voluntary top-up)
-        if _DEDUCTED_RE.search(folded) or _OPTIONAL_FEE_RE.search(folded) or _VOLUNTARY_TOPUP_RE.search(folded):
-            bucket["positive_exclusion"] = True
-            _add_evidence(bucket, ev_ref)
-            continue
+            # Check OBS_R01 (withdrawal right)
+            if _WITHDRAW_RE.search(folded) and not _BLOCK_RE.search(folded) and not _EXTERNAL_PAY_RE.search(folded):
+                if not _DEDUCTED_RE.search(folded) and not _OPTIONAL_FEE_RE.search(folded):
+                    bucket["rules"].add("OBS_R01")
+                    _add_evidence(bucket, ev_ref)
+                    if _NO_EXTRA_FEE_RE.search(folded):
+                        bucket["no_fee"].setdefault((role, speaker_key), turn_idx)
 
-        # Check scope exclusions from existing fin_scope
-        if any(a.state in ("EXCLUDED", "RETRACTED") for a in scope_assessments):
-            bucket["positive_exclusion"] = True
-            _add_evidence(bucket, ev_ref)
-            continue
-
-        # Check FIN_R05 vs CTX_R07
-        has_withdraw_or_block = bool(_WITHDRAW_RE.search(folded) or _BLOCK_RE.search(folded))
-        has_external = bool(_EXTERNAL_PAY_RE.search(folded))
-        has_mandatory_link = bool(_MANDATORY_PAY_LINK_RE.search(folded) or _BLOCK_RE.search(folded))
-        ob_match = _OBLIGATION_RE.search(folded)
-        obligation = ob_match.group("obligation") if ob_match else "unknown_obligation"
-
-        if has_withdraw_or_block and has_external and has_mandatory_link:
-            is_reminder_or_installment = bool(_REMINDER_RE.search(folded) or _INSTALLMENT_RE.search(folded))
-            sig = (target_id, obligation, folded)
-            if sig in bucket["seen_signatures"] or is_reminder_or_installment:
+            # Check explicit exclusions for FIN_R05 (deducted, optional fee, voluntary top-up)
+            if _DEDUCTED_RE.search(folded) or _OPTIONAL_FEE_RE.search(folded) or _VOLUNTARY_TOPUP_RE.search(folded):
+                if case_source.provenance == "USER_PROVIDED":
+                    bucket["positive_exclusion"] = True
                 _add_evidence(bucket, ev_ref)
                 continue
-            bucket["seen_signatures"].add(sig)
 
-            _add_evidence(bucket, ev_ref)
-            bucket["fin_r05_events"].append({
-                "turn": turn_idx,
-                "side": role,
-                "speaker": speaker_key,
-                "obligation": obligation,
-                "has_block": bool(_BLOCK_RE.search(folded)),
-                "immediate": bool(_IMMEDIATE_RE.search(folded)),
-                "active": True,
-            })
+            # Check scope exclusions from existing fin_scope
+            if any(a.state in ("EXCLUDED", "RETRACTED") and a.evidence
+                   and a.evidence[0].start < span.end and span.start < a.evidence[0].end
+                   for a in scope_assessments):
+                if case_source.provenance == "USER_PROVIDED":
+                    bucket["positive_exclusion"] = True
+                _add_evidence(bucket, ev_ref)
+                continue
 
-        elif (
-            has_withdraw_or_block
-            and _FEE_MENTION_RE.search(folded)
-            and not has_external
-            and not _NO_EXTRA_FEE_RE.search(folded)
-        ):
-            bucket["rules"].add("CTX_R07")
-            bucket["missing"].add("fee")
-            bucket["unresolved_request"] = True
-            bucket["complete"] = False
-            _add_evidence(bucket, ev_ref)
+            # Check FIN_R05 vs CTX_R07
+            has_withdraw_or_block = bool(_WITHDRAW_RE.search(folded) or _BLOCK_RE.search(folded))
+            has_external = bool(_EXTERNAL_PAY_RE.search(folded))
+            has_mandatory_link = bool(_MANDATORY_PAY_LINK_RE.search(folded))
+            ob_match = _OBLIGATION_RE.search(folded)
+            obligation = ob_match.group("obligation") if ob_match else "unknown_obligation"
+
+            if has_withdraw_or_block and has_external and has_mandatory_link:
+                is_reminder_or_installment = bool(_REMINDER_RE.search(folded) or _INSTALLMENT_RE.search(folded))
+                sig = (speaker_key, obligation, folded)
+                if is_reminder_or_installment or any(
+                    e["active"] and e["signature"] == sig for e in bucket["fin_r05_events"]
+                ):
+                    _add_evidence(bucket, ev_ref)
+                    continue
+
+                _add_evidence(bucket, ev_ref)
+                bucket["fin_r05_events"].append({
+                    "signature": sig,
+                    "turn": turn_idx,
+                    "side": role,
+                    "speaker": speaker_key,
+                    "obligation": obligation,
+                    "has_block": bool(_BLOCK_RE.search(folded)),
+                    "immediate": bool(_IMMEDIATE_RE.search(folded)),
+                    "active": True,
+                })
+
+            elif (
+                has_withdraw_or_block
+                and _FEE_MENTION_RE.search(folded)
+                and not (has_external and has_mandatory_link)
+                and not _NO_EXTRA_FEE_RE.search(folded)
+            ):
+                bucket["rules"].add("CTX_R07")
+                bucket["missing"].add("fee")
+                bucket["unresolved_request"] = True
+                bucket["complete"] = False
+                _add_evidence(bucket, ev_ref)
 
     if not any_investment_context:
         return CoreCaseEvaluation(
@@ -321,15 +378,10 @@ def evaluate_core_case(
             rules.add("FIN_R05")
 
         # REL_R01 / C01: requires same party/speaker + prior no-fee OBS_R01 + active FIN_R05
-        if (
-            bucket["obs_r01_no_fee_turn"] is not None
-            and bucket["obs_r01_speaker"] is not None
-            and any(
-                e["turn"] > bucket["obs_r01_no_fee_turn"]
-                and e["side"] == bucket["obs_r01_side"]
-                and e["speaker"] == bucket["obs_r01_speaker"]
-                for e in active_events
-            )
+        if bucket["explicit_target"] and any(
+            e["side"] == "PROMOTER"
+            and bucket["no_fee"].get((e["side"], e["speaker"]), e["turn"]) < e["turn"]
+            for e in active_events
         ):
             rules.add("REL_R01")
             combos.add("C01")
@@ -338,7 +390,7 @@ def evaluate_core_case(
         blocked_active = [e for e in active_events if e["has_block"]]
         by_speaker: dict[str, set[str]] = {}
         for e in blocked_active:
-            if e["obligation"] != "unknown_obligation":
+            if bucket["explicit_target"] and e["side"] == "PROMOTER" and e["obligation"] != "unknown_obligation":
                 by_speaker.setdefault(e["speaker"], set()).add(e["obligation"])
         if any(len(obs) >= 2 for obs in by_speaker.values()) and len(blocked_active) >= 2:
             rules.add("REL_R04")
