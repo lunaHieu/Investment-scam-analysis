@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "base": "dbdf932",
+  "kind": "SYNTHETIC_CONTRACT_CONFIRMATION_NOT_RETRIEVAL_ACCURACY",
+  "cases": [
+    {
+      "id": "N01",
+      "variant": "found",
+      "expected_reference": "FOUND",
+      "expected_question": "source",
+      "expected_case_status": "NEEDS_INPUT"
+    },
+    {
+      "id": "N02",
+      "variant": "partial",
+      "expected_reference": "PARTIAL",
+      "expected_question": "source",
+      "expected_case_status": "NEEDS_INPUT"
+    },
+    {
+      "id": "N03",
+      "variant": "empty",
+      "expected_reference": "EMPTY",
+      "expected_question": "source",
+      "expected_case_status": "NEEDS_INPUT"
+    },
+    {
+      "id": "N04",
+      "variant": "error",
+      "expected_reference": "UNAVAILABLE",
+      "expected_question": "source",
+      "expected_case_status": "NEEDS_INPUT"
+    },
+    {
+      "id": "N05",
+      "variant": "future",
+      "expected_reference": "UNAVAILABLE",
+      "expected_question": "source",
+      "expected_case_status": "NEEDS_INPUT"
+    },
+    {
+      "id": "N06",
+      "variant": "unsafe",
+      "expected_reference": "UNAVAILABLE",
+      "expected_question": "source",
+      "expected_case_status": "NEEDS_INPUT"
+    },
+    {
+      "id": "N07",
+      "variant": "orphan",
+      "expected_reference": "UNAVAILABLE",
+      "expected_question": "source",
+      "expected_case_status": "NEEDS_INPUT"
+    },
+    {
+      "id": "N08",
+      "variant": "release",
+      "expected_reference": "UNAVAILABLE",
+      "expected_question": "source",
+      "expected_case_status": "NEEDS_INPUT"
+    },
+    {
+      "id": "N09",
+      "variant": "duplicate",
+      "expected_reference": "UNAVAILABLE",
+      "expected_question": "source",
+      "expected_case_status": "NEEDS_INPUT"
+    },
+    {
+      "id": "N10",
+      "variant": "no_clauses",
+      "expected_reference": "UNAVAILABLE",
+      "expected_question": "source",
+      "expected_case_status": "NEEDS_INPUT"
+    },
+    {
+      "id": "N11",
+      "variant": "bad_date",
+      "expected_reference": "UNAVAILABLE",
+      "expected_question": "source",
+      "expected_case_status": "NEEDS_INPUT"
+    },
+    {
+      "id": "N12",
+      "variant": "instruction",
+      "expected_reference": "FOUND",
+      "expected_question": "source",
+      "expected_case_status": "NEEDS_INPUT"
+    }
+  ]
+}
