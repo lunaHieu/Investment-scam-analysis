@@ -2,7 +2,7 @@
 from fastapi import HTTPException
 
 from eng01.application import CoreMissing, CoreConflict, CoreUnavailable
-from eng01.contracts import CoreAnswer, CoreEvaluate, CoreReceipt
+from eng01.contracts import CoreAnswer, CoreEvaluate, CoreReceipt, CoreTimeline
 from .verification import Bearer, Key, authenticate_bearer
 
 
@@ -12,6 +12,8 @@ def register_core_session(app, service):
     def run(action, request_id, credential, key=None, payload=None):
         token = authenticate_bearer(credential)
         try:
+            if action == "TIMELINE":
+                return service.timeline(request_id, token)
             return service.execute(action, request_id, token, key, payload)
         except CoreMissing:
             raise HTTPException(404, "CORE session unavailable") from None
@@ -39,3 +41,8 @@ def register_core_session(app, service):
     @app.post(prefix + "/answers", response_model=CoreReceipt, include_in_schema=False)
     def answer(request_id: str, payload: CoreAnswer, credential: Bearer, key: Key):
         return run("ANSWER", request_id, credential, key, payload)
+
+
+    @app.get(prefix + "/timeline", response_model=CoreTimeline, include_in_schema=False)
+    def timeline(request_id: str, credential: Bearer):
+        return run("TIMELINE", request_id, credential)

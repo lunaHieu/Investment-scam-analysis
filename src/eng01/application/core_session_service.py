@@ -2,7 +2,8 @@
 from hashlib import sha256
 import json
 
-from eng01.contracts import CaseRoutingResult, CoreAnswer, CoreEvaluate, CoreReceipt
+from eng01.contracts import (CaseRoutingResult, CoreAnswer, CoreEvaluate, CoreReceipt,
+                             CoreTimeline, CoreTargetDetails, CoreEvidence)
 from .core_routing import CoreSession, RoutingConfig
 from .core_snapshot import freeze_session, restore_session, SnapshotInvalid
 from .core_session_ports import CoreConflict, CoreMissing, CoreSessionStore, CoreUnavailable
@@ -75,6 +76,37 @@ class CoreSessionService:
             committed = self.store.commit(request_id, credential, key_hash, payload_hash,
                 row["state_version"], freeze_session(session), receipt.model_dump(mode="json"))
             return CoreReceipt.model_validate(committed)
+        except (SnapshotInvalid, KeyError, TypeError, ValueError) as exc:
+            raise CoreUnavailable() from exc
+
+    def timeline(self, request_id, token):
+        row = self.store.load(request_id, digest(token))
+        try:
+            if not row["snapshot"]:
+                raise CoreMissing()
+            session = self._restore(row)
+            if session.last_result is None or session.last_case_input is None:
+                raise CoreUnavailable()
+            sources = {s.source.source_id: s.source.content for s in session.last_case_input.sources}
+            evaluations = {t.target_id: t for t in session._evaluation.targets} if session._evaluation else {}
+            details = []
+            for target in session.last_result.targets:
+                evaluation = evaluations.get(target.target_id)
+                evidence = []
+                for reference in evaluation.evidence if evaluation else ():
+                    content = sources.get(reference.source_id)
+                    quote = None
+                    availability = "EXTERNAL"
+                    if content is not None:
+                        if not 0 <= reference.start < reference.end <= len(content):
+                            raise CoreUnavailable()
+                        quote = content[reference.start:reference.end]
+                        availability = "AVAILABLE"
+                    evidence.append(CoreEvidence(reference=reference,availability=availability,matched_text=quote))
+                details.append(CoreTargetDetails(target_id=target.target_id,evidence=tuple(evidence)))
+            receipt = CoreReceipt(state_version=row["state_version"],result=session.last_result)
+            return CoreTimeline(request_id=request_id,state_version=row["state_version"],
+                                receipt=receipt,case_input=session.last_case_input,targets=tuple(details))
         except (SnapshotInvalid, KeyError, TypeError, ValueError) as exc:
             raise CoreUnavailable() from exc
 

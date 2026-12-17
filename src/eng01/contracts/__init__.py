@@ -36,4 +36,4 @@ from .shadow_routing import (
     ProcessingStatus, RiskLevel, RiskMaturity, TargetResult, TraceEvent,
 )
 
-from .core_session import CoreEvaluate, CoreAnswer, CoreReceipt
+from .core_session import CoreEvaluate, CoreAnswer, CoreReceipt, CoreEvidence, CoreTargetDetails, CoreTimeline
