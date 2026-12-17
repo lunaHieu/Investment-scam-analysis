@@ -72,3 +72,18 @@ def test_snapshot_excludes_providers_and_locks():
     s.evaluate_case(_c01_case(), owner_id="owner")
     raw = json.dumps(freeze_session(s))
     assert "SpyAgentPort" not in raw and "_lock" not in raw
+
+
+@pytest.mark.parametrize("code", list(PROFILES))
+def test_all_scenario_states_resume_without_changing_decision(code):
+    create = factory(ScenarioSession)
+    case = make(PROFILES[code])
+    s = create(case.case_id, "owner")
+    first = s.evaluate_case(case, owner_id="owner")
+    t = restore_session(json.loads(json.dumps(freeze_session(s))), create, case.case_id, "owner")
+    assert t.last_result == first
+    assert t._evaluation == s._evaluation
+    if s.pending_question:
+        kwargs = dict(owner_id="owner", submission_id="continue", expected_revision=s.revision,
+                      question_id=s.pending_question[2], answer_value="Nguồn là tin nhắn do tôi cung cấp.")
+        assert t.submit_answer(**kwargs) == s.submit_answer(**kwargs)

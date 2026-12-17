@@ -6,6 +6,7 @@ from eng01.infrastructure.config import PROJECT_ROOT, Settings
 from .knowledge_preview import FusionKnowledgeRetriever
 from .verification_pilot import PilotVerificationStore
 from .fin_url_extractor import FinUrlExtractor
+from .core_session_store import PostgresCoreSessionStore
 
 APPLICATION_TABLES = frozenset({
     "analysis_requests", "extracted_features", "model_predictions", "p1_assessments",
@@ -15,10 +16,16 @@ APPLICATION_TABLES = frozenset({
 })
 
 SCHEMA_REVISION = "0012_case_assessments"
+CORE_SCHEMA_REVISION = "0013_core_sessions"
+CORE_TABLES = frozenset({"core_sessions", "core_commands"})
 PILOT_TABLES = frozenset({"agent_verification_cases", "agent_verification_sessions",
                           "agent_verification_events", "agent_context_snapshots"})
 OWNERSHIP_TABLES = frozenset({"case_principals", "case_owners", "case_verify_tokens", "case_access_audit",
                               "case_reviewers", "case_feedback", "case_assessments"})
+
+
+def make_core_session_store(settings: Settings):
+    return PostgresCoreSessionStore(lambda: make_engine(settings))
 
 
 def make_verification_store(settings: Settings):
@@ -56,9 +63,12 @@ def check_database(settings: Settings) -> dict:
             )).scalars())
             revision = connection.execute(text("SELECT version_num FROM alembic_version")).scalar_one_or_none() if "alembic_version" in tables else None
             role = dict(connection.execute(text("SELECT current_user AS name,rolsuper,rolcreatedb,rolcreaterole,rolbypassrls FROM pg_roles WHERE rolname=current_user")).mappings().one())
-        missing = sorted((APPLICATION_TABLES | PILOT_TABLES | OWNERSHIP_TABLES) - tables)
+        required = APPLICATION_TABLES | PILOT_TABLES | OWNERSHIP_TABLES
+        if settings.core_sessions:
+            required = required | CORE_TABLES
+        missing = sorted(required - tables)
         safe_role = not any(role[k] for k in ("rolsuper", "rolcreatedb", "rolcreaterole", "rolbypassrls"))
-        ready = version_num >= 150000 and bool(vector) and not missing and revision == SCHEMA_REVISION and safe_role
+        ready = version_num >= 150000 and bool(vector) and not missing and revision in ((CORE_SCHEMA_REVISION,) if settings.core_sessions else (SCHEMA_REVISION, CORE_SCHEMA_REVISION)) and safe_role
         return {"ready": ready, "server_version_num": version_num, "pgvector_version": vector,
                 "schema_revision": revision, "missing_tables": missing, "role": role["name"], "role_safe": safe_role,
                 "reason": "READY" if ready else "VERSION_EXTENSION_OR_MIGRATION_REQUIRED"}

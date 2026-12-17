@@ -52,3 +52,14 @@ def test_stale_generation_and_question_never_mutate():
         with pytest.raises(CoreConflict):
             svc.execute("ANSWER", "req", "token", "answer", answer)
         assert store.row == before
+
+
+def test_corrupt_persisted_receipt_is_unavailable_not_an_uncaught_validation_error():
+    from eng01.application import CoreUnavailable
+    store = Store()
+    body = CoreEvaluate(expected_version=0, case_input=_c01_case())
+    svc = CoreSessionService(store, factory())
+    svc.execute("EVALUATE", "req", "token", "start", body)
+    store.receipts[sha256(b"start").hexdigest()]["receipt"]["state_version"] = -1
+    with pytest.raises(CoreUnavailable):
+        svc.execute("EVALUATE", "req", "token", "start", body)

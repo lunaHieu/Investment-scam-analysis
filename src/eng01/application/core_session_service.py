@@ -75,7 +75,7 @@ class CoreSessionService:
             committed = self.store.commit(request_id, credential, key_hash, payload_hash,
                 row["state_version"], freeze_session(session), receipt.model_dump(mode="json"))
             return CoreReceipt.model_validate(committed)
-        except (SnapshotInvalid, KeyError, TypeError) as exc:
+        except (SnapshotInvalid, KeyError, TypeError, ValueError) as exc:
             raise CoreUnavailable() from exc
 
     def _restore(self, row):
