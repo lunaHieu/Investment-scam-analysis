@@ -289,3 +289,14 @@ def test_withdrawal_cannot_be_canceled_by_an_earlier_notice():
     messages = tuple(m.model_copy(update={"occurred": CaseTime(precision="DATE", on_date=day)})
                      for m, day in zip(c.messages, ("2026-01-02", "2026-01-01")))
     assert evaluate_core_case(c.model_copy(update={"messages": messages})).case_score == 60
+
+
+def test_deferred_display_on_identical_snapshot_charges_only_once():
+    c = _c01_case()
+    session = CoreSession(c.case_id, "owner", agent_port=ask())
+    queued = session.evaluate_case(c, owner_id="owner", defer_display=True)
+    shown = session.evaluate_case(c, owner_id="owner")
+    retry = session.evaluate_case(c, owner_id="owner")
+    assert queued.turns_used == 0 and not queued.targets[0].pending_question_id
+    assert shown == retry and shown.turns_used == session.agent_port.calls == 1
+    assert queued.fact_version == shown.fact_version and shown.targets[0].pending_question_id

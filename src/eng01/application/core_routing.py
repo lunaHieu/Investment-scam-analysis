@@ -396,6 +396,7 @@ class CoreSession:
         extraction_error: bool = False,
         reopen: bool = False,
         reopen_authorized: bool = False,
+        defer_display: bool = False,
     ) -> CaseRoutingResult:
         if owner_id != self.owner_id:
             return self._record_rejection(owner_id=owner_id, step_code="ACCESS_DENIED", event_type="ACCESS_DENIED", reason="OWNER_MISMATCH")
@@ -435,6 +436,16 @@ class CoreSession:
             )
 
         if self.last_input_hash == content_hash and self.last_result is not None:
+            if self._questions and not self.pending_question and not defer_display:
+                results = list(self.last_result.targets)
+                self._display_next(results, self.last_result.assessment_id, self.last_result.snapshot_hash)
+                status, reason, _ = _aggregate_case_status(results)
+                self.last_result = self.last_result.model_copy(update=dict(
+                    targets=tuple(_render_explanation(t, self.explanation_port) if t.pending_question_id else t
+                                  for t in results),
+                    processing_status=status, processing_reason=reason, trace=tuple(self.trace),
+                    turns_used=self.turns_used,
+                ))
             return self.last_result.model_copy(update={"trace": tuple(self.trace)})
 
         if self.pending_question is not None:
@@ -456,6 +467,12 @@ class CoreSession:
         self.assessment_counter += 1
         assessment_id = f"asm-{self.assessment_counter}"
         self.message_target_hints.clear()
+        for tid, (question_field, _, _) in self._questions.items():
+            self._append_trace(
+                assessment_id=assessment_id, target_id=tid, snapshot_hash=self.last_result.snapshot_hash,
+                step_code="INVALIDATE", event_type="INVALIDATE", reason=f"SUPERSEDED_QUEUE:{question_field}",
+                versions=ComponentVersions(policy_version=self.config.config_version),
+            )
         self._questions.clear()
         self._answers.clear()
         self._fusion.clear()
@@ -520,9 +537,9 @@ class CoreSession:
             self.last_result = result
             return result
 
-        return self._finish(evaluation, assessment_id, snap_hash)
+        return self._finish(evaluation, assessment_id, snap_hash, defer_display=defer_display)
 
-    def _finish(self, evaluation, assessment_id, snap_hash, *, answered=None, unchanged=False, context_only=False):
+    def _finish(self, evaluation, assessment_id, snap_hash, *, answered=None, unchanged=False, context_only=False, defer_display=False):
         self._evaluation = evaluation
         prior = {t.target_id: t for t in self.last_result.targets} if answered else {}
         target_results = []
@@ -555,7 +572,8 @@ class CoreSession:
                     versions=ComponentVersions(policy_version=self.config.config_version),
                 )
             target_results.append(tr)
-        self._display_next(target_results, assessment_id, snap_hash)
+        if not defer_display:
+            self._display_next(target_results, assessment_id, snap_hash)
         target_results = [
             t if t is prior.get(t.target_id) else _render_explanation(t, self.explanation_port)
             for t in target_results
@@ -1376,6 +1394,8 @@ def _aggregate_case_status(targets: list[TargetResult]) -> tuple[ProcessingStatu
     statuses = {t.processing_status for t in targets}
     if "NEEDS_INPUT" in statuses:
         return "NEEDS_INPUT", "TARGET_NEEDS_INPUT", False
+    if "RUNNING" in statuses:
+        return "RUNNING", "QUEUED", False
     if "UNAVAILABLE" in statuses:
         return "UNAVAILABLE", "TARGET_UNAVAILABLE", False
     if "INCONCLUSIVE" in statuses:
