@@ -66,3 +66,7 @@ Kiểm tích hợp trên DB riêng, nguồn thật có quyền sử dụng và n
 ## Review trên 627829d
 
 Đã sửa lỗi từ tập mới và kiểm lại tại 4e1e08e. Xem [báo cáo review](../../reports/CORE_020_DE_REVIEW_627829D.md). Chưa cấp quyền bật luật, chưa thay mốc A1–B5 đã nghiệm thu.
+
+## Mẫu hợp lệ và nguồn tham chiếu
+
+Đã bàn giao block mở rộng ở mã kiểm 1b2e062. Xem [báo cáo nguồn và ca kiểm](../../reports/CORE_020_BENIGN_ACCEPTANCE.md). Đây là dữ liệu giả định và bản trích nguồn có mục đích giới hạn, chưa đạt điều kiện bật luật.
