@@ -28,17 +28,32 @@ def speech_state(text,start,end):
 
 def negated(rule,text):
     f=_fold(text)
-    verbs={
-        "FIN_R06":r"(?:huong|nhan|tuyen|gioi thieu)",
-        "FIN_R07":r"(?:noi doi|khai sai)",
-        "PAY":r"(?:nap|nop|chuyen|thanh toan)",
-        "OBS_R02":r"(?:nap|nop|chuyen)",
-        "OBS_R03":r"cai",
-        "OBS_R09":r"cam",
-        "RECIPIENT_OPTION":r"(?:tu chon|chon)",
-    }.get(rule)
-    return bool(verbs and re.search(r"\b(?:khong|dung|cam|tranh|phan doi)"
-        r"(?:\s+(?:he|duoc|phep|nen|can|phai|bao|gio|viec|yeu|cau|ban|co|the)){0,5}\s+"+verbs+r"\b",f))
+    groups={
+        "FIN_R06":(r"(?:huong|nhan)",r"(?:tuyen|gioi thieu)"),
+        "FIN_R07":(r"(?:noi doi|khai sai)",),
+        "PAY":(r"(?:nap|nop|chuyen|thanh toan)",),
+        "OBS_R02":(r"(?:nap|nop|chuyen)",),
+        "OBS_R03":(r"cai",),
+        "OBS_R09":(r"cam",),
+        "RECIPIENT_OPTION":(r"(?:tu chon|chon)",),
+    }.get(rule,())
+    operator=re.compile(r"\b(?:khong|dung|cam|tranh|phan doi)"
+        r"(?:\s+(?:he|duoc|phep|nen|can|phai|bao|gio|viec|yeu|cau|ban|co|the)){0,5}\s*$")
+
+    def denied(start):
+        prefix=f[:start]
+        depth=0
+        while (match:=operator.search(prefix)) is not None:
+            depth+=1
+            prefix=prefix[:match.start()]
+        return depth%2==1
+
+    # Negation governs a particular predicate. A different affirmative predicate survives.
+    for verbs in groups:
+        occurrences=list(re.finditer(r"\b"+verbs+r"\b",f))
+        if occurrences and all(denied(m.start()) for m in occurrences):
+            return True
+    return False
 
 
 def amount(text):
