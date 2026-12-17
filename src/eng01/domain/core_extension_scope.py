@@ -38,7 +38,7 @@ def negated(rule,text):
         "RECIPIENT_OPTION":(r"(?:tu chon|chon)",),
     }.get(rule,())
     operator=re.compile(r"\b(?:khong|dung|cam|tranh|phan doi)"
-        r"(?:\s+(?:he|duoc|phep|nen|can|phai|bao|gio|viec|yeu|cau|ban|co|the)){0,5}\s*$")
+        r"(?:\s+(?:he|duoc|phep|nen|can|phai|bao|gio|viec|yeu|cau|ban|co|the|cho)){0,5}\s*$")
 
     def denied(start):
         prefix=f[:start]

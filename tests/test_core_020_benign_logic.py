@@ -58,3 +58,12 @@ def test_known_official_host_normalized(official):
 ])
 def test_suffix_wildcards_and_exceptions(host,expected):
     assert registrable_domain(host,("github.io","*.ck","!www.ck"))==expected
+
+def test_forbidden_collection_option_with_cho_phep_is_not_optional():
+    _,paths=run([PROFILES["C04"][0]+" Chúng tôi không cho phép chọn tài khoản doanh nghiệp."])
+    assert "C04" in {p.code for p in paths}
+
+
+def test_private_suffix_does_not_imply_parent_brand_authority():
+    from eng01.domain.public_suffix import compare_official_host
+    assert compare_official_host("tenant.host.example.com","example.com",("com","host.example.com"))=="MATCHED"

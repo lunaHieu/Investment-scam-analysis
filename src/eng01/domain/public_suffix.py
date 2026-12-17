@@ -34,5 +34,5 @@ def compare_official_host(host,official,rules):
     if not host or not official:return "NOT_CONFIGURED"
     current,known=registrable_domain(host,rules),registrable_domain(official,rules)
     if not current or not known:return "NOT_CONFIGURED"
-    if host==official or host.endswith("."+official):return "EXCLUDED"
+    if current==known and (host==official or host.endswith("."+official)):return "EXCLUDED"
     return "MATCHED" if current!=known else "UNKNOWN"

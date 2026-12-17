@@ -37,3 +37,35 @@ def test_reference_tampering_fails_integrity(tmp_path):
     (destination/"gleif_entity.json").write_text("{}",encoding="utf8")
     with pytest.raises(ValueError,match="integrity"):
         load_permitted_references(destination)
+
+CONFIRM_ROWS,CONFIRM_GOLD=locked("confirmation")
+
+
+@pytest.mark.parametrize("row",CONFIRM_ROWS,ids=lambda row:row["id"])
+def test_confirmation_becomes_regression_after_opening(row):
+    assert not assess(row,CONFIRM_GOLD["cases"][row["id"]])["deviations"]
+
+
+def test_identity_cannot_be_promoted_even_if_hash_is_recomputed(tmp_path):
+    import json
+    folder=tmp_path/"refs"
+    shutil.copytree(REFERENCES,folder)
+    p=folder/"gleif_entity.json"
+    record=json.loads(p.read_text("utf8"));record["scope"]="BENEFICIARY_AUTHORITY";record["authorized"]=True
+    p.write_text(json.dumps(record),encoding="utf8")
+    m=folder/"manifest.json";manifest=json.loads(m.read_text("utf8"))
+    next(x for x in manifest["files"] if x["path"]=="gleif_entity.json")["sha256"]=sha256(p.read_bytes()).hexdigest()
+    m.write_text(json.dumps(manifest),encoding="utf8")
+    with pytest.raises(ValueError,match="financial authorization"):
+        load_permitted_references(folder)
+
+
+def test_manifest_scope_cannot_be_promoted(tmp_path):
+    import json
+    folder=tmp_path/"refs"
+    shutil.copytree(REFERENCES,folder)
+    p=folder/"manifest.json";manifest=json.loads(p.read_text("utf8"))
+    manifest["files"][0]["scope"]="BENEFICIARY_AUTHORITY"
+    p.write_text(json.dumps(manifest),encoding="utf8")
+    with pytest.raises(ValueError,match="purpose"):
+        load_permitted_references(folder)
