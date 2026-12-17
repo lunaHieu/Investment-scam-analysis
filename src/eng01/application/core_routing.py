@@ -546,6 +546,14 @@ class CoreSession:
                     pending_question_prompt=None, pending_question_id=None))
             else:
                 tr = self._route_target(target, assessment_id=assessment_id, snap_hash=snap_hash)
+            if (tr is not old and tr.processing_status in ("INCONCLUSIVE", "UNAVAILABLE")
+                    and (self.trace[-1].target_id != tr.target_id or self.trace[-1].step_code not in ("07b", "07c"))):
+                self._append_trace(
+                    assessment_id=assessment_id, target_id=tr.target_id, snapshot_hash=snap_hash,
+                    step_code="07b" if tr.processing_status == "UNAVAILABLE" else "07c",
+                    event_type=tr.processing_status, reason=tr.processing_reason,
+                    versions=ComponentVersions(policy_version=self.config.config_version),
+                )
             target_results.append(tr)
         self._display_next(target_results, assessment_id, snap_hash)
         target_results = [
@@ -928,6 +936,11 @@ class CoreSession:
                 )
 
         if self.agent_port is None:
+            self._append_trace(
+                assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+                step_code="07b", event_type="UNAVAILABLE", reason="AGENT_UNAVAILABLE",
+                versions=versions, kn_calls=kn_calls, error_code="AGENT_UNAVAILABLE",
+            )
             d_gate = GateResult(gate="D", status="FAIL", reason="AGENT_UNAVAILABLE")
             return TargetResult(
                 target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason="AGENT_UNAVAILABLE",

@@ -218,3 +218,20 @@ def test_concurrent_submissions_only_one_writer():
     assert session.revision == r.revision + 1
     assert sum(result.trace[-1].event_type == "CLOSED" for result in results) == 1
     assert sum(event.event_type == "ANSWER" for event in session.trace) == 1
+
+
+@pytest.mark.parametrize("broken", ["agent", "score", "version"])
+def test_replay_rejects_component_drift(monkeypatch, broken):
+    from scripts import replay_core_020 as replay
+
+    assert replay.main() == 0
+    if broken == "agent":
+        monkeypatch.setattr(replay.RecordedAgentPort, "review", lambda *a, **kw: AgentOutput("ERROR"))
+    else:
+        def changed(self, target, snapshot_hash):
+            self.calls += 1
+            if broken == "version":
+                return MlOutput("VALID", 0.6, model_version="different")
+            return MlOutput("VALID", 0.7)
+        monkeypatch.setattr(replay.RecordedMlPort, "predict", changed)
+    assert replay.main() != 0

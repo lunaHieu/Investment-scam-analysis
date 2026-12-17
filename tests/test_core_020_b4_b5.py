@@ -264,4 +264,5 @@ def test_b5_end_to_end_replay_c01_c02_from_raw_text():
         assert r1.case_score == r2.case_score == (85 if name == "C01_CASE" else 95)
         assert r1.case_level == r2.case_level == "HIGH"
         assert ml1 == ml2 == 0 and ag1 == ag2 == 1
-        assert [t.matched_combinations for t in r1.targets] == [("C01",)] if name == "C01_CASE" else [("C02",)]
+        expected = [("C01",)] if name == "C01_CASE" else [("C02",)]
+        assert [t.matched_combinations for t in r1.targets] == expected
