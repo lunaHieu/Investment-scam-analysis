@@ -1,5 +1,7 @@
 # Áp dụng baseline ENG01 từ ngày 13/12/2026
 
+**17/12/2026 · [Luồng ENG01 bản 2](../rulebase/v0.3/README.md)** đã hoàn thành [nghiệm thu A1–B5 ngoại tuyến](../../specs/020-core-routing/acceptance-and-next.md) tại `34c38d2`. C–E đã bàn giao ngoại tuyến theo [báo cáo](../../reports/CORE_020_DE_ACCEPTANCE.md), chưa bật luật. MEDIUM tắt ML rõ theo cấu hình → Agent rà trực tiếp. Lỗi ML giữ 07b nếu mức RB còn giá trị. Các quyết định vận hành cũ vẫn có hiệu lực đến khi phát hành riêng.
+
 **Cập nhật 16/12/2026.** Áp dụng [ADD-04](../baseline/04_PHAM_VI_HO_SO_TINH_HUONG.md) cho hồ sơ nhiều nguồn. [Thiết kế v4.1](../specs/eng01/v4.1/README.md) bổ sung hành trình User/Admin, kiểm thử, nghiên cứu và vận hành. Các khác biệt về phiên bản, ngưỡng và giới hạn đầu vào được ghi tại [quyết định hợp đồng](../CONTRACT_DECISIONS.md).
 
 Theo xác nhận của chủ dự án trong cuộc trao đổi ngày 13/12/2026, kế hoạch thực hiện ENG01 áp dụng bộ ENG01_MFI_Addendum_v1.0 (ADD-01, ADD-02, ADD-03).

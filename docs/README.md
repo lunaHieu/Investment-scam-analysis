@@ -30,6 +30,7 @@ Bản công khai giới thiệu ENG01 như một dự án phần mềm. Tên và
 | [adr/](adr/README.md) | Bốn quyết định phân loại, embedding, retrieval và calibration/fusion; protocol đánh giá |
 | [Audit rulebase lịch sử](reviews/2026-12-13-rulebase-audit.md) | Hiện trạng 16 định nghĩa ở mốc 13/12 và các gap trước nâng cấp |
 | [ADD-05 — Rulebase 0.2](baseline/05_NANG_CAP_RULEBASE.md) | Thiết kế 27 mục FIN/URL/OBS/REL/CTX, source/fact/provenance, policy roles và activation gate |
+| [Rulebase v0.3 · luồng bản 2 đã duyệt](rulebase/v0.3/README.md) | [CORE 020 đã nghiệm thu A1–B5 và bàn giao C–E ngoại tuyến](../specs/020-core-routing/acceptance-and-next.md). Thiết kế gồm 38 định nghĩa và 10 tổ hợp. Không thay chính sách hiện hành. |
 | [Rule cards 0.2](rulebase/v0.2/README.md) | 27 đặc tả cùng [nguồn](research/2026-12-14-rulebase-sources.md) và protocol; chưa detector/evaluation |
 | [Agent và kho căn cứ pháp lý](../reports/AGENT_KNOWLEDGE_PREVIEW.md) | Gói KN UTS_VLC, truy xuất fusion, kết quả 32 câu và kiểm tra hồi quy phân tích rủi ro |
 | [ADD-04 — Hồ sơ tình huống](baseline/04_PHAM_VI_HO_SO_TINH_HUONG.md) | Phạm vi đã chấp thuận, dữ liệu/mock, contract semantics và 16 ca nghiệm thu mới chưa chạy |
