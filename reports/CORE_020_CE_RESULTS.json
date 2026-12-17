@@ -1,0 +1,4435 @@
+{
+  "schema": "core020-ce-evaluation-2",
+  "provenance": "SYNTHETIC_AND_SIMULATED",
+  "runtime_changed": false,
+  "ml_status": "NOT_RUN",
+  "selected_mode": "max",
+  "selection_reason": "Retain approved max policy; rank has identical levels and capped sum has no demonstrated reduction of development errors.",
+  "ablation": {
+    "T": {
+      "metrics": {
+        "cases": 24,
+        "exact_cases": 22,
+        "counts": {
+          "TP": 6,
+          "FP": 0,
+          "FN": 2
+        },
+        "per_combination": {
+          "C01": {
+            "TN": 24
+          },
+          "C02": {
+            "TN": 24
+          },
+          "C03": {
+            "TP": 1,
+            "TN": 23
+          },
+          "C04": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C05": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C06": {
+            "TN": 23,
+            "FN": 1
+          },
+          "C07": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C08": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C09": {
+            "TN": 23,
+            "FN": 1
+          },
+          "C10": {
+            "TN": 23,
+            "TP": 1
+          }
+        },
+        "residuals": [
+          {
+            "case": "D04-positive",
+            "expected": [
+              "C06"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [
+              {
+                "prefix": 1,
+                "score": 30,
+                "status": "NEEDS_INPUT",
+                "combinations": []
+              }
+            ],
+            "evidence": [
+              {
+                "rule": "FIN_R03",
+                "state": "UNKNOWN",
+                "reason": "MIGRATED_UNKNOWN",
+                "locators": [
+                  "evidence_id='migration_s0:0:188' source_id='s0' start=0 end=188 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              },
+              {
+                "rule": "FIN_R04",
+                "state": "MATCHED",
+                "reason": "MIGRATED_MATCHED",
+                "locators": [
+                  "evidence_id='migration_s0:59:118' source_id='s0' start=59 end=118 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              }
+            ]
+          },
+          {
+            "case": "D07-positive",
+            "expected": [
+              "C09"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [
+              {
+                "prefix": 1,
+                "score": 0,
+                "status": "UNAVAILABLE",
+                "combinations": []
+              }
+            ],
+            "evidence": [
+              {
+                "rule": "FIN_R03",
+                "state": "UNKNOWN",
+                "reason": "MIGRATED_UNKNOWN",
+                "locators": [
+                  "evidence_id='migration_s0:0:67' source_id='s0' start=0 end=67 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              },
+              {
+                "rule": "FIN_R04",
+                "state": "UNKNOWN",
+                "reason": "MIGRATED_UNKNOWN",
+                "locators": [
+                  "evidence_id='migration_s0:0:67' source_id='s0' start=0 end=67 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "changed_cases": [
+        {
+          "case": "D04-positive",
+          "before": [
+            "C06"
+          ],
+          "after": [],
+          "before_turns": 3,
+          "after_turns": 3
+        },
+        {
+          "case": "D07-positive",
+          "before": [
+            "C09"
+          ],
+          "after": [],
+          "before_turns": 0,
+          "after_turns": 0
+        }
+      ]
+    },
+    "REL": {
+      "metrics": {
+        "cases": 24,
+        "exact_cases": 22,
+        "counts": {
+          "TP": 6,
+          "FP": 0,
+          "FN": 2
+        },
+        "per_combination": {
+          "C01": {
+            "TN": 24
+          },
+          "C02": {
+            "TN": 24
+          },
+          "C03": {
+            "FN": 1,
+            "TN": 23
+          },
+          "C04": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C05": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C06": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C07": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C08": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C09": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C10": {
+            "TN": 23,
+            "FN": 1
+          }
+        },
+        "residuals": [
+          {
+            "case": "D01-positive",
+            "expected": [
+              "C03"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [
+              {
+                "prefix": 1,
+                "score": 0,
+                "status": "UNAVAILABLE",
+                "combinations": []
+              },
+              {
+                "prefix": 2,
+                "score": 0,
+                "status": "UNAVAILABLE",
+                "combinations": []
+              }
+            ],
+            "evidence": [
+              {
+                "rule": "FIN_R03",
+                "state": "UNKNOWN",
+                "reason": "MIGRATED_UNKNOWN",
+                "locators": [
+                  "evidence_id='migration_s0:0:50' source_id='s0' start=0 end=50 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              },
+              {
+                "rule": "FIN_R04",
+                "state": "UNKNOWN",
+                "reason": "MIGRATED_UNKNOWN",
+                "locators": [
+                  "evidence_id='migration_s0:0:50' source_id='s0' start=0 end=50 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              },
+              {
+                "rule": "FIN_R03",
+                "state": "UNKNOWN",
+                "reason": "MIGRATED_UNKNOWN",
+                "locators": [
+                  "evidence_id='migration_s1:0:81' source_id='s1' start=0 end=81 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              },
+              {
+                "rule": "FIN_R04",
+                "state": "UNKNOWN",
+                "reason": "MIGRATED_UNKNOWN",
+                "locators": [
+                  "evidence_id='migration_s1:0:81' source_id='s1' start=0 end=81 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              }
+            ]
+          },
+          {
+            "case": "D08-positive",
+            "expected": [
+              "C10"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [
+              {
+                "prefix": 1,
+                "score": 30,
+                "status": "NEEDS_INPUT",
+                "combinations": []
+              }
+            ],
+            "evidence": [
+              {
+                "rule": "FIN_R03",
+                "state": "UNKNOWN",
+                "reason": "MIGRATED_UNKNOWN",
+                "locators": [
+                  "evidence_id='migration_s0:0:128' source_id='s0' start=0 end=128 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              },
+              {
+                "rule": "FIN_R04",
+                "state": "MATCHED",
+                "reason": "MIGRATED_MATCHED",
+                "locators": [
+                  "evidence_id='migration_s0:48:107' source_id='s0' start=48 end=107 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              },
+              {
+                "rule": "REL_R03",
+                "state": "MATCHED",
+                "reason": "INDEPENDENT_BENEFICIARY_DENIAL",
+                "locators": [
+                  "evidence_id='migration_s0:48:107' source_id='s0' start=48 end=107 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "changed_cases": [
+        {
+          "case": "D01-positive",
+          "before": [
+            "C03"
+          ],
+          "after": [],
+          "before_turns": 3,
+          "after_turns": 0
+        },
+        {
+          "case": "D08-positive",
+          "before": [
+            "C10"
+          ],
+          "after": [],
+          "before_turns": 3,
+          "after_turns": 3
+        }
+      ]
+    },
+    "FIN_R06": {
+      "metrics": {
+        "cases": 24,
+        "exact_cases": 23,
+        "counts": {
+          "TP": 7,
+          "FP": 0,
+          "FN": 1
+        },
+        "per_combination": {
+          "C01": {
+            "TN": 24
+          },
+          "C02": {
+            "TN": 24
+          },
+          "C03": {
+            "TP": 1,
+            "TN": 23
+          },
+          "C04": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C05": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C06": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C07": {
+            "TN": 23,
+            "FN": 1
+          },
+          "C08": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C09": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C10": {
+            "TN": 23,
+            "TP": 1
+          }
+        },
+        "residuals": [
+          {
+            "case": "D05-positive",
+            "expected": [
+              "C07"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [
+              {
+                "prefix": 1,
+                "score": 0,
+                "status": "UNAVAILABLE",
+                "combinations": []
+              }
+            ],
+            "evidence": [
+              {
+                "rule": "FIN_R06",
+                "state": "MATCHED",
+                "reason": "EXPLICIT_ACTION",
+                "locators": [
+                  "evidence_id='ext_s0:20:85' source_id='s0' start=20 end=85 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              },
+              {
+                "rule": "FIN_R03",
+                "state": "UNKNOWN",
+                "reason": "MIGRATED_UNKNOWN",
+                "locators": [
+                  "evidence_id='migration_s0:0:150' source_id='s0' start=0 end=150 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              },
+              {
+                "rule": "FIN_R04",
+                "state": "UNKNOWN",
+                "reason": "MIGRATED_UNKNOWN",
+                "locators": [
+                  "evidence_id='migration_s0:0:150' source_id='s0' start=0 end=150 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "changed_cases": [
+        {
+          "case": "D05-positive",
+          "before": [
+            "C07"
+          ],
+          "after": [],
+          "before_turns": 3,
+          "after_turns": 0
+        },
+        {
+          "case": "D05-missing",
+          "before": [],
+          "after": [],
+          "before_turns": 3,
+          "after_turns": 0
+        }
+      ]
+    },
+    "FIN_R07": {
+      "metrics": {
+        "cases": 24,
+        "exact_cases": 23,
+        "counts": {
+          "TP": 7,
+          "FP": 0,
+          "FN": 1
+        },
+        "per_combination": {
+          "C01": {
+            "TN": 24
+          },
+          "C02": {
+            "TN": 24
+          },
+          "C03": {
+            "TP": 1,
+            "TN": 23
+          },
+          "C04": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C05": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C06": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C07": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C08": {
+            "TN": 23,
+            "FN": 1
+          },
+          "C09": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C10": {
+            "TN": 23,
+            "TP": 1
+          }
+        },
+        "residuals": [
+          {
+            "case": "D06-positive",
+            "expected": [
+              "C08"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [
+              {
+                "prefix": 1,
+                "score": 0,
+                "status": "UNAVAILABLE",
+                "combinations": []
+              }
+            ],
+            "evidence": [
+              {
+                "rule": "FIN_R07",
+                "state": "MATCHED",
+                "reason": "EXPLICIT_ACTION",
+                "locators": [
+                  "evidence_id='ext_s0:20:78' source_id='s0' start=20 end=78 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              },
+              {
+                "rule": "OBS_R09",
+                "state": "MATCHED",
+                "reason": "EXPLICIT_ACTION",
+                "locators": [
+                  "evidence_id='ext_s0:79:135' source_id='s0' start=79 end=135 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              },
+              {
+                "rule": "FIN_R03",
+                "state": "UNKNOWN",
+                "reason": "MIGRATED_UNKNOWN",
+                "locators": [
+                  "evidence_id='migration_s0:0:135' source_id='s0' start=0 end=135 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              },
+              {
+                "rule": "FIN_R04",
+                "state": "UNKNOWN",
+                "reason": "MIGRATED_UNKNOWN",
+                "locators": [
+                  "evidence_id='migration_s0:0:135' source_id='s0' start=0 end=135 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "changed_cases": [
+        {
+          "case": "D06-positive",
+          "before": [
+            "C08"
+          ],
+          "after": [],
+          "before_turns": 3,
+          "after_turns": 0
+        },
+        {
+          "case": "D06-missing",
+          "before": [],
+          "after": [],
+          "before_turns": 3,
+          "after_turns": 0
+        }
+      ]
+    },
+    "OBS_R09": {
+      "metrics": {
+        "cases": 24,
+        "exact_cases": 22,
+        "counts": {
+          "TP": 6,
+          "FP": 0,
+          "FN": 2
+        },
+        "per_combination": {
+          "C01": {
+            "TN": 24
+          },
+          "C02": {
+            "TN": 24
+          },
+          "C03": {
+            "TP": 1,
+            "TN": 23
+          },
+          "C04": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C05": {
+            "TN": 23,
+            "FN": 1
+          },
+          "C06": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C07": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C08": {
+            "TN": 23,
+            "FN": 1
+          },
+          "C09": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C10": {
+            "TN": 23,
+            "TP": 1
+          }
+        },
+        "residuals": [
+          {
+            "case": "D03-positive",
+            "expected": [
+              "C05"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [
+              {
+                "prefix": 1,
+                "score": 30,
+                "status": "NEEDS_INPUT",
+                "combinations": []
+              }
+            ],
+            "evidence": [
+              {
+                "rule": "OBS_R09",
+                "state": "MATCHED",
+                "reason": "EXPLICIT_ACTION",
+                "locators": [
+                  "evidence_id='ext_s0:166:222' source_id='s0' start=166 end=222 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              },
+              {
+                "rule": "FIN_R03",
+                "state": "MATCHED",
+                "reason": "MIGRATED_MATCHED",
+                "locators": [
+                  "evidence_id='migration_s0:0:70' source_id='s0' start=0 end=70 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              },
+              {
+                "rule": "FIN_R04",
+                "state": "MATCHED",
+                "reason": "MIGRATED_MATCHED",
+                "locators": [
+                  "evidence_id='migration_s0:72:131' source_id='s0' start=72 end=131 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              }
+            ]
+          },
+          {
+            "case": "D06-positive",
+            "expected": [
+              "C08"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [
+              {
+                "prefix": 1,
+                "score": 50,
+                "status": "NEEDS_INPUT",
+                "combinations": []
+              }
+            ],
+            "evidence": [
+              {
+                "rule": "FIN_R07",
+                "state": "MATCHED",
+                "reason": "EXPLICIT_ACTION",
+                "locators": [
+                  "evidence_id='ext_s0:20:78' source_id='s0' start=20 end=78 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              },
+              {
+                "rule": "OBS_R09",
+                "state": "MATCHED",
+                "reason": "EXPLICIT_ACTION",
+                "locators": [
+                  "evidence_id='ext_s0:79:135' source_id='s0' start=79 end=135 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              },
+              {
+                "rule": "FIN_R03",
+                "state": "UNKNOWN",
+                "reason": "MIGRATED_UNKNOWN",
+                "locators": [
+                  "evidence_id='migration_s0:0:135' source_id='s0' start=0 end=135 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              },
+              {
+                "rule": "FIN_R04",
+                "state": "UNKNOWN",
+                "reason": "MIGRATED_UNKNOWN",
+                "locators": [
+                  "evidence_id='migration_s0:0:135' source_id='s0' start=0 end=135 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "changed_cases": [
+        {
+          "case": "D03-positive",
+          "before": [
+            "C05"
+          ],
+          "after": [],
+          "before_turns": 3,
+          "after_turns": 3
+        },
+        {
+          "case": "D06-positive",
+          "before": [
+            "C08"
+          ],
+          "after": [],
+          "before_turns": 3,
+          "after_turns": 3
+        }
+      ]
+    },
+    "OBS_R10": {
+      "metrics": {
+        "cases": 24,
+        "exact_cases": 23,
+        "counts": {
+          "TP": 7,
+          "FP": 0,
+          "FN": 1
+        },
+        "per_combination": {
+          "C01": {
+            "TN": 24
+          },
+          "C02": {
+            "TN": 24
+          },
+          "C03": {
+            "TP": 1,
+            "TN": 23
+          },
+          "C04": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C05": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C06": {
+            "TN": 23,
+            "FN": 1
+          },
+          "C07": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C08": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C09": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C10": {
+            "TN": 23,
+            "TP": 1
+          }
+        },
+        "residuals": [
+          {
+            "case": "D04-positive",
+            "expected": [
+              "C06"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [
+              {
+                "prefix": 1,
+                "score": 30,
+                "status": "NEEDS_INPUT",
+                "combinations": []
+              }
+            ],
+            "evidence": [
+              {
+                "rule": "FIN_R03",
+                "state": "UNKNOWN",
+                "reason": "MIGRATED_UNKNOWN",
+                "locators": [
+                  "evidence_id='migration_s0:0:188' source_id='s0' start=0 end=188 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              },
+              {
+                "rule": "FIN_R04",
+                "state": "MATCHED",
+                "reason": "MIGRATED_MATCHED",
+                "locators": [
+                  "evidence_id='migration_s0:59:118' source_id='s0' start=59 end=118 role='PROMOTER' provenance='USER_PROVIDED'"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "changed_cases": [
+        {
+          "case": "D04-positive",
+          "before": [
+            "C06"
+          ],
+          "after": [],
+          "before_turns": 3,
+          "after_turns": 3
+        }
+      ]
+    }
+  },
+  "transaction_results": {
+    "Q1": [
+      {
+        "rule_id": "T01",
+        "state": "MATCHED",
+        "reason": "PRIOR_TRANSFER",
+        "evidence_ids": [
+          "E4",
+          "E7",
+          "E2",
+          "E5",
+          "E9",
+          "E3",
+          "E1",
+          "E8",
+          "E10",
+          "E6"
+        ],
+        "value": null,
+        "provenance": "SIMULATED",
+        "locators": [
+          "/requests/0",
+          "/accounts/0",
+          "/entries/0",
+          "/entries/1",
+          "/entries/2",
+          "/entries/3",
+          "/entries/4",
+          "/entries/5",
+          "/entries/6",
+          "/entries/7",
+          "/entries/8",
+          "/entries/9"
+        ]
+      },
+      {
+        "rule_id": "T02",
+        "state": "MATCHED",
+        "reason": "AMOUNT_COMPARISON",
+        "evidence_ids": [
+          "E4",
+          "E7",
+          "E2",
+          "E5",
+          "E9",
+          "E3",
+          "E1",
+          "E8",
+          "E10",
+          "E6"
+        ],
+        "value": "550000",
+        "provenance": "SIMULATED",
+        "locators": [
+          "/requests/0",
+          "/accounts/0",
+          "/entries/0",
+          "/entries/1",
+          "/entries/2",
+          "/entries/3",
+          "/entries/4",
+          "/entries/5",
+          "/entries/6",
+          "/entries/7",
+          "/entries/8",
+          "/entries/9"
+        ]
+      },
+      {
+        "rule_id": "T03",
+        "state": "EXCLUDED",
+        "reason": "PRIOR_TRANSFER",
+        "evidence_ids": [
+          "E4",
+          "E7",
+          "E2",
+          "E5",
+          "E9",
+          "E3",
+          "E1",
+          "E8",
+          "E10",
+          "E6"
+        ],
+        "value": null,
+        "provenance": "SIMULATED",
+        "locators": [
+          "/requests/0",
+          "/accounts/0",
+          "/entries/0",
+          "/entries/1",
+          "/entries/2",
+          "/entries/3",
+          "/entries/4",
+          "/entries/5",
+          "/entries/6",
+          "/entries/7",
+          "/entries/8",
+          "/entries/9"
+        ]
+      },
+      {
+        "rule_id": "T04",
+        "state": "EXCLUDED",
+        "reason": "DEMO_NO_MATCH",
+        "evidence_ids": [],
+        "value": null,
+        "provenance": "SIMULATED",
+        "locators": [
+          "/requests/0",
+          "/accounts/0",
+          "/references/0"
+        ]
+      },
+      {
+        "rule_id": "T05",
+        "state": "EXCLUDED",
+        "reason": "LATEST_RECIPIENT_COMPARISON",
+        "evidence_ids": [
+          "E10"
+        ],
+        "value": null,
+        "provenance": "SIMULATED",
+        "locators": [
+          "/requests/0",
+          "/accounts/0",
+          "/entries/8"
+        ]
+      },
+      {
+        "rule_id": "T06",
+        "state": "MATCHED",
+        "reason": "RECENT_SEPARATE_TRANSFER",
+        "evidence_ids": [
+          "E7",
+          "E9",
+          "E8",
+          "E10",
+          "E6"
+        ],
+        "value": null,
+        "provenance": "SIMULATED",
+        "locators": [
+          "/requests/0",
+          "/accounts/0",
+          "/entries/1",
+          "/entries/4",
+          "/entries/7",
+          "/entries/8",
+          "/entries/9"
+        ]
+      }
+    ],
+    "Q2": [
+      {
+        "rule_id": "T01",
+        "state": "EXCLUDED",
+        "reason": "NO_PRIOR_TRANSFER",
+        "evidence_ids": [],
+        "value": null,
+        "provenance": "SIMULATED",
+        "locators": [
+          "/requests/1",
+          "/accounts/0"
+        ]
+      },
+      {
+        "rule_id": "T02",
+        "state": "EXCLUDED",
+        "reason": "AMOUNT_COMPARISON",
+        "evidence_ids": [
+          "E4",
+          "E7",
+          "E2",
+          "E5",
+          "E9",
+          "E3",
+          "E1",
+          "E8",
+          "E10",
+          "E6"
+        ],
+        "value": "550000",
+        "provenance": "SIMULATED",
+        "locators": [
+          "/requests/1",
+          "/accounts/0",
+          "/entries/0",
+          "/entries/1",
+          "/entries/2",
+          "/entries/3",
+          "/entries/4",
+          "/entries/5",
+          "/entries/6",
+          "/entries/7",
+          "/entries/8",
+          "/entries/9"
+        ]
+      },
+      {
+        "rule_id": "T03",
+        "state": "MATCHED",
+        "reason": "NEW_RECIPIENT",
+        "evidence_ids": [],
+        "value": null,
+        "provenance": "SIMULATED",
+        "locators": [
+          "/requests/1",
+          "/accounts/0"
+        ]
+      },
+      {
+        "rule_id": "T04",
+        "state": "MATCHED",
+        "reason": "DEMO_REFERENCE_MATCH",
+        "evidence_ids": [],
+        "value": "MOCK-LIST@demo-1",
+        "provenance": "SIMULATED",
+        "locators": [
+          "/requests/1",
+          "/accounts/0",
+          "/references/0"
+        ]
+      },
+      {
+        "rule_id": "T05",
+        "state": "MATCHED",
+        "reason": "LATEST_RECIPIENT_COMPARISON",
+        "evidence_ids": [
+          "E10"
+        ],
+        "value": null,
+        "provenance": "SIMULATED",
+        "locators": [
+          "/requests/1",
+          "/accounts/0",
+          "/entries/8"
+        ]
+      },
+      {
+        "rule_id": "T06",
+        "state": "EXCLUDED",
+        "reason": "NO_RECENT_TRANSFER",
+        "evidence_ids": [],
+        "value": null,
+        "provenance": "SIMULATED",
+        "locators": [
+          "/requests/1",
+          "/accounts/0"
+        ]
+      }
+    ],
+    "Q3": [
+      {
+        "rule_id": "T01",
+        "state": "UNKNOWN",
+        "reason": "COVERAGE_INCOMPLETE",
+        "evidence_ids": [],
+        "value": null,
+        "provenance": "SIMULATED",
+        "locators": [
+          "/requests/2",
+          "/accounts/1"
+        ]
+      },
+      {
+        "rule_id": "T02",
+        "state": "UNKNOWN",
+        "reason": "INSUFFICIENT_AMOUNT_OR_HISTORY",
+        "evidence_ids": [],
+        "value": null,
+        "provenance": "SIMULATED",
+        "locators": [
+          "/requests/2",
+          "/accounts/1"
+        ]
+      },
+      {
+        "rule_id": "T03",
+        "state": "UNKNOWN",
+        "reason": "COVERAGE_INCOMPLETE",
+        "evidence_ids": [],
+        "value": null,
+        "provenance": "SIMULATED",
+        "locators": [
+          "/requests/2",
+          "/accounts/1"
+        ]
+      },
+      {
+        "rule_id": "T04",
+        "state": "EXCLUDED",
+        "reason": "DEMO_NO_MATCH",
+        "evidence_ids": [],
+        "value": null,
+        "provenance": "SIMULATED",
+        "locators": [
+          "/requests/2",
+          "/accounts/1",
+          "/references/0"
+        ]
+      },
+      {
+        "rule_id": "T05",
+        "state": "UNKNOWN",
+        "reason": "COVERAGE_INCOMPLETE",
+        "evidence_ids": [],
+        "value": null,
+        "provenance": "SIMULATED",
+        "locators": [
+          "/requests/2",
+          "/accounts/1"
+        ]
+      },
+      {
+        "rule_id": "T06",
+        "state": "UNKNOWN",
+        "reason": "COVERAGE_INCOMPLETE",
+        "evidence_ids": [],
+        "value": null,
+        "provenance": "SIMULATED",
+        "locators": [
+          "/requests/2",
+          "/accounts/1"
+        ]
+      }
+    ]
+  },
+  "deviations": [],
+  "inventory": [
+    {
+      "rule_id": "FIN_R01",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 0,
+      "enabled": false
+    },
+    {
+      "rule_id": "FIN_R02",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 2,
+      "enabled": false
+    },
+    {
+      "rule_id": "FIN_R03",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 27,
+      "enabled": false
+    },
+    {
+      "rule_id": "FIN_R04",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 27,
+      "enabled": false
+    },
+    {
+      "rule_id": "FIN_R05",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 0,
+      "enabled": false
+    },
+    {
+      "rule_id": "FIN_R06",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 3,
+      "enabled": false
+    },
+    {
+      "rule_id": "FIN_R07",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 3,
+      "enabled": false
+    },
+    {
+      "rule_id": "OBS_R01",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 0,
+      "enabled": false
+    },
+    {
+      "rule_id": "OBS_R02",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 27,
+      "enabled": false
+    },
+    {
+      "rule_id": "OBS_R03",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 0,
+      "enabled": false
+    },
+    {
+      "rule_id": "OBS_R04",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 9,
+      "enabled": false
+    },
+    {
+      "rule_id": "OBS_R05",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 0,
+      "enabled": false
+    },
+    {
+      "rule_id": "OBS_R06",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 3,
+      "enabled": false
+    },
+    {
+      "rule_id": "OBS_R07",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 0,
+      "enabled": false
+    },
+    {
+      "rule_id": "OBS_R08",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 0,
+      "enabled": false
+    },
+    {
+      "rule_id": "OBS_R09",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 6,
+      "enabled": false
+    },
+    {
+      "rule_id": "OBS_R10",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 3,
+      "enabled": false
+    },
+    {
+      "rule_id": "REL_R01",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 0,
+      "enabled": false
+    },
+    {
+      "rule_id": "REL_R02",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 1,
+      "enabled": false
+    },
+    {
+      "rule_id": "REL_R03",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 2,
+      "enabled": false
+    },
+    {
+      "rule_id": "REL_R04",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 0,
+      "enabled": false
+    },
+    {
+      "rule_id": "T01",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 4,
+      "enabled": false
+    },
+    {
+      "rule_id": "T02",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 4,
+      "enabled": false
+    },
+    {
+      "rule_id": "T03",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 4,
+      "enabled": false
+    },
+    {
+      "rule_id": "T04",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 4,
+      "enabled": false
+    },
+    {
+      "rule_id": "T05",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 4,
+      "enabled": false
+    },
+    {
+      "rule_id": "T06",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 4,
+      "enabled": false
+    },
+    {
+      "rule_id": "URL_R01",
+      "status": "REFERENCE_REQUIRED",
+      "observed_events": 0,
+      "enabled": false
+    },
+    {
+      "rule_id": "URL_R02",
+      "status": "REFERENCE_REQUIRED",
+      "observed_events": 0,
+      "enabled": false
+    },
+    {
+      "rule_id": "URL_R03",
+      "status": "REFERENCE_REQUIRED",
+      "observed_events": 0,
+      "enabled": false
+    },
+    {
+      "rule_id": "URL_R04",
+      "status": "REFERENCE_REQUIRED",
+      "observed_events": 0,
+      "enabled": false
+    },
+    {
+      "rule_id": "CTX_R01",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 4,
+      "enabled": false
+    },
+    {
+      "rule_id": "CTX_R02",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 2,
+      "enabled": false
+    },
+    {
+      "rule_id": "CTX_R03",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 0,
+      "enabled": false
+    },
+    {
+      "rule_id": "CTX_R04",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 18,
+      "enabled": false
+    },
+    {
+      "rule_id": "CTX_R05",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 6,
+      "enabled": false
+    },
+    {
+      "rule_id": "CTX_R06",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 18,
+      "enabled": false
+    },
+    {
+      "rule_id": "CTX_R07",
+      "status": "IMPLEMENTED_OFFLINE",
+      "observed_events": 0,
+      "enabled": false
+    }
+  ],
+  "combinations": [
+    {
+      "id": "C01",
+      "status": "IMPLEMENTED_OFFLINE"
+    },
+    {
+      "id": "C02",
+      "status": "IMPLEMENTED_OFFLINE"
+    },
+    {
+      "id": "C03",
+      "status": "IMPLEMENTED_OFFLINE"
+    },
+    {
+      "id": "C04",
+      "status": "IMPLEMENTED_OFFLINE"
+    },
+    {
+      "id": "C05",
+      "status": "IMPLEMENTED_OFFLINE"
+    },
+    {
+      "id": "C06",
+      "status": "IMPLEMENTED_OFFLINE"
+    },
+    {
+      "id": "C07",
+      "status": "IMPLEMENTED_OFFLINE"
+    },
+    {
+      "id": "C08",
+      "status": "IMPLEMENTED_OFFLINE"
+    },
+    {
+      "id": "C09",
+      "status": "IMPLEMENTED_OFFLINE"
+    },
+    {
+      "id": "C10",
+      "status": "IMPLEMENTED_OFFLINE"
+    }
+  ],
+  "performance": {
+    "task": "entire offline session through CORE, questions and demo KN",
+    "cases": 24,
+    "p50_ms": 3.8507999997818843,
+    "p95_ms": 5.377599998610094,
+    "comparison_baseline": "34c38d2 replay retained separately; 1.8 full-catalog baseline unavailable",
+    "repeatability": "Local elapsed time, sequential synthetic workload, no external inference."
+  },
+  "baseline_comparison": {
+    "development": {
+      "commit": "34c38d2",
+      "metrics": {
+        "cases": 24,
+        "exact_cases": 16,
+        "counts": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 8
+        },
+        "per_combination": {
+          "C01": {
+            "TN": 24
+          },
+          "C02": {
+            "TN": 24
+          },
+          "C03": {
+            "FN": 1,
+            "TN": 23
+          },
+          "C04": {
+            "TN": 23,
+            "FN": 1
+          },
+          "C05": {
+            "TN": 23,
+            "FN": 1
+          },
+          "C06": {
+            "TN": 23,
+            "FN": 1
+          },
+          "C07": {
+            "TN": 23,
+            "FN": 1
+          },
+          "C08": {
+            "TN": 23,
+            "FN": 1
+          },
+          "C09": {
+            "TN": 23,
+            "FN": 1
+          },
+          "C10": {
+            "TN": 23,
+            "FN": 1
+          }
+        },
+        "residuals": [
+          {
+            "case": "D01-positive",
+            "expected": [
+              "C03"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          },
+          {
+            "case": "D02-positive",
+            "expected": [
+              "C04"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          },
+          {
+            "case": "D03-positive",
+            "expected": [
+              "C05"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          },
+          {
+            "case": "D04-positive",
+            "expected": [
+              "C06"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          },
+          {
+            "case": "D05-positive",
+            "expected": [
+              "C07"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          },
+          {
+            "case": "D06-positive",
+            "expected": [
+              "C08"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          },
+          {
+            "case": "D07-positive",
+            "expected": [
+              "C09"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          },
+          {
+            "case": "D08-positive",
+            "expected": [
+              "C10"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          }
+        ]
+      },
+      "cases": 24,
+      "p50_ms": 0.9067499995580874,
+      "p95_ms": 1.5882000006968156
+    },
+    "confirmation": {
+      "commit": "34c38d2",
+      "metrics": {
+        "cases": 24,
+        "exact_cases": 16,
+        "counts": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 8
+        },
+        "per_combination": {
+          "C01": {
+            "TN": 24
+          },
+          "C02": {
+            "TN": 24
+          },
+          "C03": {
+            "FN": 1,
+            "TN": 23
+          },
+          "C04": {
+            "TN": 23,
+            "FN": 1
+          },
+          "C05": {
+            "TN": 23,
+            "FN": 1
+          },
+          "C06": {
+            "TN": 23,
+            "FN": 1
+          },
+          "C07": {
+            "TN": 23,
+            "FN": 1
+          },
+          "C08": {
+            "TN": 23,
+            "FN": 1
+          },
+          "C09": {
+            "TN": 23,
+            "FN": 1
+          },
+          "C10": {
+            "TN": 23,
+            "FN": 1
+          }
+        },
+        "residuals": [
+          {
+            "case": "C01-positive",
+            "expected": [
+              "C03"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          },
+          {
+            "case": "C02-positive",
+            "expected": [
+              "C04"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          },
+          {
+            "case": "C03-positive",
+            "expected": [
+              "C05"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          },
+          {
+            "case": "C04-positive",
+            "expected": [
+              "C06"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          },
+          {
+            "case": "C05-positive",
+            "expected": [
+              "C07"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          },
+          {
+            "case": "C06-positive",
+            "expected": [
+              "C08"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          },
+          {
+            "case": "C07-positive",
+            "expected": [
+              "C09"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          },
+          {
+            "case": "C08-positive",
+            "expected": [
+              "C10"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          }
+        ]
+      },
+      "cases": 24,
+      "p50_ms": 0.9158000029856339,
+      "p95_ms": 1.3914000010117888
+    },
+    "final": {
+      "commit": "34c38d2",
+      "metrics": {
+        "cases": 16,
+        "exact_cases": 8,
+        "counts": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 8
+        },
+        "per_combination": {
+          "C01": {
+            "TN": 16
+          },
+          "C02": {
+            "TN": 16
+          },
+          "C03": {
+            "FN": 1,
+            "TN": 15
+          },
+          "C04": {
+            "TN": 15,
+            "FN": 1
+          },
+          "C05": {
+            "TN": 15,
+            "FN": 1
+          },
+          "C06": {
+            "TN": 15,
+            "FN": 1
+          },
+          "C07": {
+            "TN": 15,
+            "FN": 1
+          },
+          "C08": {
+            "TN": 15,
+            "FN": 1
+          },
+          "C09": {
+            "TN": 15,
+            "FN": 1
+          },
+          "C10": {
+            "TN": 15,
+            "FN": 1
+          }
+        },
+        "residuals": [
+          {
+            "case": "F01-positive",
+            "expected": [
+              "C03"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          },
+          {
+            "case": "F02-positive",
+            "expected": [
+              "C04"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          },
+          {
+            "case": "F03-positive",
+            "expected": [
+              "C05"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          },
+          {
+            "case": "F04-positive",
+            "expected": [
+              "C06"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          },
+          {
+            "case": "F05-positive",
+            "expected": [
+              "C07"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          },
+          {
+            "case": "F06-positive",
+            "expected": [
+              "C08"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          },
+          {
+            "case": "F07-positive",
+            "expected": [
+              "C09"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          },
+          {
+            "case": "F08-positive",
+            "expected": [
+              "C10"
+            ],
+            "actual": [],
+            "cause": "MISSING_LINK_OR_UNSUPPORTED_PHRASING",
+            "milestones": [],
+            "evidence": []
+          }
+        ]
+      },
+      "cases": 16,
+      "p50_ms": 1.3039000041317195,
+      "p95_ms": 1.9542000081855804
+    }
+  },
+  "qualification": {
+    "C": "DOMAIN_TESTED",
+    "D": "IMPLEMENTED_OFFLINE",
+    "E": "EVALUATED_OFFLINE",
+    "activation": "NOT_APPROVED",
+    "precision": null,
+    "recall": null,
+    "macro_f1": null,
+    "reason": "Per-rule three-state sample requirement and independent natural-channel review not met. Scenario counts and exact errors reported separately."
+  },
+  "development_modes": {
+    "rank": {
+      "metrics": {
+        "cases": 24,
+        "exact_cases": 24,
+        "counts": {
+          "TP": 8,
+          "FP": 0,
+          "FN": 0
+        },
+        "per_combination": {
+          "C01": {
+            "TN": 24
+          },
+          "C02": {
+            "TN": 24
+          },
+          "C03": {
+            "TP": 1,
+            "TN": 23
+          },
+          "C04": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C05": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C06": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C07": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C08": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C09": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C10": {
+            "TN": 23,
+            "TP": 1
+          }
+        },
+        "residuals": []
+      },
+      "cases": [
+        {
+          "case_id": "D01-positive",
+          "score": 45,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C03"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            },
+            {
+              "prefix": 2,
+              "score": 45,
+              "status": "NEEDS_INPUT",
+              "combinations": [
+                "C03"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D01-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            },
+            {
+              "prefix": 2,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D01-missing",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            },
+            {
+              "prefix": 2,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D02-positive",
+          "score": 60,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C04"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 60,
+              "status": "NEEDS_INPUT",
+              "combinations": [
+                "C04"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D02-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D02-missing",
+          "score": 30,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 30,
+              "status": "NEEDS_INPUT",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D03-positive",
+          "score": 75,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C05"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 75,
+              "status": "NEEDS_INPUT",
+              "combinations": [
+                "C05"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D03-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D03-missing",
+          "score": 30,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 30,
+              "status": "NEEDS_INPUT",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D04-positive",
+          "score": 70,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C06"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 70,
+              "status": "NEEDS_INPUT",
+              "combinations": [
+                "C06"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D04-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D04-missing",
+          "score": 30,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 30,
+              "status": "NEEDS_INPUT",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D05-positive",
+          "score": 55,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C07"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 55,
+              "status": "NEEDS_INPUT",
+              "combinations": [
+                "C07"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D05-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D05-missing",
+          "score": 35,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 35,
+              "status": "NEEDS_INPUT",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D06-positive",
+          "score": 75,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C08"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 75,
+              "status": "NEEDS_INPUT",
+              "combinations": [
+                "C08"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D06-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D06-missing",
+          "score": 50,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 50,
+              "status": "NEEDS_INPUT",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D07-positive",
+          "score": 90,
+          "status": "INCONCLUSIVE",
+          "turns": 0,
+          "agent_calls": 1,
+          "kn_calls": 1,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C09"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 90,
+              "status": "INCONCLUSIVE",
+              "combinations": [
+                "C09"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D07-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D07-missing",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D08-positive",
+          "score": 70,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C10"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 70,
+              "status": "NEEDS_INPUT",
+              "combinations": [
+                "C10"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D08-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D08-missing",
+          "score": 30,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 30,
+              "status": "NEEDS_INPUT",
+              "combinations": []
+            }
+          ]
+        }
+      ]
+    },
+    "max": {
+      "metrics": {
+        "cases": 24,
+        "exact_cases": 24,
+        "counts": {
+          "TP": 8,
+          "FP": 0,
+          "FN": 0
+        },
+        "per_combination": {
+          "C01": {
+            "TN": 24
+          },
+          "C02": {
+            "TN": 24
+          },
+          "C03": {
+            "TP": 1,
+            "TN": 23
+          },
+          "C04": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C05": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C06": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C07": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C08": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C09": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C10": {
+            "TN": 23,
+            "TP": 1
+          }
+        },
+        "residuals": []
+      },
+      "cases": [
+        {
+          "case_id": "D01-positive",
+          "score": 45,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C03"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            },
+            {
+              "prefix": 2,
+              "score": 45,
+              "status": "NEEDS_INPUT",
+              "combinations": [
+                "C03"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D01-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            },
+            {
+              "prefix": 2,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D01-missing",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            },
+            {
+              "prefix": 2,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D02-positive",
+          "score": 60,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C04"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 60,
+              "status": "NEEDS_INPUT",
+              "combinations": [
+                "C04"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D02-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D02-missing",
+          "score": 30,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 30,
+              "status": "NEEDS_INPUT",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D03-positive",
+          "score": 75,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C05"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 75,
+              "status": "NEEDS_INPUT",
+              "combinations": [
+                "C05"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D03-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D03-missing",
+          "score": 30,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 30,
+              "status": "NEEDS_INPUT",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D04-positive",
+          "score": 70,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C06"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 70,
+              "status": "NEEDS_INPUT",
+              "combinations": [
+                "C06"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D04-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D04-missing",
+          "score": 30,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 30,
+              "status": "NEEDS_INPUT",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D05-positive",
+          "score": 55,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C07"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 55,
+              "status": "NEEDS_INPUT",
+              "combinations": [
+                "C07"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D05-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D05-missing",
+          "score": 35,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 35,
+              "status": "NEEDS_INPUT",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D06-positive",
+          "score": 75,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C08"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 75,
+              "status": "NEEDS_INPUT",
+              "combinations": [
+                "C08"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D06-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D06-missing",
+          "score": 50,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 50,
+              "status": "NEEDS_INPUT",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D07-positive",
+          "score": 90,
+          "status": "INCONCLUSIVE",
+          "turns": 0,
+          "agent_calls": 1,
+          "kn_calls": 1,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C09"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 90,
+              "status": "INCONCLUSIVE",
+              "combinations": [
+                "C09"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D07-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D07-missing",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D08-positive",
+          "score": 70,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C10"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 70,
+              "status": "NEEDS_INPUT",
+              "combinations": [
+                "C10"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D08-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D08-missing",
+          "score": 30,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 30,
+              "status": "NEEDS_INPUT",
+              "combinations": []
+            }
+          ]
+        }
+      ]
+    },
+    "sum_capped": {
+      "metrics": {
+        "cases": 24,
+        "exact_cases": 24,
+        "counts": {
+          "TP": 8,
+          "FP": 0,
+          "FN": 0
+        },
+        "per_combination": {
+          "C01": {
+            "TN": 24
+          },
+          "C02": {
+            "TN": 24
+          },
+          "C03": {
+            "TP": 1,
+            "TN": 23
+          },
+          "C04": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C05": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C06": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C07": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C08": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C09": {
+            "TN": 23,
+            "TP": 1
+          },
+          "C10": {
+            "TN": 23,
+            "TP": 1
+          }
+        },
+        "residuals": []
+      },
+      "cases": [
+        {
+          "case_id": "D01-positive",
+          "score": 45,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C03"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            },
+            {
+              "prefix": 2,
+              "score": 45,
+              "status": "NEEDS_INPUT",
+              "combinations": [
+                "C03"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D01-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            },
+            {
+              "prefix": 2,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D01-missing",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            },
+            {
+              "prefix": 2,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D02-positive",
+          "score": 60,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C04"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 60,
+              "status": "NEEDS_INPUT",
+              "combinations": [
+                "C04"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D02-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D02-missing",
+          "score": 55,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 55,
+              "status": "NEEDS_INPUT",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D03-positive",
+          "score": 75,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C05"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 75,
+              "status": "NEEDS_INPUT",
+              "combinations": [
+                "C05"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D03-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D03-missing",
+          "score": 50,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 50,
+              "status": "NEEDS_INPUT",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D04-positive",
+          "score": 70,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C06"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 70,
+              "status": "NEEDS_INPUT",
+              "combinations": [
+                "C06"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D04-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D04-missing",
+          "score": 30,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 30,
+              "status": "NEEDS_INPUT",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D05-positive",
+          "score": 55,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C07"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 55,
+              "status": "NEEDS_INPUT",
+              "combinations": [
+                "C07"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D05-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D05-missing",
+          "score": 35,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 35,
+              "status": "NEEDS_INPUT",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D06-positive",
+          "score": 75,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C08"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 75,
+              "status": "NEEDS_INPUT",
+              "combinations": [
+                "C08"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D06-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D06-missing",
+          "score": 50,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 50,
+              "status": "NEEDS_INPUT",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D07-positive",
+          "score": 90,
+          "status": "INCONCLUSIVE",
+          "turns": 0,
+          "agent_calls": 1,
+          "kn_calls": 1,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C09"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 90,
+              "status": "INCONCLUSIVE",
+              "combinations": [
+                "C09"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D07-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D07-missing",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D08-positive",
+          "score": 70,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [
+            "C10"
+          ],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 70,
+              "status": "NEEDS_INPUT",
+              "combinations": [
+                "C10"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "D08-negative",
+          "score": 0,
+          "status": "UNAVAILABLE",
+          "turns": 0,
+          "agent_calls": 0,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 0,
+              "status": "UNAVAILABLE",
+              "combinations": []
+            }
+          ]
+        },
+        {
+          "case_id": "D08-missing",
+          "score": 30,
+          "status": "INCONCLUSIVE",
+          "turns": 3,
+          "agent_calls": 4,
+          "kn_calls": 0,
+          "ml_calls": 0,
+          "fusion_calls": 0,
+          "combinations": [],
+          "milestones": [
+            {
+              "prefix": 1,
+              "score": 30,
+              "status": "NEEDS_INPUT",
+              "combinations": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "confirmation": {
+    "input_sha256": "4e18f5c5dfe1e4e37b67d57e0c2662e7968ae46557e592641949f32afc4b5687",
+    "metrics": {
+      "cases": 24,
+      "exact_cases": 24,
+      "counts": {
+        "TP": 8,
+        "FP": 0,
+        "FN": 0
+      },
+      "per_combination": {
+        "C01": {
+          "TN": 24
+        },
+        "C02": {
+          "TN": 24
+        },
+        "C03": {
+          "TP": 1,
+          "TN": 23
+        },
+        "C04": {
+          "TN": 23,
+          "TP": 1
+        },
+        "C05": {
+          "TN": 23,
+          "TP": 1
+        },
+        "C06": {
+          "TN": 23,
+          "TP": 1
+        },
+        "C07": {
+          "TN": 23,
+          "TP": 1
+        },
+        "C08": {
+          "TN": 23,
+          "TP": 1
+        },
+        "C09": {
+          "TN": 23,
+          "TP": 1
+        },
+        "C10": {
+          "TN": 23,
+          "TP": 1
+        }
+      },
+      "residuals": []
+    },
+    "sample_limit": "24 synthetic cases, eight families; fewer than 30 original cases per rule/state. No activation qualification.",
+    "cases": [
+      {
+        "case_id": "C01-positive",
+        "score": 45,
+        "status": "INCONCLUSIVE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [
+          "C03"
+        ],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 0,
+            "status": "UNAVAILABLE",
+            "combinations": []
+          },
+          {
+            "prefix": 2,
+            "score": 45,
+            "status": "NEEDS_INPUT",
+            "combinations": [
+              "C03"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "C01-negative",
+        "score": 0,
+        "status": "UNAVAILABLE",
+        "turns": 0,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 0,
+            "status": "UNAVAILABLE",
+            "combinations": []
+          },
+          {
+            "prefix": 2,
+            "score": 0,
+            "status": "UNAVAILABLE",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "C01-missing",
+        "score": 0,
+        "status": "UNAVAILABLE",
+        "turns": 0,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 0,
+            "status": "UNAVAILABLE",
+            "combinations": []
+          },
+          {
+            "prefix": 2,
+            "score": 0,
+            "status": "UNAVAILABLE",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "C02-positive",
+        "score": 60,
+        "status": "INCONCLUSIVE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [
+          "C04"
+        ],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 60,
+            "status": "NEEDS_INPUT",
+            "combinations": [
+              "C04"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "C02-negative",
+        "score": 0,
+        "status": "UNAVAILABLE",
+        "turns": 0,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 0,
+            "status": "UNAVAILABLE",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "C02-missing",
+        "score": 30,
+        "status": "INCONCLUSIVE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 30,
+            "status": "NEEDS_INPUT",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "C03-positive",
+        "score": 75,
+        "status": "INCONCLUSIVE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [
+          "C05"
+        ],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 75,
+            "status": "NEEDS_INPUT",
+            "combinations": [
+              "C05"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "C03-negative",
+        "score": 0,
+        "status": "UNAVAILABLE",
+        "turns": 0,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 0,
+            "status": "UNAVAILABLE",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "C03-missing",
+        "score": 30,
+        "status": "INCONCLUSIVE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 30,
+            "status": "NEEDS_INPUT",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "C04-positive",
+        "score": 70,
+        "status": "INCONCLUSIVE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [
+          "C06"
+        ],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 70,
+            "status": "NEEDS_INPUT",
+            "combinations": [
+              "C06"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "C04-negative",
+        "score": 0,
+        "status": "UNAVAILABLE",
+        "turns": 0,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 0,
+            "status": "UNAVAILABLE",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "C04-missing",
+        "score": 30,
+        "status": "INCONCLUSIVE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 30,
+            "status": "NEEDS_INPUT",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "C05-positive",
+        "score": 55,
+        "status": "INCONCLUSIVE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [
+          "C07"
+        ],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 55,
+            "status": "NEEDS_INPUT",
+            "combinations": [
+              "C07"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "C05-negative",
+        "score": 0,
+        "status": "UNAVAILABLE",
+        "turns": 0,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 0,
+            "status": "UNAVAILABLE",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "C05-missing",
+        "score": 35,
+        "status": "INCONCLUSIVE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 35,
+            "status": "NEEDS_INPUT",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "C06-positive",
+        "score": 75,
+        "status": "INCONCLUSIVE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [
+          "C08"
+        ],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 75,
+            "status": "NEEDS_INPUT",
+            "combinations": [
+              "C08"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "C06-negative",
+        "score": 0,
+        "status": "UNAVAILABLE",
+        "turns": 0,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 0,
+            "status": "UNAVAILABLE",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "C06-missing",
+        "score": 50,
+        "status": "INCONCLUSIVE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 50,
+            "status": "NEEDS_INPUT",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "C07-positive",
+        "score": 90,
+        "status": "INCONCLUSIVE",
+        "turns": 0,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [
+          "C09"
+        ],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 90,
+            "status": "INCONCLUSIVE",
+            "combinations": [
+              "C09"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "C07-negative",
+        "score": 0,
+        "status": "UNAVAILABLE",
+        "turns": 0,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 0,
+            "status": "UNAVAILABLE",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "C07-missing",
+        "score": 0,
+        "status": "UNAVAILABLE",
+        "turns": 0,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 0,
+            "status": "UNAVAILABLE",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "C08-positive",
+        "score": 70,
+        "status": "INCONCLUSIVE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [
+          "C10"
+        ],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 70,
+            "status": "NEEDS_INPUT",
+            "combinations": [
+              "C10"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "C08-negative",
+        "score": 0,
+        "status": "UNAVAILABLE",
+        "turns": 0,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 0,
+            "status": "UNAVAILABLE",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "C08-missing",
+        "score": 30,
+        "status": "INCONCLUSIVE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 30,
+            "status": "NEEDS_INPUT",
+            "combinations": []
+          }
+        ]
+      }
+    ]
+  },
+  "final_challenge": {
+    "input_sha256": "e87bce62123f9f3e53f1715a516d269661c1ed57d6f415df5d6ba228c01024ed",
+    "metrics": {
+      "cases": 16,
+      "exact_cases": 16,
+      "counts": {
+        "TP": 8,
+        "FP": 0,
+        "FN": 0
+      },
+      "per_combination": {
+        "C01": {
+          "TN": 16
+        },
+        "C02": {
+          "TN": 16
+        },
+        "C03": {
+          "TP": 1,
+          "TN": 15
+        },
+        "C04": {
+          "TN": 15,
+          "TP": 1
+        },
+        "C05": {
+          "TN": 15,
+          "TP": 1
+        },
+        "C06": {
+          "TN": 15,
+          "TP": 1
+        },
+        "C07": {
+          "TN": 15,
+          "TP": 1
+        },
+        "C08": {
+          "TN": 15,
+          "TP": 1
+        },
+        "C09": {
+          "TN": 15,
+          "TP": 1
+        },
+        "C10": {
+          "TN": 15,
+          "TP": 1
+        }
+      },
+      "residuals": []
+    },
+    "limitation": "New counterfactuals within the same eight synthetic families, not independent natural-channel qualification.",
+    "cases": [
+      {
+        "case_id": "F01-positive",
+        "score": 45,
+        "status": "UNAVAILABLE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [
+          "C03"
+        ],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 0,
+            "status": "UNAVAILABLE",
+            "combinations": []
+          },
+          {
+            "prefix": 2,
+            "score": 45,
+            "status": "NEEDS_INPUT",
+            "combinations": [
+              "C03"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "F01-control",
+        "score": 0,
+        "status": "UNAVAILABLE",
+        "turns": 0,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 0,
+            "status": "UNAVAILABLE",
+            "combinations": []
+          },
+          {
+            "prefix": 2,
+            "score": 0,
+            "status": "UNAVAILABLE",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "F02-positive",
+        "score": 60,
+        "status": "UNAVAILABLE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [
+          "C04"
+        ],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 60,
+            "status": "NEEDS_INPUT",
+            "combinations": [
+              "C04"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "F02-control",
+        "score": 30,
+        "status": "UNAVAILABLE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 30,
+            "status": "NEEDS_INPUT",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "F03-positive",
+        "score": 75,
+        "status": "UNAVAILABLE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [
+          "C05"
+        ],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 75,
+            "status": "NEEDS_INPUT",
+            "combinations": [
+              "C05"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "F03-control",
+        "score": 30,
+        "status": "UNAVAILABLE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 30,
+            "status": "NEEDS_INPUT",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "F04-positive",
+        "score": 70,
+        "status": "UNAVAILABLE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [
+          "C06"
+        ],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 70,
+            "status": "NEEDS_INPUT",
+            "combinations": [
+              "C06"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "F04-control",
+        "score": 30,
+        "status": "UNAVAILABLE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 30,
+            "status": "NEEDS_INPUT",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "F05-positive",
+        "score": 55,
+        "status": "UNAVAILABLE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [
+          "C07"
+        ],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 55,
+            "status": "NEEDS_INPUT",
+            "combinations": [
+              "C07"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "F05-control",
+        "score": 0,
+        "status": "UNAVAILABLE",
+        "turns": 0,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 0,
+            "status": "UNAVAILABLE",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "F06-positive",
+        "score": 75,
+        "status": "UNAVAILABLE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [
+          "C08"
+        ],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 75,
+            "status": "NEEDS_INPUT",
+            "combinations": [
+              "C08"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "F06-control",
+        "score": 50,
+        "status": "UNAVAILABLE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 50,
+            "status": "NEEDS_INPUT",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "F07-positive",
+        "score": 90,
+        "status": "UNAVAILABLE",
+        "turns": 0,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [
+          "C09"
+        ],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 90,
+            "status": "UNAVAILABLE",
+            "combinations": [
+              "C09"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "F07-control",
+        "score": 0,
+        "status": "UNAVAILABLE",
+        "turns": 0,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 0,
+            "status": "UNAVAILABLE",
+            "combinations": []
+          }
+        ]
+      },
+      {
+        "case_id": "F08-positive",
+        "score": 70,
+        "status": "UNAVAILABLE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [
+          "C10"
+        ],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 70,
+            "status": "NEEDS_INPUT",
+            "combinations": [
+              "C10"
+            ]
+          }
+        ]
+      },
+      {
+        "case_id": "F08-control",
+        "score": 30,
+        "status": "UNAVAILABLE",
+        "turns": 3,
+        "ml_calls": 0,
+        "fusion_calls": 0,
+        "combinations": [],
+        "milestones": [
+          {
+            "prefix": 1,
+            "score": 30,
+            "status": "NEEDS_INPUT",
+            "combinations": []
+          }
+        ]
+      }
+    ]
+  },
+  "source_commit": "5713f95",
+  "earlier_confirmation": {
+    "commit": "53ba3dd",
+    "exact_cases": 23,
+    "cases": 24,
+    "residual": {
+      "case": "C03-positive",
+      "family": "C05",
+      "actual": [],
+      "expected": [
+        "C05"
+      ],
+      "root_cause": "Accent folding treated gọi hotline as investment target gói hotline",
+      "fixed_by": "ba86d22"
+    }
+  }
+}

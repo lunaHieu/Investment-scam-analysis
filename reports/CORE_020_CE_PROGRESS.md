@@ -1,3 +1,5 @@
+> Bản tiến độ lịch sử tại 6b87d3c, đã được thay thế bởi [bàn giao D2–D3/E](CORE_020_DE_ACCEPTANCE.md).
+
 # CORE 020 · Tiến độ C–E ngoại tuyến
 
 C–E đã được duyệt thực hiện. Chưa hoàn thành hoặc nghiệm thu toàn block. ML hoãn, luật giữ tắt. Không thay runtime, API hoặc database.
