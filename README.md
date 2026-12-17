@@ -47,11 +47,11 @@ Giữ raw data trong data/raw, không commit dữ liệu vào Git. acquisition m
 | src/eng01/interfaces/http/ | HTTP validation/serialization/error mapping |
 | src/eng01/bootstrap.py; api.py | Composition root và ASGI entry point |
 | src/eng01/mlops/; scripts/ | Xử lý dữ liệu ngoại tuyến và command wrapper |
-| src/eng01/agent/; knowledge/ | Ranh giới đã định nghĩa, chưa triển khai service |
+| src/eng01/agent/; knowledge/ | Chính sách Agent và KN; context runtime giới hạn tại CORE023 |
 | src/eng01/integrations/mfi/ | Công cụ tương thích, chưa phải adapter đầy đủ |
 | architecture/ | Quy tắc phụ thuộc được kiểm tra tự động |
 | tests/ | Policy/schema/offset/API/rulebase integrity |
 | reports/; docs/ | Kết quả kiểm tra và quyết định triển khai |
 | artifacts/ | Model/calibrator khi đã được huấn luyện; hiện chưa có |
 
-PostgreSQL/schema và FE kiểm tra môi trường đã thiết lập; Source/normalizer đã có kiểm thử độc lập. Extractors thật, nối normalizer vào API, model loader/train, Agent server, Knowledge retrieval, FE phân tích hoàn chỉnh và adapter MFI còn phải phát triển. ML tạm hoãn, chờ người phụ trách tìm dataset và bàn giao. Chưa có kết quả Macro-F1, calibration, chống leakage hay latency mô hình.
+Hiện trạng CORE cập nhật tại [CORE023](reports/CORE_023_ACCEPTANCE.md): đã có phiên PostgreSQL/HTTP nội bộ, giao diện hồ sơ/timeline và Agent kiểm ngữ cảnh tất định giới hạn theo khoản. API thử,9 luật và ML thật giữ tắt mặc định; chưa có LLM hay connector xác minh độc lập. ML do Anti phụ trách riêng; kết quả kiểm phần mềm không phải chất lượng gian lận trên kênh thật. Các phần chưa hoàn tất theo [NEXT_STEPS](docs/NEXT_STEPS.md).

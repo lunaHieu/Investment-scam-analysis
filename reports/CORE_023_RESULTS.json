@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "base_commit": "1318470",
+  "code_commit": "05e7e62112be6b4ac54c3446e03cbf76a97b6663",
+  "branch": "core-023-context-agent",
+  "scope": "INTERNAL_OPT_IN_DETERMINISTIC_CONTEXT_AGENT",
+  "source_tree_sha256": "057ff88add079d409b607a9c4fdf297678e9bc372a3a19079da3e83fedb1865f",
+  "source_tree_command": "git ls-tree -r CODE_COMMIT -- src tests scripts frontend",
+  "checks": {
+    "nonintegration": {
+      "passed": 1723,
+      "skipped": 4,
+      "deselected": 97,
+      "warnings": 2
+    },
+    "postgres_http": {
+      "passed": 97,
+      "deselected": 1727,
+      "server": "PostgreSQL17.12",
+      "pgvector": "1.0.0"
+    },
+    "core023_unit": 57,
+    "core023_new_pg": 4,
+    "real_browser_providers": [
+      "scripted legacy test only",
+      "concrete core-context-1"
+    ],
+    "typescript_passed": 14,
+    "typecheck": "PASS",
+    "build": "PASS",
+    "architecture": "PASS",
+    "core020_replay_prefixes": 4,
+    "mock_browser_regression": "U01-U13 PASS",
+    "legacy_browser_flows": 3
+  },
+  "frozen_confirmation": {
+    "lock_commit": "2236751",
+    "fixture_sha256": "c91149aaf838908233dcaea55639ea2865303e0e2679bf970dd9578857358341",
+    "original_before_fixes": {
+      "matched": 10,
+      "total": 16,
+      "deviations": [
+        "K08",
+        "K09",
+        "K10",
+        "K11",
+        "K12",
+        "K13"
+      ]
+    },
+    "original_final": {
+      "matched": 15,
+      "total": 16,
+      "deviations": [
+        "K11"
+      ]
+    },
+    "review_adjudicated_final": {
+      "matched": 16,
+      "total": 16,
+      "corrections": [
+        "K11"
+      ]
+    },
+    "adjudication_path": "tests/fixtures/core_context_v1/adjudication.json",
+    "human_label_approval": false,
+    "note": "Original fixture unchanged. Five real over-questioning defects fixed; K11 expected status independently adjudicated to preserve valid asserted unverified counterclaim. This is synthetic software testing, not field accuracy or unbiased holdout metrics."
+  },
+  "review": {
+    "commit": "3e9219e",
+    "important": 2,
+    "fixed_commit": "e00134c",
+    "independent_re_review": false,
+    "verified_by_executor": [
+      "7 failing regressions to GREEN",
+      "full committed unit, PG, browser and source verification"
+    ]
+  },
+  "remaining_software_failures": [],
+  "original_oracle_deviations": [
+    "K11: NEEDS_INPUT source versus original COMPLETED; separate reviewed correction retained"
+  ],
+  "defaults": {
+    "core_sessions": false,
+    "enabled_production_fin_url_rules": 0,
+    "real_ml": false,
+    "llm_or_external_provider_calls": 0
+  },
+  "limits": [
+    "Exact literal source/fee declarations with explicit target and customer speaker; no general Vietnamese semantics",
+    "Unknown prose does not resolve structural missing facts",
+    "Unresolved LOW still requires original ML policy; no bypass added",
+    "Old missing-Agent checkpoints keep old pinned semantics until new assessment",
+    "No independent verification connector, public deployment, live ML activation or field-quality certification"
+  ],
+  "artifacts_root": "reports/local/core023/committed-05e7e62",
+  "artifacts_sha256": {
+    "nonintegration.txt": "15e47267d55cfd60b941339a69f4afa5fec76ca31e3c4c8c499ed5395bf77610",
+    "postgres-all/pytest.txt": "bcfda444c06b02221c56843781587b698691f52518640fc20b21ed3f0967d654",
+    "postgres-runner.txt": "bac9a1adbd31d6b260458cf32ef1402195d32fc8691b6ab02e477328269d3092",
+    "architecture.txt": "0430a6b03c42c2bd75b7e14909c819e32f3c44cc1a42783dea13c52d1262078e",
+    "replay.txt": "193b076f8833bab3eb8a86a20dc71d291acb77e9123c0a6beb6036615b0822b3",
+    "frontend-tests.txt": "e41f8ff9234870eb248de10eeba8d367711178fab558a6e4b2c9163a942634ee",
+    "frontend-check.txt": "ff674aabd5d401298442648049ae7ec82db039d732964aa40d048f6ebde5c3d6",
+    "frontend-build.txt": "16faea95892c57f3086fe20e064b1108c2c0f8a9d43810ae88103483c466e204",
+    "browser-core.txt": "9fcc659c5c4b1aaff7bc483bdcd504a7e7475925ecd8b161c2a73fa3097defb7",
+    "browser-legacy.txt": "acd391a9f18fd04d370e6e29453d5318a8ebdbb75213b7b2f96751d10fce068f"
+  }
+}

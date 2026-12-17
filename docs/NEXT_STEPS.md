@@ -1,6 +1,9 @@
 # Thứ tự ưu tiên triển khai ENG01
 
-**CORE 022 đã hoàn thành phần mềm nội bộ.** [Báo cáo giao diện hồ sơ/timeline](../reports/CORE_022_ACCEPTANCE.md): trạng thái tạm, câu hỏi đang chờ và bằng chứng theo khoản, gửi lại an toàn và kiểm thử qua PostgreSQL thật. API thử, luật và ML thật vẫn tắt mặc định; chưa có Agent thật trong đường runtime này. CAS-06 còn IN_PROGRESS vì chưa có giao diện event/snapshot và kho lịch sử đầu vào đầy đủ. Đề xuất block kế tiếp: nối provider Agent kiểm ngữ cảnh vào CORE qua hợp đồng hiện có, có tập đối chứng và trace, giữ policy quyết định tại CORE; cần duyệt trước khi làm.
+**CORE 023 đã nối Agent kiểm ngữ cảnh cụ thể.** [Báo cáo](../reports/CORE_023_ACCEPTANCE.md): bộ kiểm tất định theo khoản, trace, thiếu dữ kiện/mâu thuẫn, giữ binding khi append và tương thích checkpoint cũ. Kiểm trên05e7e62; API, luật và ML thật vẫn tắt mặc định. Chưa có LLM/connector xác minh độc lập. Đề xuất block tiếp theo cần duyệt: nối KN có căn cứ vào Agent, phân biệt rõ tri thức tham chiếu với xác minh vụ việc; không dùng retrieval tự hạ rủi ro.
+
+
+**CORE 022 đã hoàn thành phần mềm nội bộ.** [Báo cáo giao diện hồ sơ/timeline](../reports/CORE_022_ACCEPTANCE.md): trạng thái tạm, câu hỏi đang chờ và bằng chứng theo khoản, gửi lại an toàn và kiểm thử qua PostgreSQL thật. API thử, luật và ML thật vẫn tắt mặc định; tại thời điểm CORE022 chưa có Agent cụ thể (đã nối có giới hạn ở CORE023). CAS-06 còn IN_PROGRESS vì chưa có giao diện event/snapshot và kho lịch sử đầu vào đầy đủ. Phần nối Agent tiếp tục ở CORE023 phía trên, không đồng nghĩa Agent/KN đã hoàn thiện tổng quát.
 
 
 
