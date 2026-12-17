@@ -107,13 +107,20 @@ def _verify_route(result, calls, checks, label, route, tape):
                                  calibration_version=outputs["ml"]["calibration_version"],
                                  fusion_version=outputs["fusion"]["fusion_version"])
     validations = {
-        "target": t.target_id == label["target"] and t.risk_level == label["expected_level"],
+        "target": (t.target_id == label["target"] and t.risk_level == label["expected_level"]
+                   and t.rb_score == label["expected_score"] and t.rb_level == label["expected_level"]),
         "status": result.processing_status == t.processing_status == route["status"],
         "authority": t.risk_maturity == route["maturity"] and t.processing_reason == route["reason"],
         "closed": result.session_closed and t.session_closed,
         "turns": result.turns_used == 0 and t.pending_question_id is None,
         "gates": {k: v.status for k, v in t.gates} == route["gates"],
-        "advisory": len(t.actions) == int(route["gates"]["P"] == "PASS"),
+        "advisory": (
+            len(t.actions) == int(route["gates"]["P"] == "PASS") and not t.removed_actions
+            and all(a.advisory_only and a.target_id == label["target"] and a.lifecycle == "KEEP"
+                    and a.template_code == "PAUSE_AND_VERIFY_INDEPENDENTLY"
+                    and a.policy_version == tape["policy"] and a.evidence_ids == evidence[-1:]
+                    for a in t.actions)
+        ),
         "evidence": result.trace[0].evidence_ids == evidence and t.gates.P.evidence_ids == (
             evidence[-1:] if route["gates"]["P"] == "PASS" else evidence),
         "steps": [e.step_code for e in result.trace] == route["steps"],
@@ -121,7 +128,11 @@ def _verify_route(result, calls, checks, label, route, tape):
         "ML": t.ml_score == (outputs["ml"]["score"] if inferred else None)
               and t.ml_status == ("VALID" if inferred else "NOT_RUN"),
         "Fusion": t.fusion_proposed_level == (outputs["fusion"]["proposed_level"] if inferred else None),
-        "versions": result.config_version == tape["policy"] and versions == expected_versions,
+        "versions": (result.config_version == tape["policy"] and versions == expected_versions
+                     and all(e.config_version == tape["policy"] and all(
+                         expected_versions.get(k) == v
+                         for k, v in e.component_versions.model_dump(exclude_none=True).items()
+                     ) for e in result.trace)),
         "trace": all(e.snapshot_hash == result.snapshot_hash and e.target_id == t.target_id
                      and e.previous_event_id == (result.trace[i-1].trace_id if i else None)
                      for i, e in enumerate(result.trace)),

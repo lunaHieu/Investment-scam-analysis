@@ -166,6 +166,20 @@ def test_stale_revision_for_question_without_fact_change():
                                          result_revision=r.revision)
     assert result.trace[-1].step_code == "STALE_RESULT" and s.turns_used == 2
 
+
+def test_replay_rejects_advisory_change(monkeypatch):
+    from eng01.application import core_routing
+    from scripts import replay_core_020
+
+    original = core_routing._p_gate_and_actions
+
+    def corrupted(target, previous):
+        gate, actions, removed = original(target, previous)
+        return gate, tuple(a.model_copy(update={"evidence_ids": ()}) for a in actions), removed
+
+    monkeypatch.setattr(core_routing, "_p_gate_and_actions", corrupted)
+    assert replay_core_020.main() != 0
+
 def test_explicit_no_extra_payment():
     _, r = start("Gói Sen rút tiền không cần nộp thêm.", PAY)
     assert r.case_score == 85
