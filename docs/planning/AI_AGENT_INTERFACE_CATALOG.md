@@ -53,3 +53,9 @@ Nhiệm vụ cần migration bổ sung phải ghi file/revision chính xác sau 
 | B12 | release/feedback/retention | tái dùng application/product_release.py, case_access.py và infrastructure/retention.py |
 
 B06 tạo contracts/agent_runtime.py cho tool types; B07 bổ sung generation types vào cùng file sau khi B06 được nghiệm thu. Vì vậy file này là Modify của B07, không tạo lần hai. Các API wire contracts và export schema phải được cập nhật từ Python schemas khi có thay đổi thực thi được duyệt.
+
+
+## B00 đã triển khai — schema nguồn thay mô tả dự kiến cho các type dưới
+Nguồn chính xác: src/eng01/contracts/product_release.py và facade eng01.contracts. Manifest dùng components (ComponentPin), quality_policies, required_metric_ids, metric_evidence, approvals, input_profile, activation_record_id thay cho các trường dict/ID lỏng trong bảng đề xuất ban đầu. ComponentPin gồm name/version/profile/sha256/required. Policy có data_release/data_sha256/hardware_id và operator/confidence_basis; approver/approved_at còn null cho đề xuất.
+
+Bổ sung MetricEvidence và ReleaseApproval; approval bind review_digest() và scope, không phải quyền tự khai từ browser. ReleaseReadiness có status/stage, accepted_gates/blocked_gates, software_accepted/quality_qualified/activation_allowed. Chỉ dùng hàm check_product_release thuần. Không thay API wire hoặc export HTTP schema hiện hành. Các type embedding/Agent khác ở trên vẫn là kế hoạch.

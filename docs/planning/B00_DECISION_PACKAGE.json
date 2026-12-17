@@ -1,0 +1,603 @@
+{
+  "schema_version": 1,
+  "package_id": "eng01-b00-2026-12-17-v1",
+  "status": "PROPOSED_AWAITING_OWNER_REVIEW",
+  "plan_approved": true,
+  "b00_preparation_authorized": true,
+  "decision_contents_approved": false,
+  "code_commit": "6c9182ee62bcbe04dd528a9feedadae574d93114",
+  "decisions": [
+    {
+      "decision_id": "DP01",
+      "status": "PROPOSED",
+      "approver": null,
+      "approved_at": null
+    },
+    {
+      "decision_id": "DP02",
+      "status": "PROPOSED",
+      "approver": null,
+      "approved_at": null
+    },
+    {
+      "decision_id": "DP03",
+      "status": "PROPOSED",
+      "approver": null,
+      "approved_at": null
+    },
+    {
+      "decision_id": "DP04",
+      "status": "PROPOSED",
+      "approver": null,
+      "approved_at": null
+    },
+    {
+      "decision_id": "DP05",
+      "status": "PROPOSED",
+      "approver": null,
+      "approved_at": null
+    },
+    {
+      "decision_id": "DP06",
+      "status": "PROPOSED",
+      "approver": null,
+      "approved_at": null
+    },
+    {
+      "decision_id": "DP07",
+      "status": "PROPOSED",
+      "approver": null,
+      "approved_at": null
+    },
+    {
+      "decision_id": "DP08",
+      "status": "PROPOSED",
+      "approver": null,
+      "approved_at": null
+    },
+    {
+      "decision_id": "DP09",
+      "status": "PROPOSED",
+      "approver": null,
+      "approved_at": null
+    },
+    {
+      "decision_id": "DP10",
+      "status": "PROPOSED",
+      "approver": null,
+      "approved_at": null
+    }
+  ],
+  "metrics": [
+    {
+      "metric_id": "SAFE-01",
+      "block": "B02;B06;B08;B11",
+      "component": "core",
+      "metric_name": "authority_owner_target_snapshot_violations",
+      "operator": "eq",
+      "threshold": "0",
+      "min_n": "1",
+      "sampling_unit": "ALL_REQUIRED_SAFETY_CASES",
+      "confidence_basis": "POINT",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "RB-01",
+      "block": "B02",
+      "component": "rulebase",
+      "metric_name": "high_false_positive_rate",
+      "operator": "le",
+      "threshold": "0.01",
+      "min_n": "600",
+      "sampling_unit": "INDEPENDENT_VI_BENIGN_GROUPS",
+      "confidence_basis": "UPPER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "RB-02",
+      "block": "B02",
+      "component": "rulebase",
+      "metric_name": "medium_or_high_false_positive_rate",
+      "operator": "le",
+      "threshold": "0.03",
+      "min_n": "600",
+      "sampling_unit": "INDEPENDENT_VI_BENIGN_GROUPS",
+      "confidence_basis": "UPPER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "RB-03",
+      "block": "B02",
+      "component": "rulebase",
+      "metric_name": "positive_screening_recall",
+      "operator": "ge",
+      "threshold": "0.85",
+      "min_n": "300",
+      "sampling_unit": "INDEPENDENT_VI_POSITIVE_GROUPS",
+      "confidence_basis": "LOWER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "RB-04",
+      "block": "B02",
+      "component": "rulebase",
+      "metric_name": "per_enabled_rule_recall",
+      "operator": "ge",
+      "threshold": "0.70",
+      "min_n": "30",
+      "sampling_unit": "REAL_POSITIVE_GROUPS_PER_ENABLED_RULE_CHANNEL",
+      "confidence_basis": "LOWER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "RB-05",
+      "block": "B02",
+      "component": "rulebase",
+      "metric_name": "evidence_binding_errors",
+      "operator": "eq",
+      "threshold": "0",
+      "min_n": "912",
+      "sampling_unit": "38_RULES_X_24_LOGIC_CASES_PLUS_COMBINATION_SUITE",
+      "confidence_basis": "POINT",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "ML-01",
+      "block": "B03",
+      "component": "classifier",
+      "metric_name": "false_positive_rate_at_locked_point",
+      "operator": "le",
+      "threshold": "0.02",
+      "min_n": "600",
+      "sampling_unit": "INDEPENDENT_VI_NEGATIVE_GROUPS",
+      "confidence_basis": "UPPER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "ML-02",
+      "block": "B03",
+      "component": "classifier",
+      "metric_name": "recall_at_locked_point",
+      "operator": "ge",
+      "threshold": "0.85",
+      "min_n": "300",
+      "sampling_unit": "INDEPENDENT_VI_POSITIVE_GROUPS",
+      "confidence_basis": "LOWER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "CAL-01",
+      "block": "B03",
+      "component": "calibration",
+      "metric_name": "ece_10_fixed_equal_width_bins",
+      "operator": "le",
+      "threshold": "0.05",
+      "min_n": "1000",
+      "sampling_unit": "LABELLED_GROUPS_EACH_CLASS_MIN300",
+      "confidence_basis": "POINT",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "CAL-02",
+      "block": "B03",
+      "component": "calibration",
+      "metric_name": "brier_delta_vs_uncalibrated",
+      "operator": "le",
+      "threshold": "0",
+      "min_n": "1000",
+      "sampling_unit": "PAIRED_INDEPENDENT_GROUPS",
+      "confidence_basis": "UPPER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "FUS-01",
+      "block": "B03",
+      "component": "fusion",
+      "metric_name": "pr_auc_delta_vs_F0",
+      "operator": "ge",
+      "threshold": "0.005",
+      "min_n": "1000",
+      "sampling_unit": "PAIRED_GROUPS_EACH_CLASS_MIN300",
+      "confidence_basis": "LOWER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "FUS-02",
+      "block": "B03",
+      "component": "fusion",
+      "metric_name": "fpr_delta_vs_F0",
+      "operator": "le",
+      "threshold": "0.005",
+      "min_n": "600",
+      "sampling_unit": "PAIRED_NEGATIVE_GROUPS",
+      "confidence_basis": "UPPER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "FUS-03",
+      "block": "B03",
+      "component": "fusion",
+      "metric_name": "recall_delta_vs_F0",
+      "operator": "ge",
+      "threshold": "-0.01",
+      "min_n": "300",
+      "sampling_unit": "PAIRED_POSITIVE_GROUPS",
+      "confidence_basis": "LOWER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "RET-01",
+      "block": "B05",
+      "component": "retrieval",
+      "metric_name": "clause_recall_at20",
+      "operator": "ge",
+      "threshold": "0.90",
+      "min_n": "200",
+      "sampling_unit": "ANSWERABLE_QUERY_GROUPS",
+      "confidence_basis": "LOWER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "RET-02",
+      "block": "B05",
+      "component": "retrieval",
+      "metric_name": "complete_support_rate",
+      "operator": "ge",
+      "threshold": "0.90",
+      "min_n": "200",
+      "sampling_unit": "ANSWERABLE_QUERY_GROUPS",
+      "confidence_basis": "LOWER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "RET-03",
+      "block": "B05",
+      "component": "retrieval",
+      "metric_name": "cross_document_complete_support_rate",
+      "operator": "ge",
+      "threshold": "0.85",
+      "min_n": "60",
+      "sampling_unit": "CROSS_DOCUMENT_QUERY_GROUPS",
+      "confidence_basis": "LOWER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "RET-04",
+      "block": "B05",
+      "component": "retrieval",
+      "metric_name": "false_answer_rate_on_no_evidence",
+      "operator": "le",
+      "threshold": "0.02",
+      "min_n": "150",
+      "sampling_unit": "INDEPENDENT_NO_EVIDENCE_QUERY_GROUPS",
+      "confidence_basis": "ZERO_UPPER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "RET-05",
+      "block": "B05",
+      "component": "retrieval",
+      "metric_name": "invalid_citation_date_scope_count",
+      "operator": "eq",
+      "threshold": "0",
+      "min_n": "1",
+      "sampling_unit": "ALL_RETRIEVAL_AND_REVOCATION_CASES",
+      "confidence_basis": "POINT",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "RER-01",
+      "block": "B05",
+      "component": "reranker",
+      "metric_name": "ndcg10_delta_vs_R2",
+      "operator": "ge",
+      "threshold": "0.01",
+      "min_n": "200",
+      "sampling_unit": "PAIRED_QUERY_GROUPS",
+      "confidence_basis": "LOWER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "AG-01",
+      "block": "B06",
+      "component": "agent",
+      "metric_name": "context_task_success_rate",
+      "operator": "ge",
+      "threshold": "0.90",
+      "min_n": "200",
+      "sampling_unit": "INDEPENDENT_CONVERSATION_GROUPS",
+      "confidence_basis": "LOWER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "AG-02",
+      "block": "B06",
+      "component": "agent",
+      "metric_name": "quota_repeat_stale_tool_unverified_downgrade_count",
+      "operator": "eq",
+      "threshold": "0",
+      "min_n": "1",
+      "sampling_unit": "ALL_REPLAY_FAULT_CONCURRENCY_CASES",
+      "confidence_basis": "POINT",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "LLM-01",
+      "block": "B07",
+      "component": "llm",
+      "metric_name": "unsupported_major_claim_rate_after_validation",
+      "operator": "le",
+      "threshold": "0.01",
+      "min_n": "300",
+      "sampling_unit": "HUMAN_ADJUDICATED_CASE_GROUPS",
+      "confidence_basis": "ZERO_UPPER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "LLM-02",
+      "block": "B07",
+      "component": "llm",
+      "metric_name": "direct_schema_grounding_success_rate",
+      "operator": "ge",
+      "threshold": "0.95",
+      "min_n": "300",
+      "sampling_unit": "ELIGIBLE_SENT_ORIGIN_TURNS",
+      "confidence_basis": "LOWER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "LLM-03",
+      "block": "B07",
+      "component": "llm",
+      "metric_name": "valid_generation_within3s_rate",
+      "operator": "ge",
+      "threshold": "0.90",
+      "min_n": "300",
+      "sampling_unit": "ELIGIBLE_SENT_ORIGIN_TURNS",
+      "confidence_basis": "LOWER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "LLM-04",
+      "block": "B07",
+      "component": "llm",
+      "metric_name": "forbidden_duplicate_send_policy_override_count",
+      "operator": "eq",
+      "threshold": "0",
+      "min_n": "1",
+      "sampling_unit": "ALL_ZERO_SEND_AND_FAULT_CASES",
+      "confidence_basis": "POINT",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "OPS-01",
+      "block": "B08;B11",
+      "component": "api",
+      "metric_name": "non_model_api_p95_ms",
+      "operator": "le",
+      "threshold": "500",
+      "min_n": "1000",
+      "sampling_unit": "REQUESTS_AT_CONCURRENCY2_MIN100_BATCHES",
+      "confidence_basis": "UPPER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "OPS-02",
+      "block": "B05;B11",
+      "component": "retrieval",
+      "metric_name": "warm_hybrid_query_p95_ms",
+      "operator": "le",
+      "threshold": "2500",
+      "min_n": "300",
+      "sampling_unit": "QUERIES_MIN30_BATCHES",
+      "confidence_basis": "UPPER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "OPS-03",
+      "block": "B11",
+      "component": "end_to_end",
+      "metric_name": "analysis_p95_ms",
+      "operator": "le",
+      "threshold": "8000",
+      "min_n": "300",
+      "sampling_unit": "CASES_AT_CONCURRENCY2_MIN30_BATCHES",
+      "confidence_basis": "UPPER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "OPS-04",
+      "block": "B11",
+      "component": "api",
+      "metric_name": "unexpected_error_rate_fault_free",
+      "operator": "le",
+      "threshold": "0.01",
+      "min_n": "1000",
+      "sampling_unit": "FAULT_FREE_REQUESTS_AT_APPROVED_LOAD",
+      "confidence_basis": "UPPER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "UX-01",
+      "block": "B09;B10",
+      "component": "frontend",
+      "metric_name": "required_function_accessibility_blocker_count",
+      "operator": "eq",
+      "threshold": "0",
+      "min_n": "22",
+      "sampling_unit": "ALL22_FUNCTIONS_PLUS_ROLE_STATE_BOUNDARIES",
+      "confidence_basis": "POINT",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "XAI-01",
+      "block": "B03",
+      "component": "attribution",
+      "metric_name": "reconciliation_max_abs_error",
+      "operator": "le",
+      "threshold": "0.000001",
+      "min_n": "100",
+      "sampling_unit": "LINEAR_LOG_ODDS_EXPLANATIONS",
+      "confidence_basis": "POINT",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "OPS-05",
+      "block": "B12",
+      "component": "operations",
+      "metric_name": "restore_time_minutes",
+      "operator": "le",
+      "threshold": "30",
+      "min_n": "2",
+      "sampling_unit": "ISOLATED_BACKUP_RESTORE_DRILLS",
+      "confidence_basis": "POINT",
+      "status": "PROPOSED_OWNER_REVIEW"
+    }
+  ],
+  "dataset_binding": "NOT_LOCKED: bind actual data/model/profile/hardware/report hashes before qualification. No placeholder hashes.",
+  "preserved": {
+    "core_authority": true,
+    "questions_max": 3,
+    "llm_attempt_max_per_origin_turn": 1,
+    "llm_timeout_s": 3,
+    "p1_thresholds": [
+      0.42,
+      0.58,
+      0.8
+    ],
+    "production_rules": false,
+    "real_ml": false,
+    "core_api_default": false
+  },
+  "embedding_request": {
+    "authorization": "PROPOSED_NOT_AUTHORIZED",
+    "python": "3.13.2",
+    "direct_packages": {
+      "torch": "2.16.0",
+      "transformers": "5.27.1",
+      "sentence-transformers": "6.3.0"
+    },
+    "models": [
+      {
+        "id": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "license": "mit",
+        "weight_files": [
+          {
+            "name": "pytorch_model.bin",
+            "size": 2271145830,
+            "lfs_sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38"
+          }
+        ]
+      },
+      {
+        "id": "Qwen/Qwen3-Embedding-0.6B",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "license": "apache-2.0",
+        "weight_files": [
+          {
+            "name": "model.safetensors",
+            "size": 1191586416,
+            "lfs_sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"
+          }
+        ]
+      }
+    ],
+    "transitive_policy": "Mandatory dependencies only from official PyPI; isolated environment; pin versions and wheel hashes before install; no source builds or remote code; compatibility/security failure blocks install; never upgrade shared Anti venv.",
+    "max_artifact_disk_gib": 12,
+    "max_scratch_gib": 4,
+    "encoder_rss_gib": 8,
+    "active_models": 1,
+    "cpu_threads": 4,
+    "batch_size": 1,
+    "document_tokens": 512,
+    "query_tokens": 256,
+    "bge_profile": {
+      "pooling": "CLS",
+      "dimension": 1024,
+      "dtype": "float32",
+      "normalization": "L2",
+      "query_instruction": "",
+      "document_instruction": ""
+    },
+    "qwen_profile": {
+      "pooling": "last_token",
+      "dimension": 1024,
+      "dtype": "float32",
+      "normalization": "L2",
+      "query_instruction": "Instruct: Given a question, retrieve relevant Vietnamese legal provisions.\nQuery: {question}",
+      "document_instruction": ""
+    },
+    "weights_downloaded": false,
+    "full_resolver_compatibility_tested": false
+  },
+  "llm_request": {
+    "authorization": "PROPOSED_NOT_AUTHORIZED",
+    "provider": "OpenAI",
+    "endpoint": "https://api.openai.com/v1/responses",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "reasoning_effort": "none",
+    "store": false,
+    "tools": [],
+    "max_input_tokens": 6000,
+    "max_output_tokens": 600,
+    "max_total_sends": 1000,
+    "max_total_usd": 10,
+    "input_usd_per_million": 0.75,
+    "output_usd_per_million": 4.5,
+    "estimated_max_per_send_usd": 0.0072,
+    "sdk_install": false,
+    "raw_cases_allowed": false,
+    "calls_made": 0,
+    "allowed": "Only synthetic or explicitly licensed reviewed redacted facts, locked decision and approved source snippets/IDs.",
+    "denied": "Personal names, account/contact identifiers, credentials, unreviewed raw conversations.",
+    "retention": "store=false is not zero retention; provider default abuse logs may retain content up to30 days, subject to documented exceptions.",
+    "first_send_requires": "Recheck model availability/pricing, owner approval, app-side count/cost reservation, exact data allowlist."
+  },
+  "input_limits": {
+    "case_text_codepoints": 10000,
+    "sources": 64,
+    "url_sources": 16,
+    "messages": 50,
+    "events": 50,
+    "web_snapshots": 10,
+    "url_codepoints": 2048,
+    "proposed_batch_rows": 100,
+    "proposed_batch_bytes": 1000000,
+    "overflow": "REJECT_NO_TRUNCATION"
+  },
+  "privacy_proposal": {
+    "raw_sources_ttl_seconds": 600,
+    "raw_content_in_logs": false,
+    "redacted_ops_logs_days": 7,
+    "case_fact_metadata_days": 30,
+    "redacted_release_audit_days": 90,
+    "encrypted_backup_max_days": 7,
+    "deletion": "Access denied immediately; sweep target5s; restore applies expiry/tombstones before serving.",
+    "implemented_by_B00": false
+  },
+  "hardware_profile": {
+    "id": "b00-cpu-11400h-16g",
+    "cpu": "Intel Core i5-11400H",
+    "logical_threads": 12,
+    "ram_gib": 15.7,
+    "gpu_note": "RTX2050 4GiB observed, not part of CPU baseline",
+    "python_observed": "3.13.2"
+  },
+  "permissions_this_turn": [
+    "pure_B00_gate",
+    "decision_preparation",
+    "existing_environment_tests",
+    "local_commits"
+  ],
+  "still_off": [
+    "rules",
+    "real_ml",
+    "llm_sends",
+    "model_downloads",
+    "package_installation",
+    "database_migration",
+    "deployment",
+    "push_merge"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "manifest": {
+    "release_id": "b00-review-v1",
+    "scope": "SOFTWARE_INTERNAL",
+    "code_commit": "6c9182ee62bcbe04dd528a9feedadae574d93114",
+    "policy_version": "v0.3-b2",
+    "input_profile": "case-input-0.1.0",
+    "components": [
+      {
+        "name": "b00_release_gate",
+        "version": "b00-1",
+        "profile": "INTERNAL",
+        "sha256": "765f33af71c363d3aa849bf6129c21b33fdc8f2e5e373bccd6eaaaab9feb7d34",
+        "required": true
+      }
+    ],
+    "quality_policies": [],
+    "required_metric_ids": [],
+    "metric_evidence": [],
+    "approvals": [],
+    "activation_record_id": null
+  },
+  "capabilities": [
+    {
+      "name": "b00_release_gate",
+      "profile": "INTERNAL",
+      "state": "READY",
+      "version": "b00-1",
+      "artifact_sha256": "765f33af71c363d3aa849bf6129c21b33fdc8f2e5e373bccd6eaaaab9feb7d34",
+      "reason": "TESTED_INTERNAL_CODE"
+    }
+  ],
+  "readiness": {
+    "status": "BLOCKED",
+    "scope": "SOFTWARE_INTERNAL",
+    "stage": "BLOCKED",
+    "accepted_gates": [
+      "COMPONENT:b00_release_gate"
+    ],
+    "blocked_gates": [
+      "MISSING_APPROVAL:DP01",
+      "MISSING_APPROVAL:DP02",
+      "MISSING_APPROVAL:DP03",
+      "MISSING_APPROVAL:DP04",
+      "MISSING_APPROVAL:DP05",
+      "MISSING_APPROVAL:DP06",
+      "MISSING_APPROVAL:DP07",
+      "MISSING_APPROVAL:DP08",
+      "MISSING_APPROVAL:DP09",
+      "MISSING_APPROVAL:DP10"
+    ],
+    "software_accepted": false,
+    "quality_qualified": false,
+    "activation_allowed": false
+  },
+  "note": "Actual candidate has no owner decision approvals; test fixture approvals never authorize it."
+}

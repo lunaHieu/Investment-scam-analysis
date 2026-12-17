@@ -61,3 +61,11 @@ Ngày 13/12/2026. Baseline kỹ thuật: ADD-01/02/03 v1.0.
 
 24. Theo yêu cầu chủ dự án rà nguồn uy tín và cải tiến bộ luật, áp dụng [ADD-05 D17–D21](baseline/05_NANG_CAP_RULEBASE.md). Catalog `eng01-rulebase-0.2.0` là DESIGN_ONLY: 9 FIN/URL + 7 OBS + 4 REL + 7 CTX, tất cả disabled/policy_eligible=false. OBS/REL là namespace thiết kế, không thêm RuleId/RuleMatch/CaseEvent hoặc endpoint. Guard catalog chặn activation bằng config, nguồn unread, ID/graph sai và quality metrics chưa đo.
 25. URL_R02/R03/R04 là SUPPORT_ONLY; severity thiết kế URL_R03 HIGH → MEDIUM được ghi tại change record, không tác động runtime vì chưa bật detector. Không thay `eng01-policy-1.0`, các ngưỡng hoặc delta CTX. CTX hỏi slot thiếu và reuse canonical fact/provenance, không auto-confirm từ văn bản và không coi FIN_R03 tương đương CTX_R01. Nguồn cảnh báo hỗ trợ family, không xác nhận precision/prevalence hoặc weights.
+
+
+## B00 — release review nội bộ (17/12/2026)
+Kế hoạch tổng thể được duyệt; [gói DP01–DP10 và ngưỡng](planning/B00_DECISION_PACKAGE.md) vẫn chờ chủ dự án duyệt nội dung.
+
+ProductReleaseManifest/CapabilityState/MetricGatePolicy/MetricEvidence/ReleaseApproval/ReleaseReadiness là DTO nội bộ mới. check_product_release chỉ tính readiness từ nguồn record đáng tin cậy, không xác thực một chuỗi approval do client tự khai và không bật runtime. Không thêm endpoint hoặc thay EngineResponse/P1/P2/CaseInput. [ADR005](adr/005-product-release-gates.md).
+
+Giữ giới hạn runtime hiện có, routing v0.3 bản2 và production rules/ML thật/CORE API tắt mặc định. Batch100 dòng/1.000.000bytes là đề xuất cho B08, không phải tính năng đã có. Dataset/profile/hardware phải khóa trước đánh giá; signature/registry authority và composition runtime thuộc B08.
