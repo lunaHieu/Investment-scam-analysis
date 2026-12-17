@@ -26,3 +26,12 @@ def test_scorer_counts_missing_scenario_as_fn():
     assert report["exact_cases"]==0 and report["counts"]["FN"]==1
     assert report["per_combination"]["C07"]["FN"]==1
     assert report["residuals"][0]["case"]=="a"
+
+def test_reported_percentile_uses_nearest_rank():
+    import inspect
+    from scripts.evaluate_core_020_ce import evaluate
+    # Recompute the actual output's percentile from the same session samples.
+    report=evaluate(include_confirmation=False)
+    samples=sorted(x["latency_ms"] for x in report["development_modes"]["max"]["results"])
+    from math import ceil
+    assert report["performance"]["p95_ms"]==samples[ceil(len(samples)*.95)-1]

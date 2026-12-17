@@ -6,6 +6,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from statistics import median
+from math import ceil
 from time import perf_counter
 
 from eng01.application.core_scenario_session import ScenarioSession
@@ -156,7 +157,7 @@ def evaluate(*,include_confirmation=True):
     report["combinations"]=[dict(id=f"C{i:02}",status="IMPLEMENTED_OFFLINE") for i in range(1,11)]
     samples=sorted(r["latency_ms"] for r in reference)
     report["performance"]=dict(task="entire offline session through CORE, questions and demo KN",
-        cases=len(samples),p50_ms=median(samples),p95_ms=samples[int((len(samples)-1)*.95)],
+        cases=len(samples),p50_ms=median(samples),p95_ms=samples[ceil(len(samples)*.95)-1],
         comparison_baseline="34c38d2 replay retained separately; 1.8 full-catalog baseline unavailable",
         repeatability="Local elapsed time, sequential synthetic workload, no external inference.")
     baseline=json.loads((FOLDER/"baseline_34c38d2.json").read_text("utf8"))
@@ -166,7 +167,7 @@ def evaluate(*,include_confirmation=True):
         old=baseline["splits"][split]
         latency=sorted(r["latency_ms"] for r in old)
         report["baseline_comparison"][split]=dict(commit=baseline["commit"],metrics=metrics(old,baseline_gold),
-            cases=len(old),p50_ms=median(latency),p95_ms=latency[int((len(latency)-1)*.95)])
+            cases=len(old),p50_ms=median(latency),p95_ms=latency[ceil(len(latency)*.95)-1])
     report["qualification"]=dict(C="DOMAIN_TESTED",D="IMPLEMENTED_OFFLINE",E="EVALUATED_OFFLINE",
         activation="NOT_APPROVED",precision=None,recall=None,macro_f1=None,
         reason="Per-rule three-state sample requirement and independent natural-channel review not met. Scenario counts and exact errors reported separately.")
