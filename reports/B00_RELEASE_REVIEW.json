@@ -1,16 +1,16 @@
 {
   "manifest": {
-    "release_id": "b00-review-v1",
+    "release_id": "b00-review-v2",
     "scope": "SOFTWARE_INTERNAL",
-    "code_commit": "6c9182ee62bcbe04dd528a9feedadae574d93114",
+    "code_commit": "ca904b9698362226ef662f78c8502f03d55b0d5b",
     "policy_version": "v0.3-b2",
     "input_profile": "case-input-0.1.0",
     "components": [
       {
         "name": "b00_release_gate",
-        "version": "b00-1",
+        "version": "b00-2",
         "profile": "INTERNAL",
-        "sha256": "765f33af71c363d3aa849bf6129c21b33fdc8f2e5e373bccd6eaaaab9feb7d34",
+        "sha256": "4641bc275245146c9ac91b9fbb4587d5a214ca5bcac2eedecc365b69fe9b4861",
         "required": true
       }
     ],
@@ -25,9 +25,9 @@
       "name": "b00_release_gate",
       "profile": "INTERNAL",
       "state": "READY",
-      "version": "b00-1",
-      "artifact_sha256": "765f33af71c363d3aa849bf6129c21b33fdc8f2e5e373bccd6eaaaab9feb7d34",
-      "reason": "TESTED_INTERNAL_CODE"
+      "version": "b00-2",
+      "artifact_sha256": "4641bc275245146c9ac91b9fbb4587d5a214ca5bcac2eedecc365b69fe9b4861",
+      "reason": "COMMITTED_CODE_TESTED"
     }
   ],
   "readiness": {
@@ -53,5 +53,15 @@
     "quality_qualified": false,
     "activation_allowed": false
   },
-  "note": "Actual candidate has no owner decision approvals; test fixture approvals never authorize it."
+  "component_hash_recipe": {
+    "algorithm": "SHA256",
+    "encoding": "git blob bytes; LF canonical",
+    "concatenation_order": [
+      "src/eng01/contracts/product_release.py",
+      "src/eng01/application/product_release.py"
+    ],
+    "revision": "ca904b9698362226ef662f78c8502f03d55b0d5b",
+    "command_per_file": "git show REV:path (capture binary stdout, never re-encode shell text)"
+  },
+  "note": "Actual candidate has zero owner approvals; test fixtures never authorize it."
 }

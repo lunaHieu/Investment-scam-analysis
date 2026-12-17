@@ -14,3 +14,5 @@
 Thay code/data/model/evidence/scope làm approval cũ không còn khớp; đây là review release, không yêu cầu user duyệt từng commit phát triển. Fixture approval chỉ dùng trong test, không ký candidate thật. Gate mặc định candidate B00 thiếu10 approvals là BLOCKED, đúng kỳ vọng.
 
 B00 không thêm dependency, database migration, API hoặc quyền provider. [Gói quyết định](../planning/B00_DECISION_PACKAGE.md) có đề xuất để review, không phải quyền install/call/activation đã có.
+
+Sau review B00: required metric bắt buộc trỏ component thực được chấp nhận; evidence bind digest của policy có slice/sampling unit/operating point, có start/completion timestamps và thứ tự duyệt; số hữu hạn dùng strict=True để loại bool. Ngưỡng coverage COV-01/02 vẫn là đề xuất cần owner duyệt.

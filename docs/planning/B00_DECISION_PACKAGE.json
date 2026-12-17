@@ -5,7 +5,7 @@
   "plan_approved": true,
   "b00_preparation_authorized": true,
   "decision_contents_approved": false,
-  "code_commit": "6c9182ee62bcbe04dd528a9feedadae574d93114",
+  "code_commit": "ca904b9698362226ef662f78c8502f03d55b0d5b",
   "decisions": [
     {
       "decision_id": "DP01",
@@ -452,6 +452,30 @@
       "sampling_unit": "ISOLATED_BACKUP_RESTORE_DRILLS",
       "confidence_basis": "POINT",
       "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "COV-01",
+      "block": "B02;B06;B11",
+      "component": "core",
+      "metric_name": "final_decisive_case_coverage",
+      "operator": "ge",
+      "threshold": "0.8",
+      "min_n": "1000",
+      "sampling_unit": "PREDECLARED_ELIGIBLE_VI_CASE_GROUPS_AFTER_MAX3_TURNS",
+      "confidence_basis": "LOWER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
+    },
+    {
+      "metric_id": "COV-02",
+      "block": "B03;B11",
+      "component": "classifier",
+      "metric_name": "valid_prediction_coverage",
+      "operator": "ge",
+      "threshold": "0.95",
+      "min_n": "1000",
+      "sampling_unit": "PREDECLARED_SUPPORTED_VI_PROFILE_GROUPS",
+      "confidence_basis": "LOWER_95",
+      "status": "PROPOSED_OWNER_REVIEW"
     }
   ],
   "dataset_binding": "NOT_LOCKED: bind actual data/model/profile/hardware/report hashes before qualification. No placeholder hashes.",
@@ -599,5 +623,18 @@
     "database_migration",
     "deployment",
     "push_merge"
-  ]
+  ],
+  "selective_coverage_protocol": {
+    "eligible": "Valid in-scope VI case/profile whitelist fixed BEFORE outputs; missing context/UNKNOWN, abstain and unexpected component errors stay in denominator.",
+    "core_numerator": "Cases whose ALL assessed targets reach a supported FINAL outcome after prelocked protocol with at most3 questions; no provisional/INCONCLUSIVE/UNAVAILABLE/OOS counted as final.",
+    "classifier_numerator": "Eligible groups with a finite valid prediction under the pinned supported profile, not error/abstain.",
+    "stratification": "Report class/channel and conditional-decisive FPR; >=1000 independent groups overall; primary channel minimum100 benign+50 positive.",
+    "safety": "Coverage goal never forces a conclusion on insufficient evidence. Failure blocks qualification or triggers a preregistered new policy/new holdout, not relabeling UNKNOWN.",
+    "per_slice_qualification": "Each claimed qualified channel/profile slice must satisfy its own min_n and CI; quota100benign50positive is reporting coverage only, never a per-channel quality pass."
+  },
+  "policy_evidence_protocol": {
+    "before_eval": "Pin policy metric/operator/threshold/min_n/confidence, language/slice/sampling_unit/operating_point, data/model/profile/hardware and approval time. Hash entire approved policy.",
+    "during_eval": "Record aware start/completion times and actual output/report hashes.",
+    "release": "Evidence binds policy_sha256; policy approved_at <= evaluation_started_at <= evaluation_completed_at <= each release approval time. No outcome-driven threshold edit."
+  }
 }

@@ -1,6 +1,6 @@
 # Thứ tự ưu tiên triển khai ENG01
 
-**B00 17/12/2026:** [Bước tiếp theo: review một lần gói DP01–DP10 và 32 ngưỡng B00. Kế hoạch tổng thể đã duyệt; B01–B12 chưa thực thi.](planning/B00_DECISION_PACKAGE.md)
+**B00 17/12/2026:** [Bước tiếp theo: review một lần gói DP01–DP10 và 34 ngưỡng B00. Kế hoạch tổng thể đã duyệt; B01–B12 chưa thực thi.](planning/B00_DECISION_PACKAGE.md)
 
 
 **Rà lại phạm vi trước khi triển khai tiếp:** [audit17/12](../reports/MVP_V1_WORK_INVENTORY_2026_12_17.md) xác nhận thiếu embeddingKN, dense/hybrid retrieval và nối đầy đủ ScenarioSessionv0.3 vào runtime. Các blockCORE020–024 DONE chỉ trong phạmvi đã nghiệm thu. Kế hoạchMVP603b68c chưa đủ; không mặc nhiên bỏ embedding hoặc coi lexicalfusion là hybridvector. Đã thêm3ticketKN độc lập; chưa tự thay phạmviMVP.

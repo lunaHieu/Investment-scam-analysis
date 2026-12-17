@@ -1,6 +1,6 @@
-# B00 — 32 ngưỡng đề xuất
+# B00 — 34 ngưỡng đề xuất
 
-CSV là nguồn bảng; chưa là policy được duyệt hoặc kết quả đã đo. [Gói review](B00_DECISION_PACKAGE.md) định nghĩa cohort, phương pháp CI và quyền áp dụng.
+CSV là nguồn; chưa là policy được duyệt hay kết quả đo. [Gói review](B00_DECISION_PACKAGE.md) chốt cohort, CI và quyền.
 
 | ID | Block | Metric | Điều kiện | min_n | Đơn vị mẫu | Cơ sở |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -36,3 +36,5 @@ CSV là nguồn bảng; chưa là policy được duyệt hoặc kết quả đ�
 | UX-01 | B09;B10 | required_function_accessibility_blocker_count | eq 0 | 22 | ALL22_FUNCTIONS_PLUS_ROLE_STATE_BOUNDARIES | POINT |
 | XAI-01 | B03 | reconciliation_max_abs_error | le 0.000001 | 100 | LINEAR_LOG_ODDS_EXPLANATIONS | POINT |
 | OPS-05 | B12 | restore_time_minutes | le 30 | 2 | ISOLATED_BACKUP_RESTORE_DRILLS | POINT |
+| COV-01 | B02;B06;B11 | final_decisive_case_coverage | ge 0.8 | 1000 | PREDECLARED_ELIGIBLE_VI_CASE_GROUPS_AFTER_MAX3_TURNS | LOWER_95 |
+| COV-02 | B03;B11 | valid_prediction_coverage | ge 0.95 | 1000 | PREDECLARED_SUPPORTED_VI_PROFILE_GROUPS | LOWER_95 |

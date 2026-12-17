@@ -1,0 +1,12 @@
+{
+  "package_id": "eng01-b00-2026-12-17-v1",
+  "status": "PROPOSED_NOT_SIGNED",
+  "canonicalization": "UTF8 with LF newlines; preserve content and final newline; no BOM",
+  "files": {
+    "docs/planning/B00_DECISION_PACKAGE.md": "bb6680384bef40a0c35231d38477a88d0af082d73408b85b4b0daec7676a5681",
+    "docs/planning/B00_DECISION_PACKAGE.json": "949cbd9c8b07bf51bf873a2ce40c22dc562194bd57397962e5dd9d30d152a449",
+    "docs/planning/B00_METRIC_GATES.csv": "c6a6a3c2311ccaec273a3e3ba8ad9e7f83f8d78fdc41c33d69d100c2aa11c4fa",
+    "docs/planning/B00_METRIC_GATES.md": "0e1a8ff922b1f67c5c673390f492b2c04652fde87c0c54add854ddafa215ae04"
+  },
+  "package_sha256": "3b69cfe6f4726178ddb183e42ba997b06e86879989af98525d1c920fe7eb7637"
+}
