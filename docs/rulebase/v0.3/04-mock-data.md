@@ -1,6 +1,6 @@
 # 4 · Chỉ mock dữ liệu cần để kiểm luật T
 
-[Trang duyệt](README.md) · [Điều kiện T](02-rules.md) · [Hai hồ sơ mẫu đã có](../../proposals/2026-12-16-fin-bank-demo/README.md)
+[Trang duyệt](README.md) · [Điều kiện T](02-rules.md) · [Dữ liệu giao dịch đã khóa](../../../tests/fixtures/core_routing_v03/transactions/input.json)
 
 Đọc sau phần luật và chính sách. Không xây sandbox ngân hàng, API, bộ kết nối, dịch vụ tài khoản, số dư hay màn hình chuyển tiền. Dùng bản ghi tĩnh. Luật thực hiện đối chiếu, lọc lịch sử, tính chỉ số và liên kết. Không đưa kết quả T, cờ gian lận, trạng thái rủi ro hay score vào đầu vào.
 
@@ -44,7 +44,7 @@ Không cần lịch sử ngân hàng để chấm lớp văn bản, cũng không
 
 ## 4. Dùng lại hai hồ sơ hội thoại
 
-Giữ nguyên 4 tệp JSON và [11 mốc kiểm hiện có](../../proposals/2026-12-16-fin-bank-demo/ACCEPTANCE.md). Hai lịch sử cũ chỉ có độ phủ PARTIAL. Không tự thêm mã người nhận cho câu chỉ có mã thanh toán hoặc nhìn giao dịch tương lai để điền đích. Nếu chưa có đủ căn cứ thì T tương ứng chưa đánh giá được.
+Giữ nguyên 4 tệp JSON và [11 mốc kiểm hiện có](../../../tests/fixtures/core_routing_v03/transactions/labels.json). Hai lịch sử cũ chỉ có độ phủ PARTIAL. Không tự thêm mã người nhận cho câu chỉ có mã thanh toán hoặc nhìn giao dịch tương lai để điền đích. Nếu chưa có đủ căn cứ thì T tương ứng chưa đánh giá được.
 
 | Mốc ca 01 (UTC+07) | Điều mong đợi ở v0.3 |
 |---|---|
