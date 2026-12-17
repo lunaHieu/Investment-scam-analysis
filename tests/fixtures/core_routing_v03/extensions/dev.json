@@ -1,0 +1,27 @@
+{
+  "C03": [
+    "Gói A, yêu cầu P01. Bạn đã nhận khoản rút 100 VND.",
+    "Gói A, yêu cầu P01. Bạn phải nạp 200 VND trước 10 giờ nếu không mất quyền đầu tư."
+  ],
+  "C04": [
+    "Hãy đầu tư gói A, chúng tôi cam kết bao lỗ toàn bộ. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Yêu cầu P01, tài khoản BANKX:AX."
+  ],
+  "C05": [
+    "Hãy đầu tư gói A, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Yêu cầu P01, tài khoản BANKX:AX. Cấm liên hệ hotline công ty để kiểm tra trước giao dịch."
+  ],
+  "C06": [
+    "Gói A, yêu cầu P01. Đổi tài khoản BANKX:OLD sang BANKX:AX. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Tài khoản BANKX:AX. Bạn phải nạp 200 VND nếu không mất quyền đầu tư."
+  ],
+  "C07": [
+    "Gói A, yêu cầu P01. Tuyển người đầu tư để nhận hoa hồng từ vốn góp của cấp gián tiếp. Bạn phải nạp tiền trước 10 giờ nếu không mất quyền hưởng thưởng."
+  ],
+  "C08": [
+    "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư và nói dối mục đích với ngân hàng. Cấm liên hệ hotline công ty để kiểm tra trước giao dịch."
+  ],
+  "C09": [
+    "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư vào tài khoản BANKX:AX."
+  ],
+  "C10": [
+    "Gói A, yêu cầu P01. Tôi đại diện công ty Orion. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Tài khoản BANKX:AX."
+  ]
+}

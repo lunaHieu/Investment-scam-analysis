@@ -1,0 +1,108 @@
+"""Development scenarios from original text, with one-factor scope controls."""
+from dataclasses import replace
+from datetime import datetime
+import json
+from pathlib import Path
+
+import pytest
+from eng01.contracts import CaseInput,CaseMessage,CaseSource,Source
+from eng01.domain.core_extensions import evaluate_extensions,ExtensionConfig,RULE_IDS
+from eng01.domain.core_rules import _identity
+
+F=Path(__file__).parent/"fixtures/core_routing_v03/extensions"
+
+
+def make(texts,*,party="Đại diện Nam"):
+    return CaseInput(case_id="extension",
+        sources=tuple(CaseSource(source=Source(source_id=f"s{i}",kind="TEXT",content=t),provenance="USER_PROVIDED") for i,t in enumerate(texts)),
+        messages=tuple(CaseMessage(message_id=f"m{i}",source_id=f"s{i}",speaker=party,
+            occurred={"precision":"INSTANT","at":f"2026-11-{i+19:02}T12:00:00+07:00"}) for i in range(len(texts))))
+
+
+def transaction(recipient="BANKX:AX"):
+    return dict(provenance="SIMULATED",accounts=[dict(subject="A",opened_at="2025-01-01T00:00:00+07:00",
+         coverage_from="2025-01-01T00:00:00+07:00",coverage_until="2026-12-01T00:00:00+07:00",gaps=[])],
+        requests=[dict(id="Q",subject="A",target="Gói A",recipient=recipient,amount=100,currency="VND",as_of="2026-11-19T12:00:00+07:00")],
+        entries=[dict(id="old",subject="A",target="Gói A",recipient="BANKX:OLD",amount=50,currency="VND",direction="OUT",
+            status="POSTED",occurred_at="2026-11-15T00:00:00+07:00",observed_at="2026-11-15T00:00:00+07:00")],
+        references=[dict(source="MOCK-LIST",version="demo-1",scope="INVESTMENT",recipient=recipient,
+            published_at="2026-01-01T00:00:00+07:00",valid_from="2026-01-01T00:00:00+07:00",
+            valid_until="2027-01-01T00:00:00+07:00",revoked_at=None)])
+
+
+def reference():
+    return dict(source_id="authority-demo",version="v1",authorized=True,scope="BENEFICIARY_AUTHORITY",
+        provenance="SIMULATED",party=_identity("Đại diện Nam"),target="Gói A",recipient="bankx:ax",denies_collection=True,
+        published_at="2026-01-01T00:00:00+07:00",valid_from="2026-01-01T00:00:00+07:00",
+        valid_until="2027-01-01T00:00:00+07:00")
+
+
+def run(texts,**kw):
+    return evaluate_extensions(make(texts),**kw)
+
+
+PROFILES=json.loads((F/"dev.json").read_text("utf8"))
+
+
+@pytest.mark.parametrize("code",list(PROFILES))
+def test_scenarios_from_text(code):
+    kw={}
+    if code in ("C06","C09"):kw.update(transactions=transaction(),transaction_links={"m0":"Q"})
+    if code=="C10":kw["config"]=ExtensionConfig(references=(reference(),))
+    signals,scenarios=run(PROFILES[code],**kw)
+    assert code in [s.code for s in scenarios],[(s.rule_id,s.state,s.target,s.party,s.action,s.recipient) for s in signals]
+    for s in scenarios:
+        assert s.evidence
+        for e in s.evidence:
+            assert make(PROFILES[code]).sources[int(e.source_id[1:])].source.content[e.start:e.end]
+    if code in ("C06","C09","C10"):assert next(s for s in scenarios if s.code==code).demo_only
+
+
+@pytest.mark.parametrize("code",list(PROFILES))
+@pytest.mark.parametrize("control",["quote","warning","missing_action","other_party","other_target","future"])
+def test_scenario_scope_controls(code,control):
+    texts=list(PROFILES[code])
+    if control=="quote":texts=[f'Ví dụ: “{t}”' for t in texts]
+    if control=="warning":texts=["Cảnh báo: "+t for t in texts]
+    if control=="missing_action":texts=[t.replace("yêu cầu P01","mã chưa rõ").replace("Yêu cầu P01","Mã chưa rõ") for t in texts]
+    c=make(texts)
+    kw={}
+    if code in ("C06","C09"):kw.update(transactions=transaction(),transaction_links={"m0":"Q"})
+    if code=="C10":kw["config"]=ExtensionConfig(references=(reference(),))
+    if control=="future":kw["prefix_count"]=1
+    if control=="other_party":
+        c=make(texts,party="Khách hàng")
+    if control=="other_target":
+        c=make([t.replace("gói A","gói B").replace("Gói A","Gói B") for t in texts])
+    signals,scenarios=evaluate_extensions(c,**kw)
+    if control=="future" and len(texts)==1:
+        return
+    if control=="other_target" and code not in ("C06","C09","C10"):
+        return
+    assert code not in [s.code for s in scenarios]
+
+
+def test_all_context_has_no_score_and_no_repeat():
+    text="Gói A, yêu cầu P01. Phải chuyển tiền đầu tư vào tài khoản BANKX:AX. Tôi đại diện công ty Orion."
+    signals,_=run([text])
+    asks=[s for s in signals if s.rule_id.startswith("CTX") and s.state=="MATCHED"]
+    assert any(s.rule_id=="CTX_R06" for s in asks)
+    again,_=run([text],config=ExtensionConfig(asked_fields=(("Gói A","recipient_role"),)))
+    assert not any(s.rule_id=="CTX_R06" and s.state=="MATCHED" for s in again)
+
+
+@pytest.mark.parametrize("code",["URL_R01","URL_R02","URL_R03","URL_R04"])
+def test_url_reference_required(code):
+    rows,_=run(["Gói A, yêu cầu P01. Tôi đại diện Orion, hãy mở https://orion.other.test/link"])
+    assert next(s for s in rows if s.rule_id==code).state=="NOT_CONFIGURED"
+
+
+def test_url_exact_reference_and_brand_boundary():
+    cfg=ExtensionConfig(url_version="test-v1",suffixes=("test",),brand_hosts=(("Orion","orion.test"),),
+         tlds=("test",),subdomain_brands=("orion",),shorteners=("orion.other.test",))
+    rows,_=run(["Gói A, yêu cầu P01. Tôi đại diện Orion, hãy mở https://orion.other.test/link"],config=cfg)
+    assert all(s.state=="MATCHED" for s in rows if s.rule_id.startswith("URL"))
+
+
+def test_registry_has_38_ids():
+    assert len(RULE_IDS)==len(set(RULE_IDS))==38
