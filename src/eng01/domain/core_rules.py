@@ -312,10 +312,19 @@ def evaluate_core_case(
             # Per-obligation authorized retraction vs unauthorized retraction
             if _RETRACT_RE.search(folded):
                 _add_evidence(bucket, ev_ref)
+                if not direct and any(e["active"] for e in bucket["fin_r05_events"]):
+                    bucket["missing"].add("source")
+                    bucket["complete"] = False
                 if (role == "PROMOTER" and explicit_target and case_source.provenance == "USER_PROVIDED"
                         and _retract(bucket["fin_r05_events"], speaker_key, folded, turn_idx, times)):
                     bucket["positive_exclusion"] = True
                 continue
+
+            if _BLOCK_RE.search(folded) and not _EXTERNAL_PAY_RE.search(folded):
+                bucket["unresolved_request"] = True
+                bucket["complete"] = False
+                bucket["missing"].add("fee")
+                _add_evidence(bucket, ev_ref)
 
             # Check OBS_R01 (withdrawal right)
             if _WITHDRAW_RE.search(folded) and not _BLOCK_RE.search(folded) and not _EXTERNAL_PAY_RE.search(folded):

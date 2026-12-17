@@ -3,6 +3,7 @@ from collections.abc import Mapping
 from dataclasses import asdict, dataclass, field, replace
 from functools import wraps
 from threading import RLock
+from uuid import uuid4
 from hashlib import sha256
 import json
 from typing import Literal, Protocol
@@ -25,6 +26,12 @@ class RoutingConfig:
     medium_off_ml_finalize_authorized: bool = False
     disagreement_policy_approved: bool = False
     kn_required: bool = False
+    model_version: str = "ml-stub-1"
+    calibration_version: str = "cal-stub-1"
+    fusion_version: str = "fusion-stub-1"
+    agent_version: str = "agent-stub-1"
+    kn_version: str = "v1"
+    user_fields: tuple[str, ...] = ("actor", "time", "source", "recipient", "fee", "target", "obligation")
 
 
 @dataclass(frozen=True)
@@ -81,7 +88,7 @@ def _text(value: object) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
-def _validate_port(value, expected_type) -> None:
+def _validate_port(value, expected_type, config: RoutingConfig) -> None:
     """Treat an invalid adapter return exactly like a failed adapter call."""
     if not isinstance(value, expected_type):
         raise ValueError("Wrong port response type")
@@ -89,7 +96,7 @@ def _validate_port(value, expected_type) -> None:
         if (type(value.input_valid) is not bool or type(value.internal_error) is not bool
                 or not _text(value.reason)
                 or (value.missing_user_field is not None
-                    and (value.input_valid or not _text(value.missing_user_field)))):
+                    and (value.input_valid or value.missing_user_field not in config.user_fields))):
             raise ValueError("Invalid input check")
         return
 
@@ -97,20 +104,24 @@ def _validate_port(value, expected_type) -> None:
         raise ValueError("Inconsistent error code")
     if isinstance(value, MlOutput):
         valid = (value.status in ("VALID", "TIMEOUT", "INVALID")
-                 and _text(value.model_version) and _text(value.calibration_version))
+                 and _text(value.model_version) and _text(value.calibration_version)
+                 and (value.model_version, value.calibration_version)
+                 == (config.model_version, config.calibration_version))
     elif isinstance(value, FusionOutput):
         valid = value.status in ("VALID", "ERROR") and (
             value.status != "VALID" or value.proposed_level in ("LOW", "MEDIUM", "HIGH")
-        ) and _text(value.fusion_version)
+        ) and _text(value.fusion_version) and value.fusion_version == config.fusion_version
     elif isinstance(value, KnOutput):
         valid = (value.status in ("VALID", "DEMO_ONLY", "ERROR")
                  and type(value.supports_downgrade) is bool
                  and (value.version is None or _text(value.version))
-                 and (value.status != "VALID" or (_text(value.source_id) and _text(value.version))))
+                 and (value.status != "VALID" or (_text(value.source_id) and value.version == config.kn_version)))
     else:
         valid = (
             value.status in ("SUFFICIENT", "NEEDS_INPUT", "CONFLICT", "ERROR")
-            and _text(value.agent_version) and type(value.downgrade_requested) is bool
+            and _text(value.agent_version) and value.agent_version == config.agent_version
+            and (value.proposed_question_field is None or value.proposed_question_field in config.user_fields)
+            and type(value.downgrade_requested) is bool
             and _text(value.downgrade_evidence_provenance)
             and all(isinstance(items, tuple) and all(map(_text, items))
                     for items in (value.missing_facts, value.conflicts, value.evidence_ids))
@@ -297,6 +308,7 @@ class CoreSession:
     removed_actions_by_target: dict[str, list[ActionRecommendation]] = field(default_factory=dict)
     trace: list[TraceEvent] = field(default_factory=list)
     _trace_seq: int = 0
+    _session_id: str = field(default_factory=lambda: uuid4().hex, init=False, repr=False)
     _lock: RLock = field(default_factory=RLock, init=False, repr=False)
     _evaluation: CoreCaseEvaluation | None = field(default=None, init=False)
     _fusion: dict[str, FusionOutput] = field(default_factory=dict, init=False)
@@ -742,7 +754,7 @@ class CoreSession:
 
         try:
             ml_check = self.ml_port.check_input(target, snap_hash)
-            _validate_port(ml_check, MlInputCheck)
+            _validate_port(ml_check, MlInputCheck, self.config)
         except Exception:
             m_gate = GateResult(gate="M", status="UNKNOWN", reason="ML_INPUT_CHECK_ERROR")
             d_gate = GateResult(gate="D", status="FAIL", reason="ML_INPUT_CHECK_ERROR")
@@ -791,7 +803,7 @@ class CoreSession:
         m_gate = GateResult(gate="M", status="PASS", reason="INPUT_VALID")
         try:
             ml_out = self.ml_port.predict(target, snap_hash)
-            _validate_port(ml_out, MlOutput)
+            _validate_port(ml_out, MlOutput, self.config)
         except Exception:
             d_gate = GateResult(gate="D", status="FAIL", reason="ML_EXCEPTION")
             self._append_trace(
@@ -854,7 +866,7 @@ class CoreSession:
 
         try:
             fusion_out = self.fusion_port.fuse(target, ml_out, snap_hash)
-            _validate_port(fusion_out, FusionOutput)
+            _validate_port(fusion_out, FusionOutput, self.config)
         except Exception:
             d_gate = GateResult(gate="D", status="FAIL", reason="FUSION_EXCEPTION")
             self._append_trace(
@@ -931,7 +943,7 @@ class CoreSession:
                 kn_calls = 1
                 try:
                     kn_out = self.kn_port.verify(target, snap_hash)
-                    _validate_port(kn_out, KnOutput)
+                    _validate_port(kn_out, KnOutput, self.config)
                 except Exception:
                     kn_out = KnOutput(status="ERROR", error_code="KN_EXCEPTION")
             versions = versions.model_copy(update={"kn_version": kn_out.version})
@@ -982,7 +994,7 @@ class CoreSession:
                 turns_remaining=max(0, self.max_turns - self.turns_used),
                 snapshot_hash=snap_hash,
             )
-            _validate_port(agent_out, AgentOutput)
+            _validate_port(agent_out, AgentOutput, self.config)
         except Exception:
             d_gate = GateResult(gate="D", status="FAIL", reason="AGENT_EXCEPTION")
             self._append_trace(
@@ -1263,7 +1275,7 @@ class CoreSession:
                 continue
             self.turns_used += 1
             self.asked_keys.add((tid, field_name))
-            qid = f"q-{self.turns_used}-{field_name}"
+            qid = f"q-{self.turns_used}-{_digest(self._session_id, tid, field_name, snap_hash)}"
             self.pending_question = (tid, field_name, qid)
             self._append_trace(
                 assessment_id=assessment_id, target_id=tid, snapshot_hash=snap_hash,

@@ -300,3 +300,49 @@ def test_deferred_display_on_identical_snapshot_charges_only_once():
     assert queued.turns_used == 0 and not queued.targets[0].pending_question_id
     assert shown == retry and shown.turns_used == session.agent_port.calls == 1
     assert queued.fact_version == shown.fact_version and shown.targets[0].pending_question_id
+
+
+def test_question_id_is_scoped_to_the_originating_session():
+    s, original = route(_c01_case(), agent_port=ask())
+    other, current = route(_c01_case(), agent_port=ask())
+    mismatch = answer(other, original, "UNKNOWN")
+    assert mismatch.trace[-1].event_type == "QUESTION_MISMATCH"
+    assert other.revision == current.revision and other.pending_question and s.pending_question
+
+
+@pytest.mark.parametrize("port,output", [
+    ("ml_port", MlOutput("VALID", 0.5, model_version="wrong")),
+    ("ml_port", MlOutput("VALID", 0.5, calibration_version="wrong")),
+    ("fusion_port", FusionOutput("VALID", "MEDIUM", fusion_version="wrong")),
+    ("agent_port", AgentOutput("SUFFICIENT", agent_version="wrong")),
+    ("kn_port", KnOutput("VALID", source_id="kn-1", version="wrong")),
+])
+def test_unexpected_adapter_version_cannot_finalize(port, output):
+    s = CoreSession("c-1", "owner", ml_port=SpyMlPort(), fusion_port=SpyFusionPort(),
+                    agent_port=SpyAgentPort(), kn_port=SpyKnPort(), config=RoutingConfig(kn_required=True))
+    getattr(s, port).output = output
+    result = s.evaluate_case(_case(DEMAND), owner_id="owner")
+    assert result.processing_status == "UNAVAILABLE" and result.targets[0].actions
+
+
+@pytest.mark.parametrize("text", [
+    "Rút tiền gói Alpha bị chặn. Phí giao nhanh không bắt buộc.",
+    "Lệnh rút gói Alpha bị giữ. Bạn có thể nạp thêm vốn để đầu tư thêm.",
+])
+def test_separate_exclusion_cannot_resolve_blocked_withdrawal(text):
+    _, r = route(_case(text), ml_port=SpyMlPort(), fusion_port=SpyFusionPort(), agent_port=SpyAgentPort())
+    assert r.targets[0].gates.L.status == "FAIL" and r.targets[0].risk_maturity == "PROVISIONAL"
+
+
+def test_unrecognized_internal_feature_cannot_be_asked_of_a_user():
+    ml = SpyMlPort(check=MlInputCheck(False, "MISSING", "embedding_vector"))
+    _, r = route(_case(DEMAND), ml_port=ml)
+    assert r.processing_status == "UNAVAILABLE" and r.turns_used == 0
+
+
+def test_self_reported_conflict_does_not_finalize_original_claim():
+    s, r = route(_c01_case(), agent_port=ask())
+    s.agent_port.output = AgentOutput("SUFFICIENT")
+    receipt = answer(s, r, "Đã hủy yêu cầu nộp phí mở khóa.")
+    assert receipt.processing_status == "INCONCLUSIVE"
+    assert receipt.case_score == 85 and receipt.targets[0].actions
