@@ -417,3 +417,26 @@ def test_0013_downgrade_upgrade_preserves_legacy_data(db):
             assert not c.exec_driver_sql("SELECT has_table_privilege(current_user,'core_sessions','SELECT')").scalar_one()
     finally:
         migrate.dispose()
+
+
+def test_opt_in_bootstrap_keeps_real_ml_rules_and_missing_agent_honest(db, monkeypatch):
+    from eng01.bootstrap import create_application
+    admin, runtime = db
+    row, token, owner = owner_case(admin)
+    monkeypatch.setenv("ENG01_CORE_SESSIONS", "true")
+    monkeypatch.setenv("ENG01_AGENT_VERIFICATION", "false")
+    monkeypatch.setenv("ENG01_AGENT_KNOWLEDGE_PREVIEW", "false")
+    url = f"{PATH}/{row['request_id']}/session"
+    with TestClient(create_application()) as c:
+        health = c.get("/api/v1/scam/health").json()
+        assert health["database_ready"] and not health["model_ready"]
+        assert len(health["configured_rule_coverage"]) == 9
+        assert not any(v["enabled"] for v in health["configured_rule_coverage"])
+        result = c.post(url, headers=headers(token),
+            json=CoreEvaluate(expected_version=0, case_input=_c01_case()).model_dump(mode="json"))
+        assert result.status_code == 200, result.text
+        result = result.json()["result"]
+        assert result["processing_status"] == "UNAVAILABLE"
+        assert all(t["ml_score"] is None for t in result["targets"])
+        assert not any(e["ml_calls"] or e["fusion_calls"] for e in result["trace"])
+        assert result["turns_used"] == 0  # no made-up question provider in bootstrap
