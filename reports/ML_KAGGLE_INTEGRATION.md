@@ -8,7 +8,10 @@
 | Bundle Loader | `LoadedMlBundle` | `infrastructure/ml_inference.py` | Verifies `ModelManifest`, `model_sha256`, `calibrator_sha256`, `fit_split`, `calibration_method`, `classes_` / `positive_class_index`, finite `[0, 1]` bounds, and timeout. Zero import of `eng01.mlops`. |
 
 ## 2. Offline Verification Results
-- **Parity:** `SklearnCalibratedInference` and `LoadedMlBundle.score_text` match `artifacts/ml_kaggle_v1/m1_selected/reference_io.json` within `< 1e-9`.
+- **Parity (Local & Kaggle Output):**
+  - Local bundle: `SklearnCalibratedInference` and `LoadedMlBundle.score_text` match `artifacts/ml_kaggle_v1/m1_selected/reference_io.json` within `< 1e-9`.
+  - Kaggle private output (`scriptVersionId=384080124`, `model_sha256=c7ad30a4141c2dc94174aa45edf4648dd50dde43312b92f665bee3a125369340`): downloaded `results.zip`, verified SHA-256 and loaded in backend `.venv` (`scikit-learn 1.10.0`); `max_abs_diff = 0.0` across all 20 `reference_io.json` samples, and test `macro_f1 = 0.7837759854993184` matches local run.
+  - **Real Compatibility Warning Observed:** Unpickling Kaggle's `scikit-learn 1.6.1` artifacts on backend `scikit-learn 1.10.0` emits `InconsistentVersionWarning` (8 warnings for `TfidfTransformer`, `TfidfVectorizer`, `FeatureUnion`, `LogisticRegression`, `Pipeline`). Pinning/aligning `scikit-learn` between training and inference environments is required before any release candidate.
 - **Tampering & Error Handling (`tests/test_ml_core_integration.py`):** Verified rejection of tampered `model_sha256`, tampered `calibrator_sha256`, missing files, `fit_split` mismatch, inverted `classes_`, NaN/Inf/out-of-range probabilities, `URL_ONLY` profile, timeout (`TIMEOUT` / `AnalysisUnavailableError`), and missing text snapshot (`MISSING_TEXT_SNAPSHOT`).
 - **CORE Offline Routing Harness:**
   - `MEDIUM` + `ml_enabled=False`: `NOT_RUN` / `DISABLED_BY_CONFIG`, 0 ML calls, routed to Agent.

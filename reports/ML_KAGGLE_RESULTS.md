@@ -1,6 +1,7 @@
 # ENG01 ML Kaggle v1 — Experiment & Evaluation Results
 
-**Execution Mode:** `NOT_RUN_REMOTE_LOCAL_EXECUTION` (Kaggle CLI/credentials not present in environment; executed locally with the exact `eng01.mlops` pipeline that [ENG01_ML_Kaggle.ipynb](../notebooks/ENG01_ML_Kaggle.ipynb) invokes).
+**Execution Mode:** `KAGGLE_NOTEBOOK_RUN` (Kaggle private run `https://www.kaggle.com/code/lunahieuu/notebook44641254a8?scriptVersionId=384080124`, Version 2, 131.8s CPU, dataset `https://www.kaggle.com/datasets/lunahieuu/eng01-ml-kaggle-v1`) + matching local verification (`local_Windows_AMD64`).
+**Environment Note:** Kaggle container ran `Python 3.13.18`, `scikit-learn 1.6.1`, `numpy 2.1.3` (`Linux-6.18.55+-x86_64-with-glibc2.39`); backend `.venv` runs `Python 3.13.2`, `scikit-learn 1.10.0`, `numpy 2.5.5`. No `!pip install -U` was executed.
 **Acceptance Policy Status:** `PENDING_ACCEPTANCE_POLICY` (overall candidate status: `EXPERIMENT_ONLY`).
 
 ## 1. Protocol & Model Selection (Validation + Calibration)
