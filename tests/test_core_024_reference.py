@@ -1,0 +1,67 @@
+"""Reference enrichment must never act as case verification."""
+from dataclasses import replace
+from datetime import date
+import pytest
+from eng01.application.core_reference_agent import reference_service,REFERENCE_QUERY
+from eng01.application import AgentKnowledgeService
+from eng01.application.ports import KnowledgeRetrieval
+from eng01.contracts import KnowledgeCitation,KnowledgeClause,CoreEvaluate,CoreAnswer
+from tests.test_core_021_service import Store
+from tests.test_core_020_b2_b3 import _case,_c01_case
+
+class Retriever:
+    def __init__(self,kind="found"):self.calls=[];self.kind=kind
+    def search(self,q,as_of):
+        self.calls.append((q,as_of))
+        if self.kind=="error":raise RuntimeError("SECRET PRIVATE provider details")
+        cite=KnowledgeCitation(chunk_id="consumer-37",instrument="Luật bảo vệ quyền lợi người tiêu dùng",instrument_number="19/2023/QH15",article="Điều37",official_url="https://vanban.chinhphu.vn/",effective_from=date(2024,7,1),summary="<img src=x> Thông tin chi phí trong giao dịch từ xa.")
+        if self.kind=="empty":return KnowledgeRetrieval("kn-uts-vlc-v1",(),(KnowledgeClause(question=q,status="NO_CANDIDATE_RETURNED",citation_ids=()),))
+        clauses=(KnowledgeClause(question=q,status="CANDIDATE_RETURNED",citation_ids=("consumer-37",)),)
+        if self.kind=="partial":clauses=(*clauses,KnowledgeClause(question="vế còn thiếu",status="NO_CANDIDATE_RETURNED",citation_ids=()))
+        if self.kind=="future":cite=cite.model_copy(update={"effective_from":date(2099,1,1)})
+        if self.kind=="unsafe":cite=cite.model_copy(update={"official_url":"javascript:alert(1)"})
+        if self.kind=="orphan":clauses=(KnowledgeClause(question=q,status="CANDIDATE_RETURNED",citation_ids=("missing",)),)
+        return KnowledgeRetrieval("other" if self.kind=="release" else "kn-uts-vlc-v1",(cite,),clauses)
+
+def reported():
+    return _case("Lệnh rút vốn gói Alpha-01 bị giữ. Phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút.",provenance="USER_REPORTED")
+def start(kind="found",knowledge=True):
+    store=Store();r=Retriever(kind)
+    s=reference_service(store,AgentKnowledgeService(r) if knowledge else None)
+    c=reported();first=s.execute("EVALUATE","req","token","s",CoreEvaluate(expected_version=0,case_input=c))
+    return store,r,s,first
+
+@pytest.mark.parametrize("kind,status",[("found","FOUND"),("partial","PARTIAL"),("empty","EMPTY"),("error","UNAVAILABLE"),("future","UNAVAILABLE"),("unsafe","UNAVAILABLE"),("orphan","UNAVAILABLE"),("release","UNAVAILABLE")])
+def test_optional_reference_status_never_fills_case_context(kind,status):
+    store,r,s,first=start(kind)
+    t=first.result.targets[0];ref=t.reference_context
+    assert ref.status==status and ref.purpose=="REFERENCE_ONLY"
+    assert ref.verification_status=="NOT_CASE_VERIFICATION"
+    assert t.pending_question_field=="source" and t.risk_maturity=="PROVISIONAL"
+    assert ref.target_id==t.target_id and ref.snapshot_hash==first.result.snapshot_hash
+    assert "Alpha" not in r.calls[0][0] and r.calls[0][0]==REFERENCE_QUERY
+    assert all(e.ml_calls==e.fusion_calls==0 for e in first.result.trace)
+    assert not any("SECRET" in str(e) for e in first.result.trace)
+    assert t.gates.D.status=="FAIL"
+
+def test_read_resume_replay_and_unchanged_snapshot_reuse_do_not_search():
+    store,r,s,first=start()
+    assert reference_service(store,AgentKnowledgeService(r)).execute("READ","req","token")==first
+    assert reference_service(store,AgentKnowledgeService(r)).timeline("req","token").receipt==first
+    assert s.execute("EVALUATE","req","token","s",CoreEvaluate(expected_version=0,case_input=reported()))==first
+    t=first.result.targets[0]
+    second=reference_service(store,AgentKnowledgeService(r)).execute("ANSWER","req","token","a",CoreAnswer(expected_version=1,question_id=t.pending_question_id,answer_value="UNKNOWN"))
+    assert len(r.calls)==1
+    assert second.result.targets[0].processing_status=="INCONCLUSIVE"
+    assert second.result.targets[0].reference_context==t.reference_context
+
+def test_sufficient_context_skips_retrieval():
+    r=Retriever();s=reference_service(Store(),AgentKnowledgeService(r))
+    result=s.execute("EVALUATE","req","token","s",CoreEvaluate(expected_version=0,case_input=_c01_case()))
+    assert result.result.targets[0].reference_context.status=="NOT_NEEDED"
+    assert r.calls==[]
+
+def test_disabled_reference_is_visible_without_disabling_context_agent():
+    store,r,s,first=start(knowledge=False)
+    assert first.result.targets[0].reference_context.status=="NOT_CONFIGURED"
+    assert first.result.targets[0].pending_question_field=="source"

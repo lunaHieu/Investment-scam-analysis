@@ -10,7 +10,7 @@ from typing import Literal, Protocol
 
 from eng01.contracts import (
     ActionRecommendation, CaseInput, CaseMessage, CaseRoutingResult, CaseSource,
-    ComponentVersions, GateResult, GatesSnapshot, MlStatus, ProcessingStatus,
+    ComponentVersions, CoreReferenceContext, GateResult, GatesSnapshot, MlStatus, ProcessingStatus,
     RiskLevel, RiskMaturity, Source, TargetResult, TraceEvent,
 )
 from eng01.domain import CoreCaseEvaluation, CoreTargetEvaluation, evaluate_core_case
@@ -85,6 +85,8 @@ class AgentOutput:
     error_code: str | None = None
     agent_version: str = "agent-stub-1"
     context_reasons: tuple[str, ...] = ()
+    reference_context: CoreReferenceContext | None = None
+    reference_calls: int = 0
 
 
 @dataclass(frozen=True)
@@ -1037,6 +1039,12 @@ class CoreSession:
                 snapshot_hash=snap_hash,
             )
             _validate_port(agent_out, AgentOutput, self.config)
+            if type(agent_out.reference_calls) is not int or agent_out.reference_calls not in (0,1):
+                raise ValueError("Invalid reference call count")
+            if agent_out.reference_context is not None:
+                ref=CoreReferenceContext.model_validate(agent_out.reference_context.model_dump(mode="json"))
+                if ref.target_id!=target.target_id or ref.snapshot_hash!=snap_hash:
+                    raise ValueError("Foreign reference context")
         except Exception:
             d_gate = GateResult(gate="D", status="FAIL", reason="AGENT_EXCEPTION")
             self._append_trace(
@@ -1061,6 +1069,14 @@ class CoreSession:
             versions=versions, agent_calls=1, kn_calls=kn_calls, error_code=agent_out.error_code,
         )
 
+        if agent_out.reference_context is not None:
+            self._append_trace(
+                assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
+                step_code="05", event_type="REFERENCE_LOOKUP", reason=agent_out.reference_context.status,
+                versions=versions.model_copy(update={"kn_version":agent_out.reference_context.release}),
+                kn_calls=agent_out.reference_calls,
+            )
+
         for reason in agent_out.context_reasons:
             self._append_trace(
                 assessment_id=assessment_id, target_id=target.target_id, snapshot_hash=snap_hash,
@@ -1081,6 +1097,7 @@ class CoreSession:
                 versions=versions, error_code="AGENT_CONTRACT_VIOLATION",
             )
             return TargetResult(
+                reference_context=agent_out.reference_context,
                 target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason="AGENT_CONTRACT_VIOLATION",
                 risk_level=target.rb_level, risk_maturity="PROVISIONAL", rb_score=target.score, rb_level=target.rb_level,
                 ml_status=ml_status, ml_score=ml_score,
@@ -1099,6 +1116,7 @@ class CoreSession:
                 versions=versions, error_code=agent_out.error_code or "AGENT_ERROR",
             )
             return TargetResult(
+                reference_context=agent_out.reference_context,
                 target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason=agent_out.error_code or "AGENT_ERROR",
                 risk_level=target.rb_level, risk_maturity="PROVISIONAL", rb_score=target.score, rb_level=target.rb_level,
                 ml_status=ml_status, ml_score=ml_score,
@@ -1113,6 +1131,7 @@ class CoreSession:
         if kn_out is not None and kn_out.status == "DEMO_ONLY":
             d_gate = GateResult(gate="D", status="FAIL", reason="DEMO_SOURCE_ONLY")
             return TargetResult(
+                reference_context=agent_out.reference_context,
                 target_id=target.target_id, processing_status="INCONCLUSIVE", processing_reason="DEMO_SOURCE_ONLY",
                 session_closed=True, risk_level=target.rb_level, risk_maturity="PROVISIONAL",
                 rb_score=target.score, rb_level=target.rb_level,
@@ -1132,6 +1151,7 @@ class CoreSession:
         ):
             d_gate = GateResult(gate="D", status="FAIL", reason="SELF_DECLARED_CANNOT_DOWNGRADE")
             return TargetResult(
+                reference_context=agent_out.reference_context,
                 target_id=target.target_id, processing_status="INCONCLUSIVE", processing_reason="SELF_DECLARED_CANNOT_DOWNGRADE",
                 session_closed=True, risk_level=target.rb_level, risk_maturity="PROVISIONAL",
                 rb_score=target.score, rb_level=target.rb_level,
@@ -1152,6 +1172,7 @@ class CoreSession:
                     versions=versions, error_code="INVALID_AGENT_QUESTION_SPEC",
                 )
                 return TargetResult(
+                reference_context=agent_out.reference_context,
                     target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason="INVALID_AGENT_QUESTION_SPEC",
                     risk_level=target.rb_level, risk_maturity="PROVISIONAL",
                     rb_score=target.score, rb_level=target.rb_level,
@@ -1171,12 +1192,13 @@ class CoreSession:
                 ml_status=ml_status, ml_score=ml_score,
                 fusion_proposed_level=fusion_output.proposed_level if fusion_output else None,
                 disagreement=disagreement, active_actions=active_actions, all_removed=all_removed,
-                step_code="06", conflicts=agent_out.conflicts,
+                step_code="06", conflicts=agent_out.conflicts, reference_context=agent_out.reference_context,
             )
 
         if agent_out.status == "CONFLICT" or agent_out.conflicts:
             d_gate = GateResult(gate="D", status="FAIL", reason="UNRESOLVED_CONFLICT")
             return TargetResult(
+                reference_context=agent_out.reference_context,
                 target_id=target.target_id, processing_status="INCONCLUSIVE", processing_reason="UNRESOLVED_CONFLICT",
                 session_closed=True, risk_level=target.rb_level, risk_maturity="PROVISIONAL",
                 rb_score=target.score, rb_level=target.rb_level,
@@ -1192,6 +1214,7 @@ class CoreSession:
                 or (target.rb_level == "LOW" and not target.has_positive_exclusion_basis)):
             d_gate = GateResult(gate="D", status="FAIL", reason="MISSING_DECIDING_FACT")
             return TargetResult(
+                reference_context=agent_out.reference_context,
                 target_id=target.target_id, processing_status="INCONCLUSIVE", processing_reason="MISSING_DECIDING_FACT",
                 session_closed=True, risk_level=target.rb_level, risk_maturity="PROVISIONAL",
                 rb_score=target.score, rb_level=target.rb_level,
@@ -1213,6 +1236,7 @@ class CoreSession:
                 versions=versions,
             )
             return TargetResult(
+                reference_context=agent_out.reference_context,
                 target_id=target.target_id, processing_status="INCONCLUSIVE", processing_reason="POLICY_PENDING",
                 session_closed=True, risk_level=target.rb_level, risk_maturity="PROVISIONAL",
                 rb_score=target.score, rb_level=target.rb_level,
@@ -1230,6 +1254,7 @@ class CoreSession:
                 versions=versions,
             )
             return TargetResult(
+                reference_context=agent_out.reference_context,
                 target_id=target.target_id, processing_status="INCONCLUSIVE", processing_reason="POLICY_PENDING",
                 session_closed=True, risk_level=target.rb_level, risk_maturity="PROVISIONAL",
                 rb_score=target.score, rb_level=target.rb_level,
@@ -1247,6 +1272,7 @@ class CoreSession:
             step_code="10", event_type="COMPLETED", reason="D_PASSED", versions=versions,
         )
         return TargetResult(
+                reference_context=agent_out.reference_context,
             target_id=target.target_id, processing_status="COMPLETED", processing_reason="D_PASSED",
             session_closed=True, risk_level=target.rb_level, risk_maturity="FINAL",
             rb_score=target.score, rb_level=target.rb_level,
@@ -1275,6 +1301,7 @@ class CoreSession:
         all_removed: tuple[ActionRecommendation, ...],
         step_code: str,
         conflicts: tuple[str, ...] = (),
+        reference_context: CoreReferenceContext | None = None,
         ml_score: float | None = None,
         fusion_proposed_level: RiskLevel | None = None,
         disagreement: bool = False,
@@ -1288,6 +1315,7 @@ class CoreSession:
                 versions=versions,
             )
             return TargetResult(
+            reference_context=reference_context,
                 target_id=target.target_id, processing_status="INCONCLUSIVE",
                 processing_reason="BUDGET_EXHAUSTED_OR_ALREADY_ASKED",
                 session_closed=True, risk_level=target.rb_level, risk_maturity="PROVISIONAL",
@@ -1299,6 +1327,7 @@ class CoreSession:
             )
         self._questions[target.target_id] = (field_name, prompt, step_code)
         return TargetResult(
+            reference_context=reference_context,
             target_id=target.target_id, processing_status="RUNNING", processing_reason="QUEUED",
             risk_level=target.rb_level, risk_maturity="PROVISIONAL",
             rb_score=target.score, rb_level=target.rb_level, ml_status=ml_status, ml_score=ml_score,

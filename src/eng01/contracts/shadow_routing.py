@@ -2,6 +2,7 @@
 from typing import Literal
 
 from .schemas import Contract
+from .core_reference import CoreReferenceContext
 
 GateStatus = Literal["PASS", "FAIL", "UNKNOWN", "SKIPPED_BY_POLICY"]
 ProcessingStatus = Literal[
@@ -105,6 +106,7 @@ class TargetResult(Contract):
     pending_question_id: str | None = None
     pending_question_field: str | None = None
     pending_question_prompt: str | None = None
+    reference_context: CoreReferenceContext | None = None
     explanation: str = ""
     explanation_fallback_used: bool = False
 

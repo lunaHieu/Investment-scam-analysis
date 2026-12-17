@@ -37,3 +37,5 @@ from .shadow_routing import (
 )
 
 from .core_session import CoreEvaluate, CoreAnswer, CoreReceipt, CoreEvidence, CoreTargetDetails, CoreTimeline
+
+from .core_reference import CoreReferenceContext
