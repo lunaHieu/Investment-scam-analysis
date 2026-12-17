@@ -1,4 +1,7 @@
 # Gói quyết định B00 — bốn khối
+
+[Đã có số/ngân sách/phương án cụ thể trong gói B00; bảng dưới giữ vai trò danh mục quyết định.](B00_DECISION_PACKAGE.md)
+
 **ĐỀ XUẤT CHỜ DUYỆT · 17/12/2026.** B00 chuẩn bị một hồ sơ cụ thể để chủ dự án duyệt theo gói. Các block sau dùng quyết định này, không hỏi lại từng bước code.
 
 | ID | Nội dung phải chốt | Đề xuất / giá trị giữ nguyên | Khi chưa đủ căn cứ |

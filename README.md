@@ -1,6 +1,6 @@
 # ENG01
 
-**Cập nhật kế hoạch 17/12/2026:** [Kế hoạch hoàn thiện bốn khối AI agent: 13 block, chờ duyệt; không phải báo cáo đã triển khai.](docs/planning/AI_AGENT_DELIVERY_PLAN.md)
+**B00 17/12/2026:** [Kế hoạch bốn khối đã duyệt; gói quyết định/ngưỡng B00 chờ duyệt.](docs/planning/B00_DECISION_PACKAGE.md)
 
 
 Codebase ENG01 ENG01 từ 13/12/2026. Xem [thiết kế v4.1 và ánh xạ 22 màn hình](docs/specs/eng01/v4.1/README.md), [Workbench ngoại tuyến](docs/specs/eng01/v4.1/ENG01_Workbench_v4.1.html) và [thứ tự triển khai](docs/NEXT_STEPS.md). Dịch vụ áp dụng các quyết định đã duyệt theo ENG01 v3.0 và ADD-01–04. [Mục lục tài liệu](docs/README.md).

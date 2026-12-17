@@ -1,6 +1,6 @@
 # Tài liệu ENG01
 
-**Cập nhật kế hoạch 17/12/2026:** [Kế hoạch mới để duyệt: MLOps, Agent/KN/LLM, BE và FE; có coverage vòng đời và tiêu chí nghiệm thu.](planning/AI_AGENT_DELIVERY_PLAN.md)
+**B00 17/12/2026:** [B00 đã chuẩn bị cổng kiểm tra và gói DP01–DP10; nội dung quyết định chờ duyệt.](planning/B00_DECISION_PACKAGE.md)
 
 
 Đây là nơi quản lý tài liệu của repo từ ngày 13/12/2026. ENG01 là thiết kế chính của ENG01; MFI-01 cung cấp bối cảnh tích hợp MFI, kế hoạch dự án dùng giám sát phạm vi và tiến độ.

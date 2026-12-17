@@ -1,6 +1,6 @@
 # Kế hoạch triển khai
 
-**Cập nhật kế hoạch 17/12/2026:** [Kế hoạch đầy đủ bốn khối, 13 block, chờ duyệt; thay ưu tiên cắt phạm vi theo ngày MVP.](AI_AGENT_DELIVERY_PLAN.md)
+**B00 17/12/2026:** [Gói quyết định B00 để duyệt một lần; kế hoạch tổng thể đã duyệt.](B00_DECISION_PACKAGE.md)
 
 
 Từ ngày 13/12/2026, theo dõi công việc tại đây thay cho thư mục kế hoạch ngoài repo.

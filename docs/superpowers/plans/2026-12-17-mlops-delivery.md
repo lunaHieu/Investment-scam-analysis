@@ -11,7 +11,7 @@
 **Spec:** [025 product delivery](../../../specs/025-product-delivery/spec.md); [kế hoạch tổng](../../planning/AI_AGENT_DELIVERY_PLAN.md); [interface catalog](../../planning/AI_AGENT_INTERFACE_CATALOG.md).
 
 ## Global Constraints
-- PROPOSED_AWAITING_OWNER_REVIEW; chưa thực thi. Giữ production rules và real ML tắt; không tự bật sau khi test pass.
+- Kế hoạch tổng thể đã duyệt; chỉ B00 được giao thực thi ở đợt này. Nội dung gói quyết định B00 còn chờ chủ dự án duyệt. Giữ production rules và real ML tắt; không tự bật sau khi test pass.
 - Không ghi đè phần Anti; preflight HEAD/dirty paths và migration revision. Chỉ sửa file thuộc block; commit nhỏ theo đầu ra.
 - CORE giữ quyết định; SELF_DECLARED, SIMULATED và INDEPENDENT_VERIFIED không thay thế nhau; reference KN không xác minh vụ việc.
 - Giữ tối đa 3 câu hỏi toàn phiên, tối đa 1 LLM attempt/lượt gốc và timeout 3 giây; nhánh KN hit/abstain/include_explanation=false/MFI có 0 sends.

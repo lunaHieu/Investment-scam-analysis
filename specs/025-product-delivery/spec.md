@@ -1,5 +1,5 @@
 # ENG01 — hoàn thiện bốn khối sản phẩm AI agent
-17/12/2026 · **PROPOSED_AWAITING_OWNER_REVIEW** · baseline tài liệu 411d2e6. Chỉ cập nhật kế hoạch; chưa thực thi block mới.
+17/12/2026 · **PLAN_APPROVED; B00 AUTHORIZED; DECISION_CONTENTS_AWAIT_OWNER** · baseline tài liệu 411d2e6. Được thực thi chuẩn bị B00; B01–B12 chưa thực thi.
 
 ## Mục tiêu và ràng buộc
 Bao phủ MLOps, Agent/KN/LLM, BE và FE, từ yêu cầu đến vận hành sau phát hành. Không cắt embedding/LLM theo ngày MVP hoặc coi blueprint/prototype là phần mềm đã chạy.

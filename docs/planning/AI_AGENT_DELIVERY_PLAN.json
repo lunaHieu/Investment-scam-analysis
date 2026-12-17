@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "PROPOSED_AWAITING_OWNER_REVIEW",
+  "status": "PLAN_APPROVED_B00_PREPARATION_AUTHORIZED",
   "base_commit": "411d2e6",
   "date": "2026-12-17",
   "runtime_code_verified_at": "002c9e2",
@@ -672,5 +672,20 @@
         "Kết luận pilot có đối tượng/phạm vi/cỡ mẫu/giới hạn và quyết định tiếp tục/dừng; activation production vẫn cần owner approval riêng."
       ]
     }
-  ]
+  ],
+  "block_execution_state": {
+    "B00": "IMPLEMENTED_DECISIONS_AWAIT_OWNER_REVIEW",
+    "B01": "NOT_EXECUTED",
+    "B02": "NOT_EXECUTED",
+    "B03": "NOT_EXECUTED",
+    "B04": "NOT_EXECUTED",
+    "B05": "NOT_EXECUTED",
+    "B06": "NOT_EXECUTED",
+    "B07": "NOT_EXECUTED",
+    "B08": "NOT_EXECUTED",
+    "B09": "NOT_EXECUTED",
+    "B10": "NOT_EXECUTED",
+    "B11": "NOT_EXECUTED",
+    "B12": "NOT_EXECUTED"
+  }
 }

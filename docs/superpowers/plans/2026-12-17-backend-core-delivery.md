@@ -11,7 +11,7 @@
 **Spec:** [025 product delivery](../../../specs/025-product-delivery/spec.md); [kế hoạch tổng](../../planning/AI_AGENT_DELIVERY_PLAN.md); [interface catalog](../../planning/AI_AGENT_INTERFACE_CATALOG.md).
 
 ## Global Constraints
-- PROPOSED_AWAITING_OWNER_REVIEW; chưa thực thi. Giữ production rules và real ML tắt; không tự bật sau khi test pass.
+- Kế hoạch tổng thể đã duyệt; chỉ B00 được giao thực thi ở đợt này. Nội dung gói quyết định B00 còn chờ chủ dự án duyệt. Giữ production rules và real ML tắt; không tự bật sau khi test pass.
 - Không ghi đè phần Anti; preflight HEAD/dirty paths và migration revision. Chỉ sửa file thuộc block; commit nhỏ theo đầu ra.
 - CORE giữ quyết định; SELF_DECLARED, SIMULATED và INDEPENDENT_VERIFIED không thay thế nhau; reference KN không xác minh vụ việc.
 - Giữ tối đa 3 câu hỏi toàn phiên, tối đa 1 LLM attempt/lượt gốc và timeout 3 giây; nhánh KN hit/abstain/include_explanation=false/MFI có 0 sends.
@@ -47,24 +47,24 @@ Các lớp input trên được sở hữu bởi test đã nêu trong block tư�
 
 ### Task B00.1: Contract release/capability và metric gate không chứa secret; các giá trị chưa duyệt trả BLOCKED, không tự đoán READY.
 
-- [ ] RED: thêm các ca sau trước khi sửa, với expected result theo tên ca và các bất biến/spec; khóa fixture mới, lưu nhãn/evidence/hash trước khi chạy:
+- [x] RED: thêm các ca sau trước khi sửa, với expected result theo tên ca và các bất biến/spec; khóa fixture mới, lưu nhãn/evidence/hash trước khi chạy:
   - test_b00_missing_approval_is_blocked — **Assert:** Thiếu approval_record → BLOCKED và activation_allowed=false; không có secret trong manifest.
   - test_b00_disabled_is_not_failed — **Assert:** OFF là trạng thái cấu hình, khác UNAVAILABLE do lỗi; nhánh MEDIUM vẫn đến Agent khi ML OFF.
   - test_b00_incompatible_input_limits_do_not_truncate — **Assert:** Đầu vào vượt contract trả validation error rõ, không cắt văn bản; profile mâu thuẫn bị từ chối.
-- [ ] Chạy & $pythonExe -B -m pytest tests/test_delivery_b00.py -q. Trước implementation, xác nhận FAIL vì thiếu hành vi yêu cầu, không phải lỗi setup hoặc import ngoài phạm vi.
-- [ ] GREEN: triển khai tối thiểu trong các file/Interfaces ở trên; tái dùng ports và schemas, không đổi quyền/quota hay tự hạ tiêu chí.
-- [ ] Chạy lại & $pythonExe -B -m pytest tests/test_delivery_b00.py -q: tất cả ca của task PASS; nếu cần DB/encoder/browser thật thì manifest ghi đúng môi trường, không đổi thành simulator để nhận PASS.
-- [ ] Chạy regression liên quan và architecture_check; kiểm kết quả đối chứng, các giới hạn và quyền của block. Commit riêng phần task đã kiểm, không stage file người khác.
+- [x] Chạy & $pythonExe -B -m pytest tests/test_delivery_b00.py -q. Trước implementation, xác nhận FAIL vì thiếu hành vi yêu cầu, không phải lỗi setup hoặc import ngoài phạm vi.
+- [x] GREEN: triển khai tối thiểu trong các file/Interfaces ở trên; tái dùng ports và schemas, không đổi quyền/quota hay tự hạ tiêu chí.
+- [x] Chạy lại & $pythonExe -B -m pytest tests/test_delivery_b00.py -q: tất cả ca của task PASS; nếu cần DB/encoder/browser thật thì manifest ghi đúng môi trường, không đổi thành simulator để nhận PASS.
+- [x] Chạy regression liên quan và architecture_check; kiểm kết quả đối chứng, các giới hạn và quyền của block. Commit riêng phần task đã kiểm, không stage file người khác.
 
 ### Task B00.2: Chốt Decision Register, sơ đồ dữ liệu/quyền/công cụ và baseline branch; ghi owner/đầu vào/đầu ra mỗi block.
 
-- [ ] RED: thêm các ca sau trước khi sửa, với expected result theo tên ca và các bất biến/spec; khóa fixture mới, lưu nhãn/evidence/hash trước khi chạy:
+- [x] RED: thêm các ca sau trước khi sửa, với expected result theo tên ca và các bất biến/spec; khóa fixture mới, lưu nhãn/evidence/hash trước khi chạy:
   - test_b00_release_cannot_enable_unapproved_components — **Assert:** Test PASS không tự đổi flag; activation thiếu record vẫn false.
   - test_b00_manifest_pins_every_used_component — **Assert:** Mọi thành phần thực dùng có version/hash và scope; thiếu một thành phần bắt buộc chặn release.
-- [ ] Chạy & $pythonExe -B -m pytest tests/test_delivery_b00.py -q. Trước implementation, xác nhận FAIL vì thiếu hành vi yêu cầu, không phải lỗi setup hoặc import ngoài phạm vi.
-- [ ] GREEN: triển khai tối thiểu trong các file/Interfaces ở trên; tái dùng ports và schemas, không đổi quyền/quota hay tự hạ tiêu chí.
-- [ ] Chạy lại & $pythonExe -B -m pytest tests/test_delivery_b00.py -q: tất cả ca của task PASS; nếu cần DB/encoder/browser thật thì manifest ghi đúng môi trường, không đổi thành simulator để nhận PASS.
-- [ ] Chạy regression liên quan và architecture_check; kiểm kết quả đối chứng, các giới hạn và quyền của block. Commit riêng phần task đã kiểm, không stage file người khác.
+- [x] Chạy & $pythonExe -B -m pytest tests/test_delivery_b00.py -q. Trước implementation, xác nhận FAIL vì thiếu hành vi yêu cầu, không phải lỗi setup hoặc import ngoài phạm vi.
+- [x] GREEN: triển khai tối thiểu trong các file/Interfaces ở trên; tái dùng ports và schemas, không đổi quyền/quota hay tự hạ tiêu chí.
+- [x] Chạy lại & $pythonExe -B -m pytest tests/test_delivery_b00.py -q: tất cả ca của task PASS; nếu cần DB/encoder/browser thật thì manifest ghi đúng môi trường, không đổi thành simulator để nhận PASS.
+- [x] Chạy regression liên quan và architecture_check; kiểm kết quả đối chứng, các giới hạn và quyền của block. Commit riêng phần task đã kiểm, không stage file người khác.
 
 **Nghiệm thu block:**
 - Có quyết định ký nhận cho DP01–DP10 hoặc trạng thái BLOCKED có chủ xử lý; không có quyết định mở bị giấu trong cấu hình.
@@ -73,6 +73,9 @@ Các lớp input trên được sở hữu bởi test đã nêu trong block tư�
 - Đã chốt ngân sách FPR/recall/coverage/latency/cost và đơn vị đo trước evaluation cuối; thiếu ngân sách không được tuyên bố đủ điều kiện phát hành.
 
 - Bàn giao đầy đủ commit/manifest/tập khóa/lệnh/kết quả/từng ca lệch/rollback; chạy lại kiểm trên commit. Chỉ ghi SOFTWARE_ACCEPTED hoặc QUALITY_QUALIFIED đúng phạm vi; activation cần record riêng.
+
+
+**B00 bàn giao:** gate/test chạy trên commit; DP01–DP10 là đề xuất chờ duyệt tại [gói B00](../../planning/B00_DECISION_PACKAGE.md). Không đánh dấu đã được owner ký. Ruling: không sửa bootstrap/config vì activation/runtime thuộc B08; không tạo giới hạn cấu hình trùng CaseInput. Ruling: test đảo chiều bound RED→GREEN bổ sung ngoài 5 ca tối thiểu.
 
 <a id="b02"></a>
 ## B02 — Rulebase v0.3 và CORE runtime đầy đủ theo phạm vi duyệt

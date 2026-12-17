@@ -1,7 +1,7 @@
 # Kế hoạch hoàn thiện sản phẩm ENG01 — bốn khối
-17/12/2026 · **ĐỀ XUẤT CHỜ DUYỆT** · baseline tài liệu 411d2e6, source được kiểm chứng gần nhất 002c9e2.
+17/12/2026 · **KẾ HOẠCH TỔNG THỂ ĐÃ DUYỆT; GÓI QUYẾT ĐỊNH B00 CHỜ DUYỆT** · baseline tài liệu 411d2e6, source được kiểm chứng gần nhất 002c9e2.
 
-Đây là kế hoạch đầy đủ để review phạm vi và thứ tự triển khai, thay cho việc tiếp tục cắt phạm vi theo ngày MVP. Tài liệu không xác nhận các chức năng dưới đây đã hoàn tất và không tự cấp quyền chạy model, mở dịch vụ hoặc phát hành.
+Kế hoạch tổng thể đã được chủ dự án duyệt; B00 được phép chuẩn bị gói quyết định. Đây là kế hoạch về phạm vi và thứ tự triển khai, thay cho việc tiếp tục cắt phạm vi theo ngày MVP. Tài liệu không xác nhận các chức năng dưới đây đã hoàn tất và không tự cấp quyền chạy model, mở dịch vụ hoặc phát hành.
 
 ## Hiện trạng làm mốc
 - CORE 020 có đánh giá ngoại tuyến; CORE 021–024 có persistence, giao diện timeline, Agent ngữ cảnh tất định và KN tham chiếu trong phạm vi đã kiểm. ScenarioSession chưa được nối đầy đủ vào đường runtime; chín detector FIN/URL vẫn tắt.
@@ -20,7 +20,7 @@ Chi tiết từng thiếu hụt: [audit hiện trạng](../../reports/MVP_V1_WOR
 | FE | Toàn bộ chức năng User/Admin, trạng thái thật, bằng chứng theo khoản, quyền và khả năng tiếp cận | B09–B10 |
 | Chung | Đánh giá hệ thống, bảo mật, phát hành, pilot và vận hành sau phát hành | B11–B12 |
 
-## Các block để duyệt
+## Các block đã duyệt về kế hoạch, giao thực thi theo từng block
 Mỗi block là một đơn vị giao việc lớn; các task/test/commit bên trong được thực hiện liền mạch theo phạm vi đã duyệt, không hỏi từng bước nhỏ.
 
 | Block | Đầu ra | Phụ thuộc | Cổng nghiệm thu chính — đọc đủ trong subplan |
@@ -67,3 +67,6 @@ Trong lần cập nhật này chỉ thay tài liệu: giữ luật và ML thật
 - [Hợp đồng liên block](AI_AGENT_INTERFACE_CATALOG.md), [spec](../../specs/025-product-delivery/spec.md), [nguồn chính thức và giới hạn áp dụng](../research/2026-12-17-ai-agent-delivery-sources.md).
 
 Khung vòng đời có nhiều phần dùng chung giữa các sản phẩm AI agent; lựa chọn agent tự điều phối, ReAct, fine-tuning, GraphRAG hay MCP phụ thuộc bài toán. Mỗi yêu cầu/ADR mới phải cập nhật các bảng coverage và gate liên quan trước khi được coi là hoàn tất. Checklist này là cơ chế rà soát cho ENG01, không phải lời bảo đảm mọi thay đổi tương lai đều đã biết trước.
+
+## Trạng thái B00
+Phần mềm cổng kiểm tra và gói quyết định đã được chuẩn bị. [Review một lần DP01–DP10, ngưỡng và quyền đề xuất](B00_DECISION_PACKAGE.md). Các nội dung quyết định chưa được ký; B01–B12 chưa thực thi. Giữ luật/ML thật tắt. [Candidate thực](../../reports/B00_RELEASE_REVIEW.json) cố ý BLOCKED, không lấy approval fixture của test làm quyền triển khai.

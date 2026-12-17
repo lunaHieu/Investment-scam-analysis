@@ -1,6 +1,6 @@
-# Các block đề xuất — chưa thực thi
+# Kế hoạch đã duyệt — trạng thái thực thi
 
-- [ ] B00 — Chốt sản phẩm, kiến trúc, hợp đồng và cổng nghiệm thu
+- [x] B00 — Chuẩn bị cổng kiểm tra và gói quyết định; NỘI DUNG DP01–DP10 CHỜ OWNER DUYỆT
 - [ ] B01 — MLOps dữ liệu, nhãn, chia tập và bộ đánh giá
 - [ ] B02 — Rulebase v0.3 và CORE runtime đầy đủ theo phạm vi duyệt
 - [ ] B03 — MLOps model, calibration/fusion, serving và XAI
@@ -13,3 +13,5 @@
 - [ ] B10 — FE Admin: dữ liệu, model, tri thức, batch và vận hành
 - [ ] B11 — Đánh giá tổng thể, bảo mật, CI/CD và release candidate
 - [ ] B12 — Pilot, monitoring, feedback và vòng cải tiến sau phát hành
+
+B00 đóng phần triển khai/phương án đề xuất; không xác nhận quality/activation đã được duyệt. Theo dõi gói ở docs/planning/B00_DECISION_PACKAGE.md. Những block còn lại chưa được thực thi.
