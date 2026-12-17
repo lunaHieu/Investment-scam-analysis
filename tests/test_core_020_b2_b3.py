@@ -90,10 +90,8 @@ class SpyKnPort:
 def test_g01_low_complete_exits_early_with_zero_ml_and_agent_calls():
     ml, fusion, agent = SpyMlPort(), SpyFusionPort(), SpyAgentPort()
     session = CoreSession("c-low", "u1", ml_port=ml, fusion_port=fusion, agent_port=agent)
-    res = session.evaluate_case(
-        _case("Chuyên viên tư vấn A nói phí xử lý của gói Alpha-01 được trừ thẳng vào số dư, không phải nộp thêm từ ngoài."),
-        owner_id="u1",
-    )
+    c = _case("Chuyên viên tư vấn A nói phí xử lý của gói Alpha-01 được trừ thẳng vào số dư, không phải nộp thêm từ ngoài.", case_id="c-low")
+    res = session.evaluate_case(c, owner_id="u1")
     t = res.targets[0]
     assert res.processing_status == "COMPLETED"
     assert t.risk_level == "LOW"
@@ -104,7 +102,7 @@ def test_g01_low_complete_exits_early_with_zero_ml_and_agent_calls():
 
 
 def test_g02_and_g02b_low_unresolved_cannot_use_off_ml_shortcut():
-    low_unclear = _case("Lệnh rút vốn gói Alpha-01 của bạn đang bị giữ vì cần xử lý phí mở khóa.")
+    low_unclear = _case("Lệnh rút vốn gói Alpha-01 của bạn đang bị giữ vì cần xử lý phí mở khóa.", case_id="c-g02")
     ml_on, fusion_on, agent_on = SpyMlPort(), SpyFusionPort(), SpyAgentPort(
         output=AgentOutput(status="NEEDS_INPUT", proposed_question_field="fee", proposed_question_prompt="Phí trừ hay nộp ngoài?")
     )
@@ -115,7 +113,7 @@ def test_g02_and_g02b_low_unresolved_cannot_use_off_ml_shortcut():
 
     ml_off, fusion_off, agent_off = SpyMlPort(), SpyFusionPort(), SpyAgentPort()
     s_off = CoreSession("c-g02b", "u1", config=RoutingConfig(ml_enabled=False), ml_port=ml_off, fusion_port=fusion_off, agent_port=agent_off)
-    r_off = s_off.evaluate_case(low_unclear, owner_id="u1")
+    r_off = s_off.evaluate_case(low_unclear.model_copy(update={"case_id": "c-g02b"}), owner_id="u1")
     assert r_off.processing_status == "UNAVAILABLE"
     assert r_off.targets[0].gates.L.status == "FAIL"
     assert ml_off.calls == 0 and agent_off.calls == 0
@@ -123,12 +121,12 @@ def test_g02_and_g02b_low_unresolved_cannot_use_off_ml_shortcut():
 
 def test_g03_and_g03b_extraction_error_and_out_of_scope():
     s1 = CoreSession("c-g03", "u1")
-    r1 = s1.evaluate_case(_case("bị cắt"), owner_id="u1", extraction_error=True)
+    r1 = s1.evaluate_case(_case("bị cắt", case_id="c-g03"), owner_id="u1", extraction_error=True)
     assert r1.processing_status == "UNAVAILABLE"
     assert r1.case_level is None
 
     s2 = CoreSession("c-g03b", "u1")
-    r2 = s2.evaluate_case(_case("tin nhắn bán hàng thông thường"), owner_id="u1", out_of_scope=True)
+    r2 = s2.evaluate_case(_case("tin nhắn bán hàng thông thường", case_id="c-g03b"), owner_id="u1", out_of_scope=True)
     assert r2.processing_status == "OUT_OF_SCOPE"
     assert r2.case_level is None
 
@@ -137,7 +135,7 @@ def test_g04_medium_ml_enabled_runs_ml_fusion_agent_once():
     ml, fusion, agent = SpyMlPort(), SpyFusionPort(), SpyAgentPort()
     session = CoreSession("c-g04", "u1", ml_port=ml, fusion_port=fusion, agent_port=agent)
     res = session.evaluate_case(
-        _case("Lệnh rút vốn gói Alpha-01 bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư mới được rút."),
+        _case("Lệnh rút vốn gói Alpha-01 bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư mới được rút.", case_id="c-g04"),
         owner_id="u1",
     )
     t = res.targets[0]
@@ -155,7 +153,7 @@ def test_g04c_g04d_medium_off_ml_has_zero_ml_and_fusion_calls_and_policy_pending
         ml_port=ml, fusion_port=fusion, agent_port=agent,
     )
     res = session.evaluate_case(
-        _case("Lệnh rút vốn gói Alpha-01 bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút."),
+        _case("Lệnh rút vốn gói Alpha-01 bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút.", case_id="c-g04c"),
         owner_id="u1",
     )
     t = res.targets[0]
@@ -178,7 +176,7 @@ def test_g06b_medium_fusion_low_disagreement_never_auto_downgrades():
     agent = SpyAgentPort(output=AgentOutput(status="SUFFICIENT"))
     session = CoreSession("c-g06b", "u1", ml_port=ml, fusion_port=fusion, agent_port=agent)
     res = session.evaluate_case(
-        _case("Lệnh rút vốn gói Alpha-01 bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư mới được rút."),
+        _case("Lệnh rút vốn gói Alpha-01 bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư mới được rút.", case_id="c-g06b"),
         owner_id="u1",
     )
     t = res.targets[0]
@@ -193,7 +191,7 @@ def test_g06b_medium_fusion_low_disagreement_never_auto_downgrades():
 
 @pytest.mark.parametrize("case_kind", ["missing_m_input", "ml_timeout", "ml_invalid", "missing_config", "feature_error"])
 def test_g07_and_g08_variants_fail_closed_and_preserve_p(case_kind):
-    f05_immediate = _case("Lệnh rút vốn gói Alpha-01 bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút.")
+    f05_immediate = _case("Lệnh rút vốn gói Alpha-01 bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút.", case_id=f"c-{case_kind}")
     cfg = RoutingConfig()
     ml = SpyMlPort()
     if case_kind == "missing_m_input":
@@ -223,7 +221,7 @@ def test_g07_and_g08_variants_fail_closed_and_preserve_p(case_kind):
 
 def test_g09_high_c01_skips_ml_and_finalizes_without_asking():
     ml, fusion, agent = SpyMlPort(), SpyFusionPort(), SpyAgentPort(output=AgentOutput(status="SUFFICIENT"))
-    session = CoreSession("c-g09b", "u1", ml_port=ml, fusion_port=fusion, agent_port=agent)
+    session = CoreSession("c-c01", "u1", ml_port=ml, fusion_port=fusion, agent_port=agent)
     res = session.evaluate_case(_c01_case(immediate=True), owner_id="u1")
     t = res.targets[0]
     assert res.processing_status == "COMPLETED"
@@ -237,7 +235,7 @@ def test_g09_high_c01_skips_ml_and_finalizes_without_asking():
 
 def test_g10_g11_g18_g22_guards_on_agent_and_kn():
     # G10: Self-declared downgrade rejected
-    s10 = CoreSession("c-g10", "u1", agent_port=SpyAgentPort(
+    s10 = CoreSession("c-c01", "u1", agent_port=SpyAgentPort(
         output=AgentOutput(status="SUFFICIENT", downgrade_requested=True, downgrade_evidence_provenance="SELF_DECLARED")
     ))
     r10 = s10.evaluate_case(_c01_case(), owner_id="u1")
@@ -246,20 +244,20 @@ def test_g10_g11_g18_g22_guards_on_agent_and_kn():
     assert r10.targets[0].risk_maturity == "PROVISIONAL"
 
     # G11: Demo-only KN source when KN verification is required
-    s11 = CoreSession("c-g11", "u1", config=RoutingConfig(kn_required=True), kn_port=SpyKnPort(output=KnOutput(status="DEMO_ONLY")), agent_port=SpyAgentPort())
+    s11 = CoreSession("c-c01", "u1", config=RoutingConfig(kn_required=True), kn_port=SpyKnPort(output=KnOutput(status="DEMO_ONLY")), agent_port=SpyAgentPort())
     r11 = s11.evaluate_case(_c01_case(), owner_id="u1")
     assert r11.processing_status == "INCONCLUSIVE"
     assert r11.targets[0].processing_reason == "DEMO_SOURCE_ONLY"
 
     # G18: Agent error preserves valid P
-    s18 = CoreSession("c-g18", "u1", agent_port=SpyAgentPort(output=AgentOutput(status="ERROR", error_code="AGENT_ERROR")))
+    s18 = CoreSession("c-c01", "u1", agent_port=SpyAgentPort(output=AgentOutput(status="ERROR", error_code="AGENT_ERROR")))
     r18 = s18.evaluate_case(_c01_case(immediate=True), owner_id="u1")
     assert r18.processing_status == "UNAVAILABLE"
     assert r18.targets[0].gates.P.status == "PASS"
     assert len(r18.targets[0].actions) == 1
 
     # G22: Agent cannot write label or score
-    s22 = CoreSession("c-g22", "u1", agent_port=SpyAgentPort(output=AgentOutput(status="SUFFICIENT", proposed_label="LOW")))
+    s22 = CoreSession("c-c01", "u1", agent_port=SpyAgentPort(output=AgentOutput(status="SUFFICIENT", proposed_label="LOW")))
     r22 = s22.evaluate_case(_c01_case(), owner_id="u1")
     assert r22.processing_status == "UNAVAILABLE"
     assert r22.targets[0].processing_reason == "AGENT_CONTRACT_VIOLATION"
@@ -274,7 +272,7 @@ def test_g10_g11_g18_g22_guards_on_agent_and_kn():
     (float("inf"), False),
 ])
 def test_b2_ml_score_bounds_and_finiteness(score, should_pass):
-    f05 = _case("Lệnh rút vốn gói Alpha-01 bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư mới được rút.")
+    f05 = _case("Lệnh rút vốn gói Alpha-01 bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư mới được rút.", case_id="c-bounds")
     fusion = SpyFusionPort()
     session = CoreSession("c-bounds", "u1", ml_port=SpyMlPort(output=MlOutput(status="VALID", score=score)), fusion_port=fusion, agent_port=SpyAgentPort())
     res = session.evaluate_case(f05, owner_id="u1")
@@ -288,7 +286,7 @@ def test_b2_ml_score_bounds_and_finiteness(score, should_pass):
 
 
 def test_b2_b3_port_exceptions_optional_kn_and_core_d_self_checks():
-    f05_imm = _case("Lệnh rút vốn gói Alpha-01 bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút.")
+    f05_imm = _case("Lệnh rút vốn gói Alpha-01 bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút.", case_id="c-exc")
 
     class RaisingMl(SpyMlPort):
         def predict(self, target, snapshot_hash):
@@ -301,7 +299,7 @@ def test_b2_b3_port_exceptions_optional_kn_and_core_d_self_checks():
     # Optional KN is not called on C01 and does not block Agent
     kn_err = SpyKnPort(output=KnOutput(status="ERROR"))
     agent_ok = SpyAgentPort()
-    res_kn_opt = CoreSession("c-kn-opt", "u1", kn_port=kn_err, agent_port=agent_ok).evaluate_case(_c01_case(), owner_id="u1")
+    res_kn_opt = CoreSession("c-c01", "u1", kn_port=kn_err, agent_port=agent_ok).evaluate_case(_c01_case(), owner_id="u1")
     assert res_kn_opt.processing_status == "COMPLETED"
     assert kn_err.calls == 0 and agent_ok.calls == 1
 
@@ -311,10 +309,10 @@ def test_b2_b3_port_exceptions_optional_kn_and_core_d_self_checks():
         AgentOutput(status="SUFFICIENT", conflicts=("fee",)),
         AgentOutput(status="SUFFICIENT", missing_facts=("actor",)),
     ):
-        res_bad = CoreSession("c-bad-d", "u1", agent_port=SpyAgentPort(output=bad_agent)).evaluate_case(_c01_case(), owner_id="u1")
+        res_bad = CoreSession("c-c01", "u1", agent_port=SpyAgentPort(output=bad_agent)).evaluate_case(_c01_case(), owner_id="u1")
         assert res_bad.targets[0].gates.D.status != "PASS"
         assert res_bad.processing_status != "COMPLETED"
 
-    res_oos = CoreSession("c-oos", "u1", agent_port=SpyAgentPort()).evaluate_case(_case("Tôi có một câu hỏi."), owner_id="u1")
+    res_oos = CoreSession("c-oos", "u1", agent_port=SpyAgentPort()).evaluate_case(_case("Tôi có một câu hỏi.", case_id="c-oos"), owner_id="u1")
     assert res_oos.processing_status == "OUT_OF_SCOPE"
     assert res_oos.case_level is None
