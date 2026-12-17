@@ -1,0 +1,35 @@
+{
+  "audit_base": "603b68c",
+  "latest_code_verified": "002c9e2",
+  "backlog_rows_at_audit": 75,
+  "raw_status_counts": {
+    "DONE": 20,
+    "IN_PROGRESS": 24,
+    "NOT_STARTED": 31
+  },
+  "audit_groups": 25,
+  "unmapped_backlog_ids": [],
+  "all_75_backlog_rows_mapped": true,
+  "method": "Static code/doc/config/readiness inspection plus explicitly dated prior test evidence; no new runtime tests or package/model installation in this audit",
+  "embedding_environment": {
+    "torch": "NOT_INSTALLED",
+    "transformers": "NOT_INSTALLED",
+    "sentence-transformers": "NOT_INSTALLED",
+    "FlagEmbedding": "NOT_INSTALLED",
+    "pgvector": "0.5.1"
+  },
+  "anti_handoff_commit_read_only": "f305378",
+  "anti_results_independently_rerun_in_this_audit": false,
+  "limits": [
+    "Not an independent per-rule natural-language quality audit",
+    "Not a new full-stack integration run",
+    "Status labels track scope/completeness, not deployment approval"
+  ],
+  "backlog_rows_after_explicit_kn_tickets": 78,
+  "new_tracking_ids": [
+    "KN-EMB-01",
+    "KN-RET-01",
+    "KN-RER-01"
+  ],
+  "all_78_current_backlog_rows_mapped": true
+}

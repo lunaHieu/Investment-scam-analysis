@@ -1,5 +1,8 @@
 # Thứ tự ưu tiên triển khai ENG01
 
+**Rà lại phạm vi trước khi triển khai tiếp:** [audit17/12](../reports/MVP_V1_WORK_INVENTORY_2026_12_17.md) xác nhận thiếu embeddingKN, dense/hybrid retrieval và nối đầy đủ ScenarioSessionv0.3 vào runtime. Các blockCORE020–024 DONE chỉ trong phạmvi đã nghiệm thu. Kế hoạchMVP603b68c chưa đủ; không mặc nhiên bỏ embedding hoặc coi lexicalfusion là hybridvector. Đã thêm3ticketKN độc lập; chưa tự thay phạmviMVP.
+
+
 **Ưu tiên mới: MVP v1 ngày25/12/2026.** Chủ dự án chốt đủ khung và chạy cơ bản; [phạm vi/lịch/tiêu chí](planning/MVP_V1_2026_12_25.md). Ưu tiên bản tích hợp, khép luồng demo và đóng gói; hoãn mở rộng chủ đề KN/chất lượng model. Giữ luật và ML thật tắt, thiếu thành phần phải báo đúng. Các đề xuất mở rộng bên dưới chuyển ra sau mốc MVP.
 
 
