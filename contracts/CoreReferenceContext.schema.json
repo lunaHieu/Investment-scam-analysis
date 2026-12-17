@@ -156,8 +156,7 @@
     "release": {
       "anyOf": [
         {
-          "maxLength": 160,
-          "minLength": 1,
+          "const": "kn-uts-vlc-v1",
           "type": "string"
         },
         {

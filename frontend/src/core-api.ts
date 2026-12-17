@@ -77,8 +77,8 @@ function checkReference(value:unknown,targetId:string,snapshot:string){
   ||x.query_code!=='REMOTE_FEE_INFORMATION'||!text(x.question)||x.question.length>2000
   ||!['FOUND','PARTIAL','EMPTY','UNAVAILABLE','NOT_CONFIGURED','NOT_NEEDED'].includes(x.status)
   ||!Array.isArray(x.citations)||x.citations.length>3||!Array.isArray(x.clauses)||x.clauses.length>8
-  ||!(x.as_of===null||day(x.as_of))||!(x.release===null||x.release==='kn-uts-vlc-v1'))return fail()
- const ids=new Set<string>()
+  ||!(x.as_of===null||(day(x.as_of)&&x.as_of<=new Date(Date.now()+7*3600000).toISOString().slice(0,10)))||!(x.release===null||x.release==='kn-uts-vlc-v1'))return fail()
+ const ids=new Set<string>(),linked=new Set<string>()
  for(const c of x.citations){
   if(!object(c)||![c.chunk_id,c.instrument,c.instrument_number,c.article,c.summary,c.official_url].every(text)
    ||ids.has(c.chunk_id)||!day(c.effective_from)||!x.as_of||c.effective_from>x.as_of
@@ -89,8 +89,11 @@ function checkReference(value:unknown,targetId:string,snapshot:string){
  for(const c of x.clauses){
   if(!object(c)||!text(c.question)||!strings(c.citation_ids)||c.citation_ids.some(i=>!ids.has(i))
    ||!['CANDIDATE_RETURNED','PARTIAL_MATCH','NO_CANDIDATE_RETURNED'].includes(c.status)
-   ||!(c.reason===null||typeof c.reason==='string')||(c.status==='CANDIDATE_RETURNED'&&!c.citation_ids.length))return fail()
+   ||!(c.reason===null||typeof c.reason==='string')||(c.status==='CANDIDATE_RETURNED'&&!c.citation_ids.length)
+   ||(c.status==='NO_CANDIDATE_RETURNED'&&!!c.citation_ids.length))return fail()
+  c.citation_ids.forEach(i=>linked.add(i))
  }
+ if(linked.size!==ids.size)return fail()
  if(['FOUND','PARTIAL','EMPTY'].includes(x.status)){
   const expected=!ids.size?'EMPTY':x.clauses.every(c=>c.status==='CANDIDATE_RETURNED')?'FOUND':'PARTIAL'
   if(!x.as_of||x.release!=='kn-uts-vlc-v1'||!x.clauses.length||x.status!==expected)return fail()

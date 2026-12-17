@@ -1,5 +1,6 @@
 """Shadow v0.3 routing, gate, and trace contracts (offline, non-public API)."""
-from typing import Literal
+from typing import Literal, Self
+from pydantic import model_validator
 
 from .schemas import Contract
 from .core_reference import CoreReferenceContext
@@ -111,6 +112,13 @@ class TargetResult(Contract):
     explanation_fallback_used: bool = False
 
 
+    @model_validator(mode="after")
+    def reference_target_binding(self)->Self:
+        if self.reference_context and self.reference_context.target_id!=self.target_id:
+            raise ValueError("Foreign target reference")
+        return self
+
+
 class CaseRoutingResult(Contract):
     case_id: str
     assessment_id: str
@@ -127,3 +135,10 @@ class CaseRoutingResult(Contract):
     max_turns: int = 3
     targets: tuple[TargetResult, ...] = ()
     trace: tuple[TraceEvent, ...] = ()
+
+
+    @model_validator(mode="after")
+    def reference_snapshot_binding(self)->Self:
+        if any(t.reference_context and t.reference_context.snapshot_hash!=self.snapshot_hash for t in self.targets):
+            raise ValueError("Foreign snapshot reference")
+        return self

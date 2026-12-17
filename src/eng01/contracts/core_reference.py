@@ -16,7 +16,7 @@ class CoreReferenceContext(Contract):
     query_code: Literal["REMOTE_FEE_INFORMATION"]="REMOTE_FEE_INFORMATION"
     question: Text
     as_of: date | None = None
-    release: Annotated[str,Field(min_length=1,max_length=160)] | None = None
+    release: Literal["kn-uts-vlc-v1"] | None = None
     citations: Annotated[tuple[KnowledgeCitation,...],Field(max_length=3)]=()
     clauses: Annotated[tuple[KnowledgeClause,...],Field(max_length=8)]=()
 
@@ -31,10 +31,15 @@ class CoreReferenceContext(Contract):
                     or not all(isinstance(v,str) and v.strip() for v in (c.chunk_id,c.instrument,c.instrument_number,c.article,c.summary))
                     or len(c.summary)>8000 or len(c.official_url)>2000):
                 raise ValueError("Invalid reference citation")
+        linked=set()
         for clause in self.clauses:
+            linked.update(clause.citation_ids)
+            if clause.status=="NO_CANDIDATE_RETURNED" and clause.citation_ids:
+                raise ValueError("Unsupported clause carries citations")
             if not set(clause.citation_ids)<=ids:raise ValueError("Orphan reference locator")
             if not clause.question.strip() or len(clause.question)>2000:raise ValueError("Invalid reference clause")
             if clause.status=="CANDIDATE_RETURNED" and not clause.citation_ids:raise ValueError("Empty supported clause")
+        if linked!=ids:raise ValueError("Unlinked reference citation")
         if self.status in ("FOUND","PARTIAL","EMPTY"):
             if self.as_of is None or self.release is None or not self.clauses:raise ValueError("Missing lookup metadata")
             full=all(c.status=="CANDIDATE_RETURNED" for c in self.clauses)

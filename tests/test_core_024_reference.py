@@ -123,3 +123,39 @@ def test_general_kn_cannot_replace_required_independent_kn_port():
     assert result.targets[0].processing_reason=="KN_ERROR"
     assert result.targets[0].reference_context is None
     assert r.calls==[] and session.kn_port is None
+
+@pytest.mark.parametrize("mode",["READ","TIMELINE","REPLAY"])
+@pytest.mark.parametrize("field",["target","snapshot","release","future_date"])
+def test_persisted_and_replayed_reference_metadata_is_revalidated(mode,field):
+    import json
+    from hashlib import sha256
+    from eng01.application import CoreUnavailable
+    store,r,s,first=start()
+    if mode=="REPLAY":
+        ref=store.receipts[sha256(b"s").hexdigest()]["receipt"]["result"]["targets"][0]["reference_context"]
+    else:
+        ref=store.row["snapshot"]["state"]["last_result"]["targets"][0]["reference_context"]
+    if field=="target":ref["target_id"]="foreign"
+    if field=="snapshot":ref["snapshot_hash"]="foreign"
+    if field=="release":ref["release"]="unapproved-release"
+    if field=="future_date":
+        ref["as_of"]="2099-01-01";ref["citations"][0]["effective_from"]="2098-01-01"
+    if mode!="REPLAY":
+        snap=store.row["snapshot"]
+        body={k:snap[k] for k in ("schema","context","state")}
+        snap["checksum"]=sha256(json.dumps(body,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+    with pytest.raises(CoreUnavailable):
+        if mode=="READ":s.execute("READ","req","token")
+        elif mode=="TIMELINE":s.timeline("req","token")
+        else:s.execute("EVALUATE","req","token","s",CoreEvaluate(expected_version=0,case_input=reported()))
+
+@pytest.mark.parametrize("ids",[(),("consumer-37",)])
+def test_unlinked_or_unsupported_citations_are_unavailable_not_partial(ids):
+    class Broken(Retriever):
+        def search(self,q,as_of):
+            r=super().search(q,as_of)
+            return replace(r,clauses=(KnowledgeClause(question=q,status="NO_CANDIDATE_RETURNED",citation_ids=ids),))
+    r=Broken();s=reference_service(Store(),AgentKnowledgeService(r))
+    first=s.execute("EVALUATE","req","token","s",CoreEvaluate(expected_version=0,case_input=reported()))
+    assert first.result.targets[0].reference_context.status=="UNAVAILABLE"
+    assert first.result.targets[0].pending_question_field=="source"

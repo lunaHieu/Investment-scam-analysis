@@ -1,5 +1,6 @@
 """Load/compute/CAS: providers run with no database transaction held."""
 from hashlib import sha256
+from datetime import datetime,timedelta,timezone
 import json
 
 from eng01.contracts import (CaseRoutingResult, CoreAnswer, CoreEvaluate, CoreReceipt,
@@ -16,6 +17,14 @@ def offline_session(case_id, owner_id):
 
 def digest(value):
     return sha256(value.encode("utf8")).hexdigest()
+
+
+def _reference_dates(result):
+    today=datetime.now(timezone(timedelta(hours=7))).date()
+    if result and any(t.reference_context and t.reference_context.as_of
+                      and t.reference_context.as_of>today for t in result.targets):
+        raise ValueError("Future reference evaluation date")
+    return result
 
 
 class CoreSessionService:
@@ -48,7 +57,9 @@ class CoreSessionService:
             if row.get("replay"):
                 if row["replay"]["payload_hash"] != payload_hash:
                     raise CoreConflict()
-                return CoreReceipt.model_validate(row["replay"]["receipt"])
+                receipt=CoreReceipt.model_validate(row["replay"]["receipt"])
+                _reference_dates(receipt.result)
+                return receipt
             if row["state_version"] != payload.expected_version:
                 raise CoreConflict()
             if row["snapshot"]:
@@ -73,6 +84,7 @@ class CoreSessionService:
                     raise CoreConflict()
             if not isinstance(result, CaseRoutingResult):
                 raise CoreUnavailable()
+            _reference_dates(result)
             receipt = CoreReceipt(state_version=row["state_version"] + 1, result=result)
             committed = self.store.commit(request_id, credential, key_hash, payload_hash,
                 row["state_version"], freeze_session(session), receipt.model_dump(mode="json"))
@@ -117,7 +129,9 @@ class CoreSessionService:
         snapshot = row["snapshot"]
         for factory in (self.factory, *self.compatible_factories):
             try:
-                return restore_session(snapshot, factory, snapshot["state"]["case_id"], row["owner_id"])
+                session=restore_session(snapshot, factory, snapshot["state"]["case_id"], row["owner_id"])
+                _reference_dates(session.last_result)
+                return session
             except SnapshotInvalid:
                 continue
         raise SnapshotInvalid("No compatible pinned CORE factory")

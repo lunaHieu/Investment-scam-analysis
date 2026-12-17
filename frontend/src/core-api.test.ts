@@ -88,7 +88,10 @@ test('KN reference metadata is separately bound and cannot become case verificat
   (r:any)=>{r.purpose='CASE_VERIFICATION'},(r:any)=>{r.verification_status='VERIFIED'},
   (r:any)=>{r.citations[0].official_url='javascript:alert(1)'},(r:any)=>{r.citations[0].effective_from='2099-01-01'},
   (r:any)=>{r.clauses[0].citation_ids=['missing']},(r:any)=>{r.status='EMPTY'},
-  (r:any)=>{r.release='other'}
+  (r:any)=>{r.release='other'},
+  (r:any)=>{r.as_of='2099-01-01';r.citations[0].effective_from='2098-01-01'},
+  (r:any)=>{r.status='PARTIAL';r.clauses[0].status='NO_CANDIDATE_RETURNED';r.clauses[0].citation_ids=[]},
+  (r:any)=>{r.status='PARTIAL';r.clauses[0].status='NO_CANDIDATE_RETURNED'}
  ]){
   const x=structuredClone(raw);mutate(x.receipt.result.targets[0].reference_context)
   assert.throws(()=>parseTimeline(x,'request-A'))
