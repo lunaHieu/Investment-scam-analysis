@@ -11,6 +11,7 @@ from .core_rules import _extract_target_id, _fold, _identity, _infer_role, _prec
 from .core_fin_migration import migrate_fin_observations
 from .normalization import normalize_text, original_span
 from .transaction_rules import evaluate_transactions
+from .public_suffix import registrable_domain, compare_official_host
 from .core_extension_scope import clauses, speech_state, negated, amount, retraction_applies
 
 RULE_IDS = tuple(
@@ -209,8 +210,9 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
             recipients={c[4] for c in bound_contexts if c[4]}
             migrated_recipient=next(iter(recipients)) if len(recipients)==1 else None
             optional_context=" ".join(text[a:b] for a,b,_,act,_ in contexts if act==migrated_action)
-            optional=(m.rule_id=="FIN_R04" and re.search(r"(?:tu chon|co the chon|thay the)",_fold(optional_context))
-                      and "tai khoan cong ty" in _fold(optional_context))
+            optional=(m.rule_id=="FIN_R04" and re.search(r"(?:tu chon|co the chon|cho phep chon)",_fold(optional_context))
+                      and re.search(r"tai khoan (?:cua )?(?:cong ty|doanh nghiep|to chuc)",_fold(optional_context))
+                      and not negated("RECIPIENT_OPTION",optional_context))
             add(m.rule_id,"EXCLUDED" if optional else m.state,m.target_id,party,migrated_action,turn,m.evidence,
                 "OPTIONAL_RECIPIENT" if optional else "MIGRATED_"+m.state,m.provenance,recipient=migrated_recipient)
         # Explicit payment replacement must describe old AND new instructions.
@@ -230,15 +232,14 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
                 host=""
                 valid_host=False
             refs=(_evidence(ctx,url.start(),url.start()+len(raw)),)
-            suffix=next((s for s in sorted(config.suffixes,key=len,reverse=True) if host.endswith("."+s)),None)
             labels=host.split(".")
-            registrable=".".join(labels[-len(suffix.split("."))-1:]) if suffix else None
+            registrable=registrable_domain(host,config.suffixes)
             for rule in ("URL_R01","URL_R02","URL_R03","URL_R04"):
                 configured=bool(config.url_version and target and party and valid_host)
                 state="NOT_CONFIGURED"
                 if rule=="URL_R01":
                     brand=next(((b,h) for b,h in config.brand_hosts if re.search(r"\bdai dien\s+"+re.escape(_fold(b))+r"\b",folded)),None)
-                    if configured and brand and registrable:state="MATCHED" if registrable!=brand[1] else "EXCLUDED"
+                    if configured and brand and registrable:state=compare_official_host(host,brand[1],config.suffixes)
                 elif rule=="URL_R02" and configured and config.tlds:
                     state="MATCHED" if labels[-1] in config.tlds else "EXCLUDED"
                 elif rule=="URL_R03" and configured and registrable and config.subdomain_brands:
@@ -246,7 +247,8 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
                     candidates=[b for b in config.subdomain_brands if b in sub]
                     official={b.casefold():h for b,h in config.brand_hosts}
                     if all(b in official for b in candidates):
-                        state="MATCHED" if any(registrable!=official[b] for b in candidates) else "EXCLUDED"
+                        comparisons=[compare_official_host(host,official[b],config.suffixes) for b in candidates]
+                        state="MATCHED" if "MATCHED" in comparisons else "UNKNOWN" if "UNKNOWN" in comparisons else "EXCLUDED"
                 elif rule=="URL_R04" and configured and config.shorteners:
                     state="MATCHED" if host in config.shorteners else "EXCLUDED"
                 scoped=speech_state(text,url.start(),url.start()+len(raw))

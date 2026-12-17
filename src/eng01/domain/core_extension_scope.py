@@ -15,7 +15,7 @@ def clauses(text):
 def speech_state(text,start,end):
     # Look only backwards. A later example cannot retract an earlier statement.
     prefix=text[:end]
-    marker=re.search(r"\b(?:canh bao|vi du|gia su|dien tap|trich dan)\b",_fold(prefix))
+    marker=re.search(r"\b(?:canh bao|vi du|gia su|dien tap|trich dan|tai lieu huong dan nhan dien lua dao)\b",_fold(prefix))
     if marker:
         return "EXCLUDED"
     for quoted in re.finditer(r'“[^”]*”|"[^"]*"',text):
@@ -35,8 +35,10 @@ def negated(rule,text):
         "OBS_R02":r"(?:nap|nop|chuyen)",
         "OBS_R03":r"cai",
         "OBS_R09":r"cam",
+        "RECIPIENT_OPTION":r"(?:tu chon|chon)",
     }.get(rule)
-    return bool(verbs and re.search(r"\b(?:khong(?: he| duoc| nen| can| phai)?|dung)\s+"+verbs+r"\b",f))
+    return bool(verbs and re.search(r"\b(?:khong|dung|cam|tranh|phan doi)"
+        r"(?:\s+(?:he|duoc|phep|nen|can|phai|bao|gio|viec|yeu|cau|ban|co|the)){0,5}\s+"+verbs+r"\b",f))
 
 
 def amount(text):
