@@ -73,3 +73,24 @@ test('declared timestamps follow backend INSTANT/DATE/UNKNOWN contract without i
    assert.throws(()=>parseTimeline(bad,'request-A'))
  }
 })
+
+test('KN reference metadata is separately bound and cannot become case verification',()=>{
+ const raw=structuredClone(fixture.initial)
+ const ref={purpose:'REFERENCE_ONLY',verification_status:'NOT_CASE_VERIFICATION',target_id:raw.receipt.result.targets[0].target_id,
+  snapshot_hash:raw.receipt.result.snapshot_hash,status:'FOUND',query_code:'REMOTE_FEE_INFORMATION',question:'Quy định chung',
+  as_of:'2026-12-17',release:'kn-uts-vlc-v1',citations:[{chunk_id:'consumer-37',instrument:'Luật',instrument_number:'19/2023/QH15',article:'Điều37',
+  official_url:'https://vanban.chinhphu.vn/',effective_from:'2024-07-01',summary:'<img> nghĩa vụ thông tin'}],
+  clauses:[{question:'Quy định chung',status:'CANDIDATE_RETURNED',citation_ids:['consumer-37'],reason:null}]}
+ raw.receipt.result.targets[0].reference_context=ref
+ assert.equal(parseTimeline(raw,'request-A').receipt.result.targets[0].reference_context?.status,'FOUND')
+ for(const mutate of [
+  (r:any)=>{r.target_id='foreign'},(r:any)=>{r.snapshot_hash='old'},
+  (r:any)=>{r.purpose='CASE_VERIFICATION'},(r:any)=>{r.verification_status='VERIFIED'},
+  (r:any)=>{r.citations[0].official_url='javascript:alert(1)'},(r:any)=>{r.citations[0].effective_from='2099-01-01'},
+  (r:any)=>{r.clauses[0].citation_ids=['missing']},(r:any)=>{r.status='EMPTY'},
+  (r:any)=>{r.release='other'}
+ ]){
+  const x=structuredClone(raw);mutate(x.receipt.result.targets[0].reference_context)
+  assert.throws(()=>parseTimeline(x,'request-A'))
+ }
+})

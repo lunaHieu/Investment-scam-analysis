@@ -175,6 +175,21 @@ function CoreTimelineBody({token,requestId,expiresAt,disabled=false,onDirty,onAu
     {!!target.actions.length&&<div><h5>Khuyến nghị hiện có</h5><ul>{target.actions.map(a=><li key={a.action_id}>{a.lifecycle==='REMOVE'?'Đã dừng: ':''}{a.message}</li>)}</ul></div>}
     {!!target.removed_actions.length&&<details><summary>Khuyến nghị đã dừng</summary><ul>{target.removed_actions.map(a=><li key={a.action_id}>{a.message}</li>)}</ul></details>}
     {target.conflicts.length>0&&<p className="hint">Có dữ kiện chưa thống nhất, cần kiểm tra thêm.</p>}
+    {target.reference_context&&<section className="core-reference" aria-label="Căn cứ tham chiếu">
+     <h5>Căn cứ tham chiếu</h5>
+     <p className="hint">Thông tin chung trong KN; chưa xác định áp dụng cho khoản này. Không phải bằng chứng xác minh vụ việc.</p>
+     {target.reference_context.status==='NOT_NEEDED'?<p className="hint">Lượt này không cần tra cứu thêm căn cứ chung.</p>:
+      target.reference_context.status==='NOT_CONFIGURED'?<p className="hint">Chưa cấu hình kho tham chiếu cho phiên này.</p>:
+      target.reference_context.status==='UNAVAILABLE'?<p className="hint">Chưa truy xuất được căn cứ tham chiếu. Điều này không xác nhận hồ sơ an toàn.</p>:<>
+       <p className="hint">Tra cứu theo ngày {target.reference_context.as_of} · Bản KN {target.reference_context.release}</p>
+       {target.reference_context.status==='EMPTY'&&<p>Kho hiện có chưa trả về căn cứ phù hợp.</p>}
+       {target.reference_context.status==='PARTIAL'&&<p>Chỉ có căn cứ cho một phần câu hỏi tham chiếu.</p>}
+       <ul>{target.reference_context.citations.map(c=><li key={c.chunk_id}>
+        <p><a href={c.official_url} target="_blank" rel="noopener noreferrer">{c.instrument} · {c.instrument_number} · {c.article}</a></p>
+        <p className="hint">Mốc bắt đầu hiệu lực ghi trong KN: {c.effective_from}</p><blockquote>{c.summary}</blockquote>
+       </li>)}</ul>
+      </>}
+    </section>}
     <h5>Bằng chứng của khoản</h5>
     {(view.targets.find(t=>t.target_id===target.target_id)?.evidence.length??0)===0&&<p className="hint">Chưa có đoạn bằng chứng phù hợp trong nội dung đã cung cấp.</p>}
     <ul className="core-evidence">{view.targets.find(t=>t.target_id===target.target_id)?.evidence.map((e,i)=><li key={e.reference.evidence_id+'-'+i}>

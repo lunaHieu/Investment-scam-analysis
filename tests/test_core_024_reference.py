@@ -65,3 +65,27 @@ def test_disabled_reference_is_visible_without_disabling_context_agent():
     store,r,s,first=start(knowledge=False)
     assert first.result.targets[0].reference_context.status=="NOT_CONFIGURED"
     assert first.result.targets[0].pending_question_field=="source"
+
+def test_sibling_reference_is_cleared_after_snapshot_changes_without_changing_its_risk():
+    from eng01.contracts import CaseInput,CaseSource,Source,CaseMessage
+    c=reported()
+    bs=tuple(CaseSource(source=Source(source_id="b"+s.source.source_id,kind="TEXT",content=s.source.content.replace("Alpha-01","Beta-02")),provenance=s.provenance) for s in c.sources)
+    bm=tuple(CaseMessage(message_id="b"+m.message_id,source_id="b"+m.source_id,speaker=m.speaker) for m in c.messages)
+    c=CaseInput(case_id=c.case_id,sources=c.sources+bs,messages=c.messages+bm)
+    r=Retriever();s=reference_service(Store(),AgentKnowledgeService(r))
+    first=s.execute("EVALUATE","req","token","s",CoreEvaluate(expected_version=0,case_input=c))
+    a=next(t for t in first.result.targets if t.pending_question_id)
+    b=next(t for t in first.result.targets if t.target_id!=a.target_id)
+    assert a.reference_context and b.reference_context
+    second=s.execute("ANSWER","req","token","a",CoreAnswer(expected_version=1,question_id=a.pending_question_id,answer_value="Có"))
+    b2=next(t for t in second.result.targets if t.target_id==b.target_id)
+    assert b2.reference_context is None
+    assert (b2.rb_score,b2.risk_level,b2.gates)==(b.rb_score,b.risk_level,b.gates)
+
+def test_reference_found_does_not_resolve_customer_conflict():
+    from tests.test_core_023_context import case_with,POS,NEG
+    r=Retriever();s=reference_service(Store(),AgentKnowledgeService(r))
+    first=s.execute("EVALUATE","req","token","s",CoreEvaluate(expected_version=0,case_input=case_with(POS,NEG)))
+    t=first.result.targets[0]
+    assert t.conflicts and t.reference_context.status=="FOUND"
+    assert t.pending_question_field=="fee" and t.risk_maturity=="PROVISIONAL"

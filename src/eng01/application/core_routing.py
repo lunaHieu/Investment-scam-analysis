@@ -627,6 +627,10 @@ class CoreSession:
                     event_type=tr.processing_status, reason=tr.processing_reason,
                     versions=ComponentVersions(policy_version=self.config.config_version),
                 )
+            # Reference context is bound to an exact input snapshot, never carried stale
+            # from an unchanged sibling target after another target supplies new data.
+            if tr.reference_context and tr.reference_context.snapshot_hash != snap_hash:
+                tr = tr.model_copy(update={"reference_context": None})
             target_results.append(tr)
         if not defer_display:
             self._display_next(target_results, assessment_id, snap_hash)

@@ -10,10 +10,14 @@ export type CaseInput={schema_version:'case-input-0.1.0';case_id:string;revision
 export type Evidence={reference:{evidence_id:string;source_id:string;start:number;end:number;provenance:string;role:string|null};
  availability:'AVAILABLE'|'EXTERNAL';matched_text:string|null}
 export type Action={action_id:string;target_id:string;message:string;evidence_ids:string[];lifecycle:'KEEP'|'REPLACE'|'REMOVE';advisory_only:boolean}
+export type ReferenceContext={purpose:'REFERENCE_ONLY';verification_status:'NOT_CASE_VERIFICATION';target_id:string;snapshot_hash:string;
+ status:'FOUND'|'PARTIAL'|'EMPTY'|'UNAVAILABLE'|'NOT_CONFIGURED'|'NOT_NEEDED';query_code:'REMOTE_FEE_INFORMATION';question:string;
+ as_of:string|null;release:string|null;citations:{chunk_id:string;instrument:string;instrument_number:string;article:string;official_url:string;effective_from:string;summary:string}[];
+ clauses:{question:string;status:'CANDIDATE_RETURNED'|'PARTIAL_MATCH'|'NO_CANDIDATE_RETURNED';citation_ids:string[];reason:string|null}[]}
 export type Target={target_id:string;processing_status:Processing;processing_reason:string;risk_level:Risk|null;
  risk_maturity:'PROVISIONAL'|'FINAL'|null;session_closed:boolean;actions:Action[];removed_actions:Action[];
  pending_question_id:string|null;pending_question_field:string|null;pending_question_prompt:string|null;
- missing_facts:string[];conflicts:string[];explanation:string}
+ reference_context?:ReferenceContext|null;missing_facts:string[];conflicts:string[];explanation:string}
 export type CoreReceipt={schema_version:'core-session.1';test_only:true;state_version:number;result:{
  case_id:string;revision:number;fact_version:number;snapshot_hash:string;config_version:string;
  processing_status:Processing;processing_reason:string;session_closed:boolean;case_level:Risk|null;
@@ -64,6 +68,35 @@ function parseReceipt(value:unknown):CoreReceipt {
  return x
 }
 
+function checkReference(value:unknown,targetId:string,snapshot:string){
+ if(value===null||value===undefined)return
+ if(!object(value))return fail()
+ const x=value as ReferenceContext
+ const day=(d:unknown)=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d
+ if(x.purpose!=='REFERENCE_ONLY'||x.verification_status!=='NOT_CASE_VERIFICATION'||x.target_id!==targetId||x.snapshot_hash!==snapshot
+  ||x.query_code!=='REMOTE_FEE_INFORMATION'||!text(x.question)||x.question.length>2000
+  ||!['FOUND','PARTIAL','EMPTY','UNAVAILABLE','NOT_CONFIGURED','NOT_NEEDED'].includes(x.status)
+  ||!Array.isArray(x.citations)||x.citations.length>3||!Array.isArray(x.clauses)||x.clauses.length>8
+  ||!(x.as_of===null||day(x.as_of))||!(x.release===null||x.release==='kn-uts-vlc-v1'))return fail()
+ const ids=new Set<string>()
+ for(const c of x.citations){
+  if(!object(c)||![c.chunk_id,c.instrument,c.instrument_number,c.article,c.summary,c.official_url].every(text)
+   ||ids.has(c.chunk_id)||!day(c.effective_from)||!x.as_of||c.effective_from>x.as_of
+   ||Array.from(c.summary).length>8000||c.official_url.length>2000)return fail()
+  try{const u=new URL(c.official_url);if(!['http:','https:'].includes(u.protocol)||!u.hostname||u.username||u.password)return fail()}catch{return fail()}
+  ids.add(c.chunk_id)
+ }
+ for(const c of x.clauses){
+  if(!object(c)||!text(c.question)||!strings(c.citation_ids)||c.citation_ids.some(i=>!ids.has(i))
+   ||!['CANDIDATE_RETURNED','PARTIAL_MATCH','NO_CANDIDATE_RETURNED'].includes(c.status)
+   ||!(c.reason===null||typeof c.reason==='string')||(c.status==='CANDIDATE_RETURNED'&&!c.citation_ids.length))return fail()
+ }
+ if(['FOUND','PARTIAL','EMPTY'].includes(x.status)){
+  const expected=!ids.size?'EMPTY':x.clauses.every(c=>c.status==='CANDIDATE_RETURNED')?'FOUND':'PARTIAL'
+  if(!x.as_of||x.release!=='kn-uts-vlc-v1'||!x.clauses.length||x.status!==expected)return fail()
+ }else if(x.citations.length||x.clauses.length)return fail()
+}
+
 function checkCase(value:unknown):CaseInput {
  if(!object(value))return fail()
  const c=value as CaseInput
@@ -96,6 +129,7 @@ export function parseTimeline(value:unknown,requestId:string):Timeline {
  if(v.schema_version!=='core-timeline.1'||v.request_id!==requestId||v.offset_unit!=='CODE_POINT'||!integer(v.state_version,1))return fail()
  const receipt=parseReceipt(v.receipt),c=checkCase(v.case_input)
  if(v.state_version!==receipt.state_version||c.case_id!==receipt.result.case_id||!Array.isArray(v.targets))return fail()
+ for(const t of receipt.result.targets)checkReference(t.reference_context,t.target_id,receipt.result.snapshot_hash)
  const targets=new Set(receipt.result.targets.map(t=>t.target_id))
  if(v.targets.length!==targets.size||new Set(v.targets.map(t=>t?.target_id)).size!==targets.size)return fail()
  for(const t of v.targets){
