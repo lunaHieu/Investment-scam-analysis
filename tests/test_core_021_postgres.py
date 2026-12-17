@@ -419,7 +419,7 @@ def test_0013_downgrade_upgrade_preserves_legacy_data(db):
         migrate.dispose()
 
 
-def test_opt_in_bootstrap_keeps_real_ml_rules_and_missing_agent_honest(db, monkeypatch):
+def test_opt_in_bootstrap_keeps_ml_rules_off_and_uses_versioned_context_agent(db, monkeypatch):
     from eng01.bootstrap import create_application
     admin, runtime = db
     row, token, owner = owner_case(admin)
@@ -436,7 +436,8 @@ def test_opt_in_bootstrap_keeps_real_ml_rules_and_missing_agent_honest(db, monke
             json=CoreEvaluate(expected_version=0, case_input=_c01_case()).model_dump(mode="json"))
         assert result.status_code == 200, result.text
         result = result.json()["result"]
-        assert result["processing_status"] == "UNAVAILABLE"
+        assert result["processing_status"] == "COMPLETED"
+        assert any(e["event_type"]=="CONTEXT_REVIEW" and e["component_versions"]["agent_version"]=="core-context-1" for e in result["trace"])
         assert all(t["ml_score"] is None for t in result["targets"])
         assert not any(e["ml_calls"] or e["fusion_calls"] for e in result["trace"])
-        assert result["turns_used"] == 0  # no made-up question provider in bootstrap
+        assert result["turns_used"] == 0  # complete structured context needs no invented followup

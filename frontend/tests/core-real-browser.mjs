@@ -26,7 +26,7 @@ try{
  assert.equal(await js("document.querySelectorAll('[data-core-answer]').length"),0,'unknown initial speaker must not fabricate an answerable question')
  await js("document.querySelector('.core-add summary').click()")
  await input('input[name=core-speaker]','Chuyên viên tư vấn A')
- const added='Lệnh rút vốn gói Alpha-01 bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư mới được rút.'
+ const added=process.env.ENG01_E2E_CONTEXT==='true'?'Lệnh rút vốn đầu tư bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư mới được rút.':'Lệnh rút vốn gói Alpha-01 bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư mới được rút.'
  await input('[data-core-message]',added);await click('Bổ sung tin nhắn')
  await wait("document.querySelector('[data-core-answer]')")
  assert.equal((await timeline()).state_version,2)
@@ -54,6 +54,10 @@ try{
  assert.equal(actual.state_version,3)
  assert.equal(actual.case_input.messages.length,first.case_input.messages.length+1)
  assert(actual.receipt.result.turns_used<=3)
+ if(process.env.ENG01_E2E_CONTEXT==='true'){
+  assert(actual.receipt.result.trace.some(e=>e.event_type==='CONTEXT_REVIEW'&&e.component_versions.agent_version==='core-context-1'))
+  assert(actual.receipt.result.targets.every(t=>t.risk_maturity!=='FINAL'))
+ }
  assert.equal(await js("document.querySelectorAll('.core-target').length"),actual.receipt.result.targets.length)
  const quote=actual.targets.flatMap(t=>t.evidence).find(e=>e.availability==='AVAILABLE')
  if(quote)assert(await js(`document.querySelector('[data-testid=core-timeline]').innerText.includes(${JSON.stringify(quote.matched_text)})`))
