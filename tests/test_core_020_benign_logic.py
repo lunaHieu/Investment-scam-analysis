@@ -67,3 +67,16 @@ def test_forbidden_collection_option_with_cho_phep_is_not_optional():
 def test_private_suffix_does_not_imply_parent_brand_authority():
     from eng01.domain.public_suffix import compare_official_host
     assert compare_official_host("tenant.host.example.com","example.com",("com","host.example.com"))=="MATCHED"
+
+def test_explicit_personal_owner_supports_text_scenario_without_bank_number():
+    from eng01.domain import evaluate_extensions
+    from tests.test_core_020_extensions import make,transaction
+    text=("Gói A, yêu cầu P01. Hãy đầu tư gói A, chúng tôi cam kết bao lỗ toàn bộ. "
+          "Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi.")
+    signals,paths=run([text],transactions=transaction(),transaction_links={"m0":"Q"})
+    assert "C04" in {p.code for p in paths}
+    assert "C09" not in {p.code for p in paths}
+    owner=next(s for s in signals if s.rule_id=="FIN_R04" and s.state=="MATCHED")
+    assert owner.recipient.startswith("CLAIMED_PARTY:") and owner.provenance=="USER_PROVIDED"
+    signals,paths=evaluate_extensions(make([text],party="Khách hàng"))
+    assert "C04" not in {p.code for p in paths}

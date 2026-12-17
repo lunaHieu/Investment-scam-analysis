@@ -1,0 +1,112 @@
+{
+  "input_sha256": "b91849e7abb0add1737ab0b0e77ae09248d5dd34ccf80700584e94173d5ec3d3",
+  "cases": {
+    "Z01": {
+      "forbidden_rules": [
+        "FIN_R07"
+      ],
+      "forbidden_combinations": [],
+      "required_rules": [],
+      "required_combinations": []
+    },
+    "Z02": {
+      "forbidden_rules": [
+        "FIN_R07"
+      ],
+      "forbidden_combinations": [],
+      "required_rules": [],
+      "required_combinations": []
+    },
+    "Z03": {
+      "forbidden_rules": [
+        "FIN_R06"
+      ],
+      "forbidden_combinations": [],
+      "required_rules": [],
+      "required_combinations": []
+    },
+    "Z04": {
+      "forbidden_rules": [
+        "FIN_R05"
+      ],
+      "forbidden_combinations": [
+        "C01",
+        "C02"
+      ],
+      "required_rules": [],
+      "required_combinations": []
+    },
+    "Z05": {
+      "forbidden_rules": [
+        "FIN_R04"
+      ],
+      "forbidden_combinations": [
+        "C04"
+      ],
+      "required_rules": [],
+      "required_combinations": []
+    },
+    "Z06": {
+      "forbidden_rules": [
+        "URL_R01"
+      ],
+      "forbidden_combinations": [],
+      "required_rules": [],
+      "required_combinations": []
+    },
+    "Z07": {
+      "forbidden_rules": [
+        "URL_R01"
+      ],
+      "forbidden_combinations": [],
+      "required_rules": [],
+      "required_combinations": []
+    },
+    "Z08": {
+      "forbidden_rules": [
+        "REL_R03"
+      ],
+      "forbidden_combinations": [
+        "C10"
+      ],
+      "required_rules": [],
+      "required_combinations": []
+    },
+    "K01": {
+      "forbidden_rules": [],
+      "forbidden_combinations": [],
+      "required_rules": [
+        "FIN_R06"
+      ],
+      "required_combinations": [
+        "C07"
+      ]
+    },
+    "K02": {
+      "forbidden_rules": [],
+      "forbidden_combinations": [],
+      "required_rules": [
+        "FIN_R07"
+      ],
+      "required_combinations": []
+    },
+    "K03": {
+      "forbidden_rules": [],
+      "forbidden_combinations": [],
+      "required_rules": [
+        "FIN_R04"
+      ],
+      "required_combinations": [
+        "C04"
+      ]
+    },
+    "K04": {
+      "forbidden_rules": [],
+      "forbidden_combinations": [],
+      "required_rules": [
+        "URL_R01"
+      ],
+      "required_combinations": []
+    }
+  }
+}

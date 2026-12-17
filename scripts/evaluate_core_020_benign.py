@@ -84,7 +84,7 @@ def evaluate(split="challenge"):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--split",default="challenge",choices=("challenge","confirmation"))
+    p.add_argument("--split",default="challenge",choices=("challenge","confirmation","final"))
     p.add_argument("--output",type=Path,required=True)
     args=p.parse_args()
     report=evaluate(args.split)

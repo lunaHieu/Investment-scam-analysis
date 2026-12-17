@@ -69,3 +69,10 @@ def test_manifest_scope_cannot_be_promoted(tmp_path):
     p.write_text(json.dumps(manifest),encoding="utf8")
     with pytest.raises(ValueError,match="purpose"):
         load_permitted_references(folder)
+
+FINAL_ROWS,FINAL_GOLD=locked("final")
+
+
+@pytest.mark.parametrize("row",FINAL_ROWS,ids=lambda row:row["id"])
+def test_opened_final_counterexamples_are_retained(row):
+    assert not assess(row,FINAL_GOLD["cases"][row["id"]])["deviations"]

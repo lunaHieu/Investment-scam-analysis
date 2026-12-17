@@ -213,8 +213,12 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
             optional=(m.rule_id=="FIN_R04" and re.search(r"(?:tu chon|co the chon|cho phep chon)",_fold(optional_context))
                       and re.search(r"tai khoan (?:cua )?(?:cong ty|doanh nghiep|to chuc)",_fold(optional_context))
                       and not negated("RECIPIENT_OPTION",optional_context))
+            claimed_self=(m.rule_id=="FIN_R04" and m.state=="MATCHED" and party and not migrated_recipient
+                          and "tai khoan ca nhan cua toi" in _fold(" ".join(cs.source.content[e.start:e.end] for e in m.evidence)))
+            if claimed_self:
+                migrated_recipient="CLAIMED_PARTY:"+party
             add(m.rule_id,"EXCLUDED" if optional else m.state,m.target_id,party,migrated_action,turn,m.evidence,
-                "OPTIONAL_RECIPIENT" if optional else "MIGRATED_"+m.state,m.provenance,recipient=migrated_recipient)
+                "OPTIONAL_RECIPIENT" if optional else "CLAIMED_RECIPIENT_PARTY" if claimed_self else "MIGRATED_"+m.state,m.provenance,recipient=migrated_recipient)
         # Explicit payment replacement must describe old AND new instructions.
         folded=_fold(text)
         repl=re.search(r"doi tai khoan ([a-z0-9]+:[a-z0-9]+) sang ([a-z0-9]+:[a-z0-9]+)",folded)
