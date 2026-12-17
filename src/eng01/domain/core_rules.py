@@ -142,6 +142,7 @@ def evaluate_core_case(
     case: CaseInput,
     *,
     speaker_roles: Mapping[str, str] | None = None,
+    message_target_hints: Mapping[str, str] | None = None,
     prefix_count: int | None = None,
     out_of_scope: bool = False,
     extraction_error: bool = False,
@@ -209,6 +210,8 @@ def evaluate_core_case(
             any_investment_context = True
 
         target_id, explicit_target = _extract_target_id(ctx.normalized_text, folded)
+        if not explicit_target and message_target_hints and msg_id in message_target_hints:
+            target_id, explicit_target = message_target_hints[msg_id], True
         role = _infer_role(speaker or ctx.normalized_text, msg_id, speaker_roles)
         speaker_key = _speaker_identity(speaker, msg_id, role)
         scope_assessments = assess_fin_scope(ctx)

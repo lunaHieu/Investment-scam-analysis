@@ -73,6 +73,7 @@ def test_b4_g12_g13_g14_route_change_invalidates_pending_and_rejects_stale():
             ("s2", "Lệnh rút vốn gói Alpha-01 bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư mới được rút.", "USER_PROVIDED"),
         ],
         [("m1", "s1", "Chuyên viên tư vấn A"), ("m2", "s2", "Chuyên viên tư vấn A")],
+        case_id="c-g13b",
     )
     r1 = session.evaluate_case(c_high, owner_id="owner-1")
     assert r1.case_level == "HIGH" and r1.turns_used == 1
@@ -84,6 +85,7 @@ def test_b4_g12_g13_g14_route_change_invalidates_pending_and_rejects_stale():
             ("s2", "Lệnh rút vốn gói Alpha-01 bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư mới được rút.", "USER_PROVIDED"),
         ],
         [("m1", "s1", "Chuyên viên tư vấn A"), ("m2", "s2", "Chuyên viên tư vấn A")],
+        case_id="c-g13b",
     )
     r2 = session.evaluate_case(c_med, owner_id="owner-1")
     assert r2.case_level == "MEDIUM"
@@ -112,6 +114,7 @@ def test_b4_g15_g16_g17_g21_budget_idempotency_concurrency_and_access():
             ("s2", "Lệnh rút vốn gói Alpha-01 bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư mới được rút.", "USER_PROVIDED"),
         ],
         [("m1", "s1", "Chuyên viên tư vấn A"), ("m2", "s2", "Chuyên viên tư vấn A")],
+        case_id="c-budget",
     )
 
     # G21: Wrong owner denied
@@ -129,8 +132,11 @@ def test_b4_g15_g16_g17_g21_budget_idempotency_concurrency_and_access():
     r1_retry = session.confirm_display_retry(owner_id="owner-1", question_id=q1)
     assert r1_retry.turns_used == 1 and r1_retry.trace[-1].step_code == "DISPLAY_REPLAY"
 
-    # Submit answer 1, test REPLAY & KEY_CONFLICT & REVISION_CONFLICT
+    # Submit answer 1 -> re-evaluates and asks Question 2 (time), turns_used=2
     a1 = session.submit_answer(owner_id="owner-1", submission_id="sub-1", expected_revision=r1.revision, question_id=q1, answer_value="UNKNOWN")
+    assert a1.turns_used == 2 and a1.fact_version == r1.fact_version + 1
+    assert "SECRET_TOKEN_X" not in a1.model_dump_json()
+
     a1_replay = session.submit_answer(owner_id="owner-1", submission_id="sub-1", expected_revision=r1.revision, question_id=q1, answer_value="UNKNOWN")
     assert a1_replay.trace[-1].step_code == "REPLAY" and a1_replay.revision == a1.revision
 
@@ -140,21 +146,50 @@ def test_b4_g15_g16_g17_g21_budget_idempotency_concurrency_and_access():
     a1_race = session.submit_answer(owner_id="owner-1", submission_id="sub-2", expected_revision=r1.revision, question_id=q1, answer_value="NO")
     assert a1_race.trace[-1].step_code == "REVISION_CONFLICT"
 
-    # Question 2 & 3
-    r2 = session.evaluate_case(c_high, owner_id="owner-1")
-    assert r2.turns_used == 2
-    r3 = session.evaluate_case(c_high, owner_id="owner-1")
-    assert r3.turns_used == 3
+    # Wrong question_id does not mutate revision or pending_question
+    q2 = a1.targets[0].pending_question_id
+    rev_before_wrong_q = a1.revision
+    r_wrong_q = session.submit_answer(owner_id="owner-1", submission_id="sub-wrong-q", expected_revision=a1.revision, question_id="wrong-q", answer_value="YES")
+    assert session.revision == rev_before_wrong_q and session.pending_question is not None
+    assert r_wrong_q.trace[-1].step_code == "QUESTION_MISMATCH"
+
+    # Submit answer 2 -> asks Question 3 (source), turns_used=3
+    a2 = session.submit_answer(owner_id="owner-1", submission_id="sub-2b", expected_revision=a1.revision, question_id=q2, answer_value="UNKNOWN")
+    assert a2.turns_used == 3
+    q3 = a2.targets[0].pending_question_id
 
     # G17: 3rd answer resolves -> D is checked and completes without asking a 4th question
-    r4 = session.evaluate_case(c_high, owner_id="owner-1")
-    assert r4.processing_status == "COMPLETED"
-    assert r4.turns_used == 3
-    assert r4.session_closed is True
+    a3 = session.submit_answer(owner_id="owner-1", submission_id="sub-3", expected_revision=a2.revision, question_id=q3, answer_value="Đã xác minh SECRET_TOKEN_X")
+    assert a3.processing_status == "COMPLETED"
+    assert a3.turns_used == 3
+    assert a3.session_closed is True
+    assert "SECRET_TOKEN_X" not in a3.model_dump_json()
 
-    # Closed session rejects new answer, reopen keeps turns_used=3
-    r_closed = session.submit_answer(owner_id="owner-1", submission_id="sub-after", expected_revision=r4.revision, question_id="q-x", answer_value="YES")
+    # Closed session rejects new answer
+    r_closed = session.submit_answer(owner_id="owner-1", submission_id="sub-after", expected_revision=a3.revision, question_id="q-x", answer_value="YES")
     assert r_closed.trace[-1].step_code == "CLOSED"
+
+
+def test_b4_case_scope_and_same_input_idempotency():
+    agent = ScriptedAgent([AgentOutput(status="NEEDS_INPUT", proposed_question_field="actor")])
+    session = CoreSession("c-scope-a", "owner-1", ml_port=SpyMl(), fusion_port=SpyFusion(), agent_port=agent)
+    c_a = _case(
+        [("s1", "Lệnh rút vốn gói Alpha-01 bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư mới được rút.", "USER_PROVIDED")],
+        [("m1", "s1", "Chuyên viên tư vấn A")],
+        case_id="c-scope-a",
+    )
+    c_b = _case(
+        [("s1", "Lệnh rút vốn gói Alpha-01 bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư mới được rút.", "USER_PROVIDED")],
+        [("m1", "s1", "Chuyên viên tư vấn A")],
+        case_id="c-scope-b",
+    )
+    r1 = session.evaluate_case(c_a, owner_id="owner-1")
+    r_same = session.evaluate_case(c_a, owner_id="owner-1")
+    assert r_same.fact_version == r1.fact_version and r_same.processing_status == "NEEDS_INPUT"
+
+    r_other = session.evaluate_case(c_b, owner_id="owner-1")
+    assert r_other.case_id == "c-scope-a"
+    assert r_other.trace[-1].step_code == "CASE_MISMATCH"
 
 
 def test_b5_g19_g20_multitarget_isolation_p_lifecycle_and_fallback_explanation():
@@ -172,6 +207,7 @@ def test_b5_g19_g20_multitarget_isolation_p_lifecycle_and_fallback_explanation()
             ("s3", "Lệnh rút vốn quỹ Beta-02 bị giữ. Bạn phải nộp thêm phí xác minh từ ngoài số dư mới được rút.", "USER_PROVIDED"),
         ],
         [("m1", "s1", "Chuyên viên tư vấn A"), ("m2", "s2", "Chuyên viên tư vấn A"), ("m3", "s3", "Hỗ trợ viên B")],
+        case_id="c-multi",
     )
     res = session.evaluate_case(c_multi, owner_id="owner-1")
     assert res.processing_status == "COMPLETED"
@@ -192,6 +228,7 @@ def test_b5_g19_g20_multitarget_isolation_p_lifecycle_and_fallback_explanation()
             ("s4", "Chuyên viên tư vấn A xin rút lại yêu cầu nộp phí mở khóa cho gói Alpha-01 vừa nêu, bạn rút vốn bình thường không cần nộp phí.", "USER_PROVIDED"),
         ],
         [("m1", "s1", "Chuyên viên tư vấn A"), ("m2", "s2", "Chuyên viên tư vấn A"), ("m4", "s4", "Chuyên viên tư vấn A")],
+        case_id="c-multi",
     )
     res_retract = session.evaluate_case(c_retract, owner_id="owner-1", reopen=True, reopen_authorized=True)
     t_alpha_2 = next(t for t in res_retract.targets if "Alpha-01" in t.target_id)

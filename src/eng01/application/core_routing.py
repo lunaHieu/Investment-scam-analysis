@@ -7,9 +7,9 @@ import math
 from typing import Literal, Protocol
 
 from eng01.contracts import (
-    ActionRecommendation, CaseInput, CaseRoutingResult, ComponentVersions,
-    GateResult, GatesSnapshot, MlStatus, ProcessingStatus, RiskLevel, RiskMaturity,
-    TargetResult, TraceEvent,
+    ActionRecommendation, CaseInput, CaseMessage, CaseRoutingResult, CaseSource,
+    ComponentVersions, GateResult, GatesSnapshot, MlStatus, ProcessingStatus,
+    RiskLevel, RiskMaturity, Source, TargetResult, TraceEvent,
 )
 from eng01.domain import CoreCaseEvaluation, CoreTargetEvaluation, evaluate_core_case
 
@@ -209,6 +209,10 @@ class CoreSession:
     pending_question: tuple[str, str, str] | None = None  # (target_id, field, question_id)
     idempotency_store: dict[tuple[str, str], tuple[str, CaseRoutingResult]] = field(default_factory=dict)
     last_result: CaseRoutingResult | None = None
+    last_input_hash: str | None = None
+    last_case_input: CaseInput | None = None
+    last_speaker_roles: Mapping[str, str] | None = None
+    message_target_hints: dict[str, str] = field(default_factory=dict)
     prev_actions_by_target: dict[str, tuple[ActionRecommendation, ...]] = field(default_factory=dict)
     removed_actions_by_target: dict[str, list[ActionRecommendation]] = field(default_factory=dict)
     trace: list[TraceEvent] = field(default_factory=list)
@@ -305,6 +309,23 @@ class CoreSession:
     ) -> CaseRoutingResult:
         if owner_id != self.owner_id:
             return self._record_rejection(owner_id=owner_id, step_code="ACCESS_DENIED", event_type="ACCESS_DENIED", reason="OWNER_MISMATCH")
+        if case.case_id != self.case_id:
+            if self.last_result is not None:
+                return self._record_rejection(
+                    owner_id=owner_id, step_code="CASE_MISMATCH", event_type="CASE_MISMATCH", reason="CASE_ID_MISMATCH",
+                )
+            self._append_trace(
+                assessment_id="asm-0", target_id="CASE", snapshot_hash="none",
+                step_code="CASE_MISMATCH", event_type="CASE_MISMATCH", reason="CASE_ID_MISMATCH",
+                versions=ComponentVersions(policy_version=self.config.config_version),
+            )
+            return CaseRoutingResult(
+                case_id=self.case_id, assessment_id="asm-0", revision=self.revision,
+                fact_version=self.fact_version, snapshot_hash="none",
+                config_version=self.config.config_version,
+                processing_status="UNAVAILABLE", processing_reason="CASE_ID_MISMATCH",
+                turns_used=self.turns_used, targets=(), trace=tuple(self.trace),
+            )
         if self.session_closed:
             if not reopen:
                 return self._record_rejection(owner_id=owner_id, step_code="CLOSED", event_type="CLOSED", reason="SESSION_CLOSED")
@@ -320,6 +341,10 @@ class CoreSession:
                 reason="OWNER_REOPEN_WITH_NEW_EVIDENCE",
                 versions=ComponentVersions(policy_version=self.config.config_version),
             )
+
+        content_hash = _snapshot_hash(case, 0, prefix_count)
+        if not reopen and self.last_input_hash == content_hash and self.last_result is not None:
+            return self.last_result.model_copy(update={"trace": tuple(self.trace)})
 
         if self.pending_question is not None:
             pq_target, pq_field, pq_qid = self.pending_question
@@ -344,6 +369,7 @@ class CoreSession:
         evaluation: CoreCaseEvaluation = evaluate_core_case(
             case,
             speaker_roles=speaker_roles,
+            message_target_hints=self.message_target_hints,
             prefix_count=prefix_count,
             out_of_scope=out_of_scope,
             extraction_error=extraction_error,
@@ -372,12 +398,26 @@ class CoreSession:
                 step_code="01b", event_type="OUT_OF_SCOPE", reason="OUT_OF_SCOPE",
                 versions=versions,
             )
+            oos_target = TargetResult(
+                target_id="DEFAULT_TARGET",
+                processing_status="OUT_OF_SCOPE",
+                processing_reason="OUT_OF_SCOPE",
+                session_closed=True,
+                risk_level=None,
+                risk_maturity=None,
+                gates=GatesSnapshot(
+                    M=GateResult(gate="M", status="SKIPPED_BY_POLICY", reason="OUT_OF_SCOPE"),
+                    P=GateResult(gate="P", status="FAIL", reason="OUT_OF_SCOPE"),
+                    L=GateResult(gate="L", status="FAIL", reason="OUT_OF_SCOPE"),
+                    D=GateResult(gate="D", status="SKIPPED_BY_POLICY", reason="OUT_OF_SCOPE"),
+                ),
+            )
             result = CaseRoutingResult(
                 case_id=case.case_id, assessment_id=assessment_id, revision=self.revision,
                 fact_version=self.fact_version, snapshot_hash=snap_hash,
                 config_version=self.config.config_version,
                 processing_status="OUT_OF_SCOPE", processing_reason="OUT_OF_SCOPE",
-                session_closed=True, turns_used=self.turns_used, targets=(), trace=tuple(self.trace),
+                session_closed=True, turns_used=self.turns_used, targets=(oos_target,), trace=tuple(self.trace),
             )
             self.session_closed = True
             self.last_result = result
@@ -409,6 +449,9 @@ class CoreSession:
             targets=tuple(target_results),
             trace=tuple(self.trace),
         )
+        self.last_input_hash = content_hash
+        self.last_case_input = case
+        self.last_speaker_roles = dict(speaker_roles) if speaker_roles else None
         self.last_result = result
         return result
 
@@ -1091,19 +1134,69 @@ class CoreSession:
             return self._record_rejection(owner_id=owner_id, step_code="CLOSED", event_type="CLOSED", reason="SESSION_CLOSED")
         if expected_revision != self.revision:
             return self._record_rejection(owner_id=owner_id, step_code="REVISION_CONFLICT", event_type="REVISION_CONFLICT", reason=f"EXPECTED_{expected_revision}_GOT_{self.revision}")
+        if self.pending_question is None or question_id != self.pending_question[2]:
+            return self._record_rejection(owner_id=owner_id, step_code="QUESTION_MISMATCH", event_type="QUESTION_MISMATCH", reason="WRONG_OR_STALE_QUESTION_ID")
 
+        pq_target, pq_field, _ = self.pending_question
         self.revision += 1
+        self.fact_version += 1
         self.pending_question = None
         self._append_trace(
             assessment_id=self.last_result.assessment_id if self.last_result else "asm-0",
-            target_id="CASE",
+            target_id=pq_target,
             snapshot_hash=self.last_result.snapshot_hash if self.last_result else "none",
-            step_code="06", event_type="ANSWER", reason=f"ANSWER:{answer_value}",
+            step_code="06", event_type="ANSWER", reason=f"ANSWER_RECORDED:{pq_field}",
             versions=ComponentVersions(policy_version=self.config.config_version),
             question_id=question_id,
         )
         assert self.last_result is not None
-        receipt = self.last_result.model_copy(update={"revision": self.revision, "trace": tuple(self.trace)})
+        if self.last_case_input is not None:
+            ans_src_id = f"ans_{self.fact_version}"
+            ans_msg_id = f"m_ans_{self.fact_version}"
+            updated_sources = self.last_case_input.sources + (
+                CaseSource(source=Source(source_id=ans_src_id, kind="TEXT", content=answer_value), provenance="USER_REPORTED"),
+            )
+            updated_messages = self.last_case_input.messages + (
+                CaseMessage(message_id=ans_msg_id, source_id=ans_src_id, speaker="Khách hàng"),
+            )
+            updated_case = self.last_case_input.model_copy(update={"sources": updated_sources, "messages": updated_messages})
+            self.message_target_hints[ans_msg_id] = pq_target
+            self.last_case_input = updated_case
+            self.last_input_hash = _snapshot_hash(updated_case, 0, None)
+            snap_hash = _snapshot_hash(updated_case, self.fact_version, None)
+            evaluation = evaluate_core_case(
+                updated_case,
+                speaker_roles=self.last_speaker_roles,
+                message_target_hints=self.message_target_hints,
+            )
+            target_results: list[TargetResult] = []
+            for target in evaluation.targets:
+                tr = self._route_target(target, assessment_id=self.last_result.assessment_id, snap_hash=snap_hash)
+                tr = _render_explanation(tr, self.explanation_port)
+                target_results.append(tr)
+            case_status, case_reason, any_closed = _aggregate_case_status(target_results)
+            if any_closed and all(t.processing_status in ("COMPLETED", "INCONCLUSIVE", "OUT_OF_SCOPE") for t in target_results):
+                self.session_closed = True
+            receipt = CaseRoutingResult(
+                case_id=self.case_id,
+                assessment_id=self.last_result.assessment_id,
+                revision=self.revision,
+                fact_version=self.fact_version,
+                snapshot_hash=snap_hash,
+                config_version=self.config.config_version,
+                processing_status=case_status,
+                processing_reason=case_reason,
+                session_closed=self.session_closed,
+                case_score=evaluation.case_score,
+                case_level=evaluation.case_level,
+                turns_used=self.turns_used,
+                targets=tuple(target_results),
+                trace=tuple(self.trace),
+            )
+        else:
+            receipt = self.last_result.model_copy(
+                update={"revision": self.revision, "fact_version": self.fact_version, "trace": tuple(self.trace)}
+            )
         self.idempotency_store[idem_key] = (payload_hash, receipt)
         self.last_result = receipt
         return receipt
