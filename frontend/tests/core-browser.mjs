@@ -2,6 +2,15 @@ import {readFile,mkdir,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {browserSession} from './core-cdp.mjs'
 const fixture=JSON.parse(await readFile(new URL('./fixtures/core-timeline.json',import.meta.url),'utf8'))
+// Reference IDs may collide textually with case evidence IDs; namespaces stay separate.
+fixture.initial.receipt.result.targets[0].reference_context={
+ purpose:'REFERENCE_ONLY',verification_status:'NOT_CASE_VERIFICATION',
+ target_id:fixture.initial.receipt.result.targets[0].target_id,snapshot_hash:fixture.initial.receipt.result.snapshot_hash,
+ status:'FOUND',query_code:'REMOTE_FEE_INFORMATION',question:'Quy định chung',
+ as_of:'2026-12-17',release:'kn-uts-vlc-v1',
+ citations:[{chunk_id:fixture.initial.targets[0].evidence[0].reference.evidence_id,instrument:'Văn bản tham chiếu',instrument_number:'19/2023/QH15',
+ article:'Điều37',official_url:'https://vanban.chinhphu.vn/',effective_from:'2024-07-01',summary:'<img src=x onerror=alert(1)> Chỉ là căn cứ chung.'}],
+ clauses:[{question:'Quy định chung',status:'CANDIDATE_RETURNED',citation_ids:[fixture.initial.targets[0].evidence[0].reference.evidence_id],reason:null}]}
 const dir=process.env.ENG01_BROWSER_ARTIFACTS||new URL('../../reports/local/core022/browser',import.meta.url).pathname.replace(/^\/([A-Za-z]:)/,'$1')
 await mkdir(dir,{recursive:true})
 const b=await browserSession(dir)
@@ -49,6 +58,9 @@ try{
  assert(await js("document.querySelector('[data-testid=core-timeline]').innerText.includes('Môi trường thử nghiệm')"))
  assert.equal(await js("document.querySelectorAll('[data-testid=core-timeline] img').length"),0)
  assert(await js("document.querySelector('[data-testid=core-timeline]').innerText.includes('<img src=x onerror=alert(1)>')"))
+ assert(await js("document.querySelector('.core-reference')?.innerText.includes('Không phải bằng chứng xác minh vụ việc')"))
+ assert.equal(await js("document.querySelectorAll('.core-reference button,.core-reference img').length"),0)
+ assert.equal(await js("document.querySelectorAll('.core-evidence a').length"),0)
  await js("document.querySelector('.core-evidence button').click()")
  await wait("document.querySelector('.core-messages mark')")
  assert(await js("document.querySelector('.core-messages mark').textContent.length>0"))
