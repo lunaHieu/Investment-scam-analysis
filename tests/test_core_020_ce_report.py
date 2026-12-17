@@ -17,3 +17,12 @@ def test_report_keeps_qualification_gaps():
     assert report["qualification"]["precision"] is None
     assert report["ml_status"]=="NOT_RUN"
     assert all(row["provenance"]=="SIMULATED" for rows in report["transaction_results"].values() for row in rows)
+
+def test_scorer_counts_missing_scenario_as_fn():
+    from scripts.evaluate_core_020_ce import metrics
+    gold={"cases":{"a":{"expected_combinations":["C07"]}}}
+    result={"case_id":"a","combinations":[]}
+    report=metrics([result],gold)
+    assert report["exact_cases"]==0 and report["counts"]["FN"]==1
+    assert report["per_combination"]["C07"]["FN"]==1
+    assert report["residuals"][0]["case"]=="a"

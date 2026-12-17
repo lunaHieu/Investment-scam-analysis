@@ -177,6 +177,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--development-only",action="store_true")
+    parser.add_argument("--require-conformance",action="store_true",help="Fail on any measured scenario deviation")
     args=parser.parse_args()
     report=evaluate(include_confirmation=not args.development_only)
     args.output.parent.mkdir(parents=True,exist_ok=True)
@@ -189,7 +190,9 @@ def main():
     # Measurements may have errors without qualifying activation. Fail only on a contract invariant.
     invariants=all(r["turns"]<=3 and r["ml_calls"]==r["fusion_calls"]==0
         for mode in report["development_modes"].values() for r in mode["results"])
-    return int(bool(report["deviations"]) or not invariants)
+    residuals=any(mode["metrics"]["residuals"] for mode in report["development_modes"].values())
+    residuals=residuals or any(report.get(split,{}).get("metrics",{}).get("residuals",[]) for split in ("confirmation","final_challenge"))
+    return int(bool(report["deviations"]) or not invariants or (args.require_conformance and residuals))
 
 
 if __name__=="__main__":
