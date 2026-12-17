@@ -104,9 +104,9 @@ def metrics(results,gold):
         if actual!=expected:
             residuals.append(dict(case=result["case_id"],expected=sorted(expected),actual=sorted(actual),
                 cause="MISSING_LINK_OR_UNSUPPORTED_PHRASING" if expected-actual else "UNSUPPORTED_EXTRA_SCENARIO",
-                milestones=result["milestones"],
+                milestones=result.get("milestones",[]),
                 evidence=[dict(rule=s["rule_id"],state=s["state"],reason=s["reason"],locators=s["evidence"])
-                          for s in result["signals"] if s["rule_id"] in ("FIN_R01","FIN_R02","FIN_R03","FIN_R04","FIN_R06","FIN_R07","OBS_R09","REL_R02","REL_R03")]))
+                          for s in result.get("signals",[]) if s["rule_id"] in ("FIN_R01","FIN_R02","FIN_R03","FIN_R04","FIN_R06","FIN_R07","OBS_R09","REL_R02","REL_R03")]))
     return dict(cases=len(results),exact_cases=exact,counts=dict(counts),
                 per_combination={k:dict(v) for k,v in per_code.items()},residuals=residuals)
 
@@ -159,6 +159,14 @@ def evaluate(*,include_confirmation=True):
         cases=len(samples),p50_ms=median(samples),p95_ms=samples[int((len(samples)-1)*.95)],
         comparison_baseline="34c38d2 replay retained separately; 1.8 full-catalog baseline unavailable",
         repeatability="Local elapsed time, sequential synthetic workload, no external inference.")
+    baseline=json.loads((FOLDER/"baseline_34c38d2.json").read_text("utf8"))
+    report["baseline_comparison"]={}
+    for split in ("development","confirmation","final"):
+        _,baseline_gold=_load(split)
+        old=baseline["splits"][split]
+        latency=sorted(r["latency_ms"] for r in old)
+        report["baseline_comparison"][split]=dict(commit=baseline["commit"],metrics=metrics(old,baseline_gold),
+            cases=len(old),p50_ms=median(latency),p95_ms=latency[int((len(latency)-1)*.95)])
     report["qualification"]=dict(C="DOMAIN_TESTED",D="IMPLEMENTED_OFFLINE",E="EVALUATED_OFFLINE",
         activation="NOT_APPROVED",precision=None,recall=None,macro_f1=None,
         reason="Per-rule three-state sample requirement and independent natural-channel review not met. Scenario counts and exact errors reported separately.")
