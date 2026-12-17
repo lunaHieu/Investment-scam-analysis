@@ -35,3 +35,5 @@ from .shadow_routing import (
     EvidenceRef, GateResult, GatesSnapshot, GateStatus, MlStatus,
     ProcessingStatus, RiskLevel, RiskMaturity, TargetResult, TraceEvent,
 )
+
+from .core_session import CoreEvaluate, CoreAnswer, CoreReceipt
