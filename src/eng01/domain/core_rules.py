@@ -49,7 +49,7 @@ _OBLIGATION_RE = re.compile(
     r"\b(?P<obligation>phi mo khoa|phi xac minh|phi xu ly|phi bao tri|thue thu nhap|thue|dat coc|nop bu)\b"
 )
 _DEDUCTED_RE = re.compile(
-    r"\b(?:tru thang vao so du|tru vao so du|khau tru|khong (?:phai|can) (?:nop|dong|chuyen) them)\b"
+    r"\b(?:tru thang vao so du|tru vao so du|khau tru|khong (?:he )?(?:can (?:phai )?|phai |yeu cau )(?:nop|dong|chuyen) them)\b"
 )
 _OPTIONAL_FEE_RE = re.compile(
     r"\b(?:tuy chon|tu chon|khong bat buoc|rut thuong van mien phi)\b"
@@ -127,14 +127,15 @@ def _extract_target_id(raw_text: str, folded_text: str) -> tuple[str, bool]:
     match = _TARGET_RE.search(folded_text)
     if not match:
         return "DEFAULT_TARGET", False
-    start, _ = match.span("target")
-    prefix_words = len(folded_text[:start].split())
-    target_words = len(match.group("target").split())
-    raw_words = raw_text.split()
-    if prefix_words + target_words <= len(raw_words):
-        candidate = " ".join(raw_words[prefix_words:prefix_words + target_words]).rstrip(".,;!?")
+    # Map just the matched tokens. Punctuation adjoining a token is not its identity.
+    token = re.compile(r"[\w-]+")
+    index = sum(1 for _ in token.finditer(folded_text, 0, match.start()))
+    raw = list(token.finditer(unicodedata.normalize("NFC", raw_text)))
+    count = len(match.group().split())
+    candidate = " ".join(m.group() for m in raw[index:index + count])
+    if _fold(candidate) == match.group():
         return candidate, True
-    return match.group("target"), True
+    return match.group(), True
 
 
 def _identity(value: str) -> str:
@@ -143,9 +144,17 @@ def _identity(value: str) -> str:
 
 def _action_units(text: str):
     """Keep a withdrawal block and its payment condition together, never a later exception."""
-    boundaries = [0, *(m.end() for m in re.finditer(
-        r"(?<=[.!?;])\s+|,\s+(?=(?:nhưng|còn|riêng|phí giao|phí dịch vụ)\b)", text, re.I
-    )), len(text)]
+    boundaries = [0]
+    for separator in re.finditer(
+        r"(?<=[.!?;])\s+|,\s+(?=(?:nhưng|còn|riêng)\b)|(?:,\s*|\s+và\s+)(?=(?:phí|thuế)\b)",
+        text, re.I,
+    ):
+        left = _fold(text[boundaries[-1]:separator.start()])
+        if (re.match(r"(?:phí|thuế)\b", text[separator.end():], re.I)
+                and not separator.group().isspace() and not _EXTERNAL_PAY_RE.search(left)):
+            continue
+        boundaries.append(separator.end())
+    boundaries.append(len(text))
     pending = None
     for start, stop in zip(boundaries, boundaries[1:]):
         part = text[start:stop].rstrip()
@@ -186,7 +195,11 @@ def _precedes(first, second, times):
 
 def _retract(events, speaker_key, folded, turn, times):
     """Only a uniquely identified obligation of the original issuer may be withdrawn."""
-    if re.search(r"\b(?:khong huy|khong rut lai|chua|(?<!vua )neu|se huy|co the huy|dung huy)\b|\?", folded):
+    # An established withdrawal requires an assertion, not just a cancellation verb.
+    verb = _RETRACT_RE.search(folded)
+    before = folded[:verb.start()]
+    if (re.search(r"\b(?:khong|chua|se|co the|dung|de nghi|yeu cau|mong|muon|dinh|vi du|gia su|trich dan)\b", before)
+            or re.search(r"\b(?<!vua )neu\b|[?“”\x22]", folded)):
         return False
     named = {m.group() for m in _OBLIGATION_RE.finditer(folded)}
     generic_fee = re.search(r"\bphi(?:\s+(?:cho|goi|quy|du an|khoan dau tu)\b|[.,;!]|$)", folded)
