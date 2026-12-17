@@ -1,4 +1,4 @@
-import {useEffect,useId,useMemo,useRef,useState} from 'react'
+import {useEffect,useLayoutEffect,useId,useMemo,useRef,useState} from 'react'
 import {ApiError} from './agent-api'
 import {readIntake} from './assessment-api'
 import {appendMessage,markedSource,readTimeline,seedCase,sendCore} from './core-api'
@@ -39,7 +39,7 @@ export function CoreTimeline({token,requestId,expiresAt,disabled=false,onDirty,o
   generation.current++;controller.current?.abort();controller.current=null;lock.current=false
   setLoaded(null);setPending(null);setAnswer('');setMessage('');setSpeaker('');setActive(null);setBusy(false)
  }
- useEffect(()=>{
+ useLayoutEffect(()=>{
   clear();setOpened(false);setMissing(false);setError('');setNotice('');setNeedsReload(false)
   seen.current=false;minimumVersion.current=0;setExpired(false)
   return()=>{generation.current++;controller.current?.abort();callbacks.current.onDirty(false)}
