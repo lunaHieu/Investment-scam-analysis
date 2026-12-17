@@ -11,7 +11,7 @@ from .core_rules import _extract_target_id, _fold, _identity, _infer_role, _prec
 from .core_fin_migration import migrate_fin_observations
 from .normalization import normalize_text, original_span
 from .transaction_rules import evaluate_transactions
-from .core_extension_scope import clauses, speech_state, negated, amount
+from .core_extension_scope import clauses, speech_state, negated, amount, retraction_applies
 
 RULE_IDS = tuple(
     [f"FIN_R{i:02}" for i in range(1,8)] + [f"OBS_R{i:02}" for i in range(1,11)]
@@ -148,6 +148,8 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
     cancellations=[]
     def add(rule,state,target,party,action,turn,refs,reason,prov,**kw):
         target=names.setdefault(_identity(target),target) if target else None
+        if any(rule.startswith(g) for g in disabled_groups):
+            state="SKIPPED_BY_EXPERIMENT"
         item=Signal(f"x{len(signals)+1}",rule,state,target,party,action,turn,refs,reason,prov,**kw)
         signals.append(item)
         return item
@@ -186,11 +188,12 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
             scope=speech_state(text,start,end)
             excluded=scope=="EXCLUDED"
             if re.search(r"\bhuy yeu cau\b",f) and not re.search(r"\b(?:khong|chua|se|neu|de nghi)\b",f) and not scope:
-                cancellations.append((bound,party,action,turn,refs,cs.provenance))
+                cancellations.append((bound,party,action,turn,refs,cs.provenance,part))
+                excluded=True
             for rule,patterns in PATTERNS.items():
                 if not re.search(HINTS[rule],f):continue
                 complete=all(re.search(p,f) for p in patterns)
-                state=scope or ("EXCLUDED" if negated(rule,part) else "MATCHED" if complete else "UNKNOWN")
+                state=scope or ("EXCLUDED" if excluded or negated(rule,part) else "MATCHED" if complete else "UNKNOWN")
                 if state=="MATCHED" and (not bound or not party or cs.provenance!="USER_PROVIDED"):
                     state="UNKNOWN"
                 value,currency=amount(part)
@@ -251,13 +254,15 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
                 if not valid_host:
                     state="UNKNOWN"
                 add(rule,state,target,party,action,turn,refs,"MALFORMED_URL" if not valid_host else "VERSIONED_URL_REFERENCE" if state!="NOT_CONFIGURED" else "URL_REFERENCE_MISSING",cs.provenance,recipient=recipient)
-    for target,party,action,turn,refs,provenance in cancellations:
+    for target,party,action,turn,refs,provenance,cancellation_text in cancellations:
         if not all((target,party,action)) or provenance!="USER_PROVIDED":continue
         signals=[replace(s,state="EXCLUDED",reason="AUTHORIZED_ACTION_RETRACTION",evidence=(*s.evidence,*refs))
                  if ((s.turn<turn and (not case.messages or _precedes(s.turn-1,turn-1,[m.occurred for m in case.messages])))
                      or (s.turn==turn and all(e.source_id==refs[0].source_id and e.end<=refs[0].start for e in s.evidence)))
                  and s.target and _identity(s.target)==_identity(target)
-                 and s.party==party and s.action==action else s for s in signals]
+                 and s.party==party and s.action==action
+                 and retraction_applies(s.rule_id,cancellation_text," ".join(bysource[e.source_id].source.content[e.start:e.end] for e in s.evidence))
+                 else s for s in signals]
     # Domain T outputs must bind to an observed, explicit payment request with the same target/recipient.
     if transactions is not None and "T" not in disabled_groups:
         for mid,qid in (transaction_links or {}).items():
@@ -284,6 +289,7 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
         if p.rule_id!="FIN_R04" or p.state!="MATCHED" or not p.recipient:continue
         msg=case.messages[p.turn-1] if case.messages else None
         at=msg.occurred.at if msg else None
+        valid_refs=[]
         for ref in config.references:
             if (at is None or ref.get("scope")!="BENEFICIARY_AUTHORITY" or ref.get("provenance") not in ("REFERENCE","SIMULATED")
                     or not ref.get("source_id") or not ref.get("version") or ref.get("authorized") is not True):continue
@@ -291,6 +297,15 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
             valid=lambda k:datetime.fromisoformat(ref[k])
             if not valid("published_at")<=at or not valid("valid_from")<=at<valid("valid_until"):continue
             if ref.get("revoked_at") and valid("revoked_at")<=at:continue
+            valid_refs.append(ref)
+        allow=any(r.get("authorizes_collection") is True and r["provenance"]=="REFERENCE" for r in valid_refs)
+        deny=any(r.get("denies_collection") is True for r in valid_refs)
+        if allow and deny:
+            add("REL_R03","UNKNOWN",p.target,p.party,p.action,p.turn,p.evidence,
+                "CONFLICTING_AUTHORITY_REFERENCES","REFERENCE",recipient=p.recipient,
+                dependencies=tuple(r["source_id"] for r in valid_refs))
+            continue
+        for ref in valid_refs:
             if ref.get("authorizes_collection") is True and ref["provenance"]=="REFERENCE":
                 signals=[replace(s,state="EXCLUDED",reason="VERIFIED_COLLECTION_AUTHORITY")
                          if s.signal_id==p.signal_id else s for s in signals]

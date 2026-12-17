@@ -59,8 +59,16 @@ def test_amount_cannot_borrow_suffix_of_thousands_group():
     assert not any(s.rule_id=="REL_R02" and s.state=="MATCHED" for s in signals)
 
 
+def test_wrong_fee_retraction_not_retraction_of_topup():
+    _,scenarios=run(PROFILES["C07"]+["Gói A, yêu cầu P01. Hủy yêu cầu nộp phí sao kê."])
+    assert "C07" in {s.code for s in scenarios}
 
 
+def test_topup_cancellation_keeps_unrelated_recruitment_observation():
+    signals,scenarios=run([RECRUIT+" "+PRESSURE,
+        "Gói A, yêu cầu P01. Hủy yêu cầu nạp P01."])
+    assert "C07" not in {s.code for s in scenarios}
+    assert any(s.rule_id=="FIN_R06" and s.state=="MATCHED" for s in signals)
 
 
 @pytest.mark.parametrize("warning",["Cảnh báo: ","Ví dụ: "])
@@ -89,8 +97,17 @@ def test_same_source_multiple_recipients_is_unknown_for_transaction_join():
     assert "C09" not in {s.code for s in scenarios}
 
 
+def test_reference_with_mutually_exclusive_assertions_cannot_exclude_payment():
+    ref=reference()
+    ref.update(provenance="REFERENCE",authorizes_collection=True,denies_collection=True)
+    signals,_=run(PROFILES["C04"],config=ExtensionConfig(references=(ref,)))
+    assert not any(s.rule_id=="FIN_R04" and s.reason=="VERIFIED_COLLECTION_AUTHORITY" for s in signals)
 
 
+@pytest.mark.parametrize("disabled",["OBS_R06","OBS_R02"])
+def test_ablation_removes_dependencies_before_relations(disabled):
+    _,scenarios=run(PROFILES["C03"],disabled_groups=(disabled,))
+    assert "C03" not in {s.code for s in scenarios}
 
 
 def test_fin01_missing_target_does_not_generate_new_target_from_partial_scope():

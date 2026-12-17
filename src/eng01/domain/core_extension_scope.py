@@ -47,3 +47,14 @@ def amount(text):
     if token.count(".")+token.count(",")>1 or re.search(r"[.,]\d{3}$",token):
         return None,m[2]
     return Decimal(token.replace(",",".")),m[2]
+
+def retraction_applies(rule,cancellation,evidence):
+    f=_fold(cancellation)
+    payment_rules={"PAY","OBS_R02","FIN_R04","FIN_R05","OBS_R10"}
+    charge=re.search(r"\b(?:phi|thue|dat coc)(?: [a-z]+){0,2}",f)
+    if charge:
+        label=re.split(r"\s+(?:cho|cua|goi|quy)\b",charge[0],maxsplit=1)[0]
+        return rule in payment_rules and bool(re.search(r"\b"+re.escape(label)+r"\b",_fold(evidence)))
+    if re.search(r"\b(?:nap|nop|chuyen|thanh toan)\b",f):
+        return rule in payment_rules
+    return True
