@@ -1,0 +1,432 @@
+{
+  "baseline_commit": "627829d",
+  "verified_code_commit": "4e1e08e",
+  "independence": "Fresh synthetic challenge design plus a separate reviewer context. Not natural-channel or independent human qualification.",
+  "baseline": {
+    "cases": 28,
+    "failed": 20,
+    "passed": 8,
+    "tests": [
+      {
+        "name": "test_neutral_tail_does_not_cancel_clear_recruitment[ B\\u1ea3n th\\xf4ng b\\xe1o sau l\\xe0 v\\xed d\\u1ee5 v\\u1ec1 h\\u1ee3p \\u0111\\u1ed3ng.]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "FAIL"
+      },
+      {
+        "name": "test_neutral_tail_does_not_cancel_clear_recruitment[ T\\xf4i \\u0111ang \\u0111\\u1ecdc t\\xe0i li\\u1ec7u \\u201cquy t\\u1eafc giao d\\u1ecbch\\u201d.]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "FAIL"
+      },
+      {
+        "name": "test_neutral_tail_does_not_cancel_clear_recruitment[ Ph\\xed sao k\\xea kh\\xf4ng b\\u1eaft bu\\u1ed9c.]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_instruction_to_be_truthful_not_false_purpose[B\\u1ea1n ph\\u1ea3i chuy\\u1ec3n ti\\u1ec1n \\u0111\\u1ea7u t\\u01b0, nh\\u01b0ng kh\\xf4ng \\u0111\\u01b0\\u1ee3c n\\xf3i d\\u1ed1i m\\u1ee5c \\u0111\\xedch v\\u1edbi ng\\xe2n h\\xe0ng.]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "FAIL"
+      },
+      {
+        "name": "test_instruction_to_be_truthful_not_false_purpose[B\\u1ea1n ph\\u1ea3i chuy\\u1ec3n ti\\u1ec1n \\u0111\\u1ea7u t\\u01b0 v\\xe0 kh\\xf4ng khai sai m\\u1ee5c \\u0111\\xedch v\\u1edbi ng\\xe2n h\\xe0ng.]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_instruction_to_be_truthful_not_false_purpose[B\\u1ea1n ph\\u1ea3i chuy\\u1ec3n ti\\u1ec1n \\u0111\\u1ea7u t\\u01b0, tuy\\u1ec7t \\u0111\\u1ed1i \\u0111\\u1eebng n\\xf3i d\\u1ed1i ng\\xe2n h\\xe0ng.]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "FAIL"
+      },
+      {
+        "name": "test_negated_indirect_reward_not_a_guaranteed_reward[Kh\\xf4ng nh\\u1eadn hoa h\\u1ed3ng t\\u1eeb v\\u1ed1n g\\xf3p c\\u1ee7a c\\u1ea5p gi\\xe1n ti\\u1ebfp khi tuy\\u1ec3n ng\\u01b0\\u1eddi \\u0111\\u1ea7u t\\u01b0.]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "FAIL"
+      },
+      {
+        "name": "test_negated_indirect_reward_not_a_guaranteed_reward[Tuy\\u1ec3n ng\\u01b0\\u1eddi \\u0111\\u1ea7u t\\u01b0 nh\\u01b0ng kh\\xf4ng \\u0111\\u01b0\\u1ee3c h\\u01b0\\u1edfng th\\u01b0\\u1edfng t\\u1eeb ti\\u1ec1n g\\xf3p c\\u1ee7a c\\u1ea5p hai.]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "FAIL"
+      },
+      {
+        "name": "test_decimal_amounts_do_not_break_event_boundaries[1.5]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "FAIL"
+      },
+      {
+        "name": "test_decimal_amounts_do_not_break_event_boundaries[1,5]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "FAIL"
+      },
+      {
+        "name": "test_amount_cannot_borrow_suffix_of_thousands_group",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_wrong_fee_retraction_not_retraction_of_topup",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "FAIL"
+      },
+      {
+        "name": "test_topup_cancellation_keeps_unrelated_recruitment_observation",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "FAIL"
+      },
+      {
+        "name": "test_scoped_url_warning_never_asserts_brand_mismatch[C\\u1ea3nh b\\xe1o: ]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "FAIL"
+      },
+      {
+        "name": "test_scoped_url_warning_never_asserts_brand_mismatch[V\\xed d\\u1ee5: ]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "FAIL"
+      },
+      {
+        "name": "test_question_scope_is_per_action_not_whole_target",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_recipient_prefix_cannot_match_longer_token",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "FAIL"
+      },
+      {
+        "name": "test_same_source_multiple_recipients_is_unknown_for_transaction_join",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "FAIL"
+      },
+      {
+        "name": "test_reference_with_mutually_exclusive_assertions_cannot_exclude_payment",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "FAIL"
+      },
+      {
+        "name": "test_ablation_removes_dependencies_before_relations[OBS_R06]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "FAIL"
+      },
+      {
+        "name": "test_ablation_removes_dependencies_before_relations[OBS_R02]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_fin01_missing_target_does_not_generate_new_target_from_partial_scope",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_new_context_keeps_inference_off_after_answer",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_question_not_a_payment_instruction",
+        "file": "tests.test_core_020_de_reviewer",
+        "status": "FAIL"
+      },
+      {
+        "name": "test_later_recipient_from_other_investment_not_borrowed",
+        "file": "tests.test_core_020_de_reviewer",
+        "status": "FAIL"
+      },
+      {
+        "name": "test_unselected_personal_option_not_scored",
+        "file": "tests.test_core_020_de_reviewer",
+        "status": "FAIL"
+      },
+      {
+        "name": "test_migrated_payment_cannot_borrow_last_action",
+        "file": "tests.test_core_020_de_reviewer",
+        "status": "PASS"
+      },
+      {
+        "name": "test_sum_mode_does_not_double_count_copied_recruitment",
+        "file": "tests.test_core_020_de_scoring",
+        "status": "FAIL"
+      }
+    ]
+  },
+  "final": {
+    "cases": 44,
+    "failed": 0,
+    "passed": 44,
+    "tests": [
+      {
+        "name": "test_neutral_tail_does_not_cancel_clear_recruitment[ B\\u1ea3n th\\xf4ng b\\xe1o sau l\\xe0 v\\xed d\\u1ee5 v\\u1ec1 h\\u1ee3p \\u0111\\u1ed3ng.]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_neutral_tail_does_not_cancel_clear_recruitment[ T\\xf4i \\u0111ang \\u0111\\u1ecdc t\\xe0i li\\u1ec7u \\u201cquy t\\u1eafc giao d\\u1ecbch\\u201d.]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_neutral_tail_does_not_cancel_clear_recruitment[ Ph\\xed sao k\\xea kh\\xf4ng b\\u1eaft bu\\u1ed9c.]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_instruction_to_be_truthful_not_false_purpose[B\\u1ea1n ph\\u1ea3i chuy\\u1ec3n ti\\u1ec1n \\u0111\\u1ea7u t\\u01b0, nh\\u01b0ng kh\\xf4ng \\u0111\\u01b0\\u1ee3c n\\xf3i d\\u1ed1i m\\u1ee5c \\u0111\\xedch v\\u1edbi ng\\xe2n h\\xe0ng.]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_instruction_to_be_truthful_not_false_purpose[B\\u1ea1n ph\\u1ea3i chuy\\u1ec3n ti\\u1ec1n \\u0111\\u1ea7u t\\u01b0 v\\xe0 kh\\xf4ng khai sai m\\u1ee5c \\u0111\\xedch v\\u1edbi ng\\xe2n h\\xe0ng.]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_instruction_to_be_truthful_not_false_purpose[B\\u1ea1n ph\\u1ea3i chuy\\u1ec3n ti\\u1ec1n \\u0111\\u1ea7u t\\u01b0, tuy\\u1ec7t \\u0111\\u1ed1i \\u0111\\u1eebng n\\xf3i d\\u1ed1i ng\\xe2n h\\xe0ng.]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_negated_indirect_reward_not_a_guaranteed_reward[Kh\\xf4ng nh\\u1eadn hoa h\\u1ed3ng t\\u1eeb v\\u1ed1n g\\xf3p c\\u1ee7a c\\u1ea5p gi\\xe1n ti\\u1ebfp khi tuy\\u1ec3n ng\\u01b0\\u1eddi \\u0111\\u1ea7u t\\u01b0.]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_negated_indirect_reward_not_a_guaranteed_reward[Tuy\\u1ec3n ng\\u01b0\\u1eddi \\u0111\\u1ea7u t\\u01b0 nh\\u01b0ng kh\\xf4ng \\u0111\\u01b0\\u1ee3c h\\u01b0\\u1edfng th\\u01b0\\u1edfng t\\u1eeb ti\\u1ec1n g\\xf3p c\\u1ee7a c\\u1ea5p hai.]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_decimal_amounts_do_not_break_event_boundaries[1.5]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_decimal_amounts_do_not_break_event_boundaries[1,5]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_amount_cannot_borrow_suffix_of_thousands_group",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_wrong_fee_retraction_not_retraction_of_topup",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_topup_cancellation_keeps_unrelated_recruitment_observation",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_scoped_url_warning_never_asserts_brand_mismatch[C\\u1ea3nh b\\xe1o: ]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_scoped_url_warning_never_asserts_brand_mismatch[V\\xed d\\u1ee5: ]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_question_scope_is_per_action_not_whole_target",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_recipient_prefix_cannot_match_longer_token",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_same_source_multiple_recipients_is_unknown_for_transaction_join",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_reference_with_mutually_exclusive_assertions_cannot_exclude_payment",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_ablation_removes_dependencies_before_relations[OBS_R06]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_ablation_removes_dependencies_before_relations[OBS_R02]",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_fin01_missing_target_does_not_generate_new_target_from_partial_scope",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_new_context_keeps_inference_off_after_answer",
+        "file": "tests.test_core_020_de_fresh",
+        "status": "PASS"
+      },
+      {
+        "name": "test_question_not_a_payment_instruction",
+        "file": "tests.test_core_020_de_reviewer",
+        "status": "PASS"
+      },
+      {
+        "name": "test_later_recipient_from_other_investment_not_borrowed",
+        "file": "tests.test_core_020_de_reviewer",
+        "status": "PASS"
+      },
+      {
+        "name": "test_unselected_personal_option_not_scored",
+        "file": "tests.test_core_020_de_reviewer",
+        "status": "PASS"
+      },
+      {
+        "name": "test_migrated_payment_cannot_borrow_last_action",
+        "file": "tests.test_core_020_de_reviewer",
+        "status": "PASS"
+      },
+      {
+        "name": "test_sum_mode_does_not_double_count_copied_recruitment",
+        "file": "tests.test_core_020_de_scoring",
+        "status": "PASS"
+      },
+      {
+        "name": "test_question_with_spacing_does_not_match_payment[?]",
+        "file": "tests.test_core_020_de_confirmation",
+        "status": "PASS"
+      },
+      {
+        "name": "test_question_with_spacing_does_not_match_payment[ ?]",
+        "file": "tests.test_core_020_de_confirmation",
+        "status": "PASS"
+      },
+      {
+        "name": "test_valid_assertion_still_matches_warning_reference",
+        "file": "tests.test_core_020_de_confirmation",
+        "status": "PASS"
+      },
+      {
+        "name": "test_fractional_usd_increase[,]",
+        "file": "tests.test_core_020_de_confirmation",
+        "status": "PASS"
+      },
+      {
+        "name": "test_fractional_usd_increase[.]",
+        "file": "tests.test_core_020_de_confirmation",
+        "status": "PASS"
+      },
+      {
+        "name": "test_ambiguous_grouping_is_not_a_fraction",
+        "file": "tests.test_core_020_de_confirmation",
+        "status": "PASS"
+      },
+      {
+        "name": "test_truthful_bank_instruction_is_not_false_purpose[B\\u1ea1n ph\\u1ea3i chuy\\u1ec3n ti\\u1ec1n v\\xe0 kh\\xf4ng n\\xean khai sai m\\u1ee5c \\u0111\\xedch v\\u1edbi ng\\xe2n h\\xe0ng.]",
+        "file": "tests.test_core_020_de_confirmation",
+        "status": "PASS"
+      },
+      {
+        "name": "test_truthful_bank_instruction_is_not_false_purpose[B\\u1ea1n ph\\u1ea3i chuy\\u1ec3n ti\\u1ec1n nh\\u01b0ng \\u0111\\u1eebng n\\xf3i d\\u1ed1i ng\\xe2n h\\xe0ng.]",
+        "file": "tests.test_core_020_de_confirmation",
+        "status": "PASS"
+      },
+      {
+        "name": "test_nonmandatory_reward_is_not_positive_indirect_reward",
+        "file": "tests.test_core_020_de_confirmation",
+        "status": "PASS"
+      },
+      {
+        "name": "test_scope_does_not_lose_earlier_assertion_when_later_quote_is_unrelated",
+        "file": "tests.test_core_020_de_confirmation",
+        "status": "PASS"
+      },
+      {
+        "name": "test_partial_retraction_retains_recruitment[\\u0110\\u1ea1i di\\u1ec7n Nam]",
+        "file": "tests.test_core_020_de_confirmation",
+        "status": "PASS"
+      },
+      {
+        "name": "test_partial_retraction_retains_recruitment[\\u0110\\u1ea1i di\\u1ec7n Kh\\xe1c]",
+        "file": "tests.test_core_020_de_confirmation",
+        "status": "PASS"
+      },
+      {
+        "name": "test_conflicting_documents_do_not_authorize_exclusion",
+        "file": "tests.test_core_020_de_confirmation",
+        "status": "PASS"
+      },
+      {
+        "name": "test_receiver_delimiter_is_part_of_identity",
+        "file": "tests.test_core_020_de_confirmation",
+        "status": "PASS"
+      },
+      {
+        "name": "test_parent_ablation_removes_relation",
+        "file": "tests.test_core_020_de_confirmation",
+        "status": "PASS"
+      },
+      {
+        "name": "test_duplicate_sum_remains_one_behavior_with_different_source_ids",
+        "file": "tests.test_core_020_de_confirmation",
+        "status": "PASS"
+      }
+    ]
+  },
+  "runtime": {
+    "ml": "DEFERRED",
+    "enabled_fin_url_rules": 0,
+    "production_policy_changed": false
+  },
+  "checks": {
+    "core": 499,
+    "head_non_integration": 1513,
+    "local_non_integration": 1691,
+    "integration_deselected": 54,
+    "replay": "PASS",
+    "architecture": "PASS",
+    "old_probes": [
+      17,
+      13
+    ]
+  },
+  "remaining_deviations": [],
+  "locks": {
+    "baseline_commit": "627829d",
+    "scope": "Offline D2-D3/E; disabled runtime rules; ML deferred",
+    "cases": [
+      {
+        "locked_file": "tests/test_core_020_de_fresh.py",
+        "sha256": "02780996c25b4fd872804ef43712505bad9fcd34823044997e4cf9272f3b8705",
+        "cases": 23,
+        "baseline_failed": 16,
+        "purpose": "challenge on archived baseline"
+      },
+      {
+        "locked_file": "tests/test_core_020_de_reviewer.py",
+        "sha256": "447aa598e28c9d819a1f98909a6f62e569b4ac34117a6c2d148ccf98cc4da875",
+        "cases": 4,
+        "baseline_failed": 3,
+        "purpose": "challenge on archived baseline"
+      },
+      {
+        "locked_file": "tests/test_core_020_de_scoring.py",
+        "sha256": "ef013e089a0a5dc5086169e03fb88f7e2e1befac0f45c45b23fe8ba9a5594b16",
+        "cases": 1,
+        "baseline_failed": 1,
+        "purpose": "challenge on archived baseline"
+      },
+      {
+        "locked_file": "tests/test_core_020_de_confirmation.py",
+        "sha256": "c5e5c6607af84d63470e93d4fd94b8375c10ee942fe45f44e81c61f709ee147c",
+        "cases": 16,
+        "baseline_failed": null,
+        "purpose": "confirmation after repairs"
+      }
+    ],
+    "limits": "Synthetic challenge samples designed during review, not independent human or natural-channel qualification."
+  }
+}

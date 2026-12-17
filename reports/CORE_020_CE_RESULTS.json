@@ -4431,5 +4431,6 @@
       "root_cause": "Accent folding treated gọi hotline as investment target gói hotline",
       "fixed_by": "ba86d22"
     }
-  }
+  },
+  "subsequent_review": "CORE_020_DE_REVIEW_RESULTS.json; baseline627829d exposed20/28 challenge deviations; source repaired at4e1e08e."
 }

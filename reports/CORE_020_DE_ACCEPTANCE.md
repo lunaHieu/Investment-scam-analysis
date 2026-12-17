@@ -1,3 +1,5 @@
+> Review mới trên 627829d phát hiện 20/28 ca lệch. Đã sửa và kiểm lại tại 4e1e08e, đạt 44/44 đối chứng. Xem [review và bản sửa](CORE_020_DE_REVIEW_627829D.md). Các số dưới đây là mốc bàn giao trước review.
+
 # CORE 020 · Bàn giao triển khai và đánh giá C–E ngoại tuyến
 
 Đã hoàn tất phạm vi triển khai ngoại tuyến D2–D3 và phép đo E. Mã nguồn được kiểm riêng tại commit `5713f95`, từ mốc tiếp tục `9647504`. A1–B5 vẫn giữ mốc đã nghiệm thu `34c38d2`. Đề nghị chủ dự án review kết quả bàn giao. Chưa đủ điều kiện bật luật hoặc phát hành.
