@@ -1,5 +1,8 @@
 # Kiến trúc và ranh giới module ENG01
 
+**Cập nhật kế hoạch 17/12/2026:** [Lộ trình hoàn thiện bốn khối đang chờ duyệt. Giữ luồng đã duyệt; tài liệu kế hoạch không xác nhận embedding/LLM hoặc toàn bộ scenario runtime đã được triển khai.](planning/AI_AGENT_DELIVERY_PLAN.md)
+
+
 Quyết định ARC-01, phiên bản eng01-boundaries-1.0, ngày 13/12/2026. Áp dụng trong một repo ENG01. Các quy tắc nghiệp vụ tiếp tục theo ADD-01/02/03; thay đổi này tổ chức mã nguồn và chiều phụ thuộc, không đổi ngưỡng, thang điểm hoặc hợp đồng MFI.
 
 ## 1. Kiểu tổ chức

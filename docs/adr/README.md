@@ -1,5 +1,8 @@
 # Quyết định kỹ thuật — đợt rà soát 13/12/2026
 
+**Cập nhật kế hoạch 17/12/2026:** [Kế hoạch tích hợp ADR vào bốn khối đang chờ duyệt. BGE-M3/Qwen/reranker vẫn là các phương án cần đánh giá, chưa có model thắng được nghiệm thu.](../planning/AI_AGENT_DELIVERY_PLAN.md)
+
+
 Phạm vi: giải quyết bốn quyết định trước khi tiếp tục detector/ML, sau đó rà rulebase theo yêu cầu chủ dự án. Đây là quyết định làm việc và phương án đánh giá, không phải kết quả benchmark hoặc phê duyệt của người rà soát. ML vẫn tạm hoãn; không tải model/dataset, không cài dependency, không đổi runtime trong đợt này.
 
 | Quyết định | Chốt làm việc | Chưa được kết luận |
