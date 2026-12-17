@@ -14,6 +14,6 @@ F6 backend unit + realPG/HTTP; TS tests/check/build; headless browser desktop/mo
 F7 no source overwrite or push/merge of Anti; small reviewable commits; one final report with residuals/limits.
 ## API
 GET /internal/v1/core/cases/{request_id}/session/timeline, shares CORE021 flag+owner+TTL. CoreTimeline schema core-timeline.1: request_id,state_version,offset_unit=CODE_POINT,receipt,case_input,targets[{target_id,evidence[{reference,availability,matched_text}]}].
-CaseInput current snapshot only; references absent from case input are EXTERNAL and textnull. Invalid in-case span ->503. Return no owner credentials/DBinternals. Reuse existing load+snapshot validation; no raw snapshot exposure.
+CaseInput current snapshot only; Only genuinely external non-user references absent from case input are EXTERNAL with textnull; missing USER_PROVIDED/USER_REPORTED source binding fails closed with503. Invalid in-case span ->503. Return no owner credentials/DBinternals. Reuse existing load+snapshot validation; no raw snapshot exposure.
 ## UI boundary
 Embed CoreTimeline in selected owner CaseHistory, reuse styling and credential memory. Append/answer mutations through existingCORE021 API. Initial seed from authenticated readIntake sources only on explicit start, speaker unknown unless supplied. Block other mutations/navigation while CORE draft/pending. Credentials/source text never stored in localStorage/sessionStorage/URL. Respect selected-case expiry and abort/ignore obsolete calls.

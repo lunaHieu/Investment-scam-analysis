@@ -1,7 +1,10 @@
 # Thứ tự ưu tiên triển khai ENG01
 
+**CORE 022 đã hoàn thành phần mềm nội bộ.** [Báo cáo giao diện hồ sơ/timeline](../reports/CORE_022_ACCEPTANCE.md): trạng thái tạm, câu hỏi đang chờ và bằng chứng theo khoản, gửi lại an toàn và kiểm thử qua PostgreSQL thật. API thử, luật và ML thật vẫn tắt mặc định; chưa có Agent thật trong đường runtime này. CAS-06 còn IN_PROGRESS vì chưa có giao diện event/snapshot và kho lịch sử đầu vào đầy đủ. Đề xuất block kế tiếp: nối provider Agent kiểm ngữ cảnh vào CORE qua hợp đồng hiện có, có tập đối chứng và trace, giữ policy quyết định tại CORE; cần duyệt trước khi làm.
 
-**CORE 021 đã bàn giao nội bộ.** [Kết quả PostgreSQL/HTTP, restart, CAS và TTL](../reports/CORE_021_ACCEPTANCE.md), mã kiểm bfc7b5b. Route thử tắt mặc định, luật và ML thật giữ tắt. ML do Anti phụ trách riêng. Bước đề xuất tiếp theo là duyệt nghiệm thu rồi nối giao diện hồ sơ/timeline vào đường thử, hiển thị rõ demo và thiếu provider. CAS-05 còn IN_PROGRESS; chưa đóng triển khai public hoặc đánh giá dữ liệu thực.
+
+
+**CORE 021 đã bàn giao nội bộ.** [Kết quả PostgreSQL/HTTP, restart, CAS và TTL](../reports/CORE_021_ACCEPTANCE.md), mã kiểm bfc7b5b. Route thử tắt mặc định, luật và ML thật giữ tắt. ML do Anti phụ trách riêng. Phần nối giao diện hồ sơ/timeline được tiếp tục tại CORE 022 bên trên. CAS-05 còn IN_PROGRESS; chưa đóng triển khai public hoặc đánh giá dữ liệu thực.
 
 Các mốc bên dưới được giữ làm lịch sử phạm vi và phụ thuộc; không hiểu dòng ML hoãn lịch sử là cấm thí nghiệm đã giao riêng cho Anti.
 
