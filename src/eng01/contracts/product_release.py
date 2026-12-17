@@ -9,7 +9,7 @@ from .schemas import Contract
 
 Id = Annotated[str, Field(min_length=1, max_length=160, pattern=r"^[A-Za-z0-9_.:/-]+$")]
 Sha256 = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
-Finite = Annotated[float, Field(allow_inf_nan=False)]
+Finite = Annotated[float, Field(allow_inf_nan=False, strict=True)]
 Scope = Literal["SOFTWARE_INTERNAL", "EXPERIMENTAL_PILOT", "PRODUCTION"]
 
 
@@ -39,6 +39,9 @@ class MetricGatePolicy(Contract):
     data_sha256: Sha256
     profile: Id
     language: Id
+    slice_id: Id
+    sampling_unit: Id
+    operating_point_id: Id
     operator: Literal["le", "ge", "eq"]
     threshold: Finite
     min_n: Annotated[int, Field(ge=1, strict=True)]
@@ -58,9 +61,18 @@ class MetricGatePolicy(Contract):
             raise ValueError("Policy approval identity and timestamp must be paired")
         return self
 
+    def review_digest(self) -> str:
+        """Bind evidence to the approved metric, cohort and evaluation protocol."""
+        raw = json.dumps(self.model_dump(mode="json"), sort_keys=True, ensure_ascii=False,
+                         separators=(",", ":"), allow_nan=False).encode("utf-8")
+        return hashlib.sha256(raw).hexdigest()
+
 
 class MetricEvidence(Contract):
     policy_id: Id
+    policy_sha256: Sha256
+    evaluation_started_at: AwareDatetime
+    evaluation_completed_at: AwareDatetime
     component_sha256: Sha256
     data_sha256: Sha256
     profile: Id
@@ -73,6 +85,8 @@ class MetricEvidence(Contract):
 
     @model_validator(mode="after")
     def interval_contains_estimate(self) -> Self:
+        if self.evaluation_completed_at < self.evaluation_started_at:
+            raise ValueError("Evaluation cannot complete before it starts")
         if self.lower_95 is not None and self.lower_95 > self.value:
             raise ValueError("Lower bound exceeds estimate")
         if self.upper_95 is not None and self.upper_95 < self.value:

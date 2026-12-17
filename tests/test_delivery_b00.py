@@ -119,11 +119,17 @@ def quality_manifest(**changes):
     policy = dict(policy_id="false-hit", component_name="reference_kn",
                   component_version="kb1", metric_name="false_hit_rate",
                   data_release="independent-v1", data_sha256="d" * 64,
-                  profile="VI", language="vi", operator="le", threshold=0.01,
+                  profile="VI", language="vi", slice_id="vi-telegram-benign",
+                  sampling_unit="campaign_group", operating_point_id="op-locked-v1",
+                  operator="le", threshold=0.01,
                   min_n=300, confidence_basis="ZERO_UPPER_95", hardware_id="cpu-test",
                   approver="PROJECT_OWNER",
-                  approved_at=datetime(2026, 12, 17, tzinfo=timezone.utc))
-    evidence = dict(policy_id="false-hit", component_sha256="b" * 64,
+                  approved_at=datetime(2026, 12, 15, tzinfo=timezone.utc))
+    policy = contracts.MetricGatePolicy(**policy)
+    evidence = dict(policy_id="false-hit", policy_sha256=policy.review_digest(),
+                    evaluation_started_at=datetime(2026, 12, 16, tzinfo=timezone.utc),
+                    evaluation_completed_at=datetime(2026, 12, 16, 1, tzinfo=timezone.utc),
+                    component_sha256="b" * 64,
                     data_sha256="d" * 64, profile="VI", hardware_id="cpu-test",
                     sample_count=300, value=0.0, report_sha256="e" * 64)
     values = dict(scope="EXPERIMENTAL_PILOT", quality_policies=(policy,),
@@ -175,7 +181,8 @@ def test_b00_zero_errors_small_sample_cannot_claim_one_percent_bound():
     assert result.quality_qualified
     assert result.activation_allowed is False
     too_strict = m.quality_policies[0].model_copy(update={"threshold": 0.005})
-    result = api()(approved(m.model_copy(update={"quality_policies": (too_strict,)})),
+    result = api()(approved(m.model_copy(update={"quality_policies": (too_strict,),
+        "metric_evidence": (m.metric_evidence[0].model_copy(update={"policy_sha256": too_strict.review_digest()}),)})),
                    (capability(),))
     assert "METRIC_FAILED:false-hit" in result.blocked_gates
 
@@ -202,7 +209,9 @@ def test_b00_unsigned_policy_is_not_qualified_even_with_owner_release_approval()
 def test_b00_confidence_bound_required_not_replaced_by_point():
     m = quality_manifest()
     policy = m.quality_policies[0].model_copy(update={"confidence_basis": "UPPER_95"})
-    result = api()(approved(m.model_copy(update={"quality_policies": (policy,)})),
+    proof = m.metric_evidence[0].model_copy(update={"policy_sha256": policy.review_digest()})
+    result = api()(approved(m.model_copy(update={"quality_policies": (policy,),
+                                               "metric_evidence": (proof,)})),
                    (capability(),))
     assert "MISSING_BOUND:false-hit" in result.blocked_gates
 
@@ -217,11 +226,11 @@ def test_b00_activation_record_binds_scope_and_exact_manifest():
 
 def test_b00_schema_rejects_nonfinite_metric_and_missing_approval_identity():
     api()
+    m = quality_manifest()
+    proof = m.metric_evidence[0].model_dump()
+    proof["value"] = float("nan")
     with pytest.raises(ValidationError):
-        quality_manifest(metric_evidence=(dict(
-            policy_id="x", component_sha256="b"*64, data_sha256="d"*64,
-            profile="VI", hardware_id="cpu", sample_count=300,
-            value=float("nan"), report_sha256="e"*64),))
+        quality_manifest(metric_evidence=(proof,))
     with pytest.raises(ValidationError):
         contracts.ReleaseApproval(record_id="x", decision_id="DP01", status="APPROVED",
                                   scope="SOFTWARE_INTERNAL", subject_sha256="a"*64)
@@ -256,3 +265,60 @@ def test_b00_revalidates_unsafe_constructed_internal_records():
     evidence = m.metric_evidence[0].model_copy(update={"value": float("nan")})
     with pytest.raises(ValidationError):
         api()(m.model_copy(update={"metric_evidence": (evidence,)}), (capability(),))
+
+@pytest.mark.parametrize("state", ["MISSING", "OFF", "UNAVAILABLE"])
+def test_b00_required_metric_needs_an_observed_accepted_component(state):
+    m = quality_manifest(scope="PRODUCTION", activation_record_id="approval-07")
+    pin = m.components[0].model_copy(update={"required": False})
+    m = m.model_copy(update={"components": (pin,)})
+    observed = () if state == "MISSING" else (capability(state),)
+    result = api()(approved(m), observed)
+    assert "METRIC_COMPONENT_NOT_READY:false-hit" in result.blocked_gates
+    assert not result.quality_qualified
+    assert not result.activation_allowed
+
+
+@pytest.mark.parametrize("field,value", [("language", "en"), ("metric_name", "miss_rate"),
+    ("slice_id", "another-channel"), ("sampling_unit", "messages"),
+    ("operating_point_id", "tuned-after-test")])
+def test_b00_prior_evidence_cannot_be_reused_for_a_changed_policy(field, value):
+    m = quality_manifest()
+    p = m.quality_policies[0].model_copy(update={field: value})
+    result = api()(approved(m.model_copy(update={"quality_policies": (p,)})), (capability(),))
+    assert "EVIDENCE_POLICY_MISMATCH:false-hit" in result.blocked_gates
+
+
+def test_b00_policy_must_be_approved_before_evaluation_and_release():
+    m = quality_manifest()
+    p = m.quality_policies[0].model_copy(update={
+        "approved_at": datetime(2030, 1, 1, tzinfo=timezone.utc)})
+    result = api()(approved(m.model_copy(update={"quality_policies": (p,)})), (capability(),))
+    assert "POLICY_NOT_PREREGISTERED:false-hit" in result.blocked_gates
+
+
+@pytest.mark.parametrize("field,value", [
+    ("threshold", True), ("value", False), ("lower_95", False), ("upper_95", True)
+])
+def test_b00_boolean_is_not_numeric_quality_evidence(field, value):
+    m = quality_manifest()
+    dto = m.quality_policies[0] if field == "threshold" else m.metric_evidence[0]
+    data = dto.model_dump()
+    data[field] = value
+    with pytest.raises(ValidationError):
+        type(dto)(**data)
+
+def test_b00_evaluation_cannot_finish_after_release_approval():
+    m = quality_manifest()
+    proof = m.metric_evidence[0].model_copy(update={
+        "evaluation_completed_at": datetime(2026, 12, 18, tzinfo=timezone.utc)})
+    result = api()(approved(m.model_copy(update={"metric_evidence": (proof,)})), (capability(),))
+    assert "EVALUATION_AFTER_APPROVAL:false-hit" in result.blocked_gates
+    assert not result.activation_allowed
+
+
+def test_b00_evaluation_timestamps_cannot_run_backwards():
+    m = quality_manifest()
+    values = m.metric_evidence[0].model_dump()
+    values["evaluation_completed_at"] = datetime(2026, 12, 15, tzinfo=timezone.utc)
+    with pytest.raises(ValidationError):
+        contracts.MetricEvidence(**values)

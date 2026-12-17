@@ -30,6 +30,7 @@ def check_product_release(
             accepted.append(f"APPROVAL:{decision}")
 
     pins = {p.name: p for p in manifest.components}
+    ready_components: set[str] = set()
     observed = {}
     for cap in capabilities:
         if cap.name in observed:
@@ -54,6 +55,7 @@ def check_product_release(
             blocked.append(f"EXPERIMENT_ONLY:{pin.name}")
         else:
             accepted.append(f"COMPONENT:{pin.name}")
+            ready_components.add(pin.name)
     software_accepted = not blocked
 
     policies = {p.policy_id: p for p in manifest.quality_policies}
@@ -73,8 +75,21 @@ def check_product_release(
         if pin is None or (policy.component_version, policy.profile) != (pin.version, pin.profile):
             blocked.append(f"POLICY_PIN_MISMATCH:{metric_id}")
             continue
+        if pin.name not in ready_components:
+            blocked.append(f"METRIC_COMPONENT_NOT_READY:{metric_id}")
+            continue
         if proof is None:
             blocked.append(f"MISSING_EVIDENCE:{metric_id}")
+            continue
+        if policy.approved_at > proof.evaluation_started_at:
+            blocked.append(f"POLICY_NOT_PREREGISTERED:{metric_id}")
+            continue
+        if any(record.approved_at < proof.evaluation_completed_at
+               for record in valid_approvals.values()):
+            blocked.append(f"EVALUATION_AFTER_APPROVAL:{metric_id}")
+            continue
+        if proof.policy_sha256 != policy.review_digest():
+            blocked.append(f"EVIDENCE_POLICY_MISMATCH:{metric_id}")
             continue
         if (proof.component_sha256, proof.data_sha256, proof.profile, proof.hardware_id) != (
                 pin.sha256, policy.data_sha256, policy.profile, policy.hardware_id):
