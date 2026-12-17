@@ -168,7 +168,7 @@ export function CaseHistory() {
         <AssessmentEditor key={selected.request_id} token={token} parent={selected} onDirty={onDraft} onCreated={created} externalBlocked={coreDirty} />
         {!selected.expired&&<CoreTimeline key={selected.request_id+':'+selected.input_revision} token={token} requestId={selected.request_id}
           expiresAt={selected.expires_at} disabled={busy||draft||stale||!!pending||deleting} onDirty={onCoreDirty} onAuthLost={logout}
-          onExpired={()=>{generation.current++;clearCase();setNotice('Hồ sơ đã hết hạn. Nội dung phiên đã được đóng.')}} />}
+          onUnavailable={reason=>{generation.current++;clearCase();setNotice(reason==='EXPIRED'?'Hồ sơ đã hết hạn. Nội dung phiên đã được đóng.':'Phiên hoặc quyền truy cập không còn khả dụng. Nội dung hồ sơ đã được đóng.')}} />}
         {draft&&<p className="draft-warning" role="status">Đang sửa nội dung. Phản hồi của phiếu đã lưu tạm khóa.</p>}
         {!selected.expired&&<>
           <p>P1 tham chiếu <strong>{selected.p1?.calibrated_risk_score?.toFixed(2)??'Chưa có điểm'}</strong></p>

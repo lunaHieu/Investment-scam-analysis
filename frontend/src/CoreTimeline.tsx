@@ -15,9 +15,9 @@ function declaredTime(m:Message){
  return m.occurred.at?new Date(m.occurred.at).toLocaleString('vi-VN'):'Chưa rõ thời điểm'
 }
 
-export function CoreTimeline({token,requestId,expiresAt,disabled=false,onDirty,onAuthLost,onExpired}:{
+export function CoreTimeline({token,requestId,expiresAt,disabled=false,onDirty,onAuthLost,onUnavailable}:{
  token:string;requestId:string;expiresAt:string|null;disabled?:boolean;onDirty:(value:boolean)=>void;
- onAuthLost:()=>void;onExpired:()=>void}) {
+ onAuthLost:()=>void;onUnavailable:(reason:'EXPIRED'|'NOT_FOUND')=>void}) {
  const uid=useId(),scope=useMemo(()=>Symbol(),[token,requestId])
  const scopeNow=useRef(scope);scopeNow.current=scope
  const [loaded,setLoaded]=useState<{scope:symbol;value:Timeline}|null>(null)
@@ -29,7 +29,7 @@ export function CoreTimeline({token,requestId,expiresAt,disabled=false,onDirty,o
  const seen=useRef(false),minimumVersion=useRef(0),lock=useRef(false),generation=useRef(0)
  const controller=useRef<AbortController|null>(null),answerRef=useRef<HTMLTextAreaElement|null>(null)
  const sectionRef=useRef<HTMLElement|null>(null)
- const callbacks=useRef({onDirty,onAuthLost,onExpired});callbacks.current={onDirty,onAuthLost,onExpired}
+ const callbacks=useRef({onDirty,onAuthLost,onUnavailable});callbacks.current={onDirty,onAuthLost,onUnavailable}
  const deadline=expiresAt?Date.parse(expiresAt):NaN
  const view=loaded?.scope===scope&&!expired&&!pending&&!needsReload?loaded.value:null
  const question=view?.receipt.result.targets.find(t=>t.pending_question_id)
@@ -49,7 +49,7 @@ export function CoreTimeline({token,requestId,expiresAt,disabled=false,onDirty,o
   let timer:ReturnType<typeof setTimeout>
   const tick=()=>{
    const left=deadline-Date.now()
-   if(left<=0){clear();setExpired(true);callbacks.current.onExpired();return}
+   if(left<=0){clear();setExpired(true);callbacks.current.onUnavailable('EXPIRED');return}
    timer=setTimeout(tick,Math.min(left,2147483000))
   }
   setExpired(false);tick();return()=>clearTimeout(timer)
@@ -78,7 +78,8 @@ export function CoreTimeline({token,requestId,expiresAt,disabled=false,onDirty,o
  function failed(cause:unknown){
   if(cause instanceof ApiError){
    if(cause.status===401||cause.status===403){clear();callbacks.current.onAuthLost();return}
-   if(cause.status===404){clear();setMissing(true);setNeedsReload(false);setError('');return}
+   if(cause.status===404){const known=seen.current;clear();setMissing(true);setNeedsReload(false);setError('')
+    if(known)callbacks.current.onUnavailable('NOT_FOUND');return}
    if(cause.status===409){
     setPending(null);setLoaded(null);setAnswer('');setActive(null);setNeedsReload(true)
     setError('Phiên đã thay đổi hoặc câu trả lời chưa thể ghi. Tải lại diễn biến để đối chiếu trước khi gửi tiếp.')
@@ -185,6 +186,7 @@ export function CoreTimeline({token,requestId,expiresAt,disabled=false,onDirty,o
       <button type="button" className="secondary" disabled={blocked} onClick={()=>reply('UNKNOWN')}>Không biết</button></div>
     </form></fieldset>}
    <h4>Tin đã cung cấp</h4><p className="hint">Theo thứ tự được cung cấp; không tự suy thời điểm phát sinh.</p>
+   {!view.case_input.messages.length&&<p className="hint">Chưa có tin nhắn để sắp thứ tự. Các nguồn khác được hiển thị bên dưới.</p>}
    <ol className="core-messages">{view.case_input.messages.map((m,index)=>{
     const source=view.case_input.sources.find(s=>s.source.source_id===m.source_id)!
     const selected=active?.reference.source_id===m.source_id?active.reference:undefined

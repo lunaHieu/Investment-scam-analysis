@@ -42,15 +42,21 @@ def test_timeline_http_exact_quotes_and_owner_no_write(db):
             assert con.execute(text("SELECT expires_at FROM analysis_requests WHERE request_id=:r"),{"r":row["request_id"]}).scalar_one()==before
 
 
-def test_timeline_http_loses_access_after_expiry_or_revocation(db):
+@pytest.mark.parametrize("failure",["revoke","expire","missing_source"])
+def test_timeline_http_loses_access_after_expiry_or_revocation(db,failure):
     from tests.test_core_020_b2_b3 import _c01_case
     admin,runtime=db
-    row,token,owner=owner_case(admin)
+    row,token,owner=owner_case(admin,ttl=.4 if failure=="expire" else 590)
     url=f"{PATH}/{row['request_id']}/session"
     with client(runtime) as c:
         assert c.post(url,headers=headers(token),json=CoreEvaluate(expected_version=0,case_input=_c01_case()).model_dump(mode="json")).status_code==200
         with admin.begin() as con:
-            con.execute(text("UPDATE case_principals SET revoked=TRUE WHERE principal_id=:p"),{"p":owner})
+            if failure=="revoke":
+                con.execute(text("UPDATE case_principals SET revoked=TRUE WHERE principal_id=:p"),{"p":owner})
+            elif failure=="expire":
+                con.execute(text("SELECT pg_sleep(.5)"))
+            else:
+                con.execute(text("DELETE FROM analysis_sources WHERE request_id=:r"),{"r":row["request_id"]})
         denied=c.get(url+"/timeline",headers=headers(token))
         assert denied.status_code==404
         assert "Alpha" not in denied.text and "source" not in denied.text

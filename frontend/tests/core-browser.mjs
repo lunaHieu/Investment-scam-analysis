@@ -16,9 +16,11 @@ window.fetch=async(path,init={})=>{
  if(path.endsWith('/feedback'))return Response.json({items:[],next_cursor:null});
  if(path==='/api/v1/scam/case-assessments/request-A')return Response.json({assessment:{request_id:'request-A',parent_request_id:null,input_revision:1,state:'CONTEXT_REVIEW_REQUIRED',gate1:'UNDETERMINED',guidance:'Cần bổ sung thông tin',char_count:600,word_count:100,has_url:false,result:null},sources:caseFixture.initial.case_input.sources.map(x=>x.source)});
  if(path.startsWith('/internal/v1/core/')){
+  if(f.authError)return new Response('{}',{status:401});
   if(f.disabled)return new Response('{}',{status:404});
   if(path.endsWith('/timeline')){
-   const value=structuredClone(f.current);
+   if(f.readError){f.readError=false;throw Error('read failed')}
+   const value=structuredClone(f.current);if(f.foreign)value.request_id='foreign';
    if(f.delay){f.delay=false;return new Promise(resolve=>{window.resolveCore=()=>resolve(Response.json(value))})}
    return Response.json(value);
   }
@@ -83,7 +85,48 @@ try{
  await click('Phiên hai khoản');await js("fixture.disabled=true")
  await click('Mở diễn biến');await wait("document.querySelector('[data-core-empty]')")
  assert.equal(await js("document.querySelectorAll('.core-target').length"),0)
- console.log('CORE browser PASS: targets, original evidence, escaped HTML, pending draft guard, idempotent lost-response retry, new question focus, append, mobile, logout and late read, no storage, disabled endpoint.')
+ // New lifecycle confirmation U09-U13, without changing any risk policy.
+ await js("fixture.disabled=false;fixture.current=structuredClone(caseFixture.initial);fixture.receipts={}")
+ await click('Tải lại diễn biến');await wait("document.querySelector('[data-core-answer]')")
+ await js("document.querySelector('[data-core-answer]').focus()")
+ await cmd('Input.insertText',{text:'Thông tin từ bàn phím'})
+ await wait("[...document.querySelectorAll('button')].some(x=>x.textContent==='Gửi câu trả lời'&&!x.disabled)")
+ await cmd('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9})
+ await cmd('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9})
+ assert(await js("document.activeElement?.textContent==='Gửi câu trả lời'"))
+ await js("fixture.conflict=true");await click('Gửi câu trả lời')
+ await wait("document.querySelector('[data-testid=core-timeline]')?.innerText.includes('Phiên đã thay đổi')")
+ assert.equal(await js("document.querySelectorAll('[data-core-answer]').length"),0)
+ assert.equal(await js("document.querySelectorAll('[data-core-retry]').length"),0)
+ await click('Tải lại diễn biến');await wait("document.querySelector('[data-core-answer]')")
+ assert(await js("document.querySelector('[data-testid=core-timeline]').innerText.includes('Phiên bản 2')"))
+ await js("fixture.foreign=true");await click('Tải lại diễn biến')
+ await wait("document.querySelector('[data-testid=core-timeline] [role=alert]')")
+ assert.equal(await js("document.querySelectorAll('.core-target').length"),0)
+ await js("fixture.foreign=false");await click('Tải lại diễn biến');await wait("document.querySelector('.core-target')")
+ await js("fixture.readError=true");await click('Tải lại diễn biến')
+ await wait("document.querySelector('[data-testid=core-timeline] [role=alert]')")
+ assert.equal(await js("document.querySelectorAll('.core-target').length"),0)
+ await click('Tải lại diễn biến');await wait("document.querySelector('.core-target')")
+ await js("fixture.disabled=true");await click('Tải lại diễn biến')
+ await wait("!document.querySelector('[data-testid=core-timeline]')")
+ assert(await js("document.body.innerText.includes('quyền truy cập không còn khả dụng')"))
+ await js("fixture.disabled=false");await click('Phiên hai khoản')
+ await wait("document.querySelector('[data-testid=core-timeline]')")
+ await js("fixture.authError=true");await click('Mở diễn biến')
+ await wait("document.querySelector('#history-credential')")
+ assert.equal(await js("document.querySelectorAll('.history-row').length"),0)
+ await js("fixture.authError=false")
+ await input('#history-credential','owner');await click('Mở lịch sử');await wait("document.querySelector('.history-row')")
+ await click('Phiên hai khoản');await wait("document.querySelector('[data-testid=core-timeline]')")
+ await click('Mở diễn biến');await wait("document.querySelector('.core-target')")
+ await js("fixture.expires=new Date(Date.now()+350).toISOString()")
+ await click('Tải lại hồ sơ')
+ await wait("!document.querySelector('[data-testid=core-timeline]')")
+ assert(await js("document.body.innerText.includes('Hồ sơ đã hết hạn')"))
+ assert.equal(await js("document.querySelectorAll('.core-target,[data-core-answer],.core-messages').length"),0)
+ assert.equal(await js("localStorage.length+sessionStorage.length"),0)
+ console.log('CORE browser PASS: targets, original evidence, escaped HTML, pending draft guard, idempotent lost-response retry, new question focus, append, mobile, logout and late read, no storage, disabled endpoint, keyboard, conflict/reload, foreign data, failed read, known404,401, expiry.')
 }catch(error){
  await b.screenshot('core-failure.png').catch(()=>{})
  await writeFile(dir+'/core-failure.txt',await js('document.body.innerText').catch(()=>''),'utf8')
