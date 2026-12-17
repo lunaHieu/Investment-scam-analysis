@@ -1,0 +1,35 @@
+{
+  "baseline_commit": "627829d",
+  "scope": "Offline D2-D3/E; disabled runtime rules; ML deferred",
+  "cases": [
+    {
+      "locked_file": "tests/test_core_020_de_fresh.py",
+      "sha256": "02780996c25b4fd872804ef43712505bad9fcd34823044997e4cf9272f3b8705",
+      "cases": 23,
+      "baseline_failed": 16,
+      "purpose": "challenge on archived baseline"
+    },
+    {
+      "locked_file": "tests/test_core_020_de_reviewer.py",
+      "sha256": "447aa598e28c9d819a1f98909a6f62e569b4ac34117a6c2d148ccf98cc4da875",
+      "cases": 4,
+      "baseline_failed": 3,
+      "purpose": "challenge on archived baseline"
+    },
+    {
+      "locked_file": "tests/test_core_020_de_scoring.py",
+      "sha256": "ef013e089a0a5dc5086169e03fb88f7e2e1befac0f45c45b23fe8ba9a5594b16",
+      "cases": 1,
+      "baseline_failed": 1,
+      "purpose": "challenge on archived baseline"
+    },
+    {
+      "locked_file": "tests/test_core_020_de_confirmation.py",
+      "sha256": "c5e5c6607af84d63470e93d4fd94b8375c10ee942fe45f44e81c61f709ee147c",
+      "cases": 16,
+      "baseline_failed": null,
+      "purpose": "confirmation after repairs"
+    }
+  ],
+  "limits": "Synthetic challenge samples designed during review, not independent human or natural-channel qualification."
+}
