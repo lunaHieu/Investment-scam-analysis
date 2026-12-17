@@ -114,7 +114,8 @@ def _verify_route(result, calls, checks, label, route, tape):
         "turns": result.turns_used == 0 and t.pending_question_id is None,
         "gates": {k: v.status for k, v in t.gates} == route["gates"],
         "advisory": len(t.actions) == int(route["gates"]["P"] == "PASS"),
-        "evidence": t.gates.P.evidence_ids == evidence and result.trace[0].evidence_ids == evidence,
+        "evidence": result.trace[0].evidence_ids == evidence and t.gates.P.evidence_ids == (
+            evidence[-1:] if route["gates"]["P"] == "PASS" else evidence),
         "steps": [e.step_code for e in result.trace] == route["steps"],
         "calls": calls == counts == route["calls"] and checks == int(inferred),
         "ML": t.ml_score == (outputs["ml"]["score"] if inferred else None)

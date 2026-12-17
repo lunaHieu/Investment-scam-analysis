@@ -212,12 +212,12 @@ def _p_gate_and_actions(
     target: CoreTargetEvaluation,
     prev_actions: tuple[ActionRecommendation, ...],
 ) -> tuple[GateResult, tuple[ActionRecommendation, ...], tuple[ActionRecommendation, ...]]:
-    ev_ids = tuple(e.evidence_id for e in target.evidence)
+    ev_ids = target.payment_evidence_ids or tuple(e.evidence_id for e in target.evidence)
     if target.has_immediate_payment and not target.retracted and (
         "FIN_R05" in target.matched_rules or "C01" in target.matched_combinations or "C02" in target.matched_combinations
     ):
         p_gate = GateResult(gate="P", status="PASS", reason="IMMEDIATE_TRANSFER_REQUIRED", evidence_ids=ev_ids)
-        dest_key = "|".join(target.obligations) or target.target_id
+        dest_key = "|".join((*sorted(target.obligations), *target.destination_keys)) or target.target_id
         action_id = f"act_{target.target_id}_{dest_key}"
         if not prev_actions:
             act = ActionRecommendation(

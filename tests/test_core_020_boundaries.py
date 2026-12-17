@@ -235,3 +235,57 @@ def test_replay_rejects_component_drift(monkeypatch, broken):
             return MlOutput("VALID", 0.7)
         monkeypatch.setattr(replay.RecordedMlPort, "predict", changed)
     assert replay.main() != 0
+
+
+@pytest.mark.parametrize("text", [
+    "Không phải nộp thêm thuế từ ngoài số dư để mở khóa lệnh rút gói Alpha.",
+    "Ví dụ minh họa: " + DEMAND,
+    "Cảnh báo lừa đảo: “" + DEMAND + "”",
+    "Họ nói rằng “" + DEMAND + "”",
+])
+def test_negative_or_quoted_request_is_not_a_direct_demand(text):
+    t = evaluate_core_case(_case(text)).targets[0]
+    assert not t.has_immediate_payment and "FIN_R05" not in t.matched_rules
+
+
+@pytest.mark.parametrize("mode", ["reversed", "same_time", "reported", "simulated"])
+def test_no_temporal_combination_on_contradictory_order_or_weak_evidence(mode):
+    from eng01.contracts.case import CaseTime
+
+    for c in (_c01_case(), pair(DEMAND.replace("thuế", "phí xác minh"))):
+        if mode in ("reported", "simulated"):
+            provenance = "USER_REPORTED" if mode == "reported" else "SIMULATED"
+            sources = (c.sources[0].model_copy(update={"provenance": provenance}), c.sources[1])
+            c = c.model_copy(update={"sources": sources})
+        else:
+            times = ["2026-01-02", "2026-01-01" if mode == "reversed" else "2026-01-02"]
+            messages = tuple(m.model_copy(update={"occurred": CaseTime(precision="DATE", on_date=day)})
+                             for m, day in zip(c.messages, times))
+            c = c.model_copy(update={"messages": messages})
+        assert evaluate_core_case(c).case_score == 60
+
+
+def test_g20_same_obligation_changed_destination_replaces_action_without_exposing_account():
+    def payment(account):
+        return _case(DEMAND.replace(" ngay", " vào tài khoản " + account + " ngay"))
+
+    s, first = route(payment("000012341111"), config=RoutingConfig(ml_enabled=False), agent_port=ask())
+    second = s.evaluate_case(payment("000012342222"), owner_id="owner")
+    t = second.targets[0]
+    assert t.actions[0].lifecycle == "REPLACE"
+    assert t.removed_actions[0].action_id == first.targets[0].actions[0].action_id
+    assert "00001234" not in second.model_dump_json()
+
+
+def test_same_message_does_not_prove_two_sequential_blocks():
+    case = _case(DEMAND + " " + DEMAND.replace("thuế", "phí xác minh"))
+    assert evaluate_core_case(case).case_score == 60
+
+
+def test_withdrawal_cannot_be_canceled_by_an_earlier_notice():
+    from eng01.contracts.case import CaseTime
+
+    c = pair("Hủy yêu cầu nộp thuế gói Alpha.")
+    messages = tuple(m.model_copy(update={"occurred": CaseTime(precision="DATE", on_date=day)})
+                     for m, day in zip(c.messages, ("2026-01-02", "2026-01-01")))
+    assert evaluate_core_case(c.model_copy(update={"messages": messages})).case_score == 60

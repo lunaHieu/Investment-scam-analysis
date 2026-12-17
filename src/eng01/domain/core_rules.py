@@ -1,6 +1,7 @@
 """Pure v0.3 domain evaluation for FIN_R05, OBS_R01, OBS_R04, REL_R01, REL_R04, CTX_R07, C01, C02."""
 from collections.abc import Mapping
 from dataclasses import dataclass, field
+from hashlib import sha256
 import re
 import unicodedata
 
@@ -48,11 +49,12 @@ _OBLIGATION_RE = re.compile(
     r"\b(?P<obligation>phi mo khoa|phi xac minh|phi xu ly|phi bao tri|thue thu nhap|thue|dat coc|nop bu)\b"
 )
 _DEDUCTED_RE = re.compile(
-    r"\b(?:tru thang vao so du|tru vao so du|khau tru|khong phai nop them tu ngoai)\b"
+    r"\b(?:tru thang vao so du|tru vao so du|khau tru|khong (?:phai|can) (?:nop|dong|chuyen) them)\b"
 )
 _OPTIONAL_FEE_RE = re.compile(
     r"\b(?:tuy chon|tu chon|khong bat buoc|rut thuong van mien phi)\b"
 )
+_DESTINATION_RE = re.compile(r"\b(?:tai khoan|stk)\s*[:#]?\s*([0-9]{6,24})\b")
 _REMINDER_RE = re.compile(
     r"\b(?:nhac lai|van cho ban nop|da bao truoc do|hoa don cu)\b"
 )
@@ -84,6 +86,8 @@ class CoreTargetEvaluation:
     retracted: bool
     has_positive_exclusion_basis: bool = False
     has_explicit_target: bool = True
+    destination_keys: tuple[str, ...] = ()
+    payment_evidence_ids: tuple[str, ...] = ()
     # Private session context for adapters only. Always self-declared.
     reported_answers: tuple[tuple[str, str], ...] = field(default=(), repr=False)
 
@@ -168,7 +172,19 @@ def _action_units(text: str):
         yield pending
 
 
-def _retract(events, speaker_key, folded):
+def _precedes(first, second, times):
+    if first >= second:
+        return False
+    # An ordered transcript supplies turn order when no explicit dates are given.
+    if not times or any(times[i].precision == "UNKNOWN" for i in (first, second)):
+        return True
+    a, b = times[first], times[second]
+    if a.at and b.at:
+        return a.at < b.at
+    return (a.on_date or a.at.date()) < (b.on_date or b.at.date())
+
+
+def _retract(events, speaker_key, folded, turn, times):
     """Only a uniquely identified obligation of the original issuer may be withdrawn."""
     if re.search(r"\b(?:khong huy|khong rut lai|chua|(?<!vua )neu|se huy|co the huy|dung huy)\b|\?", folded):
         return False
@@ -176,9 +192,12 @@ def _retract(events, speaker_key, folded):
     generic_fee = re.search(r"\bphi(?:\s+(?:cho|goi|quy|du an|khoan dau tu)\b|[.,;!]|$)", folded)
     candidates = [
         e for e in events if e["active"] and e["speaker"] == speaker_key and e["side"] == "PROMOTER"
+        and e["direct"]
         and (e["obligation"] in named or (not named and generic_fee and e["obligation"].startswith("phi ")))
     ]
     if len({e["obligation"] for e in candidates}) != 1 or len(named) > 1:
+        return False
+    if not all(_precedes(e["turn"], turn, times) for e in candidates):
         return False
     for event in candidates:
         event["active"] = False
@@ -233,6 +252,7 @@ def evaluate_core_case(
         raw_sources = list(case.sources[:prefix_count] if prefix_count is not None else case.sources)
         ordered_items = [(f"msg_{cs.source.source_id}", cs, None) for cs in raw_sources]
 
+    times = [m.occurred for m in case.messages]
     per_target: dict[str, dict] = {}
     names = {}
     any_investment_context = False
@@ -263,6 +283,7 @@ def evaluate_core_case(
 
         role = _infer_role(speaker, msg_id, speaker_roles)
         speaker_key = _speaker_identity(speaker, msg_id, role)
+        direct = case_source.provenance == "USER_PROVIDED"
         scope_assessments = assess_fin_scope(ctx)
         current = (message_target_hints or {}).get(msg_id)
         for start, end in _action_units(ctx.normalized_text):
@@ -292,7 +313,7 @@ def evaluate_core_case(
             if _RETRACT_RE.search(folded):
                 _add_evidence(bucket, ev_ref)
                 if (role == "PROMOTER" and explicit_target and case_source.provenance == "USER_PROVIDED"
-                        and _retract(bucket["fin_r05_events"], speaker_key, folded)):
+                        and _retract(bucket["fin_r05_events"], speaker_key, folded, turn_idx, times)):
                     bucket["positive_exclusion"] = True
                 continue
 
@@ -301,7 +322,7 @@ def evaluate_core_case(
                 if not _DEDUCTED_RE.search(folded) and not _OPTIONAL_FEE_RE.search(folded):
                     bucket["rules"].add("OBS_R01")
                     _add_evidence(bucket, ev_ref)
-                    if _NO_EXTRA_FEE_RE.search(folded):
+                    if direct and _NO_EXTRA_FEE_RE.search(folded):
                         bucket["no_fee"].setdefault((role, speaker_key), turn_idx)
 
             # Check explicit exclusions for FIN_R05 (deducted, optional fee, voluntary top-up)
@@ -337,7 +358,11 @@ def evaluate_core_case(
                     continue
 
                 _add_evidence(bucket, ev_ref)
+                destination = _DESTINATION_RE.search(folded)
                 bucket["fin_r05_events"].append({
+                    "direct": direct,
+                    "evidence_id": ev_ref.evidence_id,
+                    "destination": sha256(destination[1].encode()).hexdigest()[:16] if destination else None,
                     "signature": sig,
                     "turn": turn_idx,
                     "side": role,
@@ -382,19 +407,23 @@ def evaluate_core_case(
         # REL_R01 / C01: requires same party/speaker + prior no-fee OBS_R01 + active FIN_R05
         if bucket["explicit_target"] and any(
             e["side"] == "PROMOTER"
-            and bucket["no_fee"].get((e["side"], e["speaker"]), e["turn"]) < e["turn"]
+            and e["direct"]
+            and _precedes(bucket["no_fee"].get((e["side"], e["speaker"]), e["turn"]), e["turn"], times)
             for e in active_events
         ):
             rules.add("REL_R01")
             combos.add("C01")
 
         # REL_R04 / C02: requires >= 2 active blocked FIN_R05 events, same speaker, distinct obligations
-        blocked_active = [e for e in active_events if e["has_block"]]
-        by_speaker: dict[str, set[str]] = {}
-        for e in blocked_active:
-            if bucket["explicit_target"] and e["side"] == "PROMOTER" and e["obligation"] != "unknown_obligation":
-                by_speaker.setdefault(e["speaker"], set()).add(e["obligation"])
-        if any(len(obs) >= 2 for obs in by_speaker.values()) and len(blocked_active) >= 2:
+        blocked_active = [
+            e for e in active_events if e["has_block"] and e["direct"]
+            and e["side"] == "PROMOTER" and e["obligation"] != "unknown_obligation"
+        ]
+        if bucket["explicit_target"] and any(
+            a["speaker"] == b["speaker"] and a["obligation"] != b["obligation"]
+            and _precedes(a["turn"], b["turn"], times)
+            for i, a in enumerate(blocked_active) for b in blocked_active[i+1:]
+        ):
             rules.add("REL_R04")
             combos.add("C02")
 
@@ -424,6 +453,9 @@ def evaluate_core_case(
                 has_unresolved_withdrawal_request=bucket["unresolved_request"],
                 is_complete=bucket["complete"],
                 obligations=obligations,
+                destination_keys=tuple(sorted({e["destination"] for e in active_events
+                                               if e["immediate"] and e["destination"]})),
+                payment_evidence_ids=tuple(e["evidence_id"] for e in active_events if e["immediate"]),
                 retracted=retracted,
                 has_positive_exclusion_basis=bucket["positive_exclusion"] and not active_events and not bucket["unresolved_request"],
                 has_explicit_target=bucket["explicit_target"],
