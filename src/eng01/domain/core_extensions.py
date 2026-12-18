@@ -1,7 +1,7 @@
 """v0.3 observation and scenario evaluation with explicit evidence bindings."""
 from dataclasses import dataclass, replace
 from datetime import datetime
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from itertools import product
 import re
 from urllib.parse import urlsplit
@@ -166,10 +166,20 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
         ambiguous_actions=len(source_actions)>1
         source_clauses=list(clauses(text))
         source_targets={_identity(t) for _,_,part in source_clauses if (t:=_binding(part)[0])}
+        # A recipient may be forward-declared only by an asserted clause in the
+        # same unambiguous product/request scope, never by a warning or quotation.
+        eligible_recipients={_binding(part)[2] for start,end,part in source_clauses
+            if _binding(part)[2] and not speech_state(text,start,end)
+            and not negated("PAY",part)
+            and not re.search(r"\b(?:khong|dung)\s+(?:dung\s+)?tai khoan\b",_fold(part))}
+        recipient=next(iter(eligible_recipients)) if len(eligible_recipients)==1 else None
         if ambiguous_actions or len(source_targets)>1:recipient=None
         contexts=[]
         active_target,active_action=target,action
         active_recipient=recipient
+        recipient_evidence=tuple(_evidence(ctx,a,b).model_copy(update={"role":role,"provenance":cs.provenance})
+            for a,b,part in source_clauses if recipient and _binding(part)[2]==recipient
+            and not speech_state(text,a,b) and not negated("PAY",part))
         # Clauses advance scope only on explicit target/request markers.
         for start,end,part in source_clauses:
             f=_fold(part)
@@ -177,11 +187,14 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
             if (local_target and active_target and _identity(local_target)!=_identity(active_target)) or (local_action and active_action and local_action!=active_action):
                 active_action=None
                 active_recipient=None
+                recipient_evidence=()
             active_target=local_target or active_target
             active_action=local_action or active_action
             bound=active_target
             action=active_action
-            active_recipient=local_recipient or active_recipient
+            if (local_recipient and not speech_state(text,start,end) and not negated("PAY",part)):
+                active_recipient=local_recipient
+                recipient_evidence=(_evidence(ctx,start,end).model_copy(update={"role":role,"provenance":cs.provenance}),)
             recv=active_recipient
             contexts.append((start,end,bound,action,recv))
             ref=_evidence(ctx,start,end)
@@ -198,7 +211,8 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
                 if state=="MATCHED" and (not bound or not party or cs.provenance!="USER_PROVIDED"):
                     state="UNKNOWN"
                 value,currency=amount(part)
-                add(rule,state,bound,party,action,turn,refs,
+                proof=tuple({(e.source_id,e.start,e.end):e for e in (*refs,*recipient_evidence)}.values()) if rule=="PAY" and recv else refs
+                add(rule,state,bound,party,action,turn,proof,
                     "SCOPE_EXCLUDED" if excluded else "EXPLICIT_ACTION" if complete else "MISSING_ACTION_CONTEXT",
                     cs.provenance,recipient=recv,amount=value,currency=currency)
         if ambiguous_actions:action=None
@@ -279,14 +293,24 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
             observed_at=case.messages[turn-1].occurred.at if case.messages else None
             if observed_at is None or datetime.fromisoformat(q["as_of"])!=observed_at:
                 continue
+            if not all(isinstance(q.get(k),str) and q[k] for k in ("target","recipient")):
+                continue
             payments=[s for s in signals if s.turn==turn and s.rule_id=="PAY" and s.state=="MATCHED"
                       and s.target and _fold(s.target)==_fold(q["target"]) and s.recipient==q["recipient"].lower()]
             if not payments:continue
             if len({(p.target,p.party,p.action,p.recipient) for p in payments})!=1:continue
             p=payments[0]
             if q.get("action_id") and _fold(q["action_id"])!=p.action:continue
-            if p.amount is not None and (Decimal(str(p.amount))!=Decimal(str(q.get("amount"))) or p.currency!=str(q.get("currency","")).lower()):
-                continue
+            if p.currency is not None:
+                # Currency is known even when punctuation makes the amount ambiguous.
+                if p.currency!=str(q.get("currency","")).lower() or p.amount is None:
+                    continue
+                try:
+                    requested=Decimal(str(q.get("amount")))
+                    if not requested.is_finite() or requested<=0 or p.amount!=requested:
+                        continue
+                except InvalidOperation:
+                    continue
             for t in evaluate_transactions(transactions,qid):
                 add(t.rule_id,t.state,p.target,p.party,p.action,turn,p.evidence,t.reason,"SIMULATED",
                     recipient=p.recipient,dependencies=t.locators)
@@ -337,8 +361,12 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
     for t in core.targets:
         for rid in t.matched_rules:
             if rid not in ("FIN_R05","REL_R01","REL_R04","CTX_R07"):continue
+            provenance = ("USER_PROVIDED" if t.evidence and all(
+                bysource[e.source_id].provenance=="USER_PROVIDED" for e in t.evidence
+                if e.source_id in bysource) and all(e.source_id in bysource for e in t.evidence)
+                else "USER_REPORTED")
             add(rid,"MATCHED",t.target_id,None,None,count,t.evidence,"ACCEPTED_AB_PATH",
-                "USER_PROVIDED",dependencies=tuple(t.obligations))
+                provenance,dependencies=tuple(t.obligations))
     # Ask only a missing field that could resolve a relevant observation.
     for code,(trigger,field_name) in CONTEXT.items():
         for s in tuple(signals):

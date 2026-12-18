@@ -84,7 +84,7 @@ def evaluate_transactions(data, request_id, *, allowed_sources=("MOCK-LIST",)):
                            *((f"/accounts/{data['accounts'].index(a)}",) if a else ()),
                            *(f"/entries/{data['entries'].index(e)}" for e in entries),
                            *((f"/references/{idx}" for idx, r in enumerate(data.get("references", []))
-                              if r["source"] in allowed_sources) if i==4 else ()),
+                              if r in (matched or refs)) if i==4 else ()),
                        )))
 
     add(1, "MATCHED" if prior else "EXCLUDED" if all_covered else "UNKNOWN",

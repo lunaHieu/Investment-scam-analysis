@@ -345,6 +345,7 @@ def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScop
                                     and x.lead_state is None
                                     and not _overlaps_quote(x.claim_start,x.end,quoted)
                                     and re.fullmatch(r"toi dai dien cong ty [a-z0-9 ]{1,60}",_fold(x.claim_body))
+                                    and not re.search(r"\b(?:cho|goi|quy|khoan|yeu cau|phai|chuyen|nop|nap)\b",_fold(x.claim_body)[len("toi dai dien cong ty "):])
                                     for x in between)
                             and sum(bool(re.fullmatch(rf"{TARGET}, yeu cau [a-z0-9_-]+",_fold(x.claim_body)))
                                     for x in sentences) == 1)

@@ -17,7 +17,7 @@
         "src/eng01/rulebase/validation.py": "a7c138bf89054ffe0f210865142a588e80196e0806f251e8863885e88cfa9421",
         "docs/rulebase/v0.2/FIN_R03.md": "dbdc59e19ac5e2a046bf2c2d09afafe23010405813ee15c25a4fcb870d0b738e",
         "docs/rulebase/v0.2/FIN_R04.md": "86a69b974fdf6b6f0983e42b9ba90dfb6acf958c6d59d970b47b5069ea5c1a29",
-        "src/eng01/domain/fin_scope.py": "07ca93bc7ab733b903f23be9363faaac4e07b9f5dabca90760c8c2123ff330e0",
+        "src/eng01/domain/fin_scope.py": "fa81c110e666f9a35936af7d4c1395e0e241f0ff5edd176f4c689fc3ba476066",
         "src/eng01/domain/fin_investment_grammar.py": "3765e2a65d950d340e51f7ff3c6d1a80c550a9f0daffd5e39639f53453d98d26"
       }
     },
@@ -27,7 +27,7 @@
         "confirmation": "999e731ee9fffbdb3b4644c6f309fd283b4a0857311b916581a96a511dcbab46"
       },
       "source_sha256": {
-        "src/eng01/domain/fin_scope.py": "07ca93bc7ab733b903f23be9363faaac4e07b9f5dabca90760c8c2123ff330e0",
+        "src/eng01/domain/fin_scope.py": "fa81c110e666f9a35936af7d4c1395e0e241f0ff5edd176f4c689fc3ba476066",
         "src/eng01/domain/fin_candidates.py": "96ac016c4124375244d94e62c7b95152cafc7ccf2580d64f59df052588f2f290",
         "src/eng01/infrastructure/fin_url_extractor.py": "6e146b292b149ed6fdc78ee2564ae26670823a1cd81d55bca440d4f2b0b68c8d",
         "src/eng01/application/ports.py": "362d48473c93ccb8a312696c3275388c6bc30602fffd0a9a353ff7d4196cadbe",
@@ -40,7 +40,7 @@
         "confirmation": "4c433eed6ee7858050268503381bf98e46d8d99a5d37c30195712d3542dbbdd5"
       },
       "source_sha256": {
-        "src/eng01/domain/fin_scope.py": "07ca93bc7ab733b903f23be9363faaac4e07b9f5dabca90760c8c2123ff330e0",
+        "src/eng01/domain/fin_scope.py": "fa81c110e666f9a35936af7d4c1395e0e241f0ff5edd176f4c689fc3ba476066",
         "src/eng01/domain/fin_investment_grammar.py": "3765e2a65d950d340e51f7ff3c6d1a80c550a9f0daffd5e39639f53453d98d26",
         "src/eng01/domain/fin_candidates.py": "96ac016c4124375244d94e62c7b95152cafc7ccf2580d64f59df052588f2f290",
         "src/eng01/infrastructure/fin_url_extractor.py": "6e146b292b149ed6fdc78ee2564ae26670823a1cd81d55bca440d4f2b0b68c8d",

@@ -13,7 +13,14 @@ def clauses(text):
 
 
 def speech_state(text,start,end):
-    # Look only backwards. A later example cannot retract an earlier statement.
+    # Explicit whole-message qualification retracts earlier assertions; a later
+    # unrelated example does not. Inline speaker labels retain their own scope.
+    folded=_fold(text)
+    if re.search(r"\b(?:toan bo|tat ca) noi dung (?:o )?tren (?:chi )?la (?:vi du|dien tap|trich dan)",folded):
+        return "EXCLUDED"
+    labels=list(re.finditer(r"\b(khach hang|nguoi dung|nha dau tu|dai dien|tu van vien)\s*:",_fold(text[:end])))
+    if labels and labels[-1][1] in ("khach hang","nguoi dung","nha dau tu"):
+        return "EXCLUDED"
     prefix=text[:end]
     marker=re.search(r"\b(?:canh bao|vi du|gia su|dien tap|trich dan|tai lieu huong dan nhan dien lua dao)\b",_fold(prefix))
     if marker:
