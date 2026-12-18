@@ -253,11 +253,12 @@
         "KB candidate không vào active index; nguồn bị thu hồi không được dùng cho lookup mới. Nếu chưa được duyệt dependency/model download thì block BLOCKED, không báo DONE bằng lexical fallback."
       ],
       "execution": {
-        "status": "SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW",
+        "status": "CHANGES_REQUIRED_AFTER_QUALITY_RECHECK",
         "report": "reports/B04_IMPLEMENTATION.json",
         "quality": "NOT_QUALIFIED",
         "activated": false,
-        "approved_approach": "GeminiEmbedding2_API_vs_one_local_BGEM3"
+        "approved_approach": "GeminiEmbedding2_API_vs_one_local_BGEM3",
+        "quality_recheck": "reports/B04_QUALITY_RECHECK.json"
       }
     },
     {

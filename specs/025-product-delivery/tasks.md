@@ -4,7 +4,7 @@
 - [ ] B01 — MLOps dữ liệu, nhãn, chia tập và bộ đánh giá
 - [x] B02 — Triển khai/kiểm phần mềm nội bộ theo phương án B; owner review đang chờ, quality chưa qualified, chưa activation
 - [ ] B03 — MLOps model, calibration/fusion, serving và XAI
-- [x] B04 — Embedding thật Gemini/BGE và vector candidate/PG đã kiểm; owner review chờ, quality chưa qualified, Agent chưa dùng dense mặc định
+- [ ] B04 — Implementation/vector thật đã kiểm; review mới103ada5 còn3Important và BGE không dấu yếu, CHANGES_REQUIRED. Xem reports/B04_QUALITY_RECHECK.md; chưa nối dense mặc định.
 - [ ] B05 — RAG: query builder, dense/hybrid, rerank và grounding retrieval
 - [ ] B06 — Agent: fact/state, memory, tools và human escalation
 - [ ] B07 — LLM có kiểm soát: prompt, structured output, validator và LLMOps
