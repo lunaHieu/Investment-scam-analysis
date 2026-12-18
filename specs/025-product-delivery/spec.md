@@ -1,5 +1,5 @@
 # ENG01 — hoàn thiện bốn khối sản phẩm AI agent
-18/12/2026 · **PLAN_APPROVED; B02_INTERNAL_SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW** · baseline tài liệu 411d2e6; source B02 aef8331. B00 đồng ý trong hội thoại, chưa có activation record. [Báo cáo B02](../../reports/B02_IMPLEMENTATION.md); các block khác không được coi hoàn tất theo kết quả này.
+19/12/2026 · **PLAN_APPROVED; B02/B04_INTERNAL_SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW** · baseline tài liệu411d2e6; source B04 d3834d4. B00 đồng ý trong hội thoại, chưa có activation record. [Báo cáo B04](../../reports/B04_IMPLEMENTATION.md); không suy ra các block khác đã hoàn tất.
 
 ## Mục tiêu và ràng buộc
 Bao phủ MLOps, Agent/KN/LLM, BE và FE, từ yêu cầu đến vận hành sau phát hành. Không cắt embedding/LLM theo ngày MVP hoặc coi blueprint/prototype là phần mềm đã chạy.
@@ -34,3 +34,6 @@ Giữ production rules, real ML và CORE API tắt mặc định trong giai đo�
 Sau khi được duyệt block và quyền cụ thể, làm trọn phạm vi, tự sửa/kiểm trên commit, commit nhỏ và báo một lần. Gói dependency/model/DB/provider phải có định danh/phiên bản/tài nguyên/chi phí cụ thể trước sử dụng; không hỏi duyệt từng test.
 
 Không hứa một checklist bao phủ mọi thay đổi tương lai. Bất kỳ yêu cầu/ADR mới nào phải cập nhật traceability, owner và gate trước khi được coi là hoàn tất.
+
+## Thực thi B04 — 19/12/2026
+Source d3834d4 encode thật Gemini/BGE và kiểm PG, giữ nguyên Agent/default flags. B04 đạt kiểm phần mềm nội bộ, chờ owner review; quality/activation chưa đạt. [Chi tiết](../../reports/B04_IMPLEMENTATION.md).

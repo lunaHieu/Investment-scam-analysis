@@ -1,5 +1,5 @@
 # B04 — embedding thật và vector index có phiên bản
-**APPROVED_IN_CHAT — IMPLEMENTING**. Owner duyệt Gemini API đối chiếu một baseline local BGE-M3; chưa cho phép thay index mặc định. Source baseline79d1002; nhánh delivery-b04-embedding-index. Phần ML classifier do Anti phụ trách vẫn riêng.
+**APPROVED_IN_CHAT — SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW**. Owner duyệt Gemini API đối chiếu một baseline local BGE-M3; chưa cho phép thay index mặc định. Source baseline79d1002; nhánh delivery-b04-embedding-index. Phần ML classifier do Anti phụ trách vẫn riêng.
 
 ## Phương án đã chọn
 - Tái sử dụng26 đoạn KN UTS_VLC/official bổ sung và PostgreSQL/pgvector. Giữ nguồn/quyền/locator/ngày/text_kind/hash. Tóm tắt biên tập không biến thành nguyên văn pháp luật.
@@ -31,3 +31,6 @@ B04 được nghiệm thu phần mềm khi encoder thật và roundtrip PG đạ
 - https://ai.google.dev/gemini-api/terms
 - https://huggingface.co/BAAI/bge-m3
 - docs/planning/B00_DECISION_PACKAGE.md (DP04)
+
+## Kết quả
+Source d3834d4 kiểm từ git archive:3799PASS4SKIP;136PGPASS với cả hai artifact thật;15TS/check/architecturePASS. Báo cáo từng ca lệch,3lỗi review đã sửa và giới hạn tại [B04_IMPLEMENTATION](../../reports/B04_IMPLEMENTATION.md). QUALITY_NOT_QUALIFIED, chưa đổi Agent/index mặc định.

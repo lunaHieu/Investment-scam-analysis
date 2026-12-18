@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "status": "PLAN_APPROVED_B02_INTERNAL_SOFTWARE_VERIFIED",
+  "status": "PLAN_APPROVED_B04_INTERNAL_SOFTWARE_VERIFIED",
   "base_commit": "411d2e6",
-  "date": "2026-12-18",
-  "runtime_code_verified_at": "aef8331",
+  "date": "2026-12-19",
+  "runtime_code_verified_at": "d3834d4",
   "deadline_policy": "Full delivery plan, no scope cuts to fit December25",
   "blocks": [
     {
@@ -236,22 +236,29 @@
       ],
       "task1": "Chuẩn hóa nguồn/chunk/rights/locator/date/hash; khóa embedding profile và đề xuất dependency/model/revision/tài nguyên để duyệt trước chạy.",
       "tests1": [
-        "test_b04_profile_changes_require_new_release",
-        "test_b04_chunk_keeps_conditions_and_provenance",
-        "test_b04_wrong_dimension_or_normalization_rejected"
+        "test_profile_changes_require_new_release",
+        "test_complete_document_metadata_and_draft_preserved",
+        "test_bad_vectors_reject_before_release"
       ],
       "task2": "Encode corpus/query thật cùng profile, ghi vector vào DB thử, kiểm integrity và publish/revoke/rollback release; không dùng vector ngẫu nhiên để nghiệm thu.",
       "tests2": [
-        "test_b04_real_encoder_document_query_roundtrip",
-        "test_b04_published_release_filter_excludes_revoked_sources",
-        "test_b04_user_case_text_is_not_auto_ingested_into_kn"
+        "test_actual_encoder_vectors_roundtrip_and_independent_cosine",
+        "test_publish_rollback_and_revoked_source_never_return",
+        "test_profile_mismatch_and_private_case_are_rejected_before_encode"
       ],
       "accept": [
         "Có run thật với model/revision/preprocess/pooling/dimension/dtype/normalization/instructions và tài nguyên được ghi; BGE-M3dense1024 là mốc đánh giá, không tự gọi production winner.",
         "Encode document và query thật, cosine kiểm độc lập trên vector hữu hạn; khác profile không trộn dù cùng chiều.",
         "Mỗi chunk có nguồn/quyền/effective dates/locator; sửa nguồn làm mất hiệu lực regression và bắt re-embed khi cần.",
         "KB candidate không vào active index; nguồn bị thu hồi không được dùng cho lookup mới. Nếu chưa được duyệt dependency/model download thì block BLOCKED, không báo DONE bằng lexical fallback."
-      ]
+      ],
+      "execution": {
+        "status": "SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW",
+        "report": "reports/B04_IMPLEMENTATION.json",
+        "quality": "NOT_QUALIFIED",
+        "activated": false,
+        "approved_approach": "GeminiEmbedding2_API_vs_one_local_BGEM3"
+      }
     },
     {
       "id": "B05",

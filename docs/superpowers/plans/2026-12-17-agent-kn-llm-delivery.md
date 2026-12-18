@@ -11,7 +11,7 @@
 **Spec:** [025 product delivery](../../../specs/025-product-delivery/spec.md); [kế hoạch tổng](../../planning/AI_AGENT_DELIVERY_PLAN.md); [interface catalog](../../planning/AI_AGENT_INTERFACE_CATALOG.md).
 
 ## Global Constraints
-- Kế hoạch tổng thể đã duyệt; chỉ B00 được giao thực thi ở đợt này. Nội dung gói quyết định B00 còn chờ chủ dự án duyệt. Giữ production rules và real ML tắt; không tự bật sau khi test pass.
+- Kế hoạch tổng thể/B00 đã được đồng ý; B02 và B04 được giao riêng, phần mềm nội bộ đã kiểm. B04 theo docs/planning/B04_APPROACH.md; chưa tự triển khai B05–B07 hoặc activation. Giữ production rules và real ML tắt; không tự bật sau khi test pass.
 - Không ghi đè phần Anti; preflight HEAD/dirty paths và migration revision. Chỉ sửa file thuộc block; commit nhỏ theo đầu ra.
 - CORE giữ quyết định; SELF_DECLARED, SIMULATED và INDEPENDENT_VERIFIED không thay thế nhau; reference KN không xác minh vụ việc.
 - Giữ tối đa 3 câu hỏi toàn phiên, tối đa 1 LLM attempt/lượt gốc và timeout 3 giây; nhánh KN hit/abstain/include_explanation=false/MFI có 0 sends.
@@ -51,25 +51,25 @@ Các lớp input trên được sở hữu bởi test đã nêu trong block tư�
 
 ### Task B04.1: Chuẩn hóa nguồn/chunk/rights/locator/date/hash; khóa embedding profile và đề xuất dependency/model/revision/tài nguyên để duyệt trước chạy.
 
-- [ ] RED: thêm các ca sau trước khi sửa, với expected result theo tên ca và các bất biến/spec; khóa fixture mới, lưu nhãn/evidence/hash trước khi chạy:
-  - test_b04_profile_changes_require_new_release — **Assert:** Đổi revision/tokenizer/pooling/dimension/normalization/instruction làm profile/hash khác và không trộn vector.
-  - test_b04_chunk_keeps_conditions_and_provenance — **Assert:** Chunk giữ điều kiện/ngoại lệ/ngày hiệu lực/điều khoản; citation locator truy được nguồn có quyền.
-  - test_b04_wrong_dimension_or_normalization_rejected — **Assert:** Vector sai chiều, NaN/inf hoặc normalization ngoài profile bị từ chối trước publish.
-- [ ] Chạy & $pythonExe -B -m pytest tests/test_delivery_b04.py -q. Trước implementation, xác nhận FAIL vì thiếu hành vi yêu cầu, không phải lỗi setup hoặc import ngoài phạm vi.
-- [ ] GREEN: triển khai tối thiểu trong các file/Interfaces ở trên; tái dùng ports và schemas, không đổi quyền/quota hay tự hạ tiêu chí.
-- [ ] Chạy lại & $pythonExe -B -m pytest tests/test_delivery_b04.py -q: tất cả ca của task PASS; nếu cần DB/encoder/browser thật thì manifest ghi đúng môi trường, không đổi thành simulator để nhận PASS.
-- [ ] Chạy regression liên quan và architecture_check; kiểm kết quả đối chứng, các giới hạn và quyền của block. Commit riêng phần task đã kiểm, không stage file người khác.
+- [x] RED: thêm các ca sau trước khi sửa, với expected result theo tên ca và các bất biến/spec; khóa fixture mới, lưu nhãn/evidence/hash trước khi chạy:
+  - test_profile_changes_require_new_release — **Assert:** Đổi revision/tokenizer/pooling/dimension/normalization/instruction làm profile/hash khác và không trộn vector.
+  - test_complete_document_metadata_and_draft_preserved — **Assert:** Chunk giữ điều kiện/ngoại lệ/ngày hiệu lực/điều khoản; citation locator truy được nguồn có quyền.
+  - test_bad_vectors_reject_before_release — **Assert:** Vector sai chiều, NaN/inf hoặc normalization ngoài profile bị từ chối trước publish.
+- [x] Chạy & $pythonExe -B -m pytest tests/test_delivery_b04.py -q. Trước implementation, xác nhận FAIL vì thiếu hành vi yêu cầu, không phải lỗi setup hoặc import ngoài phạm vi.
+- [x] GREEN: triển khai tối thiểu trong các file/Interfaces ở trên; tái dùng ports và schemas, không đổi quyền/quota hay tự hạ tiêu chí.
+- [x] Chạy lại & $pythonExe -B -m pytest tests/test_delivery_b04.py -q: tất cả ca của task PASS; nếu cần DB/encoder/browser thật thì manifest ghi đúng môi trường, không đổi thành simulator để nhận PASS.
+- [x] Chạy regression liên quan và architecture_check; kiểm kết quả đối chứng, các giới hạn và quyền của block. Commit riêng phần task đã kiểm, không stage file người khác.
 
 ### Task B04.2: Encode corpus/query thật cùng profile, ghi vector vào DB thử, kiểm integrity và publish/revoke/rollback release; không dùng vector ngẫu nhiên để nghiệm thu.
 
-- [ ] RED: thêm các ca sau trước khi sửa, với expected result theo tên ca và các bất biến/spec; khóa fixture mới, lưu nhãn/evidence/hash trước khi chạy:
-  - test_b04_real_encoder_document_query_roundtrip — **Assert:** Encoder thật chạy cả document/query theo một profile; vector lưu/read qua pgvector trả đúng fixture gần nhất; stub không đủ nghiệm thu.
-  - test_b04_published_release_filter_excludes_revoked_sources — **Assert:** Chỉ PUBLISHED đúng release/as_of có quyền được truy xuất; revoked/expired không xuất hiện.
-  - test_b04_user_case_text_is_not_auto_ingested_into_kn — **Assert:** Gửi case vào Agent không tạo shared knowledge chunk/vector; private case không vào corpus.
-- [ ] Chạy & $pythonExe -B -m pytest tests/test_delivery_b04.py -q. Trước implementation, xác nhận FAIL vì thiếu hành vi yêu cầu, không phải lỗi setup hoặc import ngoài phạm vi.
-- [ ] GREEN: triển khai tối thiểu trong các file/Interfaces ở trên; tái dùng ports và schemas, không đổi quyền/quota hay tự hạ tiêu chí.
-- [ ] Chạy lại & $pythonExe -B -m pytest tests/test_delivery_b04.py -q: tất cả ca của task PASS; nếu cần DB/encoder/browser thật thì manifest ghi đúng môi trường, không đổi thành simulator để nhận PASS.
-- [ ] Chạy regression liên quan và architecture_check; kiểm kết quả đối chứng, các giới hạn và quyền của block. Commit riêng phần task đã kiểm, không stage file người khác.
+- [x] RED: thêm các ca sau trước khi sửa, với expected result theo tên ca và các bất biến/spec; khóa fixture mới, lưu nhãn/evidence/hash trước khi chạy:
+  - test_actual_encoder_vectors_roundtrip_and_independent_cosine — **Assert:** Encoder thật chạy cả document/query theo một profile; vector lưu/read qua pgvector trả đúng fixture gần nhất; stub không đủ nghiệm thu.
+  - test_publish_rollback_and_revoked_source_never_return — **Assert:** Chỉ PUBLISHED đúng release/as_of có quyền được truy xuất; revoked/expired không xuất hiện.
+  - test_profile_mismatch_and_private_case_are_rejected_before_encode — **Assert:** Gửi case vào Agent không tạo shared knowledge chunk/vector; private case không vào corpus.
+- [x] Chạy & $pythonExe -B -m pytest tests/test_delivery_b04.py -q. Trước implementation, xác nhận FAIL vì thiếu hành vi yêu cầu, không phải lỗi setup hoặc import ngoài phạm vi.
+- [x] GREEN: triển khai tối thiểu trong các file/Interfaces ở trên; tái dùng ports và schemas, không đổi quyền/quota hay tự hạ tiêu chí.
+- [x] Chạy lại & $pythonExe -B -m pytest tests/test_delivery_b04.py -q: tất cả ca của task PASS; nếu cần DB/encoder/browser thật thì manifest ghi đúng môi trường, không đổi thành simulator để nhận PASS.
+- [x] Chạy regression liên quan và architecture_check; kiểm kết quả đối chứng, các giới hạn và quyền của block. Commit riêng phần task đã kiểm, không stage file người khác.
 
 **Nghiệm thu block:**
 - Có run thật với model/revision/preprocess/pooling/dimension/dtype/normalization/instructions và tài nguyên được ghi; BGE-M3dense1024 là mốc đánh giá, không tự gọi production winner.
@@ -78,6 +78,8 @@ Các lớp input trên được sở hữu bởi test đã nêu trong block tư�
 - KB candidate không vào active index; nguồn bị thu hồi không được dùng cho lookup mới. Nếu chưa được duyệt dependency/model download thì block BLOCKED, không báo DONE bằng lexical fallback.
 
 - Bàn giao đầy đủ commit/manifest/tập khóa/lệnh/kết quả/từng ca lệch/rollback; chạy lại kiểm trên commit. Chỉ ghi SOFTWARE_ACCEPTED hoặc QUALITY_QUALIFIED đúng phạm vi; activation cần record riêng.
+
+**Thực thi B04:** phương án Gemini2API768 vs BGE-M3CPU1024 được owner duyệt; source d3834d4 và real artifacts đã kiểm3799unitPASS4SKIP/136PGPASS/15TS/check/architecturePASS. Ba lỗi review đã sửa; quality/activation chưa đạt, Agent mặc định chưa chuyển dense. Các ô trên là bước triển khai/kiểm đã làm, không ký SOFTWARE_ACCEPTED thay owner. Xem reports/B04_IMPLEMENTATION.md.
 
 <a id="b05"></a>
 ## B05 — RAG: query builder, dense/hybrid, rerank và grounding retrieval

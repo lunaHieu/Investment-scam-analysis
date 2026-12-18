@@ -119,3 +119,8 @@ Pilot đề xuất: tối đa5 người được mời/14 ngày trong scope riê
 Bạn có thể duyệt cả DP01–DP10 hoặc ghi ngoại lệ cụ thể ngay trên gói này. Sau duyệt, ghi package ID/hash, vai trò người duyệt, thời gian và phạm vi được phép; không ký sẵn cho một release/model chưa có bằng chứng.
 
 Các block phát triển tiếp chỉ dùng phần đã chốt, trong phạm vi được giao. B01/B02/B04 có thể là đợt triển khai tiếp theo theo ownership riêng; chưa được B00 tự triển khai. Bất kỳ thành phần thiếu data/môi trường/quality evidence vẫn giữ OFF/QUALITY_BLOCKED. Các approval fixture trong test không áp dụng cho [candidate thực đang BLOCKED](../../reports/B00_RELEASE_REVIEW.json).
+
+## Bổ sung quyết định DP04 — 19/12/2026
+Chủ dự án đã duyệt trong hội thoại phương án B04 Gemini Embedding2 API đối chiếu một baseline BGE-M3 local; không chạy Qwen ở block này. Direct pins CPU ban đầu giữ nguyên, cài trong môi trường encoder riêng trên E sau preflight/hash checks. Gemini dùng REST có sẵn thư viện chuẩn, benchmark public corpus, trần dự toán$1, không tự bật billing. [Phạm vi và giới hạn](B04_APPROACH.md), [kết quả](../../reports/B04_IMPLEMENTATION.md). Đây là quyền benchmark, không thay activation record hoặc ký duyệt release production.
+
+B00_DECISION_PACKAGE.json v1 giữ nguyên như snapshot gói đề xuất ban đầu; bổ sung quyền benchmark B04 theo hội thoại được ghi ở phương án/manifest B04. Không sửa hồi tố hồ sơ release/approval production cũ để giả activation.

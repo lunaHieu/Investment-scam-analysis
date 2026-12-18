@@ -1,11 +1,11 @@
 # Kế hoạch hoàn thiện sản phẩm ENG01 — bốn khối
-17/12/2026 · **KẾ HOẠCH TỔNG THỂ ĐÃ DUYỆT; GÓI QUYẾT ĐỊNH B00 CHỜ DUYỆT** · baseline tài liệu 411d2e6, source được kiểm chứng gần nhất 002c9e2.
+19/12/2026 · **KẾ HOẠCH ĐÃ DUYỆT; B02/B04 ĐÃ KIỂM PHẦN MỀM NỘI BỘ, CHỜ OWNER REVIEW** · baseline tài liệu411d2e6; source mới nhất d3834d4. Quality/activation còn riêng.
 
-Kế hoạch tổng thể đã được chủ dự án duyệt; B00 được phép chuẩn bị gói quyết định. Đây là kế hoạch về phạm vi và thứ tự triển khai, thay cho việc tiếp tục cắt phạm vi theo ngày MVP. Tài liệu không xác nhận các chức năng dưới đây đã hoàn tất và không tự cấp quyền chạy model, mở dịch vụ hoặc phát hành.
+Kế hoạch tổng thể/B00 đã được đồng ý trong hội thoại; B02 và B04 được giao riêng, đã kiểm phần mềm theo phạm vi được duyệt. Đây là kế hoạch về phạm vi và thứ tự triển khai, thay cho việc tiếp tục cắt phạm vi theo ngày MVP. Tài liệu không xác nhận các chức năng dưới đây đã hoàn tất và không tự cấp quyền chạy model, mở dịch vụ hoặc phát hành.
 
 ## Hiện trạng làm mốc
-- CORE 020 có đánh giá ngoại tuyến; CORE 021–024 có persistence, giao diện timeline, Agent ngữ cảnh tất định và KN tham chiếu trong phạm vi đã kiểm. ScenarioSession chưa được nối đầy đủ vào đường runtime; chín detector FIN/URL vẫn tắt.
-- KN hiện có 10 nguồn / 26 chunks và bộ 32 câu cũ. Fusion hiện hành là lexical/clause fusion; **chưa có document/query embedding thật, vector release hoặc dense hybrid được nghiệm thu**.
+- CORE 020 có đánh giá ngoại tuyến; CORE 021–024 có persistence, giao diện timeline, Agent ngữ cảnh tất định và KN tham chiếu trong phạm vi đã kiểm. ScenarioSession đã nối factory/runtime nội bộ ở B02; chín detector FIN/URL vẫn tắt.
+- KN hiện có 10 nguồn / 26 chunks và bộ 32 câu cũ. Fusion hiện hành là lexical/clause fusion; **B04 đã có document/query embedding thật và vector candidate/PG được kiểm; dense/hybrid trong Agent còn B05, chưa đổi mặc định**.
 - Agent chưa có LLM runtime. Model Anti bàn giao là candidate; chưa đủ để tuyên bố chất lượng tiếng Việt hoặc toàn bộ hệ thống đã sẵn sàng.
 - Prototype 5 chức năng User / 17 chức năng Admin không đồng nghĩa backend đã hoàn thiện. Bảng coverage giữ riêng bằng chứng prototype, source và kế hoạch.
 
@@ -73,3 +73,6 @@ Phần mềm cổng kiểm tra và gói quyết định đã được chuẩn b�
 
 ## Trạng thái B02 — 18/12/2026
 Đã thực hiện phương án B được owner cho phép, dùng chung evaluator/factory/Agent-KN/HTTP/PG; source aef8331 đã kiểm từ git archive. [Kết quả, từng lỗi review, giới hạn và Change Ledger](../../reports/B02_IMPLEMENTATION.md). Trạng thái SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW; QUALITY_NOT_QUALIFIED, activation=false. Không dùng kết quả này để đánh dấu xong embedding/LLM/Agent tổng quát hoặc phần ML của Anti.
+
+## Trạng thái B04 — 19/12/2026
+Phương án được duyệt đã đổi sang Gemini Embedding2 API và một BGE-M3 local; Qwen không thực hiện. Có encode thật document/query, profile/vector candidate và lifecycle PG, source d3834d4 đã kiểm. [Báo cáo và từng ca còn lệch](../../reports/B04_IMPLEMENTATION.md), [runbook](../KN_EMBEDDING.md). SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW; quality/activation chưa đạt. Agent vẫn lexical/clausefusion, B05 mới tích hợp dense/hybrid/no-answer; chưa tự coi RAG hoàn tất.
