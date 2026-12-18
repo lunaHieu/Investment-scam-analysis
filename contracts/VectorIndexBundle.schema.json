@@ -1,0 +1,297 @@
+{
+  "$defs": {
+    "EmbeddingDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "chunk_id": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Chunk Id",
+          "type": "string"
+        },
+        "source_id": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "official_url": {
+          "maxLength": 2048,
+          "pattern": "^https://",
+          "title": "Official Url",
+          "type": "string"
+        },
+        "official_locator": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Official Locator",
+          "type": "string"
+        },
+        "rights_basis": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Rights Basis",
+          "type": "string"
+        },
+        "checked_on": {
+          "format": "date",
+          "title": "Checked On",
+          "type": "string"
+        },
+        "effective_from": {
+          "format": "date",
+          "title": "Effective From",
+          "type": "string"
+        },
+        "effective_until": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective Until"
+        },
+        "corpus_release": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Corpus Release",
+          "type": "string"
+        },
+        "text_kind": {
+          "enum": [
+            "EDITORIAL_SUMMARY",
+            "OFFICIAL_EXCERPT"
+          ],
+          "title": "Text Kind",
+          "type": "string"
+        },
+        "origin": {
+          "const": "PUBLIC_KN",
+          "default": "PUBLIC_KN",
+          "title": "Origin",
+          "type": "string"
+        },
+        "text_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text Sha256"
+        }
+      },
+      "required": [
+        "chunk_id",
+        "source_id",
+        "title",
+        "text",
+        "official_url",
+        "official_locator",
+        "rights_basis",
+        "checked_on",
+        "effective_from",
+        "corpus_release",
+        "text_kind"
+      ],
+      "title": "EmbeddingDocument",
+      "type": "object"
+    },
+    "EmbeddingProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "embedding.1",
+          "default": "embedding.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "provider": {
+          "enum": [
+            "LOCAL",
+            "GEMINI"
+          ],
+          "title": "Provider",
+          "type": "string"
+        },
+        "model": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "revision": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "tokenizer_revision": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Tokenizer Revision",
+          "type": "string"
+        },
+        "dimension": {
+          "maximum": 4096,
+          "minimum": 1,
+          "title": "Dimension",
+          "type": "integer"
+        },
+        "pooling": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Pooling",
+          "type": "string"
+        },
+        "dtype": {
+          "const": "float32",
+          "default": "float32",
+          "title": "Dtype",
+          "type": "string"
+        },
+        "normalization": {
+          "const": "L2",
+          "default": "L2",
+          "title": "Normalization",
+          "type": "string"
+        },
+        "document_prefix": {
+          "default": "",
+          "title": "Document Prefix",
+          "type": "string"
+        },
+        "query_prefix": {
+          "default": "",
+          "title": "Query Prefix",
+          "type": "string"
+        },
+        "max_document_tokens": {
+          "default": 512,
+          "maximum": 8192,
+          "minimum": 1,
+          "title": "Max Document Tokens",
+          "type": "integer"
+        },
+        "max_query_tokens": {
+          "default": 256,
+          "maximum": 8192,
+          "minimum": 1,
+          "title": "Max Query Tokens",
+          "type": "integer"
+        },
+        "preprocessing": {
+          "const": "NFC_NO_TRUNCATION_V1",
+          "default": "NFC_NO_TRUNCATION_V1",
+          "title": "Preprocessing",
+          "type": "string"
+        },
+        "run_namespace": {
+          "default": "",
+          "pattern": "^[a-z0-9_-]{0,100}$",
+          "title": "Run Namespace",
+          "type": "string"
+        },
+        "artifact_inventory_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artifact Inventory Sha256"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "revision",
+        "tokenizer_revision",
+        "dimension",
+        "pooling"
+      ],
+      "title": "EmbeddingProfile",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "vector-index.1",
+      "default": "vector-index.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "release_id": {
+      "pattern": "^[a-zA-Z0-9_-]{1,100}$",
+      "title": "Release Id",
+      "type": "string"
+    },
+    "profile": {
+      "$ref": "#/$defs/EmbeddingProfile"
+    },
+    "profile_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Profile Sha256",
+      "type": "string"
+    },
+    "documents": {
+      "items": {
+        "$ref": "#/$defs/EmbeddingDocument"
+      },
+      "title": "Documents",
+      "type": "array"
+    },
+    "vectors": {
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      "title": "Vectors",
+      "type": "array"
+    },
+    "corpus_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Corpus Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "release_id",
+    "profile",
+    "profile_sha256",
+    "documents",
+    "vectors",
+    "corpus_sha256"
+  ],
+  "title": "VectorIndexBundle",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

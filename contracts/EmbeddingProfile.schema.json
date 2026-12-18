@@ -1,0 +1,121 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "embedding.1",
+      "default": "embedding.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "provider": {
+      "enum": [
+        "LOCAL",
+        "GEMINI"
+      ],
+      "title": "Provider",
+      "type": "string"
+    },
+    "model": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Model",
+      "type": "string"
+    },
+    "revision": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Revision",
+      "type": "string"
+    },
+    "tokenizer_revision": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Tokenizer Revision",
+      "type": "string"
+    },
+    "dimension": {
+      "maximum": 4096,
+      "minimum": 1,
+      "title": "Dimension",
+      "type": "integer"
+    },
+    "pooling": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Pooling",
+      "type": "string"
+    },
+    "dtype": {
+      "const": "float32",
+      "default": "float32",
+      "title": "Dtype",
+      "type": "string"
+    },
+    "normalization": {
+      "const": "L2",
+      "default": "L2",
+      "title": "Normalization",
+      "type": "string"
+    },
+    "document_prefix": {
+      "default": "",
+      "title": "Document Prefix",
+      "type": "string"
+    },
+    "query_prefix": {
+      "default": "",
+      "title": "Query Prefix",
+      "type": "string"
+    },
+    "max_document_tokens": {
+      "default": 512,
+      "maximum": 8192,
+      "minimum": 1,
+      "title": "Max Document Tokens",
+      "type": "integer"
+    },
+    "max_query_tokens": {
+      "default": 256,
+      "maximum": 8192,
+      "minimum": 1,
+      "title": "Max Query Tokens",
+      "type": "integer"
+    },
+    "preprocessing": {
+      "const": "NFC_NO_TRUNCATION_V1",
+      "default": "NFC_NO_TRUNCATION_V1",
+      "title": "Preprocessing",
+      "type": "string"
+    },
+    "run_namespace": {
+      "default": "",
+      "pattern": "^[a-z0-9_-]{0,100}$",
+      "title": "Run Namespace",
+      "type": "string"
+    },
+    "artifact_inventory_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Artifact Inventory Sha256"
+    }
+  },
+  "required": [
+    "provider",
+    "model",
+    "revision",
+    "tokenizer_revision",
+    "dimension",
+    "pooling"
+  ],
+  "title": "EmbeddingProfile",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
