@@ -1,6 +1,6 @@
 # B02 — phương án nối Rulebase v0.3 vào CORE runtime
 
-18/12/2026 · **PROPOSED_AWAITING_OWNER_REVIEW**. Chỉ chuẩn bị phương án, chưa triển khai B02. Baseline kiểm tra: 932a0ef trên nhánh delivery-b00-release-gates, working tree sạch trước lần lập phương án này.
+18/12/2026 · **APPROVED_APPROACH_B; SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW**. Chủ dự án đã cho thực hiện trọn block. [Báo cáo và giới hạn](../../reports/B02_IMPLEMENTATION.md). Phần dưới giữ phương án đã duyệt để đối chiếu. Baseline kiểm tra: 932a0ef trên nhánh delivery-b00-release-gates, working tree sạch trước lần lập phương án này.
 
 ## Mục tiêu cụ thể
 
@@ -111,3 +111,6 @@ Quy tắc 24 ca là độ phủ logic của định nghĩa, không chứng minh 
 - B07: LLM/provider/grounding; không có call mới trong B02.
 - B08: composition triển khai chung, authority registry và API quản trị đầy đủ.
 - Dữ liệu tin nhắn thật/capability xác minh độc lập: cần nguồn/quyền và đánh giá riêng; không bù bằng thêm keyword/rule ID.
+
+## Cập nhật sau thực thi
+Nguồn aef8331 đã kiểm cả unit/PG từ git archive. B02 phần mềm nội bộ đã được kiểm; chưa có quality qualification/activation. 24 ca/rule được kiểm bằng số đầu vào duy nhất, báo riêng biến thể thời gian và tập thực còn thiếu. Không áp số lượt synthetic làm cỡ mẫu thống kê. B04/B06/B08 và phần Anti vẫn riêng.

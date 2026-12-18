@@ -69,4 +69,7 @@ Trong lần cập nhật này chỉ thay tài liệu: giữ luật và ML thật
 Khung vòng đời có nhiều phần dùng chung giữa các sản phẩm AI agent; lựa chọn agent tự điều phối, ReAct, fine-tuning, GraphRAG hay MCP phụ thuộc bài toán. Mỗi yêu cầu/ADR mới phải cập nhật các bảng coverage và gate liên quan trước khi được coi là hoàn tất. Checklist này là cơ chế rà soát cho ENG01, không phải lời bảo đảm mọi thay đổi tương lai đều đã biết trước.
 
 ## Trạng thái B00
-Phần mềm cổng kiểm tra và gói quyết định đã được chuẩn bị. [Review một lần DP01–DP10, ngưỡng và quyền đề xuất](B00_DECISION_PACKAGE.md). Các nội dung quyết định chưa được ký; B01–B12 chưa thực thi. Giữ luật/ML thật tắt. [Candidate thực](../../reports/B00_RELEASE_REVIEW.json) cố ý BLOCKED, không lấy approval fixture của test làm quyền triển khai.
+Phần mềm cổng kiểm tra và gói quyết định đã được chuẩn bị. [Review một lần DP01–DP10, ngưỡng và quyền đề xuất](B00_DECISION_PACKAGE.md). Chủ dự án đã đồng ý gói B00 trong hội thoại; activation record vẫn chưa ký. B02 đã được giao và triển khai nội bộ, xem cập nhật dưới. Các block còn lại chưa được nghiệm thu theo kế hoạch này. Giữ luật/ML thật tắt. [Candidate thực](../../reports/B00_RELEASE_REVIEW.json) cố ý BLOCKED, không lấy approval fixture của test làm quyền triển khai.
+
+## Trạng thái B02 — 18/12/2026
+Đã thực hiện phương án B được owner cho phép, dùng chung evaluator/factory/Agent-KN/HTTP/PG; source aef8331 đã kiểm từ git archive. [Kết quả, từng lỗi review, giới hạn và Change Ledger](../../reports/B02_IMPLEMENTATION.md). Trạng thái SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW; QUALITY_NOT_QUALIFIED, activation=false. Không dùng kết quả này để đánh dấu xong embedding/LLM/Agent tổng quát hoặc phần ML của Anti.

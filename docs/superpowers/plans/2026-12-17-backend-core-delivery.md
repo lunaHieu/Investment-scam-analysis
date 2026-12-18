@@ -11,7 +11,7 @@
 **Spec:** [025 product delivery](../../../specs/025-product-delivery/spec.md); [kế hoạch tổng](../../planning/AI_AGENT_DELIVERY_PLAN.md); [interface catalog](../../planning/AI_AGENT_INTERFACE_CATALOG.md).
 
 ## Global Constraints
-- Kế hoạch tổng thể đã duyệt; chỉ B00 được giao thực thi ở đợt này. Nội dung gói quyết định B00 còn chờ chủ dự án duyệt. Giữ production rules và real ML tắt; không tự bật sau khi test pass.
+- Kế hoạch tổng thể/B00 đã được đồng ý; B02 được giao riêng và đã kiểm phần mềm nội bộ (reports/B02_IMPLEMENTATION.md). Activation/quality record vẫn riêng, không tự triển khai B08. Giữ production rules và real ML tắt; không tự bật sau khi test pass.
 - Không ghi đè phần Anti; preflight HEAD/dirty paths và migration revision. Chỉ sửa file thuộc block; commit nhỏ theo đầu ra.
 - CORE giữ quyết định; SELF_DECLARED, SIMULATED và INDEPENDENT_VERIFIED không thay thế nhau; reference KN không xác minh vụ việc.
 - Giữ tối đa 3 câu hỏi toàn phiên, tối đa 1 LLM attempt/lượt gốc và timeout 3 giây; nhánh KN hit/abstain/include_explanation=false/MFI có 0 sends.
@@ -97,25 +97,25 @@ Các lớp input trên được sở hữu bởi test đã nêu trong block tư�
 
 ### Task B02.1: Lập và thực thi registry38 định nghĩa/10 tổ hợp, mỗi mục có contract, predicate/loại trừ/UNKNOWN, evidence và dependencies.
 
-- [ ] RED: thêm các ca sau trước khi sửa, với expected result theo tên ca và các bất biến/spec; khóa fixture mới, lưu nhãn/evidence/hash trước khi chạy:
+- [x] RED: thêm các ca sau trước khi sửa, với expected result theo tên ca và các bất biến/spec; khóa fixture mới, lưu nhãn/evidence/hash trước khi chạy:
   - test_b02_all_rule_and_scenario_ids_have_explicit_coverage — **Assert:** Coverage map chứa đủ 38 định nghĩa và C01–C10, có dương/loại trừ/thiếu dữ kiện và capability từng ID.
-  - test_b02_quote_negation_role_target_controls — **Assert:** Đổi quote/negation/speaker/target chỉ làm đổi đúng luật và evidence offset trỏ substring gốc.
-  - test_b02_no_future_or_cross_account_transaction_evidence — **Assert:** Giao dịch sau as_of hoặc sai tài khoản/khoản không được dùng làm evidence.
-- [ ] Chạy & $pythonExe -B -m pytest tests/test_delivery_b02.py -q. Trước implementation, xác nhận FAIL vì thiếu hành vi yêu cầu, không phải lỗi setup hoặc import ngoài phạm vi.
-- [ ] GREEN: triển khai tối thiểu trong các file/Interfaces ở trên; tái dùng ports và schemas, không đổi quyền/quota hay tự hạ tiêu chí.
-- [ ] Chạy lại & $pythonExe -B -m pytest tests/test_delivery_b02.py -q: tất cả ca của task PASS; nếu cần DB/encoder/browser thật thì manifest ghi đúng môi trường, không đổi thành simulator để nhận PASS.
-- [ ] Chạy regression liên quan và architecture_check; kiểm kết quả đối chứng, các giới hạn và quyền của block. Commit riêng phần task đã kiểm, không stage file người khác.
+  - test_payment_requires_same_asserted_recipient_scope — **Assert:** Đổi quote/negation/speaker/target chỉ làm đổi đúng luật và evidence offset trỏ substring gốc.
+  - test_t04_locators_only_include_eligible_reference_rows — **Assert:** Giao dịch sau as_of hoặc sai tài khoản/khoản không được dùng làm evidence.
+- [x] Chạy & $pythonExe -B -m pytest tests/test_delivery_b02.py -q. Trước implementation, xác nhận FAIL vì thiếu hành vi yêu cầu, không phải lỗi setup hoặc import ngoài phạm vi.
+- [x] GREEN: triển khai tối thiểu trong các file/Interfaces ở trên; tái dùng ports và schemas, không đổi quyền/quota hay tự hạ tiêu chí.
+- [x] Chạy lại & $pythonExe -B -m pytest tests/test_delivery_b02.py -q: tất cả ca của task PASS; nếu cần DB/encoder/browser thật thì manifest ghi đúng môi trường, không đổi thành simulator để nhận PASS.
+- [x] Chạy regression liên quan và architecture_check; kiểm kết quả đối chứng, các giới hạn và quyền của block. Commit riêng phần task đã kiểm, không stage file người khác.
 
 ### Task B02.2: Nối ScenarioSession vào profile demo được duyệt, seed T từ bản ghi thô và kiểm score/gates/restart/legacy.
 
-- [ ] RED: thêm các ca sau trước khi sửa, với expected result theo tên ca và các bất biến/spec; khóa fixture mới, lưu nhãn/evidence/hash trước khi chạy:
+- [x] RED: thêm các ca sau trước khi sửa, với expected result theo tên ca và các bất biến/spec; khóa fixture mới, lưu nhãn/evidence/hash trước khi chạy:
   - test_b02_runtime_and_offline_scenario_results_match — **Assert:** Cùng snapshot/config/as_of: runtime API/PG và offline cho cùng gate/routing/evidence.
   - test_b02_mock_never_becomes_independent_verification — **Assert:** Tất cả T mock giữ SIMULATED/DEMO_ONLY; không tạo xác minh độc lập hoặc mở gate xác minh.
   - test_b02_high_always_reaches_agent_and_medium_ml_off_route — **Assert:** HIGH luôn qua Agent; MEDIUM+ML OFF đến Agent với RB provisional; lỗi ML bật không bị coi OFF.
-- [ ] Chạy & $pythonExe -B -m pytest tests/test_delivery_b02.py -q. Trước implementation, xác nhận FAIL vì thiếu hành vi yêu cầu, không phải lỗi setup hoặc import ngoài phạm vi.
-- [ ] GREEN: triển khai tối thiểu trong các file/Interfaces ở trên; tái dùng ports và schemas, không đổi quyền/quota hay tự hạ tiêu chí.
-- [ ] Chạy lại & $pythonExe -B -m pytest tests/test_delivery_b02.py -q: tất cả ca của task PASS; nếu cần DB/encoder/browser thật thì manifest ghi đúng môi trường, không đổi thành simulator để nhận PASS.
-- [ ] Chạy regression liên quan và architecture_check; kiểm kết quả đối chứng, các giới hạn và quyền của block. Commit riêng phần task đã kiểm, không stage file người khác.
+- [x] Chạy & $pythonExe -B -m pytest tests/test_delivery_b02.py -q. Trước implementation, xác nhận FAIL vì thiếu hành vi yêu cầu, không phải lỗi setup hoặc import ngoài phạm vi.
+- [x] GREEN: triển khai tối thiểu trong các file/Interfaces ở trên; tái dùng ports và schemas, không đổi quyền/quota hay tự hạ tiêu chí.
+- [x] Chạy lại & $pythonExe -B -m pytest tests/test_delivery_b02.py -q: tất cả ca của task PASS; nếu cần DB/encoder/browser thật thì manifest ghi đúng môi trường, không đổi thành simulator để nhận PASS.
+- [x] Chạy regression liên quan và architecture_check; kiểm kết quả đối chứng, các giới hạn và quyền của block. Commit riêng phần task đã kiểm, không stage file người khác.
 
 **Nghiệm thu block:**
 - Tất cả38 định nghĩa/10 tổ hợp được gắn trạng thái triển khai rõ; mục chưa hỗ trợ trả UNKNOWN/NOT_CONFIGURED, không giả MATCHED.
@@ -124,6 +124,8 @@ Các lớp input trên được sở hữu bởi test đã nêu trong block tư�
 - Runtime qua API/PG cho kết quả tái lập theo cùng cấu hình; giữ LOW/MEDIUM/HIGH routing đã duyệt và không tự bật9 detector production.
 
 - Bàn giao đầy đủ commit/manifest/tập khóa/lệnh/kết quả/từng ca lệch/rollback; chạy lại kiểm trên commit. Chỉ ghi SOFTWARE_ACCEPTED hoặc QUALITY_QUALIFIED đúng phạm vi; activation cần record riêng.
+
+**Kết quả thực thi:** source aef8331, 3770 unit PASS/4 SKIP; 131 PG PASS; architecture/15 TS PASS. Ma trận và giới hạn ngữ pháp/Agent có trong báo cáo B02. Các ô trên ghi bước triển khai/verify đã làm, không ký SOFTWARE_ACCEPTED thay owner hoặc QUALITY_QUALIFIED. Tập supplement chỉ kiểm invariant, không phải dữ liệu thực.
 
 <a id="b08"></a>
 ## B08 — BE tích hợp API, DB, quyền, job và capability

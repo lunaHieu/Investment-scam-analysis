@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "status": "PLAN_APPROVED_B00_PREPARATION_AUTHORIZED",
+  "status": "PLAN_APPROVED_B02_INTERNAL_SOFTWARE_VERIFIED",
   "base_commit": "411d2e6",
-  "date": "2026-12-17",
-  "runtime_code_verified_at": "002c9e2",
+  "date": "2026-12-18",
+  "runtime_code_verified_at": "aef8331",
   "deadline_policy": "Full delivery plan, no scope cuts to fit December25",
   "blocks": [
     {
@@ -130,8 +130,8 @@
       "task1": "Lập và thực thi registry38 định nghĩa/10 tổ hợp, mỗi mục có contract, predicate/loại trừ/UNKNOWN, evidence và dependencies.",
       "tests1": [
         "test_b02_all_rule_and_scenario_ids_have_explicit_coverage",
-        "test_b02_quote_negation_role_target_controls",
-        "test_b02_no_future_or_cross_account_transaction_evidence"
+        "test_payment_requires_same_asserted_recipient_scope",
+        "test_t04_locators_only_include_eligible_reference_rows"
       ],
       "task2": "Nối ScenarioSession vào profile demo được duyệt, seed T từ bản ghi thô và kiểm score/gates/restart/legacy.",
       "tests2": [
@@ -144,7 +144,13 @@
         "Khớp các ca trọng yếu đã khóa về vai/khoản/ngoại lệ/prefix/provenance, không đếm trùng đường chứng minh; sai quyền/sai nguồn/sai thời gian bằng0 trong bộ an toàn.",
         "T mock tính từ dữ liệu thô, có owner/khoản/as_of và nhãn SIMULATED/DEMO_ONLY; không xây ngân hàng hay xác nhận tiền thật.",
         "Runtime qua API/PG cho kết quả tái lập theo cùng cấu hình; giữ LOW/MEDIUM/HIGH routing đã duyệt và không tự bật9 detector production."
-      ]
+      ],
+      "execution": {
+        "status": "SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW",
+        "report": "reports/B02_IMPLEMENTATION.json",
+        "quality": "NOT_QUALIFIED",
+        "activated": false
+      }
     },
     {
       "id": "B03",
