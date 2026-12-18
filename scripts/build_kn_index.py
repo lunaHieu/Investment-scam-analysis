@@ -65,7 +65,8 @@ def main():
     cache_path=args.output/"checkpoint.json"
     old=json.loads(cache_path.read_text(encoding="utf8")) if args.resume else None
     began=time.perf_counter()
-    provider=(GeminiEmbeddingProvider(key_from(args.key_file),run_namespace=old["profile"]["run_namespace"] if old else None)
+    provider=(GeminiEmbeddingProvider(key_from(args.key_file),run_namespace=old["profile"]["run_namespace"] if old else None,
+                                         reserve=lambda calls,bytes_:save())
               if args.provider=="gemini" else LocalBgeProvider(args.encoder_python,args.model_directory))
     cache=EmbeddingRunCache(cache_path,provider.profile,input_hash,resume=args.resume)
     prior=dict(cache.stats)
@@ -108,7 +109,7 @@ def main():
         print(json.dumps({k:v for k,v in report.items() if k in ("status","provider","elapsed_this_attempt_s","api_calls","max_estimated_api_usd")}))
         for name in ("confirmation","historical"):
             r=report[name];print(name,{k:v for k,v in r.items() if k!="cases"})
-    except Exception as exc:
+    except BaseException as exc:
         save()
         code=str(exc) if type(exc) is ValueError and str(exc).startswith(("Embedding provider HTTP ","Embedding provider failure ")) else type(exc).__name__
         (args.output/"failure.json").write_text(json.dumps({"status":"FAILED","error_code":code,

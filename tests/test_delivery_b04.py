@@ -155,3 +155,76 @@ def test_provider_profile_cannot_be_reassigned():
     from eng01.infrastructure.knowledge_embeddings import GeminiEmbeddingProvider
     e=GeminiEmbeddingProvider("secret",send=lambda *a:None)
     with pytest.raises(AttributeError):e.profile=profile()
+
+
+def test_budget_reservation_is_persisted_before_interruption(tmp_path):
+    from eng01.infrastructure.knowledge_embeddings import GeminiEmbeddingProvider,EmbeddingRunCache
+    events=[]
+    e=GeminiEmbeddingProvider("secret",send=lambda *a:(_ for _ in ()).throw(KeyboardInterrupt()),
+                              reserve=lambda calls,bytes_:events.append((calls,bytes_)))
+    with pytest.raises(KeyboardInterrupt):e.encode_query("public")
+    assert events==[(1,len((e.profile.query_prefix+"public").encode()))]
+
+def test_local_timeout_closes_provider_and_never_consumes_late_response():
+    import queue
+    from eng01.infrastructure.knowledge_embeddings import LocalBgeProvider
+    class Late:
+        calls=0
+        def get(self,timeout):
+            self.calls+=1
+            if self.calls==1:raise queue.Empty()
+            return json.dumps({"vectors":[[1.,0.]]})
+    p=LocalBgeProvider.__new__(LocalBgeProvider);p._queue=Late();p._broken=False
+    closed=[]
+    def close():p._broken=True;closed.append(True)
+    p.close=close
+    with pytest.raises(ValueError):p._receive()
+    with pytest.raises(ValueError):p._receive()
+    assert closed and p._queue.calls==1
+
+def test_local_inventory_anchor_rejects_relabelled_config_and_extra_weights(tmp_path,monkeypatch):
+    from scripts import bge_encoder_worker as w
+    from hashlib import sha256
+    root=tmp_path/"model";root.mkdir()
+    payload={"pytorch_model.bin":b"unit-only-weights","config.json":b"original"}
+    expected={"revision":"5617a9f61b028005a4858fdac845db406aefb181","files":{}}
+    for name,data in payload.items():
+        (root/name).write_bytes(data)
+        expected["files"][name]={"bytes":len(data),"sha256":sha256(data).hexdigest()}
+    anchor=tmp_path/"pinned.json";anchor.write_text(json.dumps(expected),encoding="utf8")
+    monkeypatch.setattr(w,"PINNED_PATH",anchor)
+    monkeypatch.setattr(w,"WEIGHT_SHA",expected["files"]["pytorch_model.bin"]["sha256"])
+    (root/"approved-files.json").write_text(json.dumps(expected),encoding="utf8")
+    w.verify_model_files(root)
+    (root/"config.json").write_bytes(b"changed")
+    altered=json.loads(json.dumps(expected));altered["files"]["config.json"]={"bytes":7,"sha256":sha256(b"changed").hexdigest()}
+    (root/"approved-files.json").write_text(json.dumps(altered),encoding="utf8")
+    with pytest.raises(ValueError):w.verify_model_files(root)
+    (root/"config.json").write_bytes(b"original")
+    (root/"approved-files.json").write_text(json.dumps(expected),encoding="utf8")
+    (root/"model.safetensors").write_bytes(b"unlisted")
+    with pytest.raises(ValueError):w.verify_model_files(root)
+
+
+def test_cli_interruption_keeps_reserved_budget_and_partial_vectors(tmp_path,monkeypatch):
+    import sys
+    from scripts import build_kn_index as cli
+    from eng01.infrastructure.knowledge_embeddings import GeminiEmbeddingProvider
+    sent=[]
+    def send(*args):
+        sent.append(True)
+        if len(sent)==3:raise KeyboardInterrupt()
+        return {"embedding":{"values":[1.]+[0.]*767}}
+    class FakeGemini(GeminiEmbeddingProvider):
+        def __init__(self,key,**kwargs):super().__init__(key,send=send,**kwargs)
+    monkeypatch.setattr(cli,"GeminiEmbeddingProvider",FakeGemini)
+    monkeypatch.setattr(cli,"load_public_corpus",lambda:(document(),document(chunk_id="d2")))
+    key=tmp_path/"private.env";key.write_text("GEMINI_API_KEY=unit-secret",encoding="utf8")
+    output=tmp_path/"run"
+    monkeypatch.setattr(sys,"argv",["build","--provider","gemini","--key-file",str(key),"--output",str(output)])
+    with pytest.raises(KeyboardInterrupt):cli.main()
+    checkpoint=json.loads((output/"checkpoint.json").read_text(encoding="utf8"))
+    assert checkpoint["stats"]["api_calls"]==3
+    assert checkpoint["stats"]["input_bytes"]>0
+    assert len(checkpoint["vectors"])==2
+    assert "unit-secret" not in (output/"checkpoint.json").read_text(encoding="utf8")

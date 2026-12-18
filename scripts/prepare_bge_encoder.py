@@ -10,6 +10,8 @@ NAMES=("config.json","modules.json","sentence_bert_config.json","config_sentence
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument("destination",type=Path);args=ap.parse_args()
     root=args.destination.resolve();root.mkdir(parents=True,exist_ok=True)
+    pinned=json.loads((Path(__file__).resolve().parents[1]/"requirements/embedding-b04-model.json").read_text(encoding="utf8"))
+    if pinned["revision"]!=REVISION or set(pinned["files"])!=set(NAMES):raise ValueError("Invalid approved inventory")
     api="https://huggingface.co/api/models/BAAI/bge-m3/revision/"+REVISION+"?blobs=true"
     with urllib.request.urlopen(api,timeout=60) as r:metadata=json.load(r)
     if metadata["sha"]!=REVISION:raise ValueError("Revision changed")
@@ -37,6 +39,7 @@ def main():
             if sha.hexdigest()!=row["lfs"]["sha256"]:raise ValueError("Model SHA256 mismatch")
         elif git.hexdigest()!=row["blobId"]:raise ValueError("Config Git-blob mismatch")
         proof[name]={"bytes":path.stat().st_size,"sha256":sha.hexdigest()}
+        if proof[name]!=pinned["files"][name]:raise ValueError("Artifact differs from source-pinned inventory")
         print(name,"verified",flush=True)
     (root/"approved-files.json").write_text(json.dumps({"revision":REVISION,"files":proof},indent=2)+"\n",encoding="utf8")
 

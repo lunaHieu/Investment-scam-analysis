@@ -16,8 +16,12 @@ def gemini_profile(run_namespace="configuration-only"):
         query_prefix="task: search result | query: ",max_document_tokens=8192,max_query_tokens=8192,run_namespace=run_namespace)
 
 def bge_profile():
+    from hashlib import sha256
+    pinned=Path(__file__).resolve().parents[3]/"requirements/embedding-b04-model.json"
+    inventory=json.loads(pinned.read_text(encoding="utf8"))
+    fingerprint=sha256(json.dumps(inventory,sort_keys=True,separators=(",",":")).encode()).hexdigest()
     return EmbeddingProfile(provider="LOCAL",model="BAAI/bge-m3",revision=BGE_REVISION,
-        tokenizer_revision=BGE_REVISION,dimension=1024,pooling="CLS")
+        tokenizer_revision=BGE_REVISION,dimension=1024,pooling="CLS",artifact_inventory_sha256=fingerprint)
 
 def load_public_corpus(root=None):
     root=root or Path(__file__).resolve().parents[3]/"data/reference/kn_uts_vlc_v1"
@@ -50,11 +54,12 @@ class _PinnedProvider:
 
 
 class GeminiEmbeddingProvider(_PinnedProvider):
-    def __init__(self,key,*,send=None,max_calls=256,max_input_bytes=1000000,run_namespace=None):
+    def __init__(self,key,*,send=None,max_calls=256,max_input_bytes=1000000,run_namespace=None,reserve=None):
         if not isinstance(key,str) or not key.strip():raise ValueError("Embedding credential not configured")
         from uuid import uuid4
         self._profile=gemini_profile(run_namespace or uuid4().hex)
         self._key=key
+        self._reserve=reserve
         self._send=send or self._request
         self.max_calls=max_calls
         self.max_input_bytes=max_input_bytes
@@ -81,6 +86,7 @@ class GeminiEmbeddingProvider(_PinnedProvider):
         if self.calls>=self.max_calls or self.input_bytes+size>self.max_input_bytes:
             raise ValueError("Embedding run budget exhausted")
         self.calls+=1;self.input_bytes+=size
+        if self._reserve is not None:self._reserve(self.calls,self.input_bytes)
         payload={"model":"models/"+self.profile.model,"content":{"parts":[{"text":text}]},
                  "outputDimensionality":self.profile.dimension}
         try:
@@ -103,7 +109,7 @@ class LocalBgeProvider(_PinnedProvider):
     """CPU model runs in the separately approved environment, never runtime venv."""
     def __init__(self,python,model_directory):
         import os,subprocess,threading,queue
-        self._profile=bge_profile();self._queue=queue.Queue();self._lock=threading.Lock()
+        self._profile=bge_profile();self._queue=queue.Queue();self._lock=threading.Lock();self._broken=False
         worker=Path(__file__).resolve().parents[3]/"scripts/bge_encoder_worker.py"
         self.process=subprocess.Popen([str(python),"-B",str(worker),str(model_directory)],
             stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,encoding="utf8",
@@ -114,21 +120,27 @@ class LocalBgeProvider(_PinnedProvider):
         threading.Thread(target=read,daemon=True).start()
         try:
             self.metadata=self._receive()
-            if not self.metadata.get("ready"):raise ValueError("Local encoder setup unavailable")
+            if (not self.metadata.get("ready") or
+                self.metadata.get("artifact_inventory_sha256")!=self.profile.artifact_inventory_sha256 or
+                self.metadata.get("pooling")!=self.profile.pooling or self.metadata.get("dimension")!=self.profile.dimension):
+                raise ValueError("Local encoder setup unavailable")
         except Exception:
             self.close();raise
 
     def _receive(self):
+        if self._broken:raise ValueError("Local encoder permanently unavailable")
         try:
             line=self._queue.get(timeout=240)
             value=json.loads(line)
             if not isinstance(value,dict) or "error" in value:raise ValueError()
             return value
         except Exception:
+            self.close()
             raise ValueError("Local encoder unavailable") from None
 
     def _encode(self,texts,limit):
         with self._lock:
+            if self._broken:raise ValueError("Local encoder permanently unavailable")
             try:
                 self.process.stdin.write(json.dumps({"texts":texts,"limit":limit},ensure_ascii=False)+"\n")
                 self.process.stdin.flush()
@@ -138,6 +150,7 @@ class LocalBgeProvider(_PinnedProvider):
                 if len(vectors)!=len(texts):raise ValueError("Incomplete encoder result")
                 return tuple(validate_vector(v,self.profile) for v in vectors)
             except Exception:
+                self.close()
                 raise ValueError("Local encoder unavailable or input unsupported") from None
 
     def encode_documents(self,documents):
@@ -148,6 +161,7 @@ class LocalBgeProvider(_PinnedProvider):
         return self._encode([unicodedata.normalize("NFC",text)],self.profile.max_query_tokens)[0]
 
     def close(self):
+        self._broken=True
         if self.process.poll() is None:
             self.process.terminate()
             try:self.process.wait(timeout=10)

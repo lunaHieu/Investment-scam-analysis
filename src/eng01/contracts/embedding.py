@@ -31,6 +31,7 @@ class EmbeddingProfile(Contract):
     max_query_tokens:Annotated[int,Field(strict=True,ge=1,le=8192)]=256
     preprocessing:Literal["NFC_NO_TRUNCATION_V1"]="NFC_NO_TRUNCATION_V1"
     run_namespace:Annotated[str,Field(pattern=r"^[a-z0-9_-]{0,100}$")]=""
+    artifact_inventory_sha256:Hash|None=None
 
     def digest(self):return digest(self.model_dump(mode="json"))
 
