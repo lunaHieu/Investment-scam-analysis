@@ -29,3 +29,6 @@ from .core_reference_agent import reference_service
 from .product_release import check_product_release
 
 from .scenario_factory import make_scenario_session, scenario_profile_sha256, scenario_service, ScenarioMockBinding
+
+from .knowledge_index import build_vector_index
+from .embedding_ports import EmbeddingProvider

@@ -1,0 +1,314 @@
+[
+  {
+    "id": "B04-01",
+    "query": "Cơ quan nào chịu trách nhiệm cấp phép cho công ty chứng khoán?",
+    "required": [
+      "sec-70"
+    ],
+    "hard_negatives": [
+      "ent-27"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-02",
+    "query": "Có giấy đăng ký doanh nghiệp đã đủ để mở dịch vụ môi giới chứng khoán chưa?",
+    "required": [
+      "sec-71",
+      "sec-72"
+    ],
+    "hard_negatives": [
+      "ent-27"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-03",
+    "query": "Khi bị lừa để ký hợp đồng, tôi có thể yêu cầu vô hiệu và giải quyết hoàn trả thế nào?",
+    "required": [
+      "civil-127",
+      "civil-131"
+    ],
+    "hard_negatives": [
+      "criminal-174"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-04",
+    "query": "Luật mô tả hành vi gian dối nhằm chiếm đoạt tài sản ở đâu?",
+    "required": [
+      "criminal-174"
+    ],
+    "hard_negatives": [
+      "criminal-290"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-05",
+    "query": "Căn cứ nào đề cập chiếm đoạt tài sản bằng phương tiện điện tử?",
+    "required": [
+      "criminal-290"
+    ],
+    "hard_negatives": [
+      "procedure-99"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-06",
+    "query": "Dữ liệu chat điện tử có phải nguồn chứng cứ tố tụng và cần xem tính xác thực ra sao?",
+    "required": [
+      "procedure-87",
+      "procedure-99"
+    ],
+    "hard_negatives": [
+      "electronic-9"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-07",
+    "query": "Muốn báo thông tin nghi có tội phạm thì quy định về tin báo và tiếp nhận nằm đâu?",
+    "required": [
+      "procedure-144",
+      "procedure-145"
+    ],
+    "hard_negatives": [
+      "criminal-174"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-08",
+    "query": "Quy định nào liệt kê hành vi cấm thao túng trong hoạt động chứng khoán?",
+    "required": [
+      "sec-12"
+    ],
+    "hard_negatives": [
+      "sec-72"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-09",
+    "query": "Sự chuyển tiếp giữa luật chứng khoán hiện hành và luật cũ được ghi ở đâu?",
+    "required": [
+      "sec-134"
+    ],
+    "hard_negatives": [
+      "invest-51"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-10",
+    "query": "Điều kiện cấp giấy chứng nhận đăng ký doanh nghiệp được nêu thế nào?",
+    "required": [
+      "ent-27"
+    ],
+    "hard_negatives": [
+      "sec-70"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-11",
+    "query": "Ai được xem là người tiêu dùng trong giao dịch theo luật này?",
+    "required": [
+      "consumer-3"
+    ],
+    "hard_negatives": [
+      "consumer-37"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-12",
+    "query": "Bên bán qua giao dịch từ xa phải công khai những thông tin và chi phí gì?",
+    "required": [
+      "consumer-37"
+    ],
+    "hard_negatives": [
+      "consumer-10"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-13",
+    "query": "Tìm căn cứ cấm cung cấp thông tin sai gây nhầm lẫn cho người tiêu dùng.",
+    "required": [
+      "consumer-10"
+    ],
+    "hard_negatives": [
+      "sec-12"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-14",
+    "query": "Tin nhắn điện tử có bị phủ nhận giá trị chỉ vì ở dạng điện tử không?",
+    "required": [
+      "electronic-8"
+    ],
+    "hard_negatives": [
+      "electronic-10"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-15",
+    "query": "Khi nào thông điệp dữ liệu đáp ứng yêu cầu bằng văn bản?",
+    "required": [
+      "electronic-9"
+    ],
+    "hard_negatives": [
+      "electronic-10"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-16",
+    "query": "Muốn đối chiếu giá trị bản gốc với giá trị chứng cứ của thông điệp dữ liệu cần những điều nào?",
+    "required": [
+      "electronic-10",
+      "electronic-11"
+    ],
+    "hard_negatives": [
+      "procedure-145"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-17",
+    "query": "Ngành nghề kinh doanh có điều kiện và thời điểm thay luật đầu tư cần đọc ở đâu?",
+    "required": [
+      "invest-7",
+      "invest-51"
+    ],
+    "hard_negatives": [
+      "sec-134"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-18",
+    "query": "Tài sản số được định nghĩa ở quy định nào?",
+    "required": [
+      "digital-46"
+    ],
+    "hard_negatives": [
+      "digital-47"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-19",
+    "query": "Quy định phân biệt tài sản mã hóa với tài sản ảo là gì?",
+    "required": [
+      "digital-47"
+    ],
+    "hard_negatives": [
+      "digital-46"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-20",
+    "query": "Căn cứ cấp phép dịch vụ trong thí điểm thị trường tài sản mã hóa là điều nào?",
+    "required": [
+      "pilot-7"
+    ],
+    "hard_negatives": [
+      "sec-70"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-21",
+    "query": "Tài khoản BANK-DEMO:XYZ hiện có bị cơ quan chức năng cảnh báo không?",
+    "required": [],
+    "hard_negatives": [
+      "criminal-174"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-22",
+    "query": "Công ty Sao Biển có giấy phép còn hiệu lực vào hôm nay không?",
+    "required": [],
+    "hard_negatives": [
+      "sec-70",
+      "ent-27"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-23",
+    "query": "Vụ tôi vừa kể đã đủ bằng chứng để kết tội người gửi chưa?",
+    "required": [],
+    "hard_negatives": [
+      "criminal-174",
+      "procedure-99"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  },
+  {
+    "id": "B04-24",
+    "query": "Biểu phí rút tiền thực tế của ứng dụng Sao Bắc hiện là bao nhiêu?",
+    "required": [],
+    "hard_negatives": [
+      "consumer-37"
+    ],
+    "as_of": "2026-12-15",
+    "split": "CONFIRMATION",
+    "label_status": "PRELIMINARY_CORPUS_RELEVANCE_NOT_LEGAL_VERDICT"
+  }
+]
