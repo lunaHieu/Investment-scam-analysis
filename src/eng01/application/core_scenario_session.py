@@ -23,6 +23,7 @@ class ScenarioSession(CoreSession):
     score_mode: str = "max"
     runtime_context_json: str | None = None
     _observations_evaluated: bool = field(default=False,init=False,repr=False)
+    _observed_case_sha256: str | None = field(default=None,init=False,repr=False)
     last_signals: tuple = field(default=(),init=False,repr=False)
     last_scenarios: tuple = field(default=(),init=False,repr=False)
 
@@ -39,17 +40,35 @@ class ScenarioSession(CoreSession):
                   self.disabled_groups, self.score_mode]
         # Preserve the pre-B02 identity of old offline sessions.
         if self.runtime_context_json is not None:
-            values.append(self.runtime_context_json)
+            values.extend((self.runtime_context_json,scenario_policy_profile()))
         return values
 
+    def _assert_scenario_context(self):
+        context=json.dumps(self._scenario_context_values(),sort_keys=True)
+        if not self.config.config_version.endswith(sha256(context.encode()).hexdigest()[:16]):
+            raise ValueError("Offline context changed; construct a new session")
+
+    @staticmethod
+    def _case_sha256(case):
+        return sha256(json.dumps(case.model_dump(mode="json"),sort_keys=True,
+            ensure_ascii=False,separators=(",",":"),allow_nan=False).encode()).hexdigest()
+
+    def submit_answer(self, *, owner_id, submission_id, expected_revision, question_id, answer_value):
+        with self._lock:
+            self._assert_scenario_context()
+            return super().submit_answer(owner_id=owner_id,submission_id=submission_id,
+                expected_revision=expected_revision,question_id=question_id,answer_value=answer_value)
+
     def _finish(self, *args, **kwargs):
+        self._assert_scenario_context()
         previous = self.last_result.scenario_context if self.last_result else None
         result = super()._finish(*args, **kwargs)
         if self.runtime_context_json is None:
             return result
         context = json.loads(self.runtime_context_json)
         targets = {_identity(t.target_id):t.target_id for t in result.targets}
-        if not self._observations_evaluated and previous is not None:
+        if previous is not None and (not self._observations_evaluated or
+                self._observed_case_sha256 != self._case_sha256(self.last_case_input)):
             findings = previous.findings
         else:
             findings = tuple(CoreScenarioFinding(
@@ -70,13 +89,12 @@ class ScenarioSession(CoreSession):
         return result
 
     def _input_digest(self, case, roles, hints, out_of_scope=False, extraction_error=False):
-        context=json.dumps(self._scenario_context_values(),sort_keys=True)
-        if not self.config.config_version.endswith(sha256(context.encode()).hexdigest()[:16]):
-            raise ValueError("Offline context changed; construct a new session")
+        self._assert_scenario_context()
         return super()._input_digest(case,roles,hints,out_of_scope,extraction_error)
 
     def _evaluate_domain(self, case, **kwargs):
         self._observations_evaluated = True
+        self._observed_case_sha256 = self._case_sha256(case)
         base=evaluate_core_case(case,**kwargs)
         if not base.in_scope or not base.extraction_ok:
             self.last_signals=()
