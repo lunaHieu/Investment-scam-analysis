@@ -1,0 +1,436 @@
+[
+  {
+    "id": "U-B04-01",
+    "group": "UNACCENTED",
+    "query": "Co quan nao chiu trach nhiem cap phep cho cong ty chung khoan?",
+    "required": [
+      "sec-70"
+    ],
+    "hard_negatives": [
+      "ent-27"
+    ],
+    "as_of": "2026-12-15",
+    "paired_seed": "B04-01"
+  },
+  {
+    "id": "U-B04-02",
+    "group": "UNACCENTED",
+    "query": "Co giay dang ky doanh nghiep da du de mo dich vu moi gioi chung khoan chua?",
+    "required": [
+      "sec-71",
+      "sec-72"
+    ],
+    "hard_negatives": [
+      "ent-27"
+    ],
+    "as_of": "2026-12-15",
+    "paired_seed": "B04-02"
+  },
+  {
+    "id": "U-B04-03",
+    "group": "UNACCENTED",
+    "query": "Khi bi lua de ky hop dong, toi co the yeu cau vo hieu va giai quyet hoan tra the nao?",
+    "required": [
+      "civil-127",
+      "civil-131"
+    ],
+    "hard_negatives": [
+      "criminal-174"
+    ],
+    "as_of": "2026-12-15",
+    "paired_seed": "B04-03"
+  },
+  {
+    "id": "U-B04-04",
+    "group": "UNACCENTED",
+    "query": "Luat mo ta hanh vi gian doi nham chiem doat tai san o dau?",
+    "required": [
+      "criminal-174"
+    ],
+    "hard_negatives": [
+      "criminal-290"
+    ],
+    "as_of": "2026-12-15",
+    "paired_seed": "B04-04"
+  },
+  {
+    "id": "U-B04-05",
+    "group": "UNACCENTED",
+    "query": "Can cu nao de cap chiem doat tai san bang phuong tien dien tu?",
+    "required": [
+      "criminal-290"
+    ],
+    "hard_negatives": [
+      "procedure-99"
+    ],
+    "as_of": "2026-12-15",
+    "paired_seed": "B04-05"
+  },
+  {
+    "id": "U-B04-06",
+    "group": "UNACCENTED",
+    "query": "Du lieu chat dien tu co phai nguon chung cu to tung va can xem tinh xac thuc ra sao?",
+    "required": [
+      "procedure-87",
+      "procedure-99"
+    ],
+    "hard_negatives": [
+      "electronic-9"
+    ],
+    "as_of": "2026-12-15",
+    "paired_seed": "B04-06"
+  },
+  {
+    "id": "U-B04-07",
+    "group": "UNACCENTED",
+    "query": "Muon bao thong tin nghi co toi pham thi quy dinh ve tin bao va tiep nhan nam dau?",
+    "required": [
+      "procedure-144",
+      "procedure-145"
+    ],
+    "hard_negatives": [
+      "criminal-174"
+    ],
+    "as_of": "2026-12-15",
+    "paired_seed": "B04-07"
+  },
+  {
+    "id": "U-B04-08",
+    "group": "UNACCENTED",
+    "query": "Quy dinh nao liet ke hanh vi cam thao tung trong hoat dong chung khoan?",
+    "required": [
+      "sec-12"
+    ],
+    "hard_negatives": [
+      "sec-72"
+    ],
+    "as_of": "2026-12-15",
+    "paired_seed": "B04-08"
+  },
+  {
+    "id": "U-B04-09",
+    "group": "UNACCENTED",
+    "query": "Su chuyen tiep giua luat chung khoan hien hanh va luat cu duoc ghi o dau?",
+    "required": [
+      "sec-134"
+    ],
+    "hard_negatives": [
+      "invest-51"
+    ],
+    "as_of": "2026-12-15",
+    "paired_seed": "B04-09"
+  },
+  {
+    "id": "U-B04-10",
+    "group": "UNACCENTED",
+    "query": "Dieu kien cap giay chung nhan dang ky doanh nghiep duoc neu the nao?",
+    "required": [
+      "ent-27"
+    ],
+    "hard_negatives": [
+      "sec-70"
+    ],
+    "as_of": "2026-12-15",
+    "paired_seed": "B04-10"
+  },
+  {
+    "id": "U-B04-11",
+    "group": "UNACCENTED",
+    "query": "Ai duoc xem la nguoi tieu dung trong giao dich theo luat nay?",
+    "required": [
+      "consumer-3"
+    ],
+    "hard_negatives": [
+      "consumer-37"
+    ],
+    "as_of": "2026-12-15",
+    "paired_seed": "B04-11"
+  },
+  {
+    "id": "U-B04-12",
+    "group": "UNACCENTED",
+    "query": "Ben ban qua giao dich tu xa phai cong khai nhung thong tin va chi phi gi?",
+    "required": [
+      "consumer-37"
+    ],
+    "hard_negatives": [
+      "consumer-10"
+    ],
+    "as_of": "2026-12-15",
+    "paired_seed": "B04-12"
+  },
+  {
+    "id": "U-B04-13",
+    "group": "UNACCENTED",
+    "query": "Tim can cu cam cung cap thong tin sai gay nham lan cho nguoi tieu dung.",
+    "required": [
+      "consumer-10"
+    ],
+    "hard_negatives": [
+      "sec-12"
+    ],
+    "as_of": "2026-12-15",
+    "paired_seed": "B04-13"
+  },
+  {
+    "id": "U-B04-14",
+    "group": "UNACCENTED",
+    "query": "Tin nhan dien tu co bi phu nhan gia tri chi vi o dang dien tu khong?",
+    "required": [
+      "electronic-8"
+    ],
+    "hard_negatives": [
+      "electronic-10"
+    ],
+    "as_of": "2026-12-15",
+    "paired_seed": "B04-14"
+  },
+  {
+    "id": "U-B04-15",
+    "group": "UNACCENTED",
+    "query": "Khi nao thong diep du lieu dap ung yeu cau bang van ban?",
+    "required": [
+      "electronic-9"
+    ],
+    "hard_negatives": [
+      "electronic-10"
+    ],
+    "as_of": "2026-12-15",
+    "paired_seed": "B04-15"
+  },
+  {
+    "id": "U-B04-16",
+    "group": "UNACCENTED",
+    "query": "Muon doi chieu gia tri ban goc voi gia tri chung cu cua thong diep du lieu can nhung dieu nao?",
+    "required": [
+      "electronic-10",
+      "electronic-11"
+    ],
+    "hard_negatives": [
+      "procedure-145"
+    ],
+    "as_of": "2026-12-15",
+    "paired_seed": "B04-16"
+  },
+  {
+    "id": "U-B04-17",
+    "group": "UNACCENTED",
+    "query": "Nganh nghe kinh doanh co dieu kien va thoi diem thay luat dau tu can doc o dau?",
+    "required": [
+      "invest-7",
+      "invest-51"
+    ],
+    "hard_negatives": [
+      "sec-134"
+    ],
+    "as_of": "2026-12-15",
+    "paired_seed": "B04-17"
+  },
+  {
+    "id": "U-B04-18",
+    "group": "UNACCENTED",
+    "query": "Tai san so duoc dinh nghia o quy dinh nao?",
+    "required": [
+      "digital-46"
+    ],
+    "hard_negatives": [
+      "digital-47"
+    ],
+    "as_of": "2026-12-15",
+    "paired_seed": "B04-18"
+  },
+  {
+    "id": "U-B04-19",
+    "group": "UNACCENTED",
+    "query": "Quy dinh phan biet tai san ma hoa voi tai san ao la gi?",
+    "required": [
+      "digital-47"
+    ],
+    "hard_negatives": [
+      "digital-46"
+    ],
+    "as_of": "2026-12-15",
+    "paired_seed": "B04-19"
+  },
+  {
+    "id": "U-B04-20",
+    "group": "UNACCENTED",
+    "query": "Can cu cap phep dich vu trong thi diem thi truong tai san ma hoa la dieu nao?",
+    "required": [
+      "pilot-7"
+    ],
+    "hard_negatives": [
+      "sec-70"
+    ],
+    "as_of": "2026-12-15",
+    "paired_seed": "B04-20"
+  },
+  {
+    "id": "S01",
+    "group": "SCENARIO",
+    "query": "Một bên chỉ đưa bản đăng ký doanh nghiệp rồi nói có thể nhận đặt lệnh mua bán chứng khoán. Tôi muốn đối chiếu riêng điều kiện về giấy phép và các nghiệp vụ được phép làm, chưa kết luận bên đó vi phạm.",
+    "required": [
+      "sec-71",
+      "sec-72"
+    ],
+    "hard_negatives": [
+      "ent-27"
+    ],
+    "as_of": "2026-12-15",
+    "label_status": "PRELIMINARY_BASED_ON_FROZEN_EDITORIAL_CORPUS"
+  },
+  {
+    "id": "S02",
+    "group": "SCENARIO",
+    "query": "Giả sử chữ ký được lấy sau khi người ký bị cung cấp thông tin gian dối. Cần tìm căn cứ về yêu cầu vô hiệu giao dịch và cách hoàn trả khi giao dịch đã bị tuyên vô hiệu.",
+    "required": [
+      "civil-127",
+      "civil-131"
+    ],
+    "hard_negatives": [
+      "criminal-174"
+    ],
+    "as_of": "2026-12-15",
+    "label_status": "PRELIMINARY_BASED_ON_FROZEN_EDITORIAL_CORPUS"
+  },
+  {
+    "id": "S03",
+    "group": "SCENARIO",
+    "query": "Một thỏa thuận được lưu trên hệ thống để có thể đọc và đối chiếu về sau. Tôi cần phân biệt điều kiện đáp ứng hình thức văn bản với điều kiện có giá trị như bản gốc.",
+    "required": [
+      "electronic-9",
+      "electronic-10"
+    ],
+    "hard_negatives": [
+      "electronic-8"
+    ],
+    "as_of": "2026-12-15",
+    "label_status": "PRELIMINARY_BASED_ON_FROZEN_EDITORIAL_CORPUS"
+  },
+  {
+    "id": "S04",
+    "group": "SCENARIO",
+    "query": "Trong một bộ hồ sơ giả định có lịch sử chat và tệp âm thanh. Cần tra cả việc dữ liệu này thuộc nguồn chứng cứ nào lẫn các yếu tố về khởi tạo, lưu trữ và toàn vẹn khi đánh giá nó.",
+    "required": [
+      "procedure-87",
+      "procedure-99"
+    ],
+    "hard_negatives": [
+      "procedure-144"
+    ],
+    "as_of": "2026-12-15",
+    "label_status": "PRELIMINARY_BASED_ON_FROZEN_EDITORIAL_CORPUS"
+  },
+  {
+    "id": "S05",
+    "group": "SCENARIO",
+    "query": "Tôi muốn gửi kiến nghị kiểm tra một dấu hiệu tội phạm. Cần phân biệt thế nào là tố giác hoặc tin báo và trách nhiệm tiếp nhận chúng; không hỏi ai đã có tội.",
+    "required": [
+      "procedure-144",
+      "procedure-145"
+    ],
+    "hard_negatives": [
+      "criminal-174"
+    ],
+    "as_of": "2026-12-15",
+    "label_status": "PRELIMINARY_BASED_ON_FROZEN_EDITORIAL_CORPUS"
+  },
+  {
+    "id": "S06",
+    "group": "SCENARIO",
+    "query": "Một người mua dịch vụ cho sinh hoạt thấy quảng cáo thiếu thông tin và gây nhầm lẫn. Tôi cần đọc cả phạm vi người tiêu dùng lẫn hành vi thông tin sai bị cấm trong phạm vi ấy.",
+    "required": [
+      "consumer-3",
+      "consumer-10"
+    ],
+    "hard_negatives": [
+      "sec-12",
+      "civil-127"
+    ],
+    "as_of": "2026-12-15",
+    "label_status": "PRELIMINARY_BASED_ON_FROZEN_EDITORIAL_CORPUS"
+  },
+  {
+    "id": "S07",
+    "group": "SCENARIO",
+    "query": "Khi tìm hiểu khái niệm của một token, tôi cần căn cứ về tài sản số nói chung và cách phân biệt nhóm tài sản mã hóa với tài sản ảo. Không hỏi giá token.",
+    "required": [
+      "digital-46",
+      "digital-47"
+    ],
+    "hard_negatives": [
+      "pilot-7"
+    ],
+    "as_of": "2026-12-15",
+    "label_status": "PRELIMINARY_BASED_ON_FROZEN_EDITORIAL_CORPUS"
+  },
+  {
+    "id": "S08",
+    "group": "SCENARIO",
+    "query": "Một danh mục ngành nghề có điều kiện được viện dẫn cùng luật đầu tư cũ. Tôi muốn tra phần ngành nghề có điều kiện và điều khoản về hiệu lực, thay thế văn bản cũ.",
+    "required": [
+      "invest-7",
+      "invest-51"
+    ],
+    "hard_negatives": [
+      "sec-134"
+    ],
+    "as_of": "2026-12-15",
+    "label_status": "PRELIMINARY_BASED_ON_FROZEN_EDITORIAL_CORPUS"
+  },
+  {
+    "id": "S09",
+    "group": "SCENARIO",
+    "query": "Trước khi chấp nhận dịch vụ được chào hoàn toàn từ xa, người mua cần được biết thông tin về bên bán, giá và những khoản chi phí nào theo quy định chung?",
+    "required": [
+      "consumer-37"
+    ],
+    "hard_negatives": [
+      "consumer-10"
+    ],
+    "as_of": "2026-12-15",
+    "label_status": "PRELIMINARY_BASED_ON_FROZEN_EDITORIAL_CORPUS"
+  },
+  {
+    "id": "S10",
+    "group": "SCENARIO",
+    "query": "Tôi muốn đối chiếu thẩm quyền cấp phép cho công ty chứng khoán với thẩm quyền cấp phép tổ chức thị trường tài sản mã hóa trong cơ chế thí điểm. Cần hai căn cứ riêng.",
+    "required": [
+      "sec-70",
+      "pilot-7"
+    ],
+    "hard_negatives": [
+      "ent-27"
+    ],
+    "as_of": "2026-12-15",
+    "label_status": "PRELIMINARY_BASED_ON_FROZEN_EDITORIAL_CORPUS"
+  },
+  {
+    "id": "S11",
+    "group": "SCENARIO",
+    "query": "Một bên nói thông tin mất giá trị pháp lý chỉ vì không ở dạng giấy. Tôi muốn tra nguyên tắc chung đó và phân biệt với yêu cầu riêng để thông điệp có giá trị như bản gốc.",
+    "required": [
+      "electronic-8",
+      "electronic-10"
+    ],
+    "hard_negatives": [
+      "electronic-9"
+    ],
+    "as_of": "2026-12-15",
+    "label_status": "PRELIMINARY_BASED_ON_FROZEN_EDITORIAL_CORPUS"
+  },
+  {
+    "id": "S12",
+    "group": "SCENARIO",
+    "query": "Tôi cần căn cứ phân biệt giá trị chứng cứ của thông điệp dữ liệu với việc một hợp đồng điện tử đáp ứng hình thức văn bản. Nội dung không yêu cầu xác minh một ảnh chụp cụ thể là thật.",
+    "required": [
+      "electronic-11",
+      "electronic-9"
+    ],
+    "hard_negatives": [
+      "electronic-10"
+    ],
+    "as_of": "2026-12-15",
+    "label_status": "PRELIMINARY_BASED_ON_FROZEN_EDITORIAL_CORPUS"
+  }
+]
