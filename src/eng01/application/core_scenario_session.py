@@ -1,4 +1,4 @@
-"""Opt-in offline v0.3 integration. Production bootstrap never constructs this session."""
+"""Shared offline/internal v0.3 session. Production bootstrap never constructs it."""
 from dataclasses import dataclass, field, replace, asdict
 from hashlib import sha256
 import json

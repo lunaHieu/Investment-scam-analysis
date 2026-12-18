@@ -1,4 +1,4 @@
-"""Offline v0.3 observation and scenario evaluation with explicit evidence bindings."""
+"""v0.3 observation and scenario evaluation with explicit evidence bindings."""
 from dataclasses import dataclass, replace
 from datetime import datetime
 from decimal import Decimal
