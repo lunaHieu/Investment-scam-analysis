@@ -1,5 +1,7 @@
 # Thứ tự ưu tiên triển khai ENG01
 
+**18/12/2026 — B02 chờ duyệt phương án:** [hướng triển khai và tiêu chí nghiệm thu](planning/B02_APPROACH_PROPOSAL.md). Chủ dự án đã đồng ý gói B00 trong hội thoại; chưa cấp quyền activation. B02 chưa thực thi; đề xuất tái sử dụng ScenarioSession vào API/DB thử nghiệm, giữ luật và ML thật tắt. Các ghi chú B00 bên dưới giữ làm lịch sử bàn giao.
+
 **B00 17/12/2026:** [Bước tiếp theo: review một lần gói DP01–DP10 và 34 ngưỡng B00. Kế hoạch tổng thể đã duyệt; B01–B12 chưa thực thi.](planning/B00_DECISION_PACKAGE.md)
 
 
