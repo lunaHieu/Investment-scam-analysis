@@ -1,6 +1,8 @@
 """Trusted internal-only scenario composition; no runtime activation authority."""
 from dataclasses import asdict, dataclass
 from hashlib import sha256
+from datetime import datetime
+from decimal import Decimal, InvalidOperation
 import json
 
 from eng01.contracts import ProductReleaseManifest
@@ -92,6 +94,7 @@ def make_scenario_session(case_id, owner_id, *, release: ProductReleaseManifest,
     if len({m for m,q in transaction_links}) != len(transaction_links):
         raise ValueError("Duplicate message binding")
     canonical = None
+    mock_error = False
     if transaction_json is not None:
         if not isinstance(transaction_json,str) or len(transaction_json.encode()) > 500_000:
             raise ValueError("Bounded mock JSON required")
@@ -111,14 +114,33 @@ def make_scenario_session(case_id, owner_id, *, release: ProductReleaseManifest,
         if len(ids) != len(set(ids)) or any(q not in ids for m,q in transaction_links):
             raise ValueError("Mock request binding mismatch")
         canonical = _json(data)
+        # Ownership/JSON failures reject construction. Semantically unusable bank
+        # data is isolated, so unrelated text evidence can still be assessed.
+        try:
+            for q in data["requests"]:
+                if not all(isinstance(q.get(k),str) and q[k] for k in
+                           ("target","recipient","currency","as_of")):
+                    raise ValueError("Malformed request identity")
+                if ":" not in q["recipient"] or datetime.fromisoformat(q["as_of"]).tzinfo is None:
+                    raise ValueError("Malformed recipient/time")
+                amount=Decimal(str(q.get("amount")))
+                if isinstance(q.get("amount"),bool) or not amount.is_finite() or amount<=0:
+                    raise ValueError("Invalid request amount")
+            # Validate records actually consumed by T, without importing domain internals.
+            # Runtime evaluation also isolates structural/semantic failures per bundle.
+        except (TypeError,ValueError,InvalidOperation):
+            mock_error=True
     elif transaction_links:
         raise ValueError("Links without a mock bundle")
-    context = _json(dict(release_id=release.release_id,release_sha256=release.review_digest(),
+    routing=RoutingConfig(ml_enabled=False,agent_version=REFERENCE_VERSION,
+                          config_version="rb03-shadow-02-b02-"+release.review_digest()[:16])
+    context = _json(dict(_bound_case_id=case_id,_bound_owner_id=owner_id,
+                         _routing_config=asdict(routing),_mock_error=mock_error,
+                         _receipt_hash_version=1, release_id=release.release_id,release_sha256=release.review_digest(),
                          profile_sha256=profile_hash,
                          mock_bundle_sha256=sha256(canonical.encode()).hexdigest() if canonical else None))
     session = ScenarioSession(case_id,owner_id,
-        config=RoutingConfig(ml_enabled=False,agent_version=REFERENCE_VERSION,
-                             config_version="rb03-shadow-02-b02-"+release.review_digest()[:16]),
+        config=routing,
         extension_config=_config(extension_json), transaction_json=canonical,
         transaction_links=tuple(tuple(x) for x in transaction_links),score_mode="max",
         runtime_context_json=context)

@@ -14,7 +14,8 @@
             "UNKNOWN",
             "NOT_CONFIGURED",
             "NOT_OBSERVED",
-            "SKIPPED_BY_EXPERIMENT"
+            "SKIPPED_BY_EXPERIMENT",
+            "UNAVAILABLE"
           ],
           "title": "State",
           "type": "string"

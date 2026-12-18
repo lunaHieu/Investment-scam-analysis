@@ -31,7 +31,8 @@ def business(result):
     return (result.case_score,result.case_level,result.processing_status,tuple(
         (t.target_id,t.rb_score,t.rb_level,t.risk_level,t.risk_maturity,t.processing_status,
          t.matched_rules,t.matched_combinations,t.missing_facts,t.ml_status,
-         t.gates.model_dump(mode="json")) for t in result.targets))
+         t.gates.model_dump(mode="json")) for t in result.targets),
+        tuple(f.model_dump(mode="json") for f in result.scenario_context.findings))
 
 
 @pytest.mark.parametrize("code",[f"C{i:02}" for i in range(1,11)])

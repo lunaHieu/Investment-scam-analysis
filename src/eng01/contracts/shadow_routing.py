@@ -27,7 +27,7 @@ class EvidenceRef(Contract):
 class CoreScenarioFinding(Contract):
     rule_id: str
     state: Literal["MATCHED", "EXCLUDED", "UNKNOWN", "NOT_CONFIGURED",
-                   "NOT_OBSERVED", "SKIPPED_BY_EXPERIMENT"]
+                   "NOT_OBSERVED", "SKIPPED_BY_EXPERIMENT", "UNAVAILABLE"]
     target_id: str | None = None
     provenance: str
     reason: str

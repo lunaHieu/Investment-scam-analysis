@@ -956,6 +956,10 @@ class CoreSession:
             off_ml_medium=False,
         )
 
+    def _review_after_kn_failure(self):
+        """Legacy profiles stop when their required verification port fails."""
+        return False
+
     def _run_agent_and_finalize(
         self,
         target: CoreTargetEvaluation,
@@ -1002,16 +1006,21 @@ class CoreSession:
                     step_code="07b", event_type="UNAVAILABLE", reason="KN_ERROR",
                     versions=versions, kn_calls=kn_calls, error_code=kn_out.error_code or "KN_ERROR",
                 )
-                return TargetResult(
-                    target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason="KN_ERROR",
-                    risk_level=target.rb_level, risk_maturity="PROVISIONAL", rb_score=target.score, rb_level=target.rb_level,
-                    ml_status=ml_status, ml_score=ml_score,
-                    fusion_proposed_level=fusion_output.proposed_level if fusion_output else None,
-                    disagreement=disagreement, matched_rules=target.matched_rules,
-                    matched_combinations=target.matched_combinations,
-                    gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
-                    actions=active_actions, removed_actions=all_removed,
-                )
+                if not self._review_after_kn_failure():
+                    return TargetResult(
+                        target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason="KN_ERROR",
+                        risk_level=target.rb_level, risk_maturity="PROVISIONAL", rb_score=target.score, rb_level=target.rb_level,
+                        ml_status=ml_status, ml_score=ml_score,
+                        fusion_proposed_level=fusion_output.proposed_level if fusion_output else None,
+                        disagreement=disagreement, matched_rules=target.matched_rules,
+                        matched_combinations=target.matched_combinations,
+                        gates=GatesSnapshot(M=m_gate, P=p_gate, L=l_gate, D=d_gate),
+                        actions=active_actions, removed_actions=all_removed,
+                    )
+                # Verification failure cannot replace context review. Keep the
+                # failure/provisional state, but still ask an answerable context gap.
+                kn_calls = 0
+
 
         if self.agent_port is None:
             self._append_trace(
@@ -1197,6 +1206,22 @@ class CoreSession:
                 fusion_proposed_level=fusion_output.proposed_level if fusion_output else None,
                 disagreement=disagreement, active_actions=active_actions, all_removed=all_removed,
                 step_code="06", conflicts=agent_out.conflicts, reference_context=agent_out.reference_context,
+            )
+
+        if kn_out is not None and kn_out.status == "ERROR":
+            return TargetResult(
+                reference_context=agent_out.reference_context,
+                target_id=target.target_id, processing_status="UNAVAILABLE", processing_reason="KN_ERROR",
+                risk_level=target.rb_level, risk_maturity="PROVISIONAL",
+                rb_score=target.score, rb_level=target.rb_level,
+                ml_status=ml_status, ml_score=ml_score,
+                fusion_proposed_level=fusion_output.proposed_level if fusion_output else None,
+                disagreement=disagreement, matched_rules=target.matched_rules,
+                matched_combinations=target.matched_combinations,
+                missing_facts=tuple(dict.fromkeys((*target.missing_facts,*agent_out.missing_facts))),
+                gates=GatesSnapshot(M=m_gate,P=p_gate,L=l_gate,
+                    D=GateResult(gate="D",status="FAIL",reason=kn_out.error_code or "KN_ERROR")),
+                actions=active_actions, removed_actions=all_removed,
             )
 
         if agent_out.status == "CONFLICT" or agent_out.conflicts:

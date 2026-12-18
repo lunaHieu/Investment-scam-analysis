@@ -3,6 +3,7 @@ from dataclasses import dataclass, field, replace, asdict
 from hashlib import sha256
 import json
 import unicodedata
+from decimal import InvalidOperation
 
 from eng01.application.core_routing import CoreSession
 from eng01.contracts import CoreScenarioContext, CoreScenarioFinding
@@ -22,6 +23,8 @@ class ScenarioSession(CoreSession):
     disabled_groups: tuple[str,...] = ()
     score_mode: str = "max"
     runtime_context_json: str | None = None
+    _transport_receipt_hashes: dict = field(default_factory=dict,init=False,repr=False)
+    _mock_unavailable: bool = field(default=False,init=False,repr=False)
     _observations_evaluated: bool = field(default=False,init=False,repr=False)
     _observed_case_sha256: str | None = field(default=None,init=False,repr=False)
     last_signals: tuple = field(default=(),init=False,repr=False)
@@ -44,6 +47,13 @@ class ScenarioSession(CoreSession):
         return values
 
     def _assert_scenario_context(self):
+        if self.runtime_context_json is not None:
+            pins=json.loads(self.runtime_context_json)
+            current=asdict(self.config)
+            current["config_version"]=current["config_version"].rsplit("-ce-",1)[0]
+            if ((self.case_id,self.owner_id)!=(pins["_bound_case_id"],pins["_bound_owner_id"])
+                    or json.loads(json.dumps(current))!=pins["_routing_config"]):
+                raise ValueError("Runtime owner/case/routing changed")
         context=json.dumps(self._scenario_context_values(),sort_keys=True)
         if not self.config.config_version.endswith(sha256(context.encode()).hexdigest()[:16]):
             raise ValueError("Offline context changed; construct a new session")
@@ -56,8 +66,12 @@ class ScenarioSession(CoreSession):
     def submit_answer(self, *, owner_id, submission_id, expected_revision, question_id, answer_value):
         with self._lock:
             self._assert_scenario_context()
-            return super().submit_answer(owner_id=owner_id,submission_id=submission_id,
+            accepted=(self.last_signals,self.last_scenarios,self._observed_case_sha256,self._observations_evaluated)
+            result=super().submit_answer(owner_id=owner_id,submission_id=submission_id,
                 expected_revision=expected_revision,question_id=question_id,answer_value=answer_value)
+            if self.last_case_input and self._observed_case_sha256!=self._case_sha256(self.last_case_input):
+                self.last_signals,self.last_scenarios,self._observed_case_sha256,self._observations_evaluated=accepted
+            return result
 
     def _finish(self, *args, **kwargs):
         self._assert_scenario_context()
@@ -65,7 +79,7 @@ class ScenarioSession(CoreSession):
         result = super()._finish(*args, **kwargs)
         if self.runtime_context_json is None:
             return result
-        context = json.loads(self.runtime_context_json)
+        context = {k:v for k,v in json.loads(self.runtime_context_json).items() if not k.startswith("_")}
         targets = {_identity(t.target_id):t.target_id for t in result.targets}
         if previous is not None and (not self._observations_evaluated or
                 self._observed_case_sha256 != self._case_sha256(self.last_case_input)):
@@ -79,14 +93,20 @@ class ScenarioSession(CoreSession):
             ) for s in self.last_signals if s.rule_id in SCENARIO_RULE_IDS)
             present = {f.rule_id for f in findings}
             findings += tuple(CoreScenarioFinding(
-                rule_id=rule, state="NOT_CONFIGURED" if rule.startswith("T") and not self.transaction_json else "NOT_OBSERVED",
-                provenance="NOT_APPLICABLE", reason="MOCK_NOT_CONFIGURED" if rule.startswith("T") and not self.transaction_json else "NO_OBSERVATION_NOT_EXCLUSION",
+                rule_id=rule, state=("UNAVAILABLE" if self._mock_unavailable else "NOT_CONFIGURED")
+                    if rule.startswith("T") and (self._mock_unavailable or not self.transaction_json) else "NOT_OBSERVED",
+                provenance="NOT_APPLICABLE", reason=("MOCK_UNUSABLE" if self._mock_unavailable else "MOCK_NOT_CONFIGURED")
+                    if rule.startswith("T") and (self._mock_unavailable or not self.transaction_json) else "NO_OBSERVATION_NOT_EXCLUSION",
             ) for rule in SCENARIO_RULE_IDS if rule not in present)
         metadata = CoreScenarioContext(
             **context, case_id=result.case_id, snapshot_hash=result.snapshot_hash, findings=findings)
         result = result.model_copy(update={"scenario_context":metadata})
         self.last_result = result
         return result
+
+    def _review_after_kn_failure(self):
+        # Approved B02 profile separates context gathering from verification.
+        return self.runtime_context_json is not None
 
     def _input_digest(self, case, roles, hints, out_of_scope=False, extraction_error=False):
         self._assert_scenario_context()
@@ -100,10 +120,22 @@ class ScenarioSession(CoreSession):
             self.last_signals=()
             self.last_scenarios=()
             return base
-        signals,scenarios=evaluate_extensions(case,prefix_count=kwargs.get("prefix_count"),
-            speaker_roles=kwargs.get("speaker_roles"),config=self.extension_config,
-            transactions=json.loads(self.transaction_json) if self.transaction_json else None,
-            transaction_links=dict(self.transaction_links),disabled_groups=self.disabled_groups)
+        self._mock_unavailable=bool(self.runtime_context_json and
+                                   json.loads(self.runtime_context_json).get("_mock_error"))
+        def observe(transactions):
+            return evaluate_extensions(case,prefix_count=kwargs.get("prefix_count"),
+                speaker_roles=kwargs.get("speaker_roles"),config=self.extension_config,
+                transactions=transactions,transaction_links=dict(self.transaction_links),
+                disabled_groups=self.disabled_groups)
+        try:
+            signals,scenarios=observe(json.loads(self.transaction_json)
+                                     if self.transaction_json and not self._mock_unavailable else None)
+        except (KeyError,TypeError,ValueError,AttributeError,InvalidOperation):
+            if not self.transaction_json or self.runtime_context_json is None:
+                raise
+            # Retry only the text path. If it fails too, propagate the genuine text error.
+            signals,scenarios=observe(None)
+            self._mock_unavailable=True
         self.last_signals,self.last_scenarios=signals,scenarios
         targets=[]
         ids={_identity(t.target_id):t for t in base.targets}
@@ -152,7 +184,7 @@ class ScenarioSession(CoreSession):
             refs.update({(e.source_id,e.start,e.end):e for s in observed if s.state=="MATCHED" for e in s.evidence})
             incomplete=bool(observed) and (not selected or any(s.state=="UNKNOWN" for s in observed))
             # No validated full-catalog LOW exit has been granted to these new observations.
-            incomplete=incomplete or bool(observed and score<20) or any(s.demo_only for s in selected)
+            incomplete=incomplete or self._mock_unavailable or bool(observed and score<20) or any(s.demo_only for s in selected)
             # Map only questions already supported by the concrete context Agent.
             # Other extension gaps stay explicit "context" for B06; never fake sufficient.
             supported = {"CTX_R01":"actor", "CTX_R06":"recipient", "CTX_R07":"fee"}
