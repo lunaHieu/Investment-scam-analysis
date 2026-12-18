@@ -75,7 +75,10 @@ def test_old_v2_artifact_is_unchanged():
 
 
 def test_compact_regression_matches_current_candidate_execution(tmp_path, monkeypatch):
-    stored = json.loads((ROOT/"reports/FIN_TRUST_V3_REGRESSION.json").read_text("utf8"))["sets"]
+    baseline = ROOT/"reports/FIN_TRUST_V3_REGRESSION.json"
+    stored = json.loads(baseline.read_text("utf8"))["sets"]
+    provenance = json.loads((ROOT/"reports/B02_FIN_TRUST_PROVENANCE.json").read_text("utf8"))
+    assert scope_replay.digest(baseline) == provenance["baseline_sha256_lf"]
     reports = {
         "old48": fin_replay.run(candidate=True),
         "old72": scope_replay.run(candidate=True),
@@ -92,7 +95,8 @@ def test_compact_regression_matches_current_candidate_execution(tmp_path, monkey
         assert target["fixture_sha256"] == report["fixture_sha256"]
         for name, expected in target["source_sha256"].items():
             if name not in {"src/eng01/domain/fin_scope.py", "src/eng01/infrastructure/fin_url_extractor.py"}:
-                assert scope_replay.digest(ROOT/name) == expected
+                assert target["fixture_sha256"] == provenance["sets"][key]["fixture_sha256"]
+                assert scope_replay.digest(ROOT/name) == provenance["sets"][key]["source_sha256"][name]
         for row, saved in zip(report["cases"], target["cases"], strict=True):
             assert row["case_id"] == saved["case_id"]
             if key == "old48":

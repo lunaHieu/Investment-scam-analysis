@@ -1,0 +1,26 @@
+{
+  "base_commit": "bff0692",
+  "status": "LOCKED_BEFORE_B02_CHANGES",
+  "synthetic": true,
+  "independent_semantic_seeds": 114,
+  "metamorphic_checks": 912,
+  "not_real_population_samples": true,
+  "expectations": "Literal rule-card states; NOT_MATCHED is no positive finding, never proof of safety; CTX MATCHED means a question.",
+  "files": {
+    "tests/fixtures/delivery_b02/rule_seeds.json": "2b45513747e5cbfa98d2b83277136b9598a76eb5f2008b1f8a4d9f57310826e3",
+    "tests/fixtures/delivery_b02/variants.json": "2e068a81067c3545859e67d526ed2262ccf036a67cf7c779f6559a6f7987d308",
+    "docs/rulebase/v0.3/mock-input.json": "c1f1236383c9c596d9aa88acce1536c76ec63b4b2986c07930fa626aefdec33a",
+    "tests/delivery_b02_cases.py": "2cffe63e1ba58f9169feb9ea1cf29f05ca75754fb81a468ac6dc0dc35bb654eb",
+    "tests/fixtures/delivery_b02/scenarios.json": "1d2eb21a91042cdcefe3a3a8357ba6e7e5982288e5d428f86f02586358c6dec3"
+  },
+  "scenario_controls": 30,
+  "original_byte_sha256": {
+    "tests/fixtures/delivery_b02/rule_seeds.json": "c949215f2808a167fe9b18268a4970e4860ba492f98f368d403d0723b6d5a46d",
+    "tests/fixtures/delivery_b02/variants.json": "d97da4b1ee45b65292fdfc4689b9d7025b4d0b6aa17387c58f1c145cbeac921f",
+    "docs/rulebase/v0.3/mock-input.json": "c1f1236383c9c596d9aa88acce1536c76ec63b4b2986c07930fa626aefdec33a",
+    "tests/delivery_b02_cases.py": "93dc2290040cc41b2e456d9c9643e9b5dc0cef18808e65b5cc6561e7e821c3d5",
+    "tests/fixtures/delivery_b02/scenarios.json": "95ece347283a2631a0f2758d043bfa507be8115ba6454c2418573b16b7bafdba"
+  },
+  "hash_method": "SHA256_UTF8_LF_CANONICAL; pre-normalization byte hashes preserved",
+  "scenario_input_ruling": "C06 isolated from independent C09 watchlist condition; original cooccurrence retained as90 max-not-sum control. Scenario30 is dev, not confirmation."
+}

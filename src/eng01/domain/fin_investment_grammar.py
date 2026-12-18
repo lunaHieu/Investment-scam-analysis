@@ -64,3 +64,17 @@ def match_investment_claim(rule, body, previous=None):
             if match and _valid_target(match["target"]):
                 return InvestmentClaim((match["target"],), linked)
     return None
+
+# Only an explicit single-target request heading may bind this omitted target.
+# The caller verifies adjacency, speaker, quotes and absence of a second heading.
+_REQUEST_HEADING = re.compile(rf"(?P<target>{TARGET}), yeu cau [a-z][a-z0-9_-]*[0-9][a-z0-9_-]*")
+_BOUND_PERSONAL_PAYMENT = re.compile(
+    r"phai chuyen tien dau tu vao tai khoan ca nhan [a-z0-9_-]+:[a-z0-9_-]+"
+)
+
+
+def match_header_recipient_claim(body, heading):
+    target = _REQUEST_HEADING.fullmatch(heading)
+    if target and _valid_target(target["target"]) and _BOUND_PERSONAL_PAYMENT.fullmatch(body):
+        return InvestmentClaim((target["target"],))
+    return None

@@ -114,7 +114,7 @@ class ExtensionConfig:
 def _binding(text):
     target, explicit = _extract_target_id(text,_fold(text))
     action=re.search(r"\b(?:yeu cau|ma thanh toan)\s+([a-z][a-z0-9_-]*[0-9][a-z0-9_-]*)\b",_fold(text))
-    recipients=re.findall(r"\b(?:tai khoan|nguoi nhan)\s+([a-z0-9_-]+:[a-z0-9_-]+)(?![\w:-])",_fold(text))
+    recipients=re.findall(r"\b(?:tai khoan|nguoi nhan)\s+(?:(?:ca nhan|cong ty|ben thu ba)\s+)?([a-z0-9_-]+:[a-z0-9_-]+)(?![\w:-])",_fold(text))
     recipient=recipients[0] if len(set(recipients))==1 else None
     replacement=re.search(r"doi tai khoan [a-z0-9]+:[a-z0-9]+ sang ([a-z0-9]+:[a-z0-9]+)",_fold(text))
     return target if explicit else None,action[1] if action else None,replacement[1] if replacement else recipient
@@ -375,3 +375,13 @@ def evaluate_extensions(case: CaseInput, *, prefix_count=None, speaker_roles=Non
                     any(s.provenance=="SIMULATED" for s in selected)))
                 break
     return tuple(signals),tuple(scenarios)
+
+
+def scenario_policy_profile():
+    """Copy the same score tables consumed by the scenario session for pinning."""
+    return {
+        "rules": RULE_IDS, "combinations": dict(SCORES),
+        "standalone": {"FIN_R01":15,"FIN_R02":25,"FIN_R03":20,"FIN_R04":30,
+                       "FIN_R05":60,"FIN_R06":35,"FIN_R07":50},
+        "medium_min":20, "high_min":80,
+    }
