@@ -1,6 +1,6 @@
 """Shadow v0.3 routing, gate, and trace contracts (offline, non-public API)."""
-from typing import Literal, Self
-from pydantic import model_validator
+from typing import Literal, Self, Annotated
+from pydantic import model_validator, Field
 
 from .schemas import Contract
 from .core_reference import CoreReferenceContext
@@ -22,6 +22,30 @@ class EvidenceRef(Contract):
     end: int
     role: str | None = None
     provenance: str = "USER_PROVIDED"
+
+
+class CoreScenarioFinding(Contract):
+    rule_id: str
+    state: Literal["MATCHED", "EXCLUDED", "UNKNOWN", "NOT_CONFIGURED",
+                   "NOT_OBSERVED", "SKIPPED_BY_EXPERIMENT"]
+    target_id: str | None = None
+    provenance: str
+    reason: str
+    evidence: tuple[EvidenceRef, ...] = ()
+    reference_locators: tuple[str, ...] = ()
+
+
+class CoreScenarioContext(Contract):
+    schema_version: Literal["core-scenario.1"] = "core-scenario.1"
+    profile: Literal["SCENARIO_DEMO"] = "SCENARIO_DEMO"
+    demo_only: Literal[True] = True
+    case_id: str
+    snapshot_hash: str
+    release_id: str
+    release_sha256: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
+    profile_sha256: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
+    mock_bundle_sha256: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")] | None = None
+    findings: tuple[CoreScenarioFinding, ...] = ()
 
 
 class GateResult(Contract):
@@ -120,6 +144,7 @@ class TargetResult(Contract):
 
 
 class CaseRoutingResult(Contract):
+    scenario_context: CoreScenarioContext | None = None
     case_id: str
     assessment_id: str
     revision: int
@@ -139,6 +164,13 @@ class CaseRoutingResult(Contract):
 
     @model_validator(mode="after")
     def reference_snapshot_binding(self)->Self:
+        if self.scenario_context:
+            context = self.scenario_context
+            targets = {t.target_id for t in self.targets}
+            if context.snapshot_hash != self.snapshot_hash or context.case_id != self.case_id:
+                raise ValueError("Foreign scenario snapshot")
+            if any(f.target_id is not None and f.target_id not in targets for f in context.findings):
+                raise ValueError("Foreign scenario target")
         if any(t.reference_context and t.reference_context.snapshot_hash!=self.snapshot_hash for t in self.targets):
             raise ValueError("Foreign snapshot reference")
         return self

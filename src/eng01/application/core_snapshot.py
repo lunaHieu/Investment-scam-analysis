@@ -33,6 +33,8 @@ def _context(session):
     if isinstance(session, ScenarioSession):
         data["scenario"] = {name: asdict(getattr(session, name)) if name == "extension_config"
                             else getattr(session, name) for name in _CONTEXT}
+        if session.runtime_context_json is not None:
+            data["scenario"]["runtime_context_json"] = session.runtime_context_json
     return _plain(data)
 
 
@@ -58,6 +60,28 @@ def freeze_session(session: CoreSession) -> dict:
     if len(raw.encode("utf8")) > 2_000_000:
         raise SnapshotInvalid("Checkpoint exceeds bounded session size")
     return {**body, "checksum": sha256(raw.encode("utf8")).hexdigest()}
+
+
+def verify_scenario_binding(snapshot, result):
+    """A replay/restore cannot relabel the release or the source of mock facts."""
+    try:
+        context = snapshot["context"]
+        prototype = context.get("scenario",{}).get("runtime_context_json")
+        observed = result.scenario_context
+        if prototype is None:
+            if observed is not None:
+                raise ValueError("Unexpected scenario metadata")
+            return
+        expected = json.loads(prototype)
+        if observed is None:
+            if result.case_score is None and result.processing_status in ("UNAVAILABLE","OUT_OF_SCOPE"):
+                return
+            raise ValueError("Missing scenario metadata")
+        if (result.case_id != snapshot["state"]["case_id"] or
+                any(getattr(observed,key) != value for key,value in expected.items())):
+            raise ValueError("Scenario release/profile/mock changed")
+    except (KeyError,TypeError,ValueError,AttributeError) as exc:
+        raise SnapshotInvalid("Scenario metadata unavailable or incompatible") from exc
 
 
 def restore_session(snapshot: dict, factory, case_id: str, owner_id: str) -> CoreSession:
@@ -115,6 +139,14 @@ def restore_session(snapshot: dict, factory, case_id: str, owner_id: str) -> Cor
         if result and (result.case_id != case_id or result.revision != session.revision
                        or result.fact_version != session.fact_version or result.turns_used != session.turns_used):
             raise ValueError("Checkpoint result/state mismatch")
+        if result is not None:
+            verify_scenario_binding(snapshot,result)
+            if result.scenario_context and session.last_case_input:
+                sources={s.source.source_id:s.source.content for s in session.last_case_input.sources}
+                for finding in result.scenario_context.findings:
+                    for e in finding.evidence:
+                        if e.source_id not in sources or not 0<=e.start<e.end<=len(sources[e.source_id]):
+                            raise ValueError("Foreign scenario evidence")
         return session
     except (KeyError, TypeError, ValueError, AttributeError) as exc:
         raise SnapshotInvalid("CORE checkpoint unavailable or incompatible") from exc

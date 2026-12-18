@@ -27,3 +27,5 @@ from .core_context_agent import context_session, runtime_core_service
 from .core_reference_agent import reference_service
 
 from .product_release import check_product_release
+
+from .scenario_factory import make_scenario_session, scenario_profile_sha256, scenario_service, ScenarioMockBinding

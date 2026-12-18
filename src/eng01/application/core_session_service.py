@@ -6,7 +6,7 @@ import json
 from eng01.contracts import (CaseRoutingResult, CoreAnswer, CoreEvaluate, CoreReceipt,
                              CoreTimeline, CoreTargetDetails, CoreEvidence)
 from .core_routing import CoreSession, RoutingConfig
-from .core_snapshot import freeze_session, restore_session, SnapshotInvalid
+from .core_snapshot import freeze_session, restore_session, SnapshotInvalid, verify_scenario_binding
 from .core_session_ports import CoreConflict, CoreMissing, CoreSessionStore, CoreUnavailable
 
 
@@ -58,6 +58,7 @@ class CoreSessionService:
                 if row["replay"]["payload_hash"] != payload_hash:
                     raise CoreConflict()
                 receipt=CoreReceipt.model_validate(row["replay"]["receipt"])
+                verify_scenario_binding(row["snapshot"],receipt.result)
                 _reference_dates(receipt.result)
                 return receipt
             if row["state_version"] != payload.expected_version:

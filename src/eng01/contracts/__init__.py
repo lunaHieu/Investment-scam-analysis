@@ -44,3 +44,5 @@ from .product_release import (
     CapabilityState, ComponentPin, MetricEvidence, MetricGatePolicy,
     ProductReleaseManifest, ReleaseApproval, ReleaseReadiness,
 )
+
+from .shadow_routing import CoreScenarioContext, CoreScenarioFinding
