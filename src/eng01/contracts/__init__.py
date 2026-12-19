@@ -39,7 +39,7 @@ from .shadow_routing import (
 from .core_session import CoreEvaluate, CoreAnswer, CoreReceipt, CoreEvidence, CoreTargetDetails, CoreTimeline
 
 from .core_reference import CoreReferenceContext
-from .retrieval import RetrievalScope, RetrievalTrace
+from .retrieval import CandidateTrace, RetrievalScope, RetrievalTrace
 
 from .product_release import (
     CapabilityState, ComponentPin, MetricEvidence, MetricGatePolicy,

@@ -116,9 +116,14 @@ class PlannedReferenceAgent(ContextAgent):
                 self.cache = old
                 return result(old[1], old[2], payload=old[3], hit=True, observations=old[4])
             answers = []
+            observations = []
             for question in plan.questions:
                 attempted += 1
-                answers.append((question, self.knowledge.execute_with_trace(question).answer))
+                execution = self.knowledge.execute_with_trace(question)
+                answer = execution.answer
+                answers.append((question, answer))
+                observations.append(dict(status=answer.status, candidates=execution.candidates,
+                                         returned_ids=tuple(c.chunk_id for c in answer.citations)))
                 if self._binding() != binding:
                     return result("UNAVAILABLE", "STALE_SNAPSHOT")
             if self.knowledge.retriever.reference_scope() != scope or self.clock() != as_of:
@@ -126,9 +131,7 @@ class PlannedReferenceAgent(ContextAgent):
             status, citations, clauses = _collect(answers, as_of, scope)
             reason = {"FOUND": None, "PARTIAL": "PARTIAL_SUPPORT", "EMPTY": "NO_CANDIDATE"}[status]
             payload = (citations, clauses)
-            observations = tuple(dict(status=answer.status,
-                                      returned_ids=tuple(c.chunk_id for c in answer.citations))
-                                 for _, answer in answers)
+            observations = tuple(observations)
             output = result(status, reason, payload=payload, observations=observations)
             self.cache = (key, status, reason, payload, observations)
             return output

@@ -33,6 +33,9 @@ def test_plan_postgres_restores_receipt_and_replay(db):
     assert trace["scope"]["vector_release"] is None
     assert trace["subqueries"] == 2 and trace["logical_calls"] == 1
     assert trace["embedding_attempts"] == 0
+    candidates = trace["queries"][0]["candidates"]
+    assert 1 <= len(candidates) <= 5
+    assert [c["rank"] for c in candidates] == list(range(1,len(candidates)+1))
     assert "consumer-37" in {c["chunk_id"] for c in ref["citations"]}
     assert target["pending_question_field"] == "source"
     with TestClient(app_for(reference_service(store))) as client:

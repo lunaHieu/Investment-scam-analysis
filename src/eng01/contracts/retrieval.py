@@ -29,8 +29,16 @@ class RetrievalScope(Contract):
         return self
 
 
+class CandidateTrace(Contract):
+    chunk_id: Annotated[str, Field(pattern=r"^[a-z0-9_-]{1,80}$")]
+    rank: Annotated[int, Field(ge=1, le=5)]
+    score: Annotated[float, Field(allow_inf_nan=False)]
+    disposition: Literal["RETURNED", "NOT_RETURNED"]
+
+
 class QueryTrace(Contract):
     status: Literal["EVIDENCE_FOUND", "PARTIAL_EVIDENCE", "NO_EVIDENCE"]
+    candidates: Annotated[tuple[CandidateTrace, ...], Field(max_length=5)] = ()
     returned_ids: Annotated[tuple[Annotated[str, Field(pattern=r"^[a-z0-9_-]{1,80}$")], ...],
                             Field(max_length=3)]
 

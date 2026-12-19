@@ -9,7 +9,7 @@ from unicodedata import normalize
 from sqlalchemy.exc import SQLAlchemyError
 
 from eng01.application.ports import KnowledgeRetrieval, KnowledgeUnavailableError
-from eng01.contracts import KnowledgeCitation, KnowledgeClause, RetrievalScope
+from eng01.contracts import CandidateTrace, KnowledgeCitation, KnowledgeClause, RetrievalScope
 
 from .knowledge_retrieval import (
     fold_text, fused_evidence, has_independent_supported_scope, missing_evidence_reason,
@@ -100,6 +100,12 @@ class FusionKnowledgeRetriever:
                           "PARTIAL_MATCH" if focus - set(ids) else "CANDIDATE_RETURNED")
                 decisions = [{"query": fold_text(question), "status": status, "chunk_ids": ids,
                               "abstention_reason": row["abstention_reason"]}]
-            return KnowledgeRetrieval(manifest["release"], tuple(citations), display_clauses(question, decisions))
+            shown = {c.chunk_id for c in citations}
+            candidates = tuple(CandidateTrace(
+                chunk_id=hit["chunk_id"], rank=rank, score=hit["score"],
+                disposition="RETURNED" if hit["chunk_id"] in shown else "NOT_RETURNED",
+            ) for rank, hit in enumerate(row["ranked"][:5], 1))
+            return KnowledgeRetrieval(manifest["release"], tuple(citations),
+                                      display_clauses(question, decisions), candidates)
         except (OSError, ImportError, ValueError, KeyError, TypeError, RuntimeError, SQLAlchemyError):
             raise KnowledgeUnavailableError("The knowledge release is unavailable.") from None

@@ -3,7 +3,7 @@ from typing import Protocol
 from dataclasses import dataclass
 from datetime import date
 
-from eng01.contracts import KnowledgeCitation, KnowledgeClause, ModelManifest, RuleMatch
+from eng01.contracts import CandidateTrace, KnowledgeCitation, KnowledgeClause, ModelManifest, RuleMatch
 from eng01.domain import NormalizedInput
 
 
@@ -52,6 +52,7 @@ class KnowledgeRetrieval:
     release: str
     citations: tuple[KnowledgeCitation, ...]
     clauses: tuple[KnowledgeClause, ...]
+    candidates: tuple[CandidateTrace, ...] = ()
 
 
 class KnowledgeRetriever(Protocol):
