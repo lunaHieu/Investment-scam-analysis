@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "release": "kn-b05-block-b-v2",
+  "review_status": "OWNER_REVIEWED",
+  "reviewer_role": "PROJECT_OWNER",
+  "approved_on": "2026-12-19",
+  "approved_scope": "ALL_63_QUESTIONS_AND_80_CLAUSES",
+  "locked_commit": "30bfc9402288b59d5ae94e927fcf5bf442fa52d3",
+  "manifest_sha256": "7a55e00d7264b98656550a5b06a8fb5a8ef0843626d266296b6d1122d76adb4c",
+  "gold_sha256": "1fbdfd8bf9f68693a4f20abe5eb3378a0e62a32b8f055673e7fa2a0b8929d25f",
+  "digest_format": "SHA256_LF",
+  "quality_status": "QUALITY_NOT_QUALIFIED"
+}
