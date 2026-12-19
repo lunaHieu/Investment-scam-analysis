@@ -12,7 +12,8 @@ from sqlalchemy import text
 from eng01.application import TracedKnowledgeRetrieval
 from eng01.application.ports import KnowledgeUnavailableError
 from eng01.contracts import CandidateTrace, KnowledgeCitation, KnowledgeClause, RetrievalScope
-from .knowledge_retrieval import fold_text, missing_evidence_reason, retrieve, split_fusion_clauses
+from .knowledge_retrieval import fold_text, missing_evidence_reason, retrieve
+from .knowledge_support import CASE_ONLY, required_aspects, select_support, split_requirements
 
 RELEASE = "kn-b05-block-b-v2"
 TOP = 20
@@ -31,7 +32,7 @@ SELECT id, ts_rank_cd(document, terms) AS score
 FROM docs CROSS JOIN q WHERE document @@ terms
 ORDER BY score DESC, id COLLATE "C" LIMIT 20
 """)
-POLICY_VERSION = "b05-support-v1"
+POLICY_VERSION = "b05-support-v2"
 STOP = set("theo cua va voi trong duoc nao mot co cho den khi thi gi can la da tu nay "
            "tra quy dinh can cu giup ve toi xem nhung nhieu chung cu hay tai phi".split())
 CASE_PROOF = re.compile(r"\b(?:xac nhan|xac thuc|xac minh|kiem chung|ket luan|xac dinh)\b.{0,80}"
@@ -79,18 +80,17 @@ def tokens(value):
 
 
 def split_question(value):
-    # The parser operates on public query text. Gold requirements never enter ranking.
-    value = re.sub(r"[.!]\s+|\s+và (?:xác nhận|cho biết|tra thêm)\s+", "? ", value, flags=re.I)
-    clauses = split_fusion_clauses(fold_text(value))
-    if len(clauses) > 8:
+    pairs = split_requirements(value)
+    if len(pairs) > 8:
         raise KnowledgeUnavailableError("Clause limit exceeded")
-    return tuple(clauses) or (fold_text(value),)
+    return pairs
 
 
 def rejection(clause):
     if OFF_TOPIC.search(clause) and not IN_DOMAIN.search(clause):
         return "OUT_OF_SCOPE"
-    if CASE_PROOF.search(clause) or MISSING_INPUT.search(clause):
+    locator_only = re.search(r"\b(?:xem o dau|tra o dau|ghi o dau|cong bo o dau)\b",clause)
+    if CASE_PROOF.search(clause) or (CASE_ONLY.search(clause) and not locator_only) or MISSING_INPUT.search(clause):
         return "CASE_FACT_UNVERIFIED"
     if UNSEEN_TARIFF.search(clause) or QUOTED_TARIFF.search(clause):
         return "SPECIFIC_TARIFF_NOT_INDEXED"
@@ -101,8 +101,9 @@ class B05Retrieval:
     """Runtime-neutral adapter for a dedicated benchmark connection and frozen corpus."""
 
     def __init__(self, engine, *, chunks, sources, rights, mode, corpus_digest, threshold=0.22,
-                 dense=None, rerank=None, vector_release=None, profile=None, deadline_ms=2500):
-        if mode not in MODES or not 0 < threshold <= 1 or not 1 <= deadline_ms <= 5000:
+                 dense=None, rerank=None, vector_release=None, profile=None, deadline_ms=2500,
+                 offline_benchmark=False):
+        if mode not in MODES or not 0 < threshold <= 1 or not 1 <= deadline_ms <= (120000 if offline_benchmark else 5000):
             raise ValueError("Invalid B05 settings")
         if mode in {"R1", "R2", "R3"} and (dense is None or not vector_release or not profile):
             raise ValueError("Dense scope required")
@@ -139,7 +140,7 @@ class B05Retrieval:
         if remaining < 1:
             raise KnowledgeUnavailableError("Retrieval deadline")
         with self.engine.begin() as conn:
-            conn.execute(text("SELECT set_config('statement_timeout', :ms, true)"), {"ms":str(remaining)})
+            conn.execute(text("SELECT set_config('statement_timeout', :ms, true)"), {"ms":str(min(remaining,5000))})
             result = conn.execute(statement,parameters)
             return result.scalar_one() if scalar else tuple(result)
 
@@ -184,16 +185,12 @@ class B05Retrieval:
         docs = self._eligible(as_of,allowed)
         ranked = self._rank(question,as_of,docs,until)
         plans = []
-        for clause in split_question(question):
+        for clause, context in split_question(question):
             reason = rejection(clause)
-            ids = ()
-            terms = tokens(clause)
-            if not reason and terms:
-                ranking = (self._rank(clause,as_of,docs,until) if self.mode in {"R0_FTS","R0_FUSION"}
-                           else ranked)
-                ids = tuple(h.chunk_id for h in ranking if
-                            len(terms & tokens(self._title(docs[h.chunk_id])+" "+docs[h.chunk_id]["retrieval_text"]))
-                            /len(terms) >= self.threshold)[:1]
+            required = required_aspects(clause,context)
+            ids = () if reason else select_support((h.chunk_id for h in ranked),required)
+            if not ids and not reason:
+                reason = "INSUFFICIENT_SUPPORT" if required else "UNRESOLVED_REQUIREMENT"
             plans.append((clause,ids,reason))
         if monotonic() >= until or self._rights()!=allowed:
             raise KnowledgeUnavailableError("Expired result or rights changed")
@@ -211,8 +208,9 @@ class B05Retrieval:
                 official_url=c.get("evidence_url",s["official_url"]),
                 effective_from=c["effective_from"],summary=c["retrieval_text"]))
         clauses = tuple(KnowledgeClause(question=q,citation_ids=tuple(k for k in ids if k in kept),
-                         status="CANDIDATE_RETURNED" if ids and ids[0] in kept else "NO_CANDIDATE_RETURNED",
-                         reason=reason or (None if ids and ids[0] in kept else "INSUFFICIENT_SUPPORT"))
+                         status=("CANDIDATE_RETURNED" if ids and set(ids)<=set(kept) else
+                                 "PARTIAL_MATCH" if set(ids)&set(kept) else "NO_CANDIDATE_RETURNED"),
+                         reason=reason or (None if ids and set(ids)<=set(kept) else "INSUFFICIENT_SUPPORT"))
                         for q,ids,reason in plans)
         trace = tuple(CandidateTrace(chunk_id=h.chunk_id,rank=i,score=h.score,
                       disposition="RETURNED" if h.chunk_id in kept else "NOT_RETURNED")
