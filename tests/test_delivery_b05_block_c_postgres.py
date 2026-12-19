@@ -12,9 +12,9 @@ from eng01.application import AgentKnowledgeService, build_vector_index, referen
 from eng01.contracts import CoreEvaluate, EmbeddingQuery
 from eng01.infrastructure.knowledge_b05 import B05Retrieval, Hit, PinnedCosine
 from eng01.infrastructure.knowledge_index import PostgresVectorIndex
+from eng01.infrastructure.core_session_store import PostgresCoreSessionStore
 from scripts.evaluate_b05_block_c import benchmark, reviewed, validation_lock
-from tests.test_core_021_postgres import db
-from tests.test_core_021_service import Store
+from tests.test_core_021_postgres import db, owner_case
 from tests.test_core_024_reference import reported
 from tests.test_delivery_b04 import Encoder, document, profile
 
@@ -23,7 +23,7 @@ pytestmark = [pytest.mark.integration,pytest.mark.skipif(
 
 
 def test_locked_corpus_lexical_agent_and_rights(db):
-    _,runtime = db
+    admin,runtime = db
     manifest,_,chunks,sources = reviewed()
     allowed = frozenset(sources)
     adapter = B05Retrieval(runtime,chunks=chunks,sources=sources,rights=lambda:allowed,
@@ -40,16 +40,21 @@ def test_locked_corpus_lexical_agent_and_rights(db):
     assert before.rights_digest!=after.rights_digest
     ranked,_ = adapter.evaluate(question,day)
     assert not any(h.chunk_id.startswith("fund-") for h in ranked)
-    store = Store()
+    store = PostgresCoreSessionStore(runtime)
+    row, token, _ = owner_case(admin)
+    case_id = str(row["request_id"])
     service = reference_service(store,AgentKnowledgeService(adapter),planned=True)
-    receipt = service.execute("EVALUATE","req","token","run",CoreEvaluate(expected_version=0,case_input=reported()))
+    payload = CoreEvaluate(expected_version=0,case_input=reported())
+    receipt = service.execute("EVALUATE",case_id,token,"run",payload)
     ref = receipt.result.targets[0].reference_context
     assert ref.verification_status=="NOT_CASE_VERIFICATION"
     assert ref.retrieval_trace.scope.corpus_release==manifest["release"]
     assert ref.retrieval_trace.executed_mode=="R0_FTS"
     assert ref.retrieval_trace.logical_calls==1
     assert receipt.result.targets[0].pending_question_field=="source"
-    assert reference_service(store,planned=True).execute("READ","req","token")==receipt
+    resumed = reference_service(store,planned=True)
+    assert resumed.execute("READ",case_id,token)==receipt
+    assert resumed.execute("EVALUATE",case_id,token,"run",payload)==receipt
 
 
 def test_pgvector_exact_r2_and_r3_pool_on_control_vectors(db):
