@@ -29,7 +29,7 @@ class PostgresVectorIndex:
                          at=doc.checked_on.isoformat()+"T00:00:00+07:00",sha=doc.text_sha256,
                          m=p.model,d=p.dimension,h=p.digest()))
 
-    def search(self,bundle,query_vector,*,as_of,allowed_sources,preview=False):
+    def search(self,bundle,query_vector,*,as_of,allowed_sources,preview=False,timeout_ms=5000):
         """Caller must supply current server-owned source authorization each time.
         preview is an explicit offline tool facility, never public runtime fallback.
         """
@@ -38,9 +38,11 @@ class PostgresVectorIndex:
         vector=query_vector.validated_values(bundle.profile)
         if not isinstance(allowed_sources,frozenset) or any(not isinstance(x,str) for x in allowed_sources):
             raise ValueError("Explicit trusted source policy required")
+        if type(timeout_ms) is not int or not 1 <= timeout_ms <= 5000:
+            raise ValueError("Invalid query timeout")
         p=bundle.profile
         with self.engine.begin() as c:
-            c.exec_driver_sql("SET LOCAL statement_timeout='5s'")
+            c.execute(text("SELECT set_config('statement_timeout', :ms, true)"), {"ms":str(timeout_ms)})
             release=c.execute(text("""SELECT r.*,EXISTS(SELECT 1 FROM knowledge_active_release a
                  WHERE a.kb_version=r.kb_version) AS active FROM knowledge_releases r WHERE kb_version=:v"""),
                  {"v":bundle.release_id}).mappings().first()

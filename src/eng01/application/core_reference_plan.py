@@ -109,7 +109,8 @@ class PlannedReferenceAgent(ContextAgent):
         old, self.cache = self.cache, None
         try:
             scope = self.knowledge.retriever.reference_scope()
-            if scope.mode not in {"R0_FUSION", "R0_FTS"}:
+            if (scope.mode not in {"R0_FUSION", "R0_FTS"}
+                    and scope.corpus_release != "kn-b05-block-b-v2"):
                 return result("NOT_CONFIGURED", "NOT_CONFIGURED")
             key = (*binding, target.target_id, snapshot, as_of, scope, plan)
             if old and old[0] == key and self._binding() == binding:

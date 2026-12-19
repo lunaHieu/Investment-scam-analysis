@@ -17,7 +17,7 @@ class CoreReferenceContext(Contract):
     query_code: Literal["REMOTE_FEE_INFORMATION", "REFERENCE_PLAN"]="REMOTE_FEE_INFORMATION"
     question: Text
     as_of: date | None = None
-    release: Literal["kn-uts-vlc-v1"] | None = None
+    release: Literal["kn-uts-vlc-v1", "kn-b05-block-b-v2"] | None = None
     citations: Annotated[tuple[KnowledgeCitation,...],Field(max_length=3)]=()
     clauses: Annotated[tuple[KnowledgeClause,...],Field(max_length=8)]=()
 

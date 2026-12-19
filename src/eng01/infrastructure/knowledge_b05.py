@@ -1,0 +1,240 @@
+"""Isolated B05 retrieval. Callers pin and authorize the corpus before construction."""
+from dataclasses import dataclass
+from datetime import date
+from hashlib import sha256
+import json
+from math import isfinite
+import re
+from time import monotonic
+
+from sqlalchemy import text
+
+from eng01.application import TracedKnowledgeRetrieval
+from eng01.application.ports import KnowledgeUnavailableError
+from eng01.contracts import CandidateTrace, KnowledgeCitation, KnowledgeClause, RetrievalScope
+from .knowledge_retrieval import fold_text, missing_evidence_reason, retrieve, split_fusion_clauses
+
+RELEASE = "kn-b05-block-b-v2"
+TOP = 20
+MODES = {"R0_FTS", "R0_FUSION", "R1", "R2", "R3"}
+FTS = text("""
+WITH q AS (
+    SELECT to_tsquery('simple',string_agg(quote_literal(term),' | ' ORDER BY term COLLATE "C")) AS terms
+    FROM unnest(tsvector_to_array(to_tsvector('simple', :question))) AS terms(term)
+),
+docs AS (
+    SELECT x.id, setweight(to_tsvector('simple',x.title),'A') ||
+                 setweight(to_tsvector('simple',x.body),'B') AS document
+    FROM jsonb_to_recordset(CAST(:documents AS jsonb)) AS x(id text,title text,body text)
+)
+SELECT id, ts_rank_cd(document, terms) AS score
+FROM docs CROSS JOIN q WHERE document @@ terms
+ORDER BY score DESC, id COLLATE "C" LIMIT 20
+""")
+POLICY_VERSION = "b05-support-v1"
+STOP = set("theo cua va voi trong duoc nao mot co cho den khi thi gi can la da tu nay "
+           "tra quy dinh can cu giup ve toi xem nhung nhieu chung cu hay tai phi".split())
+CASE_PROOF = re.compile(r"\b(?:xac nhan|xac thuc|kiem chung|ket luan|duyet|xac dinh)\b.{0,55}"
+                        r"\b(?:ho so|thuc te|thuc nhan|vu viec|tai khoan cu the|muc phi cu the|hop dong cua|quyen thu)\b")
+UNSEEN_TARIFF = re.compile(r"\b(?:chinh xac|bao nhieu|co dung)\b.{0,65}\b(?:bieu phi|thue|muc phi)\b"
+                           r"|\bbieu phi\b.{0,50}\b(?:gia dinh|chua co|chua gui|bao nhieu)\b")
+MISSING_INPUT = re.compile(r"\b(?:chua gui|chua co|khong co|khong biet)\b.{0,50}"
+                           r"\b(?:anh|bien lai|uy quyen|du lieu|ban cao bach|ten vi)\b")
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+
+
+def digest(value):
+    return sha256(canonical(value).encode()).hexdigest()
+
+
+@dataclass(frozen=True)
+class Hit:
+    chunk_id: str
+    score: float
+
+
+def eligible_on(row, day):
+    return (date.fromisoformat(row["effective_from"]) <= day
+            and (not row.get("checked_as_of") or day <= date.fromisoformat(row["checked_as_of"]))
+            and (not row.get("effective_to") or day <= date.fromisoformat(row["effective_to"])))
+
+
+def reciprocal_rank(*rankings):
+    scores = {}
+    for ranking in rankings:
+        unique = dict.fromkeys(h.chunk_id for h in ranking)
+        for rank, key in enumerate(list(unique)[:TOP], 1):
+            scores[key] = scores.get(key, 0) + 1 / (60 + rank)
+    return tuple(Hit(key, score) for key, score in sorted(scores.items(), key=lambda p: (-p[1], p[0]))[:TOP])
+
+
+def tokens(value):
+    return {t for t in re.findall(r"\w+", fold_text(value)) if len(t) > 2 and t not in STOP}
+
+
+def split_question(value):
+    # The parser operates on public query text. Gold requirements never enter ranking.
+    value = re.sub(r"[.!]\s+|\s+và (?:xác nhận|cho biết|tra thêm)\s+", "? ", value, flags=re.I)
+    clauses = split_fusion_clauses(fold_text(value))
+    return tuple(clauses[:8]) or (fold_text(value),)
+
+
+def rejection(clause):
+    if CASE_PROOF.search(clause) or MISSING_INPUT.search(clause):
+        return "CASE_FACT_UNVERIFIED"
+    if UNSEEN_TARIFF.search(clause):
+        return "SPECIFIC_TARIFF_NOT_INDEXED"
+    return missing_evidence_reason(clause, "fusion")
+
+
+class B05Retrieval:
+    """Runtime-neutral adapter for a dedicated benchmark connection and frozen corpus."""
+
+    def __init__(self, engine, *, chunks, sources, rights, mode, corpus_digest, threshold=0.22,
+                 dense=None, rerank=None, vector_release=None, profile=None, deadline_ms=2500):
+        if mode not in MODES or not 0 < threshold <= 1 or not 1 <= deadline_ms <= 5000:
+            raise ValueError("Invalid B05 settings")
+        if mode in {"R1", "R2", "R3"} and (dense is None or not vector_release or not profile):
+            raise ValueError("Dense scope required")
+        if mode == "R3" and rerank is None:
+            raise ValueError("Reranker required")
+        self.engine, self.rights, self.mode = engine, rights, mode
+        self.chunks, self.sources = json.loads(canonical(chunks)), json.loads(canonical(sources))
+        self.corpus_digest, self.threshold = corpus_digest, threshold
+        self.dense, self.rerank = dense, rerank
+        self.vector_release, self.profile = vector_release, profile
+        self.deadline_ms = deadline_ms
+
+    def _rights(self):
+        allowed = self.rights()
+        if not isinstance(allowed, frozenset) or not allowed <= self.sources.keys():
+            raise KnowledgeUnavailableError("Invalid current source authorization")
+        return allowed
+
+    def reference_scope(self):
+        return RetrievalScope(corpus_release=RELEASE, corpus_digest=self.corpus_digest,
+                              rights_digest=digest(sorted(self._rights())),
+                              policy_digest=digest([POLICY_VERSION,self.threshold,self.deadline_ms]),
+                              mode=self.mode, vector_release=self.vector_release, profile=self.profile)
+
+    def _eligible(self, day, allowed):
+        return {k:c for k,c in self.chunks.items() if c["source_id"] in allowed and eligible_on(c,day)}
+
+    def _title(self, row):
+        s = self.sources[row["source_id"]]
+        return f'{s.get("title", s["instrument_number"])} {row["official_locator"]} {row.get("title","")}'
+
+    def _sql(self, statement, parameters, until, *, scalar=False):
+        remaining = int(1000*(until-monotonic()))
+        if remaining < 1:
+            raise KnowledgeUnavailableError("Retrieval deadline")
+        with self.engine.begin() as conn:
+            conn.execute(text("SELECT set_config('statement_timeout', :ms, true)"), {"ms":str(remaining)})
+            result = conn.execute(statement,parameters)
+            return result.scalar_one() if scalar else tuple(result)
+
+    def _lexical(self, question, day, docs, until):
+        if self.mode == "R0_FUSION":
+            chunks = [{**c,"article":c.get("article") or (re.search(r"\d+",c["official_locator"]) or ["0"])[0],
+                       "title":c.get("title",c["official_locator"])} for c in docs.values()]
+            sources = [{**s,"title":s.get("title",s["instrument_number"]),
+                        "official_edition":s.get("official_edition",s["instrument_number"])}
+                       for s in self.sources.values()]
+            body = {"sources":sources,"chunks":chunks,"queries":[
+                {"query_id":"b05","query":question,"as_of":day.isoformat()}]}
+            def run(sql, documents, queries):
+                return self._sql(text(sql),{"documents":documents,"queries":queries},until,scalar=True)
+            result = retrieve(run,body,"fusion")["queries"]["b05"]["ranked"]
+            return tuple(Hit(h["chunk_id"],h["score"]) for h in result)
+        docs = [{"id":key,"title":self._title(c),"body":c["retrieval_text"]} for key,c in docs.items()]
+        rows = self._sql(FTS,{"documents":canonical(docs),"question":question},until)
+        return tuple(Hit(row.id,row.score) for row in rows)
+
+    def _rank(self, question, day, docs, until):
+        lexical = self._lexical(question,day,docs,until) if self.mode != "R1" else ()
+        if self.mode in {"R0_FTS","R0_FUSION"}:
+            return lexical
+        dense = self.dense(question,day,frozenset(docs),until)
+        if any(h.chunk_id not in docs or not isfinite(h.score) for h in dense):
+            raise KnowledgeUnavailableError("Dense candidate out of scope")
+        if self.mode == "R1":
+            return dense[:TOP]
+        pool = reciprocal_rank(lexical,dense)
+        if self.mode == "R2":
+            return pool
+        reranked = tuple(self.rerank(question,tuple((h.chunk_id,docs[h.chunk_id]["retrieval_text"])
+                                                     for h in pool),until))
+        if (len(reranked)!=len(pool) or {h.chunk_id for h in reranked}!={h.chunk_id for h in pool}
+                or any(not isfinite(h.score) for h in reranked)):
+            raise KnowledgeUnavailableError("Reranker must preserve candidate pool")
+        return tuple(sorted(reranked,key=lambda h:(-h.score,h.chunk_id)))
+
+    def evaluate(self, question, as_of):
+        allowed, until = self._rights(), monotonic()+self.deadline_ms/1000
+        docs = self._eligible(as_of,allowed)
+        ranked = self._rank(question,as_of,docs,until)
+        plans = []
+        for clause in split_question(question):
+            reason = rejection(clause)
+            ids = ()
+            terms = tokens(clause)
+            if not reason and terms:
+                ranking = (self._rank(clause,as_of,docs,until) if self.mode in {"R0_FTS","R0_FUSION"}
+                           else ranked)
+                ids = tuple(h.chunk_id for h in ranking if
+                            len(terms & tokens(self._title(docs[h.chunk_id])+" "+docs[h.chunk_id]["retrieval_text"]))
+                            /len(terms) >= self.threshold)[:1]
+            plans.append((clause,ids,reason))
+        if monotonic() >= until or self._rights()!=allowed:
+            raise KnowledgeUnavailableError("Expired result or rights changed")
+        return ranked,tuple(plans)
+
+    def search(self, question, as_of):
+        ranked, plans = self.evaluate(question,as_of)
+        kept = tuple(dict.fromkeys(key for _,ids,_ in plans for key in ids))[:3]
+        citations = []
+        for key in kept:
+            c = self.chunks[key]
+            s = self.sources[c["source_id"]]
+            citations.append(KnowledgeCitation(chunk_id=key,instrument=s.get("title",s["instrument_number"]),
+                instrument_number=s["instrument_number"],article=c["official_locator"],
+                official_url=c.get("evidence_url",s["official_url"]),
+                effective_from=c["effective_from"],summary=c["retrieval_text"]))
+        clauses = tuple(KnowledgeClause(question=q,citation_ids=tuple(k for k in ids if k in kept),
+                         status="CANDIDATE_RETURNED" if ids and ids[0] in kept else "NO_CANDIDATE_RETURNED",
+                         reason=reason or (None if ids and ids[0] in kept else "INSUFFICIENT_SUPPORT"))
+                        for q,ids,reason in plans)
+        trace = tuple(CandidateTrace(chunk_id=h.chunk_id,rank=i,score=h.score,
+                      disposition="RETURNED" if h.chunk_id in kept else "NOT_RETURNED")
+                      for i,h in enumerate(ranked[:5],1))
+        return TracedKnowledgeRetrieval(RELEASE,tuple(citations),clauses,trace)
+
+class PinnedCosine:
+    """Query-only adapter for an already staged, isolated pgvector bundle."""
+
+    def __init__(self, index, bundle, chunks, encode):
+        docs = {d.chunk_id:d for d in bundle.documents}
+        if docs.keys()!=chunks.keys() or any(
+            d.corpus_release != RELEASE or d.text != chunks[key]["retrieval_text"]
+            or d.source_id != chunks[key]["source_id"] or d.official_locator != chunks[key]["official_locator"]
+            or d.effective_from.isoformat() != chunks[key]["effective_from"]
+            for key,d in docs.items()
+        ):
+            raise ValueError("Bundle does not match frozen corpus")
+        self.index, self.bundle, self.docs, self.encode = index,bundle,docs,encode
+
+    def __call__(self, question, as_of, eligible_ids, until):
+        if not eligible_ids:
+            return ()
+        query = self.encode(question,until)
+        milliseconds = int((until-monotonic())*1000)
+        if milliseconds < 1:
+            raise KnowledgeUnavailableError("Embedding deadline")
+        allowed = frozenset(self.docs[key].source_id for key in eligible_ids)
+        rows = self.index.search(self.bundle,query,as_of=as_of,allowed_sources=allowed,
+                                 preview=True,timeout_ms=min(milliseconds,5000))
+        return tuple(Hit(row["chunk_id"],row["cosine"]) for row in rows
+                     if row["chunk_id"] in eligible_ids)[:TOP]

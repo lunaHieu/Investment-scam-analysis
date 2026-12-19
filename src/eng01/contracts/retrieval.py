@@ -13,7 +13,7 @@ Reason = Literal[
 
 
 class RetrievalScope(Contract):
-    corpus_release: Literal["kn-uts-vlc-v1"]
+    corpus_release: Literal["kn-uts-vlc-v1", "kn-b05-block-b-v2"]
     corpus_digest: Digest
     rights_digest: Digest
     policy_digest: Digest
