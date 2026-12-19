@@ -1,5 +1,8 @@
 """Benchmark reviewed B05 v2 offline on a dedicated PostgreSQL test database."""
 from time import perf_counter
+from concurrent.futures import ThreadPoolExecutor
+from math import ceil
+from random import Random
 import json
 from datetime import date
 from pathlib import Path
@@ -101,6 +104,38 @@ def validation_lock(engine, output):
     return record
 
 
+def lexical_latency(engine, mode, threshold):
+    _, gold, chunks, sources = reviewed()
+    adapter = B05Retrieval(engine,chunks=chunks,sources=sources,rights=lambda:frozenset(sources),
+                          mode=mode,corpus_digest=digest(ROOT/"manifest.json"),threshold=threshold)
+    cases = [row for row in gold.values() if row["split"]=="validation"]
+
+    def timed(case):
+        start = perf_counter()
+        try:
+            adapter.evaluate(case["question"],date.fromisoformat(case["as_of"]))
+        except Exception:
+            return None
+        return 1000*(perf_counter()-start)
+
+    timed(cases[0])
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        batches = [list(pool.map(timed,(cases[(b*10+i)%len(cases)] for i in range(10))))
+                   for b in range(30)]
+    times = sorted(x for batch in batches for x in batch if x is not None)
+    def percentile(rows,p):
+        return rows[ceil(p*len(rows))-1] if rows else None
+    upper = None
+    if len(times)==300:
+        rng = Random(104729)
+        draws = sorted(percentile(sorted(x for batch in rng.choices(batches,k=30) for x in batch),.95)
+                       for _ in range(10000))
+        upper = percentile(draws,.95)
+    return {"requests":300,"batches":30,"concurrency":2,"errors":300-len(times),
+            "p50_ms":percentile(times,.5),"p95_ms":percentile(times,.95),
+            "p95_upper_95_ms":upper,"scope":"WARM_LEXICAL_ADAPTER_VALIDATION_WORKLOAD"}
+
+
 def benchmark(engine, output, *, locked_policy):
     report = {"rights":outbound_preflight(),"quality_status":"QUALITY_NOT_QUALIFIED","modes":{}}
     pending = {"R1":"BLOCKED_PROVIDER_RIGHTS","R2":"BLOCKED_R1_SAME_CORPUS",
@@ -116,6 +151,7 @@ def benchmark(engine, output, *, locked_policy):
             raise ValueError("Unexpected validation operating point")
         report["modes"][mode] = {"status":"MEASURED_OFFLINE",
             "threshold":policy["threshold"],"validation":policy["validation"],
-            "confirmation":run_split(engine,mode,policy["threshold"],"confirmation")}
+            "confirmation":run_split(engine,mode,policy["threshold"],"confirmation"),
+            "latency":lexical_latency(engine,mode,policy["threshold"])}
     output.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+"\n","utf8")
     return report
