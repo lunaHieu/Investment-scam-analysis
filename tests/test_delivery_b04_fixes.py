@@ -22,6 +22,7 @@ def test_cache_rejects_second_snapshot_and_keeps_cumulative_budget(tmp_path):
         assert c.stats=={"api_calls":2,"input_bytes":200}
 
 def test_lease_is_exclusive_across_processes_and_released_on_crash(tmp_path):
+    import time
     import eng01.infrastructure.knowledge_embeddings as m
     assert hasattr(m,"EmbeddingRunLease")
     run=tmp_path/"job"
@@ -39,7 +40,16 @@ with EmbeddingRunLease(sys.argv[1]):
         with pytest.raises(ValueError):
             with m.EmbeddingRunLease(run):pytest.fail("Second process admitted")
         child.terminate();child.wait(timeout=10)
-        with m.EmbeddingRunLease(run):pass
+        # Windows process wait can complete just before its file locks are reaped.
+        # Keep live-owner exclusion above strict; bound eventual crash cleanup here.
+        deadline=time.monotonic()+2
+        while True:
+            try:
+                with m.EmbeddingRunLease(run):pass
+            except ValueError:
+                if time.monotonic()>=deadline:raise
+                time.sleep(.01)
+            else:break
     finally:
         if child.poll() is None:child.kill();child.wait()
         for p in (child.stdin,child.stdout,child.stderr):p.close()
