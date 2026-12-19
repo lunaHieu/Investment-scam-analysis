@@ -19,6 +19,7 @@ def _today():
 def _collect(answers, as_of, scope):
     citations = {}
     pairs = []
+    per_query = []
     for question, answer in answers:
         if answer.as_of != as_of or answer.release != scope.corpus_release or not answer.clauses:
             raise ValueError("Unexpected reference response")
@@ -27,6 +28,7 @@ def _collect(answers, as_of, scope):
         if (len(by_id) != len(answer.citations) or linked != set(by_id)
                 or any(c.effective_from > as_of for c in by_id.values())):
             raise ValueError("Invalid reference locators")
+        per_query.append(tuple(dict.fromkeys(key for c in answer.clauses for key in c.citation_ids)))
         for clause in answer.clauses:
             ids = tuple(dict.fromkeys(clause.citation_ids))
             if (clause.status == "NO_CANDIDATE_RETURNED" and ids
@@ -37,9 +39,9 @@ def _collect(answers, as_of, scope):
                 if key in citations and citations[key] != by_id[key]:
                     raise ValueError("Inconsistent citation metadata")
                 citations[key] = by_id[key]
-    # Allocate one citation per unresolved clause first, then fill any remaining slots.
+    # Give each question a chance before filling gaps in individual clauses.
     selected = {}
-    for _, _, ids in pairs:
+    for ids in (*per_query, *(ids for _, _, ids in pairs)):
         if ids and not selected.keys() & set(ids) and len(selected) < 3:
             selected[ids[0]] = citations[ids[0]]
     for key, citation in citations.items():

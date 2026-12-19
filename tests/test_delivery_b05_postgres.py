@@ -31,7 +31,7 @@ def test_plan_postgres_restores_receipt_and_replay(db):
     trace = ref["retrieval_trace"]
     assert trace["scope"]["mode"] == "R0_FUSION"
     assert trace["scope"]["vector_release"] is None
-    assert trace["subqueries"] == trace["logical_calls"] == 1
+    assert trace["subqueries"] == 2 and trace["logical_calls"] == 1
     assert trace["embedding_attempts"] == 0
     assert "consumer-37" in {c["chunk_id"] for c in ref["citations"]}
     assert target["pending_question_field"] == "source"

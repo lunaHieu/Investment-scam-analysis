@@ -24,7 +24,8 @@ def test_sibling_with_same_public_query_gets_own_result(second):
     receipt = reference_service(Store(),AgentKnowledgeService(r),planned=True).execute(
         "EVALUATE","req","token","k",CoreEvaluate(expected_version=0,case_input=case))
     refs = [t.reference_context for t in receipt.result.targets]
-    assert len(refs) == len(r.calls) == 2
+    assert len(refs) == 2 and len(r.calls) == 4
+    assert all(ref.retrieval_trace.subqueries == 2 for ref in refs)
     assert len({ref.target_id for ref in refs}) == 2
     assert all(not ref.retrieval_trace.cache_hit for ref in refs)
 
