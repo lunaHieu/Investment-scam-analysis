@@ -149,8 +149,8 @@ class B05Retrieval:
                 return self._sql(text(sql),{"documents":documents,"queries":queries},until,scalar=True)
             result = retrieve(run,body,"fusion")["queries"]["b05"]["ranked"]
             return tuple(Hit(h["chunk_id"],h["score"]) for h in result)
-        docs = [{"id":key,"title":self._title(c),"body":c["retrieval_text"]} for key,c in docs.items()]
-        rows = self._sql(FTS,{"documents":canonical(docs),"question":question},until)
+        docs = [{"id":key,"title":fold_text(self._title(c)),"body":fold_text(c["retrieval_text"])} for key,c in docs.items()]
+        rows = self._sql(FTS,{"documents":canonical(docs),"question":fold_text(question)},until)
         return tuple(Hit(row.id,row.score) for row in rows)
 
     def _rank(self, question, day, docs, until):
