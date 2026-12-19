@@ -10,7 +10,7 @@
   "files_sha256": {
     "sources.jsonl": "c778f2d2b87bee129aab2a200835588dfa59d5375cec4507deeb6c3a8bd28642",
     "chunks.jsonl": "8ddba1c4187767cab9949d2b7990644f7403ff72916fbd869872b50f079def64",
-    "gold.jsonl": "e0776a0bb819f7ebd455d3daf99a90c4232796b7dc196178b646803ed7579568",
+    "gold.jsonl": "05dc58496f67eed6afd6f7f458c711ce7a6891fffd2b5934001703f3e660c754",
     "RIGHTS.md": "b4e344c907809df652afb87e5f9d3dc759da0dc486a847a8f92d43684156b12d"
   },
   "group_counts": {
