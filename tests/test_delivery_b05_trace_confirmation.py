@@ -1,11 +1,14 @@
 """Frozen confirmation across real CORE inputs and the scoped lexical port."""
 from dataclasses import replace
 from datetime import date
+from pathlib import Path
+from shutil import copytree
 
 import pytest
 
 from eng01.application import AgentKnowledgeService, reference_service
 from eng01.contracts import CoreEvaluate, KnowledgeClause
+from eng01.infrastructure.knowledge_preview import FusionKnowledgeRetriever
 from tests.test_core_021_service import Store
 from tests.test_core_024_reference import reported
 from tests.test_delivery_b05_queries import subject
@@ -99,3 +102,22 @@ def test_scope_unavailable_and_midnight(change):
     assert not ref.citations and "12345" not in str(ref)
     assert ref.status == ("NOT_CONFIGURED" if change=="new_mode" else "UNAVAILABLE")
     assert ref.retrieval_trace.subqueries == int(change=="clock_rollover")
+
+
+
+@pytest.mark.parametrize("artifact", ["sources.jsonl","chunks.jsonl","manifest.json"])
+def test_changed_release_files_fail_closed(tmp_path,artifact):
+    origin = Path(__file__).resolve().parents[1]/"data/reference/kn_uts_vlc_v1"
+    root = tmp_path/"release"
+    copytree(origin,root)
+    r = FusionKnowledgeRetriever(root,lambda *_: pytest.fail("Scope check queried SQL"))
+    assert r.reference_scope().mode == "R0_FUSION"
+    path = root/artifact
+    path.write_bytes(path.read_bytes()+b"invalid")
+    with pytest.raises(ValueError):
+        r.reference_scope()
+
+
+def test_runtime_keeps_legacy_default():
+    from eng01.infrastructure.config import Settings
+    assert Settings(_env_file=None).core_reference_plan is False
