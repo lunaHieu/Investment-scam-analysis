@@ -5,6 +5,7 @@ from urllib.parse import urlsplit
 from pydantic import Field,model_validator
 from .schemas import Contract
 from .knowledge import KnowledgeCitation,KnowledgeClause
+from .retrieval import RetrievalTrace
 
 Text=Annotated[str,Field(min_length=1,max_length=2000)]
 class CoreReferenceContext(Contract):
@@ -13,15 +14,23 @@ class CoreReferenceContext(Contract):
     target_id: Annotated[str,Field(min_length=1,max_length=160)]
     snapshot_hash: Annotated[str,Field(min_length=1,max_length=160)]
     status: Literal["FOUND","PARTIAL","EMPTY","UNAVAILABLE","NOT_CONFIGURED","NOT_NEEDED"]
-    query_code: Literal["REMOTE_FEE_INFORMATION"]="REMOTE_FEE_INFORMATION"
+    query_code: Literal["REMOTE_FEE_INFORMATION", "REFERENCE_PLAN"]="REMOTE_FEE_INFORMATION"
     question: Text
     as_of: date | None = None
     release: Literal["kn-uts-vlc-v1"] | None = None
     citations: Annotated[tuple[KnowledgeCitation,...],Field(max_length=3)]=()
     clauses: Annotated[tuple[KnowledgeClause,...],Field(max_length=8)]=()
 
+    retrieval_trace: RetrievalTrace | None = Field(default=None, exclude_if=lambda value: value is None)
+
     @model_validator(mode="after")
     def consistent_reference(self)->Self:
+        if (self.query_code == "REFERENCE_PLAN") != (self.retrieval_trace is not None):
+            raise ValueError("Reference plan requires versioned trace")
+        if self.retrieval_trace and self.release and (
+            not self.retrieval_trace.scope or self.retrieval_trace.scope.corpus_release != self.release
+        ):
+            raise ValueError("Reference release disagrees with trace")
         ids={c.chunk_id for c in self.citations}
         if len(ids)!=len(self.citations):raise ValueError("Duplicate reference locator")
         for c in self.citations:
