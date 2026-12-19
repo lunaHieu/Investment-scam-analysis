@@ -85,3 +85,6 @@ Sửa trọn Q1–Q3: exclusive run lock; worker fail-closed khi bị ngắt; qu
 
 ## Change Ledger
 Chỉ thêm tập đối chứng/lock và báo cáo review; cập nhật nhận định hiện hành ở tài liệu bàn giao. Product source không đổi so với103ada5. Chưa sửa ba vấn đề được nêu.
+
+## Cập nhật sau duyệt sửa Q1–Q3
+Các mô tả lỗi trên là lịch sử source103ada5. Source0df5fb8 đã sửa ba lỗi và được kiểm không DB; PG mới còn chặn môi trường. Xem [báo cáo sửa](B04_FIX_ACCEPTANCE.md). Metric và19ca BGE thiếu giữ nguyên; không nâng quality/activation theo số test phần mềm.

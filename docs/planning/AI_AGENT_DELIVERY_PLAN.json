@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "PLAN_APPROVED_B04_INTERNAL_SOFTWARE_VERIFIED",
+  "status": "PLAN_APPROVED_B04_FIX_PG_RECHECK_BLOCKED",
   "base_commit": "411d2e6",
   "date": "2026-12-19",
   "runtime_code_verified_at": "d3834d4",
@@ -230,9 +230,9 @@
         "tests/test_delivery_b04.py"
       ],
       "interfaces": [
-        "EmbeddingProvider.encode_documents(texts: tuple[str,...], profile: EmbeddingProfile) -> tuple[tuple[float,...], ...]",
-        "EmbeddingProvider.encode_query(text: str, profile: EmbeddingProfile) -> tuple[float,...]",
-        "build_knowledge_index(profile: EmbeddingProfile, chunks: tuple[tuple[str,str], ...], release_id: str) -> IndexManifest"
+        "EmbeddingProvider.encode_documents(documents) -> tuple[tuple[float,...], ...]",
+        "EmbeddingProvider.encode_query(text: str) -> EmbeddingQuery(profile_sha256, values)",
+        "build_vector_index(release_id, profile, documents, encoder) -> VectorIndexBundle"
       ],
       "task1": "Chuẩn hóa nguồn/chunk/rights/locator/date/hash; khóa embedding profile và đề xuất dependency/model/revision/tài nguyên để duyệt trước chạy.",
       "tests1": [
@@ -253,12 +253,14 @@
         "KB candidate không vào active index; nguồn bị thu hồi không được dùng cho lookup mới. Nếu chưa được duyệt dependency/model download thì block BLOCKED, không báo DONE bằng lexical fallback."
       ],
       "execution": {
-        "status": "CHANGES_REQUIRED_AFTER_QUALITY_RECHECK",
+        "status": "IMPLEMENTED_PG_RECHECK_BLOCKED",
         "report": "reports/B04_IMPLEMENTATION.json",
         "quality": "NOT_QUALIFIED",
         "activated": false,
         "approved_approach": "GeminiEmbedding2_API_vs_one_local_BGEM3",
-        "quality_recheck": "reports/B04_QUALITY_RECHECK.json"
+        "quality_recheck": "reports/B04_QUALITY_RECHECK.json",
+        "fix_report": "reports/B04_FIX_ACCEPTANCE.json",
+        "source_commit": "0df5fb8"
       }
     },
     {

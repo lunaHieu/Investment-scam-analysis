@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "date": "2026-12-19",
+  "base_commit": "416b758",
+  "source_commit": "0df5fb8",
+  "status": "IMPLEMENTED_PG_RECHECK_BLOCKED",
+  "quality": "NOT_QUALIFIED",
+  "fixes": [
+    {
+      "id": "B04-Q1",
+      "status": "IMPLEMENTED_NON_DB_VERIFIED",
+      "change": "OS-exclusive whole-run lease before checkpoint/provider; single cache binding; durable reservation before dispatch; normal/error/crash release"
+    },
+    {
+      "id": "B04-Q2",
+      "status": "IMPLEMENTED_VERIFIED",
+      "change": "BaseException cleanup/invalidation for worker startup, thread start, dispatch and receive; preserve interruption propagation; late vectors cannot be reused"
+    },
+    {
+      "id": "B04-Q3",
+      "status": "IMPLEMENTED_NON_DB_VERIFIED",
+      "change": "EmbeddingQuery profile_sha256 and strict values from both real providers; index and ranking reject missing/foreign/invalid query before database access"
+    }
+  ],
+  "verification": {
+    "committed_snapshot": "git archive 0df5fb8; no editable checkout source imports",
+    "nonintegration": {
+      "passed": 3824,
+      "skipped": 4,
+      "deselected": 140,
+      "warnings": 2,
+      "exit_code": 0
+    },
+    "focused_b04": {
+      "passed": 54,
+      "note": "29 existing +15 fault controls +7 prelocked fresh confirmations +3 post-review startup controls"
+    },
+    "architecture": "PASS",
+    "independent_review": {
+      "critical": 0,
+      "important": 0,
+      "minor": 1,
+      "resolution": "Reader Thread.start outside cleanup boundary;3 RED then GREEN controls; fixed in 0df5fb8; no second review loop"
+    },
+    "real_provider_smoke": {
+      "source_commit": "5454da7",
+      "bge": {
+        "typed_query": true,
+        "dimension": 1024,
+        "api_calls": 0
+      },
+      "gemini": {
+        "typed_query": true,
+        "dimension": 768,
+        "api_calls": 1
+      },
+      "note": "One public query each; producer contract check only, not new retrieval-quality benchmark. Subsequent change only extends reader-start cleanup."
+    },
+    "postgres": {
+      "status": "BLOCKED_ENVIRONMENT",
+      "runner_exit_code": 2,
+      "reason": "Docker Desktop Linux engine unavailable; Desktop startup volume/mount error; service start denied.140 integration tests not executed on final commit; historical136 PASS is not current evidence."
+    }
+  },
+  "new_cases": {
+    "locked_manifest": "tests/fixtures/delivery_b04_fix_confirmation/manifest.json",
+    "fresh_confirmation_count": 7,
+    "all_first_run_passed": true,
+    "post_review_regressions": 3,
+    "label_or_model_tuning": false
+  },
+  "remaining": [
+    "Run final source 0df5fb8 against isolated real PostgreSQL/pgvector after Docker recovers, including both real-vector artifacts and four new same-dimension profile mismatch controls.",
+    "BGE unaccented complete@3 remains3/20; Gemini20/20 on earlier paired stress set. No model-quality improvement claimed.",
+    "Dense/hybrid/no-answer and Agent integration remain B05, not started."
+  ],
+  "guards": {
+    "rules_enabled": false,
+    "classifier_enabled": false,
+    "default_dense_index_enabled": false,
+    "b05_started": false,
+    "migration_or_dependencies_changed": false,
+    "anti_checkout_written": false,
+    "pushed_or_merged": false
+  },
+  "commits": [
+    "436b880",
+    "5454da7",
+    "0df5fb8"
+  ],
+  "private_evidence": "reports/local/delivery-b04-fix/"
+}
