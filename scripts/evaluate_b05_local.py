@@ -18,6 +18,7 @@ from scripts.evaluate_b05_block_c import ROOT, _prediction, reviewed
 from scripts.score_b05_retrieval import availability,digest,normalize,read_rows,score_case,summarize
 
 FIXTURE=Path(__file__).resolve().parents[1]/"tests/fixtures/delivery_b05_support_v2"
+SCOPE_V3=FIXTURE.parent/"delivery_b05_scope_v3"
 REVISION="953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
 
 
@@ -34,6 +35,8 @@ def read_confirmation(fixture=FIXTURE):
     legacy=[r["query"] for p in ROOT.parent.glob("kn_uts_vlc*/queries.jsonl") for r in read_rows(p)]
     if fixture.resolve()!=FIXTURE.resolve():
         legacy.extend(r["question"] for r in read_rows(FIXTURE/"gold.jsonl"))
+        if fixture.resolve()!=SCOPE_V3.resolve():
+            legacy.extend(r["question"] for r in read_rows(SCOPE_V3/"gold.jsonl"))
     used={normalize(q) for q in legacy+[r["question"] for r in old.values()]}
     for row in gold:
         normalized=normalize(row["question"])
@@ -132,12 +135,13 @@ def run_mode(adapter,gold,chunks):
 
 
 def benchmark(admin,runtime,root,out,reranker=None,*,development=False,
-              fixture=FIXTURE,modes=("R0_FTS","R0_FUSION","R1","R2","R3"),dev_ids=()):
+              fixture=FIXTURE,modes=("R0_FTS","R0_FUSION","R1","R2","R3"),dev_ids=(),
+              dev_fixture=FIXTURE):
     _,v2,chunks,sources=reviewed()
     if dev_ids:
         if not development:
             raise ValueError("Previously opened cases are development only")
-        gold=[r for r in read_confirmation(FIXTURE) if r["query_id"] in dev_ids]
+        gold=[r for r in read_confirmation(dev_fixture) if r["query_id"] in dev_ids]
         if len(gold)!=len(dev_ids):
             raise ValueError("Missing development cases")
     else:

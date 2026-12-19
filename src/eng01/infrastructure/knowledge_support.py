@@ -54,6 +54,7 @@ def required_aspects(clause, background=""):
     if has(r"dieu 9a|dieu 40k|thong tu 18") and base(r"thay the|hieu luc|ap dung"):
         aspects.add("settlement_transition")
     if fund:
+        payment_time = has(r"bao nhieu ngay|may ngay|thoi han (?:thanh toan|tra tien)|gioi han thoi gian")
         if has(r"chuyen doi|quy dich") and not has(r"khac cong ty"):
             aspects.add("fund_conversion")
         if has(r"phong ve thanh khoan|muc phong ve") and has(r"chinh sach|phe duyet|thu nhap|dieu kien ap dung"):
@@ -66,18 +67,21 @@ def required_aspects(clause, background=""):
             aspects.add("fee_disclosure")
         if has(r"chinh sach|phe duyet") and base(r"phong ve thanh khoan"):
             aspects.add("liquidity_policy")
-        if has(r"dich .{0,14}tien mua|tai khoan .{0,25}(?:mua|quy tai ngan hang)|tien mua.{0,35}(?:tai khoan|chuyen vao|den dau)|mua.{0,25}chuyen.{0,18}(?:tai khoan|vao dau)"):
+        if has(r"(?:dich|noi nhan) .{0,14}tien mua|tai khoan .{0,25}(?:mua|quy tai ngan hang)|tien mua.{0,35}(?:tai khoan|chuyen vao|den dau)|mua.{0,25}chuyen.{0,18}(?:tai khoan|vao dau)"):
             aspects.add("purchase_destination")
         if has(r"ky danh") and has(r"tai khoan|nhan tien") and base(r"mua|thanh toan") and not base(r"tien ban"):
             aspects.add("nominee_purchase")
         if has(r"paid|xac nhan|can cu|bang chung|chung tu") and has(r"thanh toan") and base(r"mua") and not has(r"ban goc|chung cu dien tu"):
             aspects.add("purchase_proof")
-        if base(r"nguoi khac|ben khac|thanh toan thay|tra tien thay") and has(r"phieu lenh|nhan dien|ghi nhan thong tin") and base(r"mua"):
+        third_payer = base(r"nguoi khac|ben khac|phap nhan khac|thanh toan thay|tra tien thay|ben tra thay")
+        record_fields = has(r"phieu lenh|nhan dien|ghi nhan thong tin|ghi (?:khoan tien|so tien|ten)|chung tu.{0,22}ghi")
+        if third_payer and record_fields and base(r"mua"):
             aspects.discard("purchase_proof")
             aspects.add("third_payer")
-        if has(r"tai khoan|dich nhan|tien ve|nhan tien") and base(r"tien ban|ban chung chi|ban lai"):
+        payment_route = has(r"tai khoan|dich nhan|nhan o dau|chuyen vao dau|tien ve dau")
+        if (payment_route or (not payment_time and has(r"tien ve|nhan tien"))) and base(r"tien ban|ban chung chi|ban lai"):
             aspects.add("sale_destination")
-        if has(r"bao nhieu ngay|may ngay|thoi han thanh toan|gioi han thoi gian") and base(r"tien ban|ban chung chi|ky danh|lenh ban"):
+        if payment_time and base(r"tien ban|ban chung chi|ky danh|lenh ban"):
             aspects.add("nominee_settlement_time" if base(r"ky danh") else "settlement_time")
         if has(r"(?:sua|doi|bo sung).{0,25}dieu le|thong qua.{0,18}dieu le") or (
                 has(r"ai.{0,20}thong qua") and base(r"dieu le")):
@@ -97,6 +101,12 @@ def required_aspects(clause, background=""):
     if has(r"thoi han") and not has(r"thanh toan|bao cao|rut tien|cong bo|dai ly") and (
             has(r"uy quyen|dai dien") or base(r"thoi han dai dien|van ban uy quyen")):
         aspects.add("representation_term")
+    # Background supplies the event only when this clause asks for its legal effect.
+    if (has(r"rang buoc|hau qua|tac dung|phat sinh.{0,20}(?:quyen|nghia vu)")
+            and base(r"vuot (?:pham vi|quyen)|ngoai pham vi")
+            and base(r"dai dien|uy quyen")):
+        aspects.add("representation_overreach")
+
     patterns = (
         ("representation_scope", r"pham vi dai dien|gioi han (?:dai dien|uy quyen)|can cu .{0,14}uy quyen|duoc uy quyen (?:lam|den dau)"),
         ("representation_term", r"thoi han dai dien|het han uy quyen|thoi han uy quyen|uy quyen .{0,16}het han"),
@@ -118,8 +128,15 @@ def required_aspects(clause, background=""):
     )
     for aspect, pattern in patterns:
         if has(pattern):
-            if aspect=="remote_disclosure" and not base(r"tu xa|giao dich truc tuyen"):
+            if aspect=="representation_scope" and "representation_term" in aspects and not has(
+                    r"pham vi dai dien|gioi han (?:dai dien|uy quyen)|duoc uy quyen (?:lam|den dau)"):
                 continue
+            if aspect=="remote_disclosure":
+                if not base(r"tu xa|giao dich truc tuyen"):
+                    continue
+                misleading = has(r"gay nham lan|thong tin sai lech|(?:mo ta|cung cap thong tin) sai")
+                if misleading and not has(r"nghia vu cong bo|cong bo.{0,24}(?:phi|chi phi|dieu kien)"):
+                    continue
             if aspect=="enterprise_registration" and base(r"mua co phieu|mua chung chi") and not has(r"thoi han|cap giay|dieu kien cap"):
                 continue
             aspects.add(aspect)
@@ -132,9 +149,9 @@ def required_aspects(clause, background=""):
 
 BOUNDARY = re.compile(
     r"[;?]+|\.(?=\s|$)|"
-    r"\s*(?:,\s*)?\b(?:dong thoi|va cho biet|va xac nhan(?: them)?|va cho toi biet|"
+    r"\s*(?:,\s*)?\b(?:dong thoi|"
     r"con\s+(?=(?:quy dinh|can cu|ai|co quan|tai khoan|neu|chung cu))|"
-    r"va\s+(?=(?:tra |giai thich |kiem tra |neu ro |cac dieu kien de |can cu nao |"
+    r"va\s+(?=(?:tra |giai thich |kiem tra |neu ro |xac minh |xac nhan |cho (?:toi )?biet |cac dieu kien de |can cu nao |"
     r"tieu chi danh gia |co quan nao |co phai )))\b"
 )
 COMMAND = re.compile(
