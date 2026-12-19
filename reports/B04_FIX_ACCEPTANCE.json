@@ -3,7 +3,7 @@
   "date": "2026-12-19",
   "base_commit": "416b758",
   "source_commit": "6499f2a",
-  "status": "SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW",
+  "status": "SOFTWARE_ACCEPTED_IN_CHAT",
   "quality": "NOT_QUALIFIED",
   "fixes": [
     {
@@ -112,7 +112,7 @@
     "label_or_model_tuning": false
   },
   "remaining": [
-    "Owner review of software delivery; retrieval quality remains NOT_QUALIFIED and all activation flags remain off.",
+    "Retrieval-quality qualification and any activation require their own evidence/approval; B05 only proposed.",
     "BGE unaccented complete@3 remains3/20; Gemini20/20 on earlier paired stress set. No model-quality improvement claimed.",
     "Dense/hybrid/no-answer and Agent integration remain B05, not started."
   ],
@@ -132,5 +132,10 @@
     "6499f2a"
   ],
   "private_evidence": "Final exported-source/proofs on E; local pointer in reports/local/delivery-b04-fix/postgres-recheck.json",
-  "production_source_commit": "0df5fb8"
+  "production_source_commit": "0df5fb8",
+  "software_acceptance": {
+    "scope": "Software checks on6499f2a only; no retrieval quality or activation approval",
+    "basis": "Explicit owner approval in current conversation",
+    "activation_authorized": false
+  }
 }

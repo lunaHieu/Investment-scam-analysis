@@ -1,5 +1,5 @@
 # B04 — sửa tính toàn vẹn run và truy vấn
-19/12/2026 · **SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW** · Source kiểm: 6499f2a (production source giữ nguyên0df5fb8); base416b758.
+19/12/2026 · **SOFTWARE_ACCEPTED_IN_CHAT** · Source kiểm: 6499f2a (production source giữ nguyên0df5fb8); base416b758.
 [Kết quả máy đọc](B04_FIX_ACCEPTANCE.json). Đã kiểm xong PostgreSQL trên commit; chất lượng retrieval vẫn **NOT_QUALIFIED**.
 
 ## Đã sửa
@@ -35,7 +35,7 @@ Không còn ca lệch trong tập kỹ thuật đã chạy cuối. Không suy đ
 
 ## Trạng thái bàn giao
 Luật, classifier và index dense mặc định giữ tắt. B05 chưa nối. Không thêm migration/dependency; không ghi đè checkout Anti; không push/merge.
-Phần kiểm phần mềm B04 đã xong, chờ owner review. Bước tiếp theo đề xuất: review kết quả B04 rồi duyệt riêng phương án B05; chưa triển khai B05 hoặc bật mặc định. Quyết định chất lượng retrieval và activation vẫn riêng.
+Chủ dự án đã duyệt phần kiểm phần mềm B04 trong hội thoại. Bước tiếp theo: duyệt riêng phương án B05; chưa triển khai B05 hoặc bật mặc định. Quyết định chất lượng retrieval và activation vẫn riêng.
 
 ## Change Ledger
 | Tệp | Symbol / thay đổi | Lý do |

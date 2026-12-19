@@ -672,6 +672,6 @@
   "fix_followup": {
     "report": "reports/B04_FIX_ACCEPTANCE.json",
     "source_commit": "6499f2a",
-    "status": "SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW"
+    "status": "SOFTWARE_ACCEPTED_IN_CHAT"
   }
 }

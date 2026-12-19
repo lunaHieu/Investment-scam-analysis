@@ -587,7 +587,7 @@
   },
   "followup": {
     "source_commit": "6499f2a",
-    "status": "SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW",
+    "status": "SOFTWARE_ACCEPTED_IN_CHAT",
     "report": "reports/B04_FIX_ACCEPTANCE.json",
     "quality_unchanged": true
   }

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "PLAN_APPROVED_B04_FIX_SOFTWARE_VERIFIED",
+  "status": "PLAN_APPROVED_B04_SOFTWARE_ACCEPTED",
   "base_commit": "411d2e6",
   "date": "2026-12-19",
   "runtime_code_verified_at": "6499f2a",
@@ -253,7 +253,7 @@
         "KB candidate không vào active index; nguồn bị thu hồi không được dùng cho lookup mới. Nếu chưa được duyệt dependency/model download thì block BLOCKED, không báo DONE bằng lexical fallback."
       ],
       "execution": {
-        "status": "SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW",
+        "status": "SOFTWARE_ACCEPTED_IN_CHAT",
         "report": "reports/B04_IMPLEMENTATION.json",
         "quality": "NOT_QUALIFIED",
         "activated": false,
@@ -695,7 +695,7 @@
     "B01": "NOT_EXECUTED",
     "B02": "NOT_EXECUTED",
     "B03": "NOT_EXECUTED",
-    "B04": "NOT_EXECUTED",
+    "B04": "SOFTWARE_ACCEPTED_IN_CHAT",
     "B05": "NOT_EXECUTED",
     "B06": "NOT_EXECUTED",
     "B07": "NOT_EXECUTED",
