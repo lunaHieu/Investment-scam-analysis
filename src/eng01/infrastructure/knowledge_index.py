@@ -2,7 +2,7 @@
 from hashlib import sha256
 import json,math
 from sqlalchemy import text
-from eng01.contracts import VectorIndexBundle,EmbeddingDocument,validate_vector
+from eng01.contracts import VectorIndexBundle,EmbeddingDocument,EmbeddingQuery,validate_vector
 
 def _json(value):return json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(",",":"),allow_nan=False)
 
@@ -34,7 +34,8 @@ class PostgresVectorIndex:
         preview is an explicit offline tool facility, never public runtime fallback.
         """
         bundle=VectorIndexBundle.model_validate(bundle.model_dump(mode="json"))
-        vector=validate_vector(query_vector,bundle.profile)
+        if not isinstance(query_vector,EmbeddingQuery):raise ValueError("Profile-bound query required")
+        vector=query_vector.validated_values(bundle.profile)
         if not isinstance(allowed_sources,frozenset) or any(not isinstance(x,str) for x in allowed_sources):
             raise ValueError("Explicit trusted source policy required")
         p=bundle.profile

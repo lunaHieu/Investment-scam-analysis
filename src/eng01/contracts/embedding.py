@@ -71,6 +71,29 @@ def validate_vector(values,profile):
     if abs(norm-1)>0.0001:raise ValueError("Vector is not L2 normalized")
     return tuple(float(v) for v in values)
 
+class EmbeddingQuery(Contract):
+    schema_version:Literal["embedding-query.1"]="embedding-query.1"
+    profile_sha256:Hash
+    values:Annotated[tuple[StrictFloat,...],Field(min_length=1,max_length=4096)]
+
+    @model_validator(mode="after")
+    def unit_vector(self):
+        if any(not math.isfinite(v) for v in self.values) or abs(math.sqrt(math.fsum(v*v for v in self.values))-1)>0.0001:
+            raise ValueError("Invalid query vector")
+        return self
+
+    @classmethod
+    def from_vector(cls,profile,values):
+        return cls(profile_sha256=profile.digest(),values=validate_vector(values,profile))
+
+    def validated_values(self,profile):
+        # Validate raw values before serialization can coerce a forged model_copy.
+        validate_vector(self.values,profile)
+        query=type(self).model_validate(self.model_dump(mode="json"))
+        if query.profile_sha256!=profile.digest():raise ValueError("Query embedding profile mismatch")
+        return validate_vector(query.values,profile)
+
+
 class VectorIndexBundle(Contract):
     schema_version:Literal["vector-index.1"]="vector-index.1"
     release_id:Annotated[str,Field(pattern=r"^[a-zA-Z0-9_-]{1,100}$")]

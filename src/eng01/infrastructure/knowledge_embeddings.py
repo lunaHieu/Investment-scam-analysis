@@ -4,7 +4,7 @@ from pathlib import Path
 import json,math,unicodedata
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError
-from eng01.contracts import EmbeddingProfile,EmbeddingDocument,validate_vector
+from eng01.contracts import EmbeddingProfile,EmbeddingDocument,EmbeddingQuery,validate_vector
 from .knowledge_retrieval import read_release
 
 BGE_REVISION="5617a9f61b028005a4858fdac845db406aefb181"
@@ -102,7 +102,8 @@ class GeminiEmbeddingProvider(_PinnedProvider):
                      for d in documents)
 
     def encode_query(self,text):
-        return self._encode(self.profile.query_prefix+text,self.profile.max_query_tokens)
+        return EmbeddingQuery.from_vector(self.profile,
+            self._encode(self.profile.query_prefix+text,self.profile.max_query_tokens))
 
 
 class LocalBgeProvider(_PinnedProvider):
@@ -124,7 +125,7 @@ class LocalBgeProvider(_PinnedProvider):
                 self.metadata.get("artifact_inventory_sha256")!=self.profile.artifact_inventory_sha256 or
                 self.metadata.get("pooling")!=self.profile.pooling or self.metadata.get("dimension")!=self.profile.dimension):
                 raise ValueError("Local encoder setup unavailable")
-        except Exception:
+        except BaseException:
             self.close();raise
 
     def _receive(self):
@@ -134,8 +135,9 @@ class LocalBgeProvider(_PinnedProvider):
             value=json.loads(line)
             if not isinstance(value,dict) or "error" in value:raise ValueError()
             return value
-        except Exception:
+        except BaseException as exc:
             self.close()
+            if not isinstance(exc,Exception):raise
             raise ValueError("Local encoder unavailable") from None
 
     def _encode(self,texts,limit):
@@ -149,8 +151,9 @@ class LocalBgeProvider(_PinnedProvider):
                 vectors=response["vectors"]
                 if len(vectors)!=len(texts):raise ValueError("Incomplete encoder result")
                 return tuple(validate_vector(v,self.profile) for v in vectors)
-            except Exception:
+            except BaseException as exc:
                 self.close()
+                if not isinstance(exc,Exception):raise
                 raise ValueError("Local encoder unavailable or input unsupported") from None
 
     def encode_documents(self,documents):
@@ -158,7 +161,8 @@ class LocalBgeProvider(_PinnedProvider):
                             self.profile.max_document_tokens)
 
     def encode_query(self,text):
-        return self._encode([unicodedata.normalize("NFC",text)],self.profile.max_query_tokens)[0]
+        return EmbeddingQuery.from_vector(self.profile,
+            self._encode([unicodedata.normalize("NFC",text)],self.profile.max_query_tokens)[0])
 
     def close(self):
         self._broken=True
@@ -170,11 +174,64 @@ class LocalBgeProvider(_PinnedProvider):
             if pipe:pipe.close()
 
 
+
+class EmbeddingRunLease:
+    """OS-owned exclusive run lifetime. Keep the lock inode after closing."""
+    def __init__(self,directory):
+        self.directory=Path(directory).resolve();self._file=None;self._pid=None;self._bound=False
+
+    def __enter__(self):
+        import os
+        if self._file is not None:raise ValueError("Run lease already acquired")
+        self.directory.parent.mkdir(parents=True,exist_ok=True)
+        path=self.directory.with_name(self.directory.name+".embedding.lock")
+        stream=path.open("a+b",buffering=0)
+        try:
+            if stream.seek(0,2)==0:stream.write(b"0")
+            stream.seek(0)
+            if os.name=="nt":
+                import msvcrt
+                msvcrt.locking(stream.fileno(),msvcrt.LK_NBLCK,1)
+            else:
+                import fcntl
+                fcntl.flock(stream.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BaseException as exc:
+            stream.close()
+            if isinstance(exc,OSError):raise ValueError("Embedding run already active or unavailable") from None
+            raise
+        self._file=stream;self._pid=os.getpid()
+        return self
+
+    def assert_owner(self,directory):
+        import os
+        if self._file is None or self._pid!=os.getpid() or self.directory!=Path(directory).resolve():
+            raise ValueError("Embedding run ownership required")
+
+    def close(self):
+        # Closing releases the OS lock on normal exit and process termination.
+        if self._file is not None:
+            self._file.close();self._file=None
+
+    def __exit__(self,*args):self.close()
+
 class EmbeddingRunCache:
     """Bounded, data-only offline checkpoint. Canary is a drift probe, not vendor attestation."""
-    def __init__(self,path,profile,input_sha256,*,resume=False):
+    def __init__(self,path,profile,input_sha256,*,resume=False,lease=None):
         from threading import Lock
-        self.path=Path(path);self.profile=profile;self.input_sha256=input_sha256;self._lock=Lock()
+        self.path=Path(path).resolve();self.profile=profile;self.input_sha256=input_sha256;self._lock=Lock()
+        self._closed=True;self._owns_lease=lease is None
+        self._lease=lease if lease is not None else EmbeddingRunLease(self.path.parent).__enter__()
+        try:
+            self._lease.assert_owner(self.path.parent)
+            if self._lease._bound:raise ValueError("Run already has a cache owner")
+            self._lease._bound=True;self._closed=False
+            self._restore(resume)
+        except BaseException:
+            self.close()
+            raise
+
+    def _restore(self,resume):
+        profile=self.profile;input_sha256=self.input_sha256
         self.values={};self.stats={"api_calls":0,"input_bytes":0}
         if resume:
             if self.path.stat().st_size>4000000:raise ValueError("Oversized encoder checkpoint")
@@ -191,7 +248,21 @@ class EmbeddingRunCache:
                 raise ValueError("Invalid run budget")
         elif self.path.exists():raise ValueError("Encoder checkpoint exists")
 
+    def __enter__(self):return self
+
+    def close(self):
+        if not self._closed:
+            self._closed=True;self._lease._bound=False
+        if self._owns_lease:self._lease.close()
+
+    def __exit__(self,*args):self.close()
+
+    def _assert_owner(self):
+        if self._closed:raise ValueError("Embedding cache closed")
+        self._lease.assert_owner(self.path.parent)
+
     def save(self):
+        self._assert_owner()
         self.path.parent.mkdir(parents=True,exist_ok=True)
         temp=self.path.with_suffix(".tmp")
         data={"schema":"embedding-checkpoint.1","profile":self.profile.model_dump(mode="json"),
@@ -206,6 +277,7 @@ class EmbeddingRunCache:
 
     def get_or_encode(self,key,encode):
         with self._lock:
+            self._assert_owner()
             if key not in self.values:
                 if len(self.values)>=256:raise ValueError("Encoder checkpoint quota")
                 self.values[key]=validate_vector(encode(),self.profile)

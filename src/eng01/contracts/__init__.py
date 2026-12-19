@@ -47,4 +47,4 @@ from .product_release import (
 
 from .shadow_routing import CoreScenarioContext, CoreScenarioFinding
 
-from .embedding import EmbeddingProfile, EmbeddingDocument, VectorIndexBundle, validate_vector
+from .embedding import EmbeddingProfile, EmbeddingDocument, VectorIndexBundle, validate_vector, EmbeddingQuery

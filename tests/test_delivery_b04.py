@@ -144,9 +144,11 @@ def test_interrupted_run_resumes_only_same_profile_and_inputs(tmp_path):
     p=profile();path=tmp_path/"cache.json";calls=[]
     c=EmbeddingRunCache(path,p,"a"*64)
     assert c.get_or_encode("doc-1",lambda:(calls.append(1) or (1.,0.)))==(1.,0.)
+    c.close()
     resumed=EmbeddingRunCache(path,p,"a"*64,resume=True)
     assert resumed.get_or_encode("doc-1",lambda:pytest.fail("must reuse checked vector"))==(1.,0.)
     assert calls==[1]
+    resumed.close()
     for changed,inputs in ((p.model_copy(update={"revision":"r2"}),"a"*64),(p,"b"*64)):
         with pytest.raises(ValueError):EmbeddingRunCache(path,changed,inputs,resume=True)
     with pytest.raises(ValueError):resumed.check_canary((0.,1.),baseline=(1.,0.))
