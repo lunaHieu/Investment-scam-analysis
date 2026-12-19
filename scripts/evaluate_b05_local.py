@@ -32,6 +32,8 @@ def read_confirmation(fixture=FIXTURE):
             or len({r["query_id"] for r in gold})!=len(gold)):
         raise ValueError("Confirmation lock mismatch")
     legacy=[r["query"] for p in ROOT.parent.glob("kn_uts_vlc*/queries.jsonl") for r in read_rows(p)]
+    if fixture.resolve()!=FIXTURE.resolve():
+        legacy.extend(r["question"] for r in read_rows(FIXTURE/"gold.jsonl"))
     used={normalize(q) for q in legacy+[r["question"] for r in old.values()]}
     for row in gold:
         normalized=normalize(row["question"])
@@ -129,15 +131,23 @@ def run_mode(adapter,gold,chunks):
                 unavailable=unavailable,cases=rows,summary=summarize(rows),p95_ms=p95)
 
 
-def benchmark(admin,runtime,root,out,reranker=None,*,development=False):
+def benchmark(admin,runtime,root,out,reranker=None,*,development=False,
+              fixture=FIXTURE,modes=("R0_FTS","R0_FUSION","R1","R2","R3"),dev_ids=()):
     _,v2,chunks,sources=reviewed()
-    gold=[r for r in v2.values() if r["split"]=="dev"] if development else read_confirmation()
+    if dev_ids:
+        if not development:
+            raise ValueError("Previously opened cases are development only")
+        gold=[r for r in read_confirmation(FIXTURE) if r["query_id"] in dev_ids]
+        if len(gold)!=len(dev_ids):
+            raise ValueError("Missing development cases")
+    else:
+        gold=[r for r in v2.values() if r["split"]=="dev"] if development else read_confirmation(fixture)
     pin=digest(ROOT/"manifest.json")
     bundle=VectorIndexBundle.model_validate_json((root/"bundle.json").read_text("utf8"))
     vectors=json.loads((root/"queries.json").read_text("utf8"))
     if (vectors["bundle_sha256"]!=bundle.digest() or vectors["profile_sha256"]!=bundle.profile.digest()
             or vectors["corpus_manifest_sha256"]!=pin or
-            (not development and vectors["fixture_manifest_sha256"]!=digest(FIXTURE/"manifest.json"))
+            (not development and vectors["fixture_manifest_sha256"]!=digest(fixture/"manifest.json"))
             or bundle.profile.provider!="LOCAL" or bundle.profile.model!="BAAI/bge-m3"):
         raise ValueError("Vector artifact does not match benchmark")
     entries={r["question"]:EmbeddingQuery.model_validate(
@@ -145,11 +155,14 @@ def benchmark(admin,runtime,root,out,reranker=None,*,development=False):
     index=PostgresVectorIndex(admin)
     index.stage(bundle,prepared_by="b05-local-offline")
     dense=PinnedCosine(index,bundle,chunks,lambda q,deadline:entries[q])
-    report={"corpus_manifest_sha256":pin,"fixture_manifest_sha256":None if development else digest(FIXTURE/"manifest.json"),
+    report={"corpus_manifest_sha256":pin,"fixture_manifest_sha256":None if development else digest(fixture/"manifest.json"),
             "profile_sha256":bundle.profile.digest(),"vector_bundle_sha256":bundle.digest(),
             "encoder_model":bundle.profile.model,"ranked_query_count":len(gold),"gemini_calls":0,
             "query_vector_cache":True,"development":development,"modes":{}}
-    for mode in ("R0_FTS","R0_FUSION","R1","R2","R3"):
+    if not modes or not set(modes) <= {"R0_FTS","R0_FUSION","R1","R2","R3"} or (
+            "R3" in modes and not ("R2" in modes and modes.index("R2") < modes.index("R3"))):
+        raise ValueError("Invalid mode selection")
+    for mode in modes:
         if mode=="R3" and reranker is None:
             report["modes"][mode]={"status":"BLOCKED_RERANKER_SETUP"}
             continue

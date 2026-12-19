@@ -41,7 +41,8 @@ def required_aspects(clause, background=""):
     text = clause
     full = background+" "+clause
     aspects = set()
-    fund = re.search(r"\b(?:quy mo|chung chi quy|don vi quy|ban cao bach|cong ty quan ly quy)\b",full)
+    conflicting_product = re.search(r"\b(?:vi tro choi|tien gui ngan hang|bao hiem|the tin dung)\b",clause)
+    fund = not conflicting_product and re.search(r"\b(?:quy mo|chung chi quy|don vi quy|ban cao bach|cong ty quan ly quy)\b",full)
     margin = "ky quy" in full and "phong ve thanh khoan" not in full
 
     def has(pattern):
@@ -61,7 +62,7 @@ def required_aspects(clause, background=""):
             aspects.add("redemption_price")
         if has(r"tang .{0,22}(?:phi|gia dich vu)|muc tang"):
             aspects.add("fee_increase")
-        elif has(r"phi|gia dich vu") and has(r"cong bo|muc toi da|nam giu|bieu phi|muc (?:phi )?cu the") and not has(r"chuyen doi"):
+        elif has(r"phi|gia dich vu|muc gia cu the") and has(r"cong bo|muc toi da|nam giu|bieu phi|muc (?:phi |gia )?cu the") and not has(r"chuyen doi"):
             aspects.add("fee_disclosure")
         if has(r"chinh sach|phe duyet") and base(r"phong ve thanh khoan"):
             aspects.add("liquidity_policy")
@@ -71,7 +72,7 @@ def required_aspects(clause, background=""):
             aspects.add("nominee_purchase")
         if has(r"paid|xac nhan|can cu|bang chung|chung tu") and has(r"thanh toan") and base(r"mua") and not has(r"ban goc|chung cu dien tu"):
             aspects.add("purchase_proof")
-        if has(r"nguoi khac|ben khac|thanh toan thay") and has(r"phieu lenh|dat lenh|nhan dien") and base(r"mua"):
+        if base(r"nguoi khac|ben khac|thanh toan thay|tra tien thay") and has(r"phieu lenh|nhan dien|ghi nhan thong tin") and base(r"mua"):
             aspects.discard("purchase_proof")
             aspects.add("third_payer")
         if has(r"tai khoan|dich nhan|tien ve|nhan tien") and base(r"tien ban|ban chung chi|ban lai"):
@@ -93,6 +94,9 @@ def required_aspects(clause, background=""):
             aspects.add("margin_eligible")
         if has(r"ty le|goi bo sung"):
             aspects.add("margin_collateral" if has(r"tai san bao dam") and has(r"ma |duoc tinh|khong du dieu kien") else "margin_maintenance")
+    if has(r"thoi han") and not has(r"thanh toan|bao cao|rut tien|cong bo|dai ly") and (
+            has(r"uy quyen|dai dien") or base(r"thoi han dai dien|van ban uy quyen")):
+        aspects.add("representation_term")
     patterns = (
         ("representation_scope", r"pham vi dai dien|gioi han (?:dai dien|uy quyen)|can cu .{0,14}uy quyen|duoc uy quyen (?:lam|den dau)"),
         ("representation_term", r"thoi han dai dien|het han uy quyen|thoi han uy quyen|uy quyen .{0,16}het han"),
@@ -114,44 +118,77 @@ def required_aspects(clause, background=""):
     )
     for aspect, pattern in patterns:
         if has(pattern):
-            if aspect=="remote_disclosure" and not base(r"tu xa|truc tuyen|nguoi tieu dung"):
+            if aspect=="remote_disclosure" and not base(r"tu xa|giao dich truc tuyen"):
                 continue
             if aspect=="enterprise_registration" and base(r"mua co phieu|mua chung chi") and not has(r"thoi han|cap giay|dieu kien cap"):
                 continue
             aspects.add(aspect)
-    if has(r"gia tri (?:lam )?chung cu|dung lam chung cu|danh gia chung cu|toan ven") and base(r"dien tu|du lieu|thong diep"):
-        aspects.add("criminal_digital_proof" if base(r"to tung hinh su|bo luat to tung") else "electronic_proof")
+    if has(r"gia tri (?:lam )?chung cu|dung lam chung cu|danh gia chung cu|(?:tieu chi|dieu kien).{0,16}chung cu|toan ven") and base(r"dien tu|du lieu|thong diep"):
+        criminal = has(r"to tung hinh su|bo luat to tung") or (
+            not has(r"luat giao dich dien tu") and base(r"to tung hinh su|bo luat to tung"))
+        aspects.add("criminal_digital_proof" if criminal else "electronic_proof")
     return frozenset(aspects)
 
 
 BOUNDARY = re.compile(
-    r"[;?]+|(?<!\d)\.(?=\s)|"
+    r"[;?]+|\.(?=\s|$)|"
     r"\s*(?:,\s*)?\b(?:dong thoi|va cho biet|va xac nhan(?: them)?|va cho toi biet|"
     r"con\s+(?=(?:quy dinh|can cu|ai|co quan|tai khoan|neu|chung cu))|"
     r"va\s+(?=(?:tra |giai thich |kiem tra |neu ro |cac dieu kien de |can cu nao |"
     r"tieu chi danh gia |co quan nao |co phai )))\b"
 )
-ASK = re.compile(r"\b(?:tra|cho biet|kiem tra|doi chieu|xac minh|xac nhan|bao nhieu|"
-                 r"khi nao|la gi|co duoc|co phai|o dau|bang cach nao|tieu chi nao|"
-                 r"can cu nao|ai co|ai phai|co quan nao|da .{0,15}chua|khong)\b")
+COMMAND = re.compile(
+    r"^(?:(?:toi |hay |xin |giup |vui long )?(?:muon |can )?)"
+    r"(?:tra|giai thich|cho (?:biet|toi biet)|chi ro|neu|kiem(?: tra)?|doi chieu|"
+    r"xac minh|xac nhan|tim|lay|ket luan|can cu nao|quy dinh nao)\b"
+)
+INTERROGATIVE = re.compile(
+    r"\b(?:bao nhieu|bao lau|may ngay|khi nao|la gi|co duoc|co phai|o dau|"
+    r"the nao|ra sao|bang cach nao|tieu chi nao|can cu nao|quy dinh nao|"
+    r"ai co|ai phai|ai cap|co quan nao)\b"
+)
+REPORTED = re.compile(r"\b(?:noi|bao|gui tin|tin nhan|ghi|ke|thong bao)\b")
+QUOTE = re.compile(r'“[^”]*”|«[^»]*»|"[^"]*"')
+
+
+def _fragments(question):
+    text = fold_text(question)
+    quotes = tuple(m.span() for m in QUOTE.finditer(text))
+    start = 0
+    for edge in BOUNDARY.finditer(text):
+        if any(lo <= edge.start() < hi for lo,hi in quotes):
+            continue
+        segment = text[start:edge.start()].strip(" ,.;?")
+        if segment:
+            yield segment,"?" in edge.group()
+        start = edge.end()
+    tail = text[start:].strip(" ,.;?")
+    if tail:
+        yield tail,False
+
+
+def _is_request(piece, question_mark):
+    visible = QUOTE.sub(" ",piece).strip()
+    if COMMAND.search(visible):
+        return True
+    # At a comma, an imperative is a new request even when a scope phrase comes first.
+    if "," in visible and COMMAND.search(visible.split(",",1)[1].strip()):
+        return True
+    if question_mark and not (visible!=piece and REPORTED.search(visible)):
+        return True
+    return bool(INTERROGATIVE.search(visible) and not REPORTED.search(visible))
 
 
 def split_requirements(question):
-    """Skip declarative setup while retaining it as scope for subsequent clauses."""
-    text = fold_text(question)
-    fragments = [s.strip(" ,.;?") for s in BOUNDARY.split(text) if s and s.strip(" ,.;?")]
-    # A context-only fragment does not consume a citation or a clause slot.
-    context = ""
-    result = []
-    for i, piece in enumerate(fragments):
-        if i+1 < len(fragments) and not ASK.search(piece):
-            following = fragments[i+1]
-            if ASK.search(following) or not required_aspects(piece,context):
-                context = (context+" "+piece).strip()
-                continue
-        result.append((piece,context))
+    """Distinguish requests from reported statements and carry local scope forward."""
+    fragments = list(_fragments(question))
+    context, result = "", []
+    for piece,question_mark in fragments:
+        if _is_request(piece,question_mark):
+            result.append((piece,context))
         context = (context+" "+piece)[-800:].strip()
-    return tuple(result) or ((text,""),)
+    # Some short, punctuation-free queries have no question cue.
+    return tuple(result) or ((fold_text(question).strip(" ,.;?"),""),)
 
 
 CASE_ONLY = re.compile(
