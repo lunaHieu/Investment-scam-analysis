@@ -1,0 +1,63 @@
+# Đối chiếu backlog còn mở
+
+Trạng thái gốc là ảnh chụp khi lập kế hoạch. Kiểm lại bằng chứng và phụ thuộc của backlog trước khi xác nhận hoàn tất. Các mục DONE chỉ chạy hồi quy nếu bị ảnh hưởng.
+
+- **FND-02** · IN_PROGRESS · Chốt schema EngineResponse và nullable/error contract → B00.01, B08.01
+- **FND-03** · IN_PROGRESS · Chốt policy/version và model release manifest → B00.01, B08.03
+- **FND-04** · NOT_STARTED · Chốt capability TEXT/TEXT+URL/URL_ONLY → B08.01
+- **MLO-01** · IN_PROGRESS · Xác minh nguồn, quyền dùng, nhãn và ngôn ngữ → B01.01
+- **MLO-02** · NOT_STARTED · Loader, data dictionary, clean/dedup manifest → B01.02
+- **MLO-03** · NOT_STARTED · Khóa group split và calibration partition → B01.03
+- **MLO-04** · NOT_STARTED · Train M1_STAT, calibrate và đóng gói artifact → B03.02
+- **MLO-05** · NOT_STARTED · Đánh giá tài nguyên, train một encoder M2_ENC → B03.02
+- **MLO-06** · NOT_STARTED · Fusion/calibration M4 (M3 của v4.1) với OOF hoặc tập riêng → B03.03
+- **CORE-02** · IN_PROGRESS · FIN/URL extractors và rule configuration → B02.03
+- **CORE-03** · NOT_STARTED · Model loader và inference theo capability → B03.01
+- **CORE-04** · IN_PROGRESS · Decision policy hai cổng ABSTAINED → B02.01
+- **CORE-05** · NOT_STARTED · Evidence và attribution đúng phương pháp → B03.04
+- **CORE-06** · NOT_STARTED · Nạp hybrid và khóa model/policy release → B03.03
+- **BE-01** · IN_PROGRESS · Thiết kế service/API và quyết định giao thức hai nhịp → B08.01
+- **BE-03** · IN_PROGRESS · Health, analyze và retrieval API thật → B08.02
+- **BE-04** · NOT_STARTED · Batch CSV, kết quả từng item và xuất file → B08.04
+- **BE-05** · IN_PROGRESS · Session/turn/P2 persistence và verify API → B06.04
+- **BE-06** · IN_PROGRESS · TTL, dữ liệu tạm, audit và đo latency → B08.05, B12.02
+- **BE-07** · IN_PROGRESS · Đóng gói và hướng dẫn chạy môi trường sạch → B11.03
+- **AGK-01** · IN_PROGRESS · Chuẩn hóa question bank/fact mapping CTX → B06.01
+- **AGK-02** · IN_PROGRESS · State machine Agent và tính P2 chính sách duy nhất → B06.02
+- **AGK-03** · IN_PROGRESS · Chuẩn bị knowledge sources và mẫu giải thích → B04.01
+- **AGK-04** · IN_PROGRESS · KN retrieval, HIT/MISS và template fallback → B05.03, B05.04, B05.08, B05.09
+- **AGK-05** · NOT_STARTED · Một lần thử LLM, validator và fallback → B07.01, B07.02, B07.03, B07.04
+- **AGK-06** · NOT_STARTED · Candidate quarantine, duyệt và publish version → B08.03
+- **AGK-07** · NOT_STARTED · Nối verification/KN với P1 và API, audit → B06.03
+- **FE-01** · IN_PROGRESS · Workbench khung theo schema, trạng thái loading/error → B09.01, B09.03, B09.04
+- **FE-02** · IN_PROGRESS · Nối analyze thật, highlight và ABSTAINED guidance → B09.01, B09.02
+- **FE-03** · NOT_STARTED · Batch Audit và export → B10.06
+- **FE-04** · NOT_STARTED · Model Inspector đọc metrics/run thật → B10.07, B10.08, B10.09
+- **VAL-01** · IN_PROGRESS · Sổ nghiệm thu và tests policy/schema/offset → B00.02, B11.01
+- **VAL-02** · NOT_STARTED · Khóa core và diễn tập báo cáo tiến độ → B11.01
+- **VAL-03** · NOT_STARTED · Ablation/calibration/coverage/XAI/latency trên cấu hình khóa → B01.04, B11.02
+- **VAL-04** · NOT_STARTED · Viết Chương 1-4 và hồ sơ dữ liệu/thiết kế → B11.04
+- **VAL-05** · NOT_STARTED · Chương 5, hướng dẫn tái lập và đóng băng ENG01 → B11.04
+- **INT-01** · NOT_STARTED · Thiết kế mapping adapter và fixture riêng → B08.06
+- **INT-02** · NOT_STARTED · Viết adapter thật và kiểm tra semantic/schema/no-LLM → B08.06
+- **INT-03** · NOT_STARTED · Bàn giao release và tích hợp ORC khi MFI sẵn sàng → B11.04
+- **RUL-02** · IN_PROGRESS · Triển khai FIN detector có kiểm tra ngữ cảnh → B02.03
+- **RUL-03** · NOT_STARTED · Triển khai URL detector với nguồn/config phù hợp → B02.03
+- **RUL-04** · IN_PROGRESS · Hoàn thiện fact mapping và policy CTX execution → B06.01
+- **CAS-03** · NOT_STARTED · Normalize nhiều nguồn case và bảo toàn locator/profile → B02.02
+- **CAS-04** · NOT_STARTED · Observation/relation extraction và UNKNOWN theo case → B02.02
+- **CAS-05** · IN_PROGRESS · Case service, persistence snapshot/lineage và TTL → B06.04
+- **CAS-06** · IN_PROGRESS · Case intake và timeline evidence/provenance → B09.01
+- **CAS-07** · NOT_STARTED · E1/E2/E3 và prefix evaluation cho hồ sơ tình huống → B02.04, B11.02
+- **CAS-08** · NOT_STARTED · Case/source metadata mapping và bàn giao MFI → B08.06
+- **BE-10** · IN_PROGRESS · Trace và số liệu vận hành theo tập lượt chạy → B08.05, B12.01
+- **BE-11** · IN_PROGRESS · Analyze đến Cổng 1 trước bàn giao model → B02.04, B08.02
+- **FE-07** · NOT_STARTED · Màn hình giám sát, lọc trace và audit → B10.01, B10.02, B10.03, B10.04, B10.05, B10.10, B10.11, B10.12, B10.13, B10.14, B10.15, B10.16
+- **MLO-07** · NOT_STARTED · Theo dõi lô thu thập nguồn được phép → B01.01
+- **VAL-06** · NOT_STARTED · Kiểm khả năng tiếp cận User và Admin → B09.05, B10.17
+- **VAL-07** · NOT_STARTED · Diễn tập phát hành và khôi phục → B11.03, B12.03
+- **RUL-06** · IN_PROGRESS · Corpus observation va danh gia detector/policy impact doc lap → B02.03
+- **KN-EMB-01** · IN_PROGRESS · Embedding profile và vector corpus/query thực → B04.02
+- **KN-RET-01** · NOT_STARTED · Dense cosine R1 và hybrid lexical–vector RRF R2 → B05.01, B05.02, B05.05, B05.06, B05.07, B05.11, B05.12
+- **KN-RER-01** · NOT_STARTED · Đối chứng reranker R3 và quyết định có dùng → B05.10, B05.11
+- **DELIVERY-B02** · REVIEW · Rulebase v0.3 / CORE runtime nội bộ → B02.01

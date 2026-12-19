@@ -79,3 +79,7 @@ Phương án được duyệt đã đổi sang Gemini Embedding2 API và một B
 
 ## Phương án B05 chờ duyệt
 B04 phần kiểm phần mềm đã được owner duyệt trong hội thoại; quality/activation giữ riêng. [Phương án trọn B05](../superpowers/plans/2026-12-19-b05-retrieval.md): query theo khoản, exact Gemini dense + lexical RRF, một reranker thử có điều kiện, support/no-answer và trace; kèm ngưỡng/cỡ mẫu/tài nguyên xin duyệt. Chưa triển khai, chưa bật mặc định.
+
+## Giao việc từng task
+
+[Gói điều phối B00–B12](work-packets/README.md) chia phần còn lại thành 71 task. Model thực hiện báo cáo ngay sau từng task, kể cả khi bị chặn. Gói chỉ phục vụ lập kế hoạch và bàn giao.
