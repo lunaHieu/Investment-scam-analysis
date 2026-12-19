@@ -1,6 +1,7 @@
 """Adapt the shared PostgreSQL retriever to the Agent's read port."""
 from datetime import date
 from functools import cached_property
+from hashlib import sha256
 from pathlib import Path
 from typing import Callable
 from unicodedata import normalize
@@ -8,7 +9,7 @@ from unicodedata import normalize
 from sqlalchemy.exc import SQLAlchemyError
 
 from eng01.application.ports import KnowledgeRetrieval, KnowledgeUnavailableError
-from eng01.contracts import KnowledgeCitation, KnowledgeClause
+from eng01.contracts import KnowledgeCitation, KnowledgeClause, RetrievalScope
 
 from .knowledge_retrieval import (
     fold_text, fused_evidence, has_independent_supported_scope, missing_evidence_reason,
@@ -45,6 +46,23 @@ class FusionKnowledgeRetriever:
     @cached_property
     def pinned_data(self):
         return read_release(self.release)
+
+    def reference_scope(self) -> RetrievalScope:
+        manifest, data = read_release(self.release)
+        pinned_manifest, pinned_data = self.pinned_data
+        if manifest != pinned_manifest or data != pinned_data:
+            raise KnowledgeUnavailableError("The pinned lexical release changed.")
+        sources = data["sources"]
+        if any(s["scope_status"] != "VERIFIED_SELECTED_PROVISIONS" for s in sources):
+            raise KnowledgeUnavailableError("The lexical source scope changed.")
+        rights = manifest["files_sha256"]["sources.jsonl"]
+        chunks = manifest["files_sha256"]["chunks.jsonl"]
+        return RetrievalScope(
+            corpus_release=manifest["release"], rights_digest=rights,
+            corpus_digest=sha256((rights + chunks).encode()).hexdigest(),
+            policy_digest=sha256(f"lexical-fusion-v1:{FUSION_CUTOFF}".encode()).hexdigest(),
+            mode="R0_FUSION",
+        )
 
     def search(self, question: str, as_of: date) -> KnowledgeRetrieval:
         try:

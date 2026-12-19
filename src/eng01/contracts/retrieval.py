@@ -29,6 +29,12 @@ class RetrievalScope(Contract):
         return self
 
 
+class QueryTrace(Contract):
+    status: Literal["EVIDENCE_FOUND", "PARTIAL_EVIDENCE", "NO_EVIDENCE"]
+    returned_ids: Annotated[tuple[Annotated[str, Field(pattern=r"^[a-z0-9_-]{1,80}$")], ...],
+                            Field(max_length=3)]
+
+
 class RetrievalTrace(Contract):
     query_plan_version: Literal["reference-plan-v1"] = "reference-plan-v1"
     scope: RetrievalScope | None = None
@@ -38,6 +44,7 @@ class RetrievalTrace(Contract):
     subqueries: Annotated[int, Field(strict=True, ge=0, le=3)] = 0
     embedding_attempts: Annotated[int, Field(strict=True, ge=0, le=3)] = 0
     cache_hit: bool = False
+    queries: Annotated[tuple[QueryTrace, ...], Field(max_length=3)] = ()
     elapsed_ms: Annotated[int, Field(ge=0)]
     reason: Reason | None = None
     unresolved_intents: Annotated[tuple[Annotated[str, Field(pattern=r"^[A-Z_]{1,40}$")], ...],
@@ -53,6 +60,8 @@ class RetrievalTrace(Contract):
             raise ValueError("Missing executed mode")
         if self.executed_mode and (not self.scope or self.scope.mode != self.executed_mode):
             raise ValueError("Executed mode disagrees with scope")
+        if len(self.queries) > (self.planned_queries if self.cache_hit else self.subqueries):
+            raise ValueError("Too many query results")
         if self.executed_mode in {"R0_FTS", "R0_FUSION"} and self.embedding_attempts:
             raise ValueError("Lexical retrieval cannot embed")
         return self

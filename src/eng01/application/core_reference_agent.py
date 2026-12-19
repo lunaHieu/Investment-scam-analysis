@@ -4,6 +4,7 @@ from datetime import datetime,timedelta,timezone
 from eng01.contracts import CoreReferenceContext,KnowledgeQuestion
 from .core_context_agent import ContextAgent,context_session
 from .core_routing import CoreSession,RoutingConfig
+from .core_reference_plan import PLANNED_REFERENCE_VERSION, PlannedReferenceAgent
 from .core_session_service import CoreSessionService,offline_session
 
 REFERENCE_VERSION="core-context-kn-1"
@@ -58,6 +59,19 @@ def reference_factory(knowledge):
         return session
     return create
 
-def reference_service(store,knowledge=None):
-    return CoreSessionService(store,reference_factory(knowledge),
-        compatible_factories=(context_session,offline_session))
+def planned_reference_factory(knowledge):
+    def create(case_id, owner_id):
+        session = CoreSession(case_id, owner_id, config=RoutingConfig(
+            ml_enabled=False, agent_version=PLANNED_REFERENCE_VERSION))
+        session.agent_port = PlannedReferenceAgent(session, knowledge)
+        return session
+    return create
+
+
+def reference_service(store, knowledge=None, *, planned=False):
+    legacy = reference_factory(knowledge)
+    if planned:
+        return CoreSessionService(store, planned_reference_factory(knowledge),
+            compatible_factories=(legacy, context_session, offline_session))
+    return CoreSessionService(store, legacy,
+        compatible_factories=(planned_reference_factory(None), context_session, offline_session))

@@ -23,7 +23,9 @@ def create_application():
         agent_knowledge_service=knowledge,
         verification_service=VerificationService(verification_store) if verification_store else None,
         case_access_service=CaseAccessService(verification_store) if verification_store else None,
-        core_session_service=reference_service(make_core_session_store(settings),knowledge) if settings.core_sessions else None,
+        core_session_service=reference_service(
+            make_core_session_store(settings), knowledge, planned=settings.core_reference_plan
+        ) if settings.core_sessions else None,
         assessment_service=CaseAssessmentService(verification_store, analysis)
             if verification_store else None,
     )
