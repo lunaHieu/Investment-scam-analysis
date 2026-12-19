@@ -671,7 +671,7 @@
   },
   "fix_followup": {
     "report": "reports/B04_FIX_ACCEPTANCE.json",
-    "source_commit": "0df5fb8",
-    "status": "IMPLEMENTED_PG_RECHECK_BLOCKED"
+    "source_commit": "6499f2a",
+    "status": "SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW"
   }
 }

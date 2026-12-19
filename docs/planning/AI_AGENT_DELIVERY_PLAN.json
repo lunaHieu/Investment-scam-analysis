@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "status": "PLAN_APPROVED_B04_FIX_PG_RECHECK_BLOCKED",
+  "status": "PLAN_APPROVED_B04_FIX_SOFTWARE_VERIFIED",
   "base_commit": "411d2e6",
   "date": "2026-12-19",
-  "runtime_code_verified_at": "d3834d4",
+  "runtime_code_verified_at": "6499f2a",
   "deadline_policy": "Full delivery plan, no scope cuts to fit December25",
   "blocks": [
     {
@@ -253,14 +253,15 @@
         "KB candidate không vào active index; nguồn bị thu hồi không được dùng cho lookup mới. Nếu chưa được duyệt dependency/model download thì block BLOCKED, không báo DONE bằng lexical fallback."
       ],
       "execution": {
-        "status": "IMPLEMENTED_PG_RECHECK_BLOCKED",
+        "status": "SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW",
         "report": "reports/B04_IMPLEMENTATION.json",
         "quality": "NOT_QUALIFIED",
         "activated": false,
         "approved_approach": "GeminiEmbedding2_API_vs_one_local_BGEM3",
         "quality_recheck": "reports/B04_QUALITY_RECHECK.json",
         "fix_report": "reports/B04_FIX_ACCEPTANCE.json",
-        "source_commit": "0df5fb8"
+        "source_commit": "6499f2a",
+        "postgres_verified": true
       }
     },
     {

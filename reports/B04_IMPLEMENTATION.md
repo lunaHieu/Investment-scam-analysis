@@ -93,4 +93,4 @@ Source `d3834d4` được git archive sang thư mục riêng, PYTHONPATH=src đ�
 Bước đề xuất sau khi review B04: trình phương án trọn B05 để nối dense/hybrid vào Agent, giữ căn cứ tham chiếu khác xác minh vụ việc; không tự bật mặc định từ báo cáo này.
 
 ## Theo dõi sau sửa Q1–Q3
-Source0df5fb8 đã sửa3lỗi từ review; kiểm không DB đạt, lượt PostgreSQL mới bị chặn Docker. Xem [B04_FIX_ACCEPTANCE](B04_FIX_ACCEPTANCE.md); số liệu bàn giao cũ không thay thế kiểm trên commit mới. QualityNOT_QUALIFIED và defaultindexOFF giữ nguyên.
+Source0df5fb8 đã sửa3lỗi từ review; kiểm lại trên6499f2a đạt3.824test không DB và140test PostgreSQL/pgvector. Xem [B04_FIX_ACCEPTANCE](B04_FIX_ACCEPTANCE.md); số liệu bàn giao cũ không thay thế kiểm trên commit mới. QualityNOT_QUALIFIED và defaultindexOFF giữ nguyên.

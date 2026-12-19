@@ -4,7 +4,7 @@
 - [ ] B01 — MLOps dữ liệu, nhãn, chia tập và bộ đánh giá
 - [x] B02 — Triển khai/kiểm phần mềm nội bộ theo phương án B; owner review đang chờ, quality chưa qualified, chưa activation
 - [ ] B03 — MLOps model, calibration/fusion, serving và XAI
-- [ ] B04 — Q1–Q3 đã sửa trên0df5fb8;3.824nonDBPASS/54focusedPASS, architecturePASS. PostgreSQL mới setupBLOCKED_Docker, chưa đóng nghiệm thu; BGE không dấu vẫn yếu, qualityNOT_QUALIFIED. Xem reports/B04_FIX_ACCEPTANCE.md; luật/classifier/defaultindexOFF, chưaB05.
+- [x] B04 — Triển khai/kiểm phần mềm nội bộ: Q1–Q3 đã sửa, source6499f2a đạt3.824nonDBPASS/4SKIP,140PGPASS/0SKIP, architecturePASS. Chờ owner review; qualityNOT_QUALIFIED, BGE không dấu vẫn yếu. Xem reports/B04_FIX_ACCEPTANCE.md; luật/classifier/defaultindexOFF, chưaB05.
 - [ ] B05 — RAG: query builder, dense/hybrid, rerank và grounding retrieval
 - [ ] B06 — Agent: fact/state, memory, tools và human escalation
 - [ ] B07 — LLM có kiểm soát: prompt, structured output, validator và LLMOps

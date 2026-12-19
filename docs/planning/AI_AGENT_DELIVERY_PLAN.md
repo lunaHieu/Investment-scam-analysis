@@ -1,5 +1,5 @@
 # Kế hoạch hoàn thiện sản phẩm ENG01 — bốn khối
-19/12/2026 · **KẾ HOẠCH ĐÃ DUYỆT; B02/B04 ĐÃ KIỂM PHẦN MỀM NỘI BỘ, CHỜ OWNER REVIEW** · baseline tài liệu411d2e6; source mới nhất d3834d4. Quality/activation còn riêng.
+19/12/2026 · **KẾ HOẠCH ĐÃ DUYỆT; B02/B04 ĐÃ KIỂM PHẦN MỀM NỘI BỘ, CHỜ OWNER REVIEW** · baseline tài liệu411d2e6; source kiểm lại6499f2a. Q1–Q3 đã sửa; kiểm lại3.824nonDBPASS/140PGPASS, xem reports/B04_FIX_ACCEPTANCE.md. Quality/activation còn riêng.
 
 Kế hoạch tổng thể/B00 đã được đồng ý trong hội thoại; B02 và B04 được giao riêng, đã kiểm phần mềm theo phạm vi được duyệt. Đây là kế hoạch về phạm vi và thứ tự triển khai, thay cho việc tiếp tục cắt phạm vi theo ngày MVP. Tài liệu không xác nhận các chức năng dưới đây đã hoàn tất và không tự cấp quyền chạy model, mở dịch vụ hoặc phát hành.
 

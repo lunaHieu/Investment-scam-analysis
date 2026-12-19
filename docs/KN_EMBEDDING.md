@@ -46,4 +46,4 @@ queries.json mới chứa DTO, report khai báo queries_format. Cache vẫn lưu
 
 EmbeddingRunLease khóa OS theo run trước mọi đọc resume hoặc tạo provider. File khóa sibling được giữ lại khi đóng để tránh race inode. Dùng context manager/close cho cache và lease; lease mượn chỉ được gắn một cache đang sống. Không cố xóa file khóa để chạy hai process cùng run. Worker bị ngắt ở startup/gửi/nhận đóng vĩnh viễn, phải tạo instance mới.
 
-[Sửa và kiểm trên commit](../reports/B04_FIX_ACCEPTANCE.md): đã qua kiểm không DB, nhưng lượt PostgreSQL mới bị chặn môi trường. Không coi lỗi phần mềm đã sửa là đã đạt chất lượng retrieval; BGE không dấu vẫn yếu, default index OFF.
+[Sửa và kiểm trên commit](../reports/B04_FIX_ACCEPTANCE.md): đã qua3.824kiểm không DB và140kiểm PostgreSQL/pgvector trên6499f2a. Crash test chờ OS nhả lock tối đa2giây; production vẫn từ chối ngay nếu không lấy được quyền run. Không coi lỗi phần mềm đã sửa là đã đạt chất lượng retrieval; BGE không dấu vẫn yếu, default index OFF.

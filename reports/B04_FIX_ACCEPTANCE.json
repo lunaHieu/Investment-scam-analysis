@@ -2,28 +2,28 @@
   "schema": 1,
   "date": "2026-12-19",
   "base_commit": "416b758",
-  "source_commit": "0df5fb8",
-  "status": "IMPLEMENTED_PG_RECHECK_BLOCKED",
+  "source_commit": "6499f2a",
+  "status": "SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW",
   "quality": "NOT_QUALIFIED",
   "fixes": [
     {
       "id": "B04-Q1",
-      "status": "IMPLEMENTED_NON_DB_VERIFIED",
+      "status": "VERIFIED",
       "change": "OS-exclusive whole-run lease before checkpoint/provider; single cache binding; durable reservation before dispatch; normal/error/crash release"
     },
     {
       "id": "B04-Q2",
-      "status": "IMPLEMENTED_VERIFIED",
+      "status": "VERIFIED",
       "change": "BaseException cleanup/invalidation for worker startup, thread start, dispatch and receive; preserve interruption propagation; late vectors cannot be reused"
     },
     {
       "id": "B04-Q3",
-      "status": "IMPLEMENTED_NON_DB_VERIFIED",
+      "status": "VERIFIED",
       "change": "EmbeddingQuery profile_sha256 and strict values from both real providers; index and ranking reject missing/foreign/invalid query before database access"
     }
   ],
   "verification": {
-    "committed_snapshot": "git archive 0df5fb8; no editable checkout source imports",
+    "committed_snapshot": "git archive 6499f2a; PYTHONPATH points to exported src; existing approved frontend dependency junction, no install; production source identical to0df5fb8",
     "nonintegration": {
       "passed": 3824,
       "skipped": 4,
@@ -57,9 +57,51 @@
       "note": "One public query each; producer contract check only, not new retrieval-quality benchmark. Subsequent change only extends reader-start cleanup."
     },
     "postgres": {
-      "status": "BLOCKED_ENVIRONMENT",
-      "runner_exit_code": 2,
-      "reason": "Docker Desktop Linux engine unavailable; Desktop startup volume/mount error; service start denied.140 integration tests not executed on final commit; historical136 PASS is not current evidence."
+      "status": "PASS",
+      "runner_exit_code": 0,
+      "passed": 140,
+      "skipped": 0,
+      "deselected": 3828,
+      "b04_tests": 9,
+      "actual_encoder_artifact_roundtrips": [
+        "BGE1024",
+        "Gemini768"
+      ],
+      "same_dimension_foreign_profile_controls": 4,
+      "browser_end_to_end": 3,
+      "server_version": "17.12",
+      "pgvector": "1.0.0",
+      "migration": "0013_core_sessions",
+      "isolation": "Own ephemeral container/database, removed after run; user database untouched",
+      "source_commit": "6499f2a"
+    },
+    "postgres_previous_blocker": {
+      "status": "RESOLVED_BY_USER_DOCKER_START",
+      "earlier_runner_exit_code": 2
+    },
+    "followup_findings": [
+      {
+        "id": "ENV-VITE",
+        "reason": "git archive excludes node_modules;3browser cases failed before application verification",
+        "resolution": "Junction to existing approved dependency tree; no installation"
+      },
+      {
+        "id": "TEST-WINDOWS-LOCK-RELEASE",
+        "reason": "Crash cleanup test assumed OS file locks vanish immediately when process wait returns; independent30/30 probes saw brief delay,max1.814ms",
+        "resolution": "Test polls successful reacquisition for at most2seconds; live-owner rejection remains immediate; no production retry/timeout change",
+        "commit": "6499f2a"
+      },
+      {
+        "id": "ENV-CHROME-STARTUP",
+        "reason": "One reference browser session did not start isolated Chrome on the deeper archive path;139integration cases passed",
+        "resolution": "Fresh committed export under shorter E path; all3browser cases passed in final full140run. No browser/application code change; precise Chrome failure cause not established."
+      }
+    ],
+    "proof_sha256": {
+      "postgres/pytest.txt": "0b58e01b3ccb4dbe24250639ba8ff36c1ec644fef653bf94b7c8572f2c220a51",
+      "postgres/database.json": "6557284829d5d0c954b599cfbf38592d086c11477f43467d40231d192544e021",
+      "pytest.log": "15ec3dd5ed47350f34ab6f3523f60fa93cb25e24ca53f625089fc701fba75911",
+      "architecture.log": "0430a6b03c42c2bd75b7e14909c819e32f3c44cc1a42783dea13c52d1262078e"
     }
   },
   "new_cases": {
@@ -70,7 +112,7 @@
     "label_or_model_tuning": false
   },
   "remaining": [
-    "Run final source 0df5fb8 against isolated real PostgreSQL/pgvector after Docker recovers, including both real-vector artifacts and four new same-dimension profile mismatch controls.",
+    "Owner review of software delivery; retrieval quality remains NOT_QUALIFIED and all activation flags remain off.",
     "BGE unaccented complete@3 remains3/20; Gemini20/20 on earlier paired stress set. No model-quality improvement claimed.",
     "Dense/hybrid/no-answer and Agent integration remain B05, not started."
   ],
@@ -86,7 +128,9 @@
   "commits": [
     "436b880",
     "5454da7",
-    "0df5fb8"
+    "0df5fb8",
+    "6499f2a"
   ],
-  "private_evidence": "reports/local/delivery-b04-fix/"
+  "private_evidence": "Final exported-source/proofs on E; local pointer in reports/local/delivery-b04-fix/postgres-recheck.json",
+  "production_source_commit": "0df5fb8"
 }
