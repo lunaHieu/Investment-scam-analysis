@@ -1,0 +1,35 @@
+{
+  "phase": "CONFIRMATION_LOCKED_BEFORE_EXECUTION",
+  "base": "416b758",
+  "cases": [
+    {
+      "id": "FC01",
+      "invariant": "Different output directories may run concurrently"
+    },
+    {
+      "id": "FC02",
+      "invariant": "Borrowing the wrong run lease fails without invalidating owner"
+    },
+    {
+      "id": "FC03",
+      "invariant": "Cache cannot save after its borrowed lease ended"
+    },
+    {
+      "id": "FC04",
+      "invariant": "Disk failure reserving budget prevents outbound dispatch"
+    },
+    {
+      "id": "FC05",
+      "invariant": "KeyboardInterrupt during provider startup closes process"
+    },
+    {
+      "id": "FC06",
+      "invariant": "SystemExit during provider startup closes process"
+    },
+    {
+      "id": "FC07",
+      "invariant": "Serialized query roundtrip keeps profile and rejects namespace change"
+    }
+  ],
+  "labels": "Literal mechanical assertions, not new embedding-quality samples"
+}
