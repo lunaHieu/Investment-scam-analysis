@@ -6,7 +6,12 @@ from time import perf_counter
 from eng01.agent import compose_knowledge_answer
 from eng01.contracts import CandidateTrace, KnowledgeAnswer, KnowledgeQuestion
 
-from .ports import KnowledgeRetriever
+from .ports import KnowledgeRetrieval, KnowledgeRetriever
+
+
+@dataclass(frozen=True)
+class TracedKnowledgeRetrieval(KnowledgeRetrieval):
+    candidates: tuple[CandidateTrace, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -28,4 +33,4 @@ class AgentKnowledgeService:
         as_of = request.as_of or datetime.now(timezone(timedelta(hours=7))).date()
         result = self.retriever.search(request.question, as_of)
         answer = compose_knowledge_answer(result.release, as_of, result.citations, result.clauses)
-        return KnowledgeExecution(answer, round((perf_counter() - start) * 1000), result.candidates)
+        return KnowledgeExecution(answer, round((perf_counter() - start) * 1000), getattr(result, "candidates", ()))

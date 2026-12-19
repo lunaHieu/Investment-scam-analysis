@@ -8,6 +8,7 @@ from unicodedata import normalize
 
 from sqlalchemy.exc import SQLAlchemyError
 
+from eng01.application import TracedKnowledgeRetrieval
 from eng01.application.ports import KnowledgeRetrieval, KnowledgeUnavailableError
 from eng01.contracts import CandidateTrace, KnowledgeCitation, KnowledgeClause, RetrievalScope
 
@@ -105,7 +106,7 @@ class FusionKnowledgeRetriever:
                 chunk_id=hit["chunk_id"], rank=rank, score=hit["score"],
                 disposition="RETURNED" if hit["chunk_id"] in shown else "NOT_RETURNED",
             ) for rank, hit in enumerate(row["ranked"][:5], 1))
-            return KnowledgeRetrieval(manifest["release"], tuple(citations),
+            return TracedKnowledgeRetrieval(manifest["release"], tuple(citations),
                                       display_clauses(question, decisions), candidates)
         except (OSError, ImportError, ValueError, KeyError, TypeError, RuntimeError, SQLAlchemyError):
             raise KnowledgeUnavailableError("The knowledge release is unavailable.") from None
