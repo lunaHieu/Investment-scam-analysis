@@ -36,6 +36,12 @@ CAPABILITIES = {
     "fund-4-charter": {"charter_amendment"}, "fund-30-conversion": {"fund_conversion"},
 }
 
+OVERREACH = r"vuot (?:qua )?(?:pham vi|quyen)|ngoai pham vi(?: (?:uy quyen|dai dien))?"
+CHARTER_CHANGE = r"(?:sua|doi|bo sung).{0,25}dieu le"
+VOID_ASSUMED = r"\b(?:neu|khi|sau khi|voi dieu kien)\b.{0,65}\b(?:da bi|da duoc|da)\s+tuyen vo hieu\b"
+VOID_REQUESTED = r"\b(?:yeu cau|de nghi|can cu|dieu kien|quyen)\b.{0,24}\btuyen vo hieu\b"
+
+
 # Conditions are searched within a clause and its immediate background.
 def required_aspects(clause, background=""):
     text = clause
@@ -54,7 +60,7 @@ def required_aspects(clause, background=""):
     if has(r"dieu 9a|dieu 40k|thong tu 18") and base(r"thay the|hieu luc|ap dung"):
         aspects.add("settlement_transition")
     if fund:
-        payment_time = has(r"bao nhieu ngay|may ngay|thoi han (?:thanh toan|tra tien)|gioi han thoi gian")
+        payment_time = has(r"bao nhieu ngay|may ngay|thoi han (?:phai )?(?:hoan tat )?(?:thanh toan|tra tien|chi tra)|gioi han thoi gian")
         if has(r"chuyen doi|quy dich") and not has(r"khac cong ty"):
             aspects.add("fund_conversion")
         if has(r"phong ve thanh khoan|muc phong ve") and has(r"chinh sach|phe duyet|thu nhap|dieu kien ap dung"):
@@ -83,8 +89,11 @@ def required_aspects(clause, background=""):
             aspects.add("sale_destination")
         if payment_time and base(r"tien ban|ban chung chi|ky danh|lenh ban"):
             aspects.add("nominee_settlement_time" if base(r"ky danh") else "settlement_time")
-        if has(r"(?:sua|doi|bo sung).{0,25}dieu le|thong qua.{0,18}dieu le") or (
-                has(r"ai.{0,20}thong qua") and base(r"dieu le")):
+        charter_report = (has(r"\bhan (?:gui )?bao cao\b|bao cao.{0,30}(?:may ngay|bao lau|bao nhieu ngay)")
+                          and base(CHARTER_CHANGE)
+                          and not has(r"ban cao bach|hoat dong dinh ky"))
+        if (has(CHARTER_CHANGE) or has(r"thong qua.{0,18}dieu le") or charter_report
+                or (has(r"ai.{0,20}thong qua") and base(r"dieu le"))):
             aspects.add("charter_amendment")
         if has(r"ban cao bach") and has(r"cap nhat|thong tin quan trong|dinh ky"):
             aspects.add("prospectus_update")
@@ -102,15 +111,15 @@ def required_aspects(clause, background=""):
             has(r"uy quyen|dai dien") or base(r"thoi han dai dien|van ban uy quyen")):
         aspects.add("representation_term")
     # Background supplies the event only when this clause asks for its legal effect.
-    if (has(r"rang buoc|hau qua|tac dung|phat sinh.{0,20}(?:quyen|nghia vu)")
-            and base(r"vuot (?:pham vi|quyen)|ngoai pham vi")
+    if (has(r"rang buoc|hau qua|he qua|tac dung|phat sinh.{0,20}(?:quyen|nghia vu)")
+            and base(OVERREACH)
             and base(r"dai dien|uy quyen")):
         aspects.add("representation_overreach")
 
     patterns = (
         ("representation_scope", r"pham vi dai dien|gioi han (?:dai dien|uy quyen)|can cu .{0,14}uy quyen|duoc uy quyen (?:lam|den dau)"),
         ("representation_term", r"thoi han dai dien|het han uy quyen|thoi han uy quyen|uy quyen .{0,16}het han"),
-        ("representation_overreach", r"vuot (?:pham vi|quyen)|ngoai pham vi (?:uy quyen|dai dien)"),
+        ("representation_overreach", OVERREACH),
         ("remote_disclosure", r"(?:cong bo|cung cap|nghia vu).{0,42}(?:chi phi|thong tin|dieu kien giao dich)|thong tin.{0,18}ben ban"),
         ("consumer_misleading", r"gay nham lan|thong tin sai lech|(?:mo ta|cung cap thong tin) sai"),
         ("consumer_definition", r"khai niem nguoi tieu dung|ai .{0,13}nguoi tieu dung|muc dich su dung|tieu dung .{0,12}thuong mai"),
@@ -140,6 +149,13 @@ def required_aspects(clause, background=""):
             if aspect=="enterprise_registration" and base(r"mua co phieu|mua chung chi") and not has(r"thoi han|cap giay|dieu kien cap"):
                 continue
             aspects.add(aspect)
+    if "restitution" in aspects and "deception_void" in aspects and has(VOID_ASSUMED):
+        # A judgment mentioned as the condition for restitution is already assumed.
+        # Retain the voidness citation when the user asks for its own legal grounds.
+        condition = re.search(VOID_ASSUMED,text)
+        if condition and not re.search(VOID_REQUESTED,text[:condition.start()]+text[condition.end():]):
+            aspects.remove("deception_void")
+
     if has(r"gia tri (?:lam )?chung cu|dung lam chung cu|danh gia chung cu|(?:tieu chi|dieu kien).{0,16}chung cu|toan ven") and base(r"dien tu|du lieu|thong diep"):
         criminal = has(r"to tung hinh su|bo luat to tung") or (
             not has(r"luat giao dich dien tu") and base(r"to tung hinh su|bo luat to tung"))

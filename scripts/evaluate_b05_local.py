@@ -19,6 +19,8 @@ from scripts.score_b05_retrieval import availability,digest,normalize,read_rows,
 
 FIXTURE=Path(__file__).resolve().parents[1]/"tests/fixtures/delivery_b05_support_v2"
 SCOPE_V3=FIXTURE.parent/"delivery_b05_scope_v3"
+CONDITIONS_V4=FIXTURE.parent/"delivery_b05_conditions_v4"
+PREVIOUS_CONFIRMATIONS=(FIXTURE,SCOPE_V3,CONDITIONS_V4)
 REVISION="953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
 
 
@@ -33,10 +35,10 @@ def read_confirmation(fixture=FIXTURE):
             or len({r["query_id"] for r in gold})!=len(gold)):
         raise ValueError("Confirmation lock mismatch")
     legacy=[r["query"] for p in ROOT.parent.glob("kn_uts_vlc*/queries.jsonl") for r in read_rows(p)]
-    if fixture.resolve()!=FIXTURE.resolve():
-        legacy.extend(r["question"] for r in read_rows(FIXTURE/"gold.jsonl"))
-        if fixture.resolve()!=SCOPE_V3.resolve():
-            legacy.extend(r["question"] for r in read_rows(SCOPE_V3/"gold.jsonl"))
+    for released in PREVIOUS_CONFIRMATIONS:
+        if fixture.resolve()==released.resolve():
+            break
+        legacy.extend(r["question"] for r in read_rows(released/"gold.jsonl"))
     used={normalize(q) for q in legacy+[r["question"] for r in old.values()]}
     for row in gold:
         normalized=normalize(row["question"])

@@ -40,7 +40,7 @@ CASE_PROOF = re.compile(r"\b(?:xac nhan|xac thuc|xac minh|kiem chung|ket luan|xa
 UNSEEN_TARIFF = re.compile(r"\b(?:chinh xac|bao nhieu|co dung)\b.{0,65}\b(?:bieu phi|thue|muc phi)\b"
                            r"|\bbieu phi\b.{0,50}\b(?:gia dinh|chua co|chua gui|bao nhieu)\b")
 QUOTED_TARIFF = re.compile(r"\b(?:bieu phi that|phi thuc te|anh cua toi|muc phi nay)\b")
-OFF_TOPIC = re.compile(r"\b(?:lieu thuoc|dieu tri benh|du bao thoi tiet|thay pin|vi tro choi)\b")
+OFF_TOPIC = re.compile(r"\b(?:lieu thuoc|dieu tri benh|du bao thoi tiet|thay pin|vi tro choi|phi doi ve|doi chuyen bay|ve may bay)\b")
 IN_DOMAIN = re.compile(r"\b(?:chung chi quy|dau tu|chung khoan|quy mo|chung cu|to giac)\b")
 MISSING_INPUT = re.compile(r"\b(?:chua gui|chua co|khong co|khong biet)\b.{0,50}"
                            r"\b(?:anh|bien lai|uy quyen|du lieu|ban cao bach|ten vi)\b")
