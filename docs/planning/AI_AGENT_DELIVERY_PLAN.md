@@ -76,3 +76,6 @@ Phần mềm cổng kiểm tra và gói quyết định đã được chuẩn b�
 
 ## Trạng thái B04 — 19/12/2026
 Phương án được duyệt đã đổi sang Gemini Embedding2 API và một BGE-M3 local; Qwen không thực hiện. Có encode thật document/query, profile/vector candidate và lifecycle PG, source d3834d4 đã kiểm. [Báo cáo và từng ca còn lệch](../../reports/B04_IMPLEMENTATION.md), [runbook](../KN_EMBEDDING.md). SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW; quality/activation chưa đạt. Agent vẫn lexical/clausefusion, B05 mới tích hợp dense/hybrid/no-answer; chưa tự coi RAG hoàn tất.
+
+## Phương án B05 chờ duyệt
+B04 phần kiểm phần mềm đã được owner duyệt trong hội thoại; quality/activation giữ riêng. [Phương án trọn B05](../superpowers/plans/2026-12-19-b05-retrieval.md): query theo khoản, exact Gemini dense + lexical RRF, một reranker thử có điều kiện, support/no-answer và trace; kèm ngưỡng/cỡ mẫu/tài nguyên xin duyệt. Chưa triển khai, chưa bật mặc định.

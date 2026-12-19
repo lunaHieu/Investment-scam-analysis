@@ -292,7 +292,7 @@
         "tests/test_delivery_b05.py"
       ],
       "interfaces": [
-        "plan_reference_queries(target: CoreTargetEvaluation, case: CaseInput) -> tuple[KnowledgeQuestion, ...]",
+        "plan_reference_queries(target:CoreTargetEvaluation,case:CaseInput,*,as_of:date) -> ReferenceQueryPlan(questions,unresolved_intents)",
         "HybridKnowledgeRetriever.search(question: str, as_of: date) -> KnowledgeRetrieval"
       ],
       "task1": "Tạo query theo observation/field/topic và phạm vi; exactcosine R1, RRF R2 top20 mỗi nhánh k=60 rank1; output tối đa3 đoạn có hỗ trợ.",
@@ -312,7 +312,16 @@
         "Recall@10/20, nDCG@10, precision nguồn, false-hit/no-answer, support theo vế và P95 được đo trên cùng KB/query lock; operating point theo B00.",
         "RRF không đổi P1/P2/RB; chunk ID/release/target/snapshot bind đúng, 0/1/2 citations hợp lệ được chấp nhận.",
         "R3 có quyết định RECORDED_KEEP/RECORDED_NOT_ADOPTED với lý do và bằng chứng; chưa đánh giá ghi BLOCKED/PENDING, không giả đã có reranker."
-      ]
+      ],
+      "execution": {
+        "status": "PROPOSED_AWAITING_OWNER_REVIEW",
+        "approach": "docs/superpowers/plans/2026-12-19-b05-retrieval.md",
+        "implemented": false,
+        "activated": false,
+        "proposed_dense": "GeminiEmbedding2_768",
+        "proposed_reranker": "BAAI/bge-reranker-v2-m3@953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "default_rules_classifier_index_off": true
+      }
     },
     {
       "id": "B06",
