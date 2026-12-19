@@ -1,6 +1,8 @@
 # B04 — embedding thật / vector index
 
-> **Cập nhật review19/12: CHANGES_REQUIRED.** Báo cáo dưới giữ kết quả bàn giao; [rà soát mới](B04_QUALITY_RECHECK.md) phát hiện3Important và điểm yếu BGE không dấu. Chưa nghiệm thu trọn block, chưa sửa product source.
+> [Trạng thái hiện hành](B04_FIX_ACCEPTANCE.md) — Đã sửa Q1–Q3 và duyệt phần mềm. Chất lượng truy xuất chưa được duyệt.
+
+> **Mốc lịch sử trước khi sửa — CHANGES_REQUIRED.** Báo cáo dưới giữ kết quả bàn giao; [rà soát mới](B04_QUALITY_RECHECK.md) phát hiện3Important và điểm yếu BGE không dấu. Chưa nghiệm thu trọn block, chưa sửa product source.
 
 19/12/2026 · **SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW** · source `d3834d4`, branch `delivery-b04-embedding-index`. [Runbook](../docs/KN_EMBEDDING.md) · [phương án đã duyệt](../docs/planning/B04_APPROACH.md) · [manifest/kết quả](B04_IMPLEMENTATION.json).
 
