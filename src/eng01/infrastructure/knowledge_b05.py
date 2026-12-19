@@ -34,10 +34,13 @@ ORDER BY score DESC, id COLLATE "C" LIMIT 20
 POLICY_VERSION = "b05-support-v1"
 STOP = set("theo cua va voi trong duoc nao mot co cho den khi thi gi can la da tu nay "
            "tra quy dinh can cu giup ve toi xem nhung nhieu chung cu hay tai phi".split())
-CASE_PROOF = re.compile(r"\b(?:xac nhan|xac thuc|kiem chung|ket luan|duyet|xac dinh)\b.{0,55}"
-                        r"\b(?:ho so|thuc te|thuc nhan|vu viec|tai khoan cu the|muc phi cu the|hop dong cua|quyen thu)\b")
+CASE_PROOF = re.compile(r"\b(?:xac nhan|xac thuc|xac minh|kiem chung|ket luan|xac dinh)\b.{0,80}"
+                        r"\b(?:ho so|thuc te|thuc nhan|vu viec|thuong vu|tai khoan cu the|muc phi cu the|hop dong cua|quyen thu)\b")
 UNSEEN_TARIFF = re.compile(r"\b(?:chinh xac|bao nhieu|co dung)\b.{0,65}\b(?:bieu phi|thue|muc phi)\b"
                            r"|\bbieu phi\b.{0,50}\b(?:gia dinh|chua co|chua gui|bao nhieu)\b")
+QUOTED_TARIFF = re.compile(r"\b(?:bieu phi that|phi thuc te|anh cua toi|muc phi nay)\b")
+OFF_TOPIC = re.compile(r"\b(?:lieu thuoc|dieu tri benh|du bao thoi tiet|thay pin|vi tro choi)\b")
+IN_DOMAIN = re.compile(r"\b(?:chung chi quy|dau tu|chung khoan|quy mo|chung cu|to giac)\b")
 MISSING_INPUT = re.compile(r"\b(?:chua gui|chua co|khong co|khong biet)\b.{0,50}"
                            r"\b(?:anh|bien lai|uy quyen|du lieu|ban cao bach|ten vi)\b")
 
@@ -79,13 +82,17 @@ def split_question(value):
     # The parser operates on public query text. Gold requirements never enter ranking.
     value = re.sub(r"[.!]\s+|\s+và (?:xác nhận|cho biết|tra thêm)\s+", "? ", value, flags=re.I)
     clauses = split_fusion_clauses(fold_text(value))
-    return tuple(clauses[:8]) or (fold_text(value),)
+    if len(clauses) > 8:
+        raise KnowledgeUnavailableError("Clause limit exceeded")
+    return tuple(clauses) or (fold_text(value),)
 
 
 def rejection(clause):
+    if OFF_TOPIC.search(clause) and not IN_DOMAIN.search(clause):
+        return "OUT_OF_SCOPE"
     if CASE_PROOF.search(clause) or MISSING_INPUT.search(clause):
         return "CASE_FACT_UNVERIFIED"
-    if UNSEEN_TARIFF.search(clause):
+    if UNSEEN_TARIFF.search(clause) or QUOTED_TARIFF.search(clause):
         return "SPECIFIC_TARIFF_NOT_INDEXED"
     return missing_evidence_reason(clause, "fusion")
 

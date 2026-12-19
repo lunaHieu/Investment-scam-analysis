@@ -43,7 +43,8 @@ def _prediction(case, ranking, plans):
                   for tag,(_,keys,_) in zip(expected,plans)} if matched else {})
     declared = ("FULL" if plans and all(keys and all(k in ids for k in keys)
                                         for _,keys,_ in plans)
-                else "PARTIAL" if ids else "NO_EVIDENCE")
+                else "PARTIAL" if ids else "OOS" if plans and all(
+                    reason=="OUT_OF_SCOPE" for _,_,reason in plans) else "NO_EVIDENCE")
     return {"query_id":case["query_id"],"status":declared,"citations":citations,
             "ranked_ids":[h.chunk_id for h in ranking]}, matched
 

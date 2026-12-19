@@ -23,9 +23,16 @@ def test_rrf_hard_top20_and_ties():
     "xac nhan tai khoan cu the nay da nhan tien",
     "toi chua gui bien lai cua ho so",
     "bieu phi cua quy gia dinh la bao nhieu",
+    "muc 15 trong anh cua toi co nam trong bieu phi that khong",
+    "xac minh duoc bot trong thuong vu cua toi co that khong",
 ])
 def test_rejection_keeps_private_case_scope_unverified(text):
     assert rejection(text)
+
+
+def test_oos_gate_leaves_domain_queries_eligible():
+    assert rejection("kho quy dinh lieu thuoc cho tre em khong")=="OUT_OF_SCOPE"
+    assert rejection("tra quy dinh chung ve cong bo phi cua quy mo") is None
 
 
 def test_historical_interval_is_inclusive():
