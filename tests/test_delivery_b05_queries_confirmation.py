@@ -32,6 +32,31 @@ def run(which=0, span=0, private="", **override):
     return plan_reference_queries(t, case, as_of=DAY)
 
 
+@pytest.mark.parametrize("left,right,valid", [
+    ("X ", " Z", True), ("X.", " Z", True), ("X|", "|Z", True),
+    ("Đã gửi", "thêm", True), ("\n", "\n", True), ("", "", True),
+    ("", "8", False), ("", "-A", False), ("", "_B", False),
+    ("t", "", False), ("8", "", False), ("", "\u0301", False),
+])
+def test_fresh_boundary_controls(left, right, valid):
+    anchor = "Quỹ Sen"
+    span = f" {anchor} " if left and right else anchor
+    text = left + span + right
+    case = CaseInput(case_id="edge", sources=(CaseSource(
+        source=Source(source_id="edge", kind="TEXT", content=text),
+        provenance="USER_PROVIDED",
+    ),))
+    ref = EvidenceRef(evidence_id="edge", source_id="edge", start=len(left), end=len(left)+len(span))
+    t = CoreTargetEvaluation(
+        target_id=anchor, evidence=(ref,), matched_rules=("FIN_R03",), matched_combinations=(),
+        score=0, rb_level="LOW", missing_facts=(), has_immediate_payment=False,
+        has_unresolved_withdrawal_request=False, is_complete=False, obligations=(), retracted=False,
+    )
+    out = plan_reference_queries(t, case, as_of=DAY)
+    assert bool(out.questions) == valid
+    assert out.unresolved_intents == (("DELEGATED_INVESTMENT",) if valid else ("TARGET_UNRESOLVED",))
+
+
 def test_two_real_spans_distinct_questions():
     a = run(matched_rules=("FIN_R05",))
     b = run(1, 1, matched_rules=("FIN_R01",))
