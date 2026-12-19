@@ -118,8 +118,8 @@ class LocalBgeProvider(_PinnedProvider):
         def read():
             while line:=self.process.stdout.readline(4000000):self._queue.put(line)
             self._queue.put(None)
-        threading.Thread(target=read,daemon=True).start()
         try:
+            threading.Thread(target=read,daemon=True).start()
             self.metadata=self._receive()
             if (not self.metadata.get("ready") or
                 self.metadata.get("artifact_inventory_sha256")!=self.profile.artifact_inventory_sha256 or

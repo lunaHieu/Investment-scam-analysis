@@ -52,3 +52,12 @@ def test_fc07_query_roundtrip_keeps_full_profile_binding():
     restored=EmbeddingQuery.model_validate_json(q.model_dump_json())
     assert restored.validated_values(p)==(1.,0.)
     with pytest.raises(ValueError):restored.validated_values(p.model_copy(update={"run_namespace":"two"}))
+
+@pytest.mark.parametrize("error",[KeyboardInterrupt,SystemExit,RuntimeError])
+def test_thread_start_failure_closes_spawned_worker(error,monkeypatch):
+    import subprocess,threading
+    worker=Process()
+    monkeypatch.setattr(subprocess,"Popen",lambda *a,**k:worker)
+    monkeypatch.setattr(threading.Thread,"start",lambda *a:(_ for _ in ()).throw(error()))
+    with pytest.raises(error):LocalBgeProvider("unit-python","unit-model")
+    assert worker.stdin.closed and worker.stdout.closed
