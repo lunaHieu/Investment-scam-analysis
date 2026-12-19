@@ -76,6 +76,15 @@ def _normal(value: str) -> str:
     return " ".join(unicodedata.normalize("NFC", value).casefold().split())
 
 
+def _splits_token(text: str, offset: int) -> bool:
+    if offset == 0 or offset == len(text):
+        return False
+    left, right = text[offset - 1], text[offset]
+    if unicodedata.combining(right):
+        return True
+    return (left.isalnum() or left in "_-") and (right.isalnum() or right in "_-")
+
+
 def _bound(target: CoreTargetEvaluation, case: CaseInput) -> bool:
     if not target.has_explicit_target or not target.evidence or "target" in target.missing_facts:
         return False
@@ -90,9 +99,7 @@ def _bound(target: CoreTargetEvaluation, case: CaseInput) -> bool:
         text = item.source.content
         if not 0 <= ref.start < ref.end <= len(text):
             return False
-        if ref.start and (text[ref.start - 1].isalnum() or text[ref.start - 1] in "_-"):
-            return False
-        if ref.end < len(text) and (text[ref.end].isalnum() or text[ref.end] in "_-" or unicodedata.combining(text[ref.end])):
+        if _splits_token(text, ref.start) or _splits_token(text, ref.end):
             return False
         span = _normal(text[ref.start:ref.end])
         if {m.group() for m in _ANCHOR.finditer(span)} != {expected}:
