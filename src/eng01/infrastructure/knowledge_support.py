@@ -182,7 +182,10 @@ def required_aspects(clause, background=""):
     if has(r"dieu 9a|dieu 40k|thong tu 18") and base(r"thay the|hieu luc|ap dung"):
         aspects.add("settlement_transition")
     if fund:
-        payment_time = has(r"bao nhieu ngay|may ngay|thoi han (?:phai )?(?:hoan tat )?(?:thanh toan|tra tien|chi tra)|gioi han thoi gian|ngay lam viec tu khi.{0,55}tra tien ban")
+        payment_time = has(
+            r"bao nhieu ngay|may ngay|(?:thoi )?han (?:phai )?(?:hoan tat )?(?:thanh toan|tra tien|chi tra)"
+            r"|gioi han thoi gian|ngay lam viec tu khi.{0,55}tra tien ban"
+        )
         if has(r"chuyen doi|quy dich") and not has(r"khac cong ty"):
             aspects.add("fund_conversion")
         if base(r"phong ve thanh khoan|muc phong ve") and has(
@@ -195,7 +198,7 @@ def required_aspects(clause, background=""):
             aspects.add("fee_increase")
         elif has(r"phi|gia dich vu|muc gia cu the") and has(r"cong bo|muc toi da|nam giu|bieu phi|muc (?:phi |gia )?cu the") and not has(r"chuyen doi"):
             aspects.add("fee_disclosure")
-        if has(r"chinh sach|phe duyet") and base(r"phong ve thanh khoan"):
+        if has(r"chinh sach|phe duyet") and base(r"phong ve(?: thanh khoan)?\b"):
             aspects.add("liquidity_policy")
         if has(r"(?:dich|diem den|noi nhan) .{0,14}tien mua|tai khoan .{0,25}(?:mua|quy tai ngan hang)|tien mua.{0,35}(?:tai khoan|chuyen vao|den dau)|mua.{0,25}chuyen.{0,18}(?:tai khoan|vao dau)"):
             aspects.add("purchase_destination")
@@ -311,6 +314,10 @@ def required_aspects(clause, background=""):
         if condition and not re.search(VOID_REQUESTED,text[:condition.start()]+text[condition.end():]):
             aspects.remove("deception_void")
 
+    if "purchase_proof" in aspects and asks_bank_proof_rule(clause) and not has(
+        r"\b(?:luat giao dich dien tu|thong diep du lieu|yeu cau .{0,14}lap thanh van ban)\b"
+    ):
+        aspects.discard("electronic_writing")
     asks_evidence_value = has(r"gia tri (?:lam )?chung cu|dung lam chung cu|danh gia chung cu|(?:tieu chi|dieu kien).{0,16}chung cu")
     if (asks_evidence_value or has(r"toan ven") and "electronic_original" not in aspects) and base(
         r"dien tu|du lieu|thong diep|email|doan video|ban ghi"

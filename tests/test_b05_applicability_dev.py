@@ -9,8 +9,8 @@ from eng01.infrastructure.knowledge_support import CAPABILITIES, required_aspect
 
 FORMER = Path(__file__).resolve().parent / "fixtures/delivery_b05_qualification_reviewed_r1/gold.jsonl"
 FALSE_FULL_IDS = {
-    *(f"B05-Q{i:03}" for i in (19, 20, 30, 37, 49, 51, 74, 103, 104, 123, 174, 225, 226, 261, 322)),
-    "B05-C005",
+    *(f"B05-Q{i:03}" for i in (19, 20, 30, 37, 49, 51, 74, 80, 103, 104, 123, 137, 174, 225, 226, 261, 322)),
+    "B05-C005", "B05-C006",
 }
 ROWS = [row for line in FORMER.read_text("utf8").splitlines() if (row := json.loads(line))["query_id"] in FALSE_FULL_IDS]
 
@@ -27,6 +27,8 @@ def test_no_general_citation_for_unsupported_request(row):
     supports = decide(row["question"])
     if row["query_id"] == "B05-C005":
         assert supports == [("procedure-145",), ()]
+    elif row["query_id"] == "B05-C006":
+        assert supports == [("fund-32-deadline",), ()]
     else:
         assert row["answerability"] == "NO_EVIDENCE"
         assert supports == [()]
@@ -111,6 +113,20 @@ def test_choose_only_the_authority_for_each_asked_clause(case_id):
     assert len(selected) == len(row["clauses"])
     for evidence, clause in zip(selected, row["clauses"], strict=True):
         assert list(evidence) in clause["sufficient_sets"]
+
+
+def test_keep_distinct_liquidity_policy_and_price_support_in_one_clause():
+    assert decide(
+        "Quỹ mở giảm thanh khoản do bất khả kháng. Tra ai phê duyệt chính sách phòng vệ "
+        "và cách khấu trừ mức phòng vệ khi xác định giá mua lại."
+    ) == [("fund-34-3", "fund-33-liquidity")]
+
+
+def test_email_is_a_bank_confirmation_channel_under_the_fund_rule():
+    assert decide(
+        "Nhà đầu tư đặt lệnh mua chứng chỉ quỹ mở. "
+        "Tra xác nhận thanh toán từ ngân hàng giám sát có gửi dưới dạng văn bản điện tử qua email được không."
+    ) == [("fund-31-buy-proof",)]
 
 
 def test_unlicensed_entity_claim_still_requires_case_evidence():

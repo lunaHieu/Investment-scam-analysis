@@ -36,7 +36,7 @@ SELECT id, ts_rank_cd(document, terms) AS score
 FROM docs CROSS JOIN q WHERE document @@ terms
 ORDER BY score DESC, id COLLATE "C" LIMIT 20
 """)
-POLICY_VERSION = "b05-support-v16"
+POLICY_VERSION = "b05-support-v17"
 STOP = set("theo cua va voi trong duoc nao mot co cho den khi thi gi can la da tu nay "
            "tra quy dinh can cu giup ve toi xem nhung nhieu chung cu hay tai phi".split())
 CASE_PROOF = re.compile(r"\b(?:xac nhan|xac thuc|xac minh|kiem chung|ket luan|xac dinh)\b.{0,80}"
@@ -59,7 +59,8 @@ NEUTRAL_RESPONSE = re.compile(
 CASE_RECORD_GAP = re.compile(
     r"\b(?:khi |neu |vi )?(?:ho so )?(?:chi co|khong co|chua co|thieu)\s+"
     r"(?:log\b|trao doi\b|xac nhan\b|ban xuat\b|phien ban\b|loi ke\b|bien ban\b|"
-    r"chung tu\b|du lieu\b|sao ke\b|ban goc\b|bien nhan\b|ten phap nhan\b)"
+    r"chung tu\b|du lieu\b|sao ke\b|ban goc\b|bien nhan\b|ten phap nhan\b|"
+    r"(?:ban ghi|email) goc\b|giay ghi co\b)"
 )
 OBSERVED_OUTCOME = re.compile(
     r"\b(?:da|co duoc|co loi|thuc su|thuc te|that su)\b.{0,120}"
@@ -67,6 +68,9 @@ OBSERVED_OUTCOME = re.compile(
     r"|\btai lieu nao\b.{0,24}\b(?:ap dung|con hieu luc)\b"
     r"|\b(?:hien (?:dang|duoc)|dang)\b.{0,36}\b(?:don vi|co quan) nao\b"
     r"|\b(?:tien|khoan chuyen)\b.{0,55}\bco (?:chuyen |duoc chuyen )?vao\b"
+    r"|\b(?:xac nhan|xac minh) tinh toan ven\b.{0,65}\b(?:cua ban|cua tep)\b"
+    r"|\bphat hanh hay (?:bi )?gia mao\b"
+    r"|\bthuc te co (?:het|qua) (?:hom nay|han)\b"
 )
 EXTERNAL_LEGAL_REQUIREMENT = re.compile(
     r"\b(?:tinh|xac dinh|tra|muc|thoi hieu|can cu nao)\b.{0,32}\b"
