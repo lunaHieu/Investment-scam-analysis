@@ -31,6 +31,8 @@ def test_v3_residual(row):
     ("Đại diện nhận tiền ngoài phạm vi. Tra thời hạn đại diện.", {"representation_term"}),
     ("Người khác trả thay tiền mua chứng chỉ quỹ mở. Tra tài khoản nhận tiền mua.", {"purchase_destination"}),
     ("Một đối tác thanh toán thay lệnh mua quỹ mở. Tra chứng từ phải ghi số tiền và tên của ai.",
+     set()),
+    ("Một bên thứ ba đặt lệnh mua quỹ mở và trả tiền thay. Tra chứng từ phải ghi số tiền và tên của ai.",
      {"third_payer"}),
 ])
 def test_keep_requested_fields_and_drop_adjacent_fields(query,expected):

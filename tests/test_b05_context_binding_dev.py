@@ -68,6 +68,15 @@ def test_document_fields_require_joint_actor(background, expected):
     assert support(f"{background} {question}") == [(expected, None)]
 
 
+def test_payment_only_cannot_confirm_order_fields_but_keeps_general_payment_proof():
+    question = (
+        "Lệnh mua quỹ mở do người khác thanh toán thay. "
+        "Tra thông tin nhận diện trên phiếu lệnh; "
+        "giải thích căn cứ xác nhận hoàn tất thanh toán qua ngân hàng giám sát."
+    )
+    assert support(question) == [((), None), (("fund-31-buy-proof",), None)]
+
+
 def test_verify_transaction_and_ordinary_proof_remain_distinct():
     question = (
         "Chính nhà đầu tư đặt lệnh mua chứng chỉ quỹ mở. "
