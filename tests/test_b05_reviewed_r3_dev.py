@@ -64,6 +64,14 @@ def test_joint_scope_and_evidence_for_reviewed_development_cases(suffix):
             assert not ids
 
 
+def test_topic_introduction_is_background_and_purchase_destination_stays_a_request():
+    assert support(
+        "Tôi hỏi về lệnh mua chứng chỉ quỹ mở tự thanh toán. "
+        "Tra xác nhận thanh toán của ngân hàng giám sát có thể gửi qua hệ thống không; "
+        "tra tiền mua chuyển vào tài khoản nào."
+    ) == [(("fund-31-buy-proof",), None), (("fund-31-buy-destination",), None)]
+
+
 def test_definition_of_digital_fiat_exclusion_remains_searchable():
     assert support("Tài sản mã hóa có loại trừ dạng số của tiền pháp định không?") == [
         (("digital-47",), None)

@@ -384,7 +384,7 @@ BOUNDARY = re.compile(
 COMMAND = re.compile(
     r"^(?:(?:nay|bay gio|tiep theo|sau do|o muc rieng|con|dong thoi)[, ]+)?"
     r"(?:(?:toi |hay |xin |giup |vui long )?(?:muon |can )?)"
-    r"(?:tra(?! (?:thay|loi|tien)\b)|giai thich|xem (?=dieu kien\b)|cho (?:biet|toi biet)|chi ro|neu|kiem(?: tra)?|doi chieu|"
+    r"(?:tra(?! (?:thay|loi|tien (?:thay|ban quy tre))\b)|giai thich|xem (?=dieu kien\b)|cho (?:biet|toi biet)|chi ro|neu|kiem(?: tra)?|doi chieu|"
     r"xac minh|xac thuc|xac nhan|tim|lay|ket luan|dan|hoi(?! nghi\b)|khang dinh|xac dinh|tinh|chi ra|"
     r"yeu cau|can cu nao|quy dinh nao|tach|can biet)\b"
 )
@@ -474,6 +474,10 @@ def _fragments(question):
 
 def _is_request(piece, question_mark):
     visible = QUOTE.sub(" ",piece).strip()
+    if not question_mark and re.match(
+        r"^(?:(?:bay gio|tiep theo) )?(?:toi )?(?:hoi ve|yeu cau chi dung)\b", visible
+    ) and not INTERROGATIVE.search(visible):
+        return False
     if COMMAND.search(visible) or TOPIC_SWITCH.match(visible) or AUTHORITY_QUESTION.match(visible):
         return True
     # At a comma, an imperative is a new request even when a scope phrase comes first.
@@ -488,8 +492,10 @@ def _is_request(piece, question_mark):
         visible,
     ) or re.match(r"^phuong thuc xac nhan thanh toan\b", visible)
     bounded_topic = re.match(r"^(?:trong|khi|dieu \d+|buoc dang ky|tieu chi truy cap|nghia vu thong tin|tham quyen cap lai)\b", visible)
-    if bounded_topic and (indirect_question or required_aspects(visible)
-                          or re.match(r"^buoc dang ky doanh nghiep\b", visible)):
+    if bounded_topic and (indirect_question or (
+        not re.match(r"^(?:trong|khi)\b", visible)
+        and (required_aspects(visible) or re.match(r"^buoc dang ky doanh nghiep\b", visible))
+    )):
         return True
     scoped_question = re.search(r"\b(?:dinh nghia|dang du lieu dien tu) nao\b", visible)
     return bool(indirect_question and (scoped_question or not REPORTED.search(visible)))
