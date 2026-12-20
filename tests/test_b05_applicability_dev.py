@@ -101,3 +101,17 @@ def test_shared_payer_narrative_keeps_verb_for_paying_in_background():
 ])
 def test_source_matches_requested_function(q, expected):
     assert decide(q) == [(expected,)]
+
+
+@pytest.mark.parametrize("case_id", (1, 2, 7, 9, 10, 18, 31, 89, 274, 286))
+def test_choose_only_the_authority_for_each_asked_clause(case_id):
+    row = next(json.loads(line) for line in FORMER.read_text("utf8").splitlines()
+               if f'"query_id":"B05-Q{case_id:03}"' in line)
+    selected = decide(row["question"])
+    assert len(selected) == len(row["clauses"])
+    for evidence, clause in zip(selected, row["clauses"], strict=True):
+        assert list(evidence) in clause["sufficient_sets"]
+
+
+def test_unlicensed_entity_claim_still_requires_case_evidence():
+    assert decide("Xác minh hồ sơ công ty Sao Sớm có giấy phép chứng khoán không?") == [()]

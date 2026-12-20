@@ -86,7 +86,7 @@ PAY_ON_BEHALF = r"(?:thanh toan|tra(?: tien)?|chuyen tien|nop tien) thay"
 THIRD_PARTY = (r"(?:(?:mot )?(?:nguoi|ben|phap nhan|to chuc|ca nhan) khac|(?:mot )?ben thu ba"
                r"|mot (?:phap nhan|to chuc)(?: ngoai nha dau tu)?)")
 SHARED_PAYER = re.compile(
-    rf"(?:^|\b(?:neu|khi|truong hop)\s+){THIRD_PARTY}\s+"
+    rf"(?:^|\b(?:neu|khi|truong hop)\s+)(?:cung )?{THIRD_PARTY}\s+"
     rf"(?:(?:dung ra|vua|cung|thuc hien ca viec)\s+)?{PURCHASE_ORDER}\b[^,.]{{0,70}}"
     rf",?\s+(?:va|roi|lan|cung|vua)\s+(?:(?:cung|dong thoi|tu minh)\s+)?{PAY_ON_BEHALF}\b"
     rf"|\blenh mua\b[^,.]{{0,55}}\b(?:va|lan)\s+(?:khoan |viec )?thanh toan "
@@ -97,7 +97,7 @@ PAYER_FIELD_REFERENCE = re.compile(rf"\bcua (?:ben|nguoi|don vi) {PAY_ON_BEHALF}
 ORDER_FIELDS = re.compile(
     r"\bphieu lenh\b|\b(?:chung tu|xac nhan)\b.{0,85}"
     r"\b(?:ghi(?: nhan)?|neu|the hien|bao gom|nhan dien|dinh danh)\b"
-    r"|\b(?:ghi(?: nhan)?|neu|the hien) (?:tren|trong) (?:bo )?(?:chung tu|xac nhan)\b"
+    r"|\b(?:ghi(?: nhan)?|neu|the hien)(?: [^,.]{1,65})? (?:tren|trong) (?:bo )?(?:chung tu|xac nhan)\b"
 )
 
 BANK_PROOF = re.compile(
@@ -118,6 +118,7 @@ def asks_bank_proof_rule(clause):
 REFERENCE_DEMANDS = (
     ("securities_prohibition", r"chung khoan|tai san khach hang",
      r"(?:bi cam|cam|hanh vi).{0,42}(?:thao tung|gian lan|lua dao|sai lech|lam gia|tai san|chua.{0,12}cap phep)"
+     r"|(?:dich vu|hoat dong) chung khoan.{0,35}(?:chua co giay phep|chua duoc cap phep|chua duoc chap thuan)"
      r"|(?:sai lech|thao tung|lam gia|tai san khach hang).{0,58}(?:bi cam|cam)"),
     ("broker_services", r"giay phep|nghiep vu", r"\b(?:tu doanh|moi gioi|bao lanh phat hanh|tu van dau tu)\b"),
     ("securities_registration", r"cong ty (?:chung khoan|quan ly quy)|kinh doanh chung khoan",
@@ -125,7 +126,7 @@ REFERENCE_DEMANDS = (
     ("securities_effective", r"luat chung khoan|54/2019", r"\bhieu luc\b"),
     ("digital_definition", r"\btai san so\b", r"dinh nghia|mo ta|hinh thai|tao lap|the hien.{0,28}du lieu"),
     ("digital_classification", r"tai san ma hoa|dieu 47", r"phan loai|xac thuc|loai tru|tien phap dinh|loai tai san"),
-    ("pilot_license", r"thi diem.*(?:tai san|giao dich)|tai san ma hoa.*thi diem",
+    ("pilot_license", r"thi diem.{0,55}(?:tai san|giao dich)|(?:tai san ma hoa|giao dich).{0,55}thi diem",
      r"cap phep|giay phep|kenh.{0,25}giao dich|to chuc cung cap dich vu"),
     ("fraud_definition", r"dieu 174|lua dao chiem doat", r"cau thanh|dieu kien|hanh vi|gia tri|can kiem|can doi chieu"),
     ("electronic_offence", r"dieu 290|chiem doat.{0,30}phuong tien dien tu", r"hanh vi|pham vi|ap dung|khoan 1"),
@@ -146,7 +147,6 @@ REFERENCE_DEMANDS = (
 )
 
 
-
 def _has_shared_payer(clause, background):
     # The latest payment scenario controls. Field-only requests can refer back to it.
     for segment in reversed(background.split(". ") + [clause]):
@@ -164,7 +164,13 @@ def required_aspects(clause, background=""):
     previous = nearest_background(background)
     aspects = set()
     conflicting_product = re.search(r"\b(?:vi tro choi|tien gui ngan hang|bao hiem|the tin dung)\b",clause)
-    fund = not conflicting_product and re.search(r"\b(?:quy mo|chung chi quy|don vi quy|ban cao bach|cong ty quan ly quy)\b",full)
+    record_fields = ORDER_FIELDS.search(clause) is not None
+    shared_payer_fields = record_fields and _has_shared_payer(clause, background)
+    base_fund = re.search(
+        r"\b(?:quy mo|chung chi quy|don vi quy|ban cao bach|cong ty quan ly quy|dai ly ky danh|tai khoan ky danh)\b",
+        full,
+    )
+    fund = not conflicting_product and (base_fund or shared_payer_fields or asks_bank_proof_rule(clause))
     margin = "ky quy" in full and "phong ve thanh khoan" not in full
 
     def has(pattern):
@@ -176,7 +182,7 @@ def required_aspects(clause, background=""):
     if has(r"dieu 9a|dieu 40k|thong tu 18") and base(r"thay the|hieu luc|ap dung"):
         aspects.add("settlement_transition")
     if fund:
-        payment_time = has(r"bao nhieu ngay|may ngay|thoi han (?:phai )?(?:hoan tat )?(?:thanh toan|tra tien|chi tra)|gioi han thoi gian")
+        payment_time = has(r"bao nhieu ngay|may ngay|thoi han (?:phai )?(?:hoan tat )?(?:thanh toan|tra tien|chi tra)|gioi han thoi gian|ngay lam viec tu khi.{0,55}tra tien ban")
         if has(r"chuyen doi|quy dich") and not has(r"khac cong ty"):
             aspects.add("fund_conversion")
         if base(r"phong ve thanh khoan|muc phong ve") and has(
@@ -195,8 +201,7 @@ def required_aspects(clause, background=""):
             aspects.add("purchase_destination")
         if has(r"ky danh") and has(r"tai khoan|nhan tien|luong thanh toan") and base(r"mua|thanh toan") and not has(r"tien ban"):
             aspects.add("nominee_purchase")
-        record_fields = ORDER_FIELDS.search(clause) is not None
-        if record_fields and _has_shared_payer(clause, background):
+        if shared_payer_fields:
             aspects.add("third_payer")
         elif not record_fields and base(r"mua") and not has(r"ban goc|chung cu dien tu") and (
                 asks_bank_proof_rule(clause) or
@@ -282,6 +287,12 @@ def required_aspects(clause, background=""):
     for aspect, subject, request in REFERENCE_DEMANDS:
         if has(subject) and has(request):
             aspects.add(aspect)
+    if has(r"to tung hinh su") and re.search(r"(?:du lieu|tai lieu) dien tu.{0,65}thu tuc thu thap", previous):
+        aspects.add("criminal_sources")
+    if {"electronic_offence", "fraud_definition"} <= aspects and has(
+        r"\b(?:thuoc|tru|loai tru|khong thuoc) dieu (?:173|174)\b"
+    ) and not has(r"(?:tra|va|con) (?:dieu kien|cau thanh|yeu to).{0,20}dieu 174"):
+        aspects.discard("fraud_definition")
     if "pilot_license" in aspects:
         aspects.discard("securities_license")
     if "securities_prohibition" in aspects and not has(r"nguoi tieu dung|bao ve nguoi tieu dung"):
@@ -302,10 +313,13 @@ def required_aspects(clause, background=""):
 
     asks_evidence_value = has(r"gia tri (?:lam )?chung cu|dung lam chung cu|danh gia chung cu|(?:tieu chi|dieu kien).{0,16}chung cu")
     if (asks_evidence_value or has(r"toan ven") and "electronic_original" not in aspects) and base(
-        r"dien tu|du lieu|thong diep|email"
+        r"dien tu|du lieu|thong diep|email|doan video|ban ghi"
     ):
         criminal = has(r"to tung hinh su|bo luat to tung") or (
-            not has(r"luat giao dich dien tu") and base(r"to tung hinh su|bo luat to tung"))
+            not has(r"luat giao dich dien tu|thong diep du lieu") and (
+                base(r"to tung hinh su|bo luat to tung|trinh bao|to giac") or
+                has(r"nguoi khoi tao|cach khoi tao.{0,30}luu tru.{0,18}truyen gui")
+            ))
         aspects.add("criminal_digital_proof" if criminal else "electronic_proof")
     return frozenset(aspects)
 
@@ -421,6 +435,8 @@ def _is_overview(piece, boundary, following):
     ]
     if len(questions) < 2:
         return False
+    if re.search(r"\b(?:hai|ca hai) (?:dieu kien|lop|ve|nhom)\b", piece):
+        return True
     terms = set(piece.split()) - OVERVIEW_STOP
     return all(terms & set(text.split()) for text in questions[:2])
 
