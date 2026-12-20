@@ -36,7 +36,7 @@ SELECT id, ts_rank_cd(document, terms) AS score
 FROM docs CROSS JOIN q WHERE document @@ terms
 ORDER BY score DESC, id COLLATE "C" LIMIT 20
 """)
-POLICY_VERSION = "b05-support-v17"
+POLICY_VERSION = "b05-support-v18"
 STOP = set("theo cua va voi trong duoc nao mot co cho den khi thi gi can la da tu nay "
            "tra quy dinh can cu giup ve toi xem nhung nhieu chung cu hay tai phi".split())
 CASE_PROOF = re.compile(r"\b(?:xac nhan|xac thuc|xac minh|kiem chung|ket luan|xac dinh)\b.{0,80}"
@@ -60,7 +60,10 @@ CASE_RECORD_GAP = re.compile(
     r"\b(?:khi |neu |vi )?(?:ho so )?(?:chi co|khong co|chua co|thieu)\s+"
     r"(?:log\b|trao doi\b|xac nhan\b|ban xuat\b|phien ban\b|loi ke\b|bien ban\b|"
     r"chung tu\b|du lieu\b|sao ke\b|ban goc\b|bien nhan\b|ten phap nhan\b|"
-    r"(?:ban ghi|email) goc\b|giay ghi co\b)"
+    r"(?:ban ghi|email) goc\b|giay ghi co\b|nhat ky\b|du lieu kiem toan\b)"
+    r"|\b(?:tep|truong|trang|chuoi trao doi)\b[^,.]{0,48}\b(?:bi mat|mat doan|bi bo trong)\b"
+    r"|\b(?:ho so|ben gui) chua cung cap\b"
+    r"|\b(?:khong|chua) neu to chuc phat hanh\b"
 )
 OBSERVED_OUTCOME = re.compile(
     r"\b(?:da|co duoc|co loi|thuc su|thuc te|that su)\b.{0,120}"
@@ -71,21 +74,40 @@ OBSERVED_OUTCOME = re.compile(
     r"|\b(?:xac nhan|xac minh) tinh toan ven\b.{0,65}\b(?:cua ban|cua tep)\b"
     r"|\bphat hanh hay (?:bi )?gia mao\b"
     r"|\bthuc te co (?:het|qua) (?:hom nay|han)\b"
+    r"|\b(?:thuc te|that su|thuc su)\b.{0,95}\b(?:khong|nao)\b"
+    r"|\bthuc nhan\b.{0,45}\bngay nao\b"
+    r"|\b(?:no|tai san nay|diem nay) thuc te co phai\b"
+    r"|\bxac dinh\b.{0,24}\bnhat ky nao\b.{0,38}\bdung\b"
 )
 EXTERNAL_LEGAL_REQUIREMENT = re.compile(
     r"\b(?:tinh|xac dinh|tra|muc|thoi hieu|can cu nao)\b.{0,32}\b"
-    r"(?:xu phat hanh chinh|thue (?:thu nhap|phai khau tru)|muc phat)\b"
+    r"(?:xu phat hanh chinh|(?:tien )?phat hanh chinh|thue (?:thu nhap|phai khau tru)|muc phat)\b"
+    r"|\b(?:nguong|ty le).{0,26}sai (?:nav|gia tri tai san rong)\b.{0,38}\bboi hoan\b"
+    r"|\bso (?:luong )?ban (?:giay bat buoc|phai cap cho)\b"
+    r"|\bmuc nguong phap ly\b.{0,24}\b(?:chinh xac|cu the)\b"
+    r"|\bdanh sach (?:to chuc|don vi) du tham quyen\b.{0,48}\bcong chung\b"
+    r"|\bmau ho so\b.{0,70}\b(?:chi nhanh|van phong dai dien)\b.{0,28}\bnuoc ngoai\b"
 )
 UNSUPPORTED_TRANSACTION = re.compile(
     r"\b(?:han|thoi han)\s+bao cao (?:sua|dieu chinh|thay doi) giay phep\b"
     r"|\b(?:han|thoi han)\b.{0,42}\bban co phieu\b"
     r"|\bchinh xac tai khoan\b.{0,75}\bky danh\b"
+    r"|\b(?:chuyen doi|chuyen khoan|chuyen quy)\b.{0,100}\b(?:hai )?cong ty quan ly khac nhau\b"
 )
 FOREIGN_LAW_UNRESOLVED = re.compile(
     r"\b(?:nuoc khac|nuoc ngoai)\b.{0,95}\b(?:chua biet|chua xac dinh) luat (?:dieu chinh|ap dung)\b"
 )
 SPECIFIC_CALCULATION = re.compile(
-    r"\b(?:cong thuc|cach tinh|tinh) (?:tien )?boi thuong\b.{0,65}\b(?:truot gia|chi so gia)\b"
+    r"\b(?:cong thuc|cach tinh|tinh(?: ra)?) (?:so tien |tien )?boi thuong\b.{0,65}"
+    r"\b(?:truot gia|chi so gia|thu nhap)\b"
+)
+PARTICULAR_EVIDENCE = re.compile(
+    r"\bty gia noi bo\b.{0,60}\bhop dong\b"
+    r"|\b(?:ty le|muc gia|muc phi)\b.{0,40}\bda thoa thuan\b"
+    r"|\bbao nhieu\b.{0,55}\b(?:hop dong|tai khoan)\b.{0,24}\bcua khach\b"
+    r"|\bnguyen nhan chinh xac\b.{0,35}\b(?:cong bo|loai|bo)\b"
+    r"|\bthoi diem\b.{0,35}\b(?:thuc su|that su) doc\b"
+    r"|\b(?:thuc su|that su)\b.{0,28}\b(?:phai hoan tra|theo doi tach|gay ra)\b"
 )
 IN_DOMAIN = re.compile(r"\b(?:chung chi quy|dau tu|chung khoan|quy mo|chung cu|to giac)\b")
 MISSING_INPUT = re.compile(r"\b(?:chua gui|chua co|khong co|khong biet)\b.{0,50}"
@@ -150,7 +172,9 @@ def rejection(clause,context=""):
     locator_only = re.search(r"\b(?:xem o dau|tra o dau|ghi o dau|cong bo o dau)\b",clause)
     if CASE_PROOF.search(clause) or (CASE_ONLY.search(clause) and not (locator_only or asks_bank_proof_rule(clause))) or MISSING_INPUT.search(clause):
         return "CASE_FACT_UNVERIFIED"
-    if CASE_RECORD_GAP.search(clause) and OBSERVED_OUTCOME.search(clause):
+    if PARTICULAR_EVIDENCE.search(clause) or (
+        OBSERVED_OUTCOME.search(clause) and CASE_RECORD_GAP.search(f"{previous}. {clause}")
+    ):
         return "CASE_FACT_UNVERIFIED"
     if FOREIGN_LAW_UNRESOLVED.search(previous) or FOREIGN_LAW_UNRESOLVED.search(clause):
         if re.search(r"\b(?:chot|xac dinh|ap dung)\b.{0,65}\b(?:dai dien|uy quyen|giao dich)\b", clause):

@@ -342,9 +342,11 @@ BOUNDARY = re.compile(
     r"tieu chi danh gia |co quan nao )))\b"
 )
 COMMAND = re.compile(
-    r"^(?:(?:nay |bay gio |tiep theo )?(?:toi |hay |xin |giup |vui long )?(?:muon |can )?)"
+    r"^(?:(?:nay|bay gio|tiep theo|sau do|o muc rieng|con|dong thoi)[, ]+)?"
+    r"(?:(?:toi |hay |xin |giup |vui long )?(?:muon |can )?)"
     r"(?:tra|giai thich|xem (?=dieu kien\b)|cho (?:biet|toi biet)|chi ro|neu|kiem(?: tra)?|doi chieu|"
-    r"xac minh|xac thuc|xac nhan|tim|lay|ket luan|can cu nao|quy dinh nao)\b"
+    r"xac minh|xac thuc|xac nhan|tim|lay|ket luan|dan|hoi|khang dinh|xac dinh|tinh|chi ra|"
+    r"yeu cau|can cu nao|quy dinh nao)\b"
 )
 INTERROGATIVE = re.compile(
     r"\b(?:bao nhieu|bao lau|may ngay|khi nao|la gi|co duoc|co phai|o dau|"
@@ -410,7 +412,7 @@ def _is_request(piece, question_mark):
     if COMMAND.search(visible) or TOPIC_SWITCH.match(visible) or AUTHORITY_QUESTION.match(visible):
         return True
     # At a comma, an imperative is a new request even when a scope phrase comes first.
-    if "," in visible and COMMAND.search(visible.split(",",1)[1].strip()):
+    if any(COMMAND.match(part.strip()) for part in visible.split(",")[1:]):
         return True
     if question_mark and not (visible!=piece and REPORTED.search(visible)):
         return True
@@ -431,7 +433,8 @@ OVERVIEW_STOP = frozenset("ai can cho co cua da dieu dung hoi khi la mot nao nay
 def _is_overview(piece, boundary, following):
     if boundary != ".":
         return False
-    if re.search(r"\bchi (?:tu|dua vao|bang)\b", piece) and following and COMMAND.match(following[0][0]):
+    if (re.search(r"\b(?:chi (?:tu|dua vao|bang)|ma khong xac dinh pham vi ap dung)\b", piece)
+            and following and COMMAND.match(following[0][0])):
         # A source constraint followed by its own precise request qualifies that request.
         return True
     if not OVERVIEW_INTRO.search(piece) or not re.search(r"\b(?:va|hai dieu kien|hai lop)\b", piece):
