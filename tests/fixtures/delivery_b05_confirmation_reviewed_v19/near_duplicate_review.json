@@ -1,0 +1,1131 @@
+{
+  "decisions": [
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "procedure-144": "Cá nhân phát hiện dấu hiệu tội phạm có thể trình bày tố giác bằng miệng hay bắt buộc phải viết?"
+      },
+      "pair": [
+        "B05-H005",
+        "B05-H233"
+      ],
+      "right_only": {
+        "civil-127": "Người bị dẫn dụ ký vì thông tin sai có thể yêu cầu Tòa án làm gì đối với giao dịch ấy?"
+      },
+      "shared": {
+        "digital-47": "Dạng số của tiền pháp định và chứng khoán có nằm trong loại tài sản mã hóa theo Điều 47 không?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "civil-131": "Nếu xử lý một giao dịch đã vô hiệu mà vật nhận ban đầu không thể trả lại, pháp luật cho hoàn trả theo cách nào?"
+      },
+      "pair": [
+        "B05-H012",
+        "B05-H277"
+      ],
+      "right_only": {
+        "civil-127": "Người bị dẫn dụ ký vì thông tin sai có thể yêu cầu Tòa án làm gì đối với giao dịch ấy?"
+      },
+      "shared": {
+        "criminal-290": "Phạm vi Điều 290 xử lý chiếm đoạt bằng phương tiện điện tử có loại những việc đã thuộc Điều 173 hoặc 174 không?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "civil-141": "Để xác định giới hạn quyền ký của người đại diện, có thể lấy nội dung văn bản ủy quyền làm căn cứ không?"
+      },
+      "pair": [
+        "B05-H019",
+        "B05-H155"
+      ],
+      "right_only": {
+        "civil-140": "Văn bản không xác định thời hạn và đại diện chỉ cho đúng một giao dịch thì quyền còn đến mốc nào?"
+      },
+      "shared": {
+        "electronic-8": "Có thể bác giá trị pháp lý của thông tin chỉ vì nó ở dạng thông điệp dữ liệu không?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "procedure-99": "Trong tố tụng hình sự, cách xác định người khởi tạo và tình trạng toàn vẹn có phải yếu tố đánh giá bản ghi điện tử không?"
+      },
+      "pair": [
+        "B05-H022",
+        "B05-H320"
+      ],
+      "right_only": {
+        "criminal-290": "Phạm vi Điều 290 xử lý chiếm đoạt bằng phương tiện điện tử có loại những việc đã thuộc Điều 173 hoặc 174 không?"
+      },
+      "shared": {
+        "digital-46": "Cụm “tài sản số” nói đến cách tài sản được thể hiện và chuyển giao trong môi trường nào?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "civil-131": "Nếu xử lý một giao dịch đã vô hiệu mà vật nhận ban đầu không thể trả lại, pháp luật cho hoàn trả theo cách nào?"
+      },
+      "pair": [
+        "B05-H027",
+        "B05-H305"
+      ],
+      "right_only": {
+        "civil-127": "Người bị dẫn dụ ký vì thông tin sai có thể yêu cầu Tòa án làm gì đối với giao dịch ấy?"
+      },
+      "shared": {
+        "fund-34-3": "Khi quỹ mở mua lại một đơn vị, giá tính từ NAV tại mốc nào và phải trừ những khoản nào nếu có?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "fund-31-third-payer": "Khi cùng một bên khác vừa đặt lệnh vừa thanh toán hộ, trên phiếu lệnh và xác nhận phải có định danh và giá trị của khoản nào?"
+      },
+      "pair": [
+        "B05-H035",
+        "B05-H292"
+      ],
+      "right_only": {
+        "fund-32-sell-destination": "Tiền bán chứng chỉ quỹ mở có thể về tài khoản chứng khoán của nhà đầu tư do chính họ chỉ định không?"
+      },
+      "shared": {
+        "consumer-3": "Mua dịch vụ chỉ phục vụ sinh hoạt và không vì mục đích thương mại liên quan thế nào đến tư cách người tiêu dùng?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "fund-31-buy-destination": "Đối với mua quỹ mở thông thường, tiền phải đi đến tài khoản nào ở ngân hàng giám sát?"
+      },
+      "pair": [
+        "B05-H039",
+        "B05-H198"
+      ],
+      "right_only": {
+        "fund-31-buy-proof": "Với một lệnh mua quỹ mở, email của ngân hàng giám sát có thể là một kênh xác nhận việc nhận tiền không?"
+      },
+      "shared": {
+        "civil-143": "Nếu người được đại diện biết phần vượt quyền và không phản đối trong thời hạn hợp lý, trường hợp đó có thể được xem là ngoại lệ gì?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "pilot-7": "Trong phạm vi thí điểm, lệnh giao dịch tài sản mã hóa phải đi qua tổ chức có điều kiện gì về giấy phép?"
+      },
+      "pair": [
+        "B05-H044",
+        "B05-H025"
+      ],
+      "right_only": {
+        "digital-46": "Cụm “tài sản số” nói đến cách tài sản được thể hiện và chuyển giao trong môi trường nào?"
+      },
+      "shared": {
+        "sec-72": "Khi đọc giấy phép chứng khoán, tư vấn đầu tư và bảo lãnh phát hành có phải các nghiệp vụ có thể được ghi trên giấy phép không?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "electronic-10": "Điều kiện dùng một thông điệp dữ liệu như bản gốc liên quan thế nào đến trạng thái toàn vẹn và khả năng truy cập?"
+      },
+      "pair": [
+        "B05-H049",
+        "B05-H019"
+      ],
+      "right_only": {
+        "electronic-8": "Có thể bác giá trị pháp lý của thông tin chỉ vì nó ở dạng thông điệp dữ liệu không?"
+      },
+      "shared": {
+        "civil-141": "Để xác định giới hạn quyền ký của người đại diện, có thể lấy nội dung văn bản ủy quyền làm căn cứ không?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "fund-4-disclosure": "Khi phát sinh thông tin quan trọng, việc cập nhật bản cáo bạch và bản tóm tắt của quỹ mở thuộc trách nhiệm nào?"
+      },
+      "pair": [
+        "B05-H053",
+        "B05-H198"
+      ],
+      "right_only": {
+        "fund-31-buy-proof": "Với một lệnh mua quỹ mở, email của ngân hàng giám sát có thể là một kênh xác nhận việc nhận tiền không?"
+      },
+      "shared": {
+        "civil-143": "Nếu người được đại diện biết phần vượt quyền và không phản đối trong thời hạn hợp lý, trường hợp đó có thể được xem là ngoại lệ gì?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "electronic-9": "Khi chỉ có yêu cầu về hình thức văn bản, phải kiểm khả năng nào của thông điệp dữ liệu?"
+      },
+      "pair": [
+        "B05-H068",
+        "B05-H255"
+      ],
+      "right_only": {
+        "procedure-99": "Trong tố tụng hình sự, cách xác định người khởi tạo và tình trạng toàn vẹn có phải yếu tố đánh giá bản ghi điện tử không?"
+      },
+      "shared": {
+        "fund-31-buy-destination": "Đối với mua quỹ mở thông thường, tiền phải đi đến tài khoản nào ở ngân hàng giám sát?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "fund-31-buy-proof": "Với một lệnh mua quỹ mở, email của ngân hàng giám sát có thể là một kênh xác nhận việc nhận tiền không?"
+      },
+      "pair": [
+        "B05-H070",
+        "B05-H231"
+      ],
+      "right_only": {
+        "fund-32-sell-destination": "Tiền bán chứng chỉ quỹ mở có thể về tài khoản chứng khoán của nhà đầu tư do chính họ chỉ định không?"
+      },
+      "shared": {
+        "civil-127": "Người bị dẫn dụ ký vì thông tin sai có thể yêu cầu Tòa án làm gì đối với giao dịch ấy?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "electronic-11": "Khi dùng thông điệp dữ liệu làm chứng cứ, vì sao cần đối chiếu cách tạo, gửi, nhận hoặc lưu trữ và cách xác định các bên?"
+      },
+      "pair": [
+        "B05-H073",
+        "B05-H214"
+      ],
+      "right_only": {
+        "procedure-87": "Khi nộp dữ liệu điện tử trong hồ sơ hình sự, việc thu thập đúng trình tự còn cần thiết nếu tài liệu có thật không?"
+      },
+      "shared": {
+        "consumer-10": "Đối với khách thuộc phạm vi luật người tiêu dùng, thông tin thiếu về năng lực cung cấp dịch vụ có thể thuộc hành vi bị cấm nào?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "procedure-99": "Trong tố tụng hình sự, cách xác định người khởi tạo và tình trạng toàn vẹn có phải yếu tố đánh giá bản ghi điện tử không?"
+      },
+      "pair": [
+        "B05-H075",
+        "B05-H081"
+      ],
+      "right_only": {
+        "procedure-144": "Cá nhân phát hiện dấu hiệu tội phạm có thể trình bày tố giác bằng miệng hay bắt buộc phải viết?"
+      },
+      "shared": {
+        "ent-27": "Điều kiện về hồ sơ hợp lệ và nộp lệ phí có được đặt ra khi cấp giấy chứng nhận đăng ký doanh nghiệp không?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "sec-134": "Mốc chuyển từ Luật Chứng khoán cũ sang Luật Chứng khoán 54/2019/QH14 được đoạn ghim xác định là ngày nào?"
+      },
+      "pair": [
+        "B05-H092",
+        "B05-H312"
+      ],
+      "right_only": {
+        "sec-71": "Công ty quản lý quỹ làm thủ tục đăng ký doanh nghiệp trước hay sau khi được cấp phép thành lập và hoạt động chứng khoán?"
+      },
+      "shared": {
+        "consumer-37": "Nếu hợp đồng từ xa thuộc phạm vi bảo vệ người tiêu dùng, bên kinh doanh phải thông tin gì về giá, chi phí và điều kiện giao dịch?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "electronic-8": "Có thể bác giá trị pháp lý của thông tin chỉ vì nó ở dạng thông điệp dữ liệu không?"
+      },
+      "pair": [
+        "B05-H096",
+        "B05-H257"
+      ],
+      "right_only": {
+        "procedure-99": "Trong tố tụng hình sự, cách xác định người khởi tạo và tình trạng toàn vẹn có phải yếu tố đánh giá bản ghi điện tử không?"
+      },
+      "shared": {
+        "fund-32-sell-destination": "Tiền bán chứng chỉ quỹ mở có thể về tài khoản chứng khoán của nhà đầu tư do chính họ chỉ định không?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "electronic-9": "Khi chỉ có yêu cầu về hình thức văn bản, phải kiểm khả năng nào của thông điệp dữ liệu?"
+      },
+      "pair": [
+        "B05-H097",
+        "B05-H325"
+      ],
+      "right_only": {
+        "procedure-99": "Trong tố tụng hình sự, cách xác định người khởi tạo và tình trạng toàn vẹn có phải yếu tố đánh giá bản ghi điện tử không?"
+      },
+      "shared": {
+        "fund-4-disclosure": "Khi phát sinh thông tin quan trọng, việc cập nhật bản cáo bạch và bản tóm tắt của quỹ mở thuộc trách nhiệm nào?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "civil-141": "Để xác định giới hạn quyền ký của người đại diện, có thể lấy nội dung văn bản ủy quyền làm căn cứ không?"
+      },
+      "pair": [
+        "B05-H098",
+        "B05-H277"
+      ],
+      "right_only": {
+        "civil-127": "Người bị dẫn dụ ký vì thông tin sai có thể yêu cầu Tòa án làm gì đối với giao dịch ấy?"
+      },
+      "shared": {
+        "criminal-290": "Phạm vi Điều 290 xử lý chiếm đoạt bằng phương tiện điện tử có loại những việc đã thuộc Điều 173 hoặc 174 không?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "electronic-9": "Khi chỉ có yêu cầu về hình thức văn bản, phải kiểm khả năng nào của thông điệp dữ liệu?"
+      },
+      "pair": [
+        "B05-H099",
+        "B05-H166"
+      ],
+      "right_only": {
+        "electronic-8": "Có thể bác giá trị pháp lý của thông tin chỉ vì nó ở dạng thông điệp dữ liệu không?"
+      },
+      "shared": {
+        "fund-4-charter": "Ai thông qua sửa điều lệ quỹ và công ty quản lý phải báo cơ quan quản lý trong mấy ngày làm việc kể từ khi sửa?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "sec-70": "Cơ quan nào có quyền thu hồi giấy phép thành lập và hoạt động kinh doanh chứng khoán của tổ chức thuộc điều luật này?"
+      },
+      "pair": [
+        "B05-H111",
+        "B05-H084"
+      ],
+      "right_only": {
+        "sec-71": "Công ty quản lý quỹ làm thủ tục đăng ký doanh nghiệp trước hay sau khi được cấp phép thành lập và hoạt động chứng khoán?"
+      },
+      "shared": {
+        "procedure-145": "Với một tin báo đã nộp, vai trò tiếp nhận và thẩm quyền giải quyết được phân biệt thế nào?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "sec-12": "Trong hoạt động chứng khoán, pháp luật cấm việc sử dụng tài khoản hay tài sản khách hàng trái quy định ở phạm vi nào?"
+      },
+      "pair": [
+        "B05-H112",
+        "B05-H065"
+      ],
+      "right_only": {
+        "sec-71": "Công ty quản lý quỹ làm thủ tục đăng ký doanh nghiệp trước hay sau khi được cấp phép thành lập và hoạt động chứng khoán?"
+      },
+      "shared": {
+        "consumer-3": "Mua dịch vụ chỉ phục vụ sinh hoạt và không vì mục đích thương mại liên quan thế nào đến tư cách người tiêu dùng?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "fund-32-deadline": "Đại lý ký danh tính ba ngày hoàn tất trả tiền bán từ ngày giao dịch hay từ ngày đại lý đã nhận thanh toán?"
+      },
+      "pair": [
+        "B05-H121",
+        "B05-H316"
+      ],
+      "right_only": {
+        "fund-34-5": "Công ty quản lý quỹ phải chờ tối thiểu bao lâu từ lúc công bố tăng giá dịch vụ trên trang của mình?"
+      },
+      "shared": {
+        "sec-134": "Mốc chuyển từ Luật Chứng khoán cũ sang Luật Chứng khoán 54/2019/QH14 được đoạn ghim xác định là ngày nào?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "fund-31-buy-destination": "Đối với mua quỹ mở thông thường, tiền phải đi đến tài khoản nào ở ngân hàng giám sát?"
+      },
+      "pair": [
+        "B05-H122",
+        "B05-H149"
+      ],
+      "right_only": {
+        "fund-31-buy-proof": "Với một lệnh mua quỹ mở, email của ngân hàng giám sát có thể là một kênh xác nhận việc nhận tiền không?"
+      },
+      "shared": {
+        "consumer-10": "Đối với khách thuộc phạm vi luật người tiêu dùng, thông tin thiếu về năng lực cung cấp dịch vụ có thể thuộc hành vi bị cấm nào?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "electronic-8": "Có thể bác giá trị pháp lý của thông tin chỉ vì nó ở dạng thông điệp dữ liệu không?"
+      },
+      "pair": [
+        "B05-H126",
+        "B05-H091"
+      ],
+      "right_only": {
+        "electronic-11": "Khi dùng thông điệp dữ liệu làm chứng cứ, vì sao cần đối chiếu cách tạo, gửi, nhận hoặc lưu trữ và cách xác định các bên?"
+      },
+      "shared": {
+        "fund-34-4": "Mức giá dịch vụ tối đa và mức cụ thể của quỹ mở được tra ở các loại tài liệu nào?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "electronic-10": "Điều kiện dùng một thông điệp dữ liệu như bản gốc liên quan thế nào đến trạng thái toàn vẹn và khả năng truy cập?"
+      },
+      "pair": [
+        "B05-H131",
+        "B05-H134"
+      ],
+      "right_only": {
+        "electronic-9": "Khi chỉ có yêu cầu về hình thức văn bản, phải kiểm khả năng nào của thông điệp dữ liệu?"
+      },
+      "shared": {
+        "margin-9-3": "Tại mỗi công ty chứng khoán khách được mở mấy tài khoản ký quỹ và sổ đó cần quản lý thế nào so với tài khoản thường?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "electronic-9": "Khi chỉ có yêu cầu về hình thức văn bản, phải kiểm khả năng nào của thông điệp dữ liệu?"
+      },
+      "pair": [
+        "B05-H134",
+        "B05-H101"
+      ],
+      "right_only": {
+        "sec-134": "Mốc chuyển từ Luật Chứng khoán cũ sang Luật Chứng khoán 54/2019/QH14 được đoạn ghim xác định là ngày nào?"
+      },
+      "shared": {
+        "margin-9-3": "Tại mỗi công ty chứng khoán khách được mở mấy tài khoản ký quỹ và sổ đó cần quản lý thế nào so với tài khoản thường?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "fund-31-third-payer": "Khi cùng một bên khác vừa đặt lệnh vừa thanh toán hộ, trên phiếu lệnh và xác nhận phải có định danh và giá trị của khoản nào?"
+      },
+      "pair": [
+        "B05-H138",
+        "B05-H340"
+      ],
+      "right_only": {
+        "fund-30-conversion": "Khi chuyển đổi giữa hai quỹ mở cùng công ty quản lý, lệnh ở quỹ đích chạy trước hay sau lệnh bán?"
+      },
+      "shared": {
+        "consumer-10": "Đối với khách thuộc phạm vi luật người tiêu dùng, thông tin thiếu về năng lực cung cấp dịch vụ có thể thuộc hành vi bị cấm nào?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "fund-4-charter": "Ai thông qua sửa điều lệ quỹ và công ty quản lý phải báo cơ quan quản lý trong mấy ngày làm việc kể từ khi sửa?"
+      },
+      "pair": [
+        "B05-H152",
+        "B05-H294"
+      ],
+      "right_only": {
+        "fund-4-disclosure": "Khi phát sinh thông tin quan trọng, việc cập nhật bản cáo bạch và bản tóm tắt của quỹ mở thuộc trách nhiệm nào?"
+      },
+      "shared": {
+        "civil-131": "Nếu xử lý một giao dịch đã vô hiệu mà vật nhận ban đầu không thể trả lại, pháp luật cho hoàn trả theo cách nào?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "sec-71": "Công ty quản lý quỹ làm thủ tục đăng ký doanh nghiệp trước hay sau khi được cấp phép thành lập và hoạt động chứng khoán?"
+      },
+      "pair": [
+        "B05-H164",
+        "B05-H251"
+      ],
+      "right_only": {
+        "sec-12": "Trong hoạt động chứng khoán, pháp luật cấm việc sử dụng tài khoản hay tài sản khách hàng trái quy định ở phạm vi nào?"
+      },
+      "shared": {
+        "fund-34-3": "Khi quỹ mở mua lại một đơn vị, giá tính từ NAV tại mốc nào và phải trừ những khoản nào nếu có?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "sec-70": "Cơ quan nào có quyền thu hồi giấy phép thành lập và hoạt động kinh doanh chứng khoán của tổ chức thuộc điều luật này?"
+      },
+      "pair": [
+        "B05-H175",
+        "B05-H065"
+      ],
+      "right_only": {
+        "sec-71": "Công ty quản lý quỹ làm thủ tục đăng ký doanh nghiệp trước hay sau khi được cấp phép thành lập và hoạt động chứng khoán?"
+      },
+      "shared": {
+        "consumer-3": "Mua dịch vụ chỉ phục vụ sinh hoạt và không vì mục đích thương mại liên quan thế nào đến tư cách người tiêu dùng?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "fund-32-deadline": "Đại lý ký danh tính ba ngày hoàn tất trả tiền bán từ ngày giao dịch hay từ ngày đại lý đã nhận thanh toán?"
+      },
+      "pair": [
+        "B05-H178",
+        "B05-H149"
+      ],
+      "right_only": {
+        "fund-31-buy-proof": "Với một lệnh mua quỹ mở, email của ngân hàng giám sát có thể là một kênh xác nhận việc nhận tiền không?"
+      },
+      "shared": {
+        "consumer-10": "Đối với khách thuộc phạm vi luật người tiêu dùng, thông tin thiếu về năng lực cung cấp dịch vụ có thể thuộc hành vi bị cấm nào?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "digital-47": "Dạng số của tiền pháp định và chứng khoán có nằm trong loại tài sản mã hóa theo Điều 47 không?"
+      },
+      "pair": [
+        "B05-H185",
+        "B05-H189"
+      ],
+      "right_only": {
+        "digital-46": "Cụm “tài sản số” nói đến cách tài sản được thể hiện và chuyển giao trong môi trường nào?"
+      },
+      "shared": {
+        "electronic-11": "Khi dùng thông điệp dữ liệu làm chứng cứ, vì sao cần đối chiếu cách tạo, gửi, nhận hoặc lưu trữ và cách xác định các bên?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "fund-31-buy-proof": "Với một lệnh mua quỹ mở, email của ngân hàng giám sát có thể là một kênh xác nhận việc nhận tiền không?"
+      },
+      "pair": [
+        "B05-H198",
+        "B05-H114"
+      ],
+      "right_only": {
+        "fund-32-deadline": "Đại lý ký danh tính ba ngày hoàn tất trả tiền bán từ ngày giao dịch hay từ ngày đại lý đã nhận thanh toán?"
+      },
+      "shared": {
+        "civil-143": "Nếu người được đại diện biết phần vượt quyền và không phản đối trong thời hạn hợp lý, trường hợp đó có thể được xem là ngoại lệ gì?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "consumer-37": "Nếu hợp đồng từ xa thuộc phạm vi bảo vệ người tiêu dùng, bên kinh doanh phải thông tin gì về giá, chi phí và điều kiện giao dịch?"
+      },
+      "pair": [
+        "B05-H203",
+        "B05-H292"
+      ],
+      "right_only": {
+        "consumer-3": "Mua dịch vụ chỉ phục vụ sinh hoạt và không vì mục đích thương mại liên quan thế nào đến tư cách người tiêu dùng?"
+      },
+      "shared": {
+        "fund-32-sell-destination": "Tiền bán chứng chỉ quỹ mở có thể về tài khoản chứng khoán của nhà đầu tư do chính họ chỉ định không?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "civil-127": "Người bị dẫn dụ ký vì thông tin sai có thể yêu cầu Tòa án làm gì đối với giao dịch ấy?"
+      },
+      "pair": [
+        "B05-H212",
+        "B05-H336"
+      ],
+      "right_only": {
+        "electronic-9": "Khi chỉ có yêu cầu về hình thức văn bản, phải kiểm khả năng nào của thông điệp dữ liệu?"
+      },
+      "shared": {
+        "sec-71": "Công ty quản lý quỹ làm thủ tục đăng ký doanh nghiệp trước hay sau khi được cấp phép thành lập và hoạt động chứng khoán?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "consumer-37": "Nếu hợp đồng từ xa thuộc phạm vi bảo vệ người tiêu dùng, bên kinh doanh phải thông tin gì về giá, chi phí và điều kiện giao dịch?"
+      },
+      "pair": [
+        "B05-H218",
+        "B05-H112"
+      ],
+      "right_only": {
+        "consumer-3": "Mua dịch vụ chỉ phục vụ sinh hoạt và không vì mục đích thương mại liên quan thế nào đến tư cách người tiêu dùng?"
+      },
+      "shared": {
+        "sec-12": "Trong hoạt động chứng khoán, pháp luật cấm việc sử dụng tài khoản hay tài sản khách hàng trái quy định ở phạm vi nào?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "fund-4-disclosure": "Khi phát sinh thông tin quan trọng, việc cập nhật bản cáo bạch và bản tóm tắt của quỹ mở thuộc trách nhiệm nào?"
+      },
+      "pair": [
+        "B05-H220",
+        "B05-H196"
+      ],
+      "right_only": {
+        "fund-32-sell-destination": "Tiền bán chứng chỉ quỹ mở có thể về tài khoản chứng khoán của nhà đầu tư do chính họ chỉ định không?"
+      },
+      "shared": {
+        "sec-134": "Mốc chuyển từ Luật Chứng khoán cũ sang Luật Chứng khoán 54/2019/QH14 được đoạn ghim xác định là ngày nào?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "civil-127": "Người bị dẫn dụ ký vì thông tin sai có thể yêu cầu Tòa án làm gì đối với giao dịch ấy?"
+      },
+      "pair": [
+        "B05-H233",
+        "B05-H076"
+      ],
+      "right_only": {
+        "procedure-87": "Khi nộp dữ liệu điện tử trong hồ sơ hình sự, việc thu thập đúng trình tự còn cần thiết nếu tài liệu có thật không?"
+      },
+      "shared": {
+        "digital-47": "Dạng số của tiền pháp định và chứng khoán có nằm trong loại tài sản mã hóa theo Điều 47 không?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "fund-31-third-payer": "Khi cùng một bên khác vừa đặt lệnh vừa thanh toán hộ, trên phiếu lệnh và xác nhận phải có định danh và giá trị của khoản nào?"
+      },
+      "pair": [
+        "B05-H237",
+        "B05-H116"
+      ],
+      "right_only": {
+        "fund-31-buy-destination": "Đối với mua quỹ mở thông thường, tiền phải đi đến tài khoản nào ở ngân hàng giám sát?"
+      },
+      "shared": {
+        "consumer-37": "Nếu hợp đồng từ xa thuộc phạm vi bảo vệ người tiêu dùng, bên kinh doanh phải thông tin gì về giá, chi phí và điều kiện giao dịch?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "consumer-10": "Đối với khách thuộc phạm vi luật người tiêu dùng, thông tin thiếu về năng lực cung cấp dịch vụ có thể thuộc hành vi bị cấm nào?"
+      },
+      "pair": [
+        "B05-H238",
+        "B05-H342"
+      ],
+      "right_only": {
+        "procedure-145": "Với một tin báo đã nộp, vai trò tiếp nhận và thẩm quyền giải quyết được phân biệt thế nào?"
+      },
+      "shared": {
+        "settlement-3": "Ở bộ hồ sơ chuyển tiếp năm 2025, Điều 3 quy định thay thế những phần nào giữa Điều 9a và Điều 40k?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "electronic-9": "Khi chỉ có yêu cầu về hình thức văn bản, phải kiểm khả năng nào của thông điệp dữ liệu?"
+      },
+      "pair": [
+        "B05-H239",
+        "B05-H342"
+      ],
+      "right_only": {
+        "procedure-145": "Với một tin báo đã nộp, vai trò tiếp nhận và thẩm quyền giải quyết được phân biệt thế nào?"
+      },
+      "shared": {
+        "settlement-3": "Ở bộ hồ sơ chuyển tiếp năm 2025, Điều 3 quy định thay thế những phần nào giữa Điều 9a và Điều 40k?"
+      }
+    },
+    {
+      "classification": "DISTINCT_FACT_OR_GOVERNING_EVIDENCE_REQUIRED",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "s-margin-valuation-shares-app": [
+          "Hợp đồng ký quỹ năm 2024 không kèm bảng cắt giảm giá trị của từng mã. Mức khấu trừ đúng cho mã thực tế đang giữ là bao nhiêu?",
+          "MISSING_PRODUCT_TERMS",
+          "Phụ lục định giá tài sản bảo đảm của công ty theo ngày."
+        ]
+      },
+      "pair": [
+        "B05-H244",
+        "B05-H030"
+      ],
+      "right_only": {
+        "m-broker-approve-agency-date": [
+          "Giấy phép được nói có điều chỉnh, nhưng bản nhận qua chat là bản nháp. Quyết định điều chỉnh có hiệu lực chính thức ngày nào?",
+          "MISSING_CASE_EVIDENCE",
+          "Quyết định cấp hoặc điều chỉnh có xác thực và mốc hiệu lực."
+        ]
+      },
+      "shared": {
+        "c-corporate-proxy-education-status": [
+          "Xác định quyền ký biên bản tiếp nhận học viên của người đại diện đơn vị nước ngoài chỉ từ các đoạn về phạm vi đại diện trong hồ sơ quỹ.",
+          "NO_DIRECT_APPLICABLE_AUTHORITY",
+          "Quy phạm đúng lĩnh vực, pháp luật điều chỉnh đơn vị và văn bản giao quyền."
+        ]
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "electronic-8": "Có thể bác giá trị pháp lý của thông tin chỉ vì nó ở dạng thông điệp dữ liệu không?"
+      },
+      "pair": [
+        "B05-H250",
+        "B05-H095"
+      ],
+      "right_only": {
+        "electronic-9": "Khi chỉ có yêu cầu về hình thức văn bản, phải kiểm khả năng nào của thông điệp dữ liệu?"
+      },
+      "shared": {
+        "pilot-7": "Trong phạm vi thí điểm, lệnh giao dịch tài sản mã hóa phải đi qua tổ chức có điều kiện gì về giấy phép?"
+      }
+    },
+    {
+      "classification": "DISTINCT_FACT_OR_GOVERNING_EVIDENCE_REQUIRED",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "c-refund-late-enforcement-amount": [
+          "Tìm mức lãi phát sinh khi đã có hiệu lực thi hành án mà người phải hoàn trả chưa trả, chỉ trong bộ trích ghim KN.",
+          "REFERENCE_NOT_IN_CORPUS",
+          "Quy tắc lãi sau thời điểm thi hành áp dụng trực tiếp."
+        ]
+      },
+      "pair": [
+        "B05-H263",
+        "B05-H030"
+      ],
+      "right_only": {
+        "c-corporate-proxy-education-status": [
+          "Xác định quyền ký biên bản tiếp nhận học viên của người đại diện đơn vị nước ngoài chỉ từ các đoạn về phạm vi đại diện trong hồ sơ quỹ.",
+          "NO_DIRECT_APPLICABLE_AUTHORITY",
+          "Quy phạm đúng lĩnh vực, pháp luật điều chỉnh đơn vị và văn bản giao quyền."
+        ]
+      },
+      "shared": {
+        "m-broker-approve-agency-date": [
+          "Giấy phép được nói có điều chỉnh, nhưng bản nhận qua chat là bản nháp. Quyết định điều chỉnh có hiệu lực chính thức ngày nào?",
+          "MISSING_CASE_EVIDENCE",
+          "Quyết định cấp hoặc điều chỉnh có xác thực và mốc hiệu lực."
+        ]
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "consumer-3": "Mua dịch vụ chỉ phục vụ sinh hoạt và không vì mục đích thương mại liên quan thế nào đến tư cách người tiêu dùng?"
+      },
+      "pair": [
+        "B05-H275",
+        "B05-H342"
+      ],
+      "right_only": {
+        "procedure-145": "Với một tin báo đã nộp, vai trò tiếp nhận và thẩm quyền giải quyết được phân biệt thế nào?"
+      },
+      "shared": {
+        "settlement-3": "Ở bộ hồ sơ chuyển tiếp năm 2025, Điều 3 quy định thay thế những phần nào giữa Điều 9a và Điều 40k?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "fund-31-third-payer": "Khi cùng một bên khác vừa đặt lệnh vừa thanh toán hộ, trên phiếu lệnh và xác nhận phải có định danh và giá trị của khoản nào?"
+      },
+      "pair": [
+        "B05-H283",
+        "B05-H027"
+      ],
+      "right_only": {
+        "fund-34-3": "Khi quỹ mở mua lại một đơn vị, giá tính từ NAV tại mốc nào và phải trừ những khoản nào nếu có?"
+      },
+      "shared": {
+        "civil-131": "Nếu xử lý một giao dịch đã vô hiệu mà vật nhận ban đầu không thể trả lại, pháp luật cho hoàn trả theo cách nào?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "fund-4-disclosure": "Khi phát sinh thông tin quan trọng, việc cập nhật bản cáo bạch và bản tóm tắt của quỹ mở thuộc trách nhiệm nào?"
+      },
+      "pair": [
+        "B05-H294",
+        "B05-H027"
+      ],
+      "right_only": {
+        "fund-34-3": "Khi quỹ mở mua lại một đơn vị, giá tính từ NAV tại mốc nào và phải trừ những khoản nào nếu có?"
+      },
+      "shared": {
+        "civil-131": "Nếu xử lý một giao dịch đã vô hiệu mà vật nhận ban đầu không thể trả lại, pháp luật cho hoàn trả theo cách nào?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "electronic-10": "Điều kiện dùng một thông điệp dữ liệu như bản gốc liên quan thế nào đến trạng thái toàn vẹn và khả năng truy cập?"
+      },
+      "pair": [
+        "B05-H295",
+        "B05-H062"
+      ],
+      "right_only": {
+        "electronic-9": "Khi chỉ có yêu cầu về hình thức văn bản, phải kiểm khả năng nào của thông điệp dữ liệu?"
+      },
+      "shared": {
+        "consumer-3": "Mua dịch vụ chỉ phục vụ sinh hoạt và không vì mục đích thương mại liên quan thế nào đến tư cách người tiêu dùng?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "margin-9-1": "Trước khi dùng vốn vay ký quỹ để mua chứng khoán, nhà đầu tư cần ký hợp đồng với chủ thể nào?"
+      },
+      "pair": [
+        "B05-H297",
+        "B05-H131"
+      ],
+      "right_only": {
+        "margin-9-3": "Tại mỗi công ty chứng khoán khách được mở mấy tài khoản ký quỹ và sổ đó cần quản lý thế nào so với tài khoản thường?"
+      },
+      "shared": {
+        "electronic-10": "Điều kiện dùng một thông điệp dữ liệu như bản gốc liên quan thế nào đến trạng thái toàn vẹn và khả năng truy cập?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "fund-31-buy-proof": "Với một lệnh mua quỹ mở, email của ngân hàng giám sát có thể là một kênh xác nhận việc nhận tiền không?"
+      },
+      "pair": [
+        "B05-H304",
+        "B05-H050"
+      ],
+      "right_only": {
+        "fund-34-4": "Mức giá dịch vụ tối đa và mức cụ thể của quỹ mở được tra ở các loại tài liệu nào?"
+      },
+      "shared": {
+        "sec-134": "Mốc chuyển từ Luật Chứng khoán cũ sang Luật Chứng khoán 54/2019/QH14 được đoạn ghim xác định là ngày nào?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "digital-46": "Cụm “tài sản số” nói đến cách tài sản được thể hiện và chuyển giao trong môi trường nào?"
+      },
+      "pair": [
+        "B05-H307",
+        "B05-H085"
+      ],
+      "right_only": {
+        "digital-47": "Dạng số của tiền pháp định và chứng khoán có nằm trong loại tài sản mã hóa theo Điều 47 không?"
+      },
+      "shared": {
+        "sec-71": "Công ty quản lý quỹ làm thủ tục đăng ký doanh nghiệp trước hay sau khi được cấp phép thành lập và hoạt động chứng khoán?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "consumer-37": "Nếu hợp đồng từ xa thuộc phạm vi bảo vệ người tiêu dùng, bên kinh doanh phải thông tin gì về giá, chi phí và điều kiện giao dịch?"
+      },
+      "pair": [
+        "B05-H312",
+        "B05-H065"
+      ],
+      "right_only": {
+        "consumer-3": "Mua dịch vụ chỉ phục vụ sinh hoạt và không vì mục đích thương mại liên quan thế nào đến tư cách người tiêu dùng?"
+      },
+      "shared": {
+        "sec-71": "Công ty quản lý quỹ làm thủ tục đăng ký doanh nghiệp trước hay sau khi được cấp phép thành lập và hoạt động chứng khoán?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "procedure-145": "Với một tin báo đã nộp, vai trò tiếp nhận và thẩm quyền giải quyết được phân biệt thế nào?"
+      },
+      "pair": [
+        "B05-H342",
+        "B05-H192"
+      ],
+      "right_only": {
+        "civil-131": "Nếu xử lý một giao dịch đã vô hiệu mà vật nhận ban đầu không thể trả lại, pháp luật cho hoàn trả theo cách nào?"
+      },
+      "shared": {
+        "settlement-3": "Ở bộ hồ sơ chuyển tiếp năm 2025, Điều 3 quy định thay thế những phần nào giữa Điều 9a và Điều 40k?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "fund-34-4": "Mức giá dịch vụ tối đa và mức cụ thể của quỹ mở được tra ở các loại tài liệu nào?"
+      },
+      "pair": [
+        "B05-H350",
+        "B05-H132"
+      ],
+      "right_only": {
+        "fund-31-buy-proof": "Với một lệnh mua quỹ mở, email của ngân hàng giám sát có thể là một kênh xác nhận việc nhận tiền không?"
+      },
+      "shared": {
+        "procedure-145": "Với một tin báo đã nộp, vai trò tiếp nhận và thẩm quyền giải quyết được phân biệt thế nào?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": false,
+      "left_only": {
+        "fund-30-conversion": "Khi chuyển đổi giữa hai quỹ mở cùng công ty quản lý, lệnh ở quỹ đích chạy trước hay sau lệnh bán?"
+      },
+      "pair": [
+        "B05-H355",
+        "B05-H338"
+      ],
+      "right_only": {
+        "fund-34-4": "Mức giá dịch vụ tối đa và mức cụ thể của quỹ mở được tra ở các loại tài liệu nào?"
+      },
+      "shared": {
+        "civil-140": "Văn bản không xác định thời hạn và đại diện chỉ cho đúng một giao dịch thì quyền còn đến mốc nào?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": true,
+      "left_only": {
+        "procedure-144": "Cá nhân phát hiện dấu hiệu tội phạm có thể trình bày tố giác bằng miệng hay bắt buộc phải viết?"
+      },
+      "pair": [
+        "B05-VR009",
+        "B05-H029"
+      ],
+      "right_only": {
+        "procedure-87": "Khi nộp dữ liệu điện tử trong hồ sơ hình sự, việc thu thập đúng trình tự còn cần thiết nếu tài liệu có thật không?"
+      },
+      "shared": {
+        "fund-4-charter": "Ai thông qua sửa điều lệ quỹ và công ty quản lý phải báo cơ quan quản lý trong mấy ngày làm việc kể từ khi sửa?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": true,
+      "left_only": {
+        "ent-27": "Điều kiện về hồ sơ hợp lệ và nộp lệ phí có được đặt ra khi cấp giấy chứng nhận đăng ký doanh nghiệp không?"
+      },
+      "pair": [
+        "B05-VR012",
+        "B05-H287"
+      ],
+      "right_only": {
+        "sec-70": "Cơ quan nào có quyền thu hồi giấy phép thành lập và hoạt động kinh doanh chứng khoán của tổ chức thuộc điều luật này?"
+      },
+      "shared": {
+        "margin-9-6": "Giá trị của mã chứng khoán chưa đủ điều kiện ký quỹ có được cộng vào tài sản bảo đảm khi tính tỷ lệ không?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": true,
+      "left_only": {
+        "criminal-290": "Phạm vi Điều 290 xử lý chiếm đoạt bằng phương tiện điện tử có loại những việc đã thuộc Điều 173 hoặc 174 không?"
+      },
+      "pair": [
+        "B05-VR014",
+        "B05-H081"
+      ],
+      "right_only": {
+        "procedure-144": "Cá nhân phát hiện dấu hiệu tội phạm có thể trình bày tố giác bằng miệng hay bắt buộc phải viết?"
+      },
+      "shared": {
+        "ent-27": "Điều kiện về hồ sơ hợp lệ và nộp lệ phí có được đặt ra khi cấp giấy chứng nhận đăng ký doanh nghiệp không?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": true,
+      "left_only": {
+        "fund-32-sell-destination": "Tiền bán chứng chỉ quỹ mở có thể về tài khoản chứng khoán của nhà đầu tư do chính họ chỉ định không?"
+      },
+      "pair": [
+        "B05-VR017",
+        "B05-H190"
+      ],
+      "right_only": {
+        "fund-34-4": "Mức giá dịch vụ tối đa và mức cụ thể của quỹ mở được tra ở các loại tài liệu nào?"
+      },
+      "shared": {
+        "sec-70": "Cơ quan nào có quyền thu hồi giấy phép thành lập và hoạt động kinh doanh chứng khoán của tổ chức thuộc điều luật này?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": true,
+      "left_only": {
+        "procedure-144": "Cá nhân phát hiện dấu hiệu tội phạm có thể trình bày tố giác bằng miệng hay bắt buộc phải viết?"
+      },
+      "pair": [
+        "B05-VR018",
+        "B05-H187"
+      ],
+      "right_only": {
+        "procedure-145": "Với một tin báo đã nộp, vai trò tiếp nhận và thẩm quyền giải quyết được phân biệt thế nào?"
+      },
+      "shared": {
+        "fund-34-3": "Khi quỹ mở mua lại một đơn vị, giá tính từ NAV tại mốc nào và phải trừ những khoản nào nếu có?"
+      }
+    },
+    {
+      "classification": "DISTINCT_REQUIRED_ISSUE_AND_AUTHORITY",
+      "decision": "KEEP_DISTINCT",
+      "includes_reserve": true,
+      "left_only": {
+        "civil-127": "Người bị dẫn dụ ký vì thông tin sai có thể yêu cầu Tòa án làm gì đối với giao dịch ấy?"
+      },
+      "pair": [
+        "B05-VR022",
+        "B05-H290"
+      ],
+      "right_only": {
+        "electronic-10": "Điều kiện dùng một thông điệp dữ liệu như bản gốc liên quan thế nào đến trạng thái toàn vẹn và khả năng truy cập?"
+      },
+      "shared": {
+        "invest-7": "Sau khi danh mục mới áp dụng, có thể xem danh mục ngành nghề có điều kiện là giấy phép của riêng doanh nghiệp không?"
+      }
+    }
+  ],
+  "group_merges": 0,
+  "kept_separate": 61,
+  "pairs": 61,
+  "replacements": 0,
+  "status": "ADJUDICATED_BEFORE_BENCHMARK"
+}
