@@ -1,5 +1,7 @@
 # B05 — Bàn giao triển khai truy xuất cho Agent
 
+Cập nhật sau bàn giao phần mềm nằm ở [phiếu review chất lượng B05](B05_QUALIFICATION_HANDOFF.md). Báo cáo dưới đây giữ số đo tại mốc đóng phần mềm.
+
 ## Kết luận
 
 Phần mềm R0–R2 đã được kiểm, gồm R2 chạy qua CORE/Agent, BGE-M3 nội bộ và PostgreSQL/pgvector bằng opt-in. Trạng thái chất lượng là `QUALITY_NOT_QUALIFIED`. Tập xác nhận mới chưa đủ số nhóm độc lập và còn ba ca lệch. Lexical giữ mặc định. Luật, classifier và dense index vẫn tắt. R3 `NOT_ADOPTED_ON_EVIDENCE`.
