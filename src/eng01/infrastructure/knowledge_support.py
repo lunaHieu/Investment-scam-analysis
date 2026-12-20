@@ -53,6 +53,62 @@ def nearest_background(background):
     return background.rsplit(". ",1)[-1]
 
 
+CHARTER_ADMIN_UPDATE = re.compile(
+    r"(?:ban sao|ban in|ban scan|tep|ho so|tai lieu) "
+    r"(?:(?:vua|da|duoc|da duoc|moi) )?"
+    r"(?:cat|luu|sap xep|dong dau|gui|chuyen tiep|dinh kem)\b"
+)
+CHARTER_TOPIC_SWITCH = re.compile(
+    r"ban cao bach.{0,20}(?:thay doi|sua doi|cap nhat)|(?:sua|doi|cap nhat).{0,18}ban cao bach"
+)
+CHARTER_REFERENCED_FUND = re.compile(
+    rf"{CHANGE_REFERENCE}\s+cua quy mo (.+?)(?=\s+theo\b|,|$)"
+)
+
+
+def _charter_antecedent(clause, background):
+    recent = background.rsplit(". ", 2)[-2:]
+    named_fund = CHARTER_REFERENCED_FUND.search(clause)
+    if named_fund:
+        fund = re.compile(r"\bquy mo " + re.escape(named_fund[1]) + r"\b")
+        events = [part for part in recent if fund.search(part) and re.search(CHARTER_CHANGE, part)]
+        return events[0] if len(events) == 1 else ""
+    if (len(recent) == 2 and CHARTER_ADMIN_UPDATE.match(recent[-1])
+            and not re.search(r"\b(?:quy mo|dieu le|ban cao bach|giay phep)\b", recent[-1])):
+        return recent[-2]
+    if sum(bool(re.search(CHARTER_CHANGE, part)) for part in recent) > 1:
+        return ""
+    return recent[-1]
+
+
+PURCHASE_ORDER = r"(?:(?:(?:thuc hien|ky|dat|gui) )?(?:(?:ca|viec|ca viec) )?lenh mua|mua chung chi quy)"
+PAY_ON_BEHALF = r"(?:thanh toan|tra tien|chuyen tien|nop tien) thay"
+THIRD_PARTY = (r"(?:(?:mot )?(?:nguoi|ben|phap nhan|to chuc|ca nhan) khac|(?:mot )?ben thu ba"
+               r"|mot (?:phap nhan|to chuc)(?: ngoai nha dau tu)?)")
+SHARED_PAYER = re.compile(
+    rf"(?:^|\b(?:neu|khi|truong hop)\s+){THIRD_PARTY}\s+"
+    rf"(?:(?:dung ra|vua|thuc hien ca viec)\s+)?{PURCHASE_ORDER}\b[^,.]{{0,70}}"
+    rf",?\s+(?:va|roi|lan|cung|vua)\s+(?:(?:cung|dong thoi|tu minh)\s+)?{PAY_ON_BEHALF}\b"
+    rf"|\blenh mua\b[^,.]{{0,55}}\b(?:va|lan)\s+(?:khoan |viec )?thanh toan "
+    rf"(?:(?:deu|cung) )?do {THIRD_PARTY}\s+(?:thuc hien|dam nhiem) thay\b"
+)
+PAYMENT_SCOPE = re.compile(rf"\b(?:{PURCHASE_ORDER}|{PAY_ON_BEHALF}|tu thanh toan)\b")
+ORDER_FIELDS = re.compile(
+    r"\bphieu lenh\b|\b(?:chung tu|xac nhan)\b.{0,85}"
+    r"\b(?:ghi(?: nhan)?|neu|the hien|bao gom|nhan dien|dinh danh)\b"
+)
+
+
+def _has_shared_payer(clause, background):
+    # The latest payment scenario controls. Field-only requests can refer back to it.
+    for segment in reversed(background.split(". ") + [clause]):
+        if SHARED_PAYER.search(segment):
+            return True
+        if not COMMAND.match(segment) and PAYMENT_SCOPE.search(segment):
+            return False
+    return False
+
+
 # Conditions are searched within a clause and its immediate background.
 def required_aspects(clause, background=""):
     text = clause
@@ -89,13 +145,12 @@ def required_aspects(clause, background=""):
             aspects.add("purchase_destination")
         if has(r"ky danh") and has(r"tai khoan|nhan tien") and base(r"mua|thanh toan") and not base(r"tien ban"):
             aspects.add("nominee_purchase")
-        if has(r"paid|xac nhan|can cu|bang chung|chung tu") and has(r"thanh toan") and base(r"mua") and not has(r"ban goc|chung cu dien tu"):
-            aspects.add("purchase_proof")
-        third_payer = base(r"nguoi khac|ben khac|phap nhan khac|thanh toan thay|tra tien thay|ben tra thay")
-        record_fields = has(r"phieu lenh|nhan dien|ghi nhan thong tin|ghi (?:khoan tien|so tien|ten)|chung tu.{0,22}ghi")
-        if third_payer and record_fields and base(r"mua"):
-            aspects.discard("purchase_proof")
+        record_fields = ORDER_FIELDS.search(clause) is not None
+        if record_fields and _has_shared_payer(clause, background):
             aspects.add("third_payer")
+        elif not record_fields and has(r"paid|xac nhan|can cu|bang chung|chung tu") and has(
+                r"thanh toan") and base(r"mua") and not has(r"ban goc|chung cu dien tu"):
+            aspects.add("purchase_proof")
         payment_route = has(r"tai khoan|dich nhan|nhan o dau|chuyen vao dau|tien ve dau")
         if (payment_route or (not payment_time and has(r"tien ve|nhan tien"))) and base(r"tien ban|ban chung chi|ban lai"):
             aspects.add("sale_destination")
@@ -104,10 +159,11 @@ def required_aspects(clause, background=""):
         charter_report = (has(r"\bhan (?:gui )?bao cao\b|bao cao.{0,30}(?:may ngay|bao lau|bao nhieu ngay)")
                           and base(CHARTER_CHANGE)
                           and not has(r"ban cao bach|hoat dong dinh ky"))
+        charter_event = _charter_antecedent(clause, background)
         inherited_approval = (has(CHANGE_REFERENCE) and has(rf"\b{APPROVAL_ACTION}\b")
-                              and re.search(CHARTER_CHANGE,previous)
-                              and not CHARTER_PENDING.search(previous)
-                              and not re.search(r"ban cao bach.{0,20}(?:thay doi|sua doi|cap nhat)|(?:sua|doi|cap nhat).{0,18}ban cao bach",previous)
+                              and re.search(CHARTER_CHANGE, charter_event)
+                              and not CHARTER_PENDING.search(charter_event)
+                              and not CHARTER_TOPIC_SWITCH.search(charter_event)
                               and not has(r"ban cao bach|giay phep"))
         if (has(CHARTER_CHANGE) or has(rf"{APPROVAL_ACTION}.{{0,18}}dieu le") or charter_report or inherited_approval
                 or (has(rf"^(?:vay )?ai (?:co (?:quyen|tham quyen) )?{APPROVAL_ACTION}$")
@@ -214,6 +270,12 @@ REPORTED = re.compile(r"\b(?:noi|bao|gui tin|tin nhan|ghi|ke|thong bao)\b")
 QUOTE = re.compile(r'“[^”]*”|«[^»]*»|"[^"]*"')
 
 
+PURCHASE_BEFORE_COORDINATION = re.compile(
+    rf"\b{PURCHASE_ORDER}\b[^,.?;]*,?\s*$"
+)
+PAYMENT_AFTER_COORDINATION = re.compile(rf"^(?:(?:cung|dong thoi|tu minh) )?{PAY_ON_BEHALF}\b")
+
+
 ORDER_DOCUMENT_LEFT = re.compile(r"\b(?:phieu lenh|chung tu)(?: (?:mua|thanh toan))?\s*$")
 CONFIRMATION_FIELDS = re.compile(
     r"^xac nhan\s+(?:(?:hoan tat )?thanh toan\s+)?"
@@ -235,7 +297,12 @@ def _fragments(question):
     for edge in BOUNDARY.finditer(text):
         if any(lo <= edge.start() < hi for lo,hi in quotes):
             continue
-        if _joins_documents(text[start:edge.start()],edge.group(),text[edge.end():]):
+        left, separator, right = text[start:edge.start()], edge.group(), text[edge.end():]
+        if _joins_documents(left, separator, right):
+            continue
+        if (separator.strip(" ,") == "va"
+                and PURCHASE_BEFORE_COORDINATION.search(left)
+                and PAYMENT_AFTER_COORDINATION.match(right)):
             continue
         segment = text[start:edge.start()].strip(" ,.;?")
         if segment:
