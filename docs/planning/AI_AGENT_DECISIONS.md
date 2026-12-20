@@ -1,3 +1,5 @@
+B00 đồng bộ đã ghi nhận duyệt kế hoạch tổng thể qua hội thoại. Bảng DP dưới đây là snapshot đề xuất trước đây. Các metric/provider có phạm vi phê duyệt riêng được đối chiếu khi khóa release; kế hoạch đã duyệt không tự chuyển các bản ghi approval sang quyền kích hoạt. Xem [sổ duyệt hiện hành](../../reports/B00_PLAN_AUTHORIZATION.json).
+
 # Gói quyết định B00 — bốn khối
 
 [Đã có số/ngân sách/phương án cụ thể trong gói B00; bảng dưới giữ vai trò danh mục quyết định.](B00_DECISION_PACKAGE.md)

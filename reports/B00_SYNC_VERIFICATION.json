@@ -1,0 +1,212 @@
+{
+  "status": "PASS_WITH_DOCUMENTED_FINDINGS",
+  "source_baseline": "1402d7a5863a6b6f0d5e6359ae587a59489de6d9",
+  "checks": {
+    "backlog": {
+      "count": 79,
+      "unique": true,
+      "statuses": {
+        "DONE": 21,
+        "IN_PROGRESS": 35,
+        "NOT_STARTED": 22,
+        "REVIEW": 1
+      },
+      "updated": 26
+    },
+    "queue": {
+      "count": 71,
+      "unique": true
+    },
+    "ui": {
+      "count": 22,
+      "unique": true
+    },
+    "lifecycle": {
+      "count": 48,
+      "unique": true
+    },
+    "metrics": {
+      "count": 34,
+      "unique": true
+    },
+    "metric_json_csv_parity": "34/34 exact match; historical approval state preserved",
+    "block_dag": true,
+    "queue_dag": true,
+    "open_backlog_coverage": {
+      "open": 58,
+      "unmapped": []
+    },
+    "block_matrix": "13 states match current plan and evidence paths exist",
+    "missing_historical_evidence": {
+      "status": "DOCUMENTED_MISSING",
+      "items": [
+        {
+          "task_id": "RUL-06",
+          "path": "data/evaluation/fin_e3_public_review_v1_approved.csv"
+        }
+      ]
+    },
+    "historical_decision_package": {
+      "status": "PREEXISTING_MD_ADDENDUM_DIFFERS_FROM_V1_LOCK",
+      "files": [
+        {
+          "path": "docs/planning/B00_DECISION_PACKAGE.md",
+          "locked": "bb6680384bef40a0c35231d38477a88d0af082d73408b85b4b0daec7676a5681",
+          "current": "6822a285caec10c530cbcce2087a0436f12c787193f0d616c7a14450383dd850",
+          "matches_lock": false,
+          "unchanged_from_baseline": true
+        },
+        {
+          "path": "docs/planning/B00_DECISION_PACKAGE.json",
+          "locked": "949cbd9c8b07bf51bf873a2ce40c22dc562194bd57397962e5dd9d30d152a449",
+          "current": "949cbd9c8b07bf51bf873a2ce40c22dc562194bd57397962e5dd9d30d152a449",
+          "matches_lock": true,
+          "unchanged_from_baseline": true
+        },
+        {
+          "path": "docs/planning/B00_METRIC_GATES.csv",
+          "locked": "c6a6a3c2311ccaec273a3e3ba8ad9e7f83f8d78fdc41c33d69d100c2aa11c4fa",
+          "current": "c6a6a3c2311ccaec273a3e3ba8ad9e7f83f8d78fdc41c33d69d100c2aa11c4fa",
+          "matches_lock": true,
+          "unchanged_from_baseline": true
+        },
+        {
+          "path": "docs/planning/B00_METRIC_GATES.md",
+          "locked": "0e1a8ff922b1f67c5c673390f492b2c04652fde87c0c54add854ddafa215ae04",
+          "current": "0e1a8ff922b1f67c5c673390f492b2c04652fde87c0c54add854ddafa215ae04",
+          "matches_lock": true,
+          "unchanged_from_baseline": true
+        }
+      ],
+      "cause_commit": "103ada5",
+      "release_policy": "Pin current approval scope and digest before release; preserve historical snapshot."
+    },
+    "source_defaults": {
+      "detection_rules_disabled": 9,
+      "scenario_ml_enabled": false,
+      "default_retriever": "FusionKnowledgeRetriever lexical corpus; unchanged",
+      "live_service_env": "NOT_INSPECTED"
+    },
+    "scope": "Only docs/reports differ from source baseline",
+    "evidence_files_hashed": 108,
+    "changed_markdown_links": {
+      "checked": 65,
+      "missing": 0
+    }
+  },
+  "evidence_hashes_canonical_lf": {
+    "contracts/CaseInput.schema.json": "ac66524ce855e45f56b37227de6e6da5498d3f4aa006e9a5e930a7e249f6dabf",
+    "contracts/ModelManifest.schema.json": "4b4b0c02ac1e0eef287f989d30208c5c4ea330da6387f27f2061f717d3e3ed9c",
+    "data/manifests/eng01_ml_kaggle_v1_manifest.json": "0166ac11f7ff79af4e96b71294fb62dcffdf21d99dd5439696469dc5173dcf9f",
+    "data/manifests/eng01_ml_kaggle_v1_split_manifest.json": "3f73d325c7a9e34387d42a3327459fb9891a233cf996f13758b534585b0a7bf6",
+    "data/manifests/mendeley_v2_source_review.json": "a4e3a79b1d0263575fc060fef5645225e844aa0de10a2ca33d82294a903e9c0b",
+    "data/reference/core020_permitted_v1/manifest.json": "d17855ccc8df5640bfd94e949d8dbb6d0aeb1068f3a6bfa7c4d883dfa69860ed",
+    "data/reference/kn_b05_block_b_v2/RIGHTS.md": "9517c63f52e4fd4d68e0cd928a3f64f5b4ce3fc2cd565cc4e72c637c05c18406",
+    "data/reference/kn_b05_block_b_v2/manifest.json": "7a55e00d7264b98656550a5b06a8fb5a8ef0843626d266296b6d1122d76adb4c",
+    "data/reference/kn_uts_vlc_v1/manifest.json": "8993af592f7f609e47439011b587eef5e2521c07acc69995b6a5797dad1a1389",
+    "docs/CONTRACT_DECISIONS.md": "0a2b4262c0a702b086007b6b4939f46ce4205a33cbf80dd70d76af0b8a38706f",
+    "docs/DATABASE.md": "4a313f6b521a09eb74babbe5c90881d12159dddff3b213ace43e85b2bd89263f",
+    "docs/KN_EMBEDDING.md": "0ea20778b4529366c58602fdc3e3075a046ed829fe239e49d2fc2751827b2e78",
+    "docs/LOCAL_SETUP.md": "2845b5259c89c9f1b9d5dd72dc23efa13e00e505211144fc8a538c59551fb9a7",
+    "docs/adr/002-knowledge-embedding.md": "97191ac598500e167d1d9d1e5f0e7d26db7d87139247a254bbce5649f49109e5",
+    "docs/baseline/05_NANG_CAP_RULEBASE.md": "f3ebde4688ded37da7544c7ea4914b41372de7ce1c52be658258d1a0f7ff91b8",
+    "docs/planning/AI_AGENT_UI_COVERAGE.csv": "620bf0c9734d794c7d644f6521fa7c473d703bb78bcf8cb21610e9e905cbdc32",
+    "docs/planning/PROJECT_COMPLETION_BLOCKS_PROPOSAL.md": "fb28c2c2e862e568ffd9eeccf317d8f1d8ccd7b3c811dd19d59775658ff87368",
+    "docs/planning/work-packets/B07.md": "007ab9b5388fa8b77278555bd153ffb51499d5bd708ebf92e9aa1aeba175a9ae",
+    "docs/planning/work-packets/B12.md": "651e34c414f2e302ad041794a5d0b833560fcf29d6b452483b5f604c69137f82",
+    "docs/rulebase/v0.2/EVALUATION.md": "3c0f14259ad04af3d62e1eb762e4116cc604607b0e7958cfa4b68157d352f371",
+    "frontend/package-lock.json": "d5516c5bd741de105ac61ac9b4b456233ff218ac1865f1cf6aa25e9f3a0df3ed",
+    "reports/AGENT_CONTEXT_PILOT.md": "db8ba18b9f084113b0dc846566c2f62c9e458769f88d1b23078fd61d56a0139b",
+    "reports/AGENT_KNOWLEDGE_DEFAULT_RESULTS.json": "afd8cf4b4cb229cac1f1199f2105681648b107d286cc719090e13542cf6060b1",
+    "reports/AGENT_KNOWLEDGE_PREVIEW.md": "d8eb2cc4ccf2fa401b432337ad5a526d9400cba28901d06a483e560156bfd1d7",
+    "reports/AGENT_VERIFICATION_INTEGRATION.md": "d54ca32cc84af93a6697c396e2c7ab3a0e98c0c8d24c95f92640d95a7fc58ab9",
+    "reports/ANALYSIS_ORCHESTRATION.md": "b19a9ce589beffb8c31e1e280dcc9946545578aaee649455b2815a8a58154b02",
+    "reports/ASSESSMENT_INPUT_COMPLETION.md": "3900598dbdf45c9a40356bb79895df355739618940fa7cc30b7c4c3b924eb811",
+    "reports/B00_IMPLEMENTATION.md": "6c44fdb94b3185de0dfcf16a3c7dc1061e64782e4331b4968679b38f28a30cb2",
+    "reports/B00_RELEASE_REVIEW.json": "ce03425abda2c925b66eb06e3889190788a4bb0f023c8740454dd7c3700a9b57",
+    "reports/B02_IMPLEMENTATION.json": "bf95ed8707660683e83bcffb7c7a22cf57ed243f7c83eb1983c73bba242f37ab",
+    "reports/B02_IMPLEMENTATION.md": "08531005163cb3a0651122ff853f0378603a8dbb10963f51b16d72b25c688c4a",
+    "reports/B04_FIX_ACCEPTANCE.md": "54e31e6e80711d33d49e5cc5e6fbda736a42d6adce528a8634f1c12083965a5d",
+    "reports/B04_IMPLEMENTATION.md": "72e579001b4b0fc1f3abe39bf1ddb15e9c02693013fc3d20a8a490409509c059",
+    "reports/B04_QUALITY_RECHECK.md": "bc1915a7b65ec9c39565f9a16c9d52454604c68b07166864fe3f8e7f6ecd69c3",
+    "reports/B05_CONFIRMATION_R3_HANDOFF.md": "bbeef0d42d22e021bbf4812254c092b9c3625dfd5076d2bc24b68ac653f58f24",
+    "reports/B05_CONFIRMATION_R3_RESULTS.md": "6c100625af9e17db3805c29768ff3360eee1653f9a3198c1fc09737dd48c0c58",
+    "reports/B05_IMPLEMENTATION.md": "ce8e7bc807e2d12c2ebb2d2a7296900a0c82a6212c61a9996763ea7eeeed1138",
+    "reports/B05_QUALIFICATION_R1_RESULTS.md": "12015aa40e01c3bcb4259799a85e9a6074126d9bd50594b68d649108399f79fa",
+    "reports/B05_REPAIR_V17_RESULTS.md": "617497900d56223f3d0477fd13c788d948e89751f7611b92b7c5fe688ce48b69",
+    "reports/B05_STRUCTURED_REQUIREMENTS_HANDOFF.md": "7fb6c4c28a5ed74a4f5d9649548b030ea67e62b4ee2a76e9c8ac81e603022b15",
+    "reports/B05_V19_CONFIRMATION_RESULTS.md": "2bf7a4a5ba472df1ae291c6bd62fef25c0b41fcb0c4509d9f7ced30fca3ad1ee",
+    "reports/B05_V19_REPAIR_AND_REVIEW.md": "a01d3743b86f091bce224b679095f1a2aac239e17308e7be78163968e1e08a35",
+    "reports/BE08_CASE_ACCESS.md": "652c499c96cec91d808190d869f66826fb5e2f5742757f3e00d3e649b1e4492f",
+    "reports/BE09_CASE_FEEDBACK.md": "8f0204fcbfad97c40cd7425f8ce85023ce5027ffc93bdc7d7187be0e4bfa0a61",
+    "reports/BOOTSTRAP_VALIDATION.md": "d38116e4da6b67f0bc14b174aa55fa45bd0aa248ad96bc0149c0ad07f55917c4",
+    "reports/CASE_INPUT_CONTRACTS.md": "49af8eaebb3fe8bee3c123678286c5c32eaff5a336c979eb686b9602d34d7cd3",
+    "reports/CORE_020_BENIGN_ACCEPTANCE.md": "88613e87e51a198b915df32dc43bf79000ad797bdadca82c4e051c3777c21ec8",
+    "reports/CORE_020_BENIGN_RESULTS.json": "977b3864e91ab6ec3d9c0208f6ae4bef52c65ea01ab8d466b63a467d7e682b14",
+    "reports/CORE_020_CE_RESULTS.json": "3b9aebdb748cf7343153cc33d9c635ae729c4083ab8f261132b3b6da8023e99f",
+    "reports/CORE_020_DE_ACCEPTANCE.md": "8fb228119155d7c00557e12848d06f958e10123076b6c52e1634496581a9ce6b",
+    "reports/CORE_020_DE_REVIEW_627829D.md": "af6ee11420b30e43f6fb4505a9352c61c5c69e238bca1dabf927ef277f4bc230",
+    "reports/CORE_021_ACCEPTANCE.md": "cf3f7dcca8f95e1d6e098116a9e647560900cdc31ad3e1de1ad6594385a1bc62",
+    "reports/CORE_021_RESULTS.json": "72f22d5a95d6bdb453b6a927b49b123f7dc48aa98f18616d66dcf08911c5de20",
+    "reports/CORE_022_ACCEPTANCE.md": "d662f2d850d2d8d4c41cd68e807b79113620d1a906636b23e41a0005b4e288c0",
+    "reports/CORE_022_RESULTS.json": "31f3136ae19d811b4d5e71e0fbe6b4af24d3d275e1866c0c11c5c85067ff32d4",
+    "reports/CORE_023_ACCEPTANCE.md": "1d6b7353369b43967d7abb3e6352b0d7267114da033f8bc960113bac115f9cc8",
+    "reports/CORE_023_RESULTS.json": "07ec59646f3340ddb1bc275548ef3d9fd9a5bcb8136506d43d2922aa72dfc31f",
+    "reports/CORE_024_ACCEPTANCE.md": "17c202b89990c29f53dc4be7f494d13d3131b6f4c4918fdeb2113b053dcd32ba",
+    "reports/CORE_024_RESULTS.json": "5187422ca0b110f87f784eb19c7c56c3fdbe6bff6e2991de41aad0ee8b4dff13",
+    "reports/DATABASE_HARDENING.md": "8a8f2b91fced2a3a0e917dd36c2b63ca063c8fdfecec9b10ddc097979d80f921",
+    "reports/FE05_AGENT_WORKBENCH.md": "65f1abbf681db073ca7b1a6f0f42b35f282b0006304afb460e2be601a3dafa1f",
+    "reports/FE06_CASE_HISTORY.md": "34302fe87734be059bafe4c1b4aaee7b710d7f82b32838dccd818edeab9d22e7",
+    "reports/FIN03_FIN04_INDEPENDENT.md": "d1cb9502f780d94883510f6ab6a76a068d87de40d35ca89023a62cde5647ae6a",
+    "reports/FIN_E2_HOLDOUT_V1.md": "b3f5ff83db6d38ca2759524af5047b8b73be0741cbc9de56deed34566f769545",
+    "reports/FIN_GRAMMAR_V2.md": "4697a702ca67a0d155207ab2b4760004b382fbd36e50d1632ce8564097074f4a",
+    "reports/FIN_R01_PILOT_COMPLETION.md": "5014062b228856d7401058c737056f13d10c36dc1763e9f4d96b3dd700bbc13f",
+    "reports/FIN_R02_R05_E3_COMPLETION.md": "fd5d6abf52794628458ccba71b4f570db1c32dab4ec90f89a31b0efe0a7198ac",
+    "reports/FIN_SCOPE_V1.md": "fabdd937495b13b7581dfb793d563b7de669c331619e39c2b9361e472be41716",
+    "reports/FIN_TRUST_CHALLENGE_V1.md": "c42788716bdcf7233b5b760fc6ac9222f63f7b95f583b2443535ff58b5da80b3",
+    "reports/FIN_TRUST_QUALITY_HARDENING_V1_7.md": "1e6ac1a3b380bcd25d72b56065c75d2a5e8ff1c68c2b4854c41422230266265f",
+    "reports/FIN_TRUST_SCOPE_V1_5.md": "5beca4f7a92bf90b5c9120dceb99a05126f548e8ab0ed6a4ea8721eaea2a2591",
+    "reports/FIN_TRUST_V3.md": "25e3673ec8334573bc7667d81d9189c1d42a785f5f9e9689da21d31a29c2f38b",
+    "reports/FIN_URL_EXTRACTOR.md": "b157d8fd95c0b613e1b2936ba8c391b6603edbbf306d8a0eeb8c6d8e7089c318",
+    "reports/INPUT_NORMALIZATION.md": "6c67df58e8162341527e56db59c14690925a7c0b7a9deaf7cf358e5b12eff7c1",
+    "reports/LOCAL_SETUP_STATUS.json": "8f339bce4ba190934ae64acd48064dece2b8cf7fc8eb7b4a5c19c18d45c2041a",
+    "reports/LOCAL_SETUP_VALIDATION.md": "5abad6b0565f1beea256e2c9da2f85b7e0df73e365f259622a7793b7ef7fd637",
+    "reports/ML_KAGGLE_DATA_ACCEPTANCE.md": "69d987818a4e65f66614fc56dd43fd18909ed4600fd0ea61cb9edb63a2c58817",
+    "reports/ML_KAGGLE_INTEGRATION.md": "78d5061211a2bae993c81f283b6269bf2fdee248b7f293aa8cc109752584469b",
+    "reports/ML_KAGGLE_RESULTS.md": "e18facfbaf5539a19e441286213c70d4cea7dfcde6e64355e46a7a33e162e041",
+    "reports/MVP_V1_WORK_INVENTORY_2026_12_17.md": "96186dc86d269f7c6e829e7e05c2158ba13f9656d1b1f6178b5b1ce2c160d852",
+    "reports/RULEBASE_REVISION.md": "7ed7957ecf08a479bb9d628c2ae6d58ccc029f133d693bc97e6deb5295b9d7d9",
+    "reports/acquisition_status.json": "d68d4b9780a8462403079886db076eb32234edf2889991e7e955cdfbff7e4c99",
+    "requirements.lock.txt": "f244bca3a9d96d99cc6f648bc98a00b2cac0608282d81e2add54af68e384201f",
+    "specs/009-agent-knowledge-preview/spec.md": "1f13a8245790ef88e260369cb1bf286fcbde796449c93ccd9e6676128eb67193",
+    "specs/010-agent-verification/plan.md": "c1aeef39265eec00f40a14d210e267dda6be4ee5de726c56261000106e209797",
+    "specs/010-agent-verification/spec.md": "208664c459198a72a1045ffb6711adf24a866ffc882426c6574dc058550e0589",
+    "specs/010-agent-verification/tasks.md": "fd90faafb79f473d9e1428038c1e1e761b226525c9884035dcca03322a9abebb",
+    "specs/020-core-routing/acceptance-and-next.md": "2ccd9f751d0b30514a6ad58e31d2cf83ac3cd5b25cf6a7b9a1a5311207b76ea9",
+    "src/eng01/api.py": "7ddf7467f9df6e7e7d33b871781fe9d4a7efc805125e16356960da4194b973f7",
+    "src/eng01/application/core_scenario_session.py": "d964e5417ebafd97d668b0942392bd20e733163246d1226e0a0820302a781ad5",
+    "src/eng01/contracts/case.py": "9d005b6d8b46deabb6874f2d20780c75ea5d2eddc6f8da546a583457264c2005",
+    "src/eng01/contracts/reference_requirements.py": "c88f9dac480ba10b29fcf1a8fb1174462e573ab5065f8d19a8cc9aabba03d77c",
+    "src/eng01/domain/decision.py": "85751a4a2225a76d81a91fc92b3009ecdb02eebb45b22fbb49e4723bd3921581",
+    "src/eng01/domain/normalization.py": "2f21ad0ed9e8832fa76702e58d872ad3605e865fc4c0ea5c34bc9fba47d9a706",
+    "src/eng01/domain/url_observations.py": "9cb4940f258716d7fa460dde799bebecd0e3ce9979dff07364f74c036ea33ea5",
+    "src/eng01/infrastructure/ml_inference.py": "9cd3e95c861637c579a7f01a9990c73dcf9c751d84493aa4f3d84f74ca19dff1",
+    "src/eng01/infrastructure/retention.py": "b9f96c7275ad6c6eb7bb34664f9b03757e0d35b1d592266b5938fa1b4e8c065c",
+    "src/eng01/infrastructure/verification_store.py": "45b0ea56d77b9258a19d25c0d6aacb1ed9defaf7c5c27d382554cf10903ee15e",
+    "src/eng01/interfaces/http/app.py": "acda70577622da6815a87670d414ea52bebeb139038f7135a8a0c6be816a4078",
+    "src/eng01/mlops/dataset.py": "b22cf7c22590d00bc831c82f7e3eebbf6019693365881a75675126df735a6fd0",
+    "src/eng01/mlops/export.py": "f3eba66b38df9f3452cf443f3012710963b44467c84ced5436e6d082977be93f",
+    "src/eng01/mlops/runner.py": "c863159076e3a04b11dc0a83fdfdb5a5ade134eeef42aba2b057594a0696a450",
+    "src/eng01/rulebase/catalog.json": "69476efc307c15d870b1a230ad5cbb6114ed31a0e456c4e80004b4508b48b1bb",
+    "tests/test_case_contracts.py": "6492c93454359ddc89aa19908d65af6d0e1b76dc18209df08aa12d879476668b",
+    "tests/test_db_integrity.py": "cbbbe799ea49a7d53dc46f6d48d003b4579b5b9fdf6f6f9e6a5ad95f854f4fe9",
+    "tests/test_fin_candidates.py": "d68142c09b518b866161505c2160708b41b69a081a2835c7bae3ead9083129ce",
+    "tests/test_fin_return.py": "48cd3831ee125a9930df31826d5e1331d56fd40df67b76a6fd59a34452da1c06",
+    "tests/test_normalization.py": "fcb6b6e3e25a5a39a47aa9a0cf9350dabce68adc19f4521a1925b0ad0c1032b2"
+  },
+  "limitations": [
+    "Document audit only; no application tests, database runs, provider calls, training or B05 evaluation.",
+    "ML bundle absent; four original v6 files remain missing per prior data report.",
+    "Historical RUL-06 annotation missing in this checkout; old DONE statuses are not runtime revalidation."
+  ]
+}

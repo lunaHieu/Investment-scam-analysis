@@ -1,6 +1,6 @@
-﻿task_id,title,owner,after,check,backlog,evidence_stem,status,tested_commit,report
-B00.01,Chốt mốc bàn giao,BE + cả bốn khối,—,DOC,FND-02 FND-03,baseline,PLANNED,,
-B00.02,Rà quyền và ngưỡng,BE + cả bốn khối,B00.01,DOC,VAL-01,decisions,PLANNED,,
+task_id,title,owner,after,check,backlog,evidence_stem,status,tested_commit,report
+B00.01,Chốt mốc bàn giao,BE + cả bốn khối,—,DOC,FND-02 FND-03,baseline,DONE_DOC_AUDIT,1402d7a5863a6b6f0d5e6359ae587a59489de6d9,reports/B00_CURRENT_STATE.md
+B00.02,Rà quyền và ngưỡng,BE + cả bốn khối,B00.01,DOC,VAL-01,decisions,DONE_DOC_AUDIT,1402d7a5863a6b6f0d5e6359ae587a59489de6d9,reports/B00_CURRENT_STATE.md
 B01.01,Kiểm kê nguồn Anti,Anti,B00.02,DATA,MLO-01 MLO-07,source-audit,PLANNED,,
 B01.02,Chuẩn hóa và gom trùng,Anti,B01.01,DATA,MLO-02,duplicates,PLANNED,,
 B01.03,Khóa bốn tập,Anti,B01.02,DATA,MLO-03,split-lock,PLANNED,,

@@ -1,5 +1,7 @@
 # Gói giao việc ENG01 cho model có cửa sổ ngữ cảnh nhỏ
 
+> B00 đã đối chiếu lại tại source 1402d7a. Xem [hiện trạng](../../../reports/B00_CURRENT_STATE.md) và [ma trận block](../../../reports/B00_BLOCKS_CURRENT.csv) trước khi giao việc. QUEUE là phân rã 71 task; các dòng PLANNED ngoài B00 là trạng thái giao việc cũ, không chứng minh chưa có code. baseline_state của traceability và prototype_evidence_scope của UI là mô tả lịch sử. Khi giao trọn block, lưu log từng task và báo cáo một lần cuối block theo chỉ dẫn chủ dự án.
+
 Đây là kế hoạch giao việc trên mốc 95092a1. Không có task triển khai nào được tự động duyệt bởi tài liệu này. Mã Bxx.nn là mã điều phối trong gói này. Khi đối chiếu kế hoạch cũ, dùng tên đầu ra thay vì suy từ số thứ tự.
 
 [71 prompt dùng riêng từng task](PROMPTS.md) · [Mẫu báo cáo bắt buộc](REPORT.md)
@@ -7,13 +9,13 @@
 ## Prompt dùng ngay
 
 ```text
-Bạn là người thực hiện task ENG01. Task đầu tiên là B00.01. Chế độ mặc định là một task.
+Bạn là người thực hiện task ENG01. Thực hiện trọn block hoặc dải task đã được giao; không tự quay lại B00 đã hoàn tất kiểm tài liệu.
 Đọc AGENTS.md, docs/planning/work-packets/README.md và REPORT.md. Tra dòng task của bạn trong QUEUE.csv, chỉ đọc thẻ tương ứng trong Bxx.md, hợp đồng liên quan và báo cáo tiền nhiệm. Kiểm tra repo, branch, HEAD và git status trước sửa.
 Thực hiện đúng đầu ra, tự kiểm đối chứng, sửa nguyên nhân nếu có lỗi và kiểm lại trên commit. Không mở rộng phạm vi hoặc sửa nhãn để đạt chỉ số. Không ghi đè công việc model khác.
-Ngay khi kết thúc từng task, gửi báo cáo tiếng Việt theo REPORT.md ngay trong chat, lưu bằng chứng trên E và cập nhật HANDOFF. Không chỉ báo “đã chạy xong”. Nếu được giao cả block, tiếp tục task đủ điều kiện kế tiếp sau mỗi báo cáo, không xin duyệt lẻ. Nếu bị chặn, báo đúng nguyên nhân, chuyển sang phần độc lập trong phạm vi đã giao. Không tự triển khai block chưa duyệt.
+Lưu bằng chứng và nhật ký sau từng task trên E, cập nhật HANDOFF. Khi được giao cả block, tiếp tục task đủ điều kiện kế tiếp và gửi một báo cáo cuối block theo REPORT.md; không xin duyệt lẻ. Nếu bị chặn, báo đúng nguyên nhân, chuyển sang phần độc lập trong phạm vi đã giao. Không tự triển khai block chưa duyệt.
 ```
 
-Thay B00.01 bằng mã hoặc dải đã giao. Khi chuyển model, gửi câu “Tiếp tục theo docs/planning/work-packets/README.md và reports/local/HANDOFF.md, đối chiếu HEAD rồi làm task chưa xong trong phạm vi đã duyệt. Báo cáo ngay sau từng task theo REPORT.md.”
+Thay B00.01 bằng mã hoặc dải đã giao. Khi chuyển model, gửi câu “Tiếp tục theo docs/planning/work-packets/README.md và reports/local/HANDOFF.md, đối chiếu HEAD rồi làm task chưa xong trong phạm vi đã duyệt. Lưu tiến độ từng task và báo cáo một lần sau toàn block theo REPORT.md.”
 
 ## Chia việc và thứ tự
 
@@ -33,13 +35,13 @@ Thay B00.01 bằng mã hoặc dải đã giao. Khi chuyển model, gửi câu �
 | [B11](B11.md) | 4 | Kiểm toàn hệ thống, phục hồi và gói phát hành |
 | [B12](B12.md) | 3 | Giám sát, thu hồi và xử lý sự cố |
 
-[QUEUE.csv](QUEUE.csv) là danh sách giao việc. [COVERAGE.md](COVERAGE.md) đối chiếu 59 dòng backlog đang mở. [Kế hoạch tổng](../AI_AGENT_DELIVERY_PLAN.json) và [spec](../../../specs/025-product-delivery/spec.md) giữ phạm vi gốc. Đường dẫn source tính từ gốc repo.
+[QUEUE.csv](QUEUE.csv) là danh sách giao việc. [COVERAGE.md](COVERAGE.md) đối chiếu 58 dòng backlog đang mở. [Kế hoạch tổng](../AI_AGENT_DELIVERY_PLAN.json) và [spec](../../../specs/025-product-delivery/spec.md) giữ phạm vi gốc. Đường dẫn source tính từ gốc repo.
 
 - Sau B00 có ba nhánh độc lập. Anti làm B01 và bàn giao cho B03. Nhánh CORE rà B02. Nhánh KN rà B04. Dùng checkout riêng khi cùng sửa file. Chỉ một người tích hợp cập nhật hàng đợi chung sau khi nhận báo cáo.
 - B05 → B06 → B07 có thể tiến hành độc lập với tiến độ train của Anti. B08 hợp nhất sau B03, B06, B07 và B02. B09 và B10 dùng API đã chốt, chia sẻ file nên tránh sửa cùng lúc. B11 kiểm xuyên suốt rồi B12 diễn tập.
 - Cột after là thứ tự khuyến nghị. Đầu ra đã được kiểm ở commit trước được dùng lại khi đúng phiên bản. Thiếu nhãn thật chặn kết luận chất lượng, không chặn viết code, test bằng fixture hoặc kiểm phần mềm độc lập. Không xây lại B04 và không tự thay phần train của Anti.
 - Trong mỗi block, task cuối tổng hợp các điều kiện và bằng chứng của cả block. Mỗi tiêu chí chưa đạt phải có mã task theo dõi. Task chỉ kiểm tài liệu có thể hoàn tất bằng báo cáo đối chiếu. Không tạo commit rỗng.
-- B05 đang chờ duyệt. Trước khi triển khai đọc [phương án chi tiết](../../superpowers/plans/2026-12-19-b05-retrieval.md). Chỉ dẫn báo sau từng task ở đây thay cho chỉ dẫn dồn báo cáo cuối block trong bản cũ.
+- B05 đã có structured requirements, chưa đạt chất lượng; 48 ca chờ review. Không tự mở thêm vòng sửa B05. Theo [kế hoạch đã duyệt](../PROJECT_COMPLETION_BLOCKS_PROPOSAL.md), phần mềm B06 có thể dùng contract và fallback rõ trạng thái.
 
 ## Một vòng thực hiện
 

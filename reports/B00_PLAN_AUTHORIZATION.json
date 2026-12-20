@@ -1,0 +1,20 @@
+{
+  "scope": "B00_CURRENT_STATE_AND_BACKLOG_SYNC",
+  "source": "USER_CHAT",
+  "user_instruction": "Duyệt kế hoạch tổng thể. Làm trọn B00 đồng bộ hiện trạng và backlog theo minh chứng, commit nhỏ rồi báo cáo một lần. Giữ luật, classifier và dense index tắt, không quay lại vòng sửa B05 nhỏ lẻ.",
+  "baseline_commit": "1402d7a5863a6b6f0d5e6359ae587a59489de6d9",
+  "overall_plan": "APPROVED_IN_CHAT",
+  "b00_documentation_sync": "AUTHORIZED",
+  "historical_dp_package": "PROPOSED_NOT_SIGNED_SNAPSHOT_PRESERVED",
+  "granular_release_policy": "Reconcile scope-specific approvals and pin policy digest before release. Overall plan approval does not grant activation.",
+  "rule_activation": false,
+  "classifier_activation": false,
+  "default_dense_index_activation": false,
+  "new_provider_budget": "NOT_GRANTED_BY_THIS_BLOCK",
+  "remaining_gate_owners": {
+    "DP01-DP10_release_policy": "Project owner and release integrator",
+    "B05_48_label_review": "Project owner",
+    "RUL-06_missing_annotation": "Rulebase data maintainer",
+    "ML_candidate_bundle_missing": "ML delivery owner"
+  }
+}
