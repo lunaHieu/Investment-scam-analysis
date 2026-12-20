@@ -39,6 +39,7 @@ CAPABILITIES = {
 OVERREACH = r"vuot (?:qua )?(?:pham vi|quyen)|ngoai pham vi(?: (?:uy quyen|dai dien))?"
 CHARTER_CHANGE = (r"(?:sua|doi|bo sung).{0,25}dieu le|"
                   r"dieu le.{0,28}(?:thay doi|sua doi|bo sung|\bda (?:duoc )?sua\b)")
+APPROVAL_ACTION = r"(?:phe duyet|thong qua|quyet dinh|chap thuan)"
 CHARTER_PENDING = re.compile(r"\b(?:chua|khong|se|sap|du kien)(?: duoc)? (?:sua|sua doi|doi|thay doi|bo sung)\b")
 VOID_DECIDED = r"\b(?:toa(?: an)? da tuyen|da bi tuyen|da duoc tuyen)\b(?:(?!\bkhong\b|\bchua\b).){0,48}\bvo hieu\b"
 JUDGMENT_REFERENCE = r"\b(?:phan quyet|ban an|quyet dinh) (?:do|nay|ay|vua neu)\b"
@@ -103,13 +104,14 @@ def required_aspects(clause, background=""):
         charter_report = (has(r"\bhan (?:gui )?bao cao\b|bao cao.{0,30}(?:may ngay|bao lau|bao nhieu ngay)")
                           and base(CHARTER_CHANGE)
                           and not has(r"ban cao bach|hoat dong dinh ky"))
-        inherited_approval = (has(CHANGE_REFERENCE) and has(r"\b(?:thong qua|phe duyet)\b")
+        inherited_approval = (has(CHANGE_REFERENCE) and has(rf"\b{APPROVAL_ACTION}\b")
                               and re.search(CHARTER_CHANGE,previous)
                               and not CHARTER_PENDING.search(previous)
                               and not re.search(r"ban cao bach.{0,20}(?:thay doi|sua doi|cap nhat)|(?:sua|doi|cap nhat).{0,18}ban cao bach",previous)
                               and not has(r"ban cao bach|giay phep"))
-        if (has(CHARTER_CHANGE) or has(r"thong qua.{0,18}dieu le") or charter_report or inherited_approval
-                or (has(r"ai.{0,20}thong qua") and base(r"dieu le") and not has(CHANGE_REFERENCE))):
+        if (has(CHARTER_CHANGE) or has(rf"{APPROVAL_ACTION}.{{0,18}}dieu le") or charter_report or inherited_approval
+                or (has(rf"^(?:vay )?ai (?:co (?:quyen|tham quyen) )?{APPROVAL_ACTION}$")
+                    and re.search(CHARTER_CHANGE,previous) and not CHARTER_PENDING.search(previous))):
             aspects.add("charter_amendment")
         if has(r"ban cao bach") and has(r"cap nhat|thong tin quan trong|dinh ky"):
             aspects.add("prospectus_update")
@@ -206,11 +208,24 @@ META_PREAMBLE = re.compile(
     r"(?:cac|may|vai|mot|hai|ba|bon|nam|\d+) (?:noi dung|van de|cau hoi|diem)(?: sau(?: day)?)?$"
 )
 AUTHORITY_QUESTION = re.compile(
-    r"^(?:vay )?ai (?:co (?:quyen|tham quyen) )?(?:phe duyet|thong qua|quyet dinh|"
-    r"chiu trach nhiem|chap thuan)\b"
+    rf"^(?:vay )?ai (?:co (?:quyen|tham quyen) )?(?:{APPROVAL_ACTION}|chiu trach nhiem)\b"
 )
 REPORTED = re.compile(r"\b(?:noi|bao|gui tin|tin nhan|ghi|ke|thong bao)\b")
 QUOTE = re.compile(r'“[^”]*”|«[^»]*»|"[^"]*"')
+
+
+ORDER_DOCUMENT_LEFT = re.compile(r"\b(?:phieu lenh|chung tu)(?: (?:mua|thanh toan))?\s*$")
+CONFIRMATION_FIELDS = re.compile(
+    r"^xac nhan\s+(?:(?:hoan tat )?thanh toan\s+)?"
+    r"(?:cua (?:ngan hang giam sat|ben tra thay)\s+)?"
+    r"(?:(?:phai|can|nen)\s+)?(?:ghi(?: nhan)?|neu|the hien|bao gom)\b"
+)
+
+
+def _joins_documents(left, separator, right):
+    return (separator.strip() == "va"
+            and ORDER_DOCUMENT_LEFT.search(left) is not None
+            and CONFIRMATION_FIELDS.match(right) is not None)
 
 
 def _fragments(question):
@@ -219,6 +234,8 @@ def _fragments(question):
     start = 0
     for edge in BOUNDARY.finditer(text):
         if any(lo <= edge.start() < hi for lo,hi in quotes):
+            continue
+        if _joins_documents(text[start:edge.start()],edge.group(),text[edge.end():]):
             continue
         segment = text[start:edge.start()].strip(" ,.;?")
         if segment:
