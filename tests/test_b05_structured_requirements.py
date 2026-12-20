@@ -65,3 +65,35 @@ def test_declared_product_scope_must_match():
     expected = [{"requirement":"tài khoản nhận tiền","subject":"quy a","sufficient_sets":[["x"]]}]
     actual = [{"text":"tài khoản nhận tiền","subject":"quy b","citation_ids":["x"]}]
     assert not align_requirements(expected,actual)["pairs"]
+
+
+def test_structured_requirements_reach_the_normal_retriever_entrypoint(monkeypatch):
+    from eng01.infrastructure.knowledge_b05 import B05Retrieval, Hit
+    from scripts.evaluate_b05_block_c import reviewed
+    _, _, chunks, sources = reviewed()
+    adapter = B05Retrieval(None, chunks=chunks, sources=sources, rights=lambda: frozenset(sources),
+                          mode="R0_FTS", corpus_digest="test")
+    def ranked(question, day, docs, until, requirements):
+        return (Hit("procedure-144",1), Hit("procedure-145",.9)), "R0_FTS", None
+    monkeypatch.setattr(adapter,"_rank",ranked)
+    text = "(1) Tra hình thức tố giác bằng lời? (2) Tra nơi tiếp nhận tố giác?"
+    a,b = adapter.evaluate_requirements(text,DAY)
+    assert a.requirement.source_start < b.requirement.source_start
+    assert a.citation_ids == ("procedure-144",)
+    assert b.citation_ids == ("procedure-145",)
+    assert len(adapter.search(text,DAY).citations) == 2
+
+
+def test_scorer_exact_requires_real_sufficient_support():
+    result = score_requirements(
+        [{"requirement":"hình thức tố giác bằng lời","sufficient_sets":[["p144"]]}],
+        [{"text":"hình thức tố giác bằng lời","citation_ids":[]}],
+    )
+    assert result["exact"] is False
+
+
+def test_missing_product_document_cannot_gain_a_reference_citation():
+    text = "Mức phí trong phụ lục riêng của khách bị thiếu là bao nhiêu?"
+    req, = identify_requirements(text,DAY,rejection)
+    assert req.evidence_kind == "PRODUCT_TERMS"
+    assert not attach_support((req,),("fund-34-4",),{"fund-34-4":{"effective_from":"2026-02-12"}})[0].citation_ids
