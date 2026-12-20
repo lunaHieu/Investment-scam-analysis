@@ -1,0 +1,11 @@
+{
+  "count": 64,
+  "groups": 8,
+  "schema": "b06-confirmation.1",
+  "gold_sha256": "1ddddda46a1ba079f226969764cacdec2902752cef80e729b061d79a0a091c89",
+  "source_baseline": "8585261",
+  "policy": "b06-context-1",
+  "candidate_executed": false,
+  "metric": "All declared observable assertions per trajectory; no population-quality inference.",
+  "independent_review": false
+}

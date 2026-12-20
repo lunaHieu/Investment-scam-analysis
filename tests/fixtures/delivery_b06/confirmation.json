@@ -1,0 +1,689 @@
+{
+  "scope": "SYNTHETIC_LOGIC_AUTHOR_GOLD_NOT_INDEPENDENT_CHANNEL_QUALITY",
+  "cases": [
+    {
+      "id": "B06-facts-01",
+      "group": "facts",
+      "scenario": "true",
+      "parameters": {
+        "value": true
+      },
+      "expected": {
+        "value": true,
+        "answer": "SUPPLIED"
+      }
+    },
+    {
+      "id": "B06-facts-02",
+      "group": "facts",
+      "scenario": "false",
+      "parameters": {
+        "value": false
+      },
+      "expected": {
+        "value": false,
+        "answer": "SUPPLIED"
+      }
+    },
+    {
+      "id": "B06-facts-03",
+      "group": "facts",
+      "scenario": "unicode",
+      "parameters": {
+        "value": "bên nhận thứ ba"
+      },
+      "expected": {
+        "value": "bên nhận thứ ba",
+        "answer": "SUPPLIED"
+      }
+    },
+    {
+      "id": "B06-facts-04",
+      "group": "facts",
+      "scenario": "unknown",
+      "parameters": {
+        "action": "UNKNOWN"
+      },
+      "expected": {
+        "value": null,
+        "answer": "UNKNOWN"
+      }
+    },
+    {
+      "id": "B06-facts-05",
+      "group": "facts",
+      "scenario": "skip",
+      "parameters": {
+        "action": "SKIPPED"
+      },
+      "expected": {
+        "value": null,
+        "answer": "SKIPPED"
+      }
+    },
+    {
+      "id": "B06-facts-06",
+      "group": "facts",
+      "scenario": "trust",
+      "parameters": {
+        "bad": "verified"
+      },
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "B06-facts-07",
+      "group": "facts",
+      "scenario": "naive",
+      "parameters": {
+        "bad": "naive"
+      },
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "B06-facts-08",
+      "group": "facts",
+      "scenario": "foreign",
+      "parameters": {
+        "bad": "owner"
+      },
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "B06-edits-01",
+      "group": "edits",
+      "scenario": "correct",
+      "parameters": {},
+      "expected": {
+        "active": 1,
+        "invalidated": 1
+      }
+    },
+    {
+      "id": "B06-edits-02",
+      "group": "edits",
+      "scenario": "retract",
+      "parameters": {},
+      "expected": {
+        "active": 0,
+        "invalidated": 1
+      }
+    },
+    {
+      "id": "B06-edits-03",
+      "group": "edits",
+      "scenario": "dependent",
+      "parameters": {},
+      "expected": {
+        "active": 1,
+        "invalidated": 2
+      }
+    },
+    {
+      "id": "B06-edits-04",
+      "group": "edits",
+      "scenario": "transitive",
+      "parameters": {},
+      "expected": {
+        "active": 0,
+        "invalidated": 3
+      }
+    },
+    {
+      "id": "B06-edits-05",
+      "group": "edits",
+      "scenario": "wrong-field",
+      "parameters": {},
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "B06-edits-06",
+      "group": "edits",
+      "scenario": "wrong-target",
+      "parameters": {},
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "B06-edits-07",
+      "group": "edits",
+      "scenario": "expired",
+      "parameters": {},
+      "expected": {
+        "active": 0,
+        "invalidated": 0
+      }
+    },
+    {
+      "id": "B06-edits-08",
+      "group": "edits",
+      "scenario": "two-sources",
+      "parameters": {},
+      "expected": {
+        "active": 2,
+        "conflicts": [
+          "fee"
+        ]
+      }
+    },
+    {
+      "id": "B06-questions-01",
+      "group": "questions",
+      "scenario": "identity",
+      "parameters": {
+        "missing": [
+          "fee",
+          "target",
+          "source"
+        ]
+      },
+      "expected": {
+        "field": "target"
+      }
+    },
+    {
+      "id": "B06-questions-02",
+      "group": "questions",
+      "scenario": "source",
+      "parameters": {
+        "missing": [
+          "fee",
+          "source"
+        ]
+      },
+      "expected": {
+        "field": "source"
+      }
+    },
+    {
+      "id": "B06-questions-03",
+      "group": "questions",
+      "scenario": "supplied",
+      "parameters": {
+        "missing": [
+          "source",
+          "recipient"
+        ],
+        "supplied": "source"
+      },
+      "expected": {
+        "field": "recipient"
+      }
+    },
+    {
+      "id": "B06-questions-04",
+      "group": "questions",
+      "scenario": "asked",
+      "parameters": {
+        "missing": [
+          "source",
+          "fee"
+        ],
+        "asked": [
+          "source"
+        ]
+      },
+      "expected": {
+        "field": "fee"
+      }
+    },
+    {
+      "id": "B06-questions-05",
+      "group": "questions",
+      "scenario": "internal",
+      "parameters": {
+        "missing": [
+          "internal_feature"
+        ]
+      },
+      "expected": {
+        "field": null,
+        "reason": "INTERNAL_ERROR"
+      }
+    },
+    {
+      "id": "B06-questions-06",
+      "group": "questions",
+      "scenario": "verify",
+      "parameters": {
+        "missing": [
+          "bank_verified"
+        ]
+      },
+      "expected": {
+        "field": null,
+        "reason": "INDEPENDENT_VERIFICATION"
+      }
+    },
+    {
+      "id": "B06-questions-07",
+      "group": "questions",
+      "scenario": "reference",
+      "parameters": {
+        "missing": [
+          "legal_reference"
+        ]
+      },
+      "expected": {
+        "field": null,
+        "reason": "REFERENCE_ONLY"
+      }
+    },
+    {
+      "id": "B06-questions-08",
+      "group": "questions",
+      "scenario": "unsupported",
+      "parameters": {
+        "missing": [
+          "opaque_field"
+        ]
+      },
+      "expected": {
+        "field": null,
+        "reason": "UNSUPPORTED_MAPPING"
+      }
+    },
+    {
+      "id": "B06-quota-01",
+      "group": "quota",
+      "scenario": "zero",
+      "parameters": {
+        "budget": 0
+      },
+      "expected": {
+        "turns": 0
+      }
+    },
+    {
+      "id": "B06-quota-02",
+      "group": "quota",
+      "scenario": "one",
+      "parameters": {
+        "budget": 1
+      },
+      "expected": {
+        "turns": 1
+      }
+    },
+    {
+      "id": "B06-quota-03",
+      "group": "quota",
+      "scenario": "two",
+      "parameters": {
+        "budget": 2
+      },
+      "expected": {
+        "turns": 2
+      }
+    },
+    {
+      "id": "B06-quota-04",
+      "group": "quota",
+      "scenario": "three",
+      "parameters": {
+        "budget": 3
+      },
+      "expected": {
+        "turns": 3
+      }
+    },
+    {
+      "id": "B06-quota-05",
+      "group": "quota",
+      "scenario": "unknown",
+      "parameters": {
+        "budget": 3,
+        "answer": "UNKNOWN"
+      },
+      "expected": {
+        "repeat": false
+      }
+    },
+    {
+      "id": "B06-quota-06",
+      "group": "quota",
+      "scenario": "skip",
+      "parameters": {
+        "budget": 3,
+        "answer": "skip"
+      },
+      "expected": {
+        "repeat": false
+      }
+    },
+    {
+      "id": "B06-quota-07",
+      "group": "quota",
+      "scenario": "restart",
+      "parameters": {
+        "budget": 3,
+        "restart": true
+      },
+      "expected": {
+        "same": true
+      }
+    },
+    {
+      "id": "B06-quota-08",
+      "group": "quota",
+      "scenario": "edit",
+      "parameters": {
+        "budget": 3,
+        "edit": true
+      },
+      "expected": {
+        "quota_reset": false
+      }
+    },
+    {
+      "id": "B06-scope-01",
+      "group": "scope",
+      "scenario": "owner",
+      "parameters": {},
+      "expected": {
+        "denied": true
+      }
+    },
+    {
+      "id": "B06-scope-02",
+      "group": "scope",
+      "scenario": "target",
+      "parameters": {},
+      "expected": {
+        "denied": true
+      }
+    },
+    {
+      "id": "B06-scope-03",
+      "group": "scope",
+      "scenario": "source",
+      "parameters": {},
+      "expected": {
+        "denied": true
+      }
+    },
+    {
+      "id": "B06-scope-04",
+      "group": "scope",
+      "scenario": "fact",
+      "parameters": {},
+      "expected": {
+        "denied": true
+      }
+    },
+    {
+      "id": "B06-scope-05",
+      "group": "scope",
+      "scenario": "client-trust",
+      "parameters": {},
+      "expected": {
+        "denied": true
+      }
+    },
+    {
+      "id": "B06-scope-06",
+      "group": "scope",
+      "scenario": "tool-owner",
+      "parameters": {},
+      "expected": {
+        "denied": true
+      }
+    },
+    {
+      "id": "B06-scope-07",
+      "group": "scope",
+      "scenario": "tool-target",
+      "parameters": {},
+      "expected": {
+        "denied": true
+      }
+    },
+    {
+      "id": "B06-scope-08",
+      "group": "scope",
+      "scenario": "tool-whitelist",
+      "parameters": {},
+      "expected": {
+        "denied": true
+      }
+    },
+    {
+      "id": "B06-tools-01",
+      "group": "tools",
+      "scenario": "success",
+      "parameters": {},
+      "expected": {
+        "status": "OK"
+      }
+    },
+    {
+      "id": "B06-tools-02",
+      "group": "tools",
+      "scenario": "timeout",
+      "parameters": {},
+      "expected": {
+        "status": "TIMEOUT"
+      }
+    },
+    {
+      "id": "B06-tools-03",
+      "group": "tools",
+      "scenario": "failure",
+      "parameters": {},
+      "expected": {
+        "status": "ERROR"
+      }
+    },
+    {
+      "id": "B06-tools-04",
+      "group": "tools",
+      "scenario": "late",
+      "parameters": {},
+      "expected": {
+        "status": "STALE"
+      }
+    },
+    {
+      "id": "B06-tools-05",
+      "group": "tools",
+      "scenario": "revoked",
+      "parameters": {},
+      "expected": {
+        "status": "DENIED"
+      }
+    },
+    {
+      "id": "B06-tools-06",
+      "group": "tools",
+      "scenario": "missing",
+      "parameters": {},
+      "expected": {
+        "status": "NOT_CONFIGURED"
+      }
+    },
+    {
+      "id": "B06-tools-07",
+      "group": "tools",
+      "scenario": "replay",
+      "parameters": {},
+      "expected": {
+        "calls": 1
+      }
+    },
+    {
+      "id": "B06-tools-08",
+      "group": "tools",
+      "scenario": "changed-body",
+      "parameters": {},
+      "expected": {
+        "status": "CONFLICT"
+      }
+    },
+    {
+      "id": "B06-snapshot-01",
+      "group": "snapshot",
+      "scenario": "empty",
+      "parameters": {},
+      "expected": {
+        "facts": 0,
+        "schema": 2
+      }
+    },
+    {
+      "id": "B06-snapshot-02",
+      "group": "snapshot",
+      "scenario": "assert",
+      "parameters": {},
+      "expected": {
+        "facts": 1,
+        "schema": 2
+      }
+    },
+    {
+      "id": "B06-snapshot-03",
+      "group": "snapshot",
+      "scenario": "correct",
+      "parameters": {},
+      "expected": {
+        "facts": 2,
+        "schema": 2
+      }
+    },
+    {
+      "id": "B06-snapshot-04",
+      "group": "snapshot",
+      "scenario": "retract",
+      "parameters": {},
+      "expected": {
+        "facts": 1,
+        "schema": 2
+      }
+    },
+    {
+      "id": "B06-snapshot-05",
+      "group": "snapshot",
+      "scenario": "unknown",
+      "parameters": {},
+      "expected": {
+        "facts": 1,
+        "schema": 2
+      }
+    },
+    {
+      "id": "B06-snapshot-06",
+      "group": "snapshot",
+      "scenario": "skip",
+      "parameters": {},
+      "expected": {
+        "facts": 1,
+        "schema": 2
+      }
+    },
+    {
+      "id": "B06-snapshot-07",
+      "group": "snapshot",
+      "scenario": "expired",
+      "parameters": {},
+      "expected": {
+        "facts": 1,
+        "schema": 2
+      }
+    },
+    {
+      "id": "B06-snapshot-08",
+      "group": "snapshot",
+      "scenario": "legacy",
+      "parameters": {},
+      "expected": {
+        "facts": 0,
+        "schema": 1
+      }
+    },
+    {
+      "id": "B06-routing-01",
+      "group": "routing",
+      "scenario": "high",
+      "parameters": {},
+      "expected": {
+        "level": "HIGH",
+        "status": "COMPLETED"
+      }
+    },
+    {
+      "id": "B06-routing-02",
+      "group": "routing",
+      "scenario": "negative-fee",
+      "parameters": {},
+      "expected": {
+        "level": "HIGH",
+        "status": "COMPLETED"
+      }
+    },
+    {
+      "id": "B06-routing-03",
+      "group": "routing",
+      "scenario": "unknown",
+      "parameters": {},
+      "expected": {
+        "level": "HIGH",
+        "status": "COMPLETED"
+      }
+    },
+    {
+      "id": "B06-routing-04",
+      "group": "routing",
+      "scenario": "skip",
+      "parameters": {},
+      "expected": {
+        "level": "HIGH",
+        "status": "COMPLETED"
+      }
+    },
+    {
+      "id": "B06-routing-05",
+      "group": "routing",
+      "scenario": "reference-missing",
+      "parameters": {},
+      "expected": {
+        "level": "HIGH",
+        "status": "COMPLETED"
+      }
+    },
+    {
+      "id": "B06-routing-06",
+      "group": "routing",
+      "scenario": "conflict",
+      "parameters": {},
+      "expected": {
+        "level": "HIGH",
+        "status": "NEEDS_INPUT"
+      }
+    },
+    {
+      "id": "B06-routing-07",
+      "group": "routing",
+      "scenario": "read",
+      "parameters": {},
+      "expected": {
+        "same": true
+      }
+    },
+    {
+      "id": "B06-routing-08",
+      "group": "routing",
+      "scenario": "p1",
+      "parameters": {},
+      "expected": {
+        "prior_unchanged": true
+      }
+    }
+  ]
+}
