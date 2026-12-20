@@ -14,6 +14,7 @@ from eng01.application import KnowledgeEmbeddingAttemptError, TracedKnowledgeRet
 from eng01.application.ports import KnowledgeUnavailableError
 from eng01.contracts import CandidateTrace, KnowledgeCitation, KnowledgeClause, RetrievalScope
 from .knowledge_embeddings import bge_profile
+from .knowledge_requirements import identify_requirements, attach_support
 from .knowledge_retrieval import fold_text, missing_evidence_reason, retrieve
 from .knowledge_support import (
     CASE_ONLY, asks_bank_proof_rule, nearest_background, required_aspects, select_support, split_requirements,
@@ -36,7 +37,7 @@ SELECT id, ts_rank_cd(document, terms) AS score
 FROM docs CROSS JOIN q WHERE document @@ terms
 ORDER BY score DESC, id COLLATE "C" LIMIT 20
 """)
-POLICY_VERSION = "b05-support-v19"
+POLICY_VERSION = "b05-support-v20"
 STOP = set("theo cua va voi trong duoc nao mot co cho den khi thi gi can la da tu nay "
            "tra quy dinh can cu giup ve toi xem nhung nhieu chung cu hay tai phi".split())
 CASE_PROOF = re.compile(r"\b(?:xac nhan|xac thuc|xac minh|kiem chung|ket luan|xac dinh)\b.{0,80}"
@@ -333,8 +334,10 @@ class B05Retrieval:
             until = min(until, deadline)
         allowed = self._rights()
         docs = self._eligible(as_of,allowed)
-        requirements = tuple((clause, rejection(clause, context), required_aspects(clause, context))
-                             for clause, context in split_question(question))
+        structured = identify_requirements(question, as_of, rejection)
+        if len(structured) > 8:
+            raise KnowledgeUnavailableError("Clause limit exceeded")
+        requirements = tuple((fold_text(r.text), next(iter(r.missing), None), r.aspects) for r in structured)
         mode, fallback_reason = self.mode, None
         attempted = bool(docs) and self.mode in {"R1", "R2", "R3"}
         try:
@@ -343,16 +346,23 @@ class B05Retrieval:
                 ranked, mode, fallback_reason = self._rank(question, as_of, docs, until, requirements)
         except SQLAlchemyError:
             raise KnowledgeUnavailableError("Retrieval database unavailable") from None
-        plans = []
-        for clause, reason, required in requirements:
-            ids = () if reason else select_support((h.chunk_id for h in ranked),required)
-            if not ids and not reason:
-                reason = "INSUFFICIENT_SUPPORT" if required else "UNRESOLVED_REQUIREMENT"
-            plans.append((clause,ids,reason))
+        bindings = attach_support(structured, (h.chunk_id for h in ranked), docs)
+        plans = [(fold_text(b.requirement.text), b.citation_ids, b.reason) for b in bindings]
         if monotonic() >= until or self._rights()!=allowed:
             error = KnowledgeEmbeddingAttemptError if attempted else KnowledgeUnavailableError
             raise error("Expired result or rights changed")
         return ranked, tuple(plans), mode, attempted, fallback_reason
+
+    def evaluate_requirements(self, question, as_of):
+        ranked, _, _, _, _ = self._evaluate(question, as_of)
+        requirements = identify_requirements(question, as_of, rejection)
+        docs = self._eligible(as_of, self._rights())
+        bindings = attach_support(requirements, tuple(h.chunk_id for h in ranked), docs)
+        kept = tuple(dict.fromkeys(key for b in bindings for key in b.citation_ids))[:3]
+        from dataclasses import replace
+        return tuple(replace(b, citation_ids=tuple(k for k in b.citation_ids if k in kept),
+                             reason=b.reason if set(b.citation_ids) <= set(kept) else "INSUFFICIENT_SUPPORT")
+                     for b in bindings)
 
     def evaluate(self, question, as_of):
         ranked, plans, _, _, _ = self._evaluate(question, as_of)
