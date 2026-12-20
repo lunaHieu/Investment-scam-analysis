@@ -15,18 +15,18 @@ B03.03,Hiệu chỉnh và phối hợp,Tích hợp,B03.02,PY,MLO-06 CORE-06,fusi
 B03.04,Giải thích mô hình,Tích hợp,B03.03,PY,CORE-05,attribution,PLANNED,,
 B04.01,Rà quyền corpus,Agent/KN + MLOps + BE,B00.02,DOC,AGK-03,corpus-review,PLANNED,,
 B04.02,Bàn giao profile dùng cho B05,Agent/KN + MLOps + BE,B04.01,DOC,KN-EMB-01,profile-handoff,PLANNED,,
-B05.01,Khóa giao thức đo,Agent/KN,B02.04 B04.02,DOC,KN-RET-01,protocol,PLANNED,,
-B05.02,Chuẩn bị tập khóa,Agent/KN,B05.01,DATA,KN-RET-01,query-lock,PLANNED,,
-B05.03,Tạo query theo khoản,Agent/KN,B05.02,PY,AGK-04,query-plan,PLANNED,,
-B05.04,Phiên bản và trace,Agent/KN,B05.03,PY,AGK-04,reference-contract,PLANNED,,
-B05.05,Kiểm scorer độc lập,Agent/KN,B05.04,PY,KN-RET-01,scorer,PLANNED,,
-B05.06,R0 và R1 thật,Agent/KN,B05.05,PG,KN-RET-01,rankings,PLANNED,,
-B05.07,R2 kết hợp thứ hạng,Agent/KN,B05.06,PY,KN-RET-01,rrf,PLANNED,,
-B05.08,Kiểm hỗ trợ từng vế,Agent/KN,B05.07,PY,AGK-04,support,PLANNED,,
-B05.09,Nối Agent và fallback,Agent/KN,B05.08,PG,AGK-04,agent-lookup,PLANNED,,
-B05.10,Thử một reranker,Agent/KN,B05.09,PY,KN-RER-01,rerank,PLANNED,,
-B05.11,Đo xác nhận và hiệu năng,Agent/KN,B05.10,PG,KN-RET-01 KN-RER-01,retrieval-results,PLANNED,,
-B05.12,Bàn giao B05,Agent/KN,B05.11,FULL,KN-RET-01,B05_IMPLEMENTATION,PLANNED,,
+B05.01,Khóa giao thức đo,Agent/KN,B02.04 B04.02,DOC,KN-RET-01,protocol,DONE,137efce,reports/B05_IMPLEMENTATION.md
+B05.02,Chuẩn bị tập khóa,Agent/KN,B05.01,DATA,KN-RET-01,query-lock,PARTIAL,137efce,reports/B05_IMPLEMENTATION.md
+B05.03,Tạo query theo khoản,Agent/KN,B05.02,PY,AGK-04,query-plan,DONE,137efce,reports/B05_IMPLEMENTATION.md
+B05.04,Phiên bản và trace,Agent/KN,B05.03,PY,AGK-04,reference-contract,DONE,137efce,reports/B05_IMPLEMENTATION.md
+B05.05,Kiểm scorer độc lập,Agent/KN,B05.04,PY,KN-RET-01,scorer,DONE,137efce,reports/B05_IMPLEMENTATION.md
+B05.06,R0 và R1 thật,Agent/KN,B05.05,PG,KN-RET-01,rankings,DONE,137efce,reports/B05_IMPLEMENTATION.md
+B05.07,R2 kết hợp thứ hạng,Agent/KN,B05.06,PY,KN-RET-01,rrf,DONE,137efce,reports/B05_IMPLEMENTATION.md
+B05.08,Kiểm hỗ trợ từng vế,Agent/KN,B05.07,PY,AGK-04,support,PARTIAL,137efce,reports/B05_IMPLEMENTATION.md
+B05.09,Nối Agent và fallback,Agent/KN,B05.08,PG,AGK-04,agent-lookup,DONE,137efce,reports/B05_IMPLEMENTATION.md
+B05.10,Thử một reranker,Agent/KN,B05.09,PY,KN-RER-01,rerank,DONE,137efce,reports/B05_IMPLEMENTATION.md
+B05.11,Đo xác nhận và hiệu năng,Agent/KN,B05.10,PG,KN-RET-01 KN-RER-01,retrieval-results,PARTIAL,137efce,reports/B05_IMPLEMENTATION.md
+B05.12,Bàn giao B05,Agent/KN,B05.11,FULL,KN-RET-01,B05_IMPLEMENTATION,PARTIAL,137efce,reports/B05_IMPLEMENTATION.md
 B06.01,Chuẩn hóa dữ kiện,Agent + BE,B02.04 B05.12,PY,AGK-01 RUL-04,fact-map,PLANNED,,
 B06.02,Câu hỏi và memory,Agent + BE,B06.01,PY,AGK-02,questions,PLANNED,,
 B06.03,Công cụ chỉ đọc,Agent + BE,B06.02,PY,AGK-07,tools,PLANNED,,

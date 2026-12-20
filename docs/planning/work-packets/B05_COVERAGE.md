@@ -2,6 +2,16 @@
 
 Corpus hiện tại có 26 tóm tắt biên tập thuộc 10 nguồn. Chín tập cũ có 197 dòng, gồm 148 ANSWERABLE và 49 NO_ANSWER. Sau NFC, casefold và gộp khoảng trắng có 197 câu khác văn bản. Trong 148 câu có căn cứ có 77 tổ hợp đoạn bắt buộc và 59 dòng có đoạn từ nhiều văn bản. Tổ hợp dùng lại nhiều nhất xuất hiện 7 lần. Số dòng và số tập đáp án chỉ dùng kiểm kê. Nhãn manifest gốc đang chờ review độc lập.
 
+## Snapshot dùng trong lượt đóng B05
+
+KN v2 có 46 đoạn từ 13 nguồn đã duyệt cho nội bộ. Gold gốc có 15 nhóm dev, 14 validation và 32 confirmation. Tập xác nhận gốc đã mở được dùng lại cho kiểm hồi quy. Tập chẩn đoán mới có 32 câu, tập xác nhận sau sửa có 18 câu. Hai tập do tác giả rà nhãn và chỉ dùng cho phép đo sơ bộ. Số nhóm và độ phủ nguồn chưa đủ cho cổng chất lượng 200/60/150. [Báo cáo bàn giao](../../../reports/B05_IMPLEMENTATION.md)
+
+| Chủ đề | Căn cứ đã kiểm kê trong v2 | Phần chưa có quyền hoặc chưa đủ ngữ cảnh |
+|---|---|---|
+| Phí rút, mua lại và giao dịch hợp lệ | Nguồn fund04 về giá mua lại, công bố, trần và mốc áp dụng tăng giá dịch vụ. Nguồn margin120 cho đối chứng ký quỹ hợp lệ tại mốc đã kiểm. | Biểu phí thực tế của từng sản phẩm, cách áp dụng cho hồ sơ và phí của sản phẩm ngoài phạm vi. |
+| Quyền nhận tiền, bên thứ ba | Fund04 về đích tiền mua/bán và trường hợp cùng một bên đặt lệnh, thanh toán thay. Civil về thời hạn, phạm vi và vượt quyền đại diện. | Quyền thu và đích tiền thực tế của đúng pháp nhân, chứng từ ngân hàng và danh tính tài khoản. |
+| Điều khoản sản phẩm và lời bảo đảm | Fund04 về điều lệ, bản cáo bạch, quỹ mở và điều kiện phòng vệ. Consumer và sec cho căn cứ chung theo loại giao dịch. | Tài liệu nhà phát hành chưa được cấp quyền nhập kho, cam kết áp dụng cho sản phẩm cụ thể, độ phủ ngoài nhóm quỹ mở. |
+
 ## Ma trận phạm vi
 
 | Intent | Tín hiệu | Căn cứ chung trong corpus | Điều kiện hoặc phần thiếu |

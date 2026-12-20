@@ -12,6 +12,12 @@ Khóa đầu vào corpus `kn-uts-vlc-v1` với `chunks.jsonl` SHA-256 `3cf0ac1fe
 
 Mỗi nhánh dùng cùng corpus, nhóm câu hỏi, ngày và quyền. Giữ cả danh sách ứng viên trước cắt và tối đa ba trích dẫn cuối. Ghi thời gian cold/warm, cache hit/miss, fallback, số lần gọi thật và chi phí. Provider cần quyền tương ứng cho nguồn, dữ liệu gửi, mục đích và ngân sách theo phạm vi đã duyệt. Nhánh fallback báo mode thực chạy. Báo lỗi provider riêng.
 
+## Lượt đóng B05 nội bộ
+
+Lượt đóng B05 dùng bản đã được duyệt nhãn KN v2, gồm 46 đoạn và 13 nguồn. Các mode R0–R3 cùng corpus, ngày hiệu lực và quyền nguồn. R1 dùng exact cosine với BGE-M3 nội bộ revision `5617a9f61b028005a4858fdac845db406aefb181`. R2 ghép kết quả FTS với R1 bằng RRF. Gemini là ứng viên được ghi trong thiết kế gốc. Quyền nguồn hiện hành chỉ cho dùng nội bộ ngoại tuyến nên lượt này không gửi dữ liệu ra ngoài. [Hồ sơ quyền nguồn](../../../data/reference/kn_b05_block_b_v2/RIGHTS.md)
+
+Chính sách được khóa theo mã nguồn và manifest trước khi chạy từng tập. Bộ chọn căn cứ dùng phạm vi từng vế, ngày và quyền của đoạn. Các lượt này không dùng ngưỡng cosine để coi một vế là đủ căn cứ. Tập 32 câu được mở ở lượt chẩn đoán. Năm lỗi chọn hoặc tách vế được chuyển sang dev trước khi khóa 18 câu xác nhận mới. Các tập cũ chỉ dùng để hồi quy. [Báo cáo bàn giao](../../../reports/B05_IMPLEMENTATION.md)
+
 ## Dữ liệu và cách chấm
 
 B05.02 dùng [ma trận hiện trạng](B05_COVERAGE.md). Khóa dev 80 nhóm và validation 80 nhóm làm mục tiêu. Confirmation mới có mục tiêu 200 nhóm có căn cứ, gồm ít nhất 60 liên văn bản, và 150 nhóm thiếu căn cứ. Khoảng tin cậy chỉ dùng các nhóm độc lập. Xếp theo intent, điều kiện làm đổi đáp án và dòng nguồn. Biến thể một tình huống ở cùng group và cùng split. Cặp đối chứng cũng ở cùng split. Đối chiếu mẫu nghi trùng giữa các tập cũ và mới trước khi khóa. Tập cũ là hồi quy.
