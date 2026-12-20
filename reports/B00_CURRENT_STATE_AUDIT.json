@@ -1,0 +1,46 @@
+{
+  "base_commit": "1402d7a5863a6b6f0d5e6359ae587a59489de6d9",
+  "task_count": 79,
+  "statuses": {
+    "DONE": 21,
+    "IN_PROGRESS": 35,
+    "NOT_STARTED": 22,
+    "REVIEW": 1
+  },
+  "changed_task_ids": [
+    "FND-02",
+    "FND-03",
+    "MLO-01",
+    "MLO-02",
+    "MLO-03",
+    "MLO-04",
+    "MLO-05",
+    "MLO-06",
+    "CORE-03",
+    "CORE-05",
+    "BE-03",
+    "BE-05",
+    "BE-07",
+    "AGK-01",
+    "AGK-02",
+    "AGK-03",
+    "AGK-04",
+    "AGK-07",
+    "FE-01",
+    "VAL-04",
+    "VAL-05",
+    "RUL-03",
+    "RUL-04",
+    "CAS-03",
+    "CAS-04",
+    "BE-09"
+  ],
+  "missing_evidence_paths": [
+    {
+      "task_id": "RUL-06",
+      "paths": "data/evaluation/fin_e3_public_review_v1_approved.csv"
+    }
+  ],
+  "evidence_level": "SOURCE_AND_RECORDED_RUNS_READ_ONLY_NO_RETRAIN",
+  "ml_bundle_present": false
+}
