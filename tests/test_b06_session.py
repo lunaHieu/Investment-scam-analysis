@@ -28,7 +28,7 @@ def test_fact_update_restart_replay_and_prior_receipt_immutable():
     assert service(store).execute("FACTS","req","token","fact",payload)==out
     state=service(store).facts("req","token")
     assert state.facts[-1].value is False and state.facts[-1].verification_status=="UNVERIFIED"
-    assert store.row["snapshot"]["schema"]==2
+    assert store.row["snapshot"]["schema"]==1
     assert service(store).execute("READ","req","token")==out
 def test_retract_invalidates_pending_question_without_refunding_quota():
     store=Store();first=start(store,case_with(POS,NEG));tid=first.result.targets[0].target_id

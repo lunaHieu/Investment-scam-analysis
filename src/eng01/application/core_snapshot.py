@@ -60,7 +60,6 @@ def freeze_session(session: CoreSession) -> dict:
         state["transport_result_sha256"]=sha256(_json(session.last_result).encode()).hexdigest()
     schema=1
     if session.agent_state is not None:
-        schema=2
         state["agent_state"]=session.agent_state.model_dump(mode="json")
         state["agent_receipts"]=[r.model_dump(mode="json") for r in session.agent_receipts]
     body = _plain({"schema": schema, "context": _context(session), "state": state})
@@ -110,7 +109,7 @@ def remember_scenario_receipt(session, key_hash, receipt):
 
 def restore_session(snapshot: dict, factory, case_id: str, owner_id: str) -> CoreSession:
     try:
-        if set(snapshot) != {"schema", "context", "state", "checksum"} or type(snapshot["schema"]) is not int or snapshot["schema"] not in (1,2):
+        if set(snapshot) != {"schema", "context", "state", "checksum"} or type(snapshot["schema"]) is not int or snapshot["schema"] != 1:
             raise ValueError("Unsupported checkpoint schema")
         body = {k: snapshot[k] for k in ("schema", "context", "state")}
         if sha256(_json(body).encode("utf8")).hexdigest() != snapshot["checksum"]:
@@ -121,16 +120,12 @@ def restore_session(snapshot: dict, factory, case_id: str, owner_id: str) -> Cor
         state = snapshot["state"]
         required = set(_SCALARS) | set(_MAPS) | {"asked_keys", "pending_question", "last_case_input",
             "last_result", "trace", "prev_actions_by_target", "removed_actions_by_target", "evaluation", "fusion", "idempotency"}
-        if snapshot["schema"]==2:
-            if session.agent_state is None:
-                raise ValueError("Agent factory required")
+        if session.agent_state is not None:
             required|={"agent_state","agent_receipts"}
             session.agent_state=AgentState.model_validate(state["agent_state"])
             if (session.agent_state.owner_id,session.agent_state.case_id)!=(owner_id,case_id):
                 raise ValueError("Foreign Agent state")
             session.agent_receipts=tuple(ToolCallReceipt.model_validate(r) for r in state["agent_receipts"])
-        elif session.agent_state is not None:
-            raise ValueError("Cannot upgrade legacy snapshot implicitly")
         if isinstance(session,ScenarioSession) and session.runtime_context_json is not None:
             required|={"transport_receipt_hashes","transport_result_sha256"}
             hashes=state["transport_receipt_hashes"]

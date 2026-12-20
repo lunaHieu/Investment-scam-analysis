@@ -72,8 +72,12 @@ def b06_session(case_id,owner_id,*,knowledge=None):
     return s
 
 def b06_service(store,*,knowledge=None):
+    from .core_reference_agent import reference_factory,planned_reference_factory
+    from .core_reference_plan import B05_REFERENCE_VERSION
     def factory(case_id,owner_id):return b06_session(case_id,owner_id,knowledge=knowledge)
-    return CoreSessionService(store,factory,compatible_factories=(context_session,offline_session))
+    return CoreSessionService(store,factory,compatible_factories=(context_session,offline_session,
+        reference_factory(None),planned_reference_factory(None),
+        planned_reference_factory(None,version=B05_REFERENCE_VERSION)))
 
 def update_session_facts(session,operations):
     s=session

@@ -40,7 +40,7 @@ class AgentToolRegistry:
                             raise ValueError("Foreign reference")
                     elif value.reference_context is not None:
                         raise ValueError("Wrong result kind")
-                    out=receipt("OK",provenance=_TOOLS[request.tool],evidence_ids=value.evidence_ids,
+                    out=receipt("OK",provenance="REFERENCE" if request.tool=="LOOKUP_KN_REFERENCE" else "UNVERIFIED",evidence_ids=value.evidence_ids,
                                 reference_context=value.reference_context)
             except TimeoutError:
                 out=receipt("TIMEOUT")

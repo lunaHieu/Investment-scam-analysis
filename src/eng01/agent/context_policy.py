@@ -32,7 +32,8 @@ def select_context_need(target, *, state, asked_fields, turns_remaining, now, ca
     needs=tuple(f for f in _FIELDS[:2] if f in missing)
     needs+=tuple(f for f in _FIELDS if f in conflict_fields or any(c.endswith(":"+f) for c in conflicts))
     needs+=tuple(f for f in _FIELDS[2:] if f in missing)
-    chosen=next((f for f in needs if f not in asked_fields and f not in supplied),None)
+    conflicting=set(conflict_fields)|{c.rsplit(":",1)[-1] for c in conflicts}
+    chosen=next((f for f in needs if f not in asked_fields and (f not in supplied or f in conflicting)),None)
     if chosen is not None and turns_remaining:
         return CoreContextReview("NEEDS_INPUT",chosen,f"Khoản {target.target_id}: "+_PROMPTS[chosen],
                                  missing,conflicts,tuple(reasons)+("NEED_SELECTED:"+chosen,))
