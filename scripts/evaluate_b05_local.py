@@ -21,7 +21,8 @@ FIXTURE=Path(__file__).resolve().parents[1]/"tests/fixtures/delivery_b05_support
 SCOPE_V3=FIXTURE.parent/"delivery_b05_scope_v3"
 CONDITIONS_V4=FIXTURE.parent/"delivery_b05_conditions_v4"
 EFFECTS_V5=FIXTURE.parent/"delivery_b05_effects_v5"
-PREVIOUS_CONFIRMATIONS=(FIXTURE,SCOPE_V3,CONDITIONS_V4,EFFECTS_V5)
+FOLLOWUP_V6=FIXTURE.parent/"delivery_b05_followup_v6"
+PREVIOUS_CONFIRMATIONS=(FIXTURE,SCOPE_V3,CONDITIONS_V4,EFFECTS_V5,FOLLOWUP_V6)
 REVISION="953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
 
 

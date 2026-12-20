@@ -41,6 +41,10 @@ UNSEEN_TARIFF = re.compile(r"\b(?:chinh xac|bao nhieu|co dung)\b.{0,65}\b(?:bieu
                            r"|\bbieu phi\b.{0,50}\b(?:gia dinh|chua co|chua gui|bao nhieu)\b")
 QUOTED_TARIFF = re.compile(r"\b(?:bieu phi that|phi thuc te|anh cua toi|muc phi nay)\b")
 OFF_TOPIC = re.compile(r"\b(?:lieu thuoc|dieu tri benh|du bao thoi tiet|thay pin|vi tro choi|phi doi ve|doi chuyen bay|ve may bay|thue thiet bi (?:leo nui|the thao|cam trai))\b")
+AIR_TRAVEL = re.compile(r"\b(?:ve may bay|chuyen bay|chang bay|ve hang khong)\b")
+AIR_FEE_FOLLOWUP = re.compile(
+    r"\b(?:phi|gia|chi phi) (?:doi|huy)(?: (?:chang|ve|lich|do|nay|ay))\b"
+)
 IN_DOMAIN = re.compile(r"\b(?:chung chi quy|dau tu|chung khoan|quy mo|chung cu|to giac)\b")
 MISSING_INPUT = re.compile(r"\b(?:chua gui|chua co|khong co|khong biet)\b.{0,50}"
                            r"\b(?:anh|bien lai|uy quyen|du lieu|ban cao bach|ten vi)\b")
@@ -87,10 +91,11 @@ def split_question(value):
 
 
 def rejection(clause,context=""):
-    off_topic_followup = (re.search(r"\b(?:gia thue|phi thue|chi phi thue)\b",clause)
-                          and OFF_TOPIC.search(nearest_background(context))
-                          and not IN_DOMAIN.search(nearest_background(context)))
-    if (OFF_TOPIC.search(clause) or off_topic_followup) and not IN_DOMAIN.search(clause):
+    previous = nearest_background(context)
+    rental_followup = re.search(r"\b(?:gia thue|phi thue|chi phi thue)\b",clause) and OFF_TOPIC.search(previous)
+    travel_followup = AIR_FEE_FOLLOWUP.search(clause) and AIR_TRAVEL.search(previous)
+    off_topic_followup = (rental_followup or travel_followup) and not IN_DOMAIN.search(previous)
+    if (OFF_TOPIC.search(clause) or AIR_TRAVEL.search(clause) or off_topic_followup) and not IN_DOMAIN.search(clause):
         return "OUT_OF_SCOPE"
     locator_only = re.search(r"\b(?:xem o dau|tra o dau|ghi o dau|cong bo o dau)\b",clause)
     if CASE_PROOF.search(clause) or (CASE_ONLY.search(clause) and not locator_only) or MISSING_INPUT.search(clause):

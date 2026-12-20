@@ -40,7 +40,7 @@ OVERREACH = r"vuot (?:qua )?(?:pham vi|quyen)|ngoai pham vi(?: (?:uy quyen|dai d
 CHARTER_CHANGE = r"(?:sua|doi|bo sung).{0,25}dieu le|dieu le.{0,28}(?:thay doi|sua doi|bo sung)"
 VOID_DECIDED = r"\b(?:toa(?: an)? da tuyen|da bi tuyen|da duoc tuyen)\b(?:(?!\bkhong\b|\bchua\b).){0,48}\bvo hieu\b"
 JUDGMENT_REFERENCE = r"\b(?:phan quyet|ban an|quyet dinh) (?:do|nay|ay|vua neu)\b"
-CHANGE_REFERENCE = r"\b(?:thay doi|sua doi|bo sung|viec|lan) (?:do|nay|ay|vua neu)\b"
+CHANGE_REFERENCE = r"\b(?:thay doi|sua doi|bo sung|viec|(?:lan|dot)(?: (?:sua(?: doi)?|thay doi|bo sung))?) (?:do|nay|ay|vua neu)\b"
 VOID_ASSUMED = r"\b(?:neu|khi|sau khi|voi dieu kien)\b.{0,65}\b(?:da bi|da duoc|da)\s+tuyen vo hieu\b"
 VOID_REQUESTED = r"\b(?:yeu cau|de nghi|can cu|dieu kien|quyen)\b.{0,24}\btuyen vo hieu\b"
 
@@ -103,7 +103,7 @@ def required_aspects(clause, background=""):
                           and not has(r"ban cao bach|hoat dong dinh ky"))
         inherited_approval = (has(CHANGE_REFERENCE) and has(r"\b(?:thong qua|phe duyet)\b")
                               and re.search(CHARTER_CHANGE,previous)
-                              and not re.search(r"ban cao bach.{0,20}(?:thay doi|sua doi)|(?:sua|doi).{0,18}ban cao bach",previous)
+                              and not re.search(r"ban cao bach.{0,20}(?:thay doi|sua doi|cap nhat)|(?:sua|doi|cap nhat).{0,18}ban cao bach",previous)
                               and not has(r"ban cao bach|giay phep"))
         if (has(CHARTER_CHANGE) or has(r"thong qua.{0,18}dieu le") or charter_report or inherited_approval
                 or (has(r"ai.{0,20}thong qua") and base(r"dieu le") and not has(CHANGE_REFERENCE))):
