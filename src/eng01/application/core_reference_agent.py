@@ -4,7 +4,7 @@ from datetime import datetime,timedelta,timezone
 from eng01.contracts import CoreReferenceContext,KnowledgeQuestion
 from .core_context_agent import ContextAgent,context_session
 from .core_routing import CoreSession,RoutingConfig
-from .core_reference_plan import PLANNED_REFERENCE_VERSION, PlannedReferenceAgent
+from .core_reference_plan import B05_REFERENCE_VERSION, PLANNED_REFERENCE_VERSION, PlannedReferenceAgent
 from .core_session_service import CoreSessionService,offline_session
 
 REFERENCE_VERSION="core-context-kn-1"
@@ -59,21 +59,27 @@ def reference_factory(knowledge):
         return session
     return create
 
-def planned_reference_factory(knowledge, *, clock=None):
+def planned_reference_factory(knowledge, *, clock=None, version=PLANNED_REFERENCE_VERSION):
     def create(case_id, owner_id):
         session = CoreSession(case_id, owner_id, config=RoutingConfig(
-            ml_enabled=False, agent_version=PLANNED_REFERENCE_VERSION))
-        session.agent_port = (PlannedReferenceAgent(session, knowledge, clock=clock)
-                              if clock is not None else PlannedReferenceAgent(session, knowledge))
+            ml_enabled=False, agent_version=version))
+        options = {"clock": clock} if clock is not None else {}
+        session.agent_port = PlannedReferenceAgent(session, knowledge, version=version, **options)
         return session
     return create
 
 
 def reference_service(store, knowledge=None, *, planned=False, planned_knowledge=None, planned_clock=None):
     legacy = reference_factory(knowledge)
+    lexical = planned_reference_factory(knowledge if planned else None)
+    # An offline restore keeps the R2 version and historical receipt, without enabling new lookups.
+    inactive_b05 = planned_reference_factory(None, version=B05_REFERENCE_VERSION)
+    if planned and planned_knowledge is not None:
+        pilot = planned_reference_factory(planned_knowledge, clock=planned_clock, version=B05_REFERENCE_VERSION)
+        return CoreSessionService(store, pilot,
+            compatible_factories=(lexical, legacy, context_session, offline_session))
     if planned:
-        selected = knowledge if planned_knowledge is None else planned_knowledge
-        return CoreSessionService(store, planned_reference_factory(selected, clock=planned_clock),
-            compatible_factories=(legacy, context_session, offline_session))
+        return CoreSessionService(store, lexical,
+            compatible_factories=(legacy, inactive_b05, context_session, offline_session))
     return CoreSessionService(store, legacy,
-        compatible_factories=(planned_reference_factory(None), context_session, offline_session))
+        compatible_factories=(lexical, inactive_b05, context_session, offline_session))

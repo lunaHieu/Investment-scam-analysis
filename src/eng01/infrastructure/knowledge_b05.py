@@ -202,7 +202,7 @@ class B05Retrieval:
                 raise
             return lexical, "R0_FTS", "ENCODER_UNAVAILABLE"
         if any(h.chunk_id not in docs or not isfinite(h.score) for h in dense):
-            raise KnowledgeUnavailableError("Dense candidate out of scope")
+            raise KnowledgeUnavailableError("Dense candidate out of scope", embedding_attempted=True)
         if self.mode == "R1":
             return dense[:TOP], self.mode, None
         pool = reciprocal_rank(lexical,dense)
@@ -215,8 +215,11 @@ class B05Retrieval:
             raise KnowledgeUnavailableError("Reranker must preserve candidate pool")
         return tuple(sorted(reranked,key=lambda h:(-h.score,h.chunk_id))), self.mode, None
 
-    def _evaluate(self, question, as_of):
-        allowed, until = self._rights(), monotonic()+self.deadline_ms/1000
+    def _evaluate(self, question, as_of, deadline=None):
+        until = monotonic() + self.deadline_ms / 1000
+        if deadline is not None:
+            until = min(until, deadline)
+        allowed = self._rights()
         docs = self._eligible(as_of,allowed)
         clauses = split_question(question)
         mode, fallback_reason = self.mode, None
@@ -236,15 +239,15 @@ class B05Retrieval:
                 reason = "INSUFFICIENT_SUPPORT" if required else "UNRESOLVED_REQUIREMENT"
             plans.append((clause,ids,reason))
         if monotonic() >= until or self._rights()!=allowed:
-            raise KnowledgeUnavailableError("Expired result or rights changed")
+            raise KnowledgeUnavailableError("Expired result or rights changed", embedding_attempted=attempted)
         return ranked, tuple(plans), mode, attempted, fallback_reason
 
     def evaluate(self, question, as_of):
         ranked, plans, _, _, _ = self._evaluate(question, as_of)
         return ranked, plans
 
-    def search(self, question, as_of):
-        ranked, plans, mode, attempted, fallback = self._evaluate(question, as_of)
+    def search(self, question, as_of, *, deadline=None):
+        ranked, plans, mode, attempted, fallback = self._evaluate(question, as_of, deadline)
         kept = tuple(dict.fromkeys(key for _,ids,_ in plans for key in ids))[:3]
         citations = []
         for key in kept:
@@ -285,17 +288,20 @@ class PinnedCosine:
         try:
             query = self.encode(question, until)
         except (ValueError, OSError):
-            raise EncoderUnavailable("Encoder unavailable") from None
+            raise EncoderUnavailable("Encoder unavailable", embedding_attempted=True) from None
         try:
             query.validated_values(self.bundle.profile)
         except (AttributeError, ValueError):
-            raise KnowledgeUnavailableError("Query profile mismatch") from None
+            raise KnowledgeUnavailableError("Query profile mismatch", embedding_attempted=True) from None
         milliseconds = int((until-monotonic())*1000)
         if milliseconds < 1:
-            raise KnowledgeUnavailableError("Embedding deadline")
+            raise KnowledgeUnavailableError("Embedding deadline", embedding_attempted=True)
         allowed = frozenset(self.docs[key].source_id for key in eligible_ids)
-        rows = self.index.search(self.bundle,query,as_of=as_of,allowed_sources=allowed,
-                                 preview=True,timeout_ms=min(milliseconds,5000))
+        try:
+            rows = self.index.search(self.bundle, query, as_of=as_of, allowed_sources=allowed,
+                                     preview=True, timeout_ms=min(milliseconds,5000))
+        except (ValueError, SQLAlchemyError):
+            raise KnowledgeUnavailableError("Pinned index unavailable", embedding_attempted=True) from None
         return tuple(Hit(row["chunk_id"],row["cosine"]) for row in rows
                      if row["chunk_id"] in eligible_ids)[:TOP]
 

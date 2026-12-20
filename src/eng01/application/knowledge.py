@@ -34,10 +34,13 @@ class AgentKnowledgeService:
     def execute(self, request: KnowledgeQuestion) -> KnowledgeAnswer:
         return self.execute_with_trace(request).answer
 
-    def execute_with_trace(self, request: KnowledgeQuestion) -> KnowledgeExecution:
+    def execute_with_trace(self, request: KnowledgeQuestion, *, deadline=None) -> KnowledgeExecution:
         start = perf_counter()
         as_of = request.as_of or datetime.now(timezone(timedelta(hours=7))).date()
-        result = self.retriever.search(request.question, as_of)
+        if deadline is None:
+            result = self.retriever.search(request.question, as_of)
+        else:
+            result = self.retriever.search(request.question, as_of, deadline=deadline)
         answer = compose_knowledge_answer(result.release, as_of, result.citations, result.clauses)
         elapsed = round((perf_counter() - start) * 1000)
         if isinstance(result, TracedKnowledgeRetrieval):

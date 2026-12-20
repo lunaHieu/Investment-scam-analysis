@@ -1,14 +1,16 @@
 """Opt-in planned reference lookup. Every result belongs to one CORE target."""
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
-from time import perf_counter
+from time import monotonic, perf_counter
 
 from eng01.agent import plan_reference_queries
 from eng01.contracts import CoreReferenceContext, KnowledgeClause, RetrievalTrace
 
 from .core_context_agent import ContextAgent
+from .ports import KnowledgeUnavailableError
 
 PLANNED_REFERENCE_VERSION = "core-context-kn-2"
+B05_REFERENCE_VERSION = "core-context-kn-r2-1"
 _LABEL = "Tra cứu căn cứ tham khảo theo khoản đầu tư."
 
 
@@ -64,11 +66,12 @@ def _collect(answers, as_of, scope):
 
 
 class PlannedReferenceAgent(ContextAgent):
-    def __init__(self, session, knowledge, *, clock=_today):
+    def __init__(self, session, knowledge, *, clock=_today, version=PLANNED_REFERENCE_VERSION):
         super().__init__(lambda: session.last_case_input)
         self.session = session
         self.knowledge = knowledge
         self.clock = clock
+        self.version = version
         self.cache = None
 
     def _binding(self):
@@ -79,7 +82,7 @@ class PlannedReferenceAgent(ContextAgent):
         binding = self._binding()
         context = super().review(target, **kwargs)
         if binding[-1] is None:
-            return replace(context, agent_version=PLANNED_REFERENCE_VERSION)
+            return replace(context, agent_version=self.version)
         start = perf_counter()
         as_of = self.clock()
         snapshot = kwargs["snapshot_hash"]
@@ -101,7 +104,7 @@ class PlannedReferenceAgent(ContextAgent):
             extra = {} if payload is None else dict(
                 release=scope.corpus_release, citations=payload[0], clauses=payload[1])
             ref = CoreReferenceContext(status=status, retrieval_trace=trace, **base, **extra)
-            return replace(context, agent_version=PLANNED_REFERENCE_VERSION,
+            return replace(context, agent_version=self.version,
                            reference_context=ref, reference_calls=int(bool(attempted)))
 
         if not plan.questions:
@@ -122,9 +125,12 @@ class PlannedReferenceAgent(ContextAgent):
                 return result(old[1], old[2], payload=old[3], hit=True, observations=old[4])
             answers = []
             observations = []
+            deadline = monotonic() + 2.5 if self.version == B05_REFERENCE_VERSION else None
             for question in plan.questions:
+                if deadline is not None and monotonic() >= deadline:
+                    return result("UNAVAILABLE", "RETRIEVAL_UNAVAILABLE")
                 attempted += 1
-                execution = self.knowledge.execute_with_trace(question)
+                execution = self.knowledge.execute_with_trace(question, deadline=deadline)
                 answer = execution.answer
                 answers.append((question, answer))
                 embeddings += int(execution.embedding_attempted)
@@ -144,5 +150,8 @@ class PlannedReferenceAgent(ContextAgent):
             if not any(q["fallback_reason"] for q in observations):
                 self.cache = (key, status, reason, payload, observations)
             return output
+        except KnowledgeUnavailableError as exc:
+            embeddings += int(exc.embedding_attempted and attempted > embeddings)
+            return result("UNAVAILABLE", "RETRIEVAL_UNAVAILABLE")
         except Exception:
             return result("UNAVAILABLE", "RETRIEVAL_UNAVAILABLE")

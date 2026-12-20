@@ -14,7 +14,7 @@ def create_application(*, core_reference_override=None, core_reference_clock=Non
         raise ValueError("CORE reference override requires the internal plan opt-in")
     knowledge = AgentKnowledgeService(make_knowledge_retriever(settings)) if settings.agent_knowledge_preview else None
     planned_knowledge = (AgentKnowledgeService(core_reference_override)
-                         if core_reference_override is not None else knowledge)
+                         if core_reference_override is not None else None)
     verification_store = make_verification_store(settings) if settings.agent_verification else None
     extractor = make_rule_extractor()
     analysis = AnalysisService(engine_version=__version__, extractor=extractor)
