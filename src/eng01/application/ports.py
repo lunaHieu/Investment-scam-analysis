@@ -46,10 +46,6 @@ class DatabaseReadinessProbe(Protocol):
 class KnowledgeUnavailableError(RuntimeError):
     """The pinned release or its retrieval connection is unavailable."""
 
-    def __init__(self, *args, embedding_attempted=False):
-        super().__init__(*args)
-        self.embedding_attempted = embedding_attempted
-
 
 @dataclass(frozen=True)
 class KnowledgeRetrieval:

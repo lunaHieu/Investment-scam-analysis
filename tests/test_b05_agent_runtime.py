@@ -5,7 +5,7 @@ from time import monotonic
 
 import pytest
 
-from eng01.application import AgentKnowledgeService, KnowledgeUnavailableError, TracedKnowledgeRetrieval
+from eng01.application import AgentKnowledgeService, KnowledgeEmbeddingAttemptError, TracedKnowledgeRetrieval
 from eng01.application.core_reference_plan import B05_REFERENCE_VERSION, PlannedReferenceAgent
 from eng01.contracts import KnowledgeClause, RetrievalScope
 from eng01.infrastructure.knowledge_embeddings import LocalBgeProvider
@@ -98,7 +98,7 @@ def test_local_r2_uses_one_deadline_across_queries():
 def test_failed_vector_attempt_is_counted_in_unavailable_trace():
     class FailingRetriever(RuntimeRetriever):
         def search(self, question, as_of, *, deadline=None):
-            raise KnowledgeUnavailableError("Pinned index unavailable", embedding_attempted=True)
+            raise KnowledgeEmbeddingAttemptError("Pinned index unavailable")
 
     _, session, _ = setup()
     agent = PlannedReferenceAgent(

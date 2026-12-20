@@ -2,7 +2,7 @@
 from eng01.domain import ModelUnavailableError
 from .services import AnalysisService, HealthService
 from .ports import AnalysisUnavailableError, KnowledgeUnavailableError, UnsupportedProfileError
-from .knowledge import AgentKnowledgeService, TracedKnowledgeRetrieval
+from .knowledge import AgentKnowledgeService, KnowledgeEmbeddingAttemptError, TracedKnowledgeRetrieval
 
 __all__ = ["AnalysisService", "HealthService", "ModelUnavailableError", "AnalysisUnavailableError",
            "UnsupportedProfileError", "AgentKnowledgeService", "KnowledgeUnavailableError"]

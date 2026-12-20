@@ -6,7 +6,11 @@ from time import perf_counter
 from eng01.agent import compose_knowledge_answer
 from eng01.contracts import CandidateTrace, KnowledgeAnswer, KnowledgeQuestion
 
-from .ports import KnowledgeRetrieval, KnowledgeRetriever
+from .ports import KnowledgeRetrieval, KnowledgeRetriever, KnowledgeUnavailableError
+
+
+class KnowledgeEmbeddingAttemptError(KnowledgeUnavailableError):
+    """The retrieval failed after invoking the encoder."""
 
 
 @dataclass(frozen=True)

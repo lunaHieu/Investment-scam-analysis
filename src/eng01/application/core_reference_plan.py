@@ -7,7 +7,7 @@ from eng01.agent import plan_reference_queries
 from eng01.contracts import CoreReferenceContext, KnowledgeClause, RetrievalTrace
 
 from .core_context_agent import ContextAgent
-from .ports import KnowledgeUnavailableError
+from .knowledge import KnowledgeEmbeddingAttemptError
 
 PLANNED_REFERENCE_VERSION = "core-context-kn-2"
 B05_REFERENCE_VERSION = "core-context-kn-r2-1"
@@ -150,8 +150,8 @@ class PlannedReferenceAgent(ContextAgent):
             if not any(q["fallback_reason"] for q in observations):
                 self.cache = (key, status, reason, payload, observations)
             return output
-        except KnowledgeUnavailableError as exc:
-            embeddings += int(exc.embedding_attempted and attempted > embeddings)
+        except KnowledgeEmbeddingAttemptError:
+            embeddings += int(attempted > embeddings)
             return result("UNAVAILABLE", "RETRIEVAL_UNAVAILABLE")
         except Exception:
             return result("UNAVAILABLE", "RETRIEVAL_UNAVAILABLE")

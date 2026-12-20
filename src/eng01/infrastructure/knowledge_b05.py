@@ -10,7 +10,7 @@ from time import monotonic
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
-from eng01.application import TracedKnowledgeRetrieval
+from eng01.application import KnowledgeEmbeddingAttemptError, TracedKnowledgeRetrieval
 from eng01.application.ports import KnowledgeUnavailableError
 from eng01.contracts import CandidateTrace, KnowledgeCitation, KnowledgeClause, RetrievalScope
 from .knowledge_embeddings import bge_profile
@@ -119,7 +119,7 @@ def rejection(clause,context=""):
     return missing_evidence_reason(clause, "fusion")
 
 
-class EncoderUnavailable(KnowledgeUnavailableError):
+class EncoderUnavailable(KnowledgeEmbeddingAttemptError):
     """An encode failure may fall back within the same authorized corpus."""
 
 
@@ -202,7 +202,7 @@ class B05Retrieval:
                 raise
             return lexical, "R0_FTS", "ENCODER_UNAVAILABLE"
         if any(h.chunk_id not in docs or not isfinite(h.score) for h in dense):
-            raise KnowledgeUnavailableError("Dense candidate out of scope", embedding_attempted=True)
+            raise KnowledgeEmbeddingAttemptError("Dense candidate out of scope")
         if self.mode == "R1":
             return dense[:TOP], self.mode, None
         pool = reciprocal_rank(lexical,dense)
@@ -239,7 +239,8 @@ class B05Retrieval:
                 reason = "INSUFFICIENT_SUPPORT" if required else "UNRESOLVED_REQUIREMENT"
             plans.append((clause,ids,reason))
         if monotonic() >= until or self._rights()!=allowed:
-            raise KnowledgeUnavailableError("Expired result or rights changed", embedding_attempted=attempted)
+            error = KnowledgeEmbeddingAttemptError if attempted else KnowledgeUnavailableError
+            raise error("Expired result or rights changed")
         return ranked, tuple(plans), mode, attempted, fallback_reason
 
     def evaluate(self, question, as_of):
@@ -288,20 +289,20 @@ class PinnedCosine:
         try:
             query = self.encode(question, until)
         except (ValueError, OSError):
-            raise EncoderUnavailable("Encoder unavailable", embedding_attempted=True) from None
+            raise EncoderUnavailable("Encoder unavailable") from None
         try:
             query.validated_values(self.bundle.profile)
         except (AttributeError, ValueError):
-            raise KnowledgeUnavailableError("Query profile mismatch", embedding_attempted=True) from None
+            raise KnowledgeEmbeddingAttemptError("Query profile mismatch") from None
         milliseconds = int((until-monotonic())*1000)
         if milliseconds < 1:
-            raise KnowledgeUnavailableError("Embedding deadline", embedding_attempted=True)
+            raise KnowledgeEmbeddingAttemptError("Embedding deadline")
         allowed = frozenset(self.docs[key].source_id for key in eligible_ids)
         try:
             rows = self.index.search(self.bundle, query, as_of=as_of, allowed_sources=allowed,
                                      preview=True, timeout_ms=min(milliseconds,5000))
         except (ValueError, SQLAlchemyError):
-            raise KnowledgeUnavailableError("Pinned index unavailable", embedding_attempted=True) from None
+            raise KnowledgeEmbeddingAttemptError("Pinned index unavailable") from None
         return tuple(Hit(row["chunk_id"],row["cosine"]) for row in rows
                      if row["chunk_id"] in eligible_ids)[:TOP]
 

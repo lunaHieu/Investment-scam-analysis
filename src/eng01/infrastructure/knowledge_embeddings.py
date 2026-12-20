@@ -129,15 +129,18 @@ class LocalBgeProvider(_PinnedProvider):
         except BaseException:
             self.close();raise
 
-    def _receive(self, timeout=240):
+    def _receive(self, timeout=None):
         if self._broken:raise ValueError("Local encoder permanently unavailable")
         try:
-            line=self._queue.get(timeout=timeout)
+            line=self._queue.get(timeout=240 if timeout is None else timeout)
             value=json.loads(line)
             if not isinstance(value,dict) or "error" in value:raise ValueError()
             return value
         except BaseException as exc:
-            self._abort()
+            if timeout is None:
+                self.close()
+            else:
+                self._abort()
             if not isinstance(exc,Exception):raise
             raise ValueError("Local encoder unavailable") from None
 
@@ -155,14 +158,17 @@ class LocalBgeProvider(_PinnedProvider):
             try:
                 self.process.stdin.write(json.dumps({"texts":texts,"limit":limit},ensure_ascii=False)+"\n")
                 self.process.stdin.flush()
-                timeout = 240 if deadline is None else max(0, deadline - monotonic())
-                response=self._receive(timeout)
+                response = (self._receive() if deadline is None
+                            else self._receive(max(0, deadline - monotonic())))
                 self.metadata["peak_rss"]=max(self.metadata["peak_rss"],response["peak_rss"])
                 vectors=response["vectors"]
                 if len(vectors)!=len(texts):raise ValueError("Incomplete encoder result")
                 return tuple(validate_vector(v,self.profile) for v in vectors)
             except BaseException as exc:
-                self._abort()
+                if deadline is None:
+                    self.close()
+                else:
+                    self._abort()
                 if not isinstance(exc,Exception):raise
                 raise ValueError("Local encoder unavailable or input unsupported") from None
         finally:
@@ -182,9 +188,11 @@ class LocalBgeProvider(_PinnedProvider):
             self.process.terminate()
 
     def close(self):
-        self._abort()
-        try:self.process.wait(timeout=10)
-        except Exception:self.process.kill();self.process.wait()
+        self._broken = True
+        if self.process.poll() is None:
+            self.process.terminate()
+            try:self.process.wait(timeout=10)
+            except Exception:self.process.kill();self.process.wait()
         for pipe in (self.process.stdin,self.process.stdout):
             if pipe:pipe.close()
 
