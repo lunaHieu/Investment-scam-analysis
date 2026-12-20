@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "digest_format": "SHA256_LF",
+  "corpus_release": "kn-b05-block-b-v2",
+  "corpus_manifest_sha256": "7a55e00d7264b98656550a5b06a8fb5a8ef0843626d266296b6d1122d76adb4c",
+  "case_count": 362,
+  "group_count": 362,
+  "status": "OWNER_BATCH_REVIEWED",
+  "benchmark_allowed": true,
+  "policy": "b05-support-v17",
+  "source_runtime_commit": "1a048cb",
+  "draft_manifest_sha256": "97c1beab484ca03ae7695f0ea29603d73748f057c43e8e0bb9642bd82c9ac6c4",
+  "draft_proposal_sha256": "8e6ed10e48d913f6a37dbd9c30e88517212dab8aff5eaaa02fbbdc7c0d24ac73",
+  "draft_reserve_sha256": "481ad1c90c99ccaf73e87ee15f0df2895769652aac779362ed13c9b521e32b72",
+  "qualification_groups": {
+    "FULL": 200,
+    "CROSS_DOCUMENT_FULL_SUBSET": 177,
+    "NO_EVIDENCE": 150
+  },
+  "control_groups": {
+    "PARTIAL": 8,
+    "OOS": 4
+  },
+  "duplicate_review": {
+    "B05-K016": {
+      "action": "KEEP",
+      "prior": [
+        "KN-R0-I13",
+        "B05-Q115",
+        "KN-R0-L03"
+      ],
+      "reason": "B05-K016 requires report form under procedure-144 and pilot licensing authority under pilot-7. I13 uses the digital-asset definition, Q115 uses the fiat exclusion, and L03 combines report form with the digital-asset definition. No prior case has the same two material requests."
+    },
+    "B05-K153": {
+      "action": "REPLACE",
+      "prior": [
+        "KN-R0-F03",
+        "KN-R0-I12"
+      ],
+      "reserve": "B05-ZR001",
+      "reason": "The applicable dates of the former securities law and the new conditional-business list are the same two requested facts. The reserve asks about brokerage license scope and fund conversion order."
+    },
+    "B05-K307": {
+      "action": "REPLACE",
+      "prior": [
+        "KN-R0-K06",
+        "KN-R0-M06"
+      ],
+      "reserve": "B05-ZR011",
+      "reason": "The consumer definition and oral report are the same two material requests. The reserve asks about enterprise-registration formalities and omission of competence information in consumer dealings."
+    }
+  },
+  "gold_sha256": "6762b7a1ba637bbbd97ce573594458f004618771efce9aa545071852213bdaa1"
+}
