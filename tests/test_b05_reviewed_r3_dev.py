@@ -52,6 +52,18 @@ def test_separate_requests_keep_shared_actions_within_their_clause(suffix, openi
     assert next_clause[0].startswith(second)
 
 
+@pytest.mark.parametrize("suffix", ["003", "007", "015", "028", "043", "068", "072", "091", "113", "116", "152", "160", "239", "250", "260", "328", "351"])
+def test_joint_scope_and_evidence_for_reviewed_development_cases(suffix):
+    row = CASES[f"B05-K{suffix}"]
+    result = support(row["question"])
+    assert len(result) == len(row["clauses"])
+    for (ids, _), gold in zip(result, row["clauses"], strict=True):
+        if gold["sufficient_sets"]:
+            assert list(ids) in gold["sufficient_sets"]
+        else:
+            assert not ids
+
+
 def test_definition_of_digital_fiat_exclusion_remains_searchable():
     assert support("Tài sản mã hóa có loại trừ dạng số của tiền pháp định không?") == [
         (("digital-47",), None)

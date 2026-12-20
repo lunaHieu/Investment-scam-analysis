@@ -36,7 +36,7 @@ SELECT id, ts_rank_cd(document, terms) AS score
 FROM docs CROSS JOIN q WHERE document @@ terms
 ORDER BY score DESC, id COLLATE "C" LIMIT 20
 """)
-POLICY_VERSION = "b05-support-v18"
+POLICY_VERSION = "b05-support-v19"
 STOP = set("theo cua va voi trong duoc nao mot co cho den khi thi gi can la da tu nay "
            "tra quy dinh can cu giup ve toi xem nhung nhieu chung cu hay tai phi".split())
 CASE_PROOF = re.compile(r"\b(?:xac nhan|xac thuc|xac minh|kiem chung|ket luan|xac dinh)\b.{0,80}"
@@ -44,7 +44,8 @@ CASE_PROOF = re.compile(r"\b(?:xac nhan|xac thuc|xac minh|kiem chung|ket luan|xa
 UNSEEN_TARIFF = re.compile(r"\b(?:chinh xac|bao nhieu|co dung)\b.{0,65}\b(?:bieu phi|thue|muc phi)\b"
                            r"|\bbieu phi\b.{0,50}\b(?:gia dinh|chua co|chua gui|bao nhieu)\b")
 QUOTED_TARIFF = re.compile(r"\b(?:bieu phi that|phi thuc te|anh cua toi|muc phi nay)\b")
-OFF_TOPIC = re.compile(r"\b(?:lieu thuoc|dieu tri benh|du bao thoi tiet|thay pin|vi tro choi|phi doi ve|doi chuyen bay|ve may bay|thue thiet bi (?:leo nui|the thao|cam trai))\b")
+OFF_TOPIC = re.compile(r"\b(?:lieu thuoc|dieu tri benh|du bao thoi tiet|thay pin|vi tro choi|phi doi ve|doi chuyen bay|ve may bay|thue thiet bi (?:leo nui|the thao|cam trai)"
+    r"|vat tu y te|muon sach|anh du thi|toa tau)\b")
 AIR_TRAVEL = re.compile(r"\b(?:ve may bay|chuyen bay|chang bay|ve hang khong)\b")
 AIR_FEE_FOLLOWUP = re.compile(
     r"\b(?:phi|gia|chi phi) (?:doi|huy)(?: (?:chang|ve|lich|do|nay|ay))\b"
@@ -84,6 +85,7 @@ EXTERNAL_LEGAL_REQUIREMENT = re.compile(
     r"(?:xu phat hanh chinh|(?:tien )?phat hanh chinh|thue (?:thu nhap|phai khau tru)|muc phat)\b"
     r"|\b(?:nguong|ty le).{0,26}sai (?:nav|gia tri tai san rong)\b.{0,38}\bboi hoan\b"
     r"|\bso (?:luong )?ban (?:giay bat buoc|phai cap cho)\b"
+    r"|\b(?:tran|toi da)\b.{0,36}\bphi rut tien\b.{0,70}\bthi diem\b"
     r"|\bmuc nguong phap ly\b.{0,24}\b(?:chinh xac|cu the)\b"
     r"|\bdanh sach (?:to chuc|don vi) du tham quyen\b.{0,48}\bcong chung\b"
     r"|\bmau ho so\b.{0,70}\b(?:chi nhanh|van phong dai dien)\b.{0,28}\bnuoc ngoai\b"
@@ -108,6 +110,7 @@ PARTICULAR_EVIDENCE = re.compile(
     r"|\bnguyen nhan chinh xac\b.{0,35}\b(?:cong bo|loai|bo)\b"
     r"|\bthoi diem\b.{0,35}\b(?:thuc su|that su) doc\b"
     r"|\b(?:thuc su|that su)\b.{0,28}\b(?:phai hoan tra|theo doi tach|gay ra)\b"
+    r"|\bbao nhieu phieu\b.{0,35}\bthuc te (?:duoc )?tinh\b"
 )
 IN_DOMAIN = re.compile(r"\b(?:chung chi quy|dau tu|chung khoan|quy mo|chung cu|to giac)\b")
 MISSING_INPUT = re.compile(r"\b(?:chua gui|chua co|khong co|khong biet)\b.{0,50}"
@@ -164,7 +167,11 @@ def rejection(clause,context=""):
             travel_context = recent[-2]
     travel_followup = (AIR_FEE_FOLLOWUP.search(clause) and AIR_TRAVEL.search(travel_context)
                        and not IN_DOMAIN.search(travel_context))
-    off_topic_followup = (rental_followup and not IN_DOMAIN.search(previous)) or travel_followup
+    venue_followup = (
+        re.search(r"\b(?:muon sach|toa tau|vat tu y te|anh du thi)\b", previous)
+        and re.search(r"\b(?:luot dat cho|ghe tau|quyen su dung anh|khoan thu)\b", clause)
+    )
+    off_topic_followup = (rental_followup and not IN_DOMAIN.search(previous)) or travel_followup or venue_followup
     asked, _, set_aside = clause.partition(" thay vi ")
     topic = asked if asked and set_aside and re.match(r"(?:xem|hoi|tra|noi ve|tim hieu)\b", set_aside) else clause
     if (OFF_TOPIC.search(topic) or AIR_TRAVEL.search(topic) or off_topic_followup) and not IN_DOMAIN.search(topic):

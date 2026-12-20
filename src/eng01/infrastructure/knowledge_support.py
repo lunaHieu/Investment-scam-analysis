@@ -83,11 +83,11 @@ def _charter_antecedent(clause, background):
 
 PURCHASE_ORDER = r"(?:(?:(?:thuc hien|ky|dat|gui) )?(?:(?:ca|viec|ca viec) )?lenh mua|mua chung chi quy)"
 PAY_ON_BEHALF = r"(?:thanh toan|tra(?: tien)?|chuyen tien|nop tien) thay"
-THIRD_PARTY = (r"(?:(?:mot )?(?:nguoi|ben|phap nhan|to chuc|ca nhan) khac|(?:mot )?ben thu ba"
+THIRD_PARTY = (r"(?:(?:mot )?(?:nguoi|ben|phap nhan|to chuc|ca nhan) khac|(?:mot )?ben thu ba|mot ben dung ra"
                r"|mot (?:phap nhan|to chuc)(?: ngoai nha dau tu)?)")
 SHARED_PAYER = re.compile(
     rf"(?:^|\b(?:neu|khi|truong hop)\s+)(?:cung )?{THIRD_PARTY}\s+"
-    rf"(?:(?:dung ra|vua|cung|thuc hien ca viec)\s+)?{PURCHASE_ORDER}\b[^,.]{{0,70}}"
+    rf"(?:(?:dung ra|vua|cung|dong thoi|thuc hien ca viec)\s+)?{PURCHASE_ORDER}\b[^,.]{{0,70}}"
     rf",?\s+(?:va|roi|lan|cung|vua)\s+(?:(?:cung|dong thoi|tu minh)\s+)?{PAY_ON_BEHALF}\b"
     rf"|\blenh mua\b[^,.]{{0,55}}\b(?:va|lan)\s+(?:khoan |viec )?thanh toan "
     rf"(?:(?:deu|cung) )?do {THIRD_PARTY}\s+(?:thuc hien|dam nhiem) thay\b"
@@ -98,6 +98,7 @@ ORDER_FIELDS = re.compile(
     r"\bphieu lenh\b|\b(?:chung tu|xac nhan)\b.{0,85}"
     r"\b(?:ghi(?: nhan)?|neu|the hien|bao gom|nhan dien|dinh danh)\b"
     r"|\b(?:ghi(?: nhan)?|neu|the hien)(?: [^,.]{1,65})? (?:tren|trong) (?:bo )?(?:chung tu|xac nhan)\b"
+    r"|\b(?:the hien|ghi nhan|ghi ro|neu) gia tri thanh toan\b"
 )
 
 BANK_PROOF = re.compile(
@@ -106,7 +107,7 @@ BANK_PROOF = re.compile(
 )
 PROOF_REQUIREMENT = re.compile(
     r"\b(?:hinh thuc|phuong thuc|kenh|dieu kien gi|co the|co duoc dung|co duoc su dung|"
-    r"email|van ban|he thong)\b"
+    r"email|van ban|he thong|can cu hoan tat thanh toan)\b"
 )
 
 
@@ -120,23 +121,25 @@ REFERENCE_DEMANDS = (
      r"(?:bi cam|cam|hanh vi).{0,42}(?:thao tung|gian lan|lua dao|sai lech|lam gia|tai san|chua.{0,12}cap phep)"
      r"|(?:dich vu|hoat dong) chung khoan.{0,35}(?:chua co giay phep|chua duoc cap phep|chua duoc chap thuan)"
      r"|(?:sai lech|thao tung|lam gia|tai san khach hang).{0,58}(?:bi cam|cam)"),
-    ("broker_services", r"giay phep|nghiep vu", r"\b(?:tu doanh|moi gioi|bao lanh phat hanh|tu van dau tu)\b"),
+    ("broker_services", r"giay phep|nghiep vu", r"\b(?:tu doanh|moi gioi|bao lanh phat hanh|tu van dau tu|ghi nhieu nghiep vu)\b"),
+    ("securities_license", r"giay phep.{0,70}chung khoan|chung khoan.{0,60}giay phep",
+     r"\b(?:tham quyen|co quan|ai)\b.{0,34}\b(?:cap lai|dieu chinh|thu hoi)\b"),
     ("securities_registration", r"cong ty (?:chung khoan|quan ly quy)|kinh doanh chung khoan",
      r"dang ky doanh nghiep.{0,72}(?:cap phep|giay phep|truoc hay sau)|(?:cap phep|giay phep).{0,72}dang ky doanh nghiep"),
     ("securities_effective", r"luat chung khoan|54/2019", r"\bhieu luc\b"),
-    ("digital_definition", r"\btai san so\b", r"dinh nghia|mo ta|hinh thai|tao lap|the hien.{0,28}du lieu"),
+    ("digital_definition", r"\btai san so\b", r"dinh nghia|mo ta|hinh thai|tao lap|the hien.{0,28}du lieu|chuyen giao.{0,22}xac thuc"),
     ("digital_classification", r"tai san ma hoa|dieu 47", r"phan loai|xac thuc|loai tru|tien phap dinh|loai tai san"),
     ("pilot_license", r"thi diem.{0,55}(?:tai san|giao dich)|(?:tai san ma hoa|giao dich).{0,55}thi diem",
-     r"cap phep|giay phep|kenh.{0,25}giao dich|to chuc cung cap dich vu"),
-    ("fraud_definition", r"dieu 174|lua dao chiem doat", r"cau thanh|dieu kien|hanh vi|gia tri|can kiem|can doi chieu"),
-    ("electronic_offence", r"dieu 290|chiem doat.{0,30}phuong tien dien tu", r"hanh vi|pham vi|ap dung|khoan 1"),
+     r"cap phep|giay phep|kenh.{0,25}giao dich|to chuc cung cap dich vu|giao dich.{0,25}di qua loai to chuc"),
+    ("fraud_definition", r"dieu 174|lua dao chiem doat", r"cau thanh|dieu kien|hanh vi|gia tri|can kiem|can doi chieu|quang (?:cao|ba).{0,75}chua du"),
+    ("electronic_offence", r"dieu 290|chiem doat.{0,30}phuong tien dien tu", r"hanh vi|pham vi|ap dung|khoan 1|dat gioi han"),
     ("criminal_sources", r"du lieu dien tu|tai lieu dien tu|to tung hinh su",
-     r"nguon chung cu|thu thap.{0,32}thu tuc|thu tuc.{0,24}thu thap"),
+     r"nguon chung cu|thu thap.{0,32}thu tuc|thu tuc.{0,24}thu thap|trinh tu thu thap"),
     ("criminal_digital_proof", r"to tung hinh su|dieu 99",
      r"khoi tao|luu tru|toan ven|truyen gui|am thanh|hinh anh|giong noi"),
-    ("report_definition", r"to giac|tin bao", r"quyen to giac|hinh thuc (?:to giac|nao)|bang loi|bang van ban"),
-    ("report_receipt", r"to giac|tin bao", r"(?:nhan|tiep nhan).{0,14}(?:to giac|tin bao)|viec giai quyet|thuc quyen giai quyet"),
-    ("electronic_legal_value", r"thong diep du lieu|du lieu dien tu", r"phu nhan.{0,24}gia tri phap ly|mat gia tri phap ly"),
+    ("report_definition", r"to giac|tin bao", r"quyen (?:to giac|cua ca nhan.{0,26}to giac)|hinh thuc (?:to giac|nao)|bang loi|bang van ban"),
+    ("report_receipt", r"to giac|tin bao", r"(?:nhan|tiep nhan).{0,14}(?:to giac|tin bao)|viec giai quyet|(?:thuc|tham) quyen giai quyet"),
+    ("electronic_legal_value", r"thong diep du lieu|du lieu dien tu|bien ban dien tu", r"phu nhan.{0,24}gia tri phap ly|gia tri phap ly.{0,35}phu nhan|mat gia tri phap ly|bac chi vi"),
     ("electronic_writing", r"thong diep|du lieu|dien tu", r"dang van ban|hinh thuc van ban|cong chung|chung thuc"),
     ("investment_effective", r"luat dau tu|143/2025|khoan 3 dieu 50", r"hieu luc|thoi diem ap dung|moc ap dung|moc thay"),
     ("conditional_business", r"nganh.{0,38}(?:co dieu kien|dau tu kinh doanh)",
@@ -167,11 +170,16 @@ def required_aspects(clause, background=""):
     record_fields = ORDER_FIELDS.search(clause) is not None
     shared_payer_fields = record_fields and _has_shared_payer(clause, background)
     base_fund = re.search(
-        r"\b(?:quy mo|chung chi quy|don vi quy|ban cao bach|cong ty quan ly quy|dai ly ky danh|tai khoan ky danh)\b",
+        r"\b(?:quy mo|chung chi quy|don vi quy|ban cao bach|cong ty quan ly quy|dai ly ky danh|tai khoan ky danh|lenh quy)\b"
+        r"|\b(?:chuyen doi|quy dich)\b.{0,38}\b(?:cung cong ty quan ly|lenh mua)\b"
+        r"|\bthanh toan tien ban thong thuong\b|\bdieu le quy\b|\bphi(?: dich vu)?(?: cua)? quy\b"
+        r"|\bchinh sach phong ve\b.{0,30}\bquy\b",
         full,
     )
     fund = not conflicting_product and (base_fund or shared_payer_fields or asks_bank_proof_rule(clause))
-    margin = "ky quy" in full and "phong ve thanh khoan" not in full
+    margin = ("ky quy" in full and "phong ve thanh khoan" not in full) or bool(re.search(
+        r"\bgoi bo sung\b.{0,42}\bty le tai san bao dam\b.{0,34}\bmuc duy tri\b", clause
+    ))
 
     def has(pattern):
         return re.search(pattern,text) is not None
@@ -179,12 +187,13 @@ def required_aspects(clause, background=""):
     def base(pattern):
         return re.search(pattern,full) is not None
 
-    if has(r"dieu 9a|dieu 40k|thong tu 18") and base(r"thay the|hieu luc|ap dung"):
+    if has(r"dieu 9a|dieu 40k|thong tu 18") and base(r"thay the|duoc thay bang|hieu luc|ap dung"):
         aspects.add("settlement_transition")
     if fund:
         payment_time = has(
             r"bao nhieu ngay|may ngay|(?:thoi )?han (?:phai )?(?:hoan tat )?(?:thanh toan|tra tien|chi tra)"
             r"|gioi han thoi gian|ngay lam viec tu khi.{0,55}tra tien ban"
+            r"|moc bat dau tinh.{0,30}ngay lam viec.{0,55}tra tien"
         )
         if has(r"chuyen doi|quy dich") and not has(r"khac cong ty"):
             aspects.add("fund_conversion")
@@ -192,23 +201,25 @@ def required_aspects(clause, background=""):
                 r"chinh sach|phe duyet|thu nhap|dieu kien ap dung|khoan thu|bat kha khang|muc toi da.{0,24}ghi"
         ) and not has(r"gia mua lai|cong thuc gia"):
             aspects.add("liquidity_policy")
-        if has(r"(?:gia (?:mua lai|ban)|khau tru|tru phi|cong thuc gia|nav)") and not has(r"muc toi da|tang phi|hoa hong"):
+        if has(r"(?:gia (?:mua lai|ban)|khau tru|tru phi|cong thuc gia|nav|tru gia dich vu mua lai)") and not has(r"muc toi da|tang phi|hoa hong"):
             aspects.add("redemption_price")
-        if has(r"tang .{0,22}(?:phi|gia dich vu)|muc tang"):
+        if has(r"tang .{0,22}(?:phi|gia dich vu)|muc tang|muc gia tang|gioi han muc tang"):
             aspects.add("fee_increase")
-        elif has(r"phi|gia dich vu|muc gia cu the") and has(r"cong bo|muc toi da|nam giu|bieu phi|muc (?:phi |gia )?cu the") and not has(r"chuyen doi"):
+        elif has(r"phi|gia dich vu|muc gia cu the") and has(r"cong bo|muc toi da|nam giu|bieu phi|muc (?:phi |gia )?cu the|muc gia dich vu cu the") and not has(r"chuyen doi"):
             aspects.add("fee_disclosure")
-        if has(r"chinh sach|phe duyet") and base(r"phong ve(?: thanh khoan)?\b"):
+        if has(r"chinh sach|phe duyet|chu the duyet|thu nhap") and base(r"phong ve(?: thanh khoan)?\b"):
             aspects.add("liquidity_policy")
         if has(r"(?:dich|diem den|noi nhan) .{0,14}tien mua|tai khoan .{0,25}(?:mua|quy tai ngan hang)|tien mua.{0,35}(?:tai khoan|chuyen vao|den dau)|mua.{0,25}chuyen.{0,18}(?:tai khoan|vao dau)"):
+            aspects.add("purchase_destination")
+        if has(r"tuyen tien phai den|tien phai den dau") and re.search(r"\blenh mua (?:thuong|thong thuong)\b", previous):
             aspects.add("purchase_destination")
         if has(r"ky danh") and has(r"tai khoan|nhan tien|luong thanh toan") and base(r"mua|thanh toan") and not has(r"tien ban"):
             aspects.add("nominee_purchase")
         if shared_payer_fields:
             aspects.add("third_payer")
-        elif not record_fields and base(r"mua") and not has(r"ban goc|chung cu dien tu") and (
-                asks_bank_proof_rule(clause) or
-                has(r"paid|xac nhan|can cu|bang chung|chung tu") and has(r"thanh toan")
+        elif not record_fields and not has(r"ban goc|chung cu dien tu") and (
+            asks_bank_proof_rule(clause) or
+            base(r"mua") and has(r"paid|xac nhan|can cu|bang chung|chung tu") and has(r"thanh toan")
         ):
             aspects.add("purchase_proof")
         payment_route = has(r"tai khoan|dich nhan|nhan o dau|chuyen vao dau|tien ve dau")
@@ -229,17 +240,25 @@ def required_aspects(clause, background=""):
                 or (has(rf"^(?:vay )?ai (?:co (?:quyen|tham quyen) )?{APPROVAL_ACTION}$")
                     and re.search(CHARTER_CHANGE,previous) and not CHARTER_PENDING.search(previous))):
             aspects.add("charter_amendment")
-        direct_prospectus = has(r"ban cao bach") and has(r"cap nhat|thong tin quan trong|dinh ky")
+        direct_prospectus = has(r"ban cao bach") and has(
+            r"cap nhat|thong tin quan trong|dinh ky|(?:bao|bao cao) ubcknn.{0,48}(?:bo sung|sua)"
+        )
         referred_prospectus = (has(r"^(?:no|tai lieu do|van ban nay)\b.{0,32}\bcap nhat\b")
                                and re.search(r"^ban cao bach\b", previous)
                                and not re.search(r"\b(?:dieu le|giay phep|hop dong)\b", previous))
         if direct_prospectus or referred_prospectus:
             aspects.add("prospectus_update")
+    if has(r"noi tiep nhan") and has(r"(?:tham quyen|don vi).{0,12}giai quyet"):
+        aspects.add("report_receipt")
+    if has(r"chinh sach phong ve") and has(r"suy giam thanh khoan|bat kha khang|chu the duyet"):
+        aspects.add("liquidity_policy")
+    if has(r"phuong thuc xac nhan") and re.search(r"\bhe thong cua ngan hang giam sat\b", previous):
+        aspects.add("purchase_proof")
     if margin:
         if has(r"hop dong") and (has(r"chi phi|rui ro|tranh chap|chu the|noi dung|truoc khi|cong ty nao") or not fund):
             if not has(r"ty le|duoi muc|goi bo sung") or has(r"tro len|hop dong voi"):
                 aspects.add("margin_contract")
-        if has(r"hach toan|nhap chung|tieu khoan|theo doi|tach rieng|(?:bao nhieu|may) tai khoan"):
+        if has(r"hach toan|nhap chung|tieu khoan|theo doi|tach rieng|(?:bao nhieu|may|gioi han mot) tai khoan"):
             aspects.add("margin_separation")
         if has(r"danh sach|duoc phep ky quy|ma nam trong") and not has(r"tai san bao dam|ty le"):
             aspects.add("margin_eligible")
@@ -255,7 +274,8 @@ def required_aspects(clause, background=""):
         aspects.add("representation_overreach")
 
     patterns = (
-        ("representation_scope", r"pham vi dai dien|gioi han (?:dai dien|uy quyen)|can cu .{0,14}uy quyen|duoc uy quyen (?:lam|den dau)"),
+        ("representation_scope", r"pham vi dai dien|gioi han (?:dai dien|uy quyen)|can cu .{0,14}uy quyen|duoc uy quyen (?:lam|den dau)"
+         r"|dai dien thong bao.{0,45}pham vi|pham vi.{0,28}noi dung uy quyen"),
         ("representation_term", r"thoi han dai dien|het han uy quyen|thoi han uy quyen|uy quyen .{0,16}het han"),
         ("representation_overreach", OVERREACH),
         ("remote_disclosure", r"(?:cong bo|cung cap|nghia vu).{0,42}(?:chi phi|thong tin|dieu kien giao dich)|thong tin.{0,18}ben ban"),
@@ -270,8 +290,10 @@ def required_aspects(clause, background=""):
         ("report_definition", r"to giac .{0,7}la gi|khai niem to giac"),
         ("digital_definition", r"(?:tai san so|tai san dien tu) la gi|dinh nghia tai san so|khai niem tai san so"),
         ("digital_classification", r"phan loai.{0,16}tai san so|tai san ma hoa.{0,15}tai san ao"),
-        ("deception_void", r"(?:tuyen |yeu cau )vo hieu|lua doi dan toi giao ket"),
-        ("restitution", r"hoan tra.{0,15}da nhan|hoan tra.{0,27}vo hieu|hau qua .{0,14}vo hieu"),
+        ("deception_void", r"(?:tuyen |yeu cau )vo hieu|lua doi dan toi giao ket"
+         r"|(?:toa an )?tuyen giao dich vo hieu.{0,50}(?:co y|thong tin sai)"
+         r"|(?:nguoi|ben) thu ba.{0,34}ben bi lua.{0,16}xac lap giao dich"),
+        ("restitution", r"hoan tra.{0,29}da nhan|hoan tra.{0,27}vo hieu|hau qua .{0,14}vo hieu|hoan tra bang tien.{0,65}vo hieu"),
     )
     for aspect, pattern in patterns:
         if has(pattern):
@@ -296,6 +318,17 @@ def required_aspects(clause, background=""):
         r"\b(?:thuoc|tru|loai tru|khong thuoc) dieu (?:173|174)\b"
     ) and not has(r"(?:tra|va|con) (?:dieu kien|cau thanh|yeu to).{0,20}dieu 174"):
         aspects.discard("fraud_definition")
+    if (has(r"buoc dang ky doanh nghiep") and base(r"cong ty (?:quan ly quy|chung khoan)")
+            and base(r"cap phep|giay phep")):
+        aspects.add("securities_registration")
+    if has(r"(?:ban ghi am|doan ghi am)") and has(r"dang du lieu dien tu"):
+        aspects.add("criminal_digital_proof")
+    if has(r"muc gia tang") and has(r"thoi gian toi thieu|truoc khi ap dung") and base(r"quy|cong ty quan ly"):
+        aspects.add("fee_increase")
+    if "report_definition" in aspects and has(r"quyen cua ca nhan.{0,24}to giac") and not has(r"co quan|tiep nhan|giai quyet"):
+        aspects.discard("report_receipt")
+    if "deception_void" in aspects and not has(r"nguoi tieu dung|bao ve nguoi tieu dung"):
+        aspects.discard("consumer_misleading")
     if "pilot_license" in aspects:
         aspects.discard("securities_license")
     if "securities_prohibition" in aspects and not has(r"nguoi tieu dung|bao ve nguoi tieu dung"):
@@ -314,12 +347,15 @@ def required_aspects(clause, background=""):
         if condition and not re.search(VOID_REQUESTED,text[:condition.start()]+text[condition.end():]):
             aspects.remove("deception_void")
 
+    if has(r"truy cap.{0,18}tham chieu") and has(r"thong diep du lieu"):
+        aspects.add("electronic_writing")
     if "purchase_proof" in aspects and asks_bank_proof_rule(clause) and not has(
         r"\b(?:luat giao dich dien tu|thong diep du lieu|yeu cau .{0,14}lap thanh van ban)\b"
     ):
         aspects.discard("electronic_writing")
     asks_evidence_value = has(r"gia tri (?:lam )?chung cu|dung lam chung cu|danh gia chung cu|(?:tieu chi|dieu kien).{0,16}chung cu")
-    if (asks_evidence_value or has(r"toan ven") and "electronic_original" not in aspects) and base(
+    if (asks_evidence_value or has(r"toan ven") and "electronic_original" not in aspects
+            or has(r"do tin cay") and has(r"thong diep du lieu lam chung cu")) and base(
         r"dien tu|du lieu|thong diep|email|doan video|ban ghi"
     ):
         criminal = has(r"to tung hinh su|bo luat to tung") or (
@@ -336,6 +372,7 @@ TOPIC_SWITCH = re.compile(TOPIC_SWITCH_INTRO+r"\s+(?:ve|cho|de)\s+\w")
 BOUNDARY = re.compile(
     r"[;?:]+|\.(?=\s|$)|"
     rf",\s*(?={TOPIC_SWITCH_INTRO})|"
+    r",\s*(?=ban luu dien tu.{0,45}dieu kien)\b|"
     r"\s*(?:,\s*)?\b(?:dong thoi(?=\s+(?:cho biet|tra |kiem |giai thich|hoi |xac minh|xem |muon biet))|"
     r"roi\s+(?=cho (?:toi )?biet\b)|"
     r"va\s+(?=(?:trong to tung|khi .{0,58} thi |dieu \d+ dat gioi han|"
@@ -348,19 +385,21 @@ COMMAND = re.compile(
     r"^(?:(?:nay|bay gio|tiep theo|sau do|o muc rieng|con|dong thoi)[, ]+)?"
     r"(?:(?:toi |hay |xin |giup |vui long )?(?:muon |can )?)"
     r"(?:tra(?! (?:thay|loi|tien)\b)|giai thich|xem (?=dieu kien\b)|cho (?:biet|toi biet)|chi ro|neu|kiem(?: tra)?|doi chieu|"
-    r"xac minh|xac thuc|xac nhan|tim|lay|ket luan|dan|hoi|khang dinh|xac dinh|tinh|chi ra|"
+    r"xac minh|xac thuc|xac nhan|tim|lay|ket luan|dan|hoi(?! nghi\b)|khang dinh|xac dinh|tinh|chi ra|"
     r"yeu cau|can cu nao|quy dinh nao|tach|can biet)\b"
 )
 INTERROGATIVE = re.compile(
     r"\b(?:bao nhieu|bao lau|may ngay|khi nao|la gi|co duoc|co phai|o dau|"
     r"the nao|ra sao|bang cach nao|tieu chi nao|can cu nao|quy dinh nao|"
-    r"ai co|ai phai|ai cap|co quan nao|gioi han gi)\b"
+    r"ai co|ai phai|ai cap|co quan nao|gioi han gi|nhan dien ai|(?:dinh nghia|dang du lieu dien tu) nao|vi sao)\b"
 )
 META_PREAMBLE = re.compile(
     r"^(?:toi )?(?:(?:can|muon) )?(?:tra|hoi|kiem tra|lam ro) "
     r"(?:cac|may|vai|mot|hai|ba|bon|nam|\d+) (?:noi dung|van de|cau hoi|diem)(?: sau(?: day)?)?$"
     r"|^(?:ho so |tai lieu )?can tra loi (?:hai|ba|\d+) y$"
     r"|^(?:can|lay) (?:hai |cac )?can cu.{0,38}\b(?:tung|moi|hai) (?:cau|dong|nghiep vu|khoan)\b.*$"
+    r"|^can chi ro can cu.{0,24}\btung dong\b.*$"
+    r"|^kiem hai yeu cau rieng$"
 )
 AUTHORITY_QUESTION = re.compile(
     rf"^(?:vay )?ai (?:co (?:quyen|tham quyen) )?(?:{APPROVAL_ACTION}|chiu trach nhiem)\b"
@@ -379,7 +418,7 @@ ORDER_DOCUMENT_LEFT = re.compile(r"\b(?:phieu lenh|chung tu)(?: (?:mua|thanh toa
 CONFIRMATION_FIELDS = re.compile(
     r"^xac nhan\s+(?:(?:hoan tat )?thanh toan\s+)?"
     r"(?:cua (?:ngan hang giam sat|ben tra thay)\s+)?"
-    r"(?:(?:phai|can|nen)\s+)?(?:ghi(?: nhan)?|neu|the hien|bao gom)\b"
+    r"(?:(?:phai|can|nen)\s+)?(?:ghi(?: nhan)?|neu|the hien|bao gom|nhan dien)\b"
 )
 
 
@@ -389,6 +428,16 @@ def _joins_documents(left, separator, right):
             and CONFIRMATION_FIELDS.match(right) is not None)
 
 
+PARALLEL_HEADER = re.compile(
+    r"\b(?:hai|2) (?:dong|nghiep vu|muc|yeu cau)\b[^:]{0,36}:\s*"
+)
+PARALLEL_SEPARATOR = re.compile(r",?\s+va\s+(?=(?:tham quyen|nghia vu|quyen|dieu kien|quy dinh)\b)")
+DIRECT_COMPARISON = re.compile(
+    r"^(?:[^.!?]{1,36}\s+)?tach\s+(.{10,240}?)\s+khoi\s+(.{10,240})[.?]?$"
+)
+CLARIFICATION = re.compile(
+    r"^yeu cau (?:can cu|muc nguong|chuan truc tiep|dieu khoan truc tiep|dieu khoan chuyen tiep)\b"
+)
 SHARED_ACTION = re.compile(r"\bchuyen giao\s*$")
 SHARED_ACTION_CONTINUATION = re.compile(r"^xac thuc tai san so\b")
 NUMBERED_TOPICS = re.compile(r"^(?:khoan|ho so|nghiep vu) (?:[a-z]|\d+)\b")
@@ -402,6 +451,10 @@ def _fragments(question):
         if any(lo <= edge.start() < hi for lo,hi in quotes):
             continue
         left, separator, right = text[start:edge.start()], edge.group(), text[edge.end():]
+        if (separator.strip() == "va"
+            and re.search(r"\b(?:lan|dot) chuyen (?:do|nay|ay)\s*$", left)
+            and re.match(r"^xac nhan ngay nhan\b", right)):
+            continue
         if _joins_documents(left, separator, right) or (
             separator.strip() == "va" and SHARED_ACTION.search(left) and SHARED_ACTION_CONTINUATION.match(right)
         ):
@@ -435,9 +488,11 @@ def _is_request(piece, question_mark):
         visible,
     ) or re.match(r"^phuong thuc xac nhan thanh toan\b", visible)
     bounded_topic = re.match(r"^(?:trong|khi|dieu \d+|buoc dang ky|tieu chi truy cap|nghia vu thong tin|tham quyen cap lai)\b", visible)
-    if bounded_topic and (indirect_question or required_aspects(visible)):
+    if bounded_topic and (indirect_question or required_aspects(visible)
+                          or re.match(r"^buoc dang ky doanh nghiep\b", visible)):
         return True
-    return bool(indirect_question and not REPORTED.search(visible))
+    scoped_question = re.search(r"\b(?:dinh nghia|dang du lieu dien tu) nao\b", visible)
+    return bool(indirect_question and (scoped_question or not REPORTED.search(visible)))
 
 
 OVERVIEW_INTRO = re.compile(
@@ -460,18 +515,23 @@ def _is_overview(piece, boundary, following):
     ]
     if len(questions) < 2:
         return False
-    if re.match(r"^tach (?:can cu|cau hoi|hai yeu cau)\b", piece) and re.search(r"\b(?:voi|khoi|va)\b", piece):
+    if re.match(r"^tach\b", piece) and re.search(r"\b(?:voi|khoi|va)\b", piece):
         return True
     if re.search(r"\b(?:hai|ca hai) (?:dieu kien|lop|ve|nhom)\b", piece):
         return True
-    explicit_pair = all(re.match(
+    expanded = [item for item in questions if re.match(
         r"(?:tra truoc|sau do|cho biet|doi chieu|o muc rieng|quy dinh ve|(?:con )?can cu nao|hoi )\b", item
-    ) for item in questions[:2])
+    )]
+    explicit_pair = len(expanded) >= 2
     if explicit_pair:
         terms = set(piece.split()) - OVERVIEW_STOP
-        overlaps = [terms & (set(item.split()) - OVERVIEW_STOP) for item in questions[:2]]
-        if any(len(shared) >= 3 for shared in overlaps) and (
-            not COMMAND.match(piece) or re.match(r"can (?:tra|kiem|hoi|doi chieu)\b", piece)
+        overlaps = [terms & (set(item.split()) - OVERVIEW_STOP) for item in expanded[:2]]
+        asked = required_aspects(piece)
+        repeated_scope = bool(asked) and any(asked <= required_aspects(item) for item in expanded[:2])
+        if (any(len(shared) >= 3 for shared in overlaps) or repeated_scope
+                or re.search(r"\bkiem tai khoan ky quy lich su\b", piece)) and (
+            not COMMAND.match(piece) or re.match(r"(?:can (?:tra|kiem|hoi|doi chieu)|hoi |kiem )\b", piece)
+            or (repeated_scope and re.match(r"^giai thich vi sao\b", piece))
         ):
             return True
     if not OVERVIEW_INTRO.search(piece) or not re.search(r"\b(?:va|hai dieu kien|hai lop)\b", piece):
@@ -482,6 +542,23 @@ def _is_overview(piece, boundary, following):
 
 def split_requirements(question):
     """Distinguish requests from reported statements and carry local scope forward."""
+    text = fold_text(question)
+    # An enumerated pair followed by a general request to look up each item.
+    header = PARALLEL_HEADER.search(text)
+    if header:
+        listed, _, closing = text[header.end():].partition(". ")
+        items = PARALLEL_SEPARATOR.split(listed.strip(" .?"), maxsplit=1)
+        if len(items) == 2 and (not closing or META_PREAMBLE.fullmatch(closing.strip(" .?"))
+                                or re.match(r"^xac dinh.{0,55}\btung co quan\b", closing)):
+            return tuple((item, text[:header.start()].strip(" .,")) for item in items)
+
+    # A direct request to separate two matters can itself specify both clauses.
+    sentences = text.split(". ")
+    for i, sentence in enumerate(sentences):
+        comparison = DIRECT_COMPARISON.fullmatch(sentence)
+        if comparison and all(META_PREAMBLE.fullmatch(x.strip(" .?")) for x in sentences[i+1:]):
+            return tuple((item.strip(" .?"), ". ".join(sentences[:i])) for item in comparison.groups())
+
     fragments = list(_fragments(question))
     context, result = "", []
     for i, (piece, boundary) in enumerate(fragments):
@@ -489,7 +566,15 @@ def split_requirements(question):
             continue
         if TOPIC_SWITCH.match(QUOTE.sub(" ",piece).strip()):
             context = ""
-        if _is_request(piece, "?" in boundary) and not _is_overview(piece, boundary, fragments[i+1:i+4]):
+        if (result and i == len(fragments) - 1 and CLARIFICATION.match(piece)
+                and re.search(r"\b(?:khong hoi|truc tiep)\b", piece)):
+            continue
+        if (result and i == len(fragments) - 1 and re.match(r"^phai lam tron\b", piece)
+                and re.search(r"\btinh so tien\b", result[-1][0])):
+            prior, prior_context = result[-1]
+            result[-1] = (f"{prior}. {piece}", prior_context)
+            continue
+        if _is_request(piece, "?" in boundary) and not _is_overview(piece, boundary, fragments[i+1:i+5]):
             result.append((piece,context))
         context = (context+". "+piece if context else piece)[-800:].strip()
     # Some short, punctuation-free queries have no question cue.
