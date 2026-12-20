@@ -34,14 +34,14 @@ def _collect(answers, as_of, scope):
             if (clause.status == "NO_CANDIDATE_RETURNED" and ids
                     or clause.status == "CANDIDATE_RETURNED" and not ids):
                 raise ValueError("Inconsistent clause")
-            pairs.append((question.question, clause.status, ids))
+            pairs.append((clause.question, clause.status, ids, clause.reason))
             for key in ids:
                 if key in citations and citations[key] != by_id[key]:
                     raise ValueError("Inconsistent citation metadata")
                 citations[key] = by_id[key]
     # Give each question a chance before filling gaps in individual clauses.
     selected = {}
-    for ids in (*per_query, *(ids for _, _, ids in pairs)):
+    for ids in (*per_query, *(ids for _, _, ids, _ in pairs)):
         if ids and not selected.keys() & set(ids) and len(selected) < 3:
             selected[ids[0]] = citations[ids[0]]
     for key, citation in citations.items():
@@ -49,11 +49,12 @@ def _collect(answers, as_of, scope):
             break
         selected[key] = citation
     clauses = []
-    for question, status, ids in pairs:
+    for question, status, ids, reason in pairs:
         keep = tuple(key for key in ids if key in selected)
         state = ("NO_CANDIDATE_RETURNED" if not keep else
                  "PARTIAL_MATCH" if keep != ids else status)
-        clauses.append(KnowledgeClause(question=question, status=state, citation_ids=keep))
+        clauses.append(KnowledgeClause(question=question, status=state, citation_ids=keep,
+                                       reason=reason or ("INSUFFICIENT_SUPPORT" if keep != ids else None)))
     # A single legacy answer can split into multiple clauses. Fail closed on overflow.
     if len(clauses) > 8:
         raise ValueError("Reference clause limit exceeded")
@@ -84,14 +85,16 @@ class PlannedReferenceAgent(ContextAgent):
         snapshot = kwargs["snapshot_hash"]
         plan = plan_reference_queries(target, binding[-1], as_of=as_of)
         scope = None
-        attempted = 0
+        attempted = embeddings = 0
         base = dict(target_id=target.target_id, snapshot_hash=snapshot, as_of=as_of,
                     question=_LABEL, query_code="REFERENCE_PLAN")
 
         def result(status, reason=None, *, payload=None, hit=False, observations=()):
+            actual = {q["executed_mode"] for q in observations}
+            executed = (actual.pop() if len(actual) == 1 else scope.mode) if attempted else None
             trace = RetrievalTrace(
                 scope=scope, planned_queries=len(plan.questions), logical_calls=int(bool(attempted)),
-                subqueries=attempted, executed_mode=scope.mode if attempted else None,
+                subqueries=attempted, executed_mode=executed, embedding_attempts=embeddings,
                 elapsed_ms=round((perf_counter() - start) * 1000), cache_hit=hit,
                 reason=reason, unresolved_intents=plan.unresolved_intents, queries=observations,
             )
@@ -113,7 +116,8 @@ class PlannedReferenceAgent(ContextAgent):
                     and scope.corpus_release != "kn-b05-block-b-v2"):
                 return result("NOT_CONFIGURED", "NOT_CONFIGURED")
             key = (*binding, target.target_id, snapshot, as_of, scope, plan)
-            if old and old[0] == key and self._binding() == binding:
+            if (old and old[0] == key and self._binding() == binding
+                    and self.knowledge.retriever.reference_scope() == scope and self.clock() == as_of):
                 self.cache = old
                 return result(old[1], old[2], payload=old[3], hit=True, observations=old[4])
             answers = []
@@ -123,7 +127,10 @@ class PlannedReferenceAgent(ContextAgent):
                 execution = self.knowledge.execute_with_trace(question)
                 answer = execution.answer
                 answers.append((question, answer))
+                embeddings += int(execution.embedding_attempted)
                 observations.append(dict(status=answer.status, candidates=execution.candidates,
+                                         executed_mode=execution.executed_mode or scope.mode,
+                                         fallback_reason=execution.fallback_reason,
                                          returned_ids=tuple(c.chunk_id for c in answer.citations)))
                 if self._binding() != binding:
                     return result("UNAVAILABLE", "STALE_SNAPSHOT")
@@ -134,7 +141,8 @@ class PlannedReferenceAgent(ContextAgent):
             payload = (citations, clauses)
             observations = tuple(observations)
             output = result(status, reason, payload=payload, observations=observations)
-            self.cache = (key, status, reason, payload, observations)
+            if not any(q["fallback_reason"] for q in observations):
+                self.cache = (key, status, reason, payload, observations)
             return output
         except Exception:
             return result("UNAVAILABLE", "RETRIEVAL_UNAVAILABLE")

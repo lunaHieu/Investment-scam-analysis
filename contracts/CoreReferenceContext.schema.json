@@ -1,5 +1,41 @@
 {
   "$defs": {
+    "CandidateTrace": {
+      "additionalProperties": false,
+      "properties": {
+        "chunk_id": {
+          "pattern": "^[a-z0-9_-]{1,80}$",
+          "title": "Chunk Id",
+          "type": "string"
+        },
+        "rank": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "score": {
+          "title": "Score",
+          "type": "number"
+        },
+        "disposition": {
+          "enum": [
+            "RETURNED",
+            "NOT_RETURNED"
+          ],
+          "title": "Disposition",
+          "type": "string"
+        }
+      },
+      "required": [
+        "chunk_id",
+        "rank",
+        "score",
+        "disposition"
+      ],
+      "title": "CandidateTrace",
+      "type": "object"
+    },
     "KnowledgeCitation": {
       "additionalProperties": false,
       "properties": {
@@ -88,6 +124,279 @@
       ],
       "title": "KnowledgeClause",
       "type": "object"
+    },
+    "QueryTrace": {
+      "additionalProperties": false,
+      "properties": {
+        "executed_mode": {
+          "anyOf": [
+            {
+              "enum": [
+                "R0_FUSION",
+                "R0_FTS",
+                "R1",
+                "R2",
+                "R3"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Executed Mode"
+        },
+        "fallback_reason": {
+          "anyOf": [
+            {
+              "const": "ENCODER_UNAVAILABLE",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fallback Reason"
+        },
+        "status": {
+          "enum": [
+            "EVIDENCE_FOUND",
+            "PARTIAL_EVIDENCE",
+            "NO_EVIDENCE"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "candidates": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/CandidateTrace"
+          },
+          "maxItems": 5,
+          "title": "Candidates",
+          "type": "array"
+        },
+        "returned_ids": {
+          "items": {
+            "pattern": "^[a-z0-9_-]{1,80}$",
+            "type": "string"
+          },
+          "maxItems": 3,
+          "title": "Returned Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "returned_ids"
+      ],
+      "title": "QueryTrace",
+      "type": "object"
+    },
+    "RetrievalScope": {
+      "additionalProperties": false,
+      "properties": {
+        "corpus_release": {
+          "enum": [
+            "kn-uts-vlc-v1",
+            "kn-b05-block-b-v2"
+          ],
+          "title": "Corpus Release",
+          "type": "string"
+        },
+        "corpus_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Corpus Digest",
+          "type": "string"
+        },
+        "rights_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Rights Digest",
+          "type": "string"
+        },
+        "policy_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Policy Digest",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "R0_FUSION",
+            "R0_FTS",
+            "R1",
+            "R2",
+            "R3"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "vector_release": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vector Release"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "required": [
+        "corpus_release",
+        "corpus_digest",
+        "rights_digest",
+        "policy_digest",
+        "mode"
+      ],
+      "title": "RetrievalScope",
+      "type": "object"
+    },
+    "RetrievalTrace": {
+      "additionalProperties": false,
+      "properties": {
+        "query_plan_version": {
+          "const": "reference-plan-v1",
+          "default": "reference-plan-v1",
+          "title": "Query Plan Version",
+          "type": "string"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RetrievalScope"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "executed_mode": {
+          "anyOf": [
+            {
+              "enum": [
+                "R0_FUSION",
+                "R0_FTS",
+                "R1",
+                "R2",
+                "R3"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Executed Mode"
+        },
+        "planned_queries": {
+          "default": 0,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Planned Queries",
+          "type": "integer"
+        },
+        "logical_calls": {
+          "default": 0,
+          "enum": [
+            0,
+            1
+          ],
+          "title": "Logical Calls",
+          "type": "integer"
+        },
+        "subqueries": {
+          "default": 0,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Subqueries",
+          "type": "integer"
+        },
+        "embedding_attempts": {
+          "default": 0,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Embedding Attempts",
+          "type": "integer"
+        },
+        "cache_hit": {
+          "default": false,
+          "title": "Cache Hit",
+          "type": "boolean"
+        },
+        "queries": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/QueryTrace"
+          },
+          "maxItems": 3,
+          "title": "Queries",
+          "type": "array"
+        },
+        "elapsed_ms": {
+          "minimum": 0,
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "QUERY_UNRESOLVED",
+                "NOT_NEEDED",
+                "NOT_CONFIGURED",
+                "NO_CANDIDATE",
+                "PARTIAL_SUPPORT",
+                "RETRIEVAL_UNAVAILABLE",
+                "SCOPE_CHANGED",
+                "STALE_SNAPSHOT"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "unresolved_intents": {
+          "default": [],
+          "items": {
+            "pattern": "^[A-Z_]{1,40}$",
+            "type": "string"
+          },
+          "maxItems": 40,
+          "title": "Unresolved Intents",
+          "type": "array"
+        }
+      },
+      "required": [
+        "elapsed_ms"
+      ],
+      "title": "RetrievalTrace",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -129,8 +438,11 @@
       "type": "string"
     },
     "query_code": {
-      "const": "REMOTE_FEE_INFORMATION",
       "default": "REMOTE_FEE_INFORMATION",
+      "enum": [
+        "REMOTE_FEE_INFORMATION",
+        "REFERENCE_PLAN"
+      ],
       "title": "Query Code",
       "type": "string"
     },
@@ -156,7 +468,10 @@
     "release": {
       "anyOf": [
         {
-          "const": "kn-uts-vlc-v1",
+          "enum": [
+            "kn-uts-vlc-v1",
+            "kn-b05-block-b-v2"
+          ],
           "type": "string"
         },
         {
@@ -183,6 +498,17 @@
       "maxItems": 8,
       "title": "Clauses",
       "type": "array"
+    },
+    "retrieval_trace": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RetrievalTrace"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     }
   },
   "required": [

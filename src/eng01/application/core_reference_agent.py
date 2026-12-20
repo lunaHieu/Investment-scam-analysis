@@ -59,19 +59,21 @@ def reference_factory(knowledge):
         return session
     return create
 
-def planned_reference_factory(knowledge):
+def planned_reference_factory(knowledge, *, clock=None):
     def create(case_id, owner_id):
         session = CoreSession(case_id, owner_id, config=RoutingConfig(
             ml_enabled=False, agent_version=PLANNED_REFERENCE_VERSION))
-        session.agent_port = PlannedReferenceAgent(session, knowledge)
+        session.agent_port = (PlannedReferenceAgent(session, knowledge, clock=clock)
+                              if clock is not None else PlannedReferenceAgent(session, knowledge))
         return session
     return create
 
 
-def reference_service(store, knowledge=None, *, planned=False):
+def reference_service(store, knowledge=None, *, planned=False, planned_knowledge=None, planned_clock=None):
     legacy = reference_factory(knowledge)
     if planned:
-        return CoreSessionService(store, planned_reference_factory(knowledge),
+        selected = knowledge if planned_knowledge is None else planned_knowledge
+        return CoreSessionService(store, planned_reference_factory(selected, clock=planned_clock),
             compatible_factories=(legacy, context_session, offline_session))
     return CoreSessionService(store, legacy,
         compatible_factories=(planned_reference_factory(None), context_session, offline_session))

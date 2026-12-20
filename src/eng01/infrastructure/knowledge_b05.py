@@ -8,10 +8,12 @@ import re
 from time import monotonic
 
 from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 
 from eng01.application import TracedKnowledgeRetrieval
 from eng01.application.ports import KnowledgeUnavailableError
 from eng01.contracts import CandidateTrace, KnowledgeCitation, KnowledgeClause, RetrievalScope
+from .knowledge_embeddings import bge_profile
 from .knowledge_retrieval import fold_text, missing_evidence_reason, retrieve
 from .knowledge_support import CASE_ONLY, nearest_background, required_aspects, select_support, split_requirements
 
@@ -117,12 +119,16 @@ def rejection(clause,context=""):
     return missing_evidence_reason(clause, "fusion")
 
 
+class EncoderUnavailable(KnowledgeUnavailableError):
+    """An encode failure may fall back within the same authorized corpus."""
+
+
 class B05Retrieval:
     """Runtime-neutral adapter for a dedicated benchmark connection and frozen corpus."""
 
     def __init__(self, engine, *, chunks, sources, rights, mode, corpus_digest, threshold=0.22,
                  dense=None, rerank=None, vector_release=None, profile=None, deadline_ms=2500,
-                 offline_benchmark=False):
+                 offline_benchmark=False, allow_lexical_fallback=False):
         if mode not in MODES or not 0 < threshold <= 1 or not 1 <= deadline_ms <= (120000 if offline_benchmark else 5000):
             raise ValueError("Invalid B05 settings")
         if mode in {"R1", "R2", "R3"} and (dense is None or not vector_release or not profile):
@@ -134,7 +140,10 @@ class B05Retrieval:
         self.corpus_digest, self.threshold = corpus_digest, threshold
         self.dense, self.rerank = dense, rerank
         self.vector_release, self.profile = vector_release, profile
+        if allow_lexical_fallback and mode != "R2":
+            raise ValueError("Lexical fallback requires R2")
         self.deadline_ms = deadline_ms
+        self.allow_lexical_fallback = allow_lexical_fallback
 
     def _rights(self):
         allowed = self.rights()
@@ -145,7 +154,7 @@ class B05Retrieval:
     def reference_scope(self):
         return RetrievalScope(corpus_release=RELEASE, corpus_digest=self.corpus_digest,
                               rights_digest=digest(sorted(self._rights())),
-                              policy_digest=digest([POLICY_VERSION,self.threshold,self.deadline_ms]),
+                              policy_digest=digest([POLICY_VERSION,self.threshold,self.deadline_ms,self.allow_lexical_fallback]),
                               mode=self.mode, vector_release=self.vector_release, profile=self.profile)
 
     def _eligible(self, day, allowed):
@@ -184,28 +193,42 @@ class B05Retrieval:
     def _rank(self, question, day, docs, until):
         lexical = self._lexical(question,day,docs,until) if self.mode != "R1" else ()
         if self.mode in {"R0_FTS","R0_FUSION"}:
-            return lexical
-        dense = self.dense(question,day,frozenset(docs),until)
+            return lexical, self.mode, None
+        try:
+            budget = until - 0.15 if self.allow_lexical_fallback else until
+            dense = self.dense(question, day, frozenset(docs), budget)
+        except EncoderUnavailable:
+            if not self.allow_lexical_fallback:
+                raise
+            return lexical, "R0_FTS", "ENCODER_UNAVAILABLE"
         if any(h.chunk_id not in docs or not isfinite(h.score) for h in dense):
             raise KnowledgeUnavailableError("Dense candidate out of scope")
         if self.mode == "R1":
-            return dense[:TOP]
+            return dense[:TOP], self.mode, None
         pool = reciprocal_rank(lexical,dense)
         if self.mode == "R2":
-            return pool
+            return pool, self.mode, None
         reranked = tuple(self.rerank(question,tuple((h.chunk_id,docs[h.chunk_id]["retrieval_text"])
                                                      for h in pool),until))
         if (len(reranked)!=len(pool) or {h.chunk_id for h in reranked}!={h.chunk_id for h in pool}
                 or any(not isfinite(h.score) for h in reranked)):
             raise KnowledgeUnavailableError("Reranker must preserve candidate pool")
-        return tuple(sorted(reranked,key=lambda h:(-h.score,h.chunk_id)))
+        return tuple(sorted(reranked,key=lambda h:(-h.score,h.chunk_id))), self.mode, None
 
-    def evaluate(self, question, as_of):
+    def _evaluate(self, question, as_of):
         allowed, until = self._rights(), monotonic()+self.deadline_ms/1000
         docs = self._eligible(as_of,allowed)
-        ranked = self._rank(question,as_of,docs,until)
+        clauses = split_question(question)
+        mode, fallback_reason = self.mode, None
+        attempted = bool(docs) and self.mode in {"R1", "R2", "R3"}
+        try:
+            ranked = ()
+            if docs:
+                ranked, mode, fallback_reason = self._rank(question, as_of, docs, until)
+        except SQLAlchemyError:
+            raise KnowledgeUnavailableError("Retrieval database unavailable") from None
         plans = []
-        for clause, context in split_question(question):
+        for clause, context in clauses:
             reason = rejection(clause,context)
             required = required_aspects(clause,context)
             ids = () if reason else select_support((h.chunk_id for h in ranked),required)
@@ -214,10 +237,14 @@ class B05Retrieval:
             plans.append((clause,ids,reason))
         if monotonic() >= until or self._rights()!=allowed:
             raise KnowledgeUnavailableError("Expired result or rights changed")
-        return ranked,tuple(plans)
+        return ranked, tuple(plans), mode, attempted, fallback_reason
+
+    def evaluate(self, question, as_of):
+        ranked, plans, _, _, _ = self._evaluate(question, as_of)
+        return ranked, plans
 
     def search(self, question, as_of):
-        ranked, plans = self.evaluate(question,as_of)
+        ranked, plans, mode, attempted, fallback = self._evaluate(question, as_of)
         kept = tuple(dict.fromkeys(key for _,ids,_ in plans for key in ids))[:3]
         citations = []
         for key in kept:
@@ -235,7 +262,8 @@ class B05Retrieval:
         trace = tuple(CandidateTrace(chunk_id=h.chunk_id,rank=i,score=h.score,
                       disposition="RETURNED" if h.chunk_id in kept else "NOT_RETURNED")
                       for i,h in enumerate(ranked[:5],1))
-        return TracedKnowledgeRetrieval(RELEASE,tuple(citations),clauses,trace)
+        return TracedKnowledgeRetrieval(RELEASE, tuple(citations), clauses, trace,
+                                        mode, attempted, fallback)
 
 class PinnedCosine:
     """Query-only adapter for an already staged, isolated pgvector bundle."""
@@ -254,7 +282,14 @@ class PinnedCosine:
     def __call__(self, question, as_of, eligible_ids, until):
         if not eligible_ids:
             return ()
-        query = self.encode(question,until)
+        try:
+            query = self.encode(question, until)
+        except (ValueError, OSError):
+            raise EncoderUnavailable("Encoder unavailable") from None
+        try:
+            query.validated_values(self.bundle.profile)
+        except (AttributeError, ValueError):
+            raise KnowledgeUnavailableError("Query profile mismatch") from None
         milliseconds = int((until-monotonic())*1000)
         if milliseconds < 1:
             raise KnowledgeUnavailableError("Embedding deadline")
@@ -263,3 +298,19 @@ class PinnedCosine:
                                  preview=True,timeout_ms=min(milliseconds,5000))
         return tuple(Hit(row["chunk_id"],row["cosine"]) for row in rows
                      if row["chunk_id"] in eligible_ids)[:TOP]
+
+
+def local_r2_reference(engine, *, chunks, sources, rights, corpus_digest, bundle, encoder, index, deadline_ms=2500):
+    """Build the opt-in internal adapter. The caller owns the worker and staged index."""
+    if bundle.profile != bge_profile() or encoder.profile != bundle.profile:
+        raise ValueError("B05 reference requires the pinned local BGE profile")
+
+    def encode(question, deadline):
+        return encoder.encode_query(question, deadline=deadline)
+
+    dense = PinnedCosine(index, bundle, chunks, encode)
+    return B05Retrieval(
+        engine, chunks=chunks, sources=sources, rights=rights, mode="R2",
+        corpus_digest=corpus_digest, dense=dense, vector_release=bundle.release_id,
+        profile=bundle.profile.digest(), deadline_ms=deadline_ms, allow_lexical_fallback=True,
+    )

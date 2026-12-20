@@ -2,6 +2,7 @@
 from datetime import date
 from pathlib import Path
 import json,math,unicodedata
+from time import monotonic
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError
 from eng01.contracts import EmbeddingProfile,EmbeddingDocument,EmbeddingQuery,validate_vector
@@ -128,48 +129,62 @@ class LocalBgeProvider(_PinnedProvider):
         except BaseException:
             self.close();raise
 
-    def _receive(self):
+    def _receive(self, timeout=240):
         if self._broken:raise ValueError("Local encoder permanently unavailable")
         try:
-            line=self._queue.get(timeout=240)
+            line=self._queue.get(timeout=timeout)
             value=json.loads(line)
             if not isinstance(value,dict) or "error" in value:raise ValueError()
             return value
         except BaseException as exc:
-            self.close()
+            self._abort()
             if not isinstance(exc,Exception):raise
             raise ValueError("Local encoder unavailable") from None
 
-    def _encode(self,texts,limit):
-        with self._lock:
+    def _encode(self, texts, limit, *, deadline=None):
+        if deadline is None:
+            self._lock.acquire()
+        else:
+            remaining = deadline - monotonic()
+            if remaining <= 0 or not self._lock.acquire(timeout=remaining):
+                raise ValueError("Local encoder deadline")
+        try:
             if self._broken:raise ValueError("Local encoder permanently unavailable")
+            if deadline is not None and monotonic() >= deadline:
+                raise ValueError("Local encoder deadline")
             try:
                 self.process.stdin.write(json.dumps({"texts":texts,"limit":limit},ensure_ascii=False)+"\n")
                 self.process.stdin.flush()
-                response=self._receive()
+                timeout = 240 if deadline is None else max(0, deadline - monotonic())
+                response=self._receive(timeout)
                 self.metadata["peak_rss"]=max(self.metadata["peak_rss"],response["peak_rss"])
                 vectors=response["vectors"]
                 if len(vectors)!=len(texts):raise ValueError("Incomplete encoder result")
                 return tuple(validate_vector(v,self.profile) for v in vectors)
             except BaseException as exc:
-                self.close()
+                self._abort()
                 if not isinstance(exc,Exception):raise
                 raise ValueError("Local encoder unavailable or input unsupported") from None
+        finally:
+            self._lock.release()
 
     def encode_documents(self,documents):
         return self._encode([unicodedata.normalize("NFC",d.title+"\n"+d.text) for d in documents],
                             self.profile.max_document_tokens)
 
-    def encode_query(self,text):
+    def encode_query(self, text, *, deadline=None):
         return EmbeddingQuery.from_vector(self.profile,
-            self._encode([unicodedata.normalize("NFC",text)],self.profile.max_query_tokens)[0])
+            self._encode([unicodedata.normalize("NFC",text)], self.profile.max_query_tokens, deadline=deadline)[0])
 
-    def close(self):
-        self._broken=True
+    def _abort(self):
+        self._broken = True
         if self.process.poll() is None:
             self.process.terminate()
-            try:self.process.wait(timeout=10)
-            except Exception:self.process.kill();self.process.wait()
+
+    def close(self):
+        self._abort()
+        try:self.process.wait(timeout=10)
+        except Exception:self.process.kill();self.process.wait()
         for pipe in (self.process.stdin,self.process.stdout):
             if pipe:pipe.close()
 

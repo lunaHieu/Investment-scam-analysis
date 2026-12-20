@@ -12,6 +12,9 @@ from .ports import KnowledgeRetrieval, KnowledgeRetriever
 @dataclass(frozen=True)
 class TracedKnowledgeRetrieval(KnowledgeRetrieval):
     candidates: tuple[CandidateTrace, ...] = ()
+    executed_mode: str | None = None
+    embedding_attempted: bool = False
+    fallback_reason: str | None = None
 
 
 @dataclass(frozen=True)
@@ -19,6 +22,9 @@ class KnowledgeExecution:
     answer: KnowledgeAnswer
     elapsed_ms: int
     candidates: tuple[CandidateTrace, ...] = ()
+    executed_mode: str | None = None
+    embedding_attempted: bool = False
+    fallback_reason: str | None = None
 
 
 @dataclass(frozen=True)
@@ -33,4 +39,8 @@ class AgentKnowledgeService:
         as_of = request.as_of or datetime.now(timezone(timedelta(hours=7))).date()
         result = self.retriever.search(request.question, as_of)
         answer = compose_knowledge_answer(result.release, as_of, result.citations, result.clauses)
-        return KnowledgeExecution(answer, round((perf_counter() - start) * 1000), getattr(result, "candidates", ()))
+        elapsed = round((perf_counter() - start) * 1000)
+        if isinstance(result, TracedKnowledgeRetrieval):
+            return KnowledgeExecution(answer, elapsed, result.candidates, result.executed_mode,
+                                      result.embedding_attempted, result.fallback_reason)
+        return KnowledgeExecution(answer, elapsed)
