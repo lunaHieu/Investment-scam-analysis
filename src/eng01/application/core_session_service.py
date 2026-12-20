@@ -3,7 +3,7 @@ from hashlib import sha256
 from datetime import datetime,timedelta,timezone
 import json
 
-from eng01.contracts import (CaseRoutingResult, CoreAnswer, CoreEvaluate, CoreReceipt,
+from eng01.contracts import (CaseRoutingResult, CoreAnswer, CoreEvaluate, CoreReceipt, CoreFactUpdate,
                              CoreTimeline, CoreTargetDetails, CoreEvidence)
 from .core_routing import CoreSession, RoutingConfig
 from .core_snapshot import freeze_session, restore_session, SnapshotInvalid, verify_scenario_binding, remember_scenario_receipt
@@ -33,7 +33,7 @@ class CoreSessionService:
         self.compatible_factories = tuple(compatible_factories)
 
     def execute(self, action, request_id, token, key=None, payload=None):
-        if action not in ("READ", "EVALUATE", "ANSWER"):
+        if action not in ("READ", "EVALUATE", "ANSWER", "FACTS"):
             raise ValueError("Unknown CORE operation")
         if action != "READ" and (not isinstance(key, str) or not 1 <= len(key) <= 128):
             raise ValueError("Idempotency key required")
@@ -48,7 +48,7 @@ class CoreSessionService:
                 if session.last_result is None:
                     raise CoreUnavailable()
                 return CoreReceipt(state_version=row["state_version"], result=session.last_result)
-            expected_type = CoreEvaluate if action == "EVALUATE" else CoreAnswer
+            expected_type = {"EVALUATE":CoreEvaluate,"ANSWER":CoreAnswer,"FACTS":CoreFactUpdate}[action]
             if not isinstance(payload, expected_type):
                 raise ValueError("Wrong command payload")
             payload_hash = digest(json.dumps([action, payload.model_dump(mode="json")],
@@ -77,6 +77,9 @@ class CoreSessionService:
                     reopen=True, reopen_authorized=True)
                 if result.trace and result.trace[-1].step_code in ("CLOSED", "REOPEN_DENIED", "CASE_MISMATCH"):
                     raise CoreConflict()
+            elif action == "FACTS":
+                from .agent_runtime import update_session_facts
+                result=update_session_facts(session,payload.operations)
             else:
                 if session.session_closed or not session.pending_question or session.pending_question[2] != payload.question_id:
                     raise CoreConflict()
@@ -94,6 +97,15 @@ class CoreSessionService:
             return CoreReceipt.model_validate(committed)
         except (SnapshotInvalid, KeyError, TypeError, ValueError) as exc:
             raise CoreUnavailable() from exc
+
+    def facts(self, request_id, token):
+        row=self.store.load(request_id,digest(token))
+        if not row["snapshot"]:
+            raise CoreMissing()
+        session=self._restore(row)
+        if session.agent_state is None:
+            raise CoreConflict()
+        return session.agent_state
 
     def timeline(self, request_id, token):
         row = self.store.load(request_id, digest(token))

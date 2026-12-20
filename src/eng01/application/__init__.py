@@ -32,3 +32,5 @@ from .scenario_factory import make_scenario_session, scenario_profile_sha256, sc
 
 from .knowledge_index import build_vector_index
 from .embedding_ports import EmbeddingProvider
+from .agent_tools import AgentToolRegistry
+from .agent_runtime import b06_session, b06_service
