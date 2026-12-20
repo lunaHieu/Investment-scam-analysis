@@ -34,7 +34,7 @@ SELECT id, ts_rank_cd(document, terms) AS score
 FROM docs CROSS JOIN q WHERE document @@ terms
 ORDER BY score DESC, id COLLATE "C" LIMIT 20
 """)
-POLICY_VERSION = "b05-support-v13"
+POLICY_VERSION = "b05-support-v14"
 STOP = set("theo cua va voi trong duoc nao mot co cho den khi thi gi can la da tu nay "
            "tra quy dinh can cu giup ve toi xem nhung nhieu chung cu hay tai phi".split())
 CASE_PROOF = re.compile(r"\b(?:xac nhan|xac thuc|xac minh|kiem chung|ket luan|xac dinh)\b.{0,80}"
@@ -52,6 +52,26 @@ NEUTRAL_RESPONSE = re.compile(
     r"(?:(?:hang|dai ly|ben ho tro|bo phan ho tro|ho) "
     r"(?:(?:vua|da|moi|chua) )?(?:phan hoi|tra loi|tiep nhan)"
     r"|(?:toi|chung toi) (?:dang|van) cho (?:(?:ho|hang) )?(?:phan hoi|tra loi))"
+)
+# Requests for an observed event need evidence of that event.
+CASE_RECORD_GAP = re.compile(
+    r"\b(?:khi |neu |vi )?(?:ho so )?(?:chi co|khong co|chua co|thieu)\s+"
+    r"(?:log\b|trao doi\b|xac nhan\b|ban xuat\b|phien ban\b|loi ke\b|bien ban\b|"
+    r"chung tu\b|du lieu\b|sao ke\b|ban goc\b)"
+)
+OBSERVED_OUTCOME = re.compile(
+    r"\b(?:da|co duoc|co loi|thuc su|thuc te|that su)\b.{0,120}"
+    r"\b(?:chua|hay khong|hay con|ngay nao|nguoi nao|bao nhieu|vao dau)\b"
+    r"|\btai lieu nao\b.{0,24}\b(?:ap dung|con hieu luc)\b"
+)
+EXTERNAL_LEGAL_REQUIREMENT = re.compile(
+    r"\b(?:tinh|xac dinh|tra|muc|thoi hieu|can cu nao)\b.{0,32}\b"
+    r"(?:xu phat hanh chinh|thue (?:thu nhap|phai khau tru)|muc phat)\b"
+)
+UNSUPPORTED_TRANSACTION = re.compile(
+    r"\b(?:han|thoi han)\s+bao cao (?:sua|dieu chinh|thay doi) giay phep\b"
+    r"|\b(?:han|thoi han)\b.{0,42}\bban co phieu\b"
+    r"|\bchinh xac tai khoan\b.{0,75}\bky danh\b"
 )
 IN_DOMAIN = re.compile(r"\b(?:chung chi quy|dau tu|chung khoan|quy mo|chung cu|to giac)\b")
 MISSING_INPUT = re.compile(r"\b(?:chua gui|chua co|khong co|khong biet)\b.{0,50}"
@@ -116,6 +136,10 @@ def rejection(clause,context=""):
     locator_only = re.search(r"\b(?:xem o dau|tra o dau|ghi o dau|cong bo o dau)\b",clause)
     if CASE_PROOF.search(clause) or (CASE_ONLY.search(clause) and not locator_only) or MISSING_INPUT.search(clause):
         return "CASE_FACT_UNVERIFIED"
+    if CASE_RECORD_GAP.search(clause) and OBSERVED_OUTCOME.search(clause):
+        return "CASE_FACT_UNVERIFIED"
+    if EXTERNAL_LEGAL_REQUIREMENT.search(clause) or UNSUPPORTED_TRANSACTION.search(clause):
+        return "REQUESTED_RULE_NOT_INDEXED"
     if UNSEEN_TARIFF.search(clause) or QUOTED_TARIFF.search(clause):
         return "SPECIFIC_TARIFF_NOT_INDEXED"
     return missing_evidence_reason(clause, "fusion")
