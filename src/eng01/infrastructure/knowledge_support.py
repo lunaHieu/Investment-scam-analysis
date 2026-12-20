@@ -82,12 +82,12 @@ def _charter_antecedent(clause, background):
 
 
 PURCHASE_ORDER = r"(?:(?:(?:thuc hien|ky|dat|gui) )?(?:(?:ca|viec|ca viec) )?lenh mua|mua chung chi quy)"
-PAY_ON_BEHALF = r"(?:thanh toan|tra tien|chuyen tien|nop tien) thay"
+PAY_ON_BEHALF = r"(?:thanh toan|tra(?: tien)?|chuyen tien|nop tien) thay"
 THIRD_PARTY = (r"(?:(?:mot )?(?:nguoi|ben|phap nhan|to chuc|ca nhan) khac|(?:mot )?ben thu ba"
                r"|mot (?:phap nhan|to chuc)(?: ngoai nha dau tu)?)")
 SHARED_PAYER = re.compile(
     rf"(?:^|\b(?:neu|khi|truong hop)\s+){THIRD_PARTY}\s+"
-    rf"(?:(?:dung ra|vua|thuc hien ca viec)\s+)?{PURCHASE_ORDER}\b[^,.]{{0,70}}"
+    rf"(?:(?:dung ra|vua|cung|thuc hien ca viec)\s+)?{PURCHASE_ORDER}\b[^,.]{{0,70}}"
     rf",?\s+(?:va|roi|lan|cung|vua)\s+(?:(?:cung|dong thoi|tu minh)\s+)?{PAY_ON_BEHALF}\b"
     rf"|\blenh mua\b[^,.]{{0,55}}\b(?:va|lan)\s+(?:khoan |viec )?thanh toan "
     rf"(?:(?:deu|cung) )?do {THIRD_PARTY}\s+(?:thuc hien|dam nhiem) thay\b"
@@ -250,8 +250,8 @@ BOUNDARY = re.compile(
     rf",\s*(?={TOPIC_SWITCH_INTRO})|"
     r"\s*(?:,\s*)?\b(?:dong thoi|"
     r"con\s+(?=(?:quy dinh|can cu|ai|co quan|tai khoan|neu|chung cu))|"
-    r"va\s+(?=(?:tra |giai thich |kiem tra |neu ro |xac minh |xac thuc |xac nhan |cho (?:toi )?biet |cac dieu kien de |can cu nao |"
-    r"tieu chi danh gia |co quan nao |co phai )))\b"
+    r"va\s+(?=(?:tra |giai thich |kiem tra |neu ro |xac minh |xac thuc |xac nhan |phuong thuc xac nhan |cho (?:toi )?biet |cac dieu kien de |can cu nao |"
+    r"tieu chi danh gia |co quan nao )))\b"
 )
 COMMAND = re.compile(
     r"^(?:(?:nay |bay gio |tiep theo )?(?:toi |hay |xin |giup |vui long )?(?:muon |can )?)"
@@ -275,7 +275,7 @@ QUOTE = re.compile(r'“[^”]*”|«[^»]*»|"[^"]*"')
 
 
 PURCHASE_BEFORE_COORDINATION = re.compile(
-    rf"\b{PURCHASE_ORDER}\b[^,.?;]*,?\s*$"
+    rf"\b(?:{PURCHASE_ORDER}|mua)\b[^,.?;]*,?\s*$"
 )
 PAYMENT_AFTER_COORDINATION = re.compile(rf"^(?:(?:cung|dong thoi|tu minh) )?{PAY_ON_BEHALF}\b")
 
@@ -310,11 +310,11 @@ def _fragments(question):
             continue
         segment = text[start:edge.start()].strip(" ,.;?")
         if segment:
-            yield segment,"?" in edge.group()
+            yield segment, edge.group()
         start = edge.end()
     tail = text[start:].strip(" ,.;?")
     if tail:
-        yield tail,False
+        yield tail, ""
 
 
 def _is_request(piece, question_mark):
@@ -326,20 +326,48 @@ def _is_request(piece, question_mark):
         return True
     if question_mark and not (visible!=piece and REPORTED.search(visible)):
         return True
-    indirect_question = INTERROGATIVE.search(visible) or re.search(r"\bduoc khong$", visible)
+    indirect_question = INTERROGATIVE.search(visible) or re.search(
+        r"\b(?:duoc khong$|co\b.{1,100}\bkhong$|(?:dieu kien|loai|kenh|nguoi|moc|thu tuc|hinh thuc) nao)\b",
+        visible,
+    ) or re.match(r"^phuong thuc xac nhan thanh toan\b", visible)
     return bool(indirect_question and not REPORTED.search(visible))
+
+
+OVERVIEW_INTRO = re.compile(
+    r"\b(?:tra|doi chieu|kiem|kiem tra|ra|tach|hoi|can biet)\s+(?:hai |ca hai )?"
+)
+OVERVIEW_STOP = frozenset("ai can cho co cua da dieu dung hoi khi la mot nao nay quy ra sang se "
+                           "sau the theo thi tra trong tu va ve voi nhung duoc phai khong".split())
+
+
+def _is_overview(piece, boundary, following):
+    if boundary != ".":
+        return False
+    if re.search(r"\bchi (?:tu|dua vao|bang)\b", piece) and following and COMMAND.match(following[0][0]):
+        # A source constraint followed by its own precise request qualifies that request.
+        return True
+    if not OVERVIEW_INTRO.search(piece) or not re.search(r"\b(?:va|hai dieu kien|hai lop)\b", piece):
+        return False
+    questions = [
+        text for text, edge in following[:3] if edge in {".", "?", ""}
+        and _is_request(text, "?" in edge)
+    ]
+    if len(questions) < 2:
+        return False
+    terms = set(piece.split()) - OVERVIEW_STOP
+    return all(terms & set(text.split()) for text in questions[:2])
 
 
 def split_requirements(question):
     """Distinguish requests from reported statements and carry local scope forward."""
     fragments = list(_fragments(question))
     context, result = "", []
-    for piece,question_mark in fragments:
+    for i, (piece, boundary) in enumerate(fragments):
         if META_PREAMBLE.fullmatch(piece):
             continue
         if TOPIC_SWITCH.match(QUOTE.sub(" ",piece).strip()):
             context = ""
-        if _is_request(piece,question_mark):
+        if _is_request(piece, "?" in boundary) and not _is_overview(piece, boundary, fragments[i+1:i+4]):
             result.append((piece,context))
         context = (context+". "+piece if context else piece)[-800:].strip()
     # Some short, punctuation-free queries have no question cue.

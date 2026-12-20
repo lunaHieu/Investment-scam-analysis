@@ -44,3 +44,32 @@ def test_known_legal_duty_does_not_answer_case_verification():
         "Quỹ mở vừa sửa điều lệ. Tra hạn báo cáo sau khi sửa điều lệ; "
         "hồ sơ chỉ có bản dự thảo, công ty đã gửi báo cáo vào ngày nào?"
     ) == [("fund-4-charter",), ()]
+
+
+def test_overview_is_background_when_two_explicit_requests_follow():
+    pairs = split_requirements(
+        "Cần đối chiếu định danh người nhận và chứng cứ giao dịch. "
+        "Tài khoản nhận tiền bán chứng chỉ quỹ mở được chỉ định thế nào? "
+        "Tin nhắn điện tử được đánh giá giá trị chứng cứ ra sao?"
+    )
+    assert len(pairs) == 2
+    assert pairs[0][0].startswith("tai khoan nhan")
+    assert pairs[1][0].startswith("tin nhan dien tu")
+
+
+def test_overview_without_expanded_requests_remains_a_request():
+    pairs = split_requirements("Tra thời hạn thanh toán tiền bán và tài khoản nhận tiền của quỹ mở.")
+    assert len(pairs) == 1
+
+
+def test_coordinated_document_content_and_method_are_separate_requests():
+    result = decide(
+        "Nhà đầu tư tự đặt lệnh mua quỹ mở và một người khác chỉ thanh toán thay. "
+        "Tra thông tin nhận diện trên phiếu lệnh và phương thức xác nhận thanh toán."
+    )
+    assert result == [(), ("fund-31-buy-proof",)]
+
+
+def test_shared_payer_narrative_keeps_verb_for_paying_in_background():
+    pairs = split_requirements("Pháp nhân mua và trả thay. Tra thời hạn đại diện.")
+    assert len(pairs) == 1 and "mua va tra thay" in pairs[0][1]
