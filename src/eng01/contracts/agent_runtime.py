@@ -1,5 +1,6 @@
 """Bounded Agent data contracts; trust is never caller-upgradable."""
 from datetime import datetime
+import unicodedata
 from typing import Annotated, Literal
 from pydantic import Field, StrictBool, StrictStr, model_validator
 from .schemas import Contract
@@ -44,6 +45,7 @@ class AgentFact(Contract):
     status: Literal["ACTIVE","SUPERSEDED","RETRACTED"] = "ACTIVE"
     answer_status: Literal["SUPPLIED","UNKNOWN","SKIPPED"] = "SUPPLIED"
     origin: Literal["DECLARATION","ANSWER"] = "DECLARATION"
+    projection_source_id: Identifier | None = None
     source_ids: tuple[Identifier,...] = ()
     dependencies: tuple[Identifier,...] = ()
     valid_until: datetime | None = None
@@ -82,7 +84,12 @@ class AgentState(Contract):
         values={}
         for f in self.active_facts(now=now):
             if f.target_id==target_id and f.answer_status=="SUPPLIED":
-                values.setdefault(f.field,set()).add((type(f.value).__name__,f.value))
+                value=f.value
+                if isinstance(value,str):
+                    normalized=" ".join(unicodedata.normalize("NFC",value).casefold().split()).removesuffix(".")
+                    if normalized in {"có","đúng","yes"}:value=True
+                    elif normalized in {"không","không đúng","no"}:value=False
+                values.setdefault(f.field,set()).add((type(value).__name__,value))
         return tuple(sorted(k for k,v in values.items() if len(v)>1))
 
 class AgentStateDelta(Contract):
@@ -111,6 +118,8 @@ class ToolCallReceipt(Contract):
     evidence_ids: tuple[Identifier,...] = ()
     reference_context: "CoreReferenceContext | None" = None
     elapsed_ms: Annotated[int,Field(strict=True,ge=0)] = 0
+    adapter_calls_started: Annotated[int,Field(strict=True,ge=0,le=1)] = 0
+    completion: Literal["COMPLETED","UNKNOWN"] = "COMPLETED"
 
 from .shadow_routing import CoreReferenceContext
 ToolResult.model_rebuild()

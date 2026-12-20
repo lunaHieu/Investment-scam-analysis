@@ -173,6 +173,9 @@ def restore_session(snapshot: dict, factory, case_id: str, owner_id: str) -> Cor
         if session._trace_seq != len(session.trace):
             raise ValueError("Checkpoint trace sequence mismatch")
         result = session.last_result
+        if session.agent_state is not None:
+            if any(r.request.case_id!=case_id or r.request.revision>session.revision for r in session.agent_receipts):
+                raise ValueError("Foreign or future tool receipt")
         if result and (result.case_id != case_id or result.revision != session.revision
                        or result.fact_version != session.fact_version or result.turns_used != session.turns_used):
             raise ValueError("Checkpoint result/state mismatch")

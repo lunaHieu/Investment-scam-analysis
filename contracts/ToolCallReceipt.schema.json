@@ -662,6 +662,22 @@
       "minimum": 0,
       "title": "Elapsed Ms",
       "type": "integer"
+    },
+    "adapter_calls_started": {
+      "default": 0,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Adapter Calls Started",
+      "type": "integer"
+    },
+    "completion": {
+      "default": "COMPLETED",
+      "enum": [
+        "COMPLETED",
+        "UNKNOWN"
+      ],
+      "title": "Completion",
+      "type": "string"
     }
   },
   "required": [

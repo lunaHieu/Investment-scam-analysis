@@ -13,13 +13,21 @@ VERSION="b06-agent-1"
 
 def _now():return datetime.now(timezone.utc)
 
+def current_projection_input(session,case):
+    active={f.fact_id for f in session.agent_state.active_facts(now=_now())}
+    expired={f.projection_source_id for f in session.agent_state.facts if f.fact_id not in active and f.projection_source_id}
+    if not expired:return case
+    return type(case).model_validate({**case.model_dump(),
+        "sources":tuple(s for s in case.sources if s.source.source_id not in expired),
+        "messages":tuple(m for m in case.messages if m.source_id not in expired)})
+
 def remember_answer(session,target_id,field,value,source_id):
     folded=value.strip().casefold()
     action="UNKNOWN" if folded in {"unknown","không biết"} else "SKIPPED" if folded in {"skip","bỏ qua"} else "ASSERT"
     update=AgentFactUpdate(target_id=target_id,field=field,action=action,
         value=value if action=="ASSERT" else None,source_ids=(source_id,) if source_id else ())
     state=reduce_agent_state(session.agent_state,(update,),now=_now()).state
-    fact=state.facts[-1].model_copy(update={"origin":"ANSWER"})
+    fact=state.facts[-1].model_copy(update={"origin":"ANSWER","projection_source_id":source_id})
     session.agent_state=state.model_copy(update={"facts":(*state.facts[:-1],fact)})
 
 class RuntimeContextAgent:
@@ -43,8 +51,8 @@ class RuntimeContextAgent:
             return owner==s.owner_id and req.case_id==s.case_id and req.target_id in {t.target_id for t in s._evaluation.targets}
         handlers={"READ_CASE_EVIDENCE":lambda request:ToolResult(evidence_ids=tuple(e.evidence_id for e in target.evidence))}
         if self.knowledge is not None:
-            from .core_reference_plan import PlannedReferenceAgent
-            reference=PlannedReferenceAgent(s,self.knowledge)
+            from .core_reference_plan import PlannedReferenceAgent,B05_REFERENCE_VERSION
+            reference=PlannedReferenceAgent(s,self.knowledge,version=B05_REFERENCE_VERSION)
             handlers["LOOKUP_KN_REFERENCE"]=lambda req:ToolResult(reference_context=reference.review(target,**kwargs).reference_context)
         registry=AgentToolRegistry(handlers,binding=binding,authorize=authorize,receipts=s.agent_receipts)
         reasons=list(review.reasons);ref=None;calls=0
@@ -92,13 +100,32 @@ def update_session_facts(session,operations):
     except ValueError as exc:
         raise CoreConflict() from exc
     # Only generated answer sources may be removed; original user evidence is immutable.
-    removed={sid for f in s.agent_state.facts if f.fact_id in delta.invalidated_ids and f.origin=="ANSWER" for sid in f.source_ids}
+    now=_now()
+    active_ids={f.fact_id for f in delta.state.active_facts(now=now)}
+    removed={f.projection_source_id for f in s.agent_state.facts
+             if f.fact_id not in active_ids and f.projection_source_id}
     data=s.last_case_input.model_dump()
     data["sources"]=tuple(v for v in s.last_case_input.sources if v.source.source_id not in removed)
     data["messages"]=tuple(m for m in s.last_case_input.messages if m.source_id not in removed)
     case=type(s.last_case_input).model_validate(data)
+    hints={k:v for k,v in s.message_target_hints.items() if k in {m.message_id for m in case.messages}}
+    facts=[]
+    for f in delta.state.facts:
+        if f.revision==delta.state.version and f.fact_id in active_ids and f.answer_status=="SUPPLIED":
+            value=("Có" if f.value else "Không") if type(f.value) is bool else f.value
+            case,mid=_with_answer(case,value,s.fact_version+1)
+            sid=case.messages[-1].source_id
+            hints[mid]=f.target_id
+            f=f.model_copy(update={"origin":"ANSWER","projection_source_id":sid})
+        facts.append(f)
+    affected={u.target_id for u in operations}
+    check=s._evaluate_domain(case,speaker_roles=s.last_speaker_roles,message_target_hints=hints)
+    if (tuple(t for t in check.targets if t.target_id not in affected)
+            !=tuple(t for t in s._evaluation.targets if t.target_id not in affected)):
+        raise CoreConflict()
     # Pure fact edits change the assessment identity even when text did not change.
-    s.agent_state=delta.state
+    s.agent_state=delta.state.model_copy(update={"facts":tuple(facts)})
+    s.message_target_hints=hints
     s.agent_receipts=()
     s.last_input_hash=None
     s._answers.clear()

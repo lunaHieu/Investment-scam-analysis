@@ -105,6 +105,20 @@
       "title": "Origin",
       "type": "string"
     },
+    "projection_source_id": {
+      "anyOf": [
+        {
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Projection Source Id"
+    },
     "source_ids": {
       "default": [],
       "items": {

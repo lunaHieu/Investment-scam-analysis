@@ -347,6 +347,9 @@ class CoreSession:
             raise ValueError("NO_ACTIVE_ASSESSMENT")
 
     def _evaluate_domain(self, case, **kwargs):
+        if self.agent_state is not None:
+            from .agent_runtime import current_projection_input
+            case=current_projection_input(self,case)
         return evaluate_core_case(case, **kwargs)
 
     def _input_digest(self, case, roles, hints, out_of_scope=False, extraction_error=False):
@@ -475,7 +478,7 @@ class CoreSession:
             and case.messages[:len(previous.messages)] == previous.messages
             and case.events == previous.events and case.web_snapshots == previous.web_snapshots
             and old_roles == new_roles)
-        hints = dict(self.message_target_hints) if append_only else {}
+        hints = dict(self.message_target_hints) if append_only or self._agent_fact_transition else {}
         if self.agent_state is not None and previous and not append_only and not self._agent_fact_transition:
             self.agent_state=self.agent_state.model_copy(update={
                 "version":self.agent_state.version+1,
