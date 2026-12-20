@@ -13,7 +13,7 @@ from eng01.application import TracedKnowledgeRetrieval
 from eng01.application.ports import KnowledgeUnavailableError
 from eng01.contracts import CandidateTrace, KnowledgeCitation, KnowledgeClause, RetrievalScope
 from .knowledge_retrieval import fold_text, missing_evidence_reason, retrieve
-from .knowledge_support import CASE_ONLY, required_aspects, select_support, split_requirements
+from .knowledge_support import CASE_ONLY, nearest_background, required_aspects, select_support, split_requirements
 
 RELEASE = "kn-b05-block-b-v2"
 TOP = 20
@@ -40,7 +40,7 @@ CASE_PROOF = re.compile(r"\b(?:xac nhan|xac thuc|xac minh|kiem chung|ket luan|xa
 UNSEEN_TARIFF = re.compile(r"\b(?:chinh xac|bao nhieu|co dung)\b.{0,65}\b(?:bieu phi|thue|muc phi)\b"
                            r"|\bbieu phi\b.{0,50}\b(?:gia dinh|chua co|chua gui|bao nhieu)\b")
 QUOTED_TARIFF = re.compile(r"\b(?:bieu phi that|phi thuc te|anh cua toi|muc phi nay)\b")
-OFF_TOPIC = re.compile(r"\b(?:lieu thuoc|dieu tri benh|du bao thoi tiet|thay pin|vi tro choi|phi doi ve|doi chuyen bay|ve may bay)\b")
+OFF_TOPIC = re.compile(r"\b(?:lieu thuoc|dieu tri benh|du bao thoi tiet|thay pin|vi tro choi|phi doi ve|doi chuyen bay|ve may bay|thue thiet bi (?:leo nui|the thao|cam trai))\b")
 IN_DOMAIN = re.compile(r"\b(?:chung chi quy|dau tu|chung khoan|quy mo|chung cu|to giac)\b")
 MISSING_INPUT = re.compile(r"\b(?:chua gui|chua co|khong co|khong biet)\b.{0,50}"
                            r"\b(?:anh|bien lai|uy quyen|du lieu|ban cao bach|ten vi)\b")
@@ -86,8 +86,11 @@ def split_question(value):
     return pairs
 
 
-def rejection(clause):
-    if OFF_TOPIC.search(clause) and not IN_DOMAIN.search(clause):
+def rejection(clause,context=""):
+    off_topic_followup = (re.search(r"\b(?:gia thue|phi thue|chi phi thue)\b",clause)
+                          and OFF_TOPIC.search(nearest_background(context))
+                          and not IN_DOMAIN.search(nearest_background(context)))
+    if (OFF_TOPIC.search(clause) or off_topic_followup) and not IN_DOMAIN.search(clause):
         return "OUT_OF_SCOPE"
     locator_only = re.search(r"\b(?:xem o dau|tra o dau|ghi o dau|cong bo o dau)\b",clause)
     if CASE_PROOF.search(clause) or (CASE_ONLY.search(clause) and not locator_only) or MISSING_INPUT.search(clause):
@@ -186,7 +189,7 @@ class B05Retrieval:
         ranked = self._rank(question,as_of,docs,until)
         plans = []
         for clause, context in split_question(question):
-            reason = rejection(clause)
+            reason = rejection(clause,context)
             required = required_aspects(clause,context)
             ids = () if reason else select_support((h.chunk_id for h in ranked),required)
             if not ids and not reason:

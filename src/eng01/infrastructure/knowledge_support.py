@@ -37,15 +37,24 @@ CAPABILITIES = {
 }
 
 OVERREACH = r"vuot (?:qua )?(?:pham vi|quyen)|ngoai pham vi(?: (?:uy quyen|dai dien))?"
-CHARTER_CHANGE = r"(?:sua|doi|bo sung).{0,25}dieu le"
+CHARTER_CHANGE = r"(?:sua|doi|bo sung).{0,25}dieu le|dieu le.{0,28}(?:thay doi|sua doi|bo sung)"
+VOID_DECIDED = r"\b(?:toa(?: an)? da tuyen|da bi tuyen|da duoc tuyen)\b(?:(?!\bkhong\b|\bchua\b).){0,48}\bvo hieu\b"
+JUDGMENT_REFERENCE = r"\b(?:phan quyet|ban an|quyet dinh) (?:do|nay|ay|vua neu)\b"
+CHANGE_REFERENCE = r"\b(?:thay doi|sua doi|bo sung|viec|lan) (?:do|nay|ay|vua neu)\b"
 VOID_ASSUMED = r"\b(?:neu|khi|sau khi|voi dieu kien)\b.{0,65}\b(?:da bi|da duoc|da)\s+tuyen vo hieu\b"
 VOID_REQUESTED = r"\b(?:yeu cau|de nghi|can cu|dieu kien|quyen)\b.{0,24}\btuyen vo hieu\b"
+
+
+def nearest_background(background):
+    """Get the last local segment for references that would otherwise be ambiguous."""
+    return background.rsplit(". ",1)[-1]
 
 
 # Conditions are searched within a clause and its immediate background.
 def required_aspects(clause, background=""):
     text = clause
     full = background+" "+clause
+    previous = nearest_background(background)
     aspects = set()
     conflicting_product = re.search(r"\b(?:vi tro choi|tien gui ngan hang|bao hiem|the tin dung)\b",clause)
     fund = not conflicting_product and re.search(r"\b(?:quy mo|chung chi quy|don vi quy|ban cao bach|cong ty quan ly quy)\b",full)
@@ -92,8 +101,12 @@ def required_aspects(clause, background=""):
         charter_report = (has(r"\bhan (?:gui )?bao cao\b|bao cao.{0,30}(?:may ngay|bao lau|bao nhieu ngay)")
                           and base(CHARTER_CHANGE)
                           and not has(r"ban cao bach|hoat dong dinh ky"))
-        if (has(CHARTER_CHANGE) or has(r"thong qua.{0,18}dieu le") or charter_report
-                or (has(r"ai.{0,20}thong qua") and base(r"dieu le"))):
+        inherited_approval = (has(CHANGE_REFERENCE) and has(r"\b(?:thong qua|phe duyet)\b")
+                              and re.search(CHARTER_CHANGE,previous)
+                              and not re.search(r"ban cao bach.{0,20}(?:thay doi|sua doi)|(?:sua|doi).{0,18}ban cao bach",previous)
+                              and not has(r"ban cao bach|giay phep"))
+        if (has(CHARTER_CHANGE) or has(r"thong qua.{0,18}dieu le") or charter_report or inherited_approval
+                or (has(r"ai.{0,20}thong qua") and base(r"dieu le") and not has(CHANGE_REFERENCE))):
             aspects.add("charter_amendment")
         if has(r"ban cao bach") and has(r"cap nhat|thong tin quan trong|dinh ky"):
             aspects.add("prospectus_update")
@@ -149,6 +162,8 @@ def required_aspects(clause, background=""):
             if aspect=="enterprise_registration" and base(r"mua co phieu|mua chung chi") and not has(r"thoi han|cap giay|dieu kien cap"):
                 continue
             aspects.add(aspect)
+    if has(r"\bhoan tra\b") and has(JUDGMENT_REFERENCE) and re.search(VOID_DECIDED,previous):
+        aspects.add("restitution")
     if "restitution" in aspects and "deception_void" in aspects and has(VOID_ASSUMED):
         # A judgment mentioned as the condition for restitution is already assumed.
         # Retain the voidness citation when the user asks for its own legal grounds.
@@ -164,14 +179,14 @@ def required_aspects(clause, background=""):
 
 
 BOUNDARY = re.compile(
-    r"[;?]+|\.(?=\s|$)|"
+    r"[;?:]+|\.(?=\s|$)|"
     r"\s*(?:,\s*)?\b(?:dong thoi|"
     r"con\s+(?=(?:quy dinh|can cu|ai|co quan|tai khoan|neu|chung cu))|"
     r"va\s+(?=(?:tra |giai thich |kiem tra |neu ro |xac minh |xac nhan |cho (?:toi )?biet |cac dieu kien de |can cu nao |"
     r"tieu chi danh gia |co quan nao |co phai )))\b"
 )
 COMMAND = re.compile(
-    r"^(?:(?:toi |hay |xin |giup |vui long )?(?:muon |can )?)"
+    r"^(?:(?:nay |bay gio |tiep theo )?(?:toi |hay |xin |giup |vui long )?(?:muon |can )?)"
     r"(?:tra|giai thich|cho (?:biet|toi biet)|chi ro|neu|kiem(?: tra)?|doi chieu|"
     r"xac minh|xac nhan|tim|lay|ket luan|can cu nao|quy dinh nao)\b"
 )
@@ -179,6 +194,10 @@ INTERROGATIVE = re.compile(
     r"\b(?:bao nhieu|bao lau|may ngay|khi nao|la gi|co duoc|co phai|o dau|"
     r"the nao|ra sao|bang cach nao|tieu chi nao|can cu nao|quy dinh nao|"
     r"ai co|ai phai|ai cap|co quan nao)\b"
+)
+META_PREAMBLE = re.compile(
+    r"^(?:toi )?(?:(?:can|muon) )?(?:tra|hoi|kiem tra|lam ro) "
+    r"(?:cac|may|vai|mot|hai|ba|bon|nam|\d+) (?:noi dung|van de|cau hoi|diem)(?: sau(?: day)?)?$"
 )
 REPORTED = re.compile(r"\b(?:noi|bao|gui tin|tin nhan|ghi|ke|thong bao)\b")
 QUOTE = re.compile(r'“[^”]*”|«[^»]*»|"[^"]*"')
@@ -217,9 +236,11 @@ def split_requirements(question):
     fragments = list(_fragments(question))
     context, result = "", []
     for piece,question_mark in fragments:
+        if META_PREAMBLE.fullmatch(piece):
+            continue
         if _is_request(piece,question_mark):
             result.append((piece,context))
-        context = (context+" "+piece)[-800:].strip()
+        context = (context+". "+piece if context else piece)[-800:].strip()
     # Some short, punctuation-free queries have no question cue.
     return tuple(result) or ((fold_text(question).strip(" ,.;?"),""),)
 
