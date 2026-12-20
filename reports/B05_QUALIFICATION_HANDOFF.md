@@ -1,5 +1,7 @@
 # B05 — Bàn giao phiếu review chất lượng
 
+Kết quả sau khi chủ dự án duyệt theo lô và khóa nhãn nằm ở [báo cáo xác nhận R1](B05_QUALIFICATION_R1_RESULTS.md). Nội dung dưới đây giữ trạng thái tại thời điểm bàn giao phiếu.
+
 Mã nguồn đã kiểm từ bản xuất Git `fd252a2`. Tập xác nhận mới ở trạng thái `DRAFT_FROZEN_AWAITING_INDEPENDENT_REVIEW`. Hai phiếu được kiểm lại từ file Excel đã lưu. Manifest nháp ghim hash của hai phiếu, dữ liệu đề xuất, corpus và danh sách dev. Tập nháp chưa được chấm. Cổng B05 vẫn `QUALITY_NOT_QUALIFIED`. [Manifest nháp](B05_QUALIFICATION_DRAFT_MANIFEST.json)
 
 ## Năm ca cần xử lý
