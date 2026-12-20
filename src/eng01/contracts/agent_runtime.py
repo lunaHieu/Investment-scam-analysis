@@ -43,6 +43,7 @@ class AgentFact(Contract):
     verification_status: Literal["UNVERIFIED"] = "UNVERIFIED"
     status: Literal["ACTIVE","SUPERSEDED","RETRACTED"] = "ACTIVE"
     answer_status: Literal["SUPPLIED","UNKNOWN","SKIPPED"] = "SUPPLIED"
+    origin: Literal["DECLARATION","ANSWER"] = "DECLARATION"
     source_ids: tuple[Identifier,...] = ()
     dependencies: tuple[Identifier,...] = ()
     valid_until: datetime | None = None
@@ -87,3 +88,34 @@ class AgentState(Contract):
 class AgentStateDelta(Contract):
     state: AgentState
     invalidated_ids: tuple[Identifier,...] = ()
+
+class ToolCallRequest(Contract):
+    call_id: Identifier
+    tool: Identifier
+    case_id: Identifier
+    target_id: Identifier
+    revision: Annotated[int,Field(strict=True,ge=0)]
+    snapshot_hash: Identifier
+    deadline_ms: Annotated[int,Field(strict=True,ge=1,le=5000)]
+    purpose: Identifier
+    parameters: Annotated[tuple[tuple[Identifier,Identifier],...],Field(max_length=32)] = ()
+
+class ToolResult(Contract):
+    evidence_ids: tuple[Identifier,...] = ()
+    reference_context: "CoreReferenceContext | None" = None
+
+class ToolCallReceipt(Contract):
+    request: ToolCallRequest
+    status: Literal["OK","DENIED","CONFLICT","NOT_CONFIGURED","ERROR","TIMEOUT","STALE"]
+    provenance: Literal["USER_PROVIDED","REFERENCE","UNVERIFIED"] = "UNVERIFIED"
+    evidence_ids: tuple[Identifier,...] = ()
+    reference_context: "CoreReferenceContext | None" = None
+    elapsed_ms: Annotated[int,Field(strict=True,ge=0)] = 0
+
+from .shadow_routing import CoreReferenceContext
+ToolResult.model_rebuild()
+ToolCallReceipt.model_rebuild()
+
+class CoreFactUpdate(Contract):
+    expected_version: Annotated[int,Field(strict=True,ge=1)]
+    operations: Annotated[tuple[AgentFactUpdate,...],Field(min_length=1,max_length=32)]
