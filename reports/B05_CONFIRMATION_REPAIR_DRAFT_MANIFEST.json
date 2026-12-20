@@ -1,0 +1,80 @@
+{
+  "artifact_sha256": {
+    "01-cau-hoi.md": "cffd471316b11781aa520a8bb40b492e62d129f0583bbc2c7ba8b7323b575c8f",
+    "02-nhan-va-can-cu.md": "a84795b5589744b90f7ec6f8d42ba12899cbff33197947d71cb735dcea4f0007",
+    "proposal.jsonl": "3f38b38a8542056e7d3afef223222386801a64149adc384c6adea7f4aa55e6ac"
+  },
+  "benchmark_allowed": false,
+  "candidate_groups": {
+    "FULL": 20,
+    "NO_EVIDENCE": 20,
+    "OOS": 4,
+    "PARTIAL": 8
+  },
+  "candidate_labels_reviewed": 0,
+  "candidate_queries_run": 0,
+  "corpus_manifest_sha256": "7a55e00d7264b98656550a5b06a8fb5a8ef0843626d266296b6d1122d76adb4c",
+  "full_cross_document_candidates": 12,
+  "near_duplicate_review_flags": [
+    {
+      "closest_query_id": "B05-Q157",
+      "query_id": "B05-N010",
+      "trigram_jaccard": 0.15
+    },
+    {
+      "closest_query_id": "IS-10",
+      "query_id": "B05-N044",
+      "trigram_jaccard": 0.1556
+    },
+    {
+      "closest_query_id": "B05-Q217",
+      "query_id": "B05-N046",
+      "trigram_jaccard": 0.1695
+    }
+  ],
+  "official_reference_ids": [
+    "civil-127",
+    "civil-131",
+    "civil-140",
+    "civil-141",
+    "civil-143",
+    "consumer-10",
+    "consumer-3",
+    "consumer-37",
+    "criminal-174",
+    "criminal-290",
+    "digital-46",
+    "digital-47",
+    "electronic-10",
+    "electronic-11",
+    "electronic-8",
+    "electronic-9",
+    "ent-27",
+    "fund-30-conversion",
+    "fund-31-buy-destination",
+    "fund-31-buy-proof",
+    "fund-31-third-payer",
+    "fund-34-3",
+    "fund-34-4",
+    "fund-4-charter",
+    "invest-51",
+    "margin-9-1",
+    "margin-9-4",
+    "margin-9-6",
+    "pilot-7",
+    "procedure-144",
+    "procedure-145",
+    "procedure-87",
+    "procedure-99",
+    "sec-134",
+    "sec-70",
+    "sec-71",
+    "sec-72",
+    "settlement-3"
+  ],
+  "prescreen_exact_normalized_duplicates": 0,
+  "runtime_commit": "9ffd173",
+  "schema_version": 1,
+  "source_release": "kn-b05-block-b-v2",
+  "status": "DRAFT_FROZEN_AWAITING_INDEPENDENT_REVIEW"
+}
