@@ -87,6 +87,9 @@ def identify_requirements(question, as_of, reject):
         requirements.append(ReferenceRequirement(
             f"r{len(requirements)+1}", question[start:end], start, end, context,
             subject, as_of, kind, aspects, tuple(dict.fromkeys(missing)),
+            tuple(m.group().strip() for m in re.finditer(
+                r"\b(?:neu|khi|doi voi|trong pham vi)\b[^,.?;]{1,180}", cleaned
+            )),
         ))
     return tuple(requirements)
 

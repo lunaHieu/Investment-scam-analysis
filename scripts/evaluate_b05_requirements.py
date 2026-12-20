@@ -43,7 +43,7 @@ def evaluate(adapter, rows, stage):
             actual.append({"text":r.text,"subject":r.subject,"as_of":r.as_of.isoformat(),
                            "evidence_kind":r.evidence_kind,"citation_ids":list(b.citation_ids),
                            "source_start":r.source_start,"source_end":r.source_end,
-                           "missing":list(r.missing),"reason":b.reason})
+                           "missing":list(r.missing),"conditions":list(r.conditions),"reason":b.reason})
         score=score_requirements(row["clauses"],actual)
         score["recognition_exact"] = not score["missing_requirements"] and not score["extra_requirements"]
         results.append({"query_id":row["query_id"],"actual":actual,"score":score})

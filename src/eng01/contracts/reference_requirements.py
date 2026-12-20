@@ -16,6 +16,7 @@ class ReferenceRequirement:
     evidence_kind: Literal["LEGAL_RULE", "CASE_RECORD", "PRODUCT_TERMS", "OUT_OF_SCOPE", "UNRESOLVED"]
     aspects: frozenset[str]
     missing: tuple[str, ...]
+    conditions: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
