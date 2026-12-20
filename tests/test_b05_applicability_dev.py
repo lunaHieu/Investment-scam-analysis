@@ -73,3 +73,24 @@ def test_coordinated_document_content_and_method_are_separate_requests():
 def test_shared_payer_narrative_keeps_verb_for_paying_in_background():
     pairs = split_requirements("Pháp nhân mua và trả thay. Tra thời hạn đại diện.")
     assert len(pairs) == 1 and "mua va tra thay" in pairs[0][1]
+
+
+@pytest.mark.parametrize(("q", "expected"), [
+    ("Tra điều cấm thao túng trong hoạt động chứng khoán.", "sec-12"),
+    ("Tra hoạt động tự doanh và môi giới có thể ghi cùng trong giấy phép chứng khoán không.", "sec-72"),
+    ("Tra trình tự đăng ký doanh nghiệp sau cấp phép của công ty quản lý quỹ.", "sec-71"),
+    ("Ai cấp giấy phép tổ chức thị trường tài sản mã hóa trong khuôn khổ thí điểm?", "pilot-7"),
+    ("Tra định nghĩa tài sản số và cách tài sản được thể hiện dưới dạng dữ liệu.", "digital-46"),
+    ("Tra giá trị như bản gốc của thông điệp dữ liệu khi phải giữ tính toàn vẹn.", "electronic-10"),
+    ("Khi tài liệu điện tử dùng trong tố tụng hình sự, việc thu thập đúng thủ tục có bắt buộc không?", "procedure-87"),
+    ("Sau khi giao dịch đã bị tuyên vô hiệu, các bên phải làm gì với tài sản đã nhận?", "civil-131"),
+    ("Quỹ mở có áp dụng mức phòng vệ thanh khoản. Mức tối đa phải ghi ở đâu?", "fund-33-liquidity"),
+    ("Luồng thanh toán mua qua tài khoản ký danh có theo cùng cơ chế với mua trực tiếp chứng chỉ quỹ mở không?",
+     "fund-31-buy-destination"),
+    ("Đối với lệnh mua quỹ mở, email của ngân hàng giám sát xác nhận đã nhận tiền có được dùng không?",
+     "fund-31-buy-proof"),
+    ("Một bên thứ ba đứng ra đặt lệnh mua quỹ mở và thanh toán thay. Tra giá trị phải ghi trên chứng từ.",
+     "fund-31-third-payer"),
+])
+def test_source_matches_requested_function(q, expected):
+    assert decide(q) == [(expected,)]

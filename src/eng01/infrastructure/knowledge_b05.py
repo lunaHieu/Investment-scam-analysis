@@ -15,7 +15,9 @@ from eng01.application.ports import KnowledgeUnavailableError
 from eng01.contracts import CandidateTrace, KnowledgeCitation, KnowledgeClause, RetrievalScope
 from .knowledge_embeddings import bge_profile
 from .knowledge_retrieval import fold_text, missing_evidence_reason, retrieve
-from .knowledge_support import CASE_ONLY, nearest_background, required_aspects, select_support, split_requirements
+from .knowledge_support import (
+    CASE_ONLY, asks_bank_proof_rule, nearest_background, required_aspects, select_support, split_requirements,
+)
 
 RELEASE = "kn-b05-block-b-v2"
 TOP = 20
@@ -134,7 +136,7 @@ def rejection(clause,context=""):
     if (OFF_TOPIC.search(topic) or AIR_TRAVEL.search(topic) or off_topic_followup) and not IN_DOMAIN.search(topic):
         return "OUT_OF_SCOPE"
     locator_only = re.search(r"\b(?:xem o dau|tra o dau|ghi o dau|cong bo o dau)\b",clause)
-    if CASE_PROOF.search(clause) or (CASE_ONLY.search(clause) and not locator_only) or MISSING_INPUT.search(clause):
+    if CASE_PROOF.search(clause) or (CASE_ONLY.search(clause) and not (locator_only or asks_bank_proof_rule(clause))) or MISSING_INPUT.search(clause):
         return "CASE_FACT_UNVERIFIED"
     if CASE_RECORD_GAP.search(clause) and OBSERVED_OUTCOME.search(clause):
         return "CASE_FACT_UNVERIFIED"
