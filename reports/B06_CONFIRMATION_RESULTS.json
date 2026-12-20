@@ -1,0 +1,111 @@
+{
+  "source_commit": "bc2692c",
+  "v1": {
+    "count": 64,
+    "original_matches": 57,
+    "adjudicated_matches": 64,
+    "first_run_matches": 63,
+    "gold_sha256": "1ddddda46a1ba079f226969764cacdec2902752cef80e729b061d79a0a091c89"
+  },
+  "v2": {
+    "count": 64,
+    "matches": 64,
+    "gold_sha256": "6f6446629dbbe0ca605bcbc5d122267d347184a95a87973555c507f8340639f9",
+    "first_run_matches": 64,
+    "note": "Synthetic 8x8 lifecycle matrix, not 64 independent natural conversations; rechecked as regression after final review fixes."
+  },
+  "original_oracle_differences": [
+    {
+      "case_id": "B06-snapshot-01",
+      "original": {
+        "facts": 0,
+        "schema": 2
+      },
+      "actual": {
+        "facts": 0,
+        "schema": 1
+      },
+      "reason": "Outer DB snapshot schema1; nested AgentState version. Implementer spec correction, not owner label approval."
+    },
+    {
+      "case_id": "B06-snapshot-02",
+      "original": {
+        "facts": 1,
+        "schema": 2
+      },
+      "actual": {
+        "facts": 1,
+        "schema": 1
+      },
+      "reason": "Outer DB snapshot schema1; nested AgentState version. Implementer spec correction, not owner label approval."
+    },
+    {
+      "case_id": "B06-snapshot-03",
+      "original": {
+        "facts": 2,
+        "schema": 2
+      },
+      "actual": {
+        "facts": 2,
+        "schema": 1
+      },
+      "reason": "Outer DB snapshot schema1; nested AgentState version. Implementer spec correction, not owner label approval."
+    },
+    {
+      "case_id": "B06-snapshot-04",
+      "original": {
+        "facts": 1,
+        "schema": 2
+      },
+      "actual": {
+        "facts": 1,
+        "schema": 1
+      },
+      "reason": "Outer DB snapshot schema1; nested AgentState version. Implementer spec correction, not owner label approval."
+    },
+    {
+      "case_id": "B06-snapshot-05",
+      "original": {
+        "facts": 1,
+        "schema": 2
+      },
+      "actual": {
+        "facts": 1,
+        "schema": 1
+      },
+      "reason": "Outer DB snapshot schema1; nested AgentState version. Implementer spec correction, not owner label approval."
+    },
+    {
+      "case_id": "B06-snapshot-06",
+      "original": {
+        "facts": 1,
+        "schema": 2
+      },
+      "actual": {
+        "facts": 1,
+        "schema": 1
+      },
+      "reason": "Outer DB snapshot schema1; nested AgentState version. Implementer spec correction, not owner label approval."
+    },
+    {
+      "case_id": "B06-snapshot-07",
+      "original": {
+        "facts": 1,
+        "schema": 2
+      },
+      "actual": {
+        "facts": 1,
+        "schema": 1
+      },
+      "reason": "Outer DB snapshot schema1; nested AgentState version. Implementer spec correction, not owner label approval."
+    }
+  ],
+  "remaining_runtime_mismatches": [],
+  "quality": "NOT_QUALIFIED_NO_INDEPENDENT_200_CONVERSATION_COHORT",
+  "activation": {
+    "rules": false,
+    "classifier": false,
+    "default_dense_index": false,
+    "default_b06_runtime": false
+  }
+}

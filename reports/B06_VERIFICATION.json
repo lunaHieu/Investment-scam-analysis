@@ -1,0 +1,58 @@
+{
+  "source_commit": "bc2692c",
+  "base_commit": "8585261",
+  "archive": "reports/local/tasks/B06/committed-bc2692c/source",
+  "python_non_integration": {
+    "exit_code": 0,
+    "passed": 4476,
+    "skipped": 4,
+    "deselected": 162,
+    "warnings": 2,
+    "seconds": 31.29
+  },
+  "postgres": {
+    "exit_code": 0,
+    "passed": 148,
+    "skipped": 14,
+    "deselected": 4480,
+    "seconds": 51.05,
+    "server": "17.12",
+    "pgvector": "1.0.0",
+    "migration": "0013_core_sessions",
+    "dedicated_db": true,
+    "cleanup": true
+  },
+  "frontend": {
+    "typecheck": 0,
+    "tests_passed": 15,
+    "build": 0,
+    "existing_browser_modes": [
+      "scripted",
+      "context",
+      "reference"
+    ],
+    "new_fact_edit_ui": false
+  },
+  "architecture": "PASS",
+  "review": {
+    "important_found": 3,
+    "resolved": 3,
+    "reviewer_reproductions_passed": 3
+  },
+  "confirmation": {
+    "v1_original": 57,
+    "v1_adjudicated": 64,
+    "v2_first_run": 64,
+    "v2_current": 64,
+    "n_each": 64,
+    "independent_channel_quality": false
+  },
+  "first_pg_archive_attempt": {
+    "failed": 3,
+    "passed": 143,
+    "skipped": 16,
+    "cause": "Missing existing node_modules junction and B04 artifact paths; rerun after setup only."
+  },
+  "source_activation_changes": [],
+  "b05_behavior_files_changed": []
+}
