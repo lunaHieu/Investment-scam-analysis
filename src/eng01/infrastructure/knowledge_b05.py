@@ -34,7 +34,7 @@ SELECT id, ts_rank_cd(document, terms) AS score
 FROM docs CROSS JOIN q WHERE document @@ terms
 ORDER BY score DESC, id COLLATE "C" LIMIT 20
 """)
-POLICY_VERSION = "b05-support-v12"
+POLICY_VERSION = "b05-support-v13"
 STOP = set("theo cua va voi trong duoc nao mot co cho den khi thi gi can la da tu nay "
            "tra quy dinh can cu giup ve toi xem nhung nhieu chung cu hay tai phi".split())
 CASE_PROOF = re.compile(r"\b(?:xac nhan|xac thuc|xac minh|kiem chung|ket luan|xac dinh)\b.{0,80}"
@@ -109,7 +109,9 @@ def rejection(clause,context=""):
     travel_followup = (AIR_FEE_FOLLOWUP.search(clause) and AIR_TRAVEL.search(travel_context)
                        and not IN_DOMAIN.search(travel_context))
     off_topic_followup = (rental_followup and not IN_DOMAIN.search(previous)) or travel_followup
-    if (OFF_TOPIC.search(clause) or AIR_TRAVEL.search(clause) or off_topic_followup) and not IN_DOMAIN.search(clause):
+    asked, _, set_aside = clause.partition(" thay vi ")
+    topic = asked if asked and set_aside and re.match(r"(?:xem|hoi|tra|noi ve|tim hieu)\b", set_aside) else clause
+    if (OFF_TOPIC.search(topic) or AIR_TRAVEL.search(topic) or off_topic_followup) and not IN_DOMAIN.search(topic):
         return "OUT_OF_SCOPE"
     locator_only = re.search(r"\b(?:xem o dau|tra o dau|ghi o dau|cong bo o dau)\b",clause)
     if CASE_PROOF.search(clause) or (CASE_ONLY.search(clause) and not locator_only) or MISSING_INPUT.search(clause):
@@ -190,7 +192,38 @@ class B05Retrieval:
         rows = self._sql(FTS,{"documents":canonical(docs),"question":fold_text(question)},until)
         return tuple(Hit(row.id,row.score) for row in rows)
 
-    def _rank(self, question, day, docs, until):
+    def _cover_missing_clauses(self, pool, requirements, day, docs, until):
+        # Rescue only a requested aspect absent from the shared pool.
+        # Keep every original sufficient cover when making room in the global top 20.
+        if len(requirements) < 2:
+            return pool
+        keys = tuple(hit.chunk_id for hit in pool)
+        requested = [(clause, aspects) for clause, gap, aspects in requirements if not gap and aspects]
+        covers = [(clause, aspects, select_support(keys, aspects)) for clause, aspects in requested]
+        protected = {key for _, _, ids in covers for key in ids}
+        promoted = {}
+        attempts = 0
+        for clause, aspects, cover in covers:
+            if attempts == 3:
+                break
+            if cover or select_support((*keys, *promoted), aspects):
+                continue
+            attempts += 1
+            hits = self._lexical(clause, day, docs, until)
+            needed = select_support((*keys, *promoted, *(hit.chunk_id for hit in hits)), aspects)
+            additions = {hit.chunk_id: hit for hit in hits
+                         if hit.chunk_id in needed and hit.chunk_id not in keys and hit.chunk_id not in promoted}
+            if additions and len(protected | set(needed)) <= TOP:
+                # A reserved hit is selected by scope coverage, not by an extra RRF branch.
+                promoted.update((key, Hit(key, 0.0)) for key in additions)
+                protected.update(needed)
+        if not promoted:
+            return pool
+        capacity = TOP - len(promoted) - len(protected & set(keys))
+        discard = {hit.chunk_id for hit in [h for h in pool if h.chunk_id not in protected][capacity:]}
+        return (*[hit for hit in pool if hit.chunk_id not in discard], *promoted.values())
+
+    def _rank(self, question, day, docs, until, requirements):
         lexical = self._lexical(question,day,docs,until) if self.mode != "R1" else ()
         if self.mode in {"R0_FTS","R0_FUSION"}:
             return lexical, self.mode, None
@@ -205,7 +238,7 @@ class B05Retrieval:
             raise KnowledgeEmbeddingAttemptError("Dense candidate out of scope")
         if self.mode == "R1":
             return dense[:TOP], self.mode, None
-        pool = reciprocal_rank(lexical,dense)
+        pool = self._cover_missing_clauses(reciprocal_rank(lexical, dense), requirements, day, docs, until)
         if self.mode == "R2":
             return pool, self.mode, None
         reranked = tuple(self.rerank(question,tuple((h.chunk_id,docs[h.chunk_id]["retrieval_text"])
@@ -221,19 +254,18 @@ class B05Retrieval:
             until = min(until, deadline)
         allowed = self._rights()
         docs = self._eligible(as_of,allowed)
-        clauses = split_question(question)
+        requirements = tuple((clause, rejection(clause, context), required_aspects(clause, context))
+                             for clause, context in split_question(question))
         mode, fallback_reason = self.mode, None
         attempted = bool(docs) and self.mode in {"R1", "R2", "R3"}
         try:
             ranked = ()
             if docs:
-                ranked, mode, fallback_reason = self._rank(question, as_of, docs, until)
+                ranked, mode, fallback_reason = self._rank(question, as_of, docs, until, requirements)
         except SQLAlchemyError:
             raise KnowledgeUnavailableError("Retrieval database unavailable") from None
         plans = []
-        for clause, context in clauses:
-            reason = rejection(clause,context)
-            required = required_aspects(clause,context)
+        for clause, reason, required in requirements:
             ids = () if reason else select_support((h.chunk_id for h in ranked),required)
             if not ids and not reason:
                 reason = "INSUFFICIENT_SUPPORT" if required else "UNRESOLVED_REQUIREMENT"

@@ -55,7 +55,7 @@ def nearest_background(background):
 
 CHARTER_ADMIN_UPDATE = re.compile(
     r"(?:ban sao|ban in|ban scan|tep|ho so|tai lieu) "
-    r"(?:(?:vua|da|duoc|da duoc|moi) )?"
+    r"(?:(?:vua|da|moi) )?(?:duoc )?"
     r"(?:cat|luu|sap xep|dong dau|gui|chuyen tiep|dinh kem)\b"
 )
 CHARTER_TOPIC_SWITCH = re.compile(
@@ -326,7 +326,8 @@ def _is_request(piece, question_mark):
         return True
     if question_mark and not (visible!=piece and REPORTED.search(visible)):
         return True
-    return bool(INTERROGATIVE.search(visible) and not REPORTED.search(visible))
+    indirect_question = INTERROGATIVE.search(visible) or re.search(r"\bduoc khong$", visible)
+    return bool(indirect_question and not REPORTED.search(visible))
 
 
 def split_requirements(question):
