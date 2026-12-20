@@ -141,7 +141,7 @@ def required_aspects(clause, background=""):
             aspects.add("fee_disclosure")
         if has(r"chinh sach|phe duyet") and base(r"phong ve thanh khoan"):
             aspects.add("liquidity_policy")
-        if has(r"(?:dich|noi nhan) .{0,14}tien mua|tai khoan .{0,25}(?:mua|quy tai ngan hang)|tien mua.{0,35}(?:tai khoan|chuyen vao|den dau)|mua.{0,25}chuyen.{0,18}(?:tai khoan|vao dau)"):
+        if has(r"(?:dich|diem den|noi nhan) .{0,14}tien mua|tai khoan .{0,25}(?:mua|quy tai ngan hang)|tien mua.{0,35}(?:tai khoan|chuyen vao|den dau)|mua.{0,25}chuyen.{0,18}(?:tai khoan|vao dau)"):
             aspects.add("purchase_destination")
         if has(r"ky danh") and has(r"tai khoan|nhan tien") and base(r"mua|thanh toan") and not base(r"tien ban"):
             aspects.add("nominee_purchase")
@@ -169,7 +169,11 @@ def required_aspects(clause, background=""):
                 or (has(rf"^(?:vay )?ai (?:co (?:quyen|tham quyen) )?{APPROVAL_ACTION}$")
                     and re.search(CHARTER_CHANGE,previous) and not CHARTER_PENDING.search(previous))):
             aspects.add("charter_amendment")
-        if has(r"ban cao bach") and has(r"cap nhat|thong tin quan trong|dinh ky"):
+        direct_prospectus = has(r"ban cao bach") and has(r"cap nhat|thong tin quan trong|dinh ky")
+        referred_prospectus = (has(r"^(?:no|tai lieu do|van ban nay)\b.{0,32}\bcap nhat\b")
+                               and re.search(r"^ban cao bach\b", previous)
+                               and not re.search(r"\b(?:dieu le|giay phep|hop dong)\b", previous))
+        if direct_prospectus or referred_prospectus:
             aspects.add("prospectus_update")
     if margin:
         if has(r"hop dong") and (has(r"chi phi|rui ro|tranh chap|chu the|noi dung|truoc khi|cong ty nao") or not fund):
@@ -181,7 +185,7 @@ def required_aspects(clause, background=""):
             aspects.add("margin_eligible")
         if has(r"ty le|goi bo sung"):
             aspects.add("margin_collateral" if has(r"tai san bao dam") and has(r"ma |duoc tinh|khong du dieu kien") else "margin_maintenance")
-    if has(r"thoi han") and not has(r"thanh toan|bao cao|rut tien|cong bo|dai ly") and (
+    if has(r"thoi han") and not has(r"thanh toan|bao cao|rut tien|cong bo|dai ly|thoi han hop ly") and (
             has(r"uy quyen|dai dien") or base(r"thoi han dai dien|van ban uy quyen")):
         aspects.add("representation_term")
     # Background supplies the event only when this clause asks for its legal effect.
@@ -246,13 +250,13 @@ BOUNDARY = re.compile(
     rf",\s*(?={TOPIC_SWITCH_INTRO})|"
     r"\s*(?:,\s*)?\b(?:dong thoi|"
     r"con\s+(?=(?:quy dinh|can cu|ai|co quan|tai khoan|neu|chung cu))|"
-    r"va\s+(?=(?:tra |giai thich |kiem tra |neu ro |xac minh |xac nhan |cho (?:toi )?biet |cac dieu kien de |can cu nao |"
+    r"va\s+(?=(?:tra |giai thich |kiem tra |neu ro |xac minh |xac thuc |xac nhan |cho (?:toi )?biet |cac dieu kien de |can cu nao |"
     r"tieu chi danh gia |co quan nao |co phai )))\b"
 )
 COMMAND = re.compile(
     r"^(?:(?:nay |bay gio |tiep theo )?(?:toi |hay |xin |giup |vui long )?(?:muon |can )?)"
-    r"(?:tra|giai thich|cho (?:biet|toi biet)|chi ro|neu|kiem(?: tra)?|doi chieu|"
-    r"xac minh|xac nhan|tim|lay|ket luan|can cu nao|quy dinh nao)\b"
+    r"(?:tra|giai thich|xem (?=dieu kien\b)|cho (?:biet|toi biet)|chi ro|neu|kiem(?: tra)?|doi chieu|"
+    r"xac minh|xac thuc|xac nhan|tim|lay|ket luan|can cu nao|quy dinh nao)\b"
 )
 INTERROGATIVE = re.compile(
     r"\b(?:bao nhieu|bao lau|may ngay|khi nao|la gi|co duoc|co phai|o dau|"
