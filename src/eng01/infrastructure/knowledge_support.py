@@ -93,6 +93,7 @@ SHARED_PAYER = re.compile(
     rf"(?:(?:deu|cung) )?do {THIRD_PARTY}\s+(?:thuc hien|dam nhiem) thay\b"
 )
 PAYMENT_SCOPE = re.compile(rf"\b(?:{PURCHASE_ORDER}|{PAY_ON_BEHALF}|tu thanh toan)\b")
+PAYER_FIELD_REFERENCE = re.compile(rf"\bcua (?:ben|nguoi|don vi) {PAY_ON_BEHALF}\b")
 ORDER_FIELDS = re.compile(
     r"\bphieu lenh\b|\b(?:chung tu|xac nhan)\b.{0,85}"
     r"\b(?:ghi(?: nhan)?|neu|the hien|bao gom|nhan dien|dinh danh)\b"
@@ -151,7 +152,7 @@ def _has_shared_payer(clause, background):
     for segment in reversed(background.split(". ") + [clause]):
         if SHARED_PAYER.search(segment):
             return True
-        if not COMMAND.match(segment) and PAYMENT_SCOPE.search(segment):
+        if not COMMAND.match(segment) and PAYMENT_SCOPE.search(PAYER_FIELD_REFERENCE.sub("", segment)):
             return False
     return False
 

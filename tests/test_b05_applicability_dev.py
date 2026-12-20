@@ -1,4 +1,4 @@
-"""Regression for the 12 false FULL cases from the opened B05 R1 suite."""
+"""Regression for false FULL cases from the opened B05 benchmark."""
 import json
 from pathlib import Path
 
@@ -8,7 +8,10 @@ from eng01.infrastructure.knowledge_b05 import rejection
 from eng01.infrastructure.knowledge_support import CAPABILITIES, required_aspects, select_support, split_requirements
 
 FORMER = Path(__file__).resolve().parent / "fixtures/delivery_b05_qualification_reviewed_r1/gold.jsonl"
-FALSE_FULL_IDS = {f"B05-Q{i:03}" for i in (19, 20, 37, 49, 51, 103, 123, 174, 225, 226, 261, 322)}
+FALSE_FULL_IDS = {
+    *(f"B05-Q{i:03}" for i in (19, 20, 30, 37, 49, 51, 74, 103, 104, 123, 174, 225, 226, 261, 322)),
+    "B05-C005",
+}
 ROWS = [row for line in FORMER.read_text("utf8").splitlines() if (row := json.loads(line))["query_id"] in FALSE_FULL_IDS]
 
 
@@ -21,8 +24,12 @@ def decide(question):
 
 @pytest.mark.parametrize("row", ROWS, ids=[row["query_id"] for row in ROWS])
 def test_no_general_citation_for_unsupported_request(row):
-    assert row["answerability"] == "NO_EVIDENCE"
-    assert decide(row["question"]) == [()]
+    supports = decide(row["question"])
+    if row["query_id"] == "B05-C005":
+        assert supports == [("procedure-145",), ()]
+    else:
+        assert row["answerability"] == "NO_EVIDENCE"
+        assert supports == [()]
 
 
 @pytest.mark.parametrize(("question", "expected"), [

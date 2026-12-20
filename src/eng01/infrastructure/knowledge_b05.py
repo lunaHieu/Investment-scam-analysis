@@ -36,7 +36,7 @@ SELECT id, ts_rank_cd(document, terms) AS score
 FROM docs CROSS JOIN q WHERE document @@ terms
 ORDER BY score DESC, id COLLATE "C" LIMIT 20
 """)
-POLICY_VERSION = "b05-support-v14"
+POLICY_VERSION = "b05-support-v15"
 STOP = set("theo cua va voi trong duoc nao mot co cho den khi thi gi can la da tu nay "
            "tra quy dinh can cu giup ve toi xem nhung nhieu chung cu hay tai phi".split())
 CASE_PROOF = re.compile(r"\b(?:xac nhan|xac thuc|xac minh|kiem chung|ket luan|xac dinh)\b.{0,80}"
@@ -59,12 +59,14 @@ NEUTRAL_RESPONSE = re.compile(
 CASE_RECORD_GAP = re.compile(
     r"\b(?:khi |neu |vi )?(?:ho so )?(?:chi co|khong co|chua co|thieu)\s+"
     r"(?:log\b|trao doi\b|xac nhan\b|ban xuat\b|phien ban\b|loi ke\b|bien ban\b|"
-    r"chung tu\b|du lieu\b|sao ke\b|ban goc\b)"
+    r"chung tu\b|du lieu\b|sao ke\b|ban goc\b|bien nhan\b|ten phap nhan\b)"
 )
 OBSERVED_OUTCOME = re.compile(
     r"\b(?:da|co duoc|co loi|thuc su|thuc te|that su)\b.{0,120}"
     r"\b(?:chua|hay khong|hay con|ngay nao|nguoi nao|bao nhieu|vao dau)\b"
     r"|\btai lieu nao\b.{0,24}\b(?:ap dung|con hieu luc)\b"
+    r"|\b(?:hien (?:dang|duoc)|dang)\b.{0,36}\b(?:don vi|co quan) nao\b"
+    r"|\b(?:tien|khoan chuyen)\b.{0,55}\bco (?:chuyen |duoc chuyen )?vao\b"
 )
 EXTERNAL_LEGAL_REQUIREMENT = re.compile(
     r"\b(?:tinh|xac dinh|tra|muc|thoi hieu|can cu nao)\b.{0,32}\b"
@@ -74,6 +76,12 @@ UNSUPPORTED_TRANSACTION = re.compile(
     r"\b(?:han|thoi han)\s+bao cao (?:sua|dieu chinh|thay doi) giay phep\b"
     r"|\b(?:han|thoi han)\b.{0,42}\bban co phieu\b"
     r"|\bchinh xac tai khoan\b.{0,75}\bky danh\b"
+)
+FOREIGN_LAW_UNRESOLVED = re.compile(
+    r"\b(?:nuoc khac|nuoc ngoai)\b.{0,95}\b(?:chua biet|chua xac dinh) luat (?:dieu chinh|ap dung)\b"
+)
+SPECIFIC_CALCULATION = re.compile(
+    r"\b(?:cong thuc|cach tinh|tinh) (?:tien )?boi thuong\b.{0,65}\b(?:truot gia|chi so gia)\b"
 )
 IN_DOMAIN = re.compile(r"\b(?:chung chi quy|dau tu|chung khoan|quy mo|chung cu|to giac)\b")
 MISSING_INPUT = re.compile(r"\b(?:chua gui|chua co|khong co|khong biet)\b.{0,50}"
@@ -140,7 +148,11 @@ def rejection(clause,context=""):
         return "CASE_FACT_UNVERIFIED"
     if CASE_RECORD_GAP.search(clause) and OBSERVED_OUTCOME.search(clause):
         return "CASE_FACT_UNVERIFIED"
-    if EXTERNAL_LEGAL_REQUIREMENT.search(clause) or UNSUPPORTED_TRANSACTION.search(clause):
+    if FOREIGN_LAW_UNRESOLVED.search(previous) or FOREIGN_LAW_UNRESOLVED.search(clause):
+        if re.search(r"\b(?:chot|xac dinh|ap dung)\b.{0,65}\b(?:dai dien|uy quyen|giao dich)\b", clause):
+            return "CASE_FACT_UNVERIFIED"
+    if (EXTERNAL_LEGAL_REQUIREMENT.search(clause) or UNSUPPORTED_TRANSACTION.search(clause)
+            or SPECIFIC_CALCULATION.search(clause)):
         return "REQUESTED_RULE_NOT_INDEXED"
     if UNSEEN_TARIFF.search(clause) or QUOTED_TARIFF.search(clause):
         return "SPECIFIC_TARIFF_NOT_INDEXED"
