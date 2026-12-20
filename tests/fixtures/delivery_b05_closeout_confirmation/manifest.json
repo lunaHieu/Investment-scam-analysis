@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "corpus_release": "kn-b05-block-b-v2",
+  "corpus_manifest_sha256": "7a55e00d7264b98656550a5b06a8fb5a8ef0843626d266296b6d1122d76adb4c",
+  "gold_sha256": "cf51f68cba11f2fc6fce9b1f273e83260d920b9191e244694f157f42a20574ba",
+  "case_count": 18,
+  "group_count": 18,
+  "status": "AUTHOR_REVIEW_ONLY",
+  "policy": "b05-support-v12",
+  "digest_format": "SHA256_LF"
+}
