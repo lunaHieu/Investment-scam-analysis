@@ -50,3 +50,4 @@ from .shadow_routing import CoreScenarioContext, CoreScenarioFinding
 
 from .embedding import EmbeddingProfile, EmbeddingDocument, VectorIndexBundle, validate_vector, EmbeddingQuery
 from .reference_requirements import ReferenceRequirement, RequirementSupport
+from .agent_runtime import AgentFact, AgentFactUpdate, AgentState, AgentStateDelta
