@@ -1,0 +1,199 @@
+{
+  "$defs": {
+    "AgentFact": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "owner_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Owner Id",
+          "type": "string"
+        },
+        "case_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Case Id",
+          "type": "string"
+        },
+        "target_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Target Id",
+          "type": "string"
+        },
+        "field": {
+          "enum": [
+            "target",
+            "source",
+            "fee",
+            "actor",
+            "time",
+            "recipient",
+            "obligation"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "maxLength": 10000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "provenance": {
+          "default": "USER_REPORTED",
+          "enum": [
+            "USER_REPORTED",
+            "USER_PROVIDED",
+            "SIMULATED",
+            "REFERENCE"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "verification_status": {
+          "const": "UNVERIFIED",
+          "default": "UNVERIFIED",
+          "title": "Verification Status",
+          "type": "string"
+        },
+        "status": {
+          "default": "ACTIVE",
+          "enum": [
+            "ACTIVE",
+            "SUPERSEDED",
+            "RETRACTED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "answer_status": {
+          "default": "SUPPLIED",
+          "enum": [
+            "SUPPLIED",
+            "UNKNOWN",
+            "SKIPPED"
+          ],
+          "title": "Answer Status",
+          "type": "string"
+        },
+        "origin": {
+          "default": "DECLARATION",
+          "enum": [
+            "DECLARATION",
+            "ANSWER"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "source_ids": {
+          "default": [],
+          "items": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "dependencies": {
+          "default": [],
+          "items": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid Until"
+        }
+      },
+      "required": [
+        "fact_id",
+        "owner_id",
+        "case_id",
+        "target_id",
+        "field",
+        "value",
+        "revision"
+      ],
+      "title": "AgentFact",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "agent-state.1",
+      "default": "agent-state.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "owner_id": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Owner Id",
+      "type": "string"
+    },
+    "case_id": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Case Id",
+      "type": "string"
+    },
+    "version": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Version",
+      "type": "integer"
+    },
+    "facts": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/AgentFact"
+      },
+      "title": "Facts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "owner_id",
+    "case_id"
+  ],
+  "title": "AgentState",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

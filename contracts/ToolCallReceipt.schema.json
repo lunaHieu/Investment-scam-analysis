@@ -1,0 +1,674 @@
+{
+  "$defs": {
+    "CandidateTrace": {
+      "additionalProperties": false,
+      "properties": {
+        "chunk_id": {
+          "pattern": "^[a-z0-9_-]{1,80}$",
+          "title": "Chunk Id",
+          "type": "string"
+        },
+        "rank": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "score": {
+          "title": "Score",
+          "type": "number"
+        },
+        "disposition": {
+          "enum": [
+            "RETURNED",
+            "NOT_RETURNED"
+          ],
+          "title": "Disposition",
+          "type": "string"
+        }
+      },
+      "required": [
+        "chunk_id",
+        "rank",
+        "score",
+        "disposition"
+      ],
+      "title": "CandidateTrace",
+      "type": "object"
+    },
+    "CoreReferenceContext": {
+      "additionalProperties": false,
+      "properties": {
+        "purpose": {
+          "const": "REFERENCE_ONLY",
+          "default": "REFERENCE_ONLY",
+          "title": "Purpose",
+          "type": "string"
+        },
+        "verification_status": {
+          "const": "NOT_CASE_VERIFICATION",
+          "default": "NOT_CASE_VERIFICATION",
+          "title": "Verification Status",
+          "type": "string"
+        },
+        "target_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Target Id",
+          "type": "string"
+        },
+        "snapshot_hash": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Snapshot Hash",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "FOUND",
+            "PARTIAL",
+            "EMPTY",
+            "UNAVAILABLE",
+            "NOT_CONFIGURED",
+            "NOT_NEEDED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "query_code": {
+          "default": "REMOTE_FEE_INFORMATION",
+          "enum": [
+            "REMOTE_FEE_INFORMATION",
+            "REFERENCE_PLAN"
+          ],
+          "title": "Query Code",
+          "type": "string"
+        },
+        "question": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "As Of"
+        },
+        "release": {
+          "anyOf": [
+            {
+              "enum": [
+                "kn-uts-vlc-v1",
+                "kn-b05-block-b-v2"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Release"
+        },
+        "citations": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/KnowledgeCitation"
+          },
+          "maxItems": 3,
+          "title": "Citations",
+          "type": "array"
+        },
+        "clauses": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/KnowledgeClause"
+          },
+          "maxItems": 8,
+          "title": "Clauses",
+          "type": "array"
+        },
+        "retrieval_trace": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RetrievalTrace"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "target_id",
+        "snapshot_hash",
+        "status",
+        "question"
+      ],
+      "title": "CoreReferenceContext",
+      "type": "object"
+    },
+    "KnowledgeCitation": {
+      "additionalProperties": false,
+      "properties": {
+        "chunk_id": {
+          "title": "Chunk Id",
+          "type": "string"
+        },
+        "instrument": {
+          "title": "Instrument",
+          "type": "string"
+        },
+        "instrument_number": {
+          "title": "Instrument Number",
+          "type": "string"
+        },
+        "article": {
+          "title": "Article",
+          "type": "string"
+        },
+        "official_url": {
+          "title": "Official Url",
+          "type": "string"
+        },
+        "effective_from": {
+          "format": "date",
+          "title": "Effective From",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "chunk_id",
+        "instrument",
+        "instrument_number",
+        "article",
+        "official_url",
+        "effective_from",
+        "summary"
+      ],
+      "title": "KnowledgeCitation",
+      "type": "object"
+    },
+    "KnowledgeClause": {
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "CANDIDATE_RETURNED",
+            "PARTIAL_MATCH",
+            "NO_CANDIDATE_RETURNED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "citation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Citation Ids",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "question",
+        "status",
+        "citation_ids"
+      ],
+      "title": "KnowledgeClause",
+      "type": "object"
+    },
+    "QueryTrace": {
+      "additionalProperties": false,
+      "properties": {
+        "executed_mode": {
+          "anyOf": [
+            {
+              "enum": [
+                "R0_FUSION",
+                "R0_FTS",
+                "R1",
+                "R2",
+                "R3"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Executed Mode"
+        },
+        "fallback_reason": {
+          "anyOf": [
+            {
+              "const": "ENCODER_UNAVAILABLE",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fallback Reason"
+        },
+        "status": {
+          "enum": [
+            "EVIDENCE_FOUND",
+            "PARTIAL_EVIDENCE",
+            "NO_EVIDENCE"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "candidates": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/CandidateTrace"
+          },
+          "maxItems": 5,
+          "title": "Candidates",
+          "type": "array"
+        },
+        "returned_ids": {
+          "items": {
+            "pattern": "^[a-z0-9_-]{1,80}$",
+            "type": "string"
+          },
+          "maxItems": 3,
+          "title": "Returned Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "returned_ids"
+      ],
+      "title": "QueryTrace",
+      "type": "object"
+    },
+    "RetrievalScope": {
+      "additionalProperties": false,
+      "properties": {
+        "corpus_release": {
+          "enum": [
+            "kn-uts-vlc-v1",
+            "kn-b05-block-b-v2"
+          ],
+          "title": "Corpus Release",
+          "type": "string"
+        },
+        "corpus_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Corpus Digest",
+          "type": "string"
+        },
+        "rights_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Rights Digest",
+          "type": "string"
+        },
+        "policy_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Policy Digest",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "R0_FUSION",
+            "R0_FTS",
+            "R1",
+            "R2",
+            "R3"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "vector_release": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vector Release"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile"
+        }
+      },
+      "required": [
+        "corpus_release",
+        "corpus_digest",
+        "rights_digest",
+        "policy_digest",
+        "mode"
+      ],
+      "title": "RetrievalScope",
+      "type": "object"
+    },
+    "RetrievalTrace": {
+      "additionalProperties": false,
+      "properties": {
+        "query_plan_version": {
+          "const": "reference-plan-v1",
+          "default": "reference-plan-v1",
+          "title": "Query Plan Version",
+          "type": "string"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RetrievalScope"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "executed_mode": {
+          "anyOf": [
+            {
+              "enum": [
+                "R0_FUSION",
+                "R0_FTS",
+                "R1",
+                "R2",
+                "R3"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Executed Mode"
+        },
+        "planned_queries": {
+          "default": 0,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Planned Queries",
+          "type": "integer"
+        },
+        "logical_calls": {
+          "default": 0,
+          "enum": [
+            0,
+            1
+          ],
+          "title": "Logical Calls",
+          "type": "integer"
+        },
+        "subqueries": {
+          "default": 0,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Subqueries",
+          "type": "integer"
+        },
+        "embedding_attempts": {
+          "default": 0,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Embedding Attempts",
+          "type": "integer"
+        },
+        "cache_hit": {
+          "default": false,
+          "title": "Cache Hit",
+          "type": "boolean"
+        },
+        "queries": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/QueryTrace"
+          },
+          "maxItems": 3,
+          "title": "Queries",
+          "type": "array"
+        },
+        "elapsed_ms": {
+          "minimum": 0,
+          "title": "Elapsed Ms",
+          "type": "integer"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "QUERY_UNRESOLVED",
+                "NOT_NEEDED",
+                "NOT_CONFIGURED",
+                "NO_CANDIDATE",
+                "PARTIAL_SUPPORT",
+                "RETRIEVAL_UNAVAILABLE",
+                "SCOPE_CHANGED",
+                "STALE_SNAPSHOT"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "unresolved_intents": {
+          "default": [],
+          "items": {
+            "pattern": "^[A-Z_]{1,40}$",
+            "type": "string"
+          },
+          "maxItems": 40,
+          "title": "Unresolved Intents",
+          "type": "array"
+        }
+      },
+      "required": [
+        "elapsed_ms"
+      ],
+      "title": "RetrievalTrace",
+      "type": "object"
+    },
+    "ToolCallRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "call_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Call Id",
+          "type": "string"
+        },
+        "tool": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Tool",
+          "type": "string"
+        },
+        "case_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Case Id",
+          "type": "string"
+        },
+        "target_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Target Id",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "snapshot_hash": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Snapshot Hash",
+          "type": "string"
+        },
+        "deadline_ms": {
+          "maximum": 5000,
+          "minimum": 1,
+          "title": "Deadline Ms",
+          "type": "integer"
+        },
+        "purpose": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "parameters": {
+          "default": [],
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "maxLength": 160,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "maxLength": 160,
+                "minLength": 1,
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 32,
+          "title": "Parameters",
+          "type": "array"
+        }
+      },
+      "required": [
+        "call_id",
+        "tool",
+        "case_id",
+        "target_id",
+        "revision",
+        "snapshot_hash",
+        "deadline_ms",
+        "purpose"
+      ],
+      "title": "ToolCallRequest",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "request": {
+      "$ref": "#/$defs/ToolCallRequest"
+    },
+    "status": {
+      "enum": [
+        "OK",
+        "DENIED",
+        "CONFLICT",
+        "NOT_CONFIGURED",
+        "ERROR",
+        "TIMEOUT",
+        "STALE"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "provenance": {
+      "default": "UNVERIFIED",
+      "enum": [
+        "USER_PROVIDED",
+        "REFERENCE",
+        "UNVERIFIED"
+      ],
+      "title": "Provenance",
+      "type": "string"
+    },
+    "evidence_ids": {
+      "default": [],
+      "items": {
+        "maxLength": 160,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "reference_context": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CoreReferenceContext"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "elapsed_ms": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Elapsed Ms",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "request",
+    "status"
+  ],
+  "title": "ToolCallReceipt",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
