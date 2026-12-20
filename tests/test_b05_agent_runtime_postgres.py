@@ -3,6 +3,7 @@ import json
 import os
 from datetime import date
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
@@ -10,6 +11,8 @@ from sqlalchemy import create_engine
 
 from eng01.application import AgentKnowledgeService, KnowledgeUnavailableError
 from eng01.bootstrap import create_application
+from eng01.application.core_reference_agent import planned_reference_factory
+from eng01.application.core_reference_plan import B05_REFERENCE_VERSION
 from eng01.contracts import KnowledgeQuestion, VectorIndexBundle
 from eng01.infrastructure.knowledge_b05 import local_r2_reference
 from eng01.infrastructure.knowledge_embeddings import LocalBgeProvider
@@ -17,8 +20,11 @@ from eng01.infrastructure.knowledge_index import PostgresVectorIndex
 from scripts.evaluate_b05_block_c import ROOT, reviewed
 from scripts.evaluate_b05_operations import warm_reference_latency
 from scripts.score_b05_retrieval import digest
+from tests.test_core_020_b2_b3 import _c01_case
 from tests.test_core_021_postgres import PATH, db, headers, owner_case
 from tests.test_core_024_reference import reported
+from tests.test_delivery_b05_queries import subject
+from tests.test_delivery_b05_trace import review
 
 pytestmark = [
     pytest.mark.integration,
@@ -139,3 +145,35 @@ def test_warm_agent_latency(runtime_reference, monkeypatch):
     report["scope"] = "AGENT_KNOWLEDGE_USE_CASE_WITH_REAL_POSTGRESQL"
     Path(output).write_text(json.dumps(report, indent=2), "utf8")
     assert all(report[mode]["requests"] == 300 for mode in ("live_encode", "query_vector_cache"))
+
+
+def test_warm_multi_query_core_reference(runtime_reference):
+    output = os.getenv("ENG01_B05_CORE_LATENCY")
+    if not output:
+        pytest.skip("Explicit path for the 300-lookup multi-query CORE evidence")
+    _, retriever, _, _ = runtime_reference
+    factory = planned_reference_factory(
+        AgentKnowledgeService(retriever), clock=lambda: AS_OF, version=B05_REFERENCE_VERSION,
+    )
+    case = _c01_case()
+
+    class CoreReferenceLookup:
+        def execute_with_trace(self, rules):
+            session = factory(case.case_id, "synthetic-owner")
+            session.last_case_input = case
+            ref = review(session.agent_port, subject(*rules)).reference_context
+            if ref.status == "UNAVAILABLE":
+                raise KnowledgeUnavailableError("CORE reference unavailable")
+            trace = ref.retrieval_trace
+            assert trace.logical_calls == 1
+            assert trace.subqueries == trace.planned_queries == 2
+            return SimpleNamespace(executed_mode=trace.executed_mode, embedding_attempted=bool(trace.embedding_attempts))
+
+    report = warm_reference_latency(
+        CoreReferenceLookup(),
+        (("FIN_R05", "FIN_R03"), ("FIN_R05", "FIN_R01"), ("FIN_R03", "FIN_R01")),
+    )
+    report["queries_per_lookup"] = 2
+    report["scope"] = "CORE_PLANNED_REFERENCE_AGENT_WITH_LIVE_LOCAL_ENCODING"
+    Path(output).write_text(json.dumps(report, indent=2), "utf8")
+    assert report["requests"] == 300
