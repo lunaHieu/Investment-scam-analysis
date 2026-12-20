@@ -27,10 +27,10 @@ B05.09,Nối Agent và fallback,Agent/KN,B05.08,PG,AGK-04,agent-lookup,DONE,137e
 B05.10,Thử một reranker,Agent/KN,B05.09,PY,KN-RER-01,rerank,DONE,137efce,reports/B05_IMPLEMENTATION.md
 B05.11,Đo xác nhận và hiệu năng,Agent/KN,B05.10,PG,KN-RET-01 KN-RER-01,retrieval-results,PARTIAL,137efce,reports/B05_IMPLEMENTATION.md
 B05.12,Bàn giao B05,Agent/KN,B05.11,FULL,KN-RET-01,B05_IMPLEMENTATION,PARTIAL,137efce,reports/B05_IMPLEMENTATION.md
-B06.01,Chuẩn hóa dữ kiện,Agent + BE,B02.04 B05.12,PY,AGK-01 RUL-04,fact-map,PLANNED,,
-B06.02,Câu hỏi và memory,Agent + BE,B06.01,PY,AGK-02,questions,PLANNED,,
-B06.03,Công cụ chỉ đọc,Agent + BE,B06.02,PY,AGK-07,tools,PLANNED,,
-B06.04,Phiên và chuyển rà soát,Agent + BE,B06.03,PG,BE-05 CAS-05,agent-session,PLANNED,,
+B06.01,Chuẩn hóa dữ kiện,Agent + BE,B02.04 B05.12,PY,AGK-01 RUL-04,fact-map,SOFTWARE_VERIFIED,bc2692c,reports/B06_IMPLEMENTATION.md
+B06.02,Câu hỏi và memory,Agent + BE,B06.01,PY,AGK-02,questions,SOFTWARE_VERIFIED,bc2692c,reports/B06_IMPLEMENTATION.md
+B06.03,Công cụ chỉ đọc,Agent + BE,B06.02,PY,AGK-07,tools,SOFTWARE_VERIFIED,bc2692c,reports/B06_IMPLEMENTATION.md
+B06.04,Phiên và chuyển rà soát,Agent + BE,B06.03,PG,BE-05 CAS-05,agent-session,SOFTWARE_VERIFIED,bc2692c,reports/B06_IMPLEMENTATION.md
 B07.01,Khoanh dữ liệu cho LLM,Agent/LLM + BE,B05.12 B06.04,PY,AGK-05,prompt-pack,PLANNED,,
 B07.02,Kiểm từng phát biểu,Agent/LLM + BE,B07.01,PY,AGK-05,grounding,PLANNED,,
 B07.03,Sổ lượt gọi,Agent/LLM + BE,B07.02,PG,AGK-05,llm-ledger,PLANNED,,

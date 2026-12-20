@@ -5,7 +5,7 @@ B02,SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW,NOT_QUALIFIED,reports/B02_IMPLEMENTA
 B03,PARTIAL_IMPLEMENTED,EXPERIMENT_ONLY,reports/ML_KAGGLE_RESULTS.md,"Bundle vắng ở checkout, M2/fusion và quality tiếng Việt còn mở."
 B04,SOFTWARE_ACCEPTED_IN_CHAT,NOT_QUALIFIED,reports/B04_FIX_ACCEPTANCE.md,"Embedding thật đã kiểm, default index tắt."
 B05,STRUCTURED_REQUIREMENTS_SOFTWARE_VERIFIED,NOT_QUALIFIED,reports/B05_STRUCTURED_REQUIREMENTS_HANDOFF.md,48 ca chờ review; không tự mở thêm vòng sửa.
-B06,PARTIAL_FOUNDATION,NOT_QUALIFIED,reports/CORE_023_ACCEPTANCE.md,Có Context Agent; còn memory/tools/escalation và qualification.
+B06,SOFTWARE_VERIFIED,NOT_QUALIFIED,reports/B06_IMPLEMENTATION.md,AG-01 independent conversation quality not qualified; specialized slots remain bounded; runtime default off.
 B07,DESIGN_AND_PORTS,NOT_EVALUATED,docs/planning/work-packets/B07.md,Chưa có provider/model/quyền dữ liệu/ngân sách runtime cụ thể.
 B08,PARTIAL_INTERNAL_DELIVERY,NOT_QUALIFIED,reports/CORE_021_ACCEPTANCE.md,"Có API/DB/quyền; còn public integration, batch/jobs và release."
 B09,PARTIAL_INTERNAL_DELIVERY,NOT_QUALIFIED,reports/FE06_CASE_HISTORY.md,Agent/history/timeline đã nối; cần kiểm đủ U01-U05 theo release.
