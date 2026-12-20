@@ -45,6 +45,12 @@ AIR_TRAVEL = re.compile(r"\b(?:ve may bay|chuyen bay|chang bay|ve hang khong)\b"
 AIR_FEE_FOLLOWUP = re.compile(
     r"\b(?:phi|gia|chi phi) (?:doi|huy)(?: (?:chang|ve|lich|do|nay|ay))\b"
 )
+FEE_EVENT_REFERENCE = re.compile(r"\b(?:lan|dot|viec) (?:do|nay|ay|vua neu)\b")
+NEUTRAL_RESPONSE = re.compile(
+    r"(?:(?:hang|dai ly|ben ho tro|bo phan ho tro|ho) "
+    r"(?:(?:vua|da|moi|chua) )?(?:phan hoi|tra loi|tiep nhan)"
+    r"|(?:toi|chung toi) (?:dang|van) cho (?:(?:ho|hang) )?(?:phan hoi|tra loi))"
+)
 IN_DOMAIN = re.compile(r"\b(?:chung chi quy|dau tu|chung khoan|quy mo|chung cu|to giac)\b")
 MISSING_INPUT = re.compile(r"\b(?:chua gui|chua co|khong co|khong biet)\b.{0,50}"
                            r"\b(?:anh|bien lai|uy quyen|du lieu|ban cao bach|ten vi)\b")
@@ -93,8 +99,14 @@ def split_question(value):
 def rejection(clause,context=""):
     previous = nearest_background(context)
     rental_followup = re.search(r"\b(?:gia thue|phi thue|chi phi thue)\b",clause) and OFF_TOPIC.search(previous)
-    travel_followup = AIR_FEE_FOLLOWUP.search(clause) and AIR_TRAVEL.search(previous)
-    off_topic_followup = (rental_followup or travel_followup) and not IN_DOMAIN.search(previous)
+    travel_context = previous
+    if FEE_EVENT_REFERENCE.search(clause) and NEUTRAL_RESPONSE.fullmatch(previous):
+        recent = context.rsplit(". ",2)
+        if len(recent)>=2:
+            travel_context = recent[-2]
+    travel_followup = (AIR_FEE_FOLLOWUP.search(clause) and AIR_TRAVEL.search(travel_context)
+                       and not IN_DOMAIN.search(travel_context))
+    off_topic_followup = (rental_followup and not IN_DOMAIN.search(previous)) or travel_followup
     if (OFF_TOPIC.search(clause) or AIR_TRAVEL.search(clause) or off_topic_followup) and not IN_DOMAIN.search(clause):
         return "OUT_OF_SCOPE"
     locator_only = re.search(r"\b(?:xem o dau|tra o dau|ghi o dau|cong bo o dau)\b",clause)

@@ -205,6 +205,10 @@ META_PREAMBLE = re.compile(
     r"^(?:toi )?(?:(?:can|muon) )?(?:tra|hoi|kiem tra|lam ro) "
     r"(?:cac|may|vai|mot|hai|ba|bon|nam|\d+) (?:noi dung|van de|cau hoi|diem)(?: sau(?: day)?)?$"
 )
+AUTHORITY_QUESTION = re.compile(
+    r"^(?:vay )?ai (?:co (?:quyen|tham quyen) )?(?:phe duyet|thong qua|quyet dinh|"
+    r"chiu trach nhiem|chap thuan)\b"
+)
 REPORTED = re.compile(r"\b(?:noi|bao|gui tin|tin nhan|ghi|ke|thong bao)\b")
 QUOTE = re.compile(r'“[^”]*”|«[^»]*»|"[^"]*"')
 
@@ -227,7 +231,7 @@ def _fragments(question):
 
 def _is_request(piece, question_mark):
     visible = QUOTE.sub(" ",piece).strip()
-    if COMMAND.search(visible) or TOPIC_SWITCH.match(visible):
+    if COMMAND.search(visible) or TOPIC_SWITCH.match(visible) or AUTHORITY_QUESTION.match(visible):
         return True
     # At a comma, an imperative is a new request even when a scope phrase comes first.
     if "," in visible and COMMAND.search(visible.split(",",1)[1].strip()):
