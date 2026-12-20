@@ -37,7 +37,9 @@ CAPABILITIES = {
 }
 
 OVERREACH = r"vuot (?:qua )?(?:pham vi|quyen)|ngoai pham vi(?: (?:uy quyen|dai dien))?"
-CHARTER_CHANGE = r"(?:sua|doi|bo sung).{0,25}dieu le|dieu le.{0,28}(?:thay doi|sua doi|bo sung)"
+CHARTER_CHANGE = (r"(?:sua|doi|bo sung).{0,25}dieu le|"
+                  r"dieu le.{0,28}(?:thay doi|sua doi|bo sung|\bda (?:duoc )?sua\b)")
+CHARTER_PENDING = re.compile(r"\b(?:chua|khong|se|sap|du kien)(?: duoc)? (?:sua|sua doi|doi|thay doi|bo sung)\b")
 VOID_DECIDED = r"\b(?:toa(?: an)? da tuyen|da bi tuyen|da duoc tuyen)\b(?:(?!\bkhong\b|\bchua\b).){0,48}\bvo hieu\b"
 JUDGMENT_REFERENCE = r"\b(?:phan quyet|ban an|quyet dinh) (?:do|nay|ay|vua neu)\b"
 CHANGE_REFERENCE = r"\b(?:thay doi|sua doi|bo sung|viec|(?:lan|dot)(?: (?:sua(?: doi)?|thay doi|bo sung))?) (?:do|nay|ay|vua neu)\b"
@@ -103,6 +105,7 @@ def required_aspects(clause, background=""):
                           and not has(r"ban cao bach|hoat dong dinh ky"))
         inherited_approval = (has(CHANGE_REFERENCE) and has(r"\b(?:thong qua|phe duyet)\b")
                               and re.search(CHARTER_CHANGE,previous)
+                              and not CHARTER_PENDING.search(previous)
                               and not re.search(r"ban cao bach.{0,20}(?:thay doi|sua doi|cap nhat)|(?:sua|doi|cap nhat).{0,18}ban cao bach",previous)
                               and not has(r"ban cao bach|giay phep"))
         if (has(CHARTER_CHANGE) or has(r"thong qua.{0,18}dieu le") or charter_report or inherited_approval
@@ -178,8 +181,11 @@ def required_aspects(clause, background=""):
     return frozenset(aspects)
 
 
+TOPIC_SWITCH_INTRO = r"toi\s+(?:can|muon)\s+can cu khac\b"
+TOPIC_SWITCH = re.compile(TOPIC_SWITCH_INTRO+r"\s+(?:ve|cho|de)\s+\w")
 BOUNDARY = re.compile(
     r"[;?:]+|\.(?=\s|$)|"
+    rf",\s*(?={TOPIC_SWITCH_INTRO})|"
     r"\s*(?:,\s*)?\b(?:dong thoi|"
     r"con\s+(?=(?:quy dinh|can cu|ai|co quan|tai khoan|neu|chung cu))|"
     r"va\s+(?=(?:tra |giai thich |kiem tra |neu ro |xac minh |xac nhan |cho (?:toi )?biet |cac dieu kien de |can cu nao |"
@@ -221,7 +227,7 @@ def _fragments(question):
 
 def _is_request(piece, question_mark):
     visible = QUOTE.sub(" ",piece).strip()
-    if COMMAND.search(visible):
+    if COMMAND.search(visible) or TOPIC_SWITCH.match(visible):
         return True
     # At a comma, an imperative is a new request even when a scope phrase comes first.
     if "," in visible and COMMAND.search(visible.split(",",1)[1].strip()):
@@ -238,6 +244,8 @@ def split_requirements(question):
     for piece,question_mark in fragments:
         if META_PREAMBLE.fullmatch(piece):
             continue
+        if TOPIC_SWITCH.match(QUOTE.sub(" ",piece).strip()):
+            context = ""
         if _is_request(piece,question_mark):
             result.append((piece,context))
         context = (context+". "+piece if context else piece)[-800:].strip()
