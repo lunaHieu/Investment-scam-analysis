@@ -40,6 +40,18 @@ def test_known_false_full_does_not_treat_reference_as_verification(suffix):
                 assert not ids and reason
 
 
+@pytest.mark.parametrize(("suffix", "opening", "second"), [
+    ("002", "tra truoc", "sau do tra rieng"),
+    ("042", "cho biet co che", "cho biet viec chuyen giao va xac thuc"),
+    ("232", "tra truoc vi tri", "sau do tra rieng"),
+    ("304", "cho biet cac hinh thuc", "cho biet chung tu"),
+])
+def test_separate_requests_keep_shared_actions_within_their_clause(suffix, opening, second):
+    first, next_clause = split_requirements(CASES[f"B05-K{suffix}"]["question"])
+    assert first[0].startswith(opening)
+    assert next_clause[0].startswith(second)
+
+
 def test_definition_of_digital_fiat_exclusion_remains_searchable():
     assert support("Tài sản mã hóa có loại trừ dạng số của tiền pháp định không?") == [
         (("digital-47",), None)

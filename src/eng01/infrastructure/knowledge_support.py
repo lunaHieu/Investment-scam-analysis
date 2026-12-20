@@ -336,26 +336,31 @@ TOPIC_SWITCH = re.compile(TOPIC_SWITCH_INTRO+r"\s+(?:ve|cho|de)\s+\w")
 BOUNDARY = re.compile(
     r"[;?:]+|\.(?=\s|$)|"
     rf",\s*(?={TOPIC_SWITCH_INTRO})|"
-    r"\s*(?:,\s*)?\b(?:dong thoi|"
+    r"\s*(?:,\s*)?\b(?:dong thoi(?=\s+(?:cho biet|tra |kiem |giai thich|hoi |xac minh|xem |muon biet))|"
+    r"roi\s+(?=cho (?:toi )?biet\b)|"
+    r"va\s+(?=(?:trong to tung|khi .{0,58} thi |dieu \d+ dat gioi han|"
+    r"nghia vu thong tin|buoc dang ky|tieu chi truy cap|tham quyen cap lai)\b)|"
     r"con\s+(?=(?:quy dinh|can cu|ai|co quan|tai khoan|neu|chung cu))|"
-    r"va\s+(?=(?:tra |giai thich |kiem tra |neu ro |xac minh |xac thuc |xac nhan |phuong thuc xac nhan |cho (?:toi )?biet |cac dieu kien de |can cu nao |"
+    r"va\s+(?=(?:tra (?!thay\b|loi\b|tien\b)|giai thich |kiem tra |neu ro |xac minh |xac thuc |xac nhan |phuong thuc xac nhan |cho (?:toi )?biet |cac dieu kien de |can cu nao |"
     r"tieu chi danh gia |co quan nao )))\b"
 )
 COMMAND = re.compile(
     r"^(?:(?:nay|bay gio|tiep theo|sau do|o muc rieng|con|dong thoi)[, ]+)?"
     r"(?:(?:toi |hay |xin |giup |vui long )?(?:muon |can )?)"
-    r"(?:tra|giai thich|xem (?=dieu kien\b)|cho (?:biet|toi biet)|chi ro|neu|kiem(?: tra)?|doi chieu|"
+    r"(?:tra(?! (?:thay|loi|tien)\b)|giai thich|xem (?=dieu kien\b)|cho (?:biet|toi biet)|chi ro|neu|kiem(?: tra)?|doi chieu|"
     r"xac minh|xac thuc|xac nhan|tim|lay|ket luan|dan|hoi|khang dinh|xac dinh|tinh|chi ra|"
-    r"yeu cau|can cu nao|quy dinh nao)\b"
+    r"yeu cau|can cu nao|quy dinh nao|tach|can biet)\b"
 )
 INTERROGATIVE = re.compile(
     r"\b(?:bao nhieu|bao lau|may ngay|khi nao|la gi|co duoc|co phai|o dau|"
     r"the nao|ra sao|bang cach nao|tieu chi nao|can cu nao|quy dinh nao|"
-    r"ai co|ai phai|ai cap|co quan nao)\b"
+    r"ai co|ai phai|ai cap|co quan nao|gioi han gi)\b"
 )
 META_PREAMBLE = re.compile(
     r"^(?:toi )?(?:(?:can|muon) )?(?:tra|hoi|kiem tra|lam ro) "
     r"(?:cac|may|vai|mot|hai|ba|bon|nam|\d+) (?:noi dung|van de|cau hoi|diem)(?: sau(?: day)?)?$"
+    r"|^(?:ho so |tai lieu )?can tra loi (?:hai|ba|\d+) y$"
+    r"|^(?:can|lay) (?:hai |cac )?can cu.{0,38}\b(?:tung|moi|hai) (?:cau|dong|nghiep vu|khoan)\b.*$"
 )
 AUTHORITY_QUESTION = re.compile(
     rf"^(?:vay )?ai (?:co (?:quyen|tham quyen) )?(?:{APPROVAL_ACTION}|chiu trach nhiem)\b"
@@ -384,6 +389,11 @@ def _joins_documents(left, separator, right):
             and CONFIRMATION_FIELDS.match(right) is not None)
 
 
+SHARED_ACTION = re.compile(r"\bchuyen giao\s*$")
+SHARED_ACTION_CONTINUATION = re.compile(r"^xac thuc tai san so\b")
+NUMBERED_TOPICS = re.compile(r"^(?:khoan|ho so|nghiep vu) (?:[a-z]|\d+)\b")
+
+
 def _fragments(question):
     text = fold_text(question)
     quotes = tuple(m.span() for m in QUOTE.finditer(text))
@@ -392,7 +402,9 @@ def _fragments(question):
         if any(lo <= edge.start() < hi for lo,hi in quotes):
             continue
         left, separator, right = text[start:edge.start()], edge.group(), text[edge.end():]
-        if _joins_documents(left, separator, right):
+        if _joins_documents(left, separator, right) or (
+            separator.strip() == "va" and SHARED_ACTION.search(left) and SHARED_ACTION_CONTINUATION.match(right)
+        ):
             continue
         if (separator.strip(" ,") == "va"
                 and PURCHASE_BEFORE_COORDINATION.search(left)
@@ -414,12 +426,17 @@ def _is_request(piece, question_mark):
     # At a comma, an imperative is a new request even when a scope phrase comes first.
     if any(COMMAND.match(part.strip()) for part in visible.split(",")[1:]):
         return True
+    if NUMBERED_TOPICS.match(visible) and re.search(r"\bcan (?:biet|tra|xac dinh)\b", visible):
+        return True
     if question_mark and not (visible!=piece and REPORTED.search(visible)):
         return True
     indirect_question = INTERROGATIVE.search(visible) or re.search(
         r"\b(?:duoc khong$|co\b.{1,100}\bkhong$|(?:dieu kien|loai|kenh|nguoi|moc|thu tuc|hinh thuc) nao)\b",
         visible,
     ) or re.match(r"^phuong thuc xac nhan thanh toan\b", visible)
+    bounded_topic = re.match(r"^(?:trong|khi|dieu \d+|buoc dang ky|tieu chi truy cap|nghia vu thong tin|tham quyen cap lai)\b", visible)
+    if bounded_topic and (indirect_question or required_aspects(visible)):
+        return True
     return bool(indirect_question and not REPORTED.search(visible))
 
 
@@ -437,16 +454,28 @@ def _is_overview(piece, boundary, following):
             and following and COMMAND.match(following[0][0])):
         # A source constraint followed by its own precise request qualifies that request.
         return True
-    if not OVERVIEW_INTRO.search(piece) or not re.search(r"\b(?:va|hai dieu kien|hai lop)\b", piece):
-        return False
     questions = [
-        text for text, edge in following[:3] if edge in {".", "?", ""}
+        text for text, edge in following[:4] if not META_PREAMBLE.fullmatch(text)
         and _is_request(text, "?" in edge)
     ]
     if len(questions) < 2:
         return False
+    if re.match(r"^tach (?:can cu|cau hoi|hai yeu cau)\b", piece) and re.search(r"\b(?:voi|khoi|va)\b", piece):
+        return True
     if re.search(r"\b(?:hai|ca hai) (?:dieu kien|lop|ve|nhom)\b", piece):
         return True
+    explicit_pair = all(re.match(
+        r"(?:tra truoc|sau do|cho biet|doi chieu|o muc rieng|quy dinh ve|(?:con )?can cu nao|hoi )\b", item
+    ) for item in questions[:2])
+    if explicit_pair:
+        terms = set(piece.split()) - OVERVIEW_STOP
+        overlaps = [terms & (set(item.split()) - OVERVIEW_STOP) for item in questions[:2]]
+        if any(len(shared) >= 3 for shared in overlaps) and (
+            not COMMAND.match(piece) or re.match(r"can (?:tra|kiem|hoi|doi chieu)\b", piece)
+        ):
+            return True
+    if not OVERVIEW_INTRO.search(piece) or not re.search(r"\b(?:va|hai dieu kien|hai lop)\b", piece):
+        return False
     terms = set(piece.split()) - OVERVIEW_STOP
     return all(terms & set(text.split()) for text in questions[:2])
 
