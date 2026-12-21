@@ -37,3 +37,17 @@ export function saveJSON(value:unknown){
  const link=document.createElement('a');link.href=url;link.download='eng01-admin-metadata.json';link.click()
  setTimeout(()=>URL.revokeObjectURL(url),0)
 }
+
+export async function collectSnapshot(page:Page,read:(query:Record<string,string|number|undefined>)=>Promise<Page>){
+ const items:Entry[]=[]
+ let offset:number|null=0
+ while(offset!==null){
+  const next=await read({...page.applied_filters as Record<string,string>,offset,snapshot_id:page.snapshot_id})
+  if(next.snapshot_id!==page.snapshot_id||next.total!==page.total||next.offset!==offset)throw Error('Tập xuất đã thay đổi.')
+  items.push(...next.items)
+  if(next.next_offset!==null&&next.next_offset<=offset)throw Error('Phân trang không hợp lệ.')
+  offset=next.next_offset
+ }
+ if(items.length!==page.total)throw Error('Bản xuất chưa đủ dữ liệu.')
+ return {...page,items,offset:0,next_offset:null}
+}
