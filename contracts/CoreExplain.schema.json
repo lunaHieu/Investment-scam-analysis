@@ -1,0 +1,28 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "expected_version": {
+      "minimum": 1,
+      "title": "Expected Version",
+      "type": "integer"
+    },
+    "target_id": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Target Id",
+      "type": "string"
+    },
+    "include_explanation": {
+      "default": true,
+      "title": "Include Explanation",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "expected_version",
+    "target_id"
+  ],
+  "title": "CoreExplain",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

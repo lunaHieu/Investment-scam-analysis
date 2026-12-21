@@ -1,0 +1,84 @@
+{
+  "$defs": {
+    "ClaimSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "variant_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Variant Id",
+          "type": "string"
+        },
+        "support_ids": {
+          "items": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Support Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claim_id",
+        "variant_id",
+        "support_ids"
+      ],
+      "title": "ClaimSelection",
+      "type": "object"
+    },
+    "DraftSection": {
+      "additionalProperties": false,
+      "properties": {
+        "section": {
+          "enum": [
+            "suspected_pattern",
+            "extracted_evidences",
+            "regulatory_comparison",
+            "verification_checklist"
+          ],
+          "title": "Section",
+          "type": "string"
+        },
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/ClaimSelection"
+          },
+          "maxItems": 16,
+          "title": "Claims",
+          "type": "array"
+        }
+      },
+      "required": [
+        "section",
+        "claims"
+      ],
+      "title": "DraftSection",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/DraftSection"
+      },
+      "maxItems": 4,
+      "minItems": 4,
+      "title": "Sections",
+      "type": "array"
+    }
+  },
+  "required": [
+    "sections"
+  ],
+  "title": "GroundedExplanationDraft",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

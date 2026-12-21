@@ -1,0 +1,187 @@
+{
+  "$defs": {
+    "AllowedClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "section": {
+          "enum": [
+            "suspected_pattern",
+            "extracted_evidences",
+            "regulatory_comparison",
+            "verification_checklist"
+          ],
+          "title": "Section",
+          "type": "string"
+        },
+        "target_alias": {
+          "const": "T1",
+          "default": "T1",
+          "title": "Target Alias",
+          "type": "string"
+        },
+        "support_ids": {
+          "items": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Support Ids",
+          "type": "array"
+        },
+        "variants": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "maxLength": 160,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Variants",
+          "type": "array"
+        },
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "claim_id",
+        "section",
+        "support_ids",
+        "variants"
+      ],
+      "title": "AllowedClaim",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "owner_id": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Owner Id",
+      "type": "string"
+    },
+    "case_id": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Case Id",
+      "type": "string"
+    },
+    "origin_turn_id": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Origin Turn Id",
+      "type": "string"
+    },
+    "target_id": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Target Id",
+      "type": "string"
+    },
+    "snapshot_hash": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Snapshot Hash",
+      "type": "string"
+    },
+    "revision": {
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "fact_ids": {
+      "items": {
+        "maxLength": 160,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Fact Ids",
+      "type": "array"
+    },
+    "rule_ids": {
+      "items": {
+        "maxLength": 160,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 38,
+      "minItems": 1,
+      "title": "Rule Ids",
+      "type": "array"
+    },
+    "authorized": {
+      "const": true,
+      "title": "Authorized",
+      "type": "boolean"
+    },
+    "synthetic": {
+      "const": true,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "data_right": {
+      "const": "LLM_OUTBOUND_ALLOWED",
+      "title": "Data Right",
+      "type": "string"
+    },
+    "valid_until": {
+      "format": "date-time",
+      "title": "Valid Until",
+      "type": "string"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/AllowedClaim"
+      },
+      "maxItems": 16,
+      "minItems": 4,
+      "title": "Claims",
+      "type": "array"
+    },
+    "prompt_version": {
+      "const": "b07-prompt-1",
+      "default": "b07-prompt-1",
+      "title": "Prompt Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "owner_id",
+    "case_id",
+    "origin_turn_id",
+    "target_id",
+    "snapshot_hash",
+    "revision",
+    "fact_ids",
+    "rule_ids",
+    "authorized",
+    "synthetic",
+    "data_right",
+    "valid_until",
+    "claims"
+  ],
+  "title": "GroundedGenerationRequest",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,109 @@
+{
+  "$defs": {
+    "Explanation": {
+      "additionalProperties": false,
+      "properties": {
+        "generation_mode": {
+          "enum": [
+            "SKIPPED",
+            "KN_CACHE_HIT",
+            "LLM_GROUNDED",
+            "DETERMINISTIC_FALLBACK"
+          ],
+          "title": "Generation Mode",
+          "type": "string"
+        },
+        "suspected_pattern": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Suspected Pattern"
+        },
+        "extracted_evidences": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extracted Evidences",
+          "type": "array"
+        },
+        "regulatory_comparison": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Regulatory Comparison"
+        },
+        "verification_checklist": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Verification Checklist",
+          "type": "array"
+        }
+      },
+      "required": [
+        "generation_mode"
+      ],
+      "title": "Explanation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "target_id": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Target Id",
+      "type": "string"
+    },
+    "state_version": {
+      "minimum": 1,
+      "title": "State Version",
+      "type": "integer"
+    },
+    "revision": {
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "snapshot_hash": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Snapshot Hash",
+      "type": "string"
+    },
+    "explanation": {
+      "$ref": "#/$defs/Explanation"
+    }
+  },
+  "required": [
+    "request_id",
+    "target_id",
+    "state_version",
+    "revision",
+    "snapshot_hash",
+    "explanation"
+  ],
+  "title": "CoreExplanationReceipt",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
