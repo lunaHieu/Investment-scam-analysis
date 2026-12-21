@@ -2,17 +2,34 @@
 from dataclasses import dataclass,field
 import json
 from urllib.request import Request,build_opener,HTTPRedirectHandler
-from urllib.error import HTTPError
+from urllib.error import HTTPError,URLError
+import ssl
+from datetime import datetime,timezone
+from email.utils import parsedate_to_datetime
+from eng01.application import ProviderCallFailure
 from eng01.contracts import GenerationResponse,GroundedExplanationDraft
 from eng01.agent import build_llm_prompt,draft_schema
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):
         return None
 
-class LlmTransportFailure(RuntimeError):
-    def __init__(self,code):
-        self.public_code=code
-        super().__init__(code)
+class LlmTransportFailure(ProviderCallFailure):pass
+
+def parse_retry_after(value,*,now=None):
+    if not isinstance(value,str) or not value.strip():return None
+    value=value.strip()
+    if value.isascii() and value.isdigit():
+        if len(value)>8:raise LlmTransportFailure('RETRY_AFTER_TOO_LONG')
+        delay=float(int(value))
+    else:
+        if len(value)>128:return None
+        try:
+            when=parsedate_to_datetime(value)
+            if when.tzinfo is None:return None
+            delay=max(0.,(when-(now or datetime.now(timezone.utc))).total_seconds())
+        except (ValueError,TypeError,OverflowError):return None
+    if delay>86400:raise LlmTransportFailure('RETRY_AFTER_TOO_LONG')
+    return delay
 def post_json(url,headers,body,timeout):
     if not 0<timeout<=3:raise ValueError("Bounded timeout required")
     request=Request(url,data=json.dumps(body,ensure_ascii=False).encode(),headers=headers,method="POST")
@@ -22,7 +39,10 @@ def post_json(url,headers,body,timeout):
             if len(raw)>131072:raise ValueError("Response too large")
             return json.loads(raw),dict(response.headers)
     except HTTPError as exc:
-        code=f"HTTP_{exc.code}" if 400<=exc.code<=599 else "TRANSPORT_FAILURE"
+        code=f"HTTP_{exc.code}" if 400<=exc.code<=599 else "HTTP_REDIRECT"
+        retry=None
+        if exc.code in (429,503):
+            retry=parse_retry_after(next((v for k,v in exc.headers.items() if k.lower()=='retry-after'),None))
         try:
             error=json.loads(exc.read(8192)).get('error',{})
             message=str(error.get('message','')).lower()
@@ -32,9 +52,13 @@ def post_json(url,headers,body,timeout):
                 if marker in message:
                     code+="_"+label;break
         except Exception:pass
+        raise LlmTransportFailure(code,retry_after_s=retry) from None
+    except (TimeoutError,ssl.SSLError,URLError,OSError) as exc:
+        cause=exc.reason if isinstance(exc,URLError) else exc
+        code='TLS_ERROR' if isinstance(cause,ssl.SSLError) else 'NETWORK_TIMEOUT' if isinstance(cause,TimeoutError) else 'NETWORK_UNAVAILABLE'
         raise LlmTransportFailure(code) from None
     except Exception:
-        raise LlmTransportFailure("TRANSPORT_FAILURE") from None
+        raise LlmTransportFailure("INVALID_RESPONSE") from None
 _MODELS={"GEMINI":("gemini-3.5-flash-lite",3300),"OPENAI":("gpt-5.4-mini-2026-03-17",7200)}
 
 def _gemini_wire_schema(request):
@@ -101,7 +125,8 @@ class RestLanguageModelProvider:
             count_payload={k:v for k,v in payload.items() if k not in ("store","max_output_tokens")}
             value,_=self._post("responses/input_tokens",count_payload,timeout_s)
             count=value.get("input_tokens")
-        if type(count) is not int or not 0<count<=6000:raise ValueError("Counter failed/input cap")
+        if type(count) is not int or count<=0:raise ProviderCallFailure('INVALID_RESPONSE')
+        if count>6000:raise ProviderCallFailure('INPUT_LIMIT')
         return count
     def generate(self,request,*,idempotency_key,timeout_s):
         meta={}
@@ -138,8 +163,8 @@ class RestLanguageModelProvider:
                 return GenerationResponse(status="ERROR",**meta)
             draft=_gemini_draft(text,request) if self.provider=='GEMINI' else GroundedExplanationDraft.model_validate_json(text)
             return GenerationResponse(status="OK",draft=draft,**meta)
-        except LlmTransportFailure as exc:
-            return GenerationResponse(status="ERROR",error_code=exc.public_code)
+        except ProviderCallFailure as exc:
+            return GenerationResponse(status="ERROR",error_code=exc.public_code,retry_after_s=exc.retry_after_s)
         except Exception:
-            try:return GenerationResponse(status="ERROR",**meta)
+            try:return GenerationResponse(status="ERROR",error_code='INVALID_RESPONSE',**meta)
             except Exception:return GenerationResponse(status="ERROR")

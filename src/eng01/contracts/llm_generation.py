@@ -43,7 +43,8 @@ class GroundedExplanationDraft(Contract):
     sections:Annotated[tuple[DraftSection,...],Field(min_length=4,max_length=4)]
 class GenerationResponse(Contract):
     status:Literal["OK","REFUSED","ERROR","TIMEOUT"]
-    error_code:Annotated[str,Field(pattern=r"^(HTTP_[45][0-9]{2}(_(SCHEMA|THINKING|KEY|BILLING|QUOTA))?|TRANSPORT_FAILURE)$")]|None=None
+    error_code:Annotated[str,Field(pattern=r"^(HTTP_[45][0-9]{2}(_(SCHEMA|THINKING|KEY|BILLING|QUOTA))?|TRANSPORT_FAILURE|NETWORK_TIMEOUT|NETWORK_UNAVAILABLE|TLS_ERROR|INVALID_RESPONSE|INPUT_LIMIT|RETRY_AFTER_TOO_LONG|HTTP_REDIRECT)$")]|None=None
+    retry_after_s:Annotated[float,Field(strict=True,ge=0,le=86400,allow_inf_nan=False)]|None=None
     draft:GroundedExplanationDraft|None=None
     request_id:str|None=None
     model_version:str|None=None

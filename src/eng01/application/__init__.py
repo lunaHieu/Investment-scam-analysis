@@ -36,3 +36,5 @@ from .agent_tools import AgentToolRegistry
 from .agent_runtime import b06_session, b06_service
 from .llm_explanation import LlmExplanationService
 from .core_llm_explanation import CoreLlmExplanationPort
+from .llm_ports import ProviderCallFailure
+from .provider_resilience import ProviderGate,ResiliencePolicy
