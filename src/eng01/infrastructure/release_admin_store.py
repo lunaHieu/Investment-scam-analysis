@@ -16,6 +16,15 @@ class PostgresReleaseAdminStore:
                 return c.execute(text('SELECT eng01_backend_release(:credential,:action,:kind,:subject,CAST(:payload AS jsonb))'),
                     {'credential':sha256(credential.encode()).hexdigest(),'action':action,'kind':kind,'subject':subject_id,'payload':json.dumps(payload)}).scalar_one()
         except (SQLAlchemyError,ValueError):raise BackendError('UNAVAILABLE') from None
+    def replayable(self,key):
+        parent=self
+        class Bound:
+            def execute(self,action,credential,kind,subject_id,payload):
+                from .batch_store import PostgresBatchStore
+                return PostgresBatchStore(parent.engine).query(
+                    'SELECT eng01_admin_release(:c,:k,:a,:t,:s,CAST(:p AS jsonb))',
+                    {'c':sha256(credential.encode()).hexdigest(),'k':key,'a':action,'t':kind,'s':subject_id,'p':json.dumps(payload)})
+        return Bound()
     def ticket(self,release):
         try:
             with self.engine.begin() as c:

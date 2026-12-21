@@ -18,10 +18,10 @@ def release_fixture(conn):
     return version,questions
 
 
-def request_fixture(conn,score=.5,status='WARNING',*,make_session=True,ttl_seconds=590):
+def request_fixture(conn,score=.5,status='WARNING',*,make_session=True,ttl_seconds=590,caller_mode="kltn_workbench"):
     request='test_'+uuid4().hex;p1=str(uuid4());prediction=str(uuid4());source='src_'+uuid4().hex
     content='Synthetic investment content for transactional database tests only.'
-    conn.execute(text("INSERT INTO analysis_requests(request_id,caller_mode,expires_at) VALUES (:r,'kltn_workbench',clock_timestamp()+make_interval(secs=>:ttl))"),{'r':request,'ttl':ttl_seconds})
+    conn.execute(text("INSERT INTO analysis_requests(request_id,caller_mode,expires_at) VALUES (:r,:mode,clock_timestamp()+make_interval(secs=>:ttl))"),{'r':request,'ttl':ttl_seconds,'mode':caller_mode})
     expires=conn.execute(text('SELECT expires_at FROM analysis_requests WHERE request_id=:r'),{'r':request}).scalar_one()
     conn.execute(text("""INSERT INTO analysis_sources(source_id,request_id,kind,content,content_sha256,provenance,expires_at) VALUES (:s,:r,'TEXT',:text,:h,'["raw_text"]'::jsonb,:e)"""),
       {'s':source,'r':request,'text':content,'h':hashlib.sha256(content.encode()).hexdigest(),'e':expires})

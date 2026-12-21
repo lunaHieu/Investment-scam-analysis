@@ -7,6 +7,8 @@ from .backend_errors import BackendError,checked
 
 class ReleaseAdminService:
     def __init__(self,store):self.store=store
+    def replayable(self,key):
+        return ReleaseAdminService(self.store.replayable(key))
     def execute(self,action,credential,kind,subject_id,payload=None):
         if action=='READ':return checked(self.store.execute(action,credential,kind,subject_id,{}))
         mutation=ReleaseMutation.model_validate(payload)
