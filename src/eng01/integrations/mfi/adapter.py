@@ -16,6 +16,11 @@ class MfiMappingContext:
     expected_calibration_version: str | None
     elapsed_ms: float=0.
 
+@dataclass(frozen=True)
+class MfiBridgeResult:
+    channel: AnalysisChannel
+    internal_response: EngineResponse | None=None
+
 def to_analysis_channel(result,*,context):
     result=EngineResponse.model_validate(result.model_dump(mode='json'))
     if context.scope not in ('eng01','nckh') or context.request_id!=result.request_id:raise ValueError('Foreign mapping scope')
@@ -47,14 +52,18 @@ def to_analysis_channel(result,*,context):
 class MfiEng01Adapter:
     def __init__(self,client,clock=perf_counter):self.client,self.clock=client,clock
     def analyze(self,text,url,*,context):
-        if context.scope not in ('eng01','nckh'):return AnalysisChannel(status='OUT_OF_SCOPE',reason='UNSUPPORTED_SCOPE')
-        if not text and not url:return AnalysisChannel(status='NOT_SUBMITTED',reason='NO_INPUT')
+        return self.analyze_with_metadata(text,url,context=context).channel
+    def analyze_with_metadata(self,text,url,*,context):
+        if context.scope not in ('eng01','nckh'):return MfiBridgeResult(AnalysisChannel(status='OUT_OF_SCOPE',reason='UNSUPPORTED_SCOPE'))
+        if not text and not url:return MfiBridgeResult(AnalysisChannel(status='NOT_SUBMITTED',reason='NO_INPUT'))
         started=self.clock()
         # Invalid pre-acceptance payload remains a validation error for the caller.
         payload=AnalyzeRequest(text=text,url=url,include_explanation=False)
         try:
             result=self.client.execute(payload)
             if isinstance(result,Problem):
-                return AnalysisChannel(status='UNAVAILABLE' if result.code in ('MODEL_UNAVAILABLE','ANALYSIS_UNAVAILABLE') else 'ERROR',reason='ENGINE_UNAVAILABLE',latency_ms=ceil(max(0,self.clock()-started)*1000))
-            return to_analysis_channel(result,context=replace(context,elapsed_ms=max(0,self.clock()-started)*1000))
-        except Exception:return AnalysisChannel(status='ERROR',reason='ENGINE_RESPONSE_INVALID',latency_ms=ceil(max(0,self.clock()-started)*1000))
+                return MfiBridgeResult(AnalysisChannel(status='UNAVAILABLE' if result.code in ('MODEL_UNAVAILABLE','ANALYSIS_UNAVAILABLE') else 'ERROR',reason='ENGINE_UNAVAILABLE',latency_ms=ceil(max(0,self.clock()-started)*1000)))
+            result=EngineResponse.model_validate(result.model_dump(mode='json'))
+            channel=to_analysis_channel(result,context=replace(context,elapsed_ms=max(0,self.clock()-started)*1000,mode='TEXT' if text and text.strip() else 'URL_CONTEXT'))
+            return MfiBridgeResult(channel,result)
+        except Exception:return MfiBridgeResult(AnalysisChannel(status='ERROR',reason='ENGINE_RESPONSE_INVALID',latency_ms=ceil(max(0,self.clock()-started)*1000)))

@@ -21,7 +21,7 @@ from .releases import register_releases
 from .batch import register_batch
 from .operations import register_operations
 
-from eng01.contracts import AnalyzeRequest, EngineResponse, KnowledgeAnswer, KnowledgeQuestion, Problem
+from eng01.contracts import AnalyzeRequest, EngineResponse, KnowledgeAnswer, KnowledgeQuestion, Problem,CapabilityResponse
 
 
 def create_app(
@@ -42,14 +42,17 @@ def create_app(
     if batch_service is not None:register_batch(app,batch_service)
     if operations_service is not None:register_operations(app,operations_service)
     if capability_service is not None:
-        @app.get('/api/v1/scam/capabilities')
+        @app.get('/api/v1/scam/capabilities',response_model=CapabilityResponse)
         def capabilities():return capability_service.execute()
 
     @app.middleware("http")
     async def prevent_cache(request: Request, call_next):
         trace_id=str(uuid4());started=perf_counter()
         request.state.trace_id=trace_id
-        response = await call_next(request)
+        try:response = await call_next(request)
+        except Exception:
+            if operations_service is None:raise
+            response=JSONResponse(status_code=500,content=Problem(code='INTERNAL_ERROR',message='The request could not be completed.').model_dump())
         response.headers["Cache-Control"] = "no-store"
         response.headers["X-Request-ID"] = trace_id
         if operations_service is not None:
@@ -57,6 +60,7 @@ def create_app(
             credential=credential[7:] if credential.startswith('Bearer ') else None
             metadata={'credential':credential,'trace_id':trace_id,'method':request.method,
                 'route':getattr(request.scope.get('route'),'path','UNMATCHED'),'status':response.status_code,
+                'request_id':request.path_params.get('request_id'),
                 'duration_ms':(perf_counter()-started)*1000}
             try:await asyncio.wait_for(run_in_threadpool(lambda:operations_service.observe(**metadata)),timeout=.1)
             except Exception:response.headers['X-Trace-Status']='UNAVAILABLE'

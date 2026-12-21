@@ -8,6 +8,8 @@ branch_labels=None
 depends_on=None
 def upgrade():op.execute(Path(__file__).with_suffix('.sql').read_text('utf8'))
 def downgrade():
+    op.execute('DROP FUNCTION eng01_runtime_core_commit(text,text,text,text,integer,jsonb,jsonb,jsonb)')
+    op.execute('DROP FUNCTION eng01_runtime_release(text,text),eng01_knowledge_ticket(text)')
     op.execute('DROP FUNCTION eng01_backend_release(text,text,text,text,jsonb)')
     op.execute('DROP FUNCTION eng01_runtime_pin(text,text,jsonb,boolean)')
     op.execute('DROP TABLE backend_case_bindings')

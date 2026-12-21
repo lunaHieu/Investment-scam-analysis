@@ -14,3 +14,8 @@ def test_exact_row_boundary():
 def test_export_formula_prefix_and_newlines_are_escaped():
     result=export_csv([{'row_id':' \t=SUM(1)','status':'COMPLETED','error_code':None,'result':{'request_id':'safe'}}])
     assert "' \t=SUM(1)" in result and result.startswith('row_id,status')
+
+@pytest.mark.parametrize('prefix',['\u00a0','\ufeff','\u200b','\x7f'])
+def test_export_cannot_hide_formula_behind_unicode_space_or_control(prefix):
+    value=export_csv([{'row_id':prefix+'=1','status':'INVALID','error_code':None,'result':None}])
+    assert "'"+prefix+'=1' in value

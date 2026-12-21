@@ -56,8 +56,10 @@ BEGIN
  AND p.expires_at>clock_timestamp() FOR SHARE;
  IF NOT FOUND THEN RETURN NULL;END IF;
  IF required_scope='OWNER' AND actor.role='OWNER' THEN RETURN actor.principal_id;END IF;
- IF actor.role='OPS_ADMIN' AND EXISTS(SELECT 1 FROM public.backend_actor_grants g
- WHERE g.principal_id=actor.principal_id AND g.scope=required_scope) THEN RETURN actor.principal_id;END IF;
+ IF actor.role='OPS_ADMIN' THEN
+  PERFORM 1 FROM public.backend_actor_grants g WHERE g.principal_id=actor.principal_id AND g.scope=required_scope FOR SHARE;
+  IF FOUND THEN RETURN actor.principal_id;END IF;
+ END IF;
  RETURN NULL;
 END $$;
 
@@ -110,15 +112,17 @@ BEGIN
  IF payload->>'reason_code' IS NULL OR payload->>'reason_code' !~ '^[A-Z0-9_]{1,64}$' THEN RETURN '{"error":"INVALID"}';END IF;
  IF action IN ('CREATE','EDIT') THEN
   IF action='EDIT' AND (state NOT IN ('DRAFT','PENDING_REVIEW','APPROVED','REJECTED') OR preparer<>actor) THEN RETURN '{"error":"FORBIDDEN"}';END IF;
-  doc:=payload->'document';digest:=payload->>'document_digest';
-  IF digest IS NULL OR digest !~ '^[a-f0-9]{64}$' OR jsonb_typeof(doc)<>'object' OR octet_length(doc::text)>1000000 THEN RETURN '{"error":"INVALID"}';END IF;
+  doc:=payload->'document';
+  IF jsonb_typeof(doc) IS DISTINCT FROM 'object' OR octet_length(doc::text)>1000000 THEN RETURN '{"error":"INVALID"}';END IF;
+  digest:=encode(sha256(convert_to(doc::text,'UTF8')),'hex');
   IF kind='PRODUCT' THEN
    IF doc->>'scope' IS DISTINCT FROM 'SOFTWARE_INTERNAL' OR doc->>'release_id' IS DISTINCT FROM subject
     OR coalesce(jsonb_array_length(doc->'approvals'),0)<>0 OR doc->>'activation_record_id' IS NOT NULL THEN RETURN '{"error":"INVALID"}';END IF;
    INSERT INTO public.product_releases(release_id,manifest,digest,state,prepared_by) VALUES(subject,doc,digest,'DRAFT',actor)
    ON CONFLICT(release_id) DO UPDATE SET manifest=doc,digest=EXCLUDED.digest,state='DRAFT',reviewed_by=NULL,revision=product_releases.revision+1;
   ELSE
-   IF (doc->>'rights_until')::timestamptz<=clock_timestamp() OR jsonb_array_length(doc->'documents') NOT BETWEEN 1 AND 100 THEN RETURN '{"error":"INVALID"}';END IF;
+   IF doc->>'rights_until' IS NULL OR (doc->>'rights_until')::timestamptz<=clock_timestamp() OR jsonb_typeof(doc->'documents') IS DISTINCT FROM 'array'
+    OR jsonb_array_length(doc->'documents') NOT BETWEEN 1 AND 100 THEN RETURN '{"error":"INVALID"}';END IF;
    INSERT INTO public.knowledge_releases(kb_version,prepared_by,prepared_principal,backend_state,backend_revision,rights_until)
     VALUES(subject,actor::text,actor,'DRAFT',1,(doc->>'rights_until')::timestamptz)
    ON CONFLICT(kb_version) DO UPDATE SET backend_state='DRAFT',backend_revision=knowledge_releases.backend_revision+1,reviewed_principal=NULL,rights_until=(doc->>'rights_until')::timestamptz;
@@ -159,3 +163,48 @@ REVOKE ALL ON backend_actor_grants,product_releases,backend_release_audit FROM P
 REVOKE ALL ON FUNCTION eng01_backend_actor(text,text) FROM PUBLIC;
 REVOKE ALL ON FUNCTION eng01_backend_release(text,text,text,text,jsonb),eng01_runtime_pin(text,text,jsonb,boolean) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION eng01_backend_release(text,text,text,text,jsonb),eng01_runtime_pin(text,text,jsonb,boolean) TO eng01_app;
+
+CREATE FUNCTION eng01_runtime_release(subject TEXT,expected TEXT) RETURNS JSONB
+LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog,public,pg_temp AS $$
+ SELECT manifest FROM public.product_releases WHERE release_id=subject AND state='PUBLISHED' AND digest=expected
+ AND digest=encode(sha256(convert_to(manifest::text,'UTF8')),'hex')
+$$;
+CREATE FUNCTION eng01_knowledge_ticket(subject TEXT) RETURNS JSONB
+LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog,public,pg_temp AS $$
+ SELECT jsonb_build_object('release',r.kb_version,'revision',r.backend_revision,'digest',r.backend_digest,'rights_until',r.rights_until,
+ 'documents',(SELECT jsonb_agg(jsonb_build_object('id',b.source_id,'text',b.content) ORDER BY b.source_id,b.kb_id) FROM public.knowledge_base b WHERE b.kb_version=r.kb_version))
+ FROM public.knowledge_releases r JOIN public.knowledge_active_release a USING(kb_version)
+ WHERE r.kb_version=subject AND r.backend_state='PUBLISHED' AND r.status='PUBLISHED' AND r.rights_until>clock_timestamp()
+ AND r.backend_digest=public.eng01_release_digest(subject)
+$$;
+REVOKE ALL ON FUNCTION eng01_runtime_release(text,text),eng01_knowledge_ticket(text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION eng01_runtime_release(text,text),eng01_knowledge_ticket(text) TO eng01_app;
+
+CREATE FUNCTION eng01_runtime_core_commit(credential TEXT,request TEXT,p_key TEXT,p_hash TEXT,p_expected INTEGER,p_snapshot JSONB,p_receipt JSONB,p_binding JSONB) RETURNS JSONB
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public,pg_temp AS $$
+DECLARE pin JSONB;target JSONB;release public.knowledge_releases%ROWTYPE;outcome JSONB;
+BEGIN
+ pin:=public.eng01_runtime_pin(credential,request,p_binding,true);
+ IF pin ? 'error' THEN RETURN pin;END IF;
+ PERFORM pg_advisory_xact_lock(hashtextextended('agent:'||request,0));
+ IF p_binding->>'managed_knowledge'='true' THEN
+  FOR target IN SELECT * FROM jsonb_array_elements(p_receipt#>'{result,targets}') LOOP
+   IF target#>>'{reference_context,status}' IN ('FOUND','PARTIAL') THEN
+    SELECT * INTO release FROM public.knowledge_releases WHERE kb_version=target#>>'{reference_context,release}' FOR SHARE;
+    IF NOT FOUND OR release.backend_state<>'PUBLISHED' OR release.rights_until<=clock_timestamp()
+      OR release.backend_digest<>public.eng01_release_digest(release.kb_version) THEN RETURN '{"error":"CONFLICT"}';END IF;
+   END IF;
+  END LOOP;
+ END IF;
+ outcome:=public.eng01_core_commit(credential,request,p_key,p_hash,p_expected,p_snapshot,p_receipt);
+ IF p_binding->>'managed_knowledge'='true' THEN
+  FOR target IN SELECT * FROM jsonb_array_elements(p_receipt#>'{result,targets}') LOOP
+   IF target#>>'{reference_context,status}' IN ('FOUND','PARTIAL') AND NOT EXISTS(
+    SELECT 1 FROM public.knowledge_releases WHERE kb_version=target#>>'{reference_context,release}' AND backend_state='PUBLISHED' AND rights_until>clock_timestamp())
+   THEN RAISE EXCEPTION 'Reference rights expired before commit' USING ERRCODE='40001';END IF;
+  END LOOP;
+ END IF;
+ RETURN outcome;
+END $$;
+REVOKE ALL ON FUNCTION eng01_runtime_core_commit(text,text,text,text,integer,jsonb,jsonb,jsonb) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION eng01_runtime_core_commit(text,text,text,text,integer,jsonb,jsonb,jsonb) TO eng01_app;

@@ -61,7 +61,8 @@ def test_upgrade_downgrade_and_missing_function_readiness(db):
     try:
         with migration.begin() as c:cfg.attributes['connection']=c;command.downgrade(cfg,'0014_llm_generation')
         assert not check_database(Settings(**kwargs,llm_explanations=True))['ready']
-        assert check_database(Settings(**kwargs,llm_explanations=False))['ready']
+        # B08's composed CORE also requires its persisted runtime binding.
+        assert not check_database(Settings(**kwargs,llm_explanations=False))['ready']
     finally:
         with migration.begin() as c:cfg.attributes['connection']=c;command.upgrade(cfg,'head')
         migration.dispose()

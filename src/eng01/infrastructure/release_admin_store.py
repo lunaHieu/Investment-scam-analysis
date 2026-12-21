@@ -16,3 +16,11 @@ class PostgresReleaseAdminStore:
                 return c.execute(text('SELECT eng01_backend_release(:credential,:action,:kind,:subject,CAST(:payload AS jsonb))'),
                     {'credential':sha256(credential.encode()).hexdigest(),'action':action,'kind':kind,'subject':subject_id,'payload':json.dumps(payload)}).scalar_one()
         except (SQLAlchemyError,ValueError):raise BackendError('UNAVAILABLE') from None
+    def ticket(self,release):
+        from .batch_store import PostgresBatchStore
+        return PostgresBatchStore(self._engine).query('SELECT eng01_knowledge_ticket(:r)',{'r':release})
+    def resolve(self,release,digest):
+        from .batch_store import PostgresBatchStore
+        row=PostgresBatchStore(self._engine).query('SELECT eng01_runtime_release(:r,:h)',{'r':release,'h':digest})
+        if row is None:raise BackendError('UNAVAILABLE')
+        return row

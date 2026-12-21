@@ -1,5 +1,6 @@
 """Bounded CSV intake and one-row durable processing; never generate explanations."""
 import csv,io,json
+from unicodedata import category
 from hashlib import sha256
 from eng01.contracts import AssessmentCreate,BatchReceipt,CaseInput,CaseSource,CoreEvaluate,Source
 from .backend_errors import BackendError,checked
@@ -26,7 +27,9 @@ def export_csv(rows):
     out=io.StringIO(newline='');writer=csv.writer(out);writer.writerow(('row_id','status','error_code','request_id'))
     def safe(value):
         value=str(value or '')
-        stripped=value.lstrip(' \t\r\n\x00\v\f')
+        index=0
+        while index<len(value) and (value[index].isspace() or category(value[index]) in ('Cf','Cc')):index+=1
+        stripped=value[index:]
         return "'"+value if stripped.startswith(('=','+','-','@')) or value.startswith(('\t','\r','\n')) else value
     for row in rows:
         result=row.get('result') or {}

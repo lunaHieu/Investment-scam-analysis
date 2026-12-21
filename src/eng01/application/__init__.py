@@ -1,6 +1,7 @@
 """Public use-case facade. HTTP adapters import this boundary only."""
 from eng01.domain import ModelUnavailableError
-from .services import AnalysisService, HealthService
+from .services import AnalysisService
+from .health import HealthService
 from .ports import AnalysisUnavailableError, KnowledgeUnavailableError, UnsupportedProfileError
 from .knowledge import AgentKnowledgeService, KnowledgeEmbeddingAttemptError, TracedKnowledgeRetrieval
 
@@ -44,3 +45,5 @@ from .backend_errors import BackendError
 from .release_admin import ReleaseAdminService
 from .batch import BatchService,BatchWorker
 from .operations import OperationsService
+from .managed_knowledge import ManagedKnowledgeRetriever
+from .mfi_client import MfiAnalysisClient

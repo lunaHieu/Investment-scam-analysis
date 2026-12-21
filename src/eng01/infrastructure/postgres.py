@@ -73,6 +73,12 @@ def check_database(settings: Settings) -> dict:
             revision = connection.execute(text("SELECT version_num FROM alembic_version")).scalar_one_or_none() if "alembic_version" in tables else None
             role = dict(connection.execute(text("SELECT current_user AS name,rolsuper,rolcreatedb,rolcreaterole,rolbypassrls FROM pg_roles WHERE rolname=current_user")).mappings().one())
             lookup_ready=bool(connection.execute(text("SELECT to_regprocedure('public.eng01_llm_lookup(text,text,jsonb,text,text,text)') IS NOT NULL")).scalar_one()) if settings.llm_explanations else True
+            functions=[]
+            if settings.core_sessions:functions+=['eng01_runtime_pin(text,text,jsonb,boolean)','eng01_runtime_core_commit(text,text,text,text,integer,jsonb,jsonb,jsonb)']
+            if getattr(settings,'backend_admin_enabled',False):functions+=['eng01_backend_release(text,text,text,text,jsonb)','eng01_runtime_release(text,text)','eng01_knowledge_ticket(text)','eng01_operations(text,jsonb)']
+            if getattr(settings,'batch_enabled',False):functions+=['eng01_batch_create(text,text,text,jsonb,jsonb)','eng01_batch_claim()','eng01_backend_purge(integer)']
+            for signature in functions:
+                lookup_ready=bool(connection.execute(text('SELECT to_regprocedure(:sig) IS NOT NULL'),{'sig':'public.'+signature}).scalar_one()) and lookup_ready
         required = APPLICATION_TABLES | PILOT_TABLES | OWNERSHIP_TABLES
         if settings.core_sessions:
             required = required | CORE_TABLES
@@ -81,6 +87,9 @@ def check_database(settings: Settings) -> dict:
             required = required | LLM_TABLES
             revisions = (LLM_REPLAY_SCHEMA_REVISION,)
         revisions=(*revisions,BACKEND_SCHEMA_REVISION,'0017_batch_operations')
+        if settings.core_sessions:
+            required=required|{'backend_case_bindings'}
+            if revision not in (BACKEND_SCHEMA_REVISION,'0017_batch_operations'):lookup_ready=False
         if getattr(settings,'backend_admin_enabled',False):
             required=required|{'backend_actor_grants','product_releases','backend_release_audit','backend_case_bindings'}
             if revision not in (BACKEND_SCHEMA_REVISION,'0017_batch_operations'):lookup_ready=False

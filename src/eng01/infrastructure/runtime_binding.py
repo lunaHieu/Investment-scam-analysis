@@ -4,8 +4,9 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from eng01.application import CoreConflict,CoreMissing,CoreUnavailable
 class ReleaseBoundCoreStore:
-    def __init__(self,store,release):
+    def __init__(self,store,release,*,managed_knowledge=False):
         self.store=store;self.binding={'release_id':release.release_id,'release_sha256':release.review_digest(),'profile':release.scope}
+        if managed_knowledge:self.binding['managed_knowledge']=True
     def _pin(self,request,credential,write):
         try:
             with self.store.engine.begin() as c:
@@ -17,5 +18,7 @@ class ReleaseBoundCoreStore:
         except SQLAlchemyError:raise CoreUnavailable() from None
     def load(self,request,credential,key=None):
         row=self.store.load(request,credential,key);self._pin(request,credential,key is not None);return row
-    def commit(self,request,credential,*args):
-        self._pin(request,credential,True);return self.store.commit(request,credential,*args)
+    def commit(self,request,credential,key,payload_hash,expected,snapshot,receipt):
+        return self.store._query('SELECT eng01_runtime_core_commit(:credential,:request,:key,:hash,:expected,CAST(:snapshot AS jsonb),CAST(:receipt AS jsonb),CAST(:binding AS jsonb))',
+            {'credential':credential,'request':request,'key':key,'hash':payload_hash,'expected':expected,
+             'snapshot':json.dumps(snapshot,ensure_ascii=False,allow_nan=False),'receipt':json.dumps(receipt,ensure_ascii=False,allow_nan=False),'binding':json.dumps(self.binding)})
