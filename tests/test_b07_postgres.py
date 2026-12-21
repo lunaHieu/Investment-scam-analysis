@@ -75,3 +75,25 @@ def test_stale_or_cross_scope_does_not_reserve(db):
         p=Provider()
         out=LlmExplanationService(p,store,enabled=True,authorize=store.authorized).explain(req.model_copy(update=change))
         assert out.generation_mode=="DETERMINISTIC_FALLBACK" and p.counts==p.sends==0
+
+def test_postcommit_http_with_real_ledger_replays_without_mutating_core(db):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from eng01.interfaces.http.core_session import register_core_session
+    row,token,_,_=setup(db);p=Provider()
+    core=b06_service(PostgresCoreSessionStore(db[1]))
+    def factory(request_id,credential):
+        ledger=infra.PostgresGenerationStore(db[1],request_id,credential)
+        return LlmExplanationService(p,ledger,enabled=True,authorize=ledger.authorized)
+    core.explanation_factory=factory;core.explanation_data_grant=lambda case:True
+    app=FastAPI();register_core_session(app,core);client=TestClient(app)
+    url=f'/internal/v1/core/cases/{row["request_id"]}/session'
+    headers={"Authorization":f"Bearer {token}"}
+    original=client.get(url,headers=headers).json()
+    body={"expected_version":original["state_version"],"target_id":original["result"]["targets"][0]["target_id"]}
+    first=client.post(url+"/explanation",json=body,headers=headers)
+    assert first.status_code==200 and first.json()["explanation"]["generation_mode"]=="LLM_GROUNDED"
+    assert client.post(url+"/explanation",json=body,headers=headers).json()==first.json()
+    assert p.sends==p.counts==1 and client.get(url,headers=headers).json()==original
+    assert client.post(url+"/explanation",json={**body,"expected_version":999},headers=headers).status_code==409
+    assert client.post(url+"/explanation",json=body,headers={"Authorization":"Bearer invalid"}).status_code==401

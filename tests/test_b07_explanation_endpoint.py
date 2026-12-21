@@ -19,3 +19,14 @@ def test_postcommit_explanation_is_bound_and_does_not_modify_core():
     assert result.snapshot_hash==original.result.snapshot_hash
     assert core.execute("READ","req","token")==original
     assert core.explain("req","token",body)==result and p.sends==1
+
+def test_data_grant_failure_uses_template_without_affecting_core():
+    from eng01.contracts import CoreExplain
+    core=b06_service(Store());p=Provider()
+    core.explanation_factory=lambda request,credential:service(p,Ledger(),enabled=True)
+    def unavailable(case):raise RuntimeError("grant store unavailable")
+    core.explanation_data_grant=unavailable
+    original=core.execute("EVALUATE","req","token","start",CoreEvaluate(expected_version=0,case_input=_c01_case()))
+    result=core.explain("req","token",CoreExplain(expected_version=1,target_id=original.result.targets[0].target_id))
+    assert result.explanation.generation_mode=="DETERMINISTIC_FALLBACK" and p.counts==p.sends==0
+    assert core.execute("READ","req","token")==original
