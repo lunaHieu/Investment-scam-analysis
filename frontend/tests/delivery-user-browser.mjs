@@ -22,13 +22,13 @@ try{
  await wait("document.querySelector('#access')")
  await input('#access',token);await click('Kết nối')
  await check('U01-02',"document.querySelector('#disconnect')")
- await click('Gửi kiểm tra');await visible('Hãy nhập nội dung');observations.push('U01-01')
+ await wait("document.querySelector('#speaker-0')");await click('Gửi kiểm tra');await visible('Hãy nhập nội dung');observations.push('U01-01')
  await input('#content-0',message);await input('#speaker-0','Chuyên viên tư vấn A')
  await check('U01-03',"document.querySelector('#speaker-0').value.endsWith(' A')")
  await click('Thêm liên kết');await input('#content-1','https://example.invalid')
  await check('U01-04',"document.querySelector('#content-1').value.startsWith('https:')")
  await screen(360);await fits();await b.screenshot('entry-mobile.png');observations.push('U01-11')
- await js("document.querySelector('#submit').focus()")
+ await js("document.querySelectorAll('.add')[3].focus()");await tab()
  await check('U01-12',"document.activeElement.id==='submit'")
  await screen(1440);await b.screenshot('entry.png')
  await js("document.querySelector('#submit').click();document.querySelector('#submit')?.click()")
@@ -58,7 +58,7 @@ try{
  await fits();await b.screenshot('report-mobile.png');observations.push('U03-11')
  await screen(1440)
  await js("document.querySelector('#original').focus()")
- await cmd('Input.dispatchKeyEvent',{type:'rawKeyDown',key:'Enter',windowsVirtualKeyCode:13})
+ for(const type of ['rawKeyDown','keyUp'])await cmd('Input.dispatchKeyEvent',{type,key:' ',code:'Space',windowsVirtualKeyCode:32})
  await check('U03-12',"document.querySelector('#original').parentElement.open")
  await visible(message);observations.push('U03-05')
  const ev=second.targets[0].evidence.find(e=>e.availability==='AVAILABLE')
@@ -84,6 +84,6 @@ try{
  assert.deepEqual(b.errors,[])
  await writeFile(dir+'/observations.json',JSON.stringify({request,observations}))
 } catch(e){
- console.error(observations,await js('document.body.innerText.slice(-600)'))
+ console.error(await js("fetch('/api/v1/scam/capabilities').then(r=>r.json()).then(c=>c.capabilities?.map(p=>p.name+' '+p.reason))"),observations,await js('document.body.innerText.slice(-600)'))
  throw e
 } finally {await b.close()}
