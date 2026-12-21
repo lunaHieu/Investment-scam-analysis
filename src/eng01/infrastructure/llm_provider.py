@@ -42,7 +42,7 @@ def post_json(url,headers,body,timeout):
         code=f"HTTP_{exc.code}" if 400<=exc.code<=599 else "HTTP_REDIRECT"
         retry=None
         if exc.code in (429,503):
-            retry=parse_retry_after(next((v for k,v in exc.headers.items() if k.lower()=='retry-after'),None))
+            retry=parse_retry_after(next((v for k,v in (exc.headers or {}).items() if k.lower()=='retry-after'),None))
         try:
             error=json.loads(exc.read(8192)).get('error',{})
             message=str(error.get('message','')).lower()
