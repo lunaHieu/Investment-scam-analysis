@@ -21,6 +21,39 @@ from eng01.mlops.evaluation import evaluate_predictions, grouped_bootstrap_ci
 from eng01.mlops.training import extract_text_features_and_labels, load_partition_rows
 
 
+def _load_tokenizer_compat(ckpt: str) -> Any:
+    """Load HF tokenizer, working around transformers 5.20.2 XLMRobertaTokenizer dict-vocab TypeError."""
+    from transformers import AutoTokenizer, PreTrainedTokenizerFast
+
+    try:
+        return AutoTokenizer.from_pretrained(ckpt, use_fast=True)
+    except TypeError:
+        from huggingface_hub import hf_hub_download
+
+        try:
+            tok_json = hf_hub_download(ckpt, "tokenizer.json")
+            return PreTrainedTokenizerFast(tokenizer_file=tok_json)
+        except Exception:
+            import tokenizers.models as tok_models
+
+            orig_unigram = tok_models.Unigram
+
+            def _compat_unigram(*args: Any, **kwargs: Any) -> Any:
+                vocab = kwargs.get("vocab")
+                if isinstance(vocab, dict):
+                    kwargs["vocab"] = [
+                        (tok, -float(idx))
+                        for idx, (tok, _) in enumerate(sorted(vocab.items(), key=lambda kv: kv[1]))
+                    ]
+                return orig_unigram(*args, **kwargs)
+
+            tok_models.Unigram = _compat_unigram
+            try:
+                return AutoTokenizer.from_pretrained(ckpt, use_fast=False)
+            finally:
+                tok_models.Unigram = orig_unigram
+
+
 def head_tail_encode(tokenizer: Any, texts: list[str], max_length: int = 512) -> dict[str, Any]:
     """Preserve both head and tail tokens so end-of-message risk cues are not truncated."""
     half = (max_length - 2) // 2
@@ -109,7 +142,7 @@ def run_m2_experiment(
 
         ckpt = cfg["checkpoint"]
         max_len = int(cfg["max_length"])
-        tokenizer = AutoTokenizer.from_pretrained(ckpt)
+        tokenizer = _load_tokenizer_compat(ckpt)
         model = AutoModelForSequenceClassification.from_pretrained(ckpt, num_labels=2).to(device)
 
         enc_tr = head_tail_encode(tokenizer, x_train, max_length=max_len)
