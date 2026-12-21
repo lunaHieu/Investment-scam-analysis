@@ -60,7 +60,8 @@ export function transaction<T>(body:T){
 export const answer=(choice:'skip'|'unknown')=>choice==='skip'?'skip':'unknown'
 export type Fact={target_id:string;field:string;fact_id:string}
 export function changeFact(action:'CORRECT'|'RETRACT',fact:Fact,value?:string){
-  return {action,target_id:fact.target_id,field:fact.field,fact_id:fact.fact_id,value:action==='RETRACT'?null:value}
+  if(action==='CORRECT'&&!value?.trim())throw Error('Thiếu nội dung sửa.')
+  return {action,target_id:fact.target_id,field:fact.field,fact_id:fact.fact_id,value:action==='RETRACT'?null:value??null}
 }
 export function riskText(level:Target['risk_level'],maturity:Target['risk_maturity'],status:Target['processing_status']){
   if(!level)return 'Chưa có mức đánh giá'
