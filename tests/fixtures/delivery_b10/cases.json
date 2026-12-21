@@ -1,0 +1,920 @@
+[
+  {
+    "id": "A01-01",
+    "screen": "A01",
+    "title": "Tổng quan",
+    "action": "valid workflow",
+    "expected": "cohort counts equal filtered IDs",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A01-02",
+    "screen": "A01",
+    "title": "Tổng quan",
+    "action": "denied principal",
+    "expected": "no data and no mutation",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A01-03",
+    "screen": "A01",
+    "title": "Tổng quan",
+    "action": "stale or revoked state",
+    "expected": "refuse stale mutation or refresh read with explicit state",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A01-04",
+    "screen": "A01",
+    "title": "Tổng quan",
+    "action": "no matching records",
+    "expected": "empty or null without fabricated metrics",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A01-05",
+    "screen": "A01",
+    "title": "Tổng quan",
+    "action": "lost response and retry",
+    "expected": "preserve draft and operation identity, no duplicate write",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A01-06",
+    "screen": "A01",
+    "title": "Tổng quan",
+    "action": "keyboard and narrow viewport",
+    "expected": "named controls, visible focus and no obstructed action",
+    "mode": "interaction",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A02-01",
+    "screen": "A02",
+    "title": "Phiên",
+    "action": "valid workflow",
+    "expected": "session metadata excludes raw",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A02-02",
+    "screen": "A02",
+    "title": "Phiên",
+    "action": "denied principal",
+    "expected": "no data and no mutation",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A02-03",
+    "screen": "A02",
+    "title": "Phiên",
+    "action": "stale or revoked state",
+    "expected": "refuse stale mutation or refresh read with explicit state",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A02-04",
+    "screen": "A02",
+    "title": "Phiên",
+    "action": "no matching records",
+    "expected": "empty or null without fabricated metrics",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A02-05",
+    "screen": "A02",
+    "title": "Phiên",
+    "action": "lost response and retry",
+    "expected": "preserve draft and operation identity, no duplicate write",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A02-06",
+    "screen": "A02",
+    "title": "Phiên",
+    "action": "keyboard and narrow viewport",
+    "expected": "named controls, visible focus and no obstructed action",
+    "mode": "interaction",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A03-01",
+    "screen": "A03",
+    "title": "Điều phối",
+    "action": "valid workflow",
+    "expected": "actual routing trace, ML NOT_RUN",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A03-02",
+    "screen": "A03",
+    "title": "Điều phối",
+    "action": "denied principal",
+    "expected": "no data and no mutation",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A03-03",
+    "screen": "A03",
+    "title": "Điều phối",
+    "action": "stale or revoked state",
+    "expected": "refuse stale mutation or refresh read with explicit state",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A03-04",
+    "screen": "A03",
+    "title": "Điều phối",
+    "action": "no matching records",
+    "expected": "empty or null without fabricated metrics",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A03-05",
+    "screen": "A03",
+    "title": "Điều phối",
+    "action": "lost response and retry",
+    "expected": "preserve draft and operation identity, no duplicate write",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A03-06",
+    "screen": "A03",
+    "title": "Điều phối",
+    "action": "keyboard and narrow viewport",
+    "expected": "named controls, visible focus and no obstructed action",
+    "mode": "interaction",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A04-01",
+    "screen": "A04",
+    "title": "Trace",
+    "action": "valid workflow",
+    "expected": "lookup exact trace and release",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A04-02",
+    "screen": "A04",
+    "title": "Trace",
+    "action": "denied principal",
+    "expected": "no data and no mutation",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A04-03",
+    "screen": "A04",
+    "title": "Trace",
+    "action": "stale or revoked state",
+    "expected": "refuse stale mutation or refresh read with explicit state",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A04-04",
+    "screen": "A04",
+    "title": "Trace",
+    "action": "no matching records",
+    "expected": "empty or null without fabricated metrics",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A04-05",
+    "screen": "A04",
+    "title": "Trace",
+    "action": "lost response and retry",
+    "expected": "preserve draft and operation identity, no duplicate write",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A04-06",
+    "screen": "A04",
+    "title": "Trace",
+    "action": "keyboard and narrow viewport",
+    "expected": "named controls, visible focus and no obstructed action",
+    "mode": "interaction",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A05-01",
+    "screen": "A05",
+    "title": "AgentOps",
+    "action": "valid workflow",
+    "expected": "deduplicate questions and unavailable cost",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A05-02",
+    "screen": "A05",
+    "title": "AgentOps",
+    "action": "denied principal",
+    "expected": "no data and no mutation",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A05-03",
+    "screen": "A05",
+    "title": "AgentOps",
+    "action": "stale or revoked state",
+    "expected": "refuse stale mutation or refresh read with explicit state",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A05-04",
+    "screen": "A05",
+    "title": "AgentOps",
+    "action": "no matching records",
+    "expected": "empty or null without fabricated metrics",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A05-05",
+    "screen": "A05",
+    "title": "AgentOps",
+    "action": "lost response and retry",
+    "expected": "preserve draft and operation identity, no duplicate write",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A05-06",
+    "screen": "A05",
+    "title": "AgentOps",
+    "action": "keyboard and narrow viewport",
+    "expected": "named controls, visible focus and no obstructed action",
+    "mode": "interaction",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A06-01",
+    "screen": "A06",
+    "title": "Batch",
+    "action": "valid workflow",
+    "expected": "create job and export row outcomes",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A06-02",
+    "screen": "A06",
+    "title": "Batch",
+    "action": "denied principal",
+    "expected": "no data and no mutation",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A06-03",
+    "screen": "A06",
+    "title": "Batch",
+    "action": "stale or revoked state",
+    "expected": "refuse stale mutation or refresh read with explicit state",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A06-04",
+    "screen": "A06",
+    "title": "Batch",
+    "action": "no matching records",
+    "expected": "empty or null without fabricated metrics",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A06-05",
+    "screen": "A06",
+    "title": "Batch",
+    "action": "lost response and retry",
+    "expected": "preserve draft and operation identity, no duplicate write",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A06-06",
+    "screen": "A06",
+    "title": "Batch",
+    "action": "keyboard and narrow viewport",
+    "expected": "named controls, visible focus and no obstructed action",
+    "mode": "interaction",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A07-01",
+    "screen": "A07",
+    "title": "Model",
+    "action": "valid workflow",
+    "expected": "show registered manifest and missing artifact",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A07-02",
+    "screen": "A07",
+    "title": "Model",
+    "action": "denied principal",
+    "expected": "no data and no mutation",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A07-03",
+    "screen": "A07",
+    "title": "Model",
+    "action": "stale or revoked state",
+    "expected": "refuse stale mutation or refresh read with explicit state",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A07-04",
+    "screen": "A07",
+    "title": "Model",
+    "action": "no matching records",
+    "expected": "empty or null without fabricated metrics",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A07-05",
+    "screen": "A07",
+    "title": "Model",
+    "action": "lost response and retry",
+    "expected": "preserve draft and operation identity, no duplicate write",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A07-06",
+    "screen": "A07",
+    "title": "Model",
+    "action": "keyboard and narrow viewport",
+    "expected": "named controls, visible focus and no obstructed action",
+    "mode": "interaction",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A08-01",
+    "screen": "A08",
+    "title": "Evaluation",
+    "action": "valid workflow",
+    "expected": "compare compatible run metadata",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A08-02",
+    "screen": "A08",
+    "title": "Evaluation",
+    "action": "denied principal",
+    "expected": "no data and no mutation",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A08-03",
+    "screen": "A08",
+    "title": "Evaluation",
+    "action": "stale or revoked state",
+    "expected": "refuse stale mutation or refresh read with explicit state",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A08-04",
+    "screen": "A08",
+    "title": "Evaluation",
+    "action": "no matching records",
+    "expected": "empty or null without fabricated metrics",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A08-05",
+    "screen": "A08",
+    "title": "Evaluation",
+    "action": "lost response and retry",
+    "expected": "preserve draft and operation identity, no duplicate write",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A08-06",
+    "screen": "A08",
+    "title": "Evaluation",
+    "action": "keyboard and narrow viewport",
+    "expected": "named controls, visible focus and no obstructed action",
+    "mode": "interaction",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A09-01",
+    "screen": "A09",
+    "title": "Dữ liệu",
+    "action": "valid workflow",
+    "expected": "list licensed metadata and quarantine",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A09-02",
+    "screen": "A09",
+    "title": "Dữ liệu",
+    "action": "denied principal",
+    "expected": "no data and no mutation",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A09-03",
+    "screen": "A09",
+    "title": "Dữ liệu",
+    "action": "stale or revoked state",
+    "expected": "refuse stale mutation or refresh read with explicit state",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A09-04",
+    "screen": "A09",
+    "title": "Dữ liệu",
+    "action": "no matching records",
+    "expected": "empty or null without fabricated metrics",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A09-05",
+    "screen": "A09",
+    "title": "Dữ liệu",
+    "action": "lost response and retry",
+    "expected": "preserve draft and operation identity, no duplicate write",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A09-06",
+    "screen": "A09",
+    "title": "Dữ liệu",
+    "action": "keyboard and narrow viewport",
+    "expected": "named controls, visible focus and no obstructed action",
+    "mode": "interaction",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A10-01",
+    "screen": "A10",
+    "title": "Nguồn",
+    "action": "valid workflow",
+    "expected": "source locator and distinct rights/effective dates",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A10-02",
+    "screen": "A10",
+    "title": "Nguồn",
+    "action": "denied principal",
+    "expected": "no data and no mutation",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A10-03",
+    "screen": "A10",
+    "title": "Nguồn",
+    "action": "stale or revoked state",
+    "expected": "refuse stale mutation or refresh read with explicit state",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A10-04",
+    "screen": "A10",
+    "title": "Nguồn",
+    "action": "no matching records",
+    "expected": "empty or null without fabricated metrics",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A10-05",
+    "screen": "A10",
+    "title": "Nguồn",
+    "action": "lost response and retry",
+    "expected": "preserve draft and operation identity, no duplicate write",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A10-06",
+    "screen": "A10",
+    "title": "Nguồn",
+    "action": "keyboard and narrow viewport",
+    "expected": "named controls, visible focus and no obstructed action",
+    "mode": "interaction",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A11-01",
+    "screen": "A11",
+    "title": "Thẩm duyệt",
+    "action": "valid workflow",
+    "expected": "two actors review candidate",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A11-02",
+    "screen": "A11",
+    "title": "Thẩm duyệt",
+    "action": "denied principal",
+    "expected": "no data and no mutation",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A11-03",
+    "screen": "A11",
+    "title": "Thẩm duyệt",
+    "action": "stale or revoked state",
+    "expected": "refuse stale mutation or refresh read with explicit state",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A11-04",
+    "screen": "A11",
+    "title": "Thẩm duyệt",
+    "action": "no matching records",
+    "expected": "empty or null without fabricated metrics",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A11-05",
+    "screen": "A11",
+    "title": "Thẩm duyệt",
+    "action": "lost response and retry",
+    "expected": "preserve draft and operation identity, no duplicate write",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A11-06",
+    "screen": "A11",
+    "title": "Thẩm duyệt",
+    "action": "keyboard and narrow viewport",
+    "expected": "named controls, visible focus and no obstructed action",
+    "mode": "interaction",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A12-01",
+    "screen": "A12",
+    "title": "Release",
+    "action": "valid workflow",
+    "expected": "publish without activation then revoke",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A12-02",
+    "screen": "A12",
+    "title": "Release",
+    "action": "denied principal",
+    "expected": "no data and no mutation",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A12-03",
+    "screen": "A12",
+    "title": "Release",
+    "action": "stale or revoked state",
+    "expected": "refuse stale mutation or refresh read with explicit state",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A12-04",
+    "screen": "A12",
+    "title": "Release",
+    "action": "no matching records",
+    "expected": "empty or null without fabricated metrics",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A12-05",
+    "screen": "A12",
+    "title": "Release",
+    "action": "lost response and retry",
+    "expected": "preserve draft and operation identity, no duplicate write",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A12-06",
+    "screen": "A12",
+    "title": "Release",
+    "action": "keyboard and narrow viewport",
+    "expected": "named controls, visible focus and no obstructed action",
+    "mode": "interaction",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A13-01",
+    "screen": "A13",
+    "title": "Phản hồi",
+    "action": "valid workflow",
+    "expected": "assigned feedback resolve and owner outcome",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A13-02",
+    "screen": "A13",
+    "title": "Phản hồi",
+    "action": "denied principal",
+    "expected": "no data and no mutation",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A13-03",
+    "screen": "A13",
+    "title": "Phản hồi",
+    "action": "stale or revoked state",
+    "expected": "refuse stale mutation or refresh read with explicit state",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A13-04",
+    "screen": "A13",
+    "title": "Phản hồi",
+    "action": "no matching records",
+    "expected": "empty or null without fabricated metrics",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A13-05",
+    "screen": "A13",
+    "title": "Phản hồi",
+    "action": "lost response and retry",
+    "expected": "preserve draft and operation identity, no duplicate write",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A13-06",
+    "screen": "A13",
+    "title": "Phản hồi",
+    "action": "keyboard and narrow viewport",
+    "expected": "named controls, visible focus and no obstructed action",
+    "mode": "interaction",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A14-01",
+    "screen": "A14",
+    "title": "Policy",
+    "action": "valid workflow",
+    "expected": "compare policies with simulated inputs",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A14-02",
+    "screen": "A14",
+    "title": "Policy",
+    "action": "denied principal",
+    "expected": "no data and no mutation",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A14-03",
+    "screen": "A14",
+    "title": "Policy",
+    "action": "stale or revoked state",
+    "expected": "refuse stale mutation or refresh read with explicit state",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A14-04",
+    "screen": "A14",
+    "title": "Policy",
+    "action": "no matching records",
+    "expected": "empty or null without fabricated metrics",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A14-05",
+    "screen": "A14",
+    "title": "Policy",
+    "action": "lost response and retry",
+    "expected": "preserve draft and operation identity, no duplicate write",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A14-06",
+    "screen": "A14",
+    "title": "Policy",
+    "action": "keyboard and narrow viewport",
+    "expected": "named controls, visible focus and no obstructed action",
+    "mode": "interaction",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A15-01",
+    "screen": "A15",
+    "title": "Tích hợp",
+    "action": "valid workflow",
+    "expected": "show contract and MFI live NOT_RUN",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A15-02",
+    "screen": "A15",
+    "title": "Tích hợp",
+    "action": "denied principal",
+    "expected": "no data and no mutation",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A15-03",
+    "screen": "A15",
+    "title": "Tích hợp",
+    "action": "stale or revoked state",
+    "expected": "refuse stale mutation or refresh read with explicit state",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A15-04",
+    "screen": "A15",
+    "title": "Tích hợp",
+    "action": "no matching records",
+    "expected": "empty or null without fabricated metrics",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A15-05",
+    "screen": "A15",
+    "title": "Tích hợp",
+    "action": "lost response and retry",
+    "expected": "preserve draft and operation identity, no duplicate write",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A15-06",
+    "screen": "A15",
+    "title": "Tích hợp",
+    "action": "keyboard and narrow viewport",
+    "expected": "named controls, visible focus and no obstructed action",
+    "mode": "interaction",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A16-01",
+    "screen": "A16",
+    "title": "Audit",
+    "action": "valid workflow",
+    "expected": "filter actor subject action and export same IDs",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A16-02",
+    "screen": "A16",
+    "title": "Audit",
+    "action": "denied principal",
+    "expected": "no data and no mutation",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A16-03",
+    "screen": "A16",
+    "title": "Audit",
+    "action": "stale or revoked state",
+    "expected": "refuse stale mutation or refresh read with explicit state",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A16-04",
+    "screen": "A16",
+    "title": "Audit",
+    "action": "no matching records",
+    "expected": "empty or null without fabricated metrics",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A16-05",
+    "screen": "A16",
+    "title": "Audit",
+    "action": "lost response and retry",
+    "expected": "preserve draft and operation identity, no duplicate write",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A16-06",
+    "screen": "A16",
+    "title": "Audit",
+    "action": "keyboard and narrow viewport",
+    "expected": "named controls, visible focus and no obstructed action",
+    "mode": "interaction",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A17-01",
+    "screen": "A17",
+    "title": "Cài đặt",
+    "action": "valid workflow",
+    "expected": "read effective grants and immutable runtime flags",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A17-02",
+    "screen": "A17",
+    "title": "Cài đặt",
+    "action": "denied principal",
+    "expected": "no data and no mutation",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A17-03",
+    "screen": "A17",
+    "title": "Cài đặt",
+    "action": "stale or revoked state",
+    "expected": "refuse stale mutation or refresh read with explicit state",
+    "mode": "browser-db",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A17-04",
+    "screen": "A17",
+    "title": "Cài đặt",
+    "action": "no matching records",
+    "expected": "empty or null without fabricated metrics",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A17-05",
+    "screen": "A17",
+    "title": "Cài đặt",
+    "action": "lost response and retry",
+    "expected": "preserve draft and operation identity, no duplicate write",
+    "mode": "contract",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  },
+  {
+    "id": "A17-06",
+    "screen": "A17",
+    "title": "Cài đặt",
+    "action": "keyboard and narrow viewport",
+    "expected": "named controls, visible focus and no obstructed action",
+    "mode": "interaction",
+    "fixture": "LOCAL_SYNTHETIC_AI_OFF"
+  }
+]
