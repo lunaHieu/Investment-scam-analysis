@@ -1,3 +1,5 @@
+> B07: provider resilience SOFTWARE_VERIFIED trênbbb0c1f; live latency và chất lượng vẫn chưa đạt, các mặc định tắt. [Báo cáo](../../reports/B07_PROVIDER_RESILIENCE.md). B08 có thể tiếp tục phần mềm theo trạng thái capability/fallback sau khi duyệt phương án.
+
 > Cập nhật sau B00: B06.01–04 đã kiểm phần mềm tại bc2692c; chất lượng hội thoại vẫn chưa đạt cổng AG-01, mặc định tắt. [Báo cáo B06](../../reports/B06_IMPLEMENTATION.md). Mô tả baseline bên dưới được giữ để truy vết.
 
 # Hiện trạng sau B00 đồng bộ

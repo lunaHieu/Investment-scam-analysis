@@ -1,8 +1,8 @@
 # B07 — Provider chậm/quá tải trong hạn 3 giây
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
-**Status:** PROPOSED — chờ chủ dự án duyệt; chưa triển khai, chưa gọi API.
+**Status:** APPROVED_AND_IMPLEMENTED — chủ dự án duyệt toàn block, migration và DB test riêng. Đã kiểm phần mềm trên commitbbb0c1f; không gọi API. [Báo cáo nghiệm thu](../../../reports/B07_PROVIDER_RESILIENCE.md).
 
 **Goal:** Khi provider chậm, lỗi hoặc hết khả năng phục vụ, trả template phù hợp trong ngân sách thời gian hiện có, giữ quyền truy cập, replay và kết quả CORE; không biến lỗi LLM thành nhận định rủi ro mới.
 
@@ -135,10 +135,10 @@ Mọi task theo RED→GREEN; dùng interpreter đã có tại E:/nckh2026-2027/I
 
 **Interfaces:** sản xuất ResiliencePolicy/ProviderGate và metadata lỗi như mục4; không đổi provider payload.
 
-- [ ] Viết test threshold/time window,429/503 Retry-After số và HTTP-date, HALF_OPEN chỉ một probe, config block, refusal khác generation success; metadata không có key/header/message.
-- [ ] Chạy `python -m pytest -q tests/test_provider_resilience.py tests/test_b07_provider.py`; thấy RED vì policy/gate chưa có.
-- [ ] Implement pure state machine và typed error mapping; dùng monotonic cho cooldown, chuyển HTTP-date thành khoảng chờ một lần.
-- [ ] Chạy lại GREEN, architecture và export_contracts; JSON Schema metadata phải khớp source. Commit riêng policy/provider metadata. Không giữ secret trong gate key.
+- [x] Viết test threshold/time window,429/503 Retry-After số và HTTP-date, HALF_OPEN chỉ một probe, config block, refusal khác generation success; metadata không có key/header/message.
+- [x] Chạy `python -m pytest -q tests/test_provider_resilience.py tests/test_b07_provider.py`; thấy RED vì policy/gate chưa có.
+- [x] Implement pure state machine và typed error mapping; dùng monotonic cho cooldown, chuyển HTTP-date thành khoảng chờ một lần.
+- [x] Chạy lại GREEN, architecture và export_contracts; JSON Schema metadata phải khớp source. Commit riêng policy/provider metadata. Không giữ secret trong gate key.
 
 ### Task 2 — Bulkhead và deadline thực sự dùng chung
 
@@ -146,11 +146,11 @@ Mọi task theo RED→GREEN; dùng interpreter đã có tại E:/nckh2026-2027/I
 
 **Interfaces:** tiêu thụ policy/gate; tạo ExecutionLease và hai pool provider/control tách biệt.
 
-- [ ] RED: hai generate bị giữ bằng Event, request thứ ba không phát HTTP, load/replay vẫn chạy; close/callback race không trả slot hai lần; slot không được nhả chỉ vì caller timeout.
-- [ ] RED: count cap600ms, cửa sổ generate tối thiểu600ms, giữ200ms cuối; postcommit load đã dùng thời gian thì lớp dưới không reset3s.
-- [ ] Implement lease/pool và truyền remaining từ cửa vào; giữ toàn bộ scope/validator checks; callback chỉ cleanup, không publish hoặc đổi health đã chốt.
-- [ ] Cập nhật helper/mock ngay trong commit đổi constructor, không để các PG caller cũ âm thầm thiếu gate/executor. Fake runtime dùng clock/lease hữu hạn, không đọc provider.env.
-- [ ] GREEN các test trên và hồi quy latency/deadline; commit riêng. Timing trace phải chỉ rõ bước không chạy và bước đợi hết budget.
+- [x] RED: hai generate bị giữ bằng Event, request thứ ba không phát HTTP, load/replay vẫn chạy; close/callback race không trả slot hai lần; slot không được nhả chỉ vì caller timeout.
+- [x] RED: count cap600ms, cửa sổ generate tối thiểu600ms, giữ200ms cuối; postcommit load đã dùng thời gian thì lớp dưới không reset3s.
+- [x] Implement lease/pool và truyền remaining từ cửa vào; giữ toàn bộ scope/validator checks; callback chỉ cleanup, không publish hoặc đổi health đã chốt.
+- [x] Cập nhật helper/mock ngay trong commit đổi constructor, không để các PG caller cũ âm thầm thiếu gate/executor. Fake runtime dùng clock/lease hữu hạn, không đọc provider.env.
+- [x] GREEN các test trên và hồi quy latency/deadline; commit riêng. Timing trace phải chỉ rõ bước không chạy và bước đợi hết budget.
 
 ### Task 3 — Read-only replay lookup và race trên PostgreSQL
 
@@ -158,11 +158,11 @@ Mọi task theo RED→GREEN; dùng interpreter đã có tại E:/nckh2026-2027/I
 
 **Interfaces:** sản xuất lookup_generation cho task4; reserve/mark_sent/complete cũ giữ quyền quyết định cấp lease.
 
-- [ ] RED trên DB riêng: lookup chưa có không tăng attempts/budget; result owner A không đọc cho B; scope/config mismatch không thành MISSING.
-- [ ] RED: replay success khi circuit OPEN hoặc budget inactive; pending/failed không gửi lại; hai request cùng origin chỉ có một lease gửi.
-- [ ] Thêm definer function với search_path cố định/quyền EXECUTE tối thiểu; không mở SELECT trực tiếp, không sửa migration cũ.
-- [ ] Cập nhật readiness cùng migration: profile không bật LLM chấp nhận schema mới mà không hỏng các bản còn hỗ trợ; profile LLM mới chỉ READY khi0015 và function đúng signature có mặt. Test nâng từ0014, thiếu function và downgrade; tránh lặp lỗi health chỉ nhận revision cũ ở B07 trước.
-- [ ] GREEN toàn test PG B07 và mới, nâng từ0014→0015 trên DB riêng; kiểm downgrade của function mới ở DB riêng; commit migration/adapter/test.
+- [x] RED trên DB riêng: lookup chưa có không tăng attempts/budget; result owner A không đọc cho B; scope/config mismatch không thành MISSING.
+- [x] RED: replay success khi circuit OPEN hoặc budget inactive; pending/failed không gửi lại; hai request cùng origin chỉ có một lease gửi.
+- [x] Thêm definer function với search_path cố định/quyền EXECUTE tối thiểu; không mở SELECT trực tiếp, không sửa migration cũ.
+- [x] Cập nhật readiness cùng migration: profile không bật LLM chấp nhận schema mới mà không hỏng các bản còn hỗ trợ; profile LLM mới chỉ READY khi0015 và function đúng signature có mặt. Test nâng từ0014, thiếu function và downgrade; tránh lặp lỗi health chỉ nhận revision cũ ở B07 trước.
+- [x] GREEN toàn test PG B07 và mới, nâng từ0014→0015 trên DB riêng; kiểm downgrade của function mới ở DB riêng; commit migration/adapter/test.
 
 ### Task 4 — Nối runtime chung, fallback và audit
 
@@ -170,20 +170,20 @@ Mọi task theo RED→GREEN; dùng interpreter đã có tại E:/nckh2026-2027/I
 
 **Interfaces:** ghép lookup→gate/pool→reserve→count→send→validate/publish; dùng factory chung từ composition.
 
-- [ ] RED: hai service do factory tạo chia sẻ circuit; OPEN trả template0HTTP/0reserve mới nhưng replay vẫn trả đúng kết quả cũ.
-- [ ] RED: stale/revoked sau send không publish; late success không được cập nhật CORE; scope/input/budget failure không đổ thành provider outage.
-- [ ] Ghép pipeline và template trạng thái; nội dung người dùng không chứa raw technical reason. Trace nội bộ phân biệt BREAKER_OPEN/PROVIDER_BUSY/COUNT_TIMEOUT/GENERATE_TIMEOUT/INSUFFICIENT_BUDGET/CONFIG_BLOCKED.
-- [ ] GREEN endpoint/routing/owner/replay/regression; đối chiếu snapshot CORE bất biến; commit integration. Không thêm UI/khả năng activation.
+- [x] RED: hai service do factory tạo chia sẻ circuit; OPEN trả template0HTTP/0reserve mới nhưng replay vẫn trả đúng kết quả cũ.
+- [x] RED: stale/revoked sau send không publish; late success không được cập nhật CORE; scope/input/budget failure không đổ thành provider outage.
+- [x] Ghép pipeline và template trạng thái; nội dung người dùng không chứa raw technical reason. Trace nội bộ phân biệt BREAKER_OPEN/PROVIDER_BUSY/COUNT_TIMEOUT/GENERATE_TIMEOUT/INSUFFICIENT_BUDGET/CONFIG_BLOCKED.
+- [x] GREEN endpoint/routing/owner/replay/regression; đối chiếu snapshot CORE bất biến; commit integration. Không thêm UI/khả năng activation.
 
 ### Task 5 — Khóa đối chứng và kiểm trên commit
 
 **Files:** tests/fixtures/delivery_b07_resilience/*, test_delivery_b07_resilience.py; reports/B07_PROVIDER_RESILIENCE*; planning/HANDOFF.
 
-- [ ] Khóa40 ca fault/đối chứng cùng expected result trước khi chạy candidate tích hợp:8 nhóm×5 (deadline, breaker, error taxonomy, resource isolation, replay, publish/scope, endpoint/fallback, budget/audit/defaults). Gold do tác giả lập, không gọi là40 mẫu con người độc lập.
-- [ ] Chạy và liệt kê từng ca lệch; sửa trên dev riêng, không thay expected/gold chỉ để pass. Không mở chuỗi holdout để tuning provider.
-- [ ] Export git archive code commit trên E, chạy full non-integration + architecture + contract export; chạy full PG/integration trên DB riêng với môi trường/node_modules/B04 artifacts đã có. Không chạy B05 benchmark opt-in hoặc live provider.
-- [ ] Tắt biến live trong subprocess kiểm thử; so campaign trước/sau vẫn18generate/18count/reserve0,0594USD. Không đọc hoặc sửa key/config riêng.
-- [ ] Một review toàn nhánh theo executing-plans; sửa Important/Critical bằng test tái hiện. Cập nhật backlog/HANDOFF và report từng ca còn lệch; commit docs riêng. Không dừng hỏi các task con.
+- [x] Khóa40 ca fault/đối chứng cùng expected result trước khi chạy candidate tích hợp:8 nhóm×5 (deadline, breaker, error taxonomy, resource isolation, replay, publish/scope, endpoint/fallback, budget/audit/defaults). Gold do tác giả lập, không gọi là40 mẫu con người độc lập.
+- [x] Chạy và liệt kê từng ca lệch; sửa trên dev riêng, không thay expected/gold chỉ để pass. Không mở chuỗi holdout để tuning provider.
+- [x] Export git archive code commit trên E, chạy full non-integration + architecture + contract export; chạy full PG/integration trên DB riêng với môi trường/node_modules/B04 artifacts đã có. Không chạy B05 benchmark opt-in hoặc live provider.
+- [x] Tắt biến live trong subprocess kiểm thử; so campaign trước/sau vẫn18generate/18count/reserve0,0594USD. Không đọc hoặc sửa key/config riêng.
+- [x] Một review toàn nhánh theo executing-plans; sửa Important/Critical bằng test tái hiện. Cập nhật backlog/HANDOFF và report từng ca còn lệch; commit docs riêng. Không dừng hỏi các task con.
 
 ## 6. Cổng nghiệm thu
 
@@ -210,3 +210,7 @@ Mọi task theo RED→GREEN; dùng interpreter đã có tại E:/nckh2026-2027/I
 Không làm trong block: pooling/TLS reuse hoặc SDK migration; tối ưu prompt/model; provider switching trong request; response cache chéo hồ sơ; durable reconciliation usage muộn; breaker phân tán; thêm API/provider benchmark thật; cohort60/300 và UI/Admin. Những phần này không cần để nghiệm thu đường fallback phần mềm một process. Nếu một tiêu chí thực sự phụ thuộc chúng, báo giới hạn, không giả đã đạt hoặc kéo dài vòng tuning.
 
 **Phạm vi đề nghị duyệt một lần:** toàn bộ5 task, các ngưỡng mục2, metadata lỗi vận hành, migration function mới và DB test riêng, kiểm40ca + hồi quy trên commit, commit nhỏ và một báo cáo cuối. Giữ thực thi native như các block trước. Chưa cấp quyền gọi API mới hoặc bật bất kỳ default/release nào.
+
+## Ghi nhận thực thi
+
+Đã làm trọn5task, giữ request/draft validator, prompt/library và wire. Thứ tự commit điều chỉnh: khóa40ca trước; task2 pool tách riêng; phần deadline ghép task4 sau lookup để không có đường trung gian reserve trước admission. Mỗi phần có kiểm thử, không thêm dependency. Review một lần phát hiện thiếu kiểm600ms sau DB transition; tái hiện2ca, sửa0454f19. Lỗi HTTP503 thiếu header tái hiện1ca và sửa a432247. Đối chứng40/40, hồi quy96/96;4.720unit và162PG PASS trênbbb0c1f. Chất lượng provider/live chưa đạt; không cấp quyền activation hoặc API.

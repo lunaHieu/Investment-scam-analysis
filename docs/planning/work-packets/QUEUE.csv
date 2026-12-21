@@ -34,7 +34,7 @@ B06.04,Phiên và chuyển rà soát,Agent + BE,B06.03,PG,BE-05 CAS-05,agent-ses
 B07.01,Khoanh dữ liệu cho LLM,Agent/LLM + BE,B05.12 B06.04,PY,AGK-05,prompt-pack,SOFTWARE_VERIFIED,5ff1b44,reports/B07_GEMINI_SCHEMA_FIX.md
 B07.02,Kiểm từng phát biểu,Agent/LLM + BE,B07.01,PY,AGK-05,grounding,SOFTWARE_VERIFIED,5ff1b44,reports/B07_GEMINI_SCHEMA_FIX.md
 B07.03,Sổ lượt gọi,Agent/LLM + BE,B07.02,PG,AGK-05,llm-ledger,SOFTWARE_VERIFIED,5ff1b44,reports/B07_GEMINI_SCHEMA_FIX.md
-B07.04,Đối chiếu provider,Agent/LLM + BE,B07.03,PG,AGK-05,llm-eval,PARTIAL_LATENCY_MEASURED_UPSTREAM_LIMIT,2bc797c,reports/B07_LATENCY_ANALYSIS.md
+B07.04,Đối chiếu provider,Agent/LLM + BE,B07.03,PG,AGK-05,llm-eval,PARTIAL_RESILIENCE_SOFTWARE_VERIFIED_QUALITY_PENDING,bbb0c1f,reports/B07_PROVIDER_RESILIENCE.md
 B08.01,Hợp nhất hợp đồng,BE,B02.04 B03.04 B06.04 B07.04,PY,FND-02 FND-04 BE-01,api-contract,PLANNED,,
 B08.02,Nối factory và quyền,BE,B08.01,PG,BE-03 BE-11,runtime,PLANNED,,
 B08.03,Quản trị nguồn và bản phát hành,BE,B08.02,PG,FND-03 AGK-06,release-admin,PLANNED,,
