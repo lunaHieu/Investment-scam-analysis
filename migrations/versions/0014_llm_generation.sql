@@ -36,7 +36,14 @@ CREATE FUNCTION eng01_llm_scope(p_credential TEXT,p_request TEXT,p_scope JSONB) 
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public,pg_temp AS $$
 DECLARE actor UUID; snap JSONB; target JSONB; evaluation JSONB;
 BEGIN
+ -- Same lock order as CORE commit. Hold only during this short DB transaction.
+ PERFORM pg_advisory_xact_lock(hashtextextended('agent:'||p_request,0));
  actor:=public.eng01_core_owner(p_credential,p_request);
+ PERFORM 1 FROM public.case_principals WHERE principal_id=actor FOR SHARE;
+ PERFORM 1 FROM public.case_owners WHERE request_id=p_request AND principal_id=actor FOR SHARE;
+ PERFORM 1 FROM public.analysis_requests WHERE request_id=p_request FOR SHARE;
+ PERFORM 1 FROM public.analysis_sources WHERE request_id=p_request FOR SHARE;
+ IF public.eng01_core_owner(p_credential,p_request) IS DISTINCT FROM actor THEN RETURN FALSE; END IF;
  IF jsonb_typeof(p_scope) IS DISTINCT FROM 'object'
     OR NOT (p_scope ?& ARRAY['owner_id','case_id','origin_turn_id','target_id','revision','snapshot_hash','fact_ids','rule_ids','valid_until','authorized','synthetic','data_right'])
     OR jsonb_typeof(p_scope->'fact_ids') IS DISTINCT FROM 'array'
@@ -46,7 +53,7 @@ BEGIN
     OR p_scope->>'authorized' IS DISTINCT FROM 'true' OR p_scope->>'synthetic' IS DISTINCT FROM 'true'
     OR p_scope->>'data_right' IS DISTINCT FROM 'LLM_OUTBOUND_ALLOWED'
     OR (p_scope->>'valid_until')::timestamptz<=clock_timestamp() THEN RETURN FALSE; END IF;
- SELECT snapshot INTO snap FROM public.core_sessions WHERE request_id=p_request AND principal_id=actor;
+ SELECT snapshot INTO snap FROM public.core_sessions WHERE request_id=p_request AND principal_id=actor FOR SHARE;
  IF snap IS NULL OR snap->'state'->>'case_id' IS DISTINCT FROM p_scope->>'case_id'
     OR snap->'state'->>'revision' IS DISTINCT FROM p_scope->>'revision'
     OR snap->'state'->'last_result'->>'snapshot_hash' IS DISTINCT FROM p_scope->>'snapshot_hash'
@@ -103,6 +110,8 @@ CREATE FUNCTION eng01_llm_transition(p_credential TEXT,p_request TEXT,p_attempt 
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public,pg_temp AS $$
 DECLARE actor UUID; item public.llm_generation_attempts%ROWTYPE;
 BEGIN
+ -- Acquire before the attempt row, matching reserve/scope and avoiding lock inversion.
+ PERFORM pg_advisory_xact_lock(hashtextextended('agent:'||p_request,0));
  actor:=public.eng01_core_owner(p_credential,p_request);
  IF actor IS NULL THEN RETURN FALSE; END IF;
  SELECT * INTO item FROM public.llm_generation_attempts

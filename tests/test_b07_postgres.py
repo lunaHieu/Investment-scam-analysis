@@ -97,3 +97,22 @@ def test_postcommit_http_with_real_ledger_replays_without_mutating_core(db):
     assert p.sends==p.counts==1 and client.get(url,headers=headers).json()==original
     assert client.post(url+"/explanation",json={**body,"expected_version":999},headers=headers).status_code==409
     assert client.post(url+"/explanation",json=body,headers={"Authorization":"Bearer invalid"}).status_code==401
+
+@pytest.mark.parametrize("resource",["case_principals","analysis_sources","core_sessions"])
+def test_scope_lock_serializes_publish_with_revocation_or_core_change(db,resource):
+    row,token,req,_=setup(db)
+    queries={
+        "case_principals":("UPDATE case_principals SET revoked=true WHERE principal_id=CAST(:key AS uuid)",req.owner_id),
+        "analysis_sources":("UPDATE analysis_sources SET purged_at=clock_timestamp() WHERE request_id=:key",row["request_id"]),
+        "core_sessions":("UPDATE core_sessions SET state_version=state_version+1 WHERE request_id=:key",row["request_id"])}
+    # Scope validation and publish run in one transaction; no external I/O in this interval.
+    with db[1].begin() as publishing:
+        assert publishing.execute(text("SELECT public.eng01_llm_scope(:credential,:request,CAST(:scope AS jsonb))"),
+            {"credential":sha256(token.encode()).hexdigest(),"request":row["request_id"],"scope":req.model_dump_json()}).scalar_one()
+        with db[0].connect() as concurrent:
+            concurrent.exec_driver_sql("SET LOCAL lock_timeout='100ms'")
+            sql,key=queries[resource]
+            with pytest.raises(DBAPIError) as blocked:
+                concurrent.execute(text(sql),{"key":key})
+            assert blocked.value.orig.sqlstate=="55P03"
+            concurrent.rollback()

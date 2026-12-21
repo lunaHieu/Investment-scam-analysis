@@ -132,6 +132,7 @@
     "input_tokens": {
       "anyOf": [
         {
+          "minimum": 0,
           "type": "integer"
         },
         {
@@ -144,6 +145,7 @@
     "output_tokens": {
       "anyOf": [
         {
+          "minimum": 0,
           "type": "integer"
         },
         {

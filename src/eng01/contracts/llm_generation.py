@@ -1,7 +1,8 @@
 """Typed closed-content generation; private scope never belongs in provider payload."""
 from datetime import datetime
 from typing import Annotated,Literal
-from pydantic import Field,model_validator
+from pydantic import Field,model_validator,field_validator
+import re
 from .schemas import Contract,Explanation
 Id=Annotated[str,Field(min_length=1,max_length=160)]
 Section=Literal["suspected_pattern","extracted_evidences","regulatory_comparison","verification_checklist"]
@@ -45,8 +46,14 @@ class GenerationResponse(Contract):
     draft:GroundedExplanationDraft|None=None
     request_id:str|None=None
     model_version:str|None=None
-    input_tokens:int|None=None
-    output_tokens:int|None=None
+    input_tokens:Annotated[int,Field(strict=True,ge=0)]|None=None
+    output_tokens:Annotated[int,Field(strict=True,ge=0)]|None=None
+    @field_validator("request_id","model_version",mode="before")
+    @classmethod
+    def safe_metadata(cls,value):
+        # Provider labels are untrusted trace fields, never arbitrary response/header text.
+        if value is None:return None
+        return value if isinstance(value,str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:/-]{0,159}",value) else None
 class GenerationAttempt(Contract):
     attempt_id:Id
     dispatch_token:Id|None=None

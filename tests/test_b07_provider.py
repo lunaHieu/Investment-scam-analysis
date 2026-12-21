@@ -30,3 +30,9 @@ def test_blocked_response_not_repaired_and_usage_missing_null():
     def send(*args):records.append(1);return {"promptFeedback":{"blockReason":"SAFETY"}},{}
     p=provider("GEMINI",send);out=p.generate(request(),idempotency_key="a",timeout_s=1)
     assert out.status=="REFUSED" and len(records)==1 and out.input_tokens is None
+
+def test_untrusted_metadata_is_bounded_and_does_not_enter_trace():
+    def send(*args):return {"promptFeedback":{"blockReason":"SAFETY"},
+        "modelVersion":"private@example.com"},{"x-request-id":"Bearer sensitive-value\nprivate@example.com"}
+    out=provider("GEMINI",send).generate(request(),idempotency_key="a",timeout_s=1)
+    assert out.request_id is None and out.model_version is None
