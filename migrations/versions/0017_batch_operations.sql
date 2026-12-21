@@ -115,8 +115,8 @@ BEGIN
  DELETE FROM public.backend_request_traces WHERE trace_id IN(SELECT trace_id FROM public.backend_request_traces WHERE created_at<clock_timestamp()-interval '7 days' LIMIT p_limit);GET DIAGNOSTICS tr=ROW_COUNT;
  DELETE FROM public.backend_release_audit WHERE event_id IN(SELECT event_id FROM public.backend_release_audit WHERE created_at<clock_timestamp()-interval '90 days' LIMIT p_limit);GET DIAGNOSTICS au=ROW_COUNT;
  DELETE FROM public.batch_jobs WHERE job_id IN(SELECT job_id FROM public.batch_jobs WHERE created_at<clock_timestamp()-interval '30 days' LIMIT p_limit);GET DIAGNOSTICS md=ROW_COUNT;
- DELETE FROM public.backend_case_bindings WHERE request_id IN(SELECT b.request_id FROM public.backend_case_bindings b JOIN public.analysis_requests r USING(request_id)
- WHERE r.created_at<clock_timestamp()-interval '30 days' LIMIT p_limit);GET DIAGNOSTICS bindings=ROW_COUNT;
+ DELETE FROM public.backend_case_bindings WHERE request_id IN(SELECT request_id FROM public.backend_case_bindings
+ WHERE created_at<clock_timestamp()-interval '30 days' LIMIT p_limit);GET DIAGNOSTICS bindings=ROW_COUNT;
  RETURN jsonb_build_object('batch_rows_purged',n,'traces_purged',tr,'audit_purged',au,'jobs_deleted',md,'bindings_deleted',bindings);
 END $$;
 

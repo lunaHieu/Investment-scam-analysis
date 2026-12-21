@@ -45,7 +45,9 @@ BEGIN
  END IF;
  RETURN NEW;
 END $$;
-CREATE TABLE backend_case_bindings(request_id TEXT PRIMARY KEY REFERENCES analysis_requests ON DELETE CASCADE,binding JSONB NOT NULL);
+CREATE TABLE backend_case_bindings(request_id TEXT PRIMARY KEY REFERENCES analysis_requests ON DELETE CASCADE,binding JSONB NOT NULL,
+ created_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp());
+CREATE INDEX backend_case_bindings_time ON backend_case_bindings(created_at);
 REVOKE ALL ON backend_case_bindings FROM PUBLIC,eng01_app;
 
 CREATE FUNCTION eng01_backend_actor(credential TEXT,required_scope TEXT) RETURNS UUID
@@ -69,7 +71,7 @@ DECLARE actor UUID;prior JSONB;
 BEGIN
  actor:=public.eng01_core_owner(credential,request);
  IF actor IS NULL THEN RETURN '{"error":"NOT_FOUND"}';END IF;
- IF write_pin THEN INSERT INTO public.backend_case_bindings VALUES(request,binding) ON CONFLICT DO NOTHING;END IF;
+ IF write_pin THEN INSERT INTO public.backend_case_bindings(request_id,binding) VALUES(request,binding) ON CONFLICT DO NOTHING;END IF;
  SELECT b.binding INTO prior FROM public.backend_case_bindings b WHERE b.request_id=request FOR SHARE;
  IF write_pin AND prior IS NOT NULL AND prior<>binding THEN RETURN '{"error":"CONFLICT"}';END IF;
  RETURN jsonb_build_object('binding',coalesce(prior,binding));

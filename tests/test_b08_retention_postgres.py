@@ -46,10 +46,14 @@ def test_upgrade_downgrade_and_function_readiness(db):
     assert check_database(settings)['ready']
 
 def test_expired_case_binding_metadata_is_bounded_to_thirty_days(db):
-    request_id='historical-'+uuid4().hex
+    from tests.test_b08_runtime_postgres import bound
+    from tests.test_core_021_postgres import owner_case
+    from tests.test_core_020_b2_b3 import _c01_case
+    from eng01.contracts import CoreEvaluate
+    row,token,_=owner_case(db[0]);request_id=row['request_id']
+    bound(db[1]).execute('EVALUATE',request_id,token,'start',CoreEvaluate(expected_version=0,case_input=_c01_case()))
     with db[0].begin() as c:
-        c.execute(text("INSERT INTO analysis_requests(request_id,caller_mode,created_at,expires_at,url_fingerprints) VALUES(:r,'mfi_backend',now()-interval '31 days',now()-interval '31 days'+interval '5 minutes','[]'::jsonb)"),{'r':request_id})
-        c.execute(text("INSERT INTO backend_case_bindings VALUES(:r,'{}'::jsonb)"),{'r':request_id})
+        c.execute(text("UPDATE backend_case_bindings SET created_at=now()-interval '31 days' WHERE request_id=:r"),{'r':request_id})
         result=c.execute(text('SELECT eng01_backend_purge(1000)')).scalar_one()
         assert result['bindings_deleted']>=1
         assert c.execute(text('SELECT count(*) FROM backend_case_bindings WHERE request_id=:r'),{'r':request_id}).scalar_one()==0
