@@ -1,4 +1,4 @@
-> B09 U01–U05 đã triển khai. 59/60 ca đạt trên c1e72e5, U05-12 còn chờ kiểm trình đọc màn hình. [Báo cáo B09](../../reports/B09_IMPLEMENTATION.md).
+> B09 U01–U05 đã triển khai. Chốt phần mềm nội bộ, 59/59 ca bắt buộc đạt trên c1e72e5. U05-12 chuyển cải thiện sau theo duyệt của chủ dự án. [Báo cáo B09](../../reports/B09_IMPLEMENTATION.md).
 
 > B08.01–06 đã kiểm phần mềm trên `ea02df4`. [Báo cáo B08](../../reports/B08_IMPLEMENTATION.md). Chưa kiểm bên nhận MFI thật.
 
