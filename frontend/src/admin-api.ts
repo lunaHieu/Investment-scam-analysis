@@ -26,7 +26,7 @@ export async function readAdmin(token:string,query:Record<string,string|number|u
  return adminPage(await request('/internal/v1/admin/workspace?'+params,token))
 }
 export function canCompare(a:Entry,b:Entry){
- return ['split_sha256','cohort','metric_version','policy','sample_count'].every(k=>a[k]!==undefined&&a[k]===b[k])
+ return ['split_sha256','cohort','metric_version','policy','sample_count','label_version'].every(k=>a[k]!==undefined&&a[k]===b[k])
 }
 export function exportCell(v:unknown){
  const text=String(v??'')

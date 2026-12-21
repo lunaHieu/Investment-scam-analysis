@@ -12,7 +12,9 @@
         "audit",
         "feedback",
         "catalog",
-        "policy"
+        "policy",
+        "release-detail",
+        "feedback-detail"
       ],
       "title": "Section",
       "type": "string"

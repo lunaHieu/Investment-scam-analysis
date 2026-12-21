@@ -400,6 +400,24 @@
               "type": "string",
               "title": "Action"
             }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
           }
         ],
         "requestBody": {
@@ -4611,6 +4629,18 @@
             "additionalProperties": true,
             "type": "object",
             "title": "Metadata"
+          },
+          "artifact_inspection": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Artifact Inspection"
           }
         },
         "additionalProperties": false,

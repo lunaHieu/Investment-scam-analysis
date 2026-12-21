@@ -4,7 +4,7 @@ from typing import Annotated,Literal
 from pydantic import Field,model_validator
 from .schemas import Contract
 class AdminQuery(Contract):
-    section: Literal['session','ops','sessions','agentops','sources','releases','audit','feedback','catalog','policy']
+    section: Literal['session','ops','sessions','agentops','sources','releases','audit','feedback','catalog','policy','release-detail','feedback-detail']
     subject: Annotated[str,Field(max_length=160)] | None=None
     kind: Literal['model','evaluation','data','policy','integration','KN','PRODUCT'] | None=None
     state: Annotated[str,Field(max_length=64)] | None=None
@@ -27,10 +27,22 @@ class CatalogRecord(Contract):
     provenance: Literal['ACTUAL','SYNTHETIC']
     rights_record: Annotated[str,Field(min_length=1,max_length=2000)]
     metadata: dict
+    artifact_inspection: dict | None = Field(None,exclude=True)
     @model_validator(mode='after')
     def bounded(self):
         import json,math
         raw=json.dumps(self.metadata,allow_nan=False)
+        if self.artifact_inspection is not None:raise ValueError('Artifact inspection is server-owned')
+        allowed={
+          'model':{'status','version','profile','trained_on','artifact_id','artifact_sha256'},
+          'data':{'status','dataset_id','license','split_manifest','duplicate_groups','quarantine_groups','artifact_id','artifact_sha256'},
+          'integration':{'status','contract_version','adapter_version','artifact_id','artifact_sha256'},
+          'evaluation':{'split_sha256','cohort','metric_version','policy','sample_count','metrics','label_version','label_version','confidence_intervals','artifact_id','artifact_sha256'},
+          'policy':{'medium','high'}
+        }
+        if set(self.metadata)-allowed[self.kind]:raise ValueError('Unknown metadata fields')
+        if self.provenance=='ACTUAL' and self.kind!='policy' and not all(k in self.metadata for k in ('artifact_id','artifact_sha256')):
+            raise ValueError('Actual record requires a local artifact reference')
         if len(raw)>50000:raise ValueError('Metadata too large')
         if self.kind=='policy':
             m=self.metadata
@@ -38,7 +50,7 @@ class CatalogRecord(Contract):
                 raise ValueError('Finite policy thresholds required')
             if self.provenance!='SYNTHETIC':raise ValueError('Simulator policy only')
         if self.kind=='evaluation':
-            if not all(k in self.metadata for k in ('split_sha256','cohort','metric_version','policy','sample_count','metrics')):
+            if not all(k in self.metadata for k in ('split_sha256','cohort','metric_version','policy','sample_count','metrics','label_version')):
                 raise ValueError('Evaluation provenance missing')
             if type(self.metadata['sample_count']) is not int or self.metadata['sample_count']<0:raise ValueError('Bad sample count')
         return self

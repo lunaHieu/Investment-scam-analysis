@@ -6,7 +6,7 @@ test('Reject raw and invalid metadata pages',()=>{
  assert.throws(()=>adminPage({items:[{credential:'secret'}]}))
 })
 test('Compare only compatible metrics',()=>{
- const meta={split_sha256:'a',cohort:'b',metric_version:'1',policy:'p',sample_count:5}
+ const meta={split_sha256:'a',cohort:'b',metric_version:'1',label_version:'labels-v1',policy:'p',sample_count:5}
  assert(canCompare(meta,{...meta}))
  assert(!canCompare(meta,{...meta,split_sha256:'c'}))
 })

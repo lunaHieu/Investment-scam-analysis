@@ -12,7 +12,8 @@ class AdminWorkbenchService:
         return checked(self.store.execute(credential,'READ',query.model_dump(mode='json',exclude_none=True)))
     def register(self,credential,values):
         record=validate_catalog(values)
-        return checked(self.store.execute(credential,'REGISTER',record))
+        try:return checked(self.store.register(credential,record))
+        except ValueError:raise BackendError('INVALID') from None
     def compare(self,credential,values):
         value=PolicyComparison.model_validate(values)
         return checked(self.store.execute(credential,'COMPARE',value.model_dump(mode='json')))

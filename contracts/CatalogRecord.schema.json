@@ -35,6 +35,19 @@
       "additionalProperties": true,
       "title": "Metadata",
       "type": "object"
+    },
+    "artifact_inspection": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Artifact Inspection"
     }
   },
   "required": [

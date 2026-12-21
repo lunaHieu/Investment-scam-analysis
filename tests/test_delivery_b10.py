@@ -35,6 +35,7 @@ def test_locked_admin_case(case,db,record_property):
         with pytest.raises(BackendError,match='FORBIDDEN'):svc.query('invalid',{'section':section})
         record_property('observed','DENIED');return
     if j==3:
+        assert_feature_guards(n,db)
         with db[0].begin() as c:c.execute(text("UPDATE case_principals SET revoked=true WHERE principal_id=CAST(:p AS uuid)"),{'p':actor})
         with pytest.raises(BackendError,match='FORBIDDEN'):svc.query(token,{'section':section})
         record_property('observed','REVOKED_DENIED');return
@@ -43,6 +44,7 @@ def test_locked_admin_case(case,db,record_property):
         assert page['total']==0 and page['items']==[] and page['summary']['mean_duration_ms'] is None
         record_property('observed','EMPTY_NULL');return
     if j==5:
+        assert_feature_guards(n,db)
         page=svc.query(token,{'section':section})
         assert svc.query(token,{'section':section,'snapshot_id':page['snapshot_id']})==page
         record_property('observed','EXACT_SNAPSHOT_REPLAY');return
@@ -66,7 +68,7 @@ def test_locked_admin_case(case,db,record_property):
         assert 'row_id,status,error_code,request_id' in batch.export(owner,job.job_id)
     elif n in (7,8,9,14,15):
         kind={7:'model',8:'evaluation',9:'data',14:'policy',15:'integration'}[n];name=uuid4().hex
-        meta={'status':'NOT_RUN'} if n!=8 else dict(split_sha256='a'*64,cohort='synthetic',metric_version='v1',policy='p1',sample_count=2,metrics={'accuracy':None})
+        meta={'status':'NOT_RUN'} if n!=8 else dict(split_sha256='a'*64,cohort='synthetic',metric_version='v1',label_version='labels-v1',policy='p1',sample_count=2,metrics={'accuracy':None})
         if n==14:meta={'medium':30,'high':60}
         doc=dict(kind=kind,id=name,provenance='SYNTHETIC',rights_record='Own test',metadata=meta)
         svc.register(token,doc);assert svc.register(token,doc)['id']==name
@@ -106,3 +108,38 @@ def test_locked_admin_case(case,db,record_property):
         assert svc.query(token,{'section':'audit'})['summary']['sample_count']>=0
     else:assert svc.query(token,{'section':'session'})['items'][0]['runtime_mutable'] is False
     record_property('observed','WORKFLOW_ASSERTIONS_PASS')
+
+def assert_feature_guards(n,db):
+    if n in (11,12):
+        token,_=operator(db);subject=uuid4().hex
+        svc=ReleaseAdminService(PostgresReleaseAdminStore(db[1]))
+        body=dict(expected_revision=0,reason_code='TEST',document=knowledge_document())
+        one=svc.replayable('one').execute('CREATE',token,'KN',subject,body)
+        assert svc.replayable('one').execute('CREATE',token,'KN',subject,body)==one
+        with pytest.raises(BackendError,match='CONFLICT'):
+            svc.execute('SUBMIT',token,'KN',subject,dict(expected_revision=0,expected_digest=one['digest'],reason_code='STALE'))
+    elif n==6:
+        store,svc,job,owner,_=setup_batch(db)
+        assert svc.create(owner,b'row_id,text,url\n1,An investment offer with a promised monthly return,\n','upload').job_id==job.job_id
+        assert svc.access(owner,job.job_id,'CANCEL')['status']=='CANCELLED'
+        assert not worker(db,store).tick()
+    elif n==13:
+        from tests.test_b10_review_regressions import feedback_case
+        row,reviewer,credential,f=feedback_case(db)
+        svc=AdminWorkbenchService(PostgresAdminWorkbenchStore(db[1]))
+        page=svc.query(credential,{'section':'feedback','subject':f['feedback_id']})
+        with db[0].begin() as c:c.execute(text('DELETE FROM case_reviewers WHERE request_id=:r'),{'r':row['request_id']})
+        with pytest.raises(BackendError):svc.query(credential,{'section':'feedback','subject':f['feedback_id'],'snapshot_id':page['snapshot_id']})
+    elif n==14:
+        token,_=operator(db);svc=AdminWorkbenchService(PostgresAdminWorkbenchStore(db[1]))
+        name=uuid4().hex
+        svc.register(token,dict(kind='policy',id=name,provenance='SYNTHETIC',rights_record='Own fixture',metadata=dict(medium=30,high=70)))
+        value=dict(first=name,second=name,score=60.,idempotency_key='one')
+        result=svc.compare(token,value)
+        assert svc.compare(token,value)==result
+        with pytest.raises(BackendError,match='CONFLICT'):svc.compare(token,{**value,'score':61.})
+    elif n==8:
+        from eng01.contracts import CatalogRecord
+        with pytest.raises(ValueError):
+            CatalogRecord.model_validate(dict(kind='evaluation',id='run',provenance='SYNTHETIC',rights_record='Own fixture',
+                metadata=dict(split_sha256='a',cohort='x',metric_version='1',policy='p',sample_count=1,metrics={})))
