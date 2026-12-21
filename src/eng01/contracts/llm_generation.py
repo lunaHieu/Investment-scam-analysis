@@ -43,6 +43,7 @@ class GroundedExplanationDraft(Contract):
     sections:Annotated[tuple[DraftSection,...],Field(min_length=4,max_length=4)]
 class GenerationResponse(Contract):
     status:Literal["OK","REFUSED","ERROR","TIMEOUT"]
+    error_code:Annotated[str,Field(pattern=r"^(HTTP_[45][0-9]{2}(_(SCHEMA|THINKING|KEY|BILLING|QUOTA))?|TRANSPORT_FAILURE)$")]|None=None
     draft:GroundedExplanationDraft|None=None
     request_id:str|None=None
     model_version:str|None=None

@@ -2,11 +2,17 @@
 from dataclasses import dataclass,field
 import json
 from urllib.request import Request,build_opener,HTTPRedirectHandler
+from urllib.error import HTTPError
 from eng01.contracts import GenerationResponse,GroundedExplanationDraft
 from eng01.agent import build_llm_prompt,draft_schema
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):
         return None
+
+class LlmTransportFailure(RuntimeError):
+    def __init__(self,code):
+        self.public_code=code
+        super().__init__(code)
 def post_json(url,headers,body,timeout):
     if not 0<timeout<=3:raise ValueError("Bounded timeout required")
     request=Request(url,data=json.dumps(body,ensure_ascii=False).encode(),headers=headers,method="POST")
@@ -15,8 +21,20 @@ def post_json(url,headers,body,timeout):
             raw=response.read(131073)
             if len(raw)>131072:raise ValueError("Response too large")
             return json.loads(raw),dict(response.headers)
+    except HTTPError as exc:
+        code=f"HTTP_{exc.code}" if 400<=exc.code<=599 else "TRANSPORT_FAILURE"
+        try:
+            error=json.loads(exc.read(8192)).get('error',{})
+            message=str(error.get('message','')).lower()
+            for marker,label in (("responsejsonschema","SCHEMA"),("response_schema","SCHEMA"),
+                ("json schema","SCHEMA"),("thinkinglevel","THINKING"),("thinking level","THINKING"),
+                ("api key","KEY"),("billing","BILLING"),("quota","QUOTA")):
+                if marker in message:
+                    code+="_"+label;break
+        except Exception:pass
+        raise LlmTransportFailure(code) from None
     except Exception:
-        raise RuntimeError("LLM_TRANSPORT_FAILURE") from None
+        raise LlmTransportFailure("TRANSPORT_FAILURE") from None
 _MODELS={"GEMINI":("gemini-3.5-flash-lite",3300),"OPENAI":("gpt-5.4-mini-2026-03-17",7200)}
 @dataclass(frozen=True)
 class RestLanguageModelProvider:
@@ -95,6 +113,8 @@ class RestLanguageModelProvider:
             if meta.get("output_tokens") is not None and meta["output_tokens"]>600:
                 return GenerationResponse(status="ERROR",**meta)
             return GenerationResponse(status="OK",draft=GroundedExplanationDraft.model_validate_json(text),**meta)
+        except LlmTransportFailure as exc:
+            return GenerationResponse(status="ERROR",error_code=exc.public_code)
         except Exception:
             try:return GenerationResponse(status="ERROR",**meta)
             except Exception:return GenerationResponse(status="ERROR")

@@ -36,3 +36,16 @@ def test_untrusted_metadata_is_bounded_and_does_not_enter_trace():
         "modelVersion":"private@example.com"},{"x-request-id":"Bearer sensitive-value\nprivate@example.com"}
     out=provider("GEMINI",send).generate(request(),idempotency_key="a",timeout_s=1)
     assert out.request_id is None and out.model_version is None
+
+def test_http_error_reports_only_safe_code_without_body_or_key(monkeypatch):
+    from io import BytesIO
+    from urllib.error import HTTPError
+    import eng01.infrastructure.llm_provider as wire
+    class BrokenOpener:
+        def open(self,*args,**kwargs):
+            raise HTTPError('https://provider.invalid',400,'invalid',{},BytesIO(json.dumps({
+                'error':{'message':'Invalid responseJsonSchema Bearer test-secret private@example.com'}}).encode()))
+    monkeypatch.setattr(wire,'build_opener',lambda *args:BrokenOpener())
+    out=provider('GEMINI',wire.post_json).generate(request(),idempotency_key='a',timeout_s=1)
+    assert out.model_dump().get('error_code')=='HTTP_400_SCHEMA'
+    assert 'test-secret' not in out.model_dump_json() and 'private@example.com' not in out.model_dump_json()

@@ -94,6 +94,19 @@
       "title": "Status",
       "type": "string"
     },
+    "error_code": {
+      "anyOf": [
+        {
+          "pattern": "^(HTTP_[45][0-9]{2}(_(SCHEMA|THINKING|KEY|BILLING|QUOTA))?|TRANSPORT_FAILURE)$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error Code"
+    },
     "draft": {
       "anyOf": [
         {
