@@ -19,13 +19,14 @@ from eng01.application import (
 )
 from eng01.application.ports import ExtractionResult
 from eng01.contracts import AnalyzeRequest, CaseInput, CaseMessage, CaseSource, Source
-from eng01.domain import CoreTargetEvaluation
+from eng01.domain import CoreTargetEvaluation, evaluate_core_case
 from eng01.infrastructure.ml_inference import (
     CoreTargetMlPort,
     LoadedMlBundle,
     SklearnCalibratedInference,
     _apply_calibrator,
     _positive_class_index,
+    build_target_snapshot_texts,
 )
 
 BUNDLE_DIR = Path("artifacts/ml_kaggle_v1/m1_selected")
@@ -323,3 +324,52 @@ def test_offline_core_routing_harness_with_real_bundle():
     assert res_low.targets[0].rb_level == "LOW"
     assert res_low.targets[0].processing_reason == "LOW_EARLY_EXIT"
     assert res_low.targets[0].ml_status == "NOT_RUN"
+
+
+def test_build_target_snapshot_texts_isolates_targets_and_excludes_user_reported():
+    case = CaseInput(
+        case_id="case-multi",
+        sources=(
+            CaseSource(
+                source=Source(source_id="s1", kind="TEXT", content="Chuyen vien A: goi Alpha-01 lenh rut von bi giu."),
+                provenance="USER_PROVIDED",
+            ),
+            CaseSource(
+                source=Source(source_id="s2", kind="TEXT", content="Chuyen vien B: goi Beta-02 can nop them phi mo khoa."),
+                provenance="USER_PROVIDED",
+            ),
+            CaseSource(
+                source=Source(source_id="ans_1", kind="TEXT", content="Khach hang tra loi sau quyet dinh."),
+                provenance="USER_REPORTED",
+            ),
+        ),
+        messages=(
+            CaseMessage(message_id="m1", source_id="s1", speaker="Chuyên viên A"),
+            CaseMessage(message_id="m2", source_id="s2", speaker="Chuyên viên B"),
+            CaseMessage(message_id="m_ans_1", source_id="ans_1", speaker="Khách hàng"),
+        ),
+    )
+    ev = evaluate_core_case(case)
+    snaps = build_target_snapshot_texts(case, ev, "snap-123")
+    alpha_key = next(k for k in snaps if "alpha" in k[0].lower())
+    beta_key = next(k for k in snaps if "beta" in k[0].lower())
+    assert "Alpha-01" in snaps[alpha_key] and "Beta-02" not in snaps[alpha_key]
+    assert "Beta-02" in snaps[beta_key] and "Alpha-01" not in snaps[beta_key]
+    assert "Khach hang tra loi" not in snaps[alpha_key]
+    assert "Khach hang tra loi" not in snaps[beta_key]
+
+    vi_v2_bundle = Path("artifacts/ml_vi_v2/m1_vi_v2_selected")
+    if vi_v2_bundle.exists():
+        loaded = LoadedMlBundle.load(vi_v2_bundle, prefer_portable=True)
+        assert loaded.portable_runtime is not None and loaded.load_warnings == ()
+        port = CoreTargetMlPort(loaded, snapshot_texts=snaps)
+        for t in ev.targets:
+            if (t.target_id, "snap-123") in snaps:
+                assert port.check_input(t, "snap-123").input_valid is True
+                out = port.predict(t, "snap-123")
+                assert out.status == "VALID" and 0.0 <= out.score <= 1.0
+                # Stale snapshot hash must be rejected
+                assert port.check_input(t, "stale-snap").input_valid is False
+            else:
+                assert t.target_id == "DEFAULT_TARGET"
+                assert port.check_input(t, "snap-123").reason == "MISSING_TEXT_SNAPSHOT"

@@ -23,8 +23,8 @@ import sklearn
 
 from eng01.application import MlInputCheck, MlOutput, MlPort
 from eng01.application.ports import AnalysisUnavailableError, CalibratedInference, UnsupportedProfileError
-from eng01.contracts import ModelManifest
-from eng01.domain import CoreTargetEvaluation, NormalizedInput
+from eng01.contracts import CaseInput, ModelManifest
+from eng01.domain import CoreCaseEvaluation, CoreTargetEvaluation, NormalizedInput
 
 
 def _sha256_file(path: Path) -> str:
@@ -452,3 +452,29 @@ class EvidenceBoundClassifier(CoreTargetMlPort):
             if source and 0 <= ref.start < ref.end <= len(source):
                 passages.append(source[ref.start:ref.end])
         return ' '.join(dict.fromkeys(passages)) or None
+
+
+def build_target_snapshot_texts(
+    case: CaseInput,
+    evaluation: CoreCaseEvaluation,
+    snapshot_hash: str,
+) -> dict[tuple[str, str], str]:
+    """Build per-(target_id, snapshot_hash) text snapshots strictly from each target's pre-decision evidence sources."""
+    sources_by_id = {cs.source.source_id: cs for cs in case.sources}
+    snapshots: dict[tuple[str, str], str] = {}
+    for target in evaluation.targets:
+        seen_sids: list[str] = []
+        for ev in target.evidence:
+            if ev.source_id not in seen_sids:
+                seen_sids.append(ev.source_id)
+        parts: list[str] = []
+        for sid in seen_sids:
+            cs = sources_by_id.get(sid)
+            if cs is None or cs.source.kind != "TEXT" or cs.provenance == "USER_REPORTED":
+                continue
+            txt = cs.source.content.strip()
+            if txt:
+                parts.append(txt)
+        if parts:
+            snapshots[(target.target_id, snapshot_hash)] = "\n".join(parts)
+    return snapshots
