@@ -75,3 +75,40 @@ def test_expiry_between_claim_and_assessment_creation_cannot_copy_raw(db,monkeyp
     monkeypatch.setattr(store,'claim',lambda:claim)
     assert worker(db,store).tick()
     with db[0].connect() as c:assert c.execute(text('SELECT count(*) FROM case_assessments WHERE principal_id=CAST(:p AS uuid)'),{'p':owner}).scalar_one()==before
+
+def test_single_and_batch_have_same_semantic_digest_after_lease_recovery(db):
+    import json
+    from eng01.contracts import AssessmentCreate, CaseInput, CaseSource, CoreEvaluate, Source
+
+    store, service, job, token, _ = setup_batch(db)
+    core = b06_service(PostgresCoreSessionStore(db[1]))
+    intake = CaseAssessmentService(PilotVerificationStore(lambda: db[1]), AnalysisService())
+    message = 'An investment offer with a promised monthly return'
+    one = intake.execute(token, AssessmentCreate(text=message, include_explanation=False), 'single-intake')
+    source = CaseSource(source=Source(source_id='text', kind='TEXT', content=message),
+                        provenance='USER_PROVIDED')
+    case = CaseInput(case_id=one['request_id'], sources=(source,))
+    direct = core.execute('EVALUATE', one['request_id'], token, 'single-core',
+                          CoreEvaluate(expected_version=0, case_input=case)).result
+
+    # Pause the first worker at its lease boundary. Let the replacement finish first.
+    stale = store.claim()
+    assert stale['job_id'] == job.job_id
+    with db[0].begin() as connection:
+        connection.execute(text("UPDATE batch_rows SET lease_until=clock_timestamp()-interval '1 second' "
+                                "WHERE job_id=CAST(:job AS uuid)"), {'job': job.job_id})
+    assert worker(db, store, core).tick()
+    row = service.access(token, job.job_id)['rows'][0]
+    store.finish(stale, 'FAILED', 'PROCESSING_UNAVAILABLE', None, None)
+    assert service.access(token, job.job_id)['rows'][0] == row
+    result = row['result']
+    assert result['request_id'] != one['request_id']
+    assert result['assessment_id'] == direct.assessment_id  # Scoped to the case, both at revision one.
+    fields = {'target_id', 'risk_level', 'processing_status', 'risk_maturity'}
+    expected = [target.model_dump(mode='json', include=fields) for target in direct.targets]
+    assert expected
+
+    def digest(state, targets):
+        return sha256(json.dumps([state, targets], sort_keys=True).encode()).digest()
+
+    assert digest(result['intake_state'], result['targets']) == digest(one['state'], expected)
