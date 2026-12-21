@@ -32,7 +32,15 @@ def _load_tokenizer_compat(ckpt: str) -> Any:
 
         try:
             tok_json = hf_hub_download(ckpt, "tokenizer.json")
-            return PreTrainedTokenizerFast(tokenizer_file=tok_json)
+            return PreTrainedTokenizerFast(
+                tokenizer_file=tok_json,
+                bos_token="<s>",
+                eos_token="</s>",
+                unk_token="<unk>",
+                sep_token="</s>",
+                cls_token="<s>",
+                pad_token="<pad>",
+            )
         except Exception:
             import tokenizers.models as tok_models
 
@@ -57,9 +65,17 @@ def _load_tokenizer_compat(ckpt: str) -> Any:
 def head_tail_encode(tokenizer: Any, texts: list[str], max_length: int = 512) -> dict[str, Any]:
     """Preserve both head and tail tokens so end-of-message risk cues are not truncated."""
     half = (max_length - 2) // 2
-    cls_id = tokenizer.cls_token_id
-    sep_id = tokenizer.sep_token_id
-    pad_id = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else 0
+    cls_id = (
+        tokenizer.cls_token_id
+        if tokenizer.cls_token_id is not None
+        else (getattr(tokenizer, "bos_token_id", None) if getattr(tokenizer, "bos_token_id", None) is not None else 0)
+    )
+    sep_id = (
+        tokenizer.sep_token_id
+        if tokenizer.sep_token_id is not None
+        else (getattr(tokenizer, "eos_token_id", None) if getattr(tokenizer, "eos_token_id", None) is not None else 2)
+    )
+    pad_id = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else 1
 
     input_ids_list: list[list[int]] = []
     attention_masks: list[list[int]] = []
