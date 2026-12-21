@@ -73,3 +73,23 @@ def test_reserved_tail_is_available_to_authorization_and_publish_not_provider():
     s=LlmExplanationService(P(),L(),enabled=True,authorize=authorize,now=lambda:NOW,clock=c,
         provider_gate=ProviderGate(clock=c),provider_executor=POOL,provider_profile_id='test')
     assert s.explain(request()).generation_mode=='LLM_GROUNDED' and c.value<3
+
+@pytest.mark.parametrize('slow_phase', ['claim_count', 'mark_sent'])
+def test_provider_window_is_rechecked_after_slow_durable_transition(slow_phase):
+    class Clock:
+        value=0.
+        def __call__(self):return self.value
+    c=Clock();p=Provider()
+    class SlowLedger(LookupLedger):
+        def claim_count(self,*args):
+            if slow_phase=='claim_count':c.value=2.3
+            return super().claim_count(*args)
+        def mark_sent(self,*args):
+            if slow_phase=='mark_sent':c.value=2.3
+            return super().mark_sent(*args)
+    s=make(p,SlowLedger(),clock=c)
+    out=s.explain(request())
+    assert out.generation_mode=='DETERMINISTIC_FALLBACK'
+    assert s.last_reason=='INSUFFICIENT_BUDGET'
+    assert p.sends==0 and p.counts==(0 if slow_phase=='claim_count' else 1)
+    assert s.provider_gate.state(s.provider_key)=='HALF_OPEN'

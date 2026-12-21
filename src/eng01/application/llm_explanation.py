@@ -11,6 +11,8 @@ from .provider_resilience import GateRejection,classify_provider_failure
 import re
 _POOL=ThreadPoolExecutor(max_workers=2,thread_name_prefix="eng01-llm")
 _SLOTS=BoundedSemaphore(2)
+
+class _InsufficientProviderWindow(Exception):pass
 def fallback(mode="DETERMINISTIC_FALLBACK"):
     return Explanation(generation_mode=mode,suspected_pattern=None if mode=="SKIPPED" else
         "Phần diễn giải bổ sung hiện chưa sẵn sàng.",
@@ -59,7 +61,10 @@ class LlmExplanationService:
                 if cap is not None:seconds=min(seconds,cap)
                 if provider_io:
                     def dispatch():
-                        actual=min(seconds,remaining(final))
+                        available=remaining(final)
+                        if available<self.provider_gate.policy.min_provider_window_s:
+                            raise _InsufficientProviderWindow()
+                        actual=min(seconds,available)
                         io_started.add(phase)
                         return call(actual)
                     return execution.run(dispatch,seconds)
@@ -144,7 +149,9 @@ class LlmExplanationService:
             return out
         except Exception as exc:
             failed_phase=phase_name
-            if isinstance(exc,ProviderCallFailure):
+            if isinstance(exc,_InsufficientProviderWindow):
+                self.last_reason='INSUFFICIENT_BUDGET'
+            elif isinstance(exc,ProviderCallFailure):
                 observation,http_status=classify_provider_failure(exc.public_code);retry_after=exc.retry_after_s
                 self.last_reason='INPUT_LIMIT' if exc.public_code=='INPUT_LIMIT' else 'PROVIDER_ERROR'
                 usage=usage or {'status':'ERROR','error_code':exc.public_code,'retry_after_s':retry_after}
