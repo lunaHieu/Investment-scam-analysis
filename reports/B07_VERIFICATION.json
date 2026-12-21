@@ -1,17 +1,17 @@
 {
-  "source_commit": "5ff1b44",
+  "source_commit": "2bc797c",
   "base_commit": "d527a06",
   "branch": "feature/b07-grounded-llm",
-  "archive": "reports/local/tasks/B07/committed-27a562a/source",
+  "archive": "reports/local/tasks/B07/committed-2bc797c/source",
   "status": "SOFTWARE_VERIFIED_LIVE_SMOKE_VERIFIED_LATENCY_AND_QUALITY_PENDING",
   "python_non_integration": {
-    "source_commit": "5ff1b44",
+    "source_commit": "2bc797c",
     "exit_code": 0,
-    "passed": 4644,
+    "passed": 4650,
     "skipped": 4,
     "deselected": 172,
     "warnings": 2,
-    "seconds": 33.33
+    "seconds": 34.29
   },
   "postgres": {
     "exit_code": 0,
@@ -41,7 +41,7 @@
   },
   "architecture": "PASS",
   "contract_export": {
-    "source_commit": "5ff1b44",
+    "source_commit": "2bc797c",
     "match": true,
     "files": 27
   },
@@ -78,7 +78,8 @@
     "billed_cost": null,
     "campaign_worst_case_reserve_usd": 0.0528,
     "quality": "NOT_QUALIFIED",
-    "evidence": "reports/B07_GEMINI_SCHEMA_RESULTS.json"
+    "evidence": "reports/B07_GEMINI_SCHEMA_RESULTS.json",
+    "scope": "LAST_SCHEMA_CONNECTIVITY_CONFIRMATION_5FF1B44_NOT_CURRENT_LATENCY_PROBE"
   },
   "cohort": {
     "topic_inventory": 38,
@@ -117,11 +118,28 @@
   "source_activation_changes": [],
   "b05_behavior_files_changed": [],
   "dependency_changes": [],
-  "latest_live_source_commit": "5ff1b44",
+  "latest_live_source_commit": "2bc797c",
   "postgres_b07_current": {
-    "source_commit": "5ff1b44",
+    "source_commit": "2bc797c",
     "passed": 9,
-    "seconds": 2.34,
+    "seconds": 2.47,
     "exit_code": 0
+  },
+  "latest_block_base_commit": "0a41d7f",
+  "latency_measurement": {
+    "source_commit": "2bc797c",
+    "status": "MEASURED_GENERATE_HEADERS_TIMEOUT_AND_PROVIDER_503",
+    "authorized": 4,
+    "used": 2,
+    "remaining_authorized": 2,
+    "stop": "two consecutive failures",
+    "current_valid_outputs": 0,
+    "timeout_phase": "generate",
+    "new_provider_error": "HTTP503 UNAVAILABLE high demand",
+    "old_timeout_phase_retrospectively_known": false,
+    "evidence": "reports/B07_LATENCY_RESULTS.json",
+    "campaign_total_reserved": 18,
+    "campaign_worst_case_reserve_usd": 0.0594,
+    "billed_cost": null
   }
 }

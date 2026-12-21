@@ -1,3 +1,5 @@
+> Bổ sung sau block schema: [đo latency2bc797c](B07_LATENCY_ANALYSIS.md) tái hiện generate chờheader sauTCP/TLS và quan sát503highdemand. Đây không phải số đo hồi tố của SCHEMA07/08. Bằng chứng schema bên dưới giữ nguyên.
+
 # B07 — Chốt block schema Gemini
 
 **SCHEMA_COMPATIBILITY_VERIFIED / LIVE_SMOKE_VERIFIED / LATENCY_NOT_QUALIFIED / QUALITY_NOT_QUALIFIED / NOT_ACTIVATED.** Source cuối `5ff1b44`, baseline `2635359`, nhánh `feature/b07-grounded-llm`. Chủ dự án duyệt sửa trọn schema, giữ validator server và thêm tối đa8 smoke trong ngân sách cũ. Không push/merge.

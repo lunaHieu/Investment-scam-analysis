@@ -1,15 +1,13 @@
-> Kết quả mới nhất5ff1b44: schema Gemini phẳng đã được API chấp nhận;4/6output cuối qua full validator,2timeout; đủ8lượt bổ sung đã duyệt. [Báo cáo schema](B07_GEMINI_SCHEMA_FIX.md). Bằng chứng baseline bên dưới được giữ để truy vết.
-
-> Lịch sử trước sửa schema trên7fbaef9: **0/8 diễn giải hợp lệ, LIVE_SMOKE_FAILED**, schema bị Gemini từ chối HTTP400 vì quá nhiều trạng thái. Key/count hoạt động; đã dừng ở cap8, không bật mặc định. [Báo cáo](B07_LIVE_SMOKE.md). Full-suite27a562a bên dưới là bằng chứng lịch sử, không phải lần chạy lại toàn dự án trên7fbaef9.
+> Hiện trạng: phần mềm kiểm trên 2bc797c; đã đo được timeout ở generate sau TCP/TLS và quan sát HTTP503. Giữ hạn 3 giây và các mặc định tắt. [Phân tích latency](B07_LATENCY_ANALYSIS.md); [nghiệm thu schema trước đó](B07_GEMINI_SCHEMA_FIX.md). Các số baseline bên dưới có ghi source để truy vết.
 
 # B07 — Diễn giải LLM có kiểm soát
 
-**B07.01–03: SOFTWARE_VERIFIED. B07.04: PARTIAL. LIVE_SMOKE_VERIFIED / LATENCY_NOT_QUALIFIED / QUALITY_NOT_QUALIFIED / NOT_ACTIVATED.** Source `27a562a`, baseline `d527a06`, nhánh `feature/b07-grounded-llm`. Chủ dự án đã duyệt trọn phương án, ngân sách10USD/1000generate +1000count, DB test riêng và migration mới. Chưa push/merge.
+**B07.01–03: SOFTWARE_VERIFIED. B07.04: PARTIAL. LIVE_SMOKE_VERIFIED / LATENCY_NOT_QUALIFIED / QUALITY_NOT_QUALIFIED / NOT_ACTIVATED.** Source baseline nghiệm thu `27a562a`; cập nhật hiện tại `2bc797c`, baseline `d527a06`, nhánh `feature/b07-grounded-llm`. Chủ dự án đã duyệt trọn phương án, ngân sách10USD/1000generate +1000count, DB test riêng và migration mới. Chưa push/merge.
 
 ## Đã triển khai
 
 - Hợp đồng request/draft/receipt và JSON Schema sinh từ Python; thư viện hữu hạn38 chủ đề hiện có, prompt alias, chọn claim/variant cho bốn mục. Validator/renderer kiểm required claims, support, scope, revision và hiệu lực; không sinh nhận định pháp lý/verified/điểm mới. Giới hạn rõ: một chủ đề có hỗ trợ mỗi bundle, không tổng hợp mọi dấu hiệu; nội dung kiểu mẫu, utility chưa được chứng minh.
-- Dịch vụ gọi một lần có deadline tổng3s, token-count trước generate, hai worker không queue vô hạn, refusal/error/timeout/budget/revocation dùng template. REST Paid Gemini và OpenAI có model cấu hình theo phương án; không retry/repair/provider fallback. Chưa chứng minh API thực chấp nhận payload/model vì chưa gọi thật.
+- Dịch vụ gọi một lần có deadline tổng3s, token-count trước generate, hai worker không queue vô hạn, refusal/error/timeout/budget/revocation dùng template. REST Paid Gemini và OpenAI có model cấu hình theo phương án; không retry/repair/provider fallback. Gemini đã trả output hợp lệ với schema phẳng trên source5ff1b44; lượt đo2bc797c ghi nhận timeout/503. OpenAI chưa gọi thật.
 - Migration0014, budget mặc định inactive, attempt ledger owner/request/origin không reset khi đổi model/prompt/snapshot. COUNT/SENT/SUCCEEDED có kiểm quyền/scope/deadline; khóa cùng transaction với trạng thái CORE/owner/source trước lưu. Không giữ transaction khi gọi mạng. Campaign ledger trên E giữ trần toàn block qua các DB dùng một lần; unknown dispatch giữ reserve, không tự gửi bù.
 - API bổ sung sau commit CORE: POST `/internal/v1/core/cases/{request_id}/session/explanation`. Owner bearer + expected_version/target_id; receipt gắn snapshot, không sửa risk/assessment/timeline. Bootstrap opt-in đòi factory và callback quyền rõ ràng. Default OFF; cấu hình opt-in thiếu thành phần bị từ chối. Endpoint này chưa được nối UI mới trong B07.
 - Tập96 logic khóa trước chạy, scorer riêng, protocol/cohort review gate và live smoke opt-in. Mô hình không nhận nguyên văn hoặc định danh thật. Hiện chỉ cấp synthetic; chưa cho phép dữ liệu người dùng thật.

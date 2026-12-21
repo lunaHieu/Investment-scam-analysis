@@ -1,8 +1,6 @@
-> Phạm vi bổ sung đã được chủ dự án duyệt và dùng hết:Gemini cộng dồn16smoke(8cũ+8mới). Schema5ff1b44 có4/6outputcuối hợp lệ,2timeout; source/server-validator không nới. [Kết quả](B07_GEMINI_SCHEMA_FIX.md). Không tự thêm lượt, reset campaign hoặc bật release.
+> Quyền hiện hành: trần toàn B07 vẫn 10 USD/1.000 generate/1.000 count. Gemini có quota cộng dồn 20 (8 ban đầu + 8 schema + 4 đo latency); đã giữ chỗ 18, còn 2 chưa dùng. Dừng sau hai lỗi liên tiếp, không tự retry/reset hoặc bật release. [Protocol đo](B07_LATENCY_PROTOCOL.json), [kết quả](B07_LATENCY_ANALYSIS.md).
 
 # B07 — Protocol đánh giá và các cổng còn mở
-
-> Lịch sử trước schema fix: đã dùng8/8 lượt Gemini,0 output hợp lệ, lỗi schema quá nhiều trạng thái; xem [báo cáo](B07_LIVE_SMOKE.md). Cap được giữ qua nhiều run, không reset khi đổi DB. Chưa duyệt đợt smoke bổ sung.
 
 Phần mềm có tập96 ca khóa trước chạy, provider giả lập, author-labelled. Tập này kiểm hợp đồng/luồng lỗi; không đo chất lượng model hoặc phát hiện lừa đảo. Từng ca được xuất bằng `scripts/evaluate_b07.py --mode software --output <E-path>`.
 
@@ -10,7 +8,7 @@ Phần mềm có tập96 ca khóa trước chạy, provider giả lập, author-
 
 Chỉ chạy sau khi chủ dự án xác nhận cấu hình riêng. `provider.env` ở `reports/local/delivery-b07/` được ignore, không đưa key vào chat/Git. Script yêu cầu B07_LIVE_ENABLED=true, key tương ứng, và GEMINI_PAID_SERVICES=true cho Gemini. Không tự bật billing. Không dùng provider còn lại để retry thay provider thất bại.
 
-`python scripts/evaluate_b07.py --mode live --provider GEMINI --output reports/local/tasks/B07/live-gemini` (hoặc OPENAI). Runner tạo DB/container riêng, budget DB riêng nhưng cùng campaign_budget.json bền vững bên provider.env. Tối đa8 lượt/provider; dừng sau hai thất bại liên tiếp. Một lượt phải có token-count hợp lệ trước generate; toàn deadline3s. Những lượt này dùng cùng một profile giả lập và không được tính thành tám nhóm độc lập.
+`python scripts/evaluate_b07.py --mode live --provider GEMINI --output reports/local/tasks/B07/live-gemini` (hoặc OPENAI). Runner tạo DB/container riêng, budget DB riêng nhưng cùng campaign_budget.json bền vững bên provider.env. Mỗi lần chạy tối đa 8 lượt và không vượt quota cộng dồn đã duyệt (Gemini 20, OpenAI 8); dừng sau hai thất bại liên tiếp. Một lượt phải có token-count hợp lệ trước generate; toàn deadline3s. Những lượt này dùng cùng một profile giả lập và không được tính thành tám nhóm độc lập.
 
 Lưu observations, raw provider response đã alias và summary local trên E. Không in key/header. SENT chỉ có nghĩa ứng dụng đã giữ chỗ dispatch; khi không có phản hồi thì trạng thái gửi mạng chưa chắc chắn. Thiếu usage/modelVersion để null; có metadata mới được ghi đã smoke thật. CLI trả lỗi nếu không có output LLM hợp lệ có metadata thật. Hồi quy thường không nạp key và luôn skip test live.
 
