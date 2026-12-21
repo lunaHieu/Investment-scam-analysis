@@ -34,7 +34,7 @@ def free_port():
         return sock.getsockname()[1]
 
 
-@pytest.mark.parametrize("provider",["scripted","context","reference"])
+@pytest.mark.parametrize("provider",["scripted","context","reference","b09"])
 def test_browser_through_real_api_and_postgres(db,provider):
     admin,runtime=db
     root=Path(__file__).resolve().parents[1]
@@ -67,6 +67,12 @@ def test_browser_through_real_api_and_postgres(db,provider):
         analysis_service=analysis,case_access_service=CaseAccessService(store),
         assessment_service=CaseAssessmentService(store,analysis),
         core_session_service=CoreSessionService(PostgresCoreSessionStore(runtime),session))
+    if provider == "b09":
+        from eng01.bootstrap import create_application
+        u=runtime.url
+        app=create_application(settings_override=Settings(_env_file=None,db_host=u.host,db_port=u.port,
+            db_user=u.username,db_name=u.database,db_password=u.password,core_sessions=True,
+            agent_verification=True,agent_knowledge_preview=False))
     sock=socket.socket();sock.bind(("127.0.0.1",0))
     api_port=sock.getsockname()[1]
     server=uvicorn.Server(uvicorn.Config(app,host="127.0.0.1",port=api_port,log_level="error",access_log=False))
@@ -102,10 +108,16 @@ def test_browser_through_real_api_and_postgres(db,provider):
                     assert process.poll() is None,"Vite failed; see private harness log"
                     time.sleep(.05)
             else:raise AssertionError("Vite did not become ready")
-            run=subprocess.run([node,"tests/core-real-browser.mjs"],cwd=root/"frontend",env=env,
+            run=subprocess.run([node,"tests/delivery-user-browser.mjs" if provider=="b09" else "tests/core-real-browser.mjs"],cwd=root/"frontend",env=env,
                 capture_output=True,text=True,encoding="utf8",timeout=70)
         (output/"browser.txt").write_text(run.stdout+run.stderr,encoding="utf8")
         assert run.returncode==0,run.stdout+run.stderr
+        if provider == "b09":
+            report=json.loads((output/"observations.json").read_text("utf8"))
+            with admin.connect() as c:
+                assert c.execute(text("SELECT count(*) FROM case_assessments WHERE principal_id=CAST(:owner AS uuid)"),{"owner":owner}).scalar_one()==2
+                assert c.execute(text("SELECT count(*) FROM core_commands WHERE request_id=:r"),{"r":report["request"]}).scalar_one()==2
+            return
         with admin.connect() as c:
             assert c.execute(text("SELECT count(*) FROM core_commands WHERE request_id=:r"),{"r":request_id}).scalar_one()==3
             snapshot=c.execute(text("SELECT snapshot FROM core_sessions WHERE request_id=:r"),{"r":request_id}).scalar_one()

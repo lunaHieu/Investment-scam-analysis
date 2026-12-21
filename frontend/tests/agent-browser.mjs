@@ -41,7 +41,7 @@ return Response.json(state);
 };`
 try{
  await cmd('Page.enable');await cmd('Page.addScriptToEvaluateOnNewDocument',{source:mock})
- await cmd('Page.navigate',{url:process.env.ENG01_WORKBENCH_URL || 'http://127.0.0.1:5173'})
+ await cmd('Page.navigate',{url:(process.env.ENG01_WORKBENCH_URL || 'http://127.0.0.1:5173')+'#workbench'})
  await wait("document.querySelector('#case-id')")
  await input('#case-id','case-A');await input('#account-credential','owner-credential')
  await click('Mở hỏi đáp');await wait("document.body.innerText.includes('Đang bổ sung')")
@@ -67,7 +67,7 @@ try{
  await js("fixture.denied=false");await click('Mở hỏi đáp');await wait("document.body.innerText.includes('Đã trả lời đầy đủ')")
  await click('Ngắt kết nối');await wait("document.querySelector('#case-id')")
  await cmd('Page.navigate',{url:'about:blank'});await wait("location.href==='about:blank'");
- await cmd('Page.navigate',{url:process.env.ENG01_WORKBENCH_URL||'http://127.0.0.1:5173'})
+ await cmd('Page.navigate',{url:(process.env.ENG01_WORKBENCH_URL||'http://127.0.0.1:5173')+'#workbench'})
  await wait("document.querySelector('#case-id')")
  await input('#case-id','case-stop');await input('#account-credential','owner')
  await click('Mở hỏi đáp');await wait("document.body.innerText.includes('Đang bổ sung')")

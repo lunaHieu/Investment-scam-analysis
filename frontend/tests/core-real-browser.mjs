@@ -12,7 +12,7 @@ const timeline=async()=>{
 }
 try{
  await cmd('Page.enable');await cmd('Runtime.enable');await cmd('Network.enable')
- await cmd('Page.navigate',{url:base})
+ await cmd('Page.navigate',{url:(base)+'#workbench'})
  await wait("document.querySelector('#history-credential')")
  await input('#history-credential',token);await click('Mở lịch sử')
  await wait("document.querySelector('.history-row button')")
