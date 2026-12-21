@@ -27,3 +27,7 @@ Toàn bước diễn giải tối đa3 giây gồm quyền, DB, token-count và 
 Migration0014 tạo budget mặc định inactive và attempt ledger theo owner/request/origin. Reserve trước count, COUNT chỉ một lần, SENT bền vững trước generate, CAS/quyền/scope được khóa cùng transaction trước lưu SUCCEEDED. Không giữ DB transaction khi gọi mạng. Replay không count/generate lại; SENT không xác nhận không tự gửi bù. Không tuyên bố exactly-once billing.
 
 Trần được duyệt cho toàn B07: 10USD,1000 generate,1000 token-count. Campaign ledger riêng trên E giữ reserve qua các DB test dùng một lần; không tự hoàn lại reserve khi timeout. Giá/cost token là dự toán theo cấu hình đã duyệt, hóa đơn thực chưa có. Không tự bật billing hoặc dùng Free Tier thay Paid.
+
+## Gemini wire sau block schema
+
+Gemini dùng object phẳng claim_id→variant_id theo danh mục canonical, không còn draft lồng nhau trên đường truyền. Bắt buộc đủ, đúng key và variant, không repair; adapter dựng GroundedExplanationDraft đầy đủ với section/supportIDs phía server rồi chạy nguyên validator/grounding. OpenAI giữ wire draft cũ. Model không tự chọn hay phát minh bằng chứng. [Báo cáo và giới hạn latency](../../reports/B07_GEMINI_SCHEMA_FIX.md).

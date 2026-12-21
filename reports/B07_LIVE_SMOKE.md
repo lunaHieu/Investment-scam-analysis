@@ -1,3 +1,5 @@
+> Báo cáo này giữ kết quả8lượt đầu trước khi sửa. Block schema sau đó đã có4/6responsecuối hợp lệ,2timeout; xem [báo cáo mới](B07_GEMINI_SCHEMA_FIX.md). Không xóa lỗi cũ hoặc reset ngân sách.
+
 # B07 — Kết quả smoke Gemini thật
 
 **LIVE_SMOKE_FAILED / QUALITY_NOT_QUALIFIED / NOT_ACTIVATED.** Đã thực hiện trên cấu hình chủ dự án xác nhận; key và hai cờ Paid/live được đọc riêng từ `.env` được chỉ định, đưa vào cấu hình B07 ignored trên E. Không đưa key vào Git/log và không bật billing. Source cuối đã chạy smoke và hồi quy trọng điểm: `7fbaef9`, nhánh `feature/b07-grounded-llm`.

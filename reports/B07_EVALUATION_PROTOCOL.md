@@ -1,6 +1,8 @@
+> Phạm vi bổ sung đã được chủ dự án duyệt và dùng hết:Gemini cộng dồn16smoke(8cũ+8mới). Schema5ff1b44 có4/6outputcuối hợp lệ,2timeout; source/server-validator không nới. [Kết quả](B07_GEMINI_SCHEMA_FIX.md). Không tự thêm lượt, reset campaign hoặc bật release.
+
 # B07 — Protocol đánh giá và các cổng còn mở
 
-> Checkpoint live: đã dùng8/8 lượt Gemini,0 output hợp lệ, lỗi schema quá nhiều trạng thái; xem [báo cáo](B07_LIVE_SMOKE.md). Cap được giữ qua nhiều run, không reset khi đổi DB. Chưa duyệt đợt smoke bổ sung.
+> Lịch sử trước schema fix: đã dùng8/8 lượt Gemini,0 output hợp lệ, lỗi schema quá nhiều trạng thái; xem [báo cáo](B07_LIVE_SMOKE.md). Cap được giữ qua nhiều run, không reset khi đổi DB. Chưa duyệt đợt smoke bổ sung.
 
 Phần mềm có tập96 ca khóa trước chạy, provider giả lập, author-labelled. Tập này kiểm hợp đồng/luồng lỗi; không đo chất lượng model hoặc phát hiện lừa đảo. Từng ca được xuất bằng `scripts/evaluate_b07.py --mode software --output <E-path>`.
 

@@ -1,16 +1,17 @@
 {
-  "source_commit": "27a562a",
+  "source_commit": "5ff1b44",
   "base_commit": "d527a06",
   "branch": "feature/b07-grounded-llm",
   "archive": "reports/local/tasks/B07/committed-27a562a/source",
-  "status": "SOFTWARE_VERIFIED_LIVE_SMOKE_FAILED_NOT_ACTIVATED",
+  "status": "SOFTWARE_VERIFIED_LIVE_SMOKE_VERIFIED_LATENCY_AND_QUALITY_PENDING",
   "python_non_integration": {
+    "source_commit": "5ff1b44",
     "exit_code": 0,
-    "passed": 4620,
+    "passed": 4644,
     "skipped": 4,
     "deselected": 172,
     "warnings": 2,
-    "seconds": 38.38
+    "seconds": 33.33
   },
   "postgres": {
     "exit_code": 0,
@@ -23,7 +24,8 @@
     "migration": "0014_llm_generation",
     "dedicated_db": true,
     "cleanup": true,
-    "b07_direct_tests": 9
+    "b07_direct_tests": 9,
+    "source_commit": "27a562a"
   },
   "frontend": {
     "typecheck": 0,
@@ -34,10 +36,12 @@
       "context",
       "reference"
     ],
-    "new_llm_ui": false
+    "new_llm_ui": false,
+    "source_commit": "27a562a"
   },
   "architecture": "PASS",
   "contract_export": {
+    "source_commit": "5ff1b44",
     "match": true,
     "files": 27
   },
@@ -62,14 +66,19 @@
     ]
   },
   "live": {
-    "status": "LIVE_SMOKE_FAILED_SCHEMA_STATE_SPACE",
-    "app_generate_dispatch_reservations": 8,
-    "token_count_http_calls": 8,
-    "actual_usage": null,
+    "status": "LIVE_SMOKE_VERIFIED_LATENCY_NOT_QUALIFIED",
+    "source_commit": "5ff1b44",
+    "latest_attempts": 6,
+    "latest_valid": 4,
+    "latest_timeouts": 2,
+    "supplemental_used": 8,
+    "campaign_total_reserved": 16,
+    "token_count_http_calls": 16,
+    "actual_model_version": "gemini-3.5-flash-lite",
     "billed_cost": null,
-    "worst_case_reserve_usd": 0.0264,
+    "campaign_worst_case_reserve_usd": 0.0528,
     "quality": "NOT_QUALIFIED",
-    "evidence": "reports/B07_LIVE_SMOKE.json"
+    "evidence": "reports/B07_GEMINI_SCHEMA_RESULTS.json"
   },
   "cohort": {
     "topic_inventory": 38,
@@ -108,5 +117,11 @@
   "source_activation_changes": [],
   "b05_behavior_files_changed": [],
   "dependency_changes": [],
-  "latest_live_source_commit": "7fbaef9"
+  "latest_live_source_commit": "5ff1b44",
+  "postgres_b07_current": {
+    "source_commit": "5ff1b44",
+    "passed": 9,
+    "seconds": 2.34,
+    "exit_code": 0
+  }
 }
