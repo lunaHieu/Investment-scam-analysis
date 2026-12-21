@@ -52,16 +52,43 @@ function Workspace({reset}:{reset:()=>void}){
     const refresh=()=>{
       const uid=++counter
       void fetch('/api/v1/scam/capabilities',{signal:abort.signal,cache:'no-store'}).then(r=>r.ok?r.json():null)
-      .then(c=>{if(uid===counter&&!abort.signal.aborted&&Array.isArray(c?.capabilities)&&c.capabilities.every((p:Capability['capabilities'][number])=>typeof p?.name==='string'&&typeof p.state==='string'))setCap(c)}).catch(()=>{if(uid===counter&&!abort.signal.aborted)setCap(null)})
+      .then(c=>{
+        if(uid!==counter||abort.signal.aborted)return
+        const valid=typeof c?.release_id==='string'&&Array.isArray(c.capabilities)&&
+          c.capabilities.every((p:Capability['capabilities'][number])=>typeof p?.name==='string'&&typeof p.state==='string')
+        setCap(valid?c:null)
+      }).catch(()=>{if(uid===counter&&!abort.signal.aborted)setCap(null)})
     }
     const start=setTimeout(refresh,0)
     window.addEventListener('focus',refresh)
     return ()=>{clearTimeout(start);window.removeEventListener("focus",refresh);epoch.current++;controller.current.abort();abort.abort();window.removeEventListener('popstate',changed);window.removeEventListener('session-notice',notice)}
   },[])
+  useEffect(()=>{
+    if(!token)return
+    let disposed=false,checking=false
+    const verify=async()=>{
+      if(checking||disposed||document.hidden)return
+      checking=true
+      try{
+        await readHistory(token)
+      }catch(e){
+        if(!disposed&&e instanceof ApiError&&[401,403,404,410].includes(e.status))
+          disconnect('Quyền truy cập đã hết. Nội dung phiên đã được xóa.')
+      }finally{checking=false}
+    }
+    const timer=setInterval(verify,30000)
+    window.addEventListener('focus',verify)
+    document.addEventListener('visibilitychange',verify)
+    return ()=>{disposed=true;clearInterval(timer);window.removeEventListener('focus',verify);document.removeEventListener('visibilitychange',verify)}
+  },[token])
   const previous=useRef<string|null>(null)
   const [change,setChange]=useState(false)
   useEffect(()=>{
-    if(!cap)return
+    if(!cap){
+      if(previous.current)setChange(true)
+      previous.current=null
+      return
+    }
     const fingerprint=JSON.stringify([cap.release_id,cap.capabilities.map(p=>[p.name,p.state])])
     if(previous.current&&previous.current!==fingerprint)setChange(true)
     previous.current=fingerprint

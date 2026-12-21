@@ -2,7 +2,7 @@ import {useState} from 'react'
 import {cleanTarget,describe,fieldNames as fields,answer,changeFact,type Fact} from './product-api'
 import type {Target,Timeline} from './core-api'
 
-type SavedFact=Fact & {projection_source_id?:string|null;value:string|boolean|null;status:string;case_id:string;owner_id:string}
+type SavedFact=Fact & {valid_until?:string|null;projection_source_id?:string|null;value:string|boolean|null;status:string;case_id:string;owner_id:string}
 export type State={facts:SavedFact[];case_id:string;owner_id:string;schema_version:string}
 export type Operation={action:string;target_id:string;field:string;value:string|null;fact_id?:string}
 export function ContextPanel({timeline:t,target:q,send,defer,busy,value,set}:{timeline:Timeline;target:Target;send:(s:string)=>void;defer:()=>void;busy:boolean;value:string;set:(s:string)=>void}){
@@ -26,7 +26,7 @@ export function ContextPanel({timeline:t,target:q,send,defer,busy,value,set}:{ti
 export function Facts({facts,target,save}:{facts:SavedFact[];target:string;save:(op:Operation)=>void}){
   const [field,setField]=useState('source'),[value,setValue]=useState(''),[edit,setEdit]=useState<Fact|null>(null)
   return <details><summary>Dữ kiện tự khai</summary><p>Khi sửa hoặc rút dữ kiện, hệ thống sẽ xét lại khoản đang chọn.</p>
-    {facts.filter(f=>f.target_id===target&&f.status==='ACTIVE').map(f=><div className="row" key={f.fact_id}>
+    {facts.filter(f=>f.target_id===target&&f.status==='ACTIVE'&&(!f.valid_until||Date.parse(f.valid_until)>Date.now())).map(f=><div className="row" key={f.fact_id}>
       <span>{fields[f.field]||f.field} · {String(f.value??'Chưa rõ')}</span>
       <button onClick={()=>{setEdit(f);setField(f.field);setValue(String(f.value??''))}}>Sửa</button>
       <button onClick={()=>{if(confirm('Rút dữ kiện này và xét lại?'))save(changeFact('RETRACT',f))}}>Rút</button>
