@@ -1,7 +1,7 @@
 {
   "policy_id": "eng01_ml_acceptance_policy_candidate_v1",
-  "status": "CANDIDATE_PENDING_SIGNOFF",
-  "note": "Candidate acceptance thresholds for Phương án A; requires project-owner sign-off before any release decision.",
+  "status": "APPROVED",
+  "note": "Approved by project owner on 2026-12-21 for Phase 2 (M1-VI) and Phase 3 (M2) evaluation.",
   "criteria": {
     "max_fpr_at_warning_0_58": 0.10,
     "max_fpr_at_high_0_80": 0.03,

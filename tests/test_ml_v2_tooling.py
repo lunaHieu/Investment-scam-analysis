@@ -98,3 +98,47 @@ def test_oof_fusion_f1_rejects_in_sample_and_compares_to_f0():
     res = fit_and_compare_fusion_f1(oof_branch_probs=oof, oof_labels=y, val_branch_probs=oof, val_labels=y, is_oof=True)
     assert res["branches"] == ["m1", "m2"]
     assert "f1_beats_f0" in res
+
+
+def test_vi_experiment_corpus_disjoint_and_m2_helpers(tmp_path: Path):
+    from eng01.mlops.vi_corpus import build_vi_experiment_corpus
+    import sys
+    sys.path.insert(0, str(Path("scripts").resolve()))
+    from train_m2_bamibert_kaggle import apply_temperature, fit_temperature_scaler, head_tail_encode
+
+    e3_csv = Path("data/evaluation/fin_e3_public_review_v1_approved.csv")
+    man = build_vi_experiment_corpus(
+        e3_approved_csv=e3_csv if e3_csv.exists() else None,
+        out_data_dir=tmp_path / "vi_exp",
+        out_manifest_dir=tmp_path / "vi_man",
+    )
+    assert man["gate_verdict"] == "EXPERIMENT_ONLY"
+    assert man["binary_kept_rows"] >= 100
+
+    # Verify M2 head_tail_encode preserves both head and tail tokens
+    class _DummyTok:
+        cls_token_id = 101
+        sep_token_id = 102
+        pad_token_id = 0
+
+        def encode(self, text, add_special_tokens=False):
+            return [int(x) for x in text.split()]
+
+    enc = head_tail_encode(_DummyTok(), [" ".join(str(i) for i in range(1, 30))], max_length=10)
+    ids = enc["input_ids"][0]
+    assert len(ids) == 10
+    assert ids[0] == 101 and ids[-1] == 102
+    assert 1 in ids and 29 in ids  # Both start and end tokens preserved
+
+    # Verify temperature scaling calibration helper
+    logits = np.array([-3.0, -1.5, 1.5, 3.0])
+    labels = np.array([0, 0, 1, 1])
+    temp = fit_temperature_scaler(logits, labels)
+    assert 0.1 <= temp <= 10.0
+    probs = apply_temperature(logits, temp)
+    assert np.all((probs >= 0.0) & (probs <= 1.0))
+
+    # Verify M2 candidate count cap <= 2
+    m2_cfgs = json.loads(Path("experiments/ml_kaggle_v1/m2_candidates.json").read_text(encoding="utf-8"))
+    assert len(m2_cfgs) <= 2
+

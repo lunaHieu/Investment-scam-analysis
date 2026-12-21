@@ -1,0 +1,28 @@
+[
+  {
+    "candidate_id": "m2_bamibert_ht512_lr2e5",
+    "checkpoint": "Qualcomm-AI-Research/BamiBERT",
+    "license": "BSD-3-Clause-Clear + Qualcomm Responsible AI License",
+    "max_length": 512,
+    "truncation_strategy": "head_tail",
+    "learning_rate": 2e-5,
+    "epochs": 4,
+    "batch_size": 8,
+    "weight_decay": 0.01,
+    "seed": 42,
+    "rationale": "ADR-001 BamiBERT raw-text Vietnamese encoder with head+tail 512 tokens to preserve end-of-message risk cues"
+  },
+  {
+    "candidate_id": "m2_bamibert_ht512_lr3e5",
+    "checkpoint": "Qualcomm-AI-Research/BamiBERT",
+    "license": "BSD-3-Clause-Clear + Qualcomm Responsible AI License",
+    "max_length": 512,
+    "truncation_strategy": "head_tail",
+    "learning_rate": 3e-5,
+    "epochs": 5,
+    "batch_size": 8,
+    "weight_decay": 0.01,
+    "seed": 42,
+    "rationale": "Higher learning rate and 5 epochs for small Vietnamese fine-tuning set"
+  }
+]
