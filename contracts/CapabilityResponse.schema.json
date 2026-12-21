@@ -1,0 +1,100 @@
+{
+  "$defs": {
+    "CapabilityState": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:/-]+$",
+          "title": "Name",
+          "type": "string"
+        },
+        "profile": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:/-]+$",
+          "title": "Profile",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "OFF",
+            "READY",
+            "UNAVAILABLE",
+            "EXPERIMENT_ONLY"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:/-]+$",
+          "title": "Version",
+          "type": "string"
+        },
+        "artifact_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artifact Sha256"
+        },
+        "reason": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:/-]+$",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "profile",
+        "state",
+        "version",
+        "reason"
+      ],
+      "title": "CapabilityState",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "release_id": {
+      "title": "Release Id",
+      "type": "string"
+    },
+    "scope": {
+      "enum": [
+        "SOFTWARE_INTERNAL",
+        "EXPERIMENTAL_PILOT",
+        "PRODUCTION"
+      ],
+      "title": "Scope",
+      "type": "string"
+    },
+    "capabilities": {
+      "items": {
+        "$ref": "#/$defs/CapabilityState"
+      },
+      "title": "Capabilities",
+      "type": "array"
+    }
+  },
+  "required": [
+    "release_id",
+    "scope",
+    "capabilities"
+  ],
+  "title": "CapabilityResponse",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

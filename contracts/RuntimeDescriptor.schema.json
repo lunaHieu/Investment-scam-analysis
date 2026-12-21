@@ -1,0 +1,93 @@
+{
+  "$defs": {
+    "ComponentPin": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:/-]+$",
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:/-]+$",
+          "title": "Version",
+          "type": "string"
+        },
+        "profile": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:/-]+$",
+          "title": "Profile",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "profile",
+        "sha256"
+      ],
+      "title": "ComponentPin",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "release_id": {
+      "title": "Release Id",
+      "type": "string"
+    },
+    "scope": {
+      "const": "SOFTWARE_INTERNAL",
+      "default": "SOFTWARE_INTERNAL",
+      "title": "Scope",
+      "type": "string"
+    },
+    "policy_version": {
+      "default": "b08-development-1",
+      "title": "Policy Version",
+      "type": "string"
+    },
+    "components": {
+      "items": {
+        "$ref": "#/$defs/ComponentPin"
+      },
+      "title": "Components",
+      "type": "array"
+    },
+    "build_commit": {
+      "anyOf": [
+        {
+          "pattern": "^[a-f0-9]{40}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Build Commit"
+    }
+  },
+  "required": [
+    "release_id",
+    "components"
+  ],
+  "title": "RuntimeDescriptor",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

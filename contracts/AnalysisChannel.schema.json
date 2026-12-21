@@ -1,0 +1,283 @@
+{
+  "$defs": {
+    "MfiAttribution": {
+      "additionalProperties": false,
+      "properties": {
+        "attribution_id": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Attribution Id",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "method": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Method",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "value_label": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Value Label",
+          "type": "string"
+        },
+        "limitation": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Limitation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "attribution_id",
+        "evidence_ids",
+        "method",
+        "label",
+        "value_label",
+        "limitation"
+      ],
+      "title": "MfiAttribution",
+      "type": "object"
+    },
+    "MfiEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "source_id": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "detail": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        },
+        "loc": {
+          "$ref": "#/$defs/MfiTextLocator"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "source_id",
+        "label",
+        "detail",
+        "loc"
+      ],
+      "title": "MfiEvidence",
+      "type": "object"
+    },
+    "MfiTextLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "start_char": {
+          "minimum": 0,
+          "title": "Start Char",
+          "type": "integer"
+        },
+        "end_char": {
+          "minimum": 1,
+          "title": "End Char",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start_char",
+        "end_char"
+      ],
+      "title": "MfiTextLocator",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "engine": {
+      "const": "ENG-01",
+      "default": "ENG-01",
+      "title": "Engine",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "COMPLETED",
+        "DEGRADED",
+        "ABSTAINED",
+        "UNAVAILABLE",
+        "ERROR",
+        "NOT_SUBMITTED",
+        "OUT_OF_SCOPE"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "mode": {
+      "anyOf": [
+        {
+          "enum": [
+            "TEXT",
+            "URL_CONTEXT"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mode"
+    },
+    "priority": {
+      "anyOf": [
+        {
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Priority"
+    },
+    "score_type": {
+      "anyOf": [
+        {
+          "const": "calibrated_probability",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Score Type"
+    },
+    "score": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Score"
+    },
+    "threshold": {
+      "default": null,
+      "title": "Threshold",
+      "type": "null"
+    },
+    "model_version": {
+      "anyOf": [
+        {
+          "maxLength": 1000,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model Version"
+    },
+    "audio": {
+      "default": null,
+      "title": "Audio",
+      "type": "null"
+    },
+    "forgery_category": {
+      "default": null,
+      "title": "Forgery Category",
+      "type": "null"
+    },
+    "latency_ms": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Latency Ms"
+    },
+    "reason": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "warnings": {
+      "default": [],
+      "items": {
+        "maxLength": 1000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "evidence": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/MfiEvidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "attributions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/MfiAttribution"
+      },
+      "title": "Attributions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "status",
+    "reason"
+  ],
+  "title": "AnalysisChannel",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

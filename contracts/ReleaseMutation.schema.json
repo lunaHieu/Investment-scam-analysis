@@ -1,0 +1,48 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "expected_revision": {
+      "minimum": 0,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "expected_digest": {
+      "anyOf": [
+        {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Digest"
+    },
+    "reason_code": {
+      "pattern": "^[A-Z0-9_]{1,64}$",
+      "title": "Reason Code",
+      "type": "string"
+    },
+    "document": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Document"
+    }
+  },
+  "required": [
+    "expected_revision",
+    "reason_code"
+  ],
+  "title": "ReleaseMutation",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

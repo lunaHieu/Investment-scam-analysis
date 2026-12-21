@@ -1,0 +1,205 @@
+{
+  "$defs": {
+    "BatchRowReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "row_id": {
+          "title": "Row Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "QUEUED",
+            "RUNNING",
+            "COMPLETED",
+            "INVALID",
+            "UNAVAILABLE",
+            "FAILED",
+            "CANCELLED",
+            "EXPIRED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "error_code": {
+          "anyOf": [
+            {
+              "enum": [
+                "VALIDATION_ERROR",
+                "COMPONENT_UNAVAILABLE",
+                "PROCESSING_UNAVAILABLE",
+                "RELEASE_UNAVAILABLE"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error Code"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BatchRowResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "row_id",
+        "status"
+      ],
+      "title": "BatchRowReceipt",
+      "type": "object"
+    },
+    "BatchRowResult": {
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "intake_state": {
+          "enum": [
+            "CONTEXT_REVIEW_REQUIRED",
+            "MODEL_UNAVAILABLE",
+            "ABSTAINED"
+          ],
+          "title": "Intake State",
+          "type": "string"
+        },
+        "release_id": {
+          "title": "Release Id",
+          "type": "string"
+        },
+        "assessment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assessment Id"
+        },
+        "targets": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/BatchTargetSummary"
+          },
+          "title": "Targets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "request_id",
+        "intake_state",
+        "release_id"
+      ],
+      "title": "BatchRowResult",
+      "type": "object"
+    },
+    "BatchTargetSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "target_id": {
+          "title": "Target Id",
+          "type": "string"
+        },
+        "risk_level": {
+          "anyOf": [
+            {
+              "enum": [
+                "LOW",
+                "MEDIUM",
+                "HIGH"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Risk Level"
+        },
+        "processing_status": {
+          "enum": [
+            "RUNNING",
+            "NEEDS_INPUT",
+            "COMPLETED",
+            "UNAVAILABLE",
+            "INCONCLUSIVE",
+            "OUT_OF_SCOPE"
+          ],
+          "title": "Processing Status",
+          "type": "string"
+        },
+        "risk_maturity": {
+          "enum": [
+            "PROVISIONAL",
+            "FINAL"
+          ],
+          "title": "Risk Maturity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_id",
+        "risk_level",
+        "processing_status",
+        "risk_maturity"
+      ],
+      "title": "BatchTargetSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "job_id": {
+      "title": "Job Id",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "QUEUED",
+        "RUNNING",
+        "SUCCEEDED",
+        "PARTIAL",
+        "FAILED",
+        "CANCELLED",
+        "EXPIRED"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "rows": {
+      "items": {
+        "$ref": "#/$defs/BatchRowReceipt"
+      },
+      "title": "Rows",
+      "type": "array"
+    },
+    "binding": {
+      "additionalProperties": true,
+      "title": "Binding",
+      "type": "object"
+    }
+  },
+  "required": [
+    "job_id",
+    "status",
+    "rows",
+    "binding"
+  ],
+  "title": "BatchDetail",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,79 @@
+{
+  "$defs": {
+    "KnowledgeDraftDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "source_url": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Source Url",
+          "type": "string"
+        },
+        "source_locator": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Source Locator",
+          "type": "string"
+        },
+        "rights_record": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Rights Record",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "title",
+        "text",
+        "source_url",
+        "source_locator",
+        "rights_record"
+      ],
+      "title": "KnowledgeDraftDocument",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "rights_until": {
+      "format": "date-time",
+      "title": "Rights Until",
+      "type": "string"
+    },
+    "documents": {
+      "items": {
+        "$ref": "#/$defs/KnowledgeDraftDocument"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Documents",
+      "type": "array"
+    }
+  },
+  "required": [
+    "rights_until",
+    "documents"
+  ],
+  "title": "KnowledgeReleaseDraft",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
