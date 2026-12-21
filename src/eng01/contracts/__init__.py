@@ -56,3 +56,4 @@ from .agent_runtime import CoreFactUpdate
 from .llm_generation import (AllowedClaim, GroundedGenerationRequest, GroundedExplanationDraft, GenerationResponse, GenerationAttempt)
 from .llm_generation import CoreExplain,CoreExplanationReceipt
 from .release_admin import ReleaseMutation,KnowledgeReleaseDraft,KnowledgeDraftDocument
+from .batch import BatchReceipt,OperationsFilter

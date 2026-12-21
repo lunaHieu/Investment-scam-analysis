@@ -10,6 +10,8 @@ from .core_session_store import PostgresCoreSessionStore
 from .runtime_registry import build_capabilities
 from .runtime_binding import ReleaseBoundCoreStore
 from .release_admin_store import PostgresReleaseAdminStore
+from .batch_store import PostgresBatchStore
+from .operation_store import PostgresOperationStore
 
 APPLICATION_TABLES = frozenset({
     "analysis_requests", "extracted_features", "model_predictions", "p1_assessments",
@@ -82,6 +84,9 @@ def check_database(settings: Settings) -> dict:
         if getattr(settings,'backend_admin_enabled',False):
             required=required|{'backend_actor_grants','product_releases','backend_release_audit','backend_case_bindings'}
             if revision not in (BACKEND_SCHEMA_REVISION,'0017_batch_operations'):lookup_ready=False
+        if getattr(settings,'batch_enabled',False):
+            required=required|{'batch_jobs','batch_rows','backend_request_traces'}
+            if revision!='0017_batch_operations':lookup_ready=False
         missing = sorted(required - tables)
         safe_role = not any(role[k] for k in ("rolsuper", "rolcreatedb", "rolcreaterole", "rolbypassrls"))
         ready = version_num >= 150000 and bool(vector) and not missing and revision in revisions and safe_role and lookup_ready

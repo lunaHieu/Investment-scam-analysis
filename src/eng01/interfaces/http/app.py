@@ -1,5 +1,8 @@
 """HTTP transport only: use cases are injected by the composition root."""
 from uuid import uuid4
+from time import perf_counter
+import asyncio
+from fastapi.concurrency import run_in_threadpool
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -15,6 +18,8 @@ from .feedback import register_feedback
 from .assessment import register_assessment
 from .core_session import register_core_session
 from .releases import register_releases
+from .batch import register_batch
+from .operations import register_operations
 
 from eng01.contracts import AnalyzeRequest, EngineResponse, KnowledgeAnswer, KnowledgeQuestion, Problem
 
@@ -28,19 +33,33 @@ def create_app(
     core_session_service: CoreSessionService | None = None,
     capability_service=None,
     release_admin_service=None,
+    batch_service=None,
+    operations_service=None,
 ) -> FastAPI:
     app = FastAPI(title="ENG01", version=health_service.engine_version)
     app.openapi_version = "3.1.0"
     if release_admin_service is not None:register_releases(app,release_admin_service)
+    if batch_service is not None:register_batch(app,batch_service)
+    if operations_service is not None:register_operations(app,operations_service)
     if capability_service is not None:
         @app.get('/api/v1/scam/capabilities')
         def capabilities():return capability_service.execute()
 
     @app.middleware("http")
     async def prevent_cache(request: Request, call_next):
+        trace_id=str(uuid4());started=perf_counter()
+        request.state.trace_id=trace_id
         response = await call_next(request)
         response.headers["Cache-Control"] = "no-store"
-        response.headers["X-Request-ID"] = str(uuid4())
+        response.headers["X-Request-ID"] = trace_id
+        if operations_service is not None:
+            credential=request.headers.get('Authorization','')
+            credential=credential[7:] if credential.startswith('Bearer ') else None
+            metadata={'credential':credential,'trace_id':trace_id,'method':request.method,
+                'route':getattr(request.scope.get('route'),'path','UNMATCHED'),'status':response.status_code,
+                'duration_ms':(perf_counter()-started)*1000}
+            try:await asyncio.wait_for(run_in_threadpool(lambda:operations_service.observe(**metadata)),timeout=.1)
+            except Exception:response.headers['X-Trace-Status']='UNAVAILABLE'
         return response
 
     @app.exception_handler(RequestValidationError)

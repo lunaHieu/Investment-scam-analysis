@@ -42,3 +42,5 @@ from .capabilities import CapabilityService,ComponentRuntime
 from .runtime_registry import RuntimeRegistry,RuntimeBinding
 from .backend_errors import BackendError
 from .release_admin import ReleaseAdminService
+from .batch import BatchService,BatchWorker
+from .operations import OperationsService

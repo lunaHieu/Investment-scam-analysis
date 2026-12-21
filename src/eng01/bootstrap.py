@@ -9,7 +9,8 @@ from eng01.interfaces.http import create_app
 from eng01.application import make_llm_explanation_factory
 from eng01.infrastructure.postgres import build_capabilities
 from eng01.infrastructure.postgres import ReleaseBoundCoreStore,PostgresReleaseAdminStore,make_engine
-from eng01.application import ReleaseAdminService
+from eng01.application import ReleaseAdminService,BatchService,BatchWorker,OperationsService
+from eng01.infrastructure.postgres import PostgresBatchStore,PostgresOperationStore
 
 
 def create_application(*, core_reference_override=None, core_reference_clock=None,
@@ -35,8 +36,10 @@ def create_application(*, core_reference_override=None, core_reference_clock=Non
         core.explanation_data_grant=llm_data_grant
     capabilities=build_capabilities(settings,{'rule_evaluator':core,'agent':core,'lexical':knowledge,
         'llm':llm_explanation_factory,'verifier':verification_store})
+    capabilities.probe=lambda:check_database(settings)
     if core is not None:core.store=ReleaseBoundCoreStore(core.store,capabilities.release)
-    return create_app(
+    binding={'release_id':capabilities.release.release_id,'release_sha256':capabilities.release.review_digest(),'profile':capabilities.release.scope}
+    app=create_app(
         health_service=HealthService(
             database_probe=lambda: check_database(settings), engine_version=__version__,
             extractor_version=extractor.version, rule_coverage=tuple(asdict(row) for row in extractor.readiness),
@@ -44,7 +47,10 @@ def create_application(*, core_reference_override=None, core_reference_clock=Non
         ),
         analysis_service=analysis,
         capability_service=capabilities,
-        release_admin_service=ReleaseAdminService(PostgresReleaseAdminStore(make_engine(settings))) if getattr(settings,'backend_admin_enabled',False) else None,
+        release_admin_service=ReleaseAdminService(PostgresReleaseAdminStore(lambda:make_engine(settings))) if getattr(settings,'backend_admin_enabled',False) else None,
+        batch_service=BatchService(PostgresBatchStore(lambda:make_engine(settings)),{'release_id':capabilities.release.release_id,
+            'release_sha256':capabilities.release.review_digest(),'profile':capabilities.release.scope}) if getattr(settings,'batch_enabled',False) else None,
+        operations_service=OperationsService(PostgresOperationStore(lambda:make_engine(settings))) if getattr(settings,'backend_admin_enabled',False) else None,
         agent_knowledge_service=knowledge,
         verification_service=VerificationService(verification_store) if verification_store else None,
         case_access_service=CaseAccessService(verification_store) if verification_store else None,
@@ -52,3 +58,24 @@ def create_application(*, core_reference_override=None, core_reference_clock=Non
         assessment_service=CaseAssessmentService(verification_store, analysis)
             if verification_store else None,
     )
+    if getattr(settings,'batch_enabled',False):
+        from eng01.infrastructure.config import settings_for
+        app.state.batch_worker_factory=lambda:BatchWorker(
+            PostgresBatchStore(lambda:make_engine(settings),lambda:make_engine(settings_for('maintenance'))),
+            CaseAssessmentService(verification_store or make_verification_store(settings),analysis),binding=binding,core=core)
+    return app
+
+def main():
+    import argparse,time
+    parser=argparse.ArgumentParser(description='Run the opt-in internal batch worker.')
+    parser.add_argument('--batch-worker',action='store_true',required=True)
+    parser.add_argument('--once',action='store_true')
+    args=parser.parse_args();app=create_application()
+    if not hasattr(app.state,'batch_worker_factory'):parser.error('Batch worker is disabled')
+    worker=app.state.batch_worker_factory()
+    while True:
+        worker.tick()
+        if args.once:break
+        time.sleep(1)
+
+if __name__=='__main__':main()

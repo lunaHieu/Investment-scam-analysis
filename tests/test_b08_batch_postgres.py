@@ -1,0 +1,51 @@
+import os
+from hashlib import sha256
+import pytest
+from sqlalchemy import text,create_engine
+from eng01.application import BatchService,BatchWorker,CaseAssessmentService,AnalysisService,BackendError,b06_service
+from eng01.infrastructure.batch_store import PostgresBatchStore
+from eng01.infrastructure.verification_pilot import PilotVerificationStore
+from eng01.infrastructure.core_session_store import PostgresCoreSessionStore
+from tests.test_core_021_postgres import db,owner_case
+pytestmark=[pytest.mark.integration,pytest.mark.skipif(not os.getenv('ENG01_CORE_TEST_RUNTIME_URL'),reason='Dedicated B08 DB')]
+BINDING={'release_id':'offline-test','release_sha256':'a'*64,'profile':'SOFTWARE_INTERNAL'}
+CSV=b'row_id,text,url\n1,An investment offer with a promised monthly return,\n'
+def setup_batch(db,body=CSV):
+    row,token,owner=owner_case(db[0]);store=PostgresBatchStore(db[1],db[0]);service=BatchService(store,BINDING)
+    receipt=service.create(token,body,'upload');return store,service,receipt,token,owner
+def worker(db,store,core=None):return BatchWorker(store,CaseAssessmentService(PilotVerificationStore(lambda:db[1]),AnalysisService()),binding=BINDING,core=core)
+def test_worker_restarts_after_assessment_commit_without_duplicate_assessment(db):
+    store,service,receipt,token,owner=setup_batch(db)
+    claim=store.claim();assert claim['job_id']==receipt.job_id
+    from eng01.contracts import AssessmentCreate
+    key='batch-'+sha256((claim['job_id']+'\0'+claim['row_id']).encode()).hexdigest()
+    payload=AssessmentCreate.model_validate(claim['payload'])
+    first=CaseAssessmentService(PilotVerificationStore(lambda:db[1]),AnalysisService()).execute_hashed(claim['credential_hash'],payload,key)
+    with db[0].begin() as c:c.execute(text("UPDATE batch_rows SET lease_until=clock_timestamp()-interval '1 second' WHERE job_id=CAST(:j AS uuid)"),{'j':receipt.job_id})
+    assert worker(db,store).tick()
+    result=service.access(token,receipt.job_id)
+    assert result['status']=='PARTIAL' and result['rows'][0]['result']['request_id']==first['request_id']
+    assert not worker(db,store).tick()
+    with db[0].connect() as c:assert c.execute(text('SELECT count(*) FROM case_assessments a JOIN case_owners o USING(request_id) WHERE o.principal_id=CAST(:p AS uuid)'),{'p':owner}).scalar_one()==1
+def test_batch_replay_conflict_foreign_and_cancel(db):
+    store,service,receipt,token,_=setup_batch(db)
+    assert service.create(token,CSV,'upload').job_id==receipt.job_id
+    with pytest.raises(BackendError,match='CONFLICT'):service.create(token,CSV.replace(b'1,',b'2,'),'upload')
+    _,other,_=owner_case(db[0])
+    with pytest.raises(BackendError,match='NOT_FOUND'):service.access(other,receipt.job_id)
+    assert service.access(token,receipt.job_id,'CANCEL')['status']=='CANCELLED'
+    assert not worker(db,store).tick()
+def test_worker_core_path_has_actual_receipt_without_explanation(db):
+    store,service,receipt,token,_=setup_batch(db)
+    assert worker(db,store,b06_service(PostgresCoreSessionStore(db[1]))).tick()
+    data=service.access(token,receipt.job_id)
+    assert data['rows'][0]['status']!='FAILED',data
+    assert data['rows'][0]['result']['assessment_id']
+def test_expired_batch_and_deleted_case_never_export_cached_result(db):
+    store,service,receipt,token,_=setup_batch(db);worker(db,store).tick()
+    from eng01.application import CaseAccessService
+    data=service.access(token,receipt.job_id);request_id=data['rows'][0]['result']['request_id']
+    CaseAccessService(PilotVerificationStore(lambda:db[1])).execute('DELETE',token,request_id)
+    assert service.access(token,receipt.job_id)['rows'][0]['result'] is None
+    with db[0].begin() as c:c.execute(text("UPDATE batch_jobs SET expires_at=clock_timestamp()-interval '1 second' WHERE job_id=CAST(:j AS uuid)"),{'j':receipt.job_id})
+    with pytest.raises(BackendError,match='NOT_FOUND'):service.export(token,receipt.job_id)

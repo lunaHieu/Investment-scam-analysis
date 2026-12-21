@@ -1,15 +1,18 @@
 """Only bound SQL functions are exposed to the runtime DB role."""
 from hashlib import sha256
+from functools import cached_property
 import json
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from eng01.application import BackendError
 class PostgresReleaseAdminStore:
-    def __init__(self,engine):self.engine=engine
+    def __init__(self,engine):self._engine=engine
+    @cached_property
+    def engine(self):return self._engine() if callable(self._engine) else self._engine
     def execute(self,action,credential,kind,subject_id,payload):
         try:
             with self.engine.begin() as c:
                 c.exec_driver_sql("SET LOCAL statement_timeout='500ms'")
                 return c.execute(text('SELECT eng01_backend_release(:credential,:action,:kind,:subject,CAST(:payload AS jsonb))'),
                     {'credential':sha256(credential.encode()).hexdigest(),'action':action,'kind':kind,'subject':subject_id,'payload':json.dumps(payload)}).scalar_one()
-        except SQLAlchemyError:raise BackendError('UNAVAILABLE') from None
+        except (SQLAlchemyError,ValueError):raise BackendError('UNAVAILABLE') from None

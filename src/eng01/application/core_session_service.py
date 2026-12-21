@@ -33,11 +33,14 @@ class CoreSessionService:
         self.compatible_factories = tuple(compatible_factories)
 
     def execute(self, action, request_id, token, key=None, payload=None):
+        return self.execute_hashed(action,request_id,digest(token),key,payload)
+
+    def execute_hashed(self,action,request_id,credential,key=None,payload=None):
+        """Trusted worker entry; does not accept browser-supplied scores or facts."""
         if action not in ("READ", "EVALUATE", "ANSWER", "FACTS"):
             raise ValueError("Unknown CORE operation")
         if action != "READ" and (not isinstance(key, str) or not 1 <= len(key) <= 128):
             raise ValueError("Idempotency key required")
-        credential = digest(token)
         key_hash = digest(key) if action != "READ" else None
         row = self.store.load(request_id, credential, key_hash)
         try:
