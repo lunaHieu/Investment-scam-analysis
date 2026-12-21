@@ -1,49 +1,44 @@
 {
-  "source_commit": "2bc797c",
-  "base_commit": "d527a06",
+  "source_commit": "bbb0c1f",
+  "base_commit": "7704f0c",
   "branch": "feature/b07-grounded-llm",
-  "archive": "reports/local/tasks/B07/committed-2bc797c/source",
-  "status": "SOFTWARE_VERIFIED_LIVE_SMOKE_VERIFIED_LATENCY_AND_QUALITY_PENDING",
+  "archive": "reports/local/b07-resilience-bbb0c1f/source",
+  "status": "RESILIENCE_SOFTWARE_VERIFIED_LIVE_LATENCY_AND_QUALITY_PENDING",
   "python_non_integration": {
-    "source_commit": "2bc797c",
+    "source_commit": "bbb0c1f",
     "exit_code": 0,
-    "passed": 4650,
+    "passed": 4720,
     "skipped": 4,
-    "deselected": 172,
+    "deselected": 177,
     "warnings": 2,
-    "seconds": 34.29
+    "seconds": 39.52
   },
   "postgres": {
+    "source_commit": "bbb0c1f",
     "exit_code": 0,
-    "passed": 157,
+    "passed": 162,
     "skipped": 15,
-    "deselected": 4624,
-    "seconds": 56.9,
+    "deselected": 4724,
+    "seconds": 56.57,
     "server": "17.12",
     "pgvector": "1.0.0",
-    "migration": "0014_llm_generation",
+    "migration": "0015_llm_attempt_lookup",
     "dedicated_db": true,
     "cleanup": true,
-    "b07_direct_tests": 9,
-    "source_commit": "27a562a"
+    "b07_direct_tests": 14
   },
   "frontend": {
-    "typecheck": 0,
-    "tests_passed": 15,
+    "source_commit": "a432247",
+    "check": 0,
+    "test_passed": 15,
     "build": 0,
-    "existing_browser_modes": [
-      "scripted",
-      "context",
-      "reference"
-    ],
-    "new_llm_ui": false,
-    "source_commit": "27a562a"
+    "frontend_source_changed_since": false
   },
   "architecture": "PASS",
   "contract_export": {
-    "source_commit": "2bc797c",
+    "files": 27,
     "match": true,
-    "files": 27
+    "source_commit": "bbb0c1f"
   },
   "confirmation": {
     "n": 96,
@@ -55,15 +50,20 @@
   },
   "review": {
     "fresh_context": true,
-    "important_found": 3,
-    "resolved_with_red_green_tests": 3,
+    "reviewed_range": "7704f0c..441704f",
+    "critical": 0,
+    "important": 1,
+    "fixed_commit": "0454f19",
+    "regressions_red": 2,
+    "regressions_green": 2,
     "second_review": false,
-    "remaining_reported_important": 0,
-    "unverified": [
-      "paid provider availability and wire acceptance",
-      "live latency and utility",
-      "human cohort authenticity and qualification"
-    ]
+    "remaining_known_important": 0,
+    "declined_to_judge_rulings": {
+      "postgres": "covered by isolated full162; upgrades/downgrades/readiness/replay and concurrent origin included",
+      "full_suite_and_architecture": "covered by committed archive results above",
+      "live_billing_quality": "out of approved offline block; historical latency failure retained",
+      "cross_process_and_deployment": "not accepted; one-process scope, defaults off"
+    }
   },
   "live": {
     "status": "LIVE_SMOKE_VERIFIED_LATENCY_NOT_QUALIFIED",
@@ -120,10 +120,10 @@
   "dependency_changes": [],
   "latest_live_source_commit": "2bc797c",
   "postgres_b07_current": {
-    "source_commit": "2bc797c",
-    "passed": 9,
-    "seconds": 2.47,
-    "exit_code": 0
+    "source_commit": "bbb0c1f",
+    "passed": 14,
+    "exit_code": 0,
+    "part_of_full_postgres": true
   },
   "latest_block_base_commit": "0a41d7f",
   "latency_measurement": {
@@ -141,5 +141,82 @@
     "campaign_total_reserved": 18,
     "campaign_worst_case_reserve_usd": 0.0594,
     "billed_cost": null
+  },
+  "resilience_previous_software_snapshot": {
+    "source_commit": "2bc797c",
+    "python_non_integration": {
+      "source_commit": "2bc797c",
+      "exit_code": 0,
+      "passed": 4650,
+      "skipped": 4,
+      "deselected": 172,
+      "warnings": 2,
+      "seconds": 34.29
+    },
+    "postgres": {
+      "exit_code": 0,
+      "passed": 157,
+      "skipped": 15,
+      "deselected": 4624,
+      "seconds": 56.9,
+      "server": "17.12",
+      "pgvector": "1.0.0",
+      "migration": "0014_llm_generation",
+      "dedicated_db": true,
+      "cleanup": true,
+      "b07_direct_tests": 9,
+      "source_commit": "27a562a"
+    },
+    "frontend": {
+      "typecheck": 0,
+      "tests_passed": 15,
+      "build": 0,
+      "existing_browser_modes": [
+        "scripted",
+        "context",
+        "reference"
+      ],
+      "new_llm_ui": false,
+      "source_commit": "27a562a"
+    },
+    "review": {
+      "fresh_context": true,
+      "important_found": 3,
+      "resolved_with_red_green_tests": 3,
+      "second_review": false,
+      "remaining_reported_important": 0,
+      "unverified": [
+        "paid provider availability and wire acceptance",
+        "live latency and utility",
+        "human cohort authenticity and qualification"
+      ]
+    }
+  },
+  "resilience": {
+    "evidence": "reports/B07_PROVIDER_RESILIENCE.json",
+    "software_status": "SOFTWARE_VERIFIED_NOT_ACTIVATED",
+    "review": {
+      "fresh_context": true,
+      "reviewed_range": "7704f0c..441704f",
+      "critical": 0,
+      "important": 1,
+      "fixed_commit": "0454f19",
+      "regressions_red": 2,
+      "regressions_green": 2,
+      "second_review": false,
+      "remaining_known_important": 0,
+      "declined_to_judge_rulings": {
+        "postgres": "covered by isolated full162; upgrades/downgrades/readiness/replay and concurrent origin included",
+        "full_suite_and_architecture": "covered by committed archive results above",
+        "live_billing_quality": "out of approved offline block; historical latency failure retained",
+        "cross_process_and_deployment": "not accepted; one-process scope, defaults off"
+      }
+    },
+    "confirmation": {
+      "total": 40,
+      "matched": 40,
+      "residual_ids": []
+    },
+    "new_api_calls": 0
   }
 }

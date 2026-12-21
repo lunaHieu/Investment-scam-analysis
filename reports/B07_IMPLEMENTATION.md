@@ -1,4 +1,4 @@
-> Hiện trạng: phần mềm kiểm trên 2bc797c; đã đo được timeout ở generate sau TCP/TLS và quan sát HTTP503. Giữ hạn 3 giây và các mặc định tắt. [Phân tích latency](B07_LATENCY_ANALYSIS.md); [nghiệm thu schema trước đó](B07_GEMINI_SCHEMA_FIX.md). Các số baseline bên dưới có ghi source để truy vết.
+> Hiện trạng mới nhất: resilience đã kiểm phần mềm trênbbb0c1f, 4.720nonDB/162PG PASS,40/40fault và96/96logic. [Nghiệm thu provider resilience](B07_PROVIDER_RESILIENCE.md). Giữ hạn3giây/validator/defaultsOFF; không gọiAPI mới. Live latency và chất lượng chưa đạt. Các số baseline bên dưới giữ để truy vết.
 
 # B07 — Diễn giải LLM có kiểm soát
 

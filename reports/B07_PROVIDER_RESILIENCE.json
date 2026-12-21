@@ -1,0 +1,150 @@
+{
+  "source_commit": "bbb0c1f",
+  "base_commit": "7704f0c",
+  "branch": "feature/b07-grounded-llm",
+  "status": "SOFTWARE_VERIFIED_NOT_ACTIVATED",
+  "live": "NOT_RUN_IN_THIS_BLOCK",
+  "latency_quality": "NOT_QUALIFIED",
+  "human_quality": "NOT_QUALIFIED",
+  "archive": "reports/local/b07-resilience-bbb0c1f/source",
+  "confirmation": {
+    "tests.test_delivery_b07_resilience": {
+      "total": 40,
+      "matched": 40,
+      "residual_ids": []
+    },
+    "tests.test_delivery_b07": {
+      "total": 96,
+      "matched": 96,
+      "residual_ids": []
+    }
+  },
+  "lock_commit": "ff029d8",
+  "lock_sha256_lf": "cc8eac2697df398195fe7ef95900912e37b1c89da747361aa1648de3059f6626",
+  "python_non_integration": {
+    "source_commit": "bbb0c1f",
+    "exit_code": 0,
+    "passed": 4720,
+    "skipped": 4,
+    "deselected": 177,
+    "warnings": 2,
+    "seconds": 39.52
+  },
+  "postgres": {
+    "source_commit": "bbb0c1f",
+    "exit_code": 0,
+    "passed": 162,
+    "skipped": 15,
+    "deselected": 4724,
+    "seconds": 56.57,
+    "server": "17.12",
+    "pgvector": "1.0.0",
+    "migration": "0015_llm_attempt_lookup",
+    "dedicated_db": true,
+    "cleanup": true,
+    "b07_direct_tests": 14
+  },
+  "frontend": {
+    "source_commit": "a432247",
+    "check": 0,
+    "test_passed": 15,
+    "build": 0,
+    "frontend_source_changed_since": false
+  },
+  "architecture": "PASS",
+  "contract_export": {
+    "files": 27,
+    "match": true,
+    "source_commit": "bbb0c1f"
+  },
+  "invariants": {
+    "protected_files": {
+      "src/eng01/agent/grounding.py": "757620ebb2971c1864076434641ca77ea0295bb9dd7eba8ab5fe5850ad516cbb",
+      "src/eng01/agent/llm_prompt.py": "5eb234e510d6eef482daf984f0a3c8fbc193b265262441eca42deabc305c99e2",
+      "src/eng01/agent/explanation_claims.py": "362c46c855cbee8dbdcc7bc50ecab7430c0dd9dd66ba8e8c6e36908c50df4593",
+      "contracts/GroundedGenerationRequest.schema.json": "e4059dcd3d9cfae386433f1dbee93bcd57d79966fbf85bf8392bb2d19ac114a1",
+      "contracts/GroundedExplanationDraft.schema.json": "93ee2445cda8352ebe92a373ccfd967379e5d69e1898520ed05563207d690135",
+      "src/eng01/infrastructure/config.py": "30e97c2e17f5661708b8c14802b457205592fbb88bca1568ac023b9bc67d676b",
+      "migrations/versions/0014_llm_generation.sql": "40f6b5916da06a5be68a3348e7386ff07052ea3fb4879a00d4f556bfb741ecce"
+    },
+    "provider_payload_and_adapters_ast_unchanged": true,
+    "wire": {
+      "server_schema_sha256": "4552a75c78897889a27bababd09831fb01808cdbc05477830953221573a36d2b",
+      "wire_schema_sha256": "b9fe8051cebff83a327bf8df6ba9696e8cc073ad9d4091c387377ec7e13b42f8"
+    }
+  },
+  "review": {
+    "fresh_context": true,
+    "reviewed_range": "7704f0c..441704f",
+    "critical": 0,
+    "important": 1,
+    "fixed_commit": "0454f19",
+    "regressions_red": 2,
+    "regressions_green": 2,
+    "second_review": false,
+    "remaining_known_important": 0,
+    "declined_to_judge_rulings": {
+      "postgres": "covered by isolated full162; upgrades/downgrades/readiness/replay and concurrent origin included",
+      "full_suite_and_architecture": "covered by committed archive results above",
+      "live_billing_quality": "out of approved offline block; historical latency failure retained",
+      "cross_process_and_deployment": "not accepted; one-process scope, defaults off"
+    }
+  },
+  "additional_reproduced_fix": [
+    {
+      "cause": "HTTP503 without headers escaped typed transient classification",
+      "red": 1,
+      "green": 1,
+      "commit": "a432247"
+    },
+    {
+      "cause": "Future.result woke before done callback; next sequential call could be rejected and stale cleanup must not clear a new invocation",
+      "red": 1,
+      "green": 1,
+      "commit": "bbb0c1f"
+    }
+  ],
+  "campaign": {
+    "generate_reserved": 18,
+    "count_reserved": 18,
+    "microusd_reserved": 59400
+  },
+  "new_api_calls": 0,
+  "source_activation_changes": [],
+  "b05_behavior_files_changed": [],
+  "dependencies_added": [],
+  "policy": {
+    "version": "b07-resilience-1",
+    "total_seconds": 3,
+    "finalization_reserve_seconds": 0.2,
+    "count_cap_seconds": 0.6,
+    "minimum_outbound_window_seconds": 0.6,
+    "provider_workers": 2,
+    "control_workers": 2,
+    "failure_threshold": 2,
+    "failure_window_seconds": 30,
+    "cooldown_seconds": 30,
+    "initial_state": "HALF_OPEN",
+    "processes": 1,
+    "retry": 0,
+    "provider_switch": 0
+  },
+  "residual_case_ids": [],
+  "limits": [
+    "40 fault cases and96 baseline cases are author-labelled software logic; not human model-quality evaluation",
+    "No new real provider request: cannot claim provider generation completes in3s",
+    "Thread timeout does not cancel physical I/O; leases retained until completion; no durable late-usage reconciliation",
+    "Circuit and capacity are process-local; multiple workers/replicas not accepted",
+    "OS scheduling or DB/network stalls are not hard-real-time guarantees; total3s budget not increased"
+  ],
+  "skips": {
+    "non_db": "3 absent M1 bundles and1 absent processed dataset in source archive",
+    "integration": "14 opt-in B05 experiments and1 paid-provider B07 live test; not run"
+  },
+  "evidence": {
+    "audit": "reports/local/b07-resilience-bbb0c1f/audit.json",
+    "unit": "reports/local/b07-resilience-bbb0c1f/nonintegration.log",
+    "postgres": "reports/local/b07-resilience-bbb0c1f/postgres/pytest.txt",
+    "cases": "reports/B07_PROVIDER_RESILIENCE_CASES.csv"
+  }
+}
