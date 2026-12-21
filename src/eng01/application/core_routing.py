@@ -10,7 +10,7 @@ from typing import Literal, Protocol
 
 from eng01.contracts import (
     ActionRecommendation, AgentState, ToolCallReceipt, CaseInput, CaseMessage, CaseRoutingResult, CaseSource,
-    ComponentVersions, CoreReferenceContext, GateResult, GatesSnapshot, MlStatus, ProcessingStatus,
+    ComponentVersions, CoreReferenceContext, Explanation, GateResult, GatesSnapshot, MlStatus, ProcessingStatus,
     RiskLevel, RiskMaturity, Source, TargetResult, TraceEvent,
 )
 from eng01.domain import CoreCaseEvaluation, CoreTargetEvaluation, evaluate_core_case
@@ -285,6 +285,10 @@ def _render_explanation(
     port = explanation_port or DefaultExplanationPort()
     try:
         text = port.render(target_result)
+        if isinstance(text,Explanation):
+            from .core_llm_explanation import explanation_text
+            return target_result.model_copy(update={"explanation":explanation_text(text),
+                "explanation_fallback_used":text.generation_mode=="DETERMINISTIC_FALLBACK"})
         if not _text(text):
             raise ValueError("Empty explanation")
         return target_result.model_copy(update={"explanation": text, "explanation_fallback_used": False})

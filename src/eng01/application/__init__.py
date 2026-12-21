@@ -34,3 +34,5 @@ from .knowledge_index import build_vector_index
 from .embedding_ports import EmbeddingProvider
 from .agent_tools import AgentToolRegistry
 from .agent_runtime import b06_session, b06_service
+from .llm_explanation import LlmExplanationService
+from .core_llm_explanation import CoreLlmExplanationPort

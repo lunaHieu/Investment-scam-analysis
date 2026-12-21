@@ -2,7 +2,7 @@
 from fastapi import HTTPException
 
 from eng01.application import CoreMissing, CoreConflict, CoreUnavailable
-from eng01.contracts import CoreAnswer, CoreEvaluate, CoreReceipt, CoreTimeline, CoreFactUpdate, AgentState
+from eng01.contracts import CoreAnswer, CoreEvaluate, CoreReceipt, CoreTimeline, CoreFactUpdate, AgentState,CoreExplain,CoreExplanationReceipt
 from .verification import Bearer, Key, authenticate_bearer
 
 
@@ -16,6 +16,8 @@ def register_core_session(app, service):
                 return service.timeline(request_id, token)
             if action == "FACT_READ":
                 return service.facts(request_id, token)
+            if action == "EXPLAIN":
+                return service.explain(request_id,token,payload)
             return service.execute(action, request_id, token, key, payload)
         except CoreMissing:
             raise HTTPException(404, "CORE session unavailable") from None
@@ -56,3 +58,7 @@ def register_core_session(app, service):
     @app.post(prefix + "/facts", response_model=CoreReceipt, include_in_schema=False)
     def update_facts(request_id: str, payload: CoreFactUpdate, credential: Bearer, key: Key):
         return run("FACTS", request_id, credential, key, payload)
+
+    @app.post(prefix + "/explanation", response_model=CoreExplanationReceipt, include_in_schema=False)
+    def explanation(request_id:str,payload:CoreExplain,credential:Bearer):
+        return run("EXPLAIN",request_id,credential,payload=payload)
