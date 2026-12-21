@@ -35,12 +35,12 @@ B07.01,Khoanh dữ liệu cho LLM,Agent/LLM + BE,B05.12 B06.04,PY,AGK-05,prompt-
 B07.02,Kiểm từng phát biểu,Agent/LLM + BE,B07.01,PY,AGK-05,grounding,SOFTWARE_VERIFIED,5ff1b44,reports/B07_GEMINI_SCHEMA_FIX.md
 B07.03,Sổ lượt gọi,Agent/LLM + BE,B07.02,PG,AGK-05,llm-ledger,SOFTWARE_VERIFIED,5ff1b44,reports/B07_GEMINI_SCHEMA_FIX.md
 B07.04,Đối chiếu provider,Agent/LLM + BE,B07.03,PG,AGK-05,llm-eval,PARTIAL_RESILIENCE_SOFTWARE_VERIFIED_QUALITY_PENDING,bbb0c1f,reports/B07_PROVIDER_RESILIENCE.md
-B08.01,Hợp nhất hợp đồng,BE,B02.04 B03.04 B06.04 B07.04,PY,FND-02 FND-04 BE-01,api-contract,PLANNED,,
-B08.02,Nối factory và quyền,BE,B08.01,PG,BE-03 BE-11,runtime,PLANNED,,
-B08.03,Quản trị nguồn và bản phát hành,BE,B08.02,PG,FND-03 AGK-06,release-admin,PLANNED,,
-B08.04,Xử lý lô,BE,B08.03,PG,BE-04,batch,PLANNED,,
-B08.05,Quyền lưu và theo dõi,BE,B08.04,PG,BE-06 BE-10,retention,PLANNED,,
-B08.06,Adapter MFI,BE,B08.05,PY,INT-01 INT-02 CAS-08,mfi,PLANNED,,
+B08.01,Hợp nhất hợp đồng,BE,B02.04 B03.04 B06.04 B07.04,PY,FND-02 FND-04 BE-01,api-contract,SOFTWARE_VERIFIED,ea02df4,reports/B08_IMPLEMENTATION.md
+B08.02,Nối factory và quyền,BE,B08.01,PG,BE-03 BE-11,runtime,SOFTWARE_VERIFIED,ea02df4,reports/B08_IMPLEMENTATION.md
+B08.03,Quản trị nguồn và bản phát hành,BE,B08.02,PG,FND-03 AGK-06,release-admin,SOFTWARE_VERIFIED,ea02df4,reports/B08_IMPLEMENTATION.md
+B08.04,Xử lý lô,BE,B08.03,PG,BE-04,batch,SOFTWARE_VERIFIED,ea02df4,reports/B08_IMPLEMENTATION.md
+B08.05,Quyền lưu và theo dõi,BE,B08.04,PG,BE-06 BE-10,retention,SOFTWARE_VERIFIED,ea02df4,reports/B08_IMPLEMENTATION.md
+B08.06,Adapter MFI,BE,B08.05,PY,INT-01 INT-02 CAS-08,mfi,SOFTWARE_VERIFIED_MFI_LIVE_NOT_RUN,ea02df4,reports/B08_IMPLEMENTATION.md
 B09.01,U01 User — Kiểm tra lời mời,FE + BE,B06.04 B08.06,UI,FE-01 FE-02 CAS-06,U01,PLANNED,,
 B09.02,U02 User — Bổ sung ngữ cảnh,FE + BE,B09.01,UI,FE-02,U02,PLANNED,,
 B09.03,U03 User — Phiếu đánh giá,FE + BE,B09.02,UI,FE-01,U03,PLANNED,,

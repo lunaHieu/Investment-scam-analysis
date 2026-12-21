@@ -1,4 +1,6 @@
-> B07: provider resilience SOFTWARE_VERIFIED trênbbb0c1f; live latency và chất lượng vẫn chưa đạt, các mặc định tắt. [Báo cáo](../../reports/B07_PROVIDER_RESILIENCE.md). B08 có thể tiếp tục phần mềm theo trạng thái capability/fallback sau khi duyệt phương án.
+> B08.01–06 đã kiểm phần mềm trên `ea02df4`. [Báo cáo B08](../../reports/B08_IMPLEMENTATION.md). Chưa kiểm bên nhận MFI thật. B09 chờ duyệt phương án.
+
+> B07: provider resilience SOFTWARE_VERIFIED trênbbb0c1f; live latency và chất lượng vẫn chưa đạt, các mặc định tắt. [Báo cáo](../../reports/B07_PROVIDER_RESILIENCE.md).
 
 > Cập nhật sau B00: B06.01–04 đã kiểm phần mềm tại bc2692c; chất lượng hội thoại vẫn chưa đạt cổng AG-01, mặc định tắt. [Báo cáo B06](../../reports/B06_IMPLEMENTATION.md). Mô tả baseline bên dưới được giữ để truy vết.
 
