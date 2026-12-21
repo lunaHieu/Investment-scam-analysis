@@ -53,3 +53,5 @@ from .reference_requirements import ReferenceRequirement, RequirementSupport
 from .agent_runtime import AgentFact, AgentFactUpdate, AgentState, AgentStateDelta
 from .agent_runtime import ToolCallRequest, ToolCallReceipt, ToolResult
 from .agent_runtime import CoreFactUpdate
+from .llm_generation import (AllowedClaim, GroundedGenerationRequest, GroundedExplanationDraft, GenerationResponse, GenerationAttempt)
+from .llm_generation import CoreExplain,CoreExplanationReceipt
