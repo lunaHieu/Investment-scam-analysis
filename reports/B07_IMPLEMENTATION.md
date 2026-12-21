@@ -1,6 +1,8 @@
+> Paid smoke mới nhất trên7fbaef9: **0/8 diễn giải hợp lệ, LIVE_SMOKE_FAILED**, schema bị Gemini từ chối HTTP400 vì quá nhiều trạng thái. Key/count hoạt động; đã dừng ở cap8, không bật mặc định. [Báo cáo](B07_LIVE_SMOKE.md). Full-suite27a562a bên dưới là bằng chứng lịch sử, không phải lần chạy lại toàn dự án trên7fbaef9.
+
 # B07 — Diễn giải LLM có kiểm soát
 
-**B07.01–03: SOFTWARE_VERIFIED. B07.04: PARTIAL. LIVE_NOT_RUN / QUALITY_NOT_QUALIFIED / NOT_ACTIVATED.** Source `27a562a`, baseline `d527a06`, nhánh `feature/b07-grounded-llm`. Chủ dự án đã duyệt trọn phương án, ngân sách10USD/1000generate +1000count, DB test riêng và migration mới. Chưa push/merge.
+**B07.01–03: SOFTWARE_VERIFIED. B07.04: PARTIAL. LIVE_SMOKE_FAILED / QUALITY_NOT_QUALIFIED / NOT_ACTIVATED.** Source `27a562a`, baseline `d527a06`, nhánh `feature/b07-grounded-llm`. Chủ dự án đã duyệt trọn phương án, ngân sách10USD/1000generate +1000count, DB test riêng và migration mới. Chưa push/merge.
 
 ## Đã triển khai
 
@@ -22,7 +24,7 @@ Log/archive trên E: `reports/local/tasks/B07/committed-27a562a/`. Kết quả c
 | PostgreSQL thật |157 PASS,15 SKIP,4.624 deselected; PostgreSQL17.12/pgvector1.0.0/migration0014, gồm9 ca B07 |
 | Architecture / contracts / FE | Architecture PASS, export khớp source; TypeScript PASS,15/15 client tests, production build PASS; ba browser mode cũ đạt trong integration |
 | Review độc lập toàn nhánh | Ba Important, cả ba đã có test tái hiện đỏ rồi xanh |
-| Provider thật | Chưa chạy; chủ dự án đang cấu hình và sẽ xác nhận |
+| Provider thật | Đã thử8 lượt Gemini;0 output hợp lệ, lỗi schemaHTTP400. Xem báo cáo live; chưa đạt smoke |
 | Benchmark/utility300 | Chưa có cohort và review đủ điều kiện; không có chỉ số chất lượng model |
 
 Bốn skip không tích hợp do thiếu M1 bundle/processed dataset trong archive.15 integration skip gồm14 benchmark B05 opt-in và1 paid B07 live; không coi skip là PASS hoặc tự chạy benchmark B05.
@@ -45,7 +47,7 @@ Không tạo thêm tập holdout để che lỗi; các ca review là hồi quy b
 
 ## Phần chưa hoàn tất và bước tiếp theo
 
-1. Chờ xác nhận cấu hình provider riêng rồi chạy tối đa8 smoke/provider trong đúng ngân sách, báo metadata/usage thực hoặc null. Không tự bật billing và không tự coi Free Tier là Paid.
+1. Đã có cấu hình riêng và đã dùng8/8 smoke Gemini; cần xử lý wire schema quá phức tạp và nghiệm thu đợt smoke bổ sung theo kế hoạch được duyệt. Không reset campaign/cấp thêm lượt để che lỗi; chưa có smoke OpenAI do chưa cấu hình.
 2. Chưa có60 nhóm dev và300 nhóm final độc lập đã review. Gói local hiện chỉ là inventory38 chủ đề cùng phiếu trống, không phải300 ca đủ chuẩn. Chuẩn bị cohort có căn cứ, review theo lô, khóa gold/config; sau đó hoàn thiện runner cohort, paired utility và phase latency theo [protocol](B07_EVALUATION_PROTOCOL.md). Không gọi runner smoke hiện tại là benchmark đủ ngưỡng.
 3. B08 có thể làm phần capability/hợp đồng và trạng thái unavailable dựa trên phần mềm hiện có. Đưa phương án B08 để chủ dự án duyệt trước khi triển khai. Không quay lại vòng sửa nhỏ B05.
 

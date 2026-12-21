@@ -3,7 +3,7 @@
   "base_commit": "d527a06",
   "branch": "feature/b07-grounded-llm",
   "archive": "reports/local/tasks/B07/committed-27a562a/source",
-  "status": "SOFTWARE_VERIFIED_LIVE_AND_QUALITY_PENDING",
+  "status": "SOFTWARE_VERIFIED_LIVE_SMOKE_FAILED_NOT_ACTIVATED",
   "python_non_integration": {
     "exit_code": 0,
     "passed": 4620,
@@ -62,12 +62,14 @@
     ]
   },
   "live": {
-    "status": "NOT_RUN_AWAITING_OWNER_CONFIG_CONFIRMATION",
-    "generate_calls": 0,
-    "token_count_http_calls": 0,
+    "status": "LIVE_SMOKE_FAILED_SCHEMA_STATE_SPACE",
+    "app_generate_dispatch_reservations": 8,
+    "token_count_http_calls": 8,
     "actual_usage": null,
     "billed_cost": null,
-    "quality": "NOT_QUALIFIED"
+    "worst_case_reserve_usd": 0.0264,
+    "quality": "NOT_QUALIFIED",
+    "evidence": "reports/B07_LIVE_SMOKE.json"
   },
   "cohort": {
     "topic_inventory": 38,
@@ -105,5 +107,6 @@
   ],
   "source_activation_changes": [],
   "b05_behavior_files_changed": [],
-  "dependency_changes": []
+  "dependency_changes": [],
+  "latest_live_source_commit": "7fbaef9"
 }

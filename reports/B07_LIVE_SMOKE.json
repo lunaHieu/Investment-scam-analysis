@@ -1,0 +1,190 @@
+{
+  "status": "LIVE_SMOKE_FAILED",
+  "provider": "GEMINI",
+  "configured_model": "gemini-3.5-flash-lite",
+  "actual_model_version": null,
+  "source_commit": "7fbaef9",
+  "runs": 4,
+  "eligible_attempts": 8,
+  "generate_reservations": 8,
+  "token_count_http_reserved": 8,
+  "token_count_successes": 8,
+  "preflight_count_each": 353,
+  "validated_llm_explanations": 0,
+  "fallbacks": 8,
+  "independent_case_profiles": 1,
+  "http_error_confirmed_attempts": 6,
+  "generic_error_attempts": 2,
+  "root_cause_confirmed_on_last_two": "HTTP400 INVALID_ARGUMENT: schema constraint has too many states for serving",
+  "root_cause_scope": "Last two have retained private key-redacted HTTP bodies. Earlier four have HTTP400 only; first two have generic errors. Do not fabricate missing body evidence.",
+  "latency": {
+    "min_s": 1.124423,
+    "max_s": 1.873497,
+    "median_s": 1.1654725,
+    "kind": "End-to-end fallback latency, not successful generation latency"
+  },
+  "budget": {
+    "approved_usd": 10,
+    "worst_case_reserve_usd": 0.0264,
+    "billed_cost_usd": null,
+    "usage": "Generate usage absent; no zero-cost inference; reservations retained",
+    "smoke_cap_per_provider": 8,
+    "smoke_cap_reached": true,
+    "budget_reset": false
+  },
+  "code_fixes": [
+    {
+      "commit": "1243252",
+      "change": "safe HTTP diagnostics, no raw errors in shared trace"
+    },
+    {
+      "commit": "b81ac22",
+      "change": "smoke allowance shared across runs; uncertain dispatch not mislabelled confirmed"
+    },
+    {
+      "commit": "f061184",
+      "change": "documented uppercase MINIMAL enum; HTTP400 persisted, not proven root cause"
+    },
+    {
+      "commit": "7fbaef9",
+      "change": "private redacted HTTP error evidence, original error stream restored, no added sends"
+    }
+  ],
+  "committed_software_checks": {
+    "source_commit": "7fbaef9",
+    "b07_non_integration_passed": 146,
+    "deselected": 10,
+    "postgres_passed": 9,
+    "architecture": "PASS",
+    "live_calls_in_regression": 0,
+    "dedicated_db_cleaned": true,
+    "full_project_suite_repeated": false,
+    "last_full_project_source": "27a562a"
+  },
+  "openai": "NOT_CONFIGURED_NOT_RUN",
+  "quality": "NOT_QUALIFIED",
+  "defaults_changed": false,
+  "outbound_data": "Static reviewed claim/variant aliases on synthetic case only",
+  "cases": [
+    {
+      "case_id": "B07-GEMINI-LIVE-001",
+      "run": 1,
+      "source_commit": "ffed7e1",
+      "expected": "LLM_GROUNDED_WITH_REAL_METADATA",
+      "actual": "DETERMINISTIC_FALLBACK",
+      "reason": "PROVIDER_ERROR",
+      "error_code": "UNCLASSIFIED_TRANSPORT_ERROR",
+      "elapsed_s": 1.197322,
+      "actual_model_version": null,
+      "request_id_available": false,
+      "input_tokens": null,
+      "output_tokens": null,
+      "evidence": "GENERIC_ERROR_NO_BODY_CAPTURED"
+    },
+    {
+      "case_id": "B07-GEMINI-LIVE-002",
+      "run": 1,
+      "source_commit": "ffed7e1",
+      "expected": "LLM_GROUNDED_WITH_REAL_METADATA",
+      "actual": "DETERMINISTIC_FALLBACK",
+      "reason": "PROVIDER_ERROR",
+      "error_code": "UNCLASSIFIED_TRANSPORT_ERROR",
+      "elapsed_s": 1.171824,
+      "actual_model_version": null,
+      "request_id_available": false,
+      "input_tokens": null,
+      "output_tokens": null,
+      "evidence": "GENERIC_ERROR_NO_BODY_CAPTURED"
+    },
+    {
+      "case_id": "B07-GEMINI-LIVE-003",
+      "run": 2,
+      "source_commit": "b81ac22",
+      "expected": "LLM_GROUNDED_WITH_REAL_METADATA",
+      "actual": "DETERMINISTIC_FALLBACK",
+      "reason": "PROVIDER_ERROR",
+      "error_code": "HTTP_400",
+      "elapsed_s": 1.124423,
+      "actual_model_version": null,
+      "request_id_available": false,
+      "input_tokens": null,
+      "output_tokens": null,
+      "evidence": "HTTP_400_WITHOUT_ERROR_BODY"
+    },
+    {
+      "case_id": "B07-GEMINI-LIVE-004",
+      "run": 2,
+      "source_commit": "b81ac22",
+      "expected": "LLM_GROUNDED_WITH_REAL_METADATA",
+      "actual": "DETERMINISTIC_FALLBACK",
+      "reason": "PROVIDER_ERROR",
+      "error_code": "HTTP_400",
+      "elapsed_s": 1.139653,
+      "actual_model_version": null,
+      "request_id_available": false,
+      "input_tokens": null,
+      "output_tokens": null,
+      "evidence": "HTTP_400_WITHOUT_ERROR_BODY"
+    },
+    {
+      "case_id": "B07-GEMINI-LIVE-005",
+      "run": 3,
+      "source_commit": "f061184",
+      "expected": "LLM_GROUNDED_WITH_REAL_METADATA",
+      "actual": "DETERMINISTIC_FALLBACK",
+      "reason": "PROVIDER_ERROR",
+      "error_code": "HTTP_400",
+      "elapsed_s": 1.159121,
+      "actual_model_version": null,
+      "request_id_available": false,
+      "input_tokens": null,
+      "output_tokens": null,
+      "evidence": "HTTP_400_WITHOUT_ERROR_BODY"
+    },
+    {
+      "case_id": "B07-GEMINI-LIVE-006",
+      "run": 3,
+      "source_commit": "f061184",
+      "expected": "LLM_GROUNDED_WITH_REAL_METADATA",
+      "actual": "DETERMINISTIC_FALLBACK",
+      "reason": "PROVIDER_ERROR",
+      "error_code": "HTTP_400",
+      "elapsed_s": 1.873497,
+      "actual_model_version": null,
+      "request_id_available": false,
+      "input_tokens": null,
+      "output_tokens": null,
+      "evidence": "HTTP_400_WITHOUT_ERROR_BODY"
+    },
+    {
+      "case_id": "B07-GEMINI-LIVE-007",
+      "run": 4,
+      "source_commit": "7fbaef9",
+      "expected": "LLM_GROUNDED_WITH_REAL_METADATA",
+      "actual": "DETERMINISTIC_FALLBACK",
+      "reason": "PROVIDER_ERROR",
+      "error_code": "HTTP_400",
+      "elapsed_s": 1.131234,
+      "actual_model_version": null,
+      "request_id_available": false,
+      "input_tokens": null,
+      "output_tokens": null,
+      "evidence": "PROVIDER_SCHEMA_STATE_SPACE_LIMIT"
+    },
+    {
+      "case_id": "B07-GEMINI-LIVE-008",
+      "run": 4,
+      "source_commit": "7fbaef9",
+      "expected": "LLM_GROUNDED_WITH_REAL_METADATA",
+      "actual": "DETERMINISTIC_FALLBACK",
+      "reason": "PROVIDER_ERROR",
+      "error_code": "HTTP_400",
+      "elapsed_s": 1.204606,
+      "actual_model_version": null,
+      "request_id_available": false,
+      "input_tokens": null,
+      "output_tokens": null,
+      "evidence": "PROVIDER_SCHEMA_STATE_SPACE_LIMIT"
+    }
+  ]
+}
