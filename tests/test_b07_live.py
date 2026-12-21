@@ -9,7 +9,7 @@ from sqlalchemy import text
 from eng01.application import LlmExplanationService,b06_service
 from eng01.infrastructure import RestLanguageModelProvider,PostgresGenerationStore,GenerationCampaignBudget,CampaignTransport
 from eng01.infrastructure.core_session_store import PostgresCoreSessionStore
-from eng01.agent import build_generation_request
+from eng01.agent import build_generation_request,build_llm_prompt,draft_schema
 from eng01.contracts import CoreEvaluate
 from tests.test_core_021_postgres import db,owner_case
 from tests.test_core_020_b2_b3 import _c01_case
@@ -42,7 +42,7 @@ def test_live_smoke_fictional_data(db,monkeypatch):
     monkeypatch.setattr(wire,'build_opener',observed_opener)
     campaign=GenerationCampaignBudget(os.environ["B07_CAMPAIGN_FILE"])
     raw_responses=[]
-    transport=CampaignTransport(campaign,provider_name)
+    transport=CampaignTransport(campaign,provider_name,provider_generate_cap=int(os.environ['B07_SMOKE_TOTAL_CAP']))
     def capture(url,headers,body,timeout):
         response,meta=transport(url,headers,body,timeout)
         if not (url.endswith(":countTokens") or url.endswith("/input_tokens")):
@@ -66,7 +66,14 @@ def test_live_smoke_fictional_data(db,monkeypatch):
         ledger=PostgresGenerationStore(runtime,row["request_id"],sha256(token.encode()).hexdigest())
         service=LlmExplanationService(provider,ledger,enabled=True,authorize=ledger.authorized)
         before=monotonic();result=service.explain(request);elapsed=monotonic()-before
+        if i==0:
+            budget_before=json.loads(campaign.path.read_text('utf8'))
+            replay=service.explain(request)
+            assert replay==result
+            assert json.loads(campaign.path.read_text('utf8'))==budget_before
         with admin.connect() as conn:
+            assert conn.execute(text('SELECT snapshot FROM core_sessions WHERE request_id=:r'),
+                {'r':row['request_id']}).scalar_one()==snapshot
             attempt=conn.execute(text("SELECT status,usage,count_started FROM llm_generation_attempts WHERE request_id=:r"),
                 {"r":row["request_id"]}).mappings().first()
         usage=dict(attempt["usage"] or {}) if attempt else {}
@@ -74,6 +81,12 @@ def test_live_smoke_fictional_data(db,monkeypatch):
         sent=bool(attempt and attempt["status"] in ("SENT","SUCCEEDED","SENT_UNCONFIRMED")
                   or usage.get("status") in ("OK","REFUSED","ERROR","TIMEOUT"))
         records.append({"provider":provider_name,"model":provider.model,"case_group":"fictional-c01-smoke",
+            "wire_schema_sha256":sha256(json.dumps(provider.payload(request)['generationConfig']['responseJsonSchema'] if provider_name=='GEMINI'
+                else provider.payload(request)['text']['format']['schema'],sort_keys=True,separators=(',',':')).encode()).hexdigest(),
+            "server_schema_sha256":sha256(json.dumps(draft_schema(),sort_keys=True,separators=(',',':')).encode()).hexdigest(),
+            "payload_sha256":sha256(json.dumps(provider.payload(request),ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest(),
+            "prompt_sha256":sha256(build_llm_prompt(request).encode()).hexdigest(),
+            "replay_checked":i==0,"core_snapshot_unchanged":True,
             "origin_turn_id":f"smoke-{i}","generate_sent":sent,"generation_mode":result.generation_mode,
             "dispatch_certainty":("RESPONSE_OBSERVED" if usage.get('request_id') or usage.get('model_version') else
                 "HTTP_ERROR_OBSERVED" if str(usage.get('error_code','')).startswith('HTTP_') else "APP_DISPATCH_RESERVED_OR_UNKNOWN"),

@@ -31,11 +31,15 @@ class GenerationCampaignBudget:
                 os.replace(tmp,self.path)
             finally:
                 if lock.exists() and lock.read_text("ascii")==nonce:lock.unlink()
-    def reserve_generate(self,call_id,provider):
+    def reserve_generate(self,call_id,provider,*,provider_cap=None):
         price={"GEMINI":3300,"OPENAI":7200}.get(provider)
         if price is None or not call_id or len(call_id)>160:raise ValueError("Unapproved dispatch")
+        if provider_cap is not None and (type(provider_cap) is not int or not 1<=provider_cap<=1000):
+            raise ValueError('Invalid provider cap')
         with self._data() as data:
             if call_id in data["generations"]:raise ValueError("Dispatch already reserved")
+            if provider_cap is not None and sum(g['provider']==provider for g in data['generations'].values())>=provider_cap:
+                raise ValueError('Provider smoke cap exhausted')
             if data["generate_reserved"]>=1000 or data["microusd_reserved"]+price>10000000:
                 raise ValueError("Campaign cap exhausted")
             data["generations"][call_id]={"provider":provider,"reserve_microusd":price}
@@ -55,8 +59,9 @@ class GenerationCampaignBudget:
             if key not in data["counts"]:raise ValueError("No count reservation")
             data["counts"][key]=count
 class CampaignTransport:
-    def __init__(self,budget,provider,transport=post_json):
+    def __init__(self,budget,provider,transport=post_json,*,provider_generate_cap=None):
         self.budget,self.provider,self.transport=budget,provider,transport
+        self.provider_generate_cap=provider_generate_cap
     def __call__(self,url,headers,body,timeout):
         started=monotonic()
         def remaining():
@@ -74,5 +79,5 @@ class CampaignTransport:
             result,meta=self.transport(url,headers,body,remaining())
             self.budget.finish_count(key,result.get(field))
             return result,meta
-        self.budget.reserve_generate(headers.get("X-Client-Request-Id"),self.provider)
+        self.budget.reserve_generate(headers.get("X-Client-Request-Id"),self.provider,provider_cap=self.provider_generate_cap)
         return self.transport(url,headers,body,remaining())
