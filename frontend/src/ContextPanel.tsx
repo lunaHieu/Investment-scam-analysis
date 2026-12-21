@@ -1,15 +1,14 @@
 import {useState} from 'react'
-import {answer,changeFact,type Fact} from './product-api'
+import {cleanTarget,describe,fieldNames as fields,answer,changeFact,type Fact} from './product-api'
 import type {Target,Timeline} from './core-api'
 
 type SavedFact=Fact & {value:string|boolean|null;status:string;case_id:string;owner_id:string}
 export type State={facts:SavedFact[];case_id:string;owner_id:string;schema_version:string}
 export type Operation={action:string;target_id:string;field:string;value:string|null;fact_id?:string}
-const fields:Record<string,string>={fee:'Khoản phí',actor:'Người liên quan',recipient:'Người nhận',target:'Khoản đầu tư',source:'Nguồn',time:'Thời điểm',obligation:'Nghĩa vụ'}
 export function ContextPanel({timeline:t,target:q,send,defer,busy,value,set}:{timeline:Timeline;target:Target;send:(s:string)=>void;defer:()=>void;busy:boolean;value:string;set:(s:string)=>void}){
   const r=t.receipt.result
   return <div className="layout"><form className="paper" onSubmit={e=>{e.preventDefault();if(value.trim())send(value)}}>
-    <p className="eyeline">Khoản {q.target_id} · {r.turns_used} / {r.max_turns} lượt đã dùng</p>
+    <p className="eyeline">{cleanTarget(q.target_id)} · {r.turns_used} / {r.max_turns} lượt đã dùng</p>
     <h2 id="prompt" data-target={q.target_id} tabIndex={-1}>{q.pending_question_prompt}</h2>
     <p>Cần làm rõ {fields[q.pending_question_field||'']?.toLowerCase()||'thông tin của khoản này'}. Phản hồi sẽ được lưu dưới dạng lời khai và có thể thay đổi đánh giá.</p>
     <label>Câu trả lời<textarea rows={4} value={value} onChange={e=>set(e.target.value)} disabled={busy}/></label>
@@ -18,7 +17,7 @@ export function ContextPanel({timeline:t,target:q,send,defer,busy,value,set}:{ti
       <button type="button" disabled={busy} onClick={()=>send(answer('skip'))}>Bỏ qua</button>
       <button type="button" disabled={busy} onClick={defer}>Để sau</button></div>
     <small>“Để sau” giữ câu hỏi trong thời hạn hồ sơ. Hai lựa chọn còn lại gửi một lượt.</small>
-  </form><aside><h2>Dữ kiện đang xét</h2><p>{q.explanation}</p>
+  </form><aside><h2>Dữ kiện đang xét</h2><p>{describe(q.processing_reason,q.explanation)}</p>
     {q.missing_facts.map(k=><p key={k}>Chưa rõ · {fields[k]||k}</p>)}
     {q.conflicts.map(k=><p key={k}>Mâu thuẫn · {fields[k]||k}</p>)}
     <details><summary>Nguồn gốc</summary>{t.case_input.sources.map(s=><p key={s.source.source_id}>{s.source.content}</p>)}</details>

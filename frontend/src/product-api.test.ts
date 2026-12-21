@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {createElement} from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
-import {buildCaseInput, source, answer, changeFact, riskText, canUseCore, route, current, isExpired, transaction, referenceLabel} from './product-api.ts'
+import {suggestKind, describe, cleanTarget, buildCaseInput, source, answer, changeFact, riskText, canUseCore, route, current, isExpired, transaction, referenceLabel} from './product-api.ts'
 import {markedSource} from './core-api.ts'
 import {downloadCase} from './case-api.ts'
 
@@ -43,3 +43,11 @@ test('U05-07',()=>assert.equal(canUseCore({capabilities:[{name:'agent',state:'UN
 test('U05-08',()=>assert.throws(()=>buildCaseInput([source('url','javascript:void(0)')],'q')))
 test('U05-09',()=>assert.equal(renderToStaticMarkup(createElement('pre',null,'<img>')),'<pre>&lt;img&gt;</pre>'))
 test('U05-10',()=>assert.equal(route('#other'),'user-analysis'))
+
+test('HAX 11/13/14: explain uncertainty and only suggest after opt-in and repeated actions',()=>{
+ assert.equal(cleanTarget('DEFAULT_TARGET'),'Khoản đang xét')
+ assert.match(describe('MISSING_DECIDING_FACT','raw'),/chưa đủ/i)
+ assert.equal(suggestKind(false,['url','url']),null)
+ assert.equal(suggestKind(true,['event','url']),null)
+ assert.equal(suggestKind(true,['message','url','url']),'url')
+})

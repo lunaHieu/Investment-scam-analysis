@@ -74,3 +74,21 @@ export function referenceLabel(status:string){
   const state=({ACTIVE:'Còn quyền sử dụng',REVOKED:'Đã thu hồi',RIGHTS_EXPIRED:'Đã hết quyền sử dụng'} as Record<string,string>)[status]
   return (state||'Chưa kiểm được quyền nguồn')+' · Chỉ tham khảo, không xác minh vụ việc.'
 }
+
+export function cleanTarget(id:string){
+  return id==='DEFAULT_TARGET'?'Khoản đang xét':'Khoản '+id
+}
+export function describe(reason:string,original:string){
+  const reasons:Record<string,string>={
+    MISSING_DECIDING_FACT:'Chưa đủ dữ kiện để chốt mức rủi ro. Hãy đối chiếu đoạn gốc và bổ sung điều còn thiếu.',
+    BUDGET_EXHAUSTED:'Đã dùng hết lượt hỏi. Hãy xem lại dữ kiện trước khi quyết định.',
+    BUDGET_EXHAUSTED_OR_ALREADY_ASKED:'Không còn câu hỏi mới có thể gửi trong phiên này.',
+    CONFLICTING_FACTS:'Thông tin đang mâu thuẫn. Hãy kiểm tra và sửa dữ kiện liên quan.'
+  }
+  return reasons[reason]||(/^Khoản .*: trạng thái [A-Z_]+ /.test(original)?'Xem các dấu hiệu và thông tin còn thiếu của khoản này.':original||'Chưa có giải thích cho khoản này.')
+}
+export function suggestKind(enabled:boolean,recent:Kind[]):Kind|null {
+  const last=recent.at(-1)
+  return enabled&&last&&recent.at(-2)===last?last:null
+}
+export const fieldNames:Record<string,string>={fee:'Khoản phí',actor:'Người liên quan',recipient:'Người nhận',target:'Khoản đầu tư',source:'Nguồn',time:'Thời điểm',obligation:'Nghĩa vụ'}

@@ -15,8 +15,8 @@ export function editable(c:CaseInput):Draft[]{
       amount:e?.amount??'',currency:e?.currency??'VND',simulated:e?.provenance==='SIMULATED',urlId:w?.url_source_id??'none'}
   })
 }
-type Props={rows:Draft[];set:(rows:Draft[])=>void;submit:()=>void;cancel?:()=>void;core:boolean;busy:boolean;connected:boolean;error:string}
-export function SourceEditor({rows,set,submit,cancel,core,busy,connected,error}:Props){
+type Props={suggestion:Kind|null;rows:Draft[];set:(rows:Draft[])=>void;submit:()=>void;cancel?:()=>void;core:boolean;busy:boolean;connected:boolean;error:string}
+export function SourceEditor({suggestion,rows,set,submit,cancel,core,busy,connected,error}:Props){
   const count=rows.reduce((n,r)=>n+(r.kind==='url'?0:Array.from(r.content).length),0)
   const urls=rows.filter(r=>r.kind==='url')
   return <div className="layout"><form className="paper" onSubmit={e=>{e.preventDefault();submit()}}>
@@ -54,6 +54,8 @@ export function SourceEditor({rows,set,submit,cancel,core,busy,connected,error}:
     <h2>Nguồn đã thêm</h2>
     <ol>{rows.map(r=><li key={r.id}>{names[r.kind]} {r.simulated?'· Mô phỏng':r.speaker||''}</li>)}</ol>
     <p>{core?'Tin và liên kết đầu tiên là nguồn chính. Phiên thử nghiệm nhận toàn bộ nguồn.':'Khi chưa mở phiên thử nghiệm, chỉ lưu một văn bản và một liên kết.'}</p>
+    {core&&suggestion&&<div><p>Bạn vừa thêm loại nguồn này hai lần trong phiên.</p>
+      <button type="button" disabled={busy} onClick={()=>set([...rows,source(suggestion)])}>Thêm tiếp {names[suggestion].toLowerCase()}</button></div>}
     <p id="privacy">Che mật khẩu, mã xác thực và số tài khoản trước khi gửi. Hệ thống không mở liên kết hay truy cập ngân hàng.</p>
     <p>Chỉ lưu bản nháp trong tab này. Tải lại sẽ mất nội dung chưa gửi.</p>
   </aside></div>

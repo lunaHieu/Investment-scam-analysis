@@ -30,7 +30,7 @@ try{
  await screen(360);await fits();await b.screenshot('entry-mobile.png');observations.push('U01-11')
  await js("document.querySelectorAll('.add')[3].focus()");await tab()
  await check('U01-12',"document.activeElement.id==='submit'")
- await screen(1440);await b.screenshot('entry.png')
+ await screen(1440);await js("scrollTo(0,0)");await b.screenshot('entry.png')
  await js("document.querySelector('#submit').click();document.querySelector('#submit')?.click()")
  await wait("document.querySelector('#prompt')")
  assert.equal(writes.filter(x=>x.endsWith('case-assessments')).length,1);observations.push('U01-05')
@@ -55,6 +55,7 @@ try{
  const target=second.receipt.result.targets[0]
  await check('U03-02',"document.querySelector('[data-status]')?.dataset.status==="+JSON.stringify(target.processing_status))
  await check('U03-03',"document.querySelector('#reason')?.innerText.trim()")
+ assert(!await js("document.body.innerText.includes('DEFAULT_TARGET')"))
  await fits();await b.screenshot('report-mobile.png');observations.push('U03-11')
  await screen(1440)
  await js("document.querySelector('#original').focus()")

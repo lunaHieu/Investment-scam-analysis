@@ -2,7 +2,7 @@ import {useEffect,useReducer,useRef,useState} from 'react'
 import {ApiError,request} from './agent-api'
 import {casePath,readHistory,downloadCase,feedback,type HistoryItem,type Page} from './case-api'
 import {appendMessage,type PendingCore} from './core-api'
-import {canUseCore,current,isExpired,route,source,type Capability,type Draft,type Route} from './product-api'
+import {canUseCore,current,suggestKind,type Kind,isExpired,route,source,type Capability,type Draft,type Route} from './product-api'
 import {prepare,mutate,loadFile,type FileView} from './user-session'
 import {UserGuide} from './UserGuide'
 import {SourceEditor,editable} from './SourceEditor'
@@ -20,6 +20,7 @@ export function UserFlow(){
   return <Workspace key={generation} reset={reset}/>
 }
 function Workspace({reset}:{reset:()=>void}){
+  const [suggestions,allow]=useState(false),[recent,remember]=useState<Kind[]>([])
   const [page,setPage]=useState(route(location.hash)),[cap,setCap]=useState<Capability|null>(null)
   const [token,authorize]=useState(''),[access,setAccess]=useState('')
   const [file,show]=useState<FileView|null>(null),[list,setList]=useState(empty)
@@ -46,10 +47,24 @@ function Workspace({reset}:{reset:()=>void}){
     const notice=(e:Event)=>warn((e as CustomEvent<string>).detail)
     window.addEventListener('popstate',changed);window.addEventListener('session-notice',notice)
     const abort=new AbortController()
-    const start=setTimeout(()=>void fetch('/api/v1/scam/capabilities',{signal:abort.signal,cache:'no-store'}).then(r=>r.ok?r.json():null)
-      .then(c=>{if(!abort.signal.aborted&&Array.isArray(c?.capabilities)&&c.capabilities.every((p:Capability['capabilities'][number])=>typeof p?.name==='string'&&typeof p.state==='string'))setCap(c)}).catch(()=>{}),0)
-    return ()=>{clearTimeout(start);epoch.current++;controller.current.abort();abort.abort();window.removeEventListener('popstate',changed);window.removeEventListener('session-notice',notice)}
+    let counter=0
+    const refresh=()=>{
+      const uid=++counter
+      void fetch('/api/v1/scam/capabilities',{signal:abort.signal,cache:'no-store'}).then(r=>r.ok?r.json():null)
+      .then(c=>{if(uid===counter&&!abort.signal.aborted&&Array.isArray(c?.capabilities)&&c.capabilities.every((p:Capability['capabilities'][number])=>typeof p?.name==='string'&&typeof p.state==='string'))setCap(c)}).catch(()=>{if(uid===counter&&!abort.signal.aborted)setCap(null)})
+    }
+    const start=setTimeout(refresh,0)
+    window.addEventListener('focus',refresh)
+    return ()=>{clearTimeout(start);window.removeEventListener("focus",refresh);epoch.current++;controller.current.abort();abort.abort();window.removeEventListener('popstate',changed);window.removeEventListener('session-notice',notice)}
   },[])
+  const previous=useRef<string|null>(null)
+  const [change,setChange]=useState(false)
+  useEffect(()=>{
+    if(!cap)return
+    const fingerprint=JSON.stringify([cap.release_id,cap.capabilities.map(p=>[p.name,p.state])])
+    if(previous.current&&previous.current!==fingerprint)setChange(true)
+    previous.current=fingerprint
+  },[cap])
   useEffect(()=>{
     const leave=(e:BeforeUnloadEvent)=>{if(dirty||busy)e.preventDefault()}
     const hide=()=>{if(token||dirty)disconnect()}
@@ -83,7 +98,7 @@ function Workspace({reset}:{reset:()=>void}){
       if(repeat)setRetry(()=>job)
       const msg=e instanceof ApiError&&e.status===409?'Hồ sơ đã thay đổi. Hãy đối chiếu phiên bản mới trong lịch sử trước khi gửi.':e.message
       warn((saved?.()?'Đã lưu nguồn chính. Chưa xác nhận đầy đủ phiên. ':'')+(msg||'Không thể xử lý yêu cầu.'))
-    }).finally(()=>{if(epoch.current===ticket){lock.current=false;setBusy(false)}})
+    }).finally(()=>{if(current(ticket,epoch.current,0,0)){lock.current=false;setBusy(false)}})
   }
   function accept(v:FileView,ask=false){
     if(v.item.expired||isExpired(v.item.expires_at))throw new ApiError(410)
@@ -123,6 +138,7 @@ function Workspace({reset}:{reset:()=>void}){
   }
   function revise(){
     if(!file)return
+    if(dirty&&!confirm("Sửa đầu vào sẽ thay nội dung nháp. Tiếp tục?"))return
     try{
       const next=file.timeline?editable(file.timeline.case_input):file.detail.sources.map(s=>source(s.kind==='URL'?'url':'message',s.content))
       setRows(next);edit(true);go('user-analysis')
@@ -139,7 +155,9 @@ function Workspace({reset}:{reset:()=>void}){
     <main data-version={t?.state_version}>
       <div className="spread"><h1 id="heading" tabIndex={-1}>{editing&&active==='user-analysis'?'Sửa đầu vào':titles[active]}</h1>
         {file&&active!=='user-reports'&&<button disabled={busy} onClick={()=>go('user-reports')}>Xem phiếu hiện tại</button>}</div>
-      {active==='user-analysis'&&<p className="lead">Đối chiếu nội dung, nhận diện điểm cần làm rõ và xem bằng chứng theo từng khoản.</p>}
+      {active==='user-analysis'&&<p className="lead">{core?'Đối chiếu từng khoản với tin gốc. Phiên thử nghiệm có thể bỏ sót hoặc hiểu sai ngữ cảnh.':'Bạn có thể chuẩn bị nội dung. Chưa xác nhận khả năng đánh giá theo khoản.'}</p>}
+      {change&&<div className="notice" role="status">Khả năng xử lý đã thay đổi. Phiếu đã lưu giữ nguyên. Xem Hướng dẫn trước khi gửi tiếp.
+        <button onClick={()=>setChange(false)}>Đã hiểu</button></div>}
       {!token&&active!=='user-guide'&&<form className="access row" onSubmit={e=>{
         e.preventDefault();const auth=access.trim()
         perform(async signal=>{const data=await readHistory(auth);signal.throwIfAborted();setList(data);authorize(auth);setAccess('')})
@@ -149,7 +167,10 @@ function Workspace({reset}:{reset:()=>void}){
       <div role="status">{busy?'Đang gửi yêu cầu…':info}</div>
       {retry&&<div className="row"><button onClick={()=>perform(retry,true)}>Thử lại cùng yêu cầu</button>
         <button onClick={()=>{if(confirm('Máy chủ có thể đã ghi dữ liệu. Kiểm tra lịch sử trước khi tạo lại.')){setRetry(null);historyPage()}}}>Đối chiếu lịch sử</button></div>}
-      {active==='user-analysis'&&<SourceEditor rows={rows} set={setRows} busy={busy||!!retry} core={core} connected={!!token} error={error} submit={submit}
+      {active==='user-analysis'&&<SourceEditor rows={rows} suggestion={suggestKind(suggestions,recent)} set={next=>{
+        if(suggestions&&next.length>rows.length)remember([...recent,next[next.length-1].kind].slice(-2))
+        setRows(next);warn('')
+      }} busy={busy||!!retry} core={core} connected={!!token} error={error} submit={submit}
         cancel={editing?()=>{edit(false);setRows([source('message')]);go('user-reports')}:undefined}/>}
       {active==='user-context'&&t&&q&&<ContextPanel timeline={t} target={q} value={value} set={setValue} busy={busy||!!retry} defer={()=>go('user-reports')}
         send={text=>command('ANSWER',{question_id:q.pending_question_id!,answer_value:text})}/>}
@@ -179,7 +200,7 @@ function Workspace({reset}:{reset:()=>void}){
           })}}>Xuất tóm tắt</button>
           {item.p1?<details><summary>Gửi phản hồi</summary>
             <label>Chủ đề<select value={category} onChange={e=>setCategory(e.target.value)}><option value="MISSING_CONTEXT">Thiếu ngữ cảnh</option><option value="INCORRECT_RESULT">Kết quả cần xem lại</option><option value="OTHER">Khác</option></select></label>
-            <label>Ý kiến<input maxLength={1000} value={note} onChange={e=>setNote(e.target.value)}/></label>
+            <p>Ý kiến được gửi cho người rà soát, không tự thay đổi mức rủi ro.</p><label>Ý kiến<input maxLength={1000} value={note} onChange={e=>setNote(e.target.value)}/></label>
             <button disabled={!note.trim()} onClick={()=>{
               const key=crypto.randomUUID()
               perform(async signal=>{
@@ -197,6 +218,10 @@ function Workspace({reset}:{reset:()=>void}){
           })}}>Xóa hồ sơ</button>
         </aside>
       </fieldset>}
+      <details className="preferences"><summary>Tùy chọn phiên</summary>
+        <label><input type="checkbox" checked={suggestions} onChange={e=>{allow(e.target.checked);remember([])}}/> Gợi ý loại nguồn thường thêm</label>
+        <p>Chỉ nhớ hai loại nguồn gần nhất trong phiên này. Không lưu nội dung để học và không đổi đánh giá. Tắt để quên ngay.</p>
+      </details>
     </main>
   </div>
 }
