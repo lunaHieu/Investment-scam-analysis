@@ -27,6 +27,14 @@ class PostgresGenerationStore:
              provider=provider,model=model,reserve=reserve_microusd,deadline=deadline_at)
         if not isinstance(row,dict) or row.get("error"):raise GenerationStoreError("GENERATION_RESERVE_REJECTED")
         return GenerationAttempt.model_validate(row)
+    def lookup_generation(self,request,prompt_hash,provider,model):
+        row=self._query('SELECT public.eng01_llm_lookup(:credential,:request,CAST(:scope AS jsonb),:hash,:provider,:model)',
+            scope=request.model_dump_json(),hash=prompt_hash,provider=provider,model=model)
+        if isinstance(row,dict) and row.get('error')=='MISSING':return None
+        if not isinstance(row,dict) or row.get('error'):raise GenerationStoreError('GENERATION_LOOKUP_REJECTED')
+        result=GenerationAttempt.model_validate(row)
+        if result.dispatch_token is not None:raise GenerationStoreError('LOOKUP_CANNOT_DISPATCH')
+        return result
     def _transition(self,attempt_id,dispatch_token,action,result=None,usage=None):
         return self._query("""SELECT public.eng01_llm_transition(:credential,:request,
             CAST(:attempt AS uuid),CAST(:token AS uuid),:action,CAST(:result AS jsonb),CAST(:usage AS jsonb))""",
