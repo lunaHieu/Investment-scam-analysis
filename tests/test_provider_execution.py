@@ -1,5 +1,5 @@
 from threading import Event
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor,Future
 import pytest
 from eng01.application.provider_execution import ProviderExecutionPool
 from eng01.application.llm_explanation import bounded
@@ -31,3 +31,30 @@ def test_sequential_count_generate_use_same_lease_and_close_once():
         a=pool.acquire();b=pool.acquire();assert a and b and pool.acquire() is None
         a.close();b.close()
     finally:pool.shutdown()
+
+def test_result_before_done_callback_allows_next_call_without_releasing_its_slot(monkeypatch):
+    class DeferredCallbackFuture(Future):
+        def __init__(self,before_result=None):
+            super().__init__();self.callbacks=[];self.before_result=before_result
+        def add_done_callback(self,callback):self.callbacks.append(callback)
+        def result(self,timeout=None):
+            if self.before_result:self.before_result()
+            return super().result(timeout)
+    pool=ProviderExecutionPool();lease=pool.acquire()
+    count=DeferredCallbackFuture();count.set_result('count')
+    generate=DeferredCallbackFuture(lambda:[cb(count) for cb in count.callbacks])
+    generate.set_running_or_notify_cancel()
+    futures=iter((count,generate))
+    monkeypatch.setattr(pool._executor,'submit',lambda call:next(futures))
+    try:
+        assert lease.run(lambda:None,.1)=='count'
+        with pytest.raises(TimeoutError):lease.run(lambda:None,.01)
+        lease.close()
+        assert pool.active_leases==1
+        generate.set_result('late')
+        for callback in generate.callbacks:callback(generate)
+        assert pool.active_leases==0
+    finally:
+        if not generate.done():generate.set_result('cleanup')
+        for callback in generate.callbacks:callback(generate)
+        lease.close();pool.shutdown()
