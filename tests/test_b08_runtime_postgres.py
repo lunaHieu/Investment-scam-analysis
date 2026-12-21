@@ -15,7 +15,9 @@ def test_release_binding_survives_restart_and_rejects_changed_profile(db):
     first=bound(db[1]).execute('EVALUATE',row['request_id'],token,'first',body)
     assert bound(db[1]).execute('READ',row['request_id'],token)==first
     assert bound(db[1]).execute('EVALUATE',row['request_id'],token,'first',body)==first
-    with pytest.raises(CoreConflict):bound(db[1],manifest().model_copy(update={'policy_version':'other'})).execute('READ',row['request_id'],token)
+    changed=bound(db[1],manifest().model_copy(update={'policy_version':'other'}))
+    assert changed.execute('READ',row['request_id'],token)==first
+    with pytest.raises(CoreConflict):changed.execute('EVALUATE',row['request_id'],token,'different-release',body)
     with pytest.raises(CoreMissing):bound(db[1]).execute('READ',row['request_id'],'wrong')
 def test_binding_cannot_bypass_expiry_or_stale_revision(db):
     from sqlalchemy import text

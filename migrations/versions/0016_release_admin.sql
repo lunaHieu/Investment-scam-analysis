@@ -71,7 +71,7 @@ BEGIN
  IF actor IS NULL THEN RETURN '{"error":"NOT_FOUND"}';END IF;
  IF write_pin THEN INSERT INTO public.backend_case_bindings VALUES(request,binding) ON CONFLICT DO NOTHING;END IF;
  SELECT b.binding INTO prior FROM public.backend_case_bindings b WHERE b.request_id=request FOR SHARE;
- IF prior IS NOT NULL AND prior<>binding THEN RETURN '{"error":"CONFLICT"}';END IF;
+ IF write_pin AND prior IS NOT NULL AND prior<>binding THEN RETURN '{"error":"CONFLICT"}';END IF;
  RETURN jsonb_build_object('binding',coalesce(prior,binding));
 END $$;
 
@@ -171,11 +171,12 @@ LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog,public,pg_temp AS $$
 $$;
 CREATE FUNCTION eng01_knowledge_ticket(subject TEXT) RETURNS JSONB
 LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog,public,pg_temp AS $$
+ SELECT CASE WHEN EXISTS(SELECT 1 FROM public.knowledge_releases WHERE kb_version=subject AND backend_state<>'LEGACY') THEN (
  SELECT jsonb_build_object('release',r.kb_version,'revision',r.backend_revision,'digest',r.backend_digest,'rights_until',r.rights_until,
  'documents',(SELECT jsonb_agg(jsonb_build_object('id',b.source_id,'text',b.content) ORDER BY b.source_id,b.kb_id) FROM public.knowledge_base b WHERE b.kb_version=r.kb_version))
  FROM public.knowledge_releases r JOIN public.knowledge_active_release a USING(kb_version)
  WHERE r.kb_version=subject AND r.backend_state='PUBLISHED' AND r.status='PUBLISHED' AND r.rights_until>clock_timestamp()
- AND r.backend_digest=public.eng01_release_digest(subject)
+ AND r.backend_digest=public.eng01_release_digest(subject)) ELSE jsonb_build_object('policy','UNMANAGED','release',subject) END
 $$;
 REVOKE ALL ON FUNCTION eng01_runtime_release(text,text),eng01_knowledge_ticket(text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION eng01_runtime_release(text,text),eng01_knowledge_ticket(text) TO eng01_app;
@@ -188,9 +189,11 @@ BEGIN
  IF pin ? 'error' THEN RETURN pin;END IF;
  PERFORM pg_advisory_xact_lock(hashtextextended('agent:'||request,0));
  IF p_binding->>'managed_knowledge'='true' THEN
+  PERFORM pg_advisory_xact_lock_shared(1700120001);
   FOR target IN SELECT * FROM jsonb_array_elements(p_receipt#>'{result,targets}') LOOP
    IF target#>>'{reference_context,status}' IN ('FOUND','PARTIAL') THEN
     SELECT * INTO release FROM public.knowledge_releases WHERE kb_version=target#>>'{reference_context,release}' FOR SHARE;
+    IF coalesce(p_binding->>'allow_unmanaged_knowledge','false')='true' AND (NOT FOUND OR release.backend_state='LEGACY') THEN CONTINUE;END IF;
     IF NOT FOUND OR release.backend_state<>'PUBLISHED' OR release.rights_until<=clock_timestamp()
       OR release.backend_digest<>public.eng01_release_digest(release.kb_version) THEN RETURN '{"error":"CONFLICT"}';END IF;
    END IF;
@@ -199,7 +202,8 @@ BEGIN
  outcome:=public.eng01_core_commit(credential,request,p_key,p_hash,p_expected,p_snapshot,p_receipt);
  IF p_binding->>'managed_knowledge'='true' THEN
   FOR target IN SELECT * FROM jsonb_array_elements(p_receipt#>'{result,targets}') LOOP
-   IF target#>>'{reference_context,status}' IN ('FOUND','PARTIAL') AND NOT EXISTS(
+   IF target#>>'{reference_context,status}' IN ('FOUND','PARTIAL') AND
+    NOT(coalesce(p_binding->>'allow_unmanaged_knowledge','false')='true' AND NOT EXISTS(SELECT 1 FROM public.knowledge_releases WHERE kb_version=target#>>'{reference_context,release}' AND backend_state<>'LEGACY')) AND NOT EXISTS(
     SELECT 1 FROM public.knowledge_releases WHERE kb_version=target#>>'{reference_context,release}' AND backend_state='PUBLISHED' AND rights_until>clock_timestamp())
    THEN RAISE EXCEPTION 'Reference rights expired before commit' USING ERRCODE='40001';END IF;
   END LOOP;

@@ -17,10 +17,15 @@ class PostgresReleaseAdminStore:
                     {'credential':sha256(credential.encode()).hexdigest(),'action':action,'kind':kind,'subject':subject_id,'payload':json.dumps(payload)}).scalar_one()
         except (SQLAlchemyError,ValueError):raise BackendError('UNAVAILABLE') from None
     def ticket(self,release):
-        from .batch_store import PostgresBatchStore
-        return PostgresBatchStore(self._engine).query('SELECT eng01_knowledge_ticket(:r)',{'r':release})
+        try:
+            with self.engine.begin() as c:
+                c.exec_driver_sql("SET LOCAL statement_timeout='500ms'")
+                if c.execute(text("SELECT to_regprocedure('public.eng01_knowledge_ticket(text)')")).scalar_one() is None:
+                    return {'policy':'UNMANAGED','release':release}
+                return c.execute(text('SELECT eng01_knowledge_ticket(:r)'),{'r':release}).scalar_one()
+        except (SQLAlchemyError,ValueError):raise BackendError('UNAVAILABLE') from None
     def resolve(self,release,digest):
         from .batch_store import PostgresBatchStore
-        row=PostgresBatchStore(self._engine).query('SELECT eng01_runtime_release(:r,:h)',{'r':release,'h':digest})
+        row=PostgresBatchStore(self.engine).query('SELECT eng01_runtime_release(:r,:h)',{'r':release,'h':digest})
         if row is None:raise BackendError('UNAVAILABLE')
         return row

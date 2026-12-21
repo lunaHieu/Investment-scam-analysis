@@ -26,7 +26,7 @@ def create_application(*, core_reference_override=None, core_reference_clock=Non
         raise ValueError("CORE reference override requires the internal plan opt-in")
     retriever=make_knowledge_retriever(settings) if settings.agent_knowledge_preview else None
     admin_store=PostgresReleaseAdminStore(lambda:make_engine(settings))
-    if retriever is not None and getattr(settings,'backend_admin_enabled',False):retriever=ManagedKnowledgeRetriever(retriever,admin_store.ticket)
+    if retriever is not None:retriever=ManagedKnowledgeRetriever(retriever,admin_store.ticket,allow_unmanaged=True)
     knowledge = AgentKnowledgeService(retriever) if retriever is not None else None
     planned_knowledge = (AgentKnowledgeService(core_reference_override)
                          if core_reference_override is not None else None)
@@ -57,7 +57,7 @@ def create_application(*, core_reference_override=None, core_reference_clock=Non
         states={c.name:c.state for c in capabilities.get_capabilities()}
         if any(p.required and states.get(p.name) not in ('READY','EXPERIMENT_ONLY') for p in capabilities.release.components):raise ValueError('Required runtime component unavailable')
     capabilities.probe=lambda:check_database(settings)
-    if core is not None:core.store=ReleaseBoundCoreStore(core.store,capabilities.release,managed_knowledge=getattr(settings,'backend_admin_enabled',False))
+    if core is not None:core.store=ReleaseBoundCoreStore(core.store,capabilities.release,managed_knowledge=True,allow_unmanaged=True)
     binding={'release_id':capabilities.release.release_id,'release_sha256':capabilities.release.review_digest(),'profile':capabilities.release.scope}
     app=create_app(
         health_service=HealthService(

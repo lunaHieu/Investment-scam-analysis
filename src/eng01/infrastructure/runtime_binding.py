@@ -4,9 +4,10 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from eng01.application import CoreConflict,CoreMissing,CoreUnavailable
 class ReleaseBoundCoreStore:
-    def __init__(self,store,release,*,managed_knowledge=False):
+    def __init__(self,store,release,*,managed_knowledge=False,allow_unmanaged=False):
         self.store=store;self.binding={'release_id':release.release_id,'release_sha256':release.review_digest(),'profile':release.scope}
         if managed_knowledge:self.binding['managed_knowledge']=True
+        if allow_unmanaged:self.binding['allow_unmanaged_knowledge']=True
     def _pin(self,request,credential,write):
         try:
             with self.store.engine.begin() as c:
