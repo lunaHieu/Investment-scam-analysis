@@ -1,4 +1,4 @@
-> Cập nhật B07: paid Gemini smoke đã chạy8 lượt,0 output hợp lệ; schemaHTTP400, giữ tắt. [Kết quả live](B07_LIVE_SMOKE.md). Phần mềm toàn suite kiểm trên27a562a, hồi quy B07 trên7fbaef9. Các bảng baseline bên dưới là lịch sử B00.
+> Cập nhật B07: schema blocker đã gỡ trên5ff1b44;4/6smoke bảncuối hợp lệ có metadata thật,2timeout;8lượt bổ sung đã dùng. Giữ luật/classifier/dense/LLM mặc định tắt và QUALITY_NOT_QUALIFIED. [Báo cáo](B07_GEMINI_SCHEMA_FIX.md). Các bảng baseline bên dưới là lịch sử.
 
 > Cập nhật sau B00: B06.01–04 đã kiểm phần mềm tại bc2692c; chất lượng hội thoại vẫn chưa đạt cổng AG-01, mặc định tắt. [Báo cáo B06](B06_IMPLEMENTATION.md). Mô tả baseline bên dưới được giữ để truy vết.
 
