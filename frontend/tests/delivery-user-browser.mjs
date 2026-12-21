@@ -31,8 +31,26 @@ try{
  await js("document.querySelectorAll('.add')[3].focus()");await tab()
  await check('U01-12',"document.activeElement.id==='submit'")
  await screen(1440);await js("scrollTo(0,0)");await b.screenshot('entry.png')
+ let dropped=false
+ const attempts=[]
+ const off=b.on('Fetch.requestPaused',async p=>{
+   if(p.request.method==='POST'&&p.request.url.endsWith('/session')){
+     attempts.push({body:p.request.postData,key:Object.entries(p.request.headers).find(([k])=>k.toLowerCase()==='idempotency-key')?.[1]})
+     if(!dropped&&p.responseStatusCode===200){
+       dropped=true;await cmd('Fetch.failRequest',{requestId:p.requestId,errorReason:'ConnectionReset'});return
+     }
+   }
+   await cmd('Fetch.continueRequest',{requestId:p.requestId})
+ })
+ await cmd('Fetch.enable',{patterns:[{urlPattern:'*/session',requestStage:'Response'}]})
  await js("document.querySelector('#submit').click();document.querySelector('#submit')?.click()")
+ await visible('Đã lưu nguồn chính')
+ await click('Hướng dẫn');await js('history.back()')
+ await click('Thử lại cùng yêu cầu')
  await wait("document.querySelector('#prompt')")
+ await cmd('Fetch.disable');off()
+ assert(dropped&&attempts.length===2&&attempts[0].key)
+ assert.deepEqual(attempts[0],attempts[1])
  assert.equal(writes.filter(x=>x.endsWith('case-assessments')).length,1);observations.push('U01-05')
  const command=writes.find(x=>x.endsWith('/session')),request=command.split('/').at(-2)
  const timeline=async()=>{const r=await fetch(base+command+'/timeline',{headers:{Authorization:'Bearer '+token}});assert.equal(r.status,200);return r.json()}
@@ -70,13 +88,25 @@ try{
  await js("document.querySelector('.record').focus()");await check('U04-12',"document.activeElement.matches('.record')")
  await js("document.querySelector('.record').click()");await visible('Phiên bản 2');observations.push('U04-02','U02-06')
  await click('Sửa đầu vào');await check('U04-03',"document.querySelector('#content-0')?.value==="+JSON.stringify(message))
- await click('Hủy sửa');await visible('Phiên bản 2');assert.equal(writes.length,3);observations.push('U04-04')
+ await click('Hủy sửa');await visible('Phiên bản 2');assert.equal(writes.length,4);observations.push('U04-04')
  await click('Hướng dẫn');await visible('Cách nhập');observations.push('U05-01')
  await visible('mô phỏng');observations.push('U05-02')
  await visible('10 phút');observations.push('U05-03')
  await visible('Bộ phân loại · Đang tắt');observations.push('U05-04')
  await screen(768);await fits();await screen(720);await cmd('Emulation.setPageScaleFactor',{pageScaleFactor:2});await fits();observations.push('U05-11')
  await js('history.back()');await visible('Phiên bản 2');observations.push('U05-05')
+ await click('Hướng dẫn')
+ await cmd('Accessibility.enable')
+ const ax=(await cmd('Accessibility.getFullAXTree')).nodes.filter(n=>!n.ignored)
+ assert(ax.some(n=>n.role.value==='heading'&&n.name.value==='Cách nhập'))
+ assert(ax.some(n=>n.role.value==='button'&&n.name.value==='Ngắt kết nối'))
+ assert(ax.some(n=>n.role.value==='navigation'&&n.name.value==='Điều hướng chính'))
+ await js("document.querySelector('.preferences summary').click()")
+ await js("document.querySelector('.preferences input').click()")
+ await click('Kiểm tra');await click('Thêm tin nhắn');await click('Thêm tin nhắn')
+ await visible('Thêm tiếp tin nhắn')
+ await js("document.querySelector('.preferences input').click()")
+ await wait("!document.body.innerText.includes('Thêm tiếp tin nhắn')")
  await click('Ngắt kết nối');await wait("document.querySelector('#access')")
  assert(!await js("document.body.innerText.includes('phí mở khóa')"));observations.push('U04-05')
  await cmd('Page.reload');await wait("document.querySelector('#access')?.value===''")
