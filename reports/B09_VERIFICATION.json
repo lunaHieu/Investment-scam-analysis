@@ -37,5 +37,14 @@
     "Screen reader speech not verified because Windows automation kernel failed to initialize",
     "AI quality and production release gates remain open",
     "B06 editable facts tested via explicit test composition"
-  ]
+  ],
+  "screen_reader_recheck": {
+    "status": "BLOCKED",
+    "baseline": "a920bbd",
+    "narrator_version": "10.0.22621.1",
+    "node_repl": "KERNEL_ASSET_PATH_ERROR_AFTER_RESET",
+    "cua_repl": "KERNEL_ASSET_PATH_ERROR_AFTER_RESET",
+    "speech_observed": false,
+    "report": "reports/B09_U05_12_RECHECK.md"
+  }
 }

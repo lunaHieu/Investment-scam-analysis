@@ -51,3 +51,5 @@ Bộ khóa gồm 30 ca qua trình duyệt nối backend và PostgreSQL, 20 ca h�
 ![Nhập nguồn](B09/entry.png)
 
 ![Phiếu trên mobile](B09/report-mobile.png)
+
+[Kiểm lại U05-12 và lỗi môi trường](B09_U05_12_RECHECK.md). Hai kênh điều khiển Windows vẫn lỗi khởi tạo sau reset. Chưa nghe tiếng đọc, giữ trạng thái PARTIAL.
