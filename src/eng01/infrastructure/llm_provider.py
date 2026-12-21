@@ -36,6 +36,19 @@ def post_json(url,headers,body,timeout):
     except Exception:
         raise LlmTransportFailure("TRANSPORT_FAILURE") from None
 _MODELS={"GEMINI":("gemini-3.5-flash-lite",3300),"OPENAI":("gpt-5.4-mini-2026-03-17",7200)}
+
+def _gemini_wire_schema(node):
+    """Keep structural grammar; Python contracts/grounding enforce all bounds.
+
+    Nested bounded arrays/strings can exceed Gemini's serving state space. This
+    projection is wire-only and never mutates the authoritative draft schema.
+    """
+    if isinstance(node,dict):
+        return {key:_gemini_wire_schema(value) for key,value in node.items()
+                if key not in ('title','minLength','maxLength','minItems','maxItems')}
+    if isinstance(node,list):return [_gemini_wire_schema(value) for value in node]
+    return node
+
 @dataclass(frozen=True)
 class RestLanguageModelProvider:
     provider:str
@@ -53,7 +66,7 @@ class RestLanguageModelProvider:
         prompt=build_llm_prompt(request);schema=draft_schema()
         if self.provider=="GEMINI":
             return {"contents":[{"role":"user","parts":[{"text":prompt}]}],
-                "generationConfig":{"responseMimeType":"application/json","responseJsonSchema":schema,
+                "generationConfig":{"responseMimeType":"application/json","responseJsonSchema":_gemini_wire_schema(schema),
                 "maxOutputTokens":600,"thinkingConfig":{"thinkingLevel":"MINIMAL"}}}
         return {"model":self.model,"input":prompt,"store":False,"max_output_tokens":600,
             "reasoning":{"effort":"none"},"text":{"format":{"type":"json_schema","name":"grounded_explanation",
