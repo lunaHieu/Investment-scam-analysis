@@ -90,6 +90,7 @@ export function AdminWorkbench(){
   if(!allowedScreens(result.items[0]).some(x=>x.code===code))setCode(allowedScreens(result.items[0])[0]?.code??'A17')
  }
  function navigate(next:string){
+  if(next===code)return
   if(pending){warn('Hoàn tất hoặc đối chiếu yêu cầu chờ trước khi đổi màn.');return}
   if((document||reason)&&!confirm('Đổi màn sẽ bỏ bản nháp chưa gửi. Tiếp tục?'))return
   if(remember)setFilters({...filters,[code]:{search,state}})
@@ -99,17 +100,43 @@ export function AdminWorkbench(){
  }
  useEffect(()=>{
   if(!token)return
-  void run(()=>load())
+  const timer=setTimeout(()=>void run(()=>load()),0)
+  return ()=>clearTimeout(timer)
  },[code,token])
+ async function choose(row:Entry){
+  if((document||reason)&&selected?.id!==row.id&&!confirm('Chọn đối tượng khác sẽ bỏ bản nháp đang nhập. Tiếp tục?'))return
+  const epoch=generation.current
+  if(['A11','A12'].includes(code)){
+   const detail=await read(token,{section:'release-detail',kind:String(row.kind),subject:String(row.id)})
+   if(epoch!==generation.current)return
+   row=detail.items[0]
+   if(!row)throw Error('Bản này không còn khả dụng.')
+  }else if(code==='A13'){
+   const detail=await read(token,{section:'feedback-detail',subject:String(row.id)})
+   if(epoch!==generation.current)return
+   row=detail.items[0]
+   if(!row)throw Error('Không có quyền xem bằng chứng hoặc hồ sơ đã hết hạn.')
+  }
+  setDocument('');setReason('');select(row);setKind(String(row.kind==='PRODUCT'?'PRODUCT':'KN'));setSubject(String(row.id??''))
+ }
  function act(action:string){
   const id=String(selected?.id??subject),revision=Number(selected?.revision??0),digest=selected?.digest
   if(!reason.trim()){warn('Hãy nhập mã lý do trước khi thực hiện.');return}
   const body={expected_revision:revision,expected_digest:digest??null,reason_code:reason,
    document:['CREATE','EDIT'].includes(action)?JSON.parse(document):null}
   if(!confirm(action+' · '+id+' · phiên bản '+revision+'? Công bố không kích hoạt dịch vụ.'))return
-  const epoch=generation.current
+  const epoch=generation.current,key=crypto.randomUUID()
+  let sent=false
   void run(async()=>{
-   const result=await api(base+'/releases/'+kind+'/'+encodeURIComponent(id)+'/'+action,token,'POST',body) as Entry
+   if(!sent&&action!=='CREATE'){
+    const latest=await read(token,{section:'release-detail',kind,subject:id})
+    if(!latest.items[0]||latest.items[0].revision!==revision||latest.items[0].digest!==digest){
+     select(latest.items[0]??null)
+     throw new ApiError(409)
+    }
+   }
+   sent=true
+   const result=await api(base+'/releases/'+kind+'/'+encodeURIComponent(id)+'/'+action,token,'POST',body,key) as Entry
    if(epoch!==generation.current)return
    say('Đã ghi '+action+' · revision '+result.revision);setDocument('');select({...result,id,kind});setPage(null)
   },true)
@@ -127,7 +154,7 @@ export function AdminWorkbench(){
      <label>Mã quản trị hoặc reviewer<input type="password" required autoComplete="off" value={keyText} onChange={e=>setKey(e.target.value)}/></label><button disabled={busy}>Kết nối</button></form>}
     {error&&<p role="alert">{error}</p>}<p role="status">{busy?'Đang tải…':notice}</p>
     {pending&&<div className="notice"><p>Chưa xác nhận kết quả ghi. Gửi lại giữ nguyên nội dung.</p><button onClick={()=>void run(pending,true)}>Gửi lại cùng yêu cầu</button></div>}
-    {token&&<section className="paper">
+    {token&&<section className="paper" data-admin-loaded={s.section==='batch'||page?'yes':'no'}>
      <p>Quyền hiện tại · {display(who?.role)} · {grants.join(', ')||'Theo phân công hồ sơ'}</p>
      {s.section==='batch'?<BatchAudit key={token}/>:<>
       <form className="row" onSubmit={e=>{e.preventDefault();void run(()=>load())}}>
@@ -140,7 +167,7 @@ export function AdminWorkbench(){
        <p>{page.total} bản ghi · Tại {new Date(page.as_of).toLocaleString('vi-VN')}</p>
        {s.section==='ops'&&<div className="notice">Mẫu số {page.summary.sample_count} · Thời gian xử lý HTTP trung bình {page.summary.mean_duration_ms===null?'Chưa đo':page.summary.mean_duration_ms.toFixed(2)+' ms'}. Chưa có số đo inference thì không suy ra độ trễ model.</div>}
        {!page.items.length&&<p>Chưa có bản ghi phù hợp. Kiểm tra bộ lọc hoặc đăng ký metadata có quyền.</p>}
-       <div className="admin-records">{page.items.map((r,i)=><button key={String(r.kind??r.kb_version??"")+"-"+String(r.id??i)} onClick={()=>{select(r);setKind(String(r.kind==='PRODUCT'?'PRODUCT':'KN'));setSubject(String(r.id??''))}}>
+       <div className="admin-records">{page.items.map((r,i)=><button key={String(r.kind??r.kb_version??"")+"-"+String(r.id??i)} disabled={busy||!!pending} onClick={()=>void run(()=>choose(r))}>
         <strong>{display(r.id??r.subject_id)}</strong><span>{display(r.state??r.role??r.provenance)}</span><small>{display(r.kind??r.route??r.created_at)}</small>
        </button>)}</div>
        {page.next_offset!==null&&<button onClick={()=>void run(()=>load(code,page.next_offset!,page.snapshot_id))}>Trang tiếp</button>}
@@ -164,8 +191,13 @@ export function AdminWorkbench(){
        <label>ID<input value={subject} onChange={e=>{setSubject(e.target.value);select(null)}}/></label>
        <label>Mã lý do<input placeholder="SOURCE_REVIEWED" value={reason} onChange={e=>setReason(e.target.value)}/></label>
        <label>Document cho bản nháp<textarea rows={7} value={document} onChange={e=>setDocument(e.target.value)}/></label>
+       {selected&&<div className="notice"><strong>Đối tượng đang xét · {String(selected.id)}</strong>
+        <p>Revision {String(selected.revision)} · Digest {String(selected.digest)}. Đọc document và history ở phần chi tiết trước khi duyệt.</p>
+        <p>Publish chốt bản nội bộ, không bật dịch vụ. Revoke ngăn dùng nguồn đã thu hồi. Rollback không mở lại nguồn hết quyền. Sửa draft buộc duyệt lại.</p>
+        {document&&<details><summary>So bản hiện có và bản nháp</summary><pre>{JSON.stringify(selected.document,null,2)}</pre><hr/><pre>{document}</pre></details>}
+       </div>}
        <p>Chu trình DRAFT → PENDING_REVIEW → APPROVED → PUBLISHED. Người lập và người duyệt khác nhau. Sửa nội dung làm hết hiệu lực duyệt cũ.</p>
-       {['CREATE','EDIT','SUBMIT','APPROVE','REJECT','PUBLISH','REVOKE','ROLLBACK'].map(a=><button disabled={busy||!!pending||!(kind==='PRODUCT'?grants.includes('RELEASE_ADMIN'):grants.includes(['CREATE','EDIT','SUBMIT'].includes(a)?'KN_PREPARE':'KN_REVIEW'))} key={a} onClick={()=>{try{act(a)}catch(e){warn((e as Error).message)}}}>{a}</button>)}
+       {['CREATE','EDIT','SUBMIT','APPROVE','REJECT','PUBLISH','REVOKE','ROLLBACK'].map(a=><button disabled={busy||!!pending||!(kind==='PRODUCT'?grants.includes('RELEASE_ADMIN'):grants.includes(['CREATE','EDIT','SUBMIT'].includes(a)?'KN_PREPARE':'KN_REVIEW'))||(!['CREATE','REVOKE','ROLLBACK'].includes(a)&&!selected?.document)} key={a} onClick={()=>{try{act(a)}catch(e){warn((e as Error).message)}}}>{a}</button>)}
       </section>}
       {code==='A08'&&<section><h2>So sánh hai run</h2><label>ID run thứ nhất<input value={first} onChange={e=>setFirst(e.target.value)}/></label>
        <label>ID run thứ hai<input value={second} onChange={e=>setSecond(e.target.value)}/></label>
@@ -187,10 +219,11 @@ export function AdminWorkbench(){
       </section>}
       {comparison&&<pre>{display(comparison)}</pre>}
       {code==='A13'&&selected&&<section><h2>Rà phản hồi được giao</h2>
+       <p>Đọc P1, input_revision và sources ở phần chi tiết trước khi kết luận. Nội dung hết hạn sẽ không mở được.</p>
        <label>Kết luận<select value={conclusion} onChange={e=>setConclusion(e.target.value)}>
         <option value="CONFIRMED">Đã xác nhận</option><option value="CORRECTION_NEEDED">Cần chỉnh sửa</option><option value="INSUFFICIENT_EVIDENCE">Chưa đủ căn cứ</option>
        </select></label><label>Lý do<textarea value={reason} onChange={e=>setReason(e.target.value)}/></label>
-       <button disabled={busy||!!pending||!reader||selected.state==='RESOLVED'} onClick={()=>{
+       <button disabled={busy||!!pending||!reader||selected.state==='RESOLVED'||!selected.p1} onClick={()=>{
         if(!reason.trim()){warn('Hãy nêu lý do.');return}
         const payload={expected_revision:selected.revision,reason,conclusion},id=selected.id,key=crypto.randomUUID()
         void run(async()=>{await api('/api/v1/scam/feedback/'+id+'/resolve',token,'POST',payload,key);say('Đã ghi kết luận, giữ nguyên P1.');await load()},true)

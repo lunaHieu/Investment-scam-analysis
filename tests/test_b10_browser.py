@@ -8,7 +8,7 @@ from eng01.bootstrap import create_application
 from eng01.infrastructure.config import Settings
 from eng01.application import AdminWorkbenchService
 from eng01.infrastructure.admin_workbench_store import PostgresAdminWorkbenchStore
-from tests.test_core_021_postgres import db
+from tests.test_core_021_postgres import db,owner_case
 from tests.test_b08_release_admin_postgres import operator
 pytestmark=[pytest.mark.integration,pytest.mark.skipif(not os.getenv('ENG01_CORE_TEST_RUNTIME_URL'),reason='Dedicated B10 browser')]
 def test_b10_real_browser(db):
@@ -18,6 +18,10 @@ def test_b10_real_browser(db):
         svc.register(token,dict(kind=kind,id='browser-'+kind,provenance='SYNTHETIC',rights_record='Own fixture',metadata={'status':'NOT_RUN'}))
     for name,threshold in [('one',60),('two',80)]:
         svc.register(token,dict(kind='policy',id=name,provenance='SYNTHETIC',rights_record='Own fixture',metadata={'medium':30,'high':threshold}))
+    _,batch_owner,_=owner_case(db[0])
+    other,_=operator(db)
+    from tests.test_b10_review_regressions import feedback_case
+    row,reviewer,review_token,feedback=feedback_case(db)
     u=db[1].url
     cfg=Settings(_env_file=None,db_host=u.host,db_port=u.port,db_name=u.database,db_user=u.username,db_password=u.password,
         backend_admin_enabled=True,batch_enabled=True,agent_verification=True,core_sessions=True,agent_knowledge_preview=False)
@@ -27,7 +31,8 @@ def test_b10_real_browser(db):
     with socket.socket() as s:s.bind(('127.0.0.1',0));feport=s.getsockname()[1]
     output=root/'reports/local/b10-browser'/uuid4().hex;output.mkdir(parents=True)
     env={k:v for k,v in os.environ.items() if k.upper() in {'PATH','PATHEXT','SYSTEMROOT','WINDIR','COMSPEC','USERPROFILE','LOCALAPPDATA','APPDATA','TEMP','TMP','HOMEDRIVE','HOMEPATH','PROGRAMFILES','PROGRAMFILES(X86)','SYSTEMDRIVE'}}
-    env.update(ENG01_API_TARGET=f'http://127.0.0.1:{port}',ENG01_VITE_CACHE=str(output/'cache'),ENG01_WORKBENCH_URL=f'http://127.0.0.1:{feport}',ENG01_BROWSER_ARTIFACTS=str(output),ENG01_B10_TOKEN=token)
+    env.update(ENG01_API_TARGET=f'http://127.0.0.1:{port}',ENG01_VITE_CACHE=str(output/'cache'),ENG01_WORKBENCH_URL=f'http://127.0.0.1:{feport}',ENG01_BROWSER_ARTIFACTS=str(output),ENG01_B10_TOKEN=token,ENG01_B10_BATCH_OWNER=batch_owner,ENG01_B10_REVIEWER=other,ENG01_B10_FEEDBACK_TOKEN=review_token,
+        ENG01_B10_FEEDBACK_ID=feedback['feedback_id'],ENG01_B10_SUBJECT='ui-'+uuid4().hex)
     process=None
     try:
         with (output/'vite.log').open('w') as log:
