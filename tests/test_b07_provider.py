@@ -1,0 +1,32 @@
+"""Provider wire contracts use recording transport, never live."""
+import json
+import pytest
+import eng01.infrastructure as infra
+from tests.test_b07_grounding import request,draft
+def provider(name,transport):
+    assert hasattr(infra,"RestLanguageModelProvider"),"B07 provider missing"
+    return infra.RestLanguageModelProvider(name,api_key="test-secret",paid_confirmed=True,transport=transport)
+@pytest.mark.parametrize("name",["GEMINI","OPENAI"])
+def test_request_schema_no_raw_ids_tools_store_or_retry(name):
+    records=[]
+    def send(url,headers,body,timeout):
+        records.append((url,headers,body))
+        if "countTokens" in url:return {"totalTokens":100},{}
+        if "input_tokens" in url:return {"input_tokens":100},{}
+        if name=="GEMINI":return {"candidates":[{"finishReason":"STOP","content":{"parts":[{"text":json.dumps(draft(request()))}]}}],"responseId":"id","modelVersion":"version","usageMetadata":{"promptTokenCount":100,"candidatesTokenCount":60,"thoughtsTokenCount":5}},{}
+        return {"id":"id","model":"version","status":"completed","output":[{"type":"message","content":[{"type":"output_text","text":json.dumps(draft(request()))}]}],"usage":{"input_tokens":100,"output_tokens":65}},{}
+    p=provider(name,send);assert p.count_tokens(request(),timeout_s=1)==100
+    out=p.generate(request(),idempotency_key="attempt",timeout_s=1)
+    assert out.status=="OK" and out.request_id=="id" and out.output_tokens==65
+    raw=json.dumps([r[2] for r in records])
+    assert "secret-account" not in raw and "private-fact-id" not in raw
+    assert "tools" not in records[-1][2]
+    if name=="OPENAI":assert records[-1][2]["store"] is False
+def test_unpaid_gemini_and_unapproved_provider_rejected():
+    with pytest.raises(ValueError):provider("UNAPPROVED",None)
+    with pytest.raises(ValueError):infra.RestLanguageModelProvider("GEMINI",api_key="test",paid_confirmed=False)
+def test_blocked_response_not_repaired_and_usage_missing_null():
+    records=[]
+    def send(*args):records.append(1);return {"promptFeedback":{"blockReason":"SAFETY"}},{}
+    p=provider("GEMINI",send);out=p.generate(request(),idempotency_key="a",timeout_s=1)
+    assert out.status=="REFUSED" and len(records)==1 and out.input_tokens is None
