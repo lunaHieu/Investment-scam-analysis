@@ -7,6 +7,7 @@ import './admin.css'
 const base='/internal/v1/admin'
 const display=(v:unknown)=>v===null||v===undefined?'Chưa có dữ liệu':typeof v==='object'?JSON.stringify(v,null,2):String(v)
 export function AdminWorkbench(){
+ const [capability,setCapability]=useState<Entry|null>(null)
  const [token,auth]=useState(''),[keyText,setKey]=useState(''),[who,setWho]=useState<Entry|null>(null)
  const [code,setCode]=useState(()=>screen(location.hash.replace('#admin-','')).code)
  const [page,setPage]=useState<Page|null>(null),[selected,select]=useState<Entry|null>(null)
@@ -55,7 +56,7 @@ export function AdminWorkbench(){
   return ()=>{gone=true;clearInterval(timer);window.removeEventListener('focus',refresh)}
  },[token,who,selected,code])
  function logout(){
-  generation.current++;auth('');setKey('');setWho(null);setPage(null);select(null);setDocument('');setReason('');setSubject('');setFirst('');setSecond('');setComparison(null);setSearch('');setState('');setFromTime('');setUntilTime('');setCohort('');setFilters({});toggleRemember(false);savePending(null);lock.current=false;wait(false)
+  generation.current++;auth('');setKey('');setWho(null);setCapability(null);setPage(null);select(null);setDocument('');setReason('');setSubject('');setFirst('');setSecond('');setComparison(null);setSearch('');setState('');setFromTime('');setUntilTime('');setCohort('');setFilters({});toggleRemember(false);savePending(null);lock.current=false;wait(false)
  }
  useEffect(()=>()=>{
   generation.current++
@@ -95,6 +96,10 @@ export function AdminWorkbench(){
   const epoch=generation.current
   const result=await read(token,{section:cfg.section,kind:cfg.kind,search,state,offset,snapshot_id:snapshot,from:fromTime?new Date(fromTime).toISOString():undefined,until:untilTime?new Date(untilTime).toISOString():undefined,cohort:cohort||undefined})
   if(epoch===generation.current){setPage(result);select(null)}
+  if(['A07','A15','A17'].includes(nextCode)){
+   try{const c=await api('/api/v1/scam/capabilities',token) as Entry;if(epoch===generation.current)setCapability(c)}
+   catch{if(epoch===generation.current)setCapability(null)}
+  }
  }
  async function connect(){
   const value=keyText.trim(),epoch=generation.current
@@ -252,6 +257,9 @@ export function AdminWorkbench(){
        <button disabled={busy||!!pending||!reader} onClick={()=>void run(async()=>{await api(base+'/feedback/'+selected.id+'/quarantine?revision='+selected.revision,token,'POST');say('Đã đánh dấu cần rà dữ liệu, chưa phải nhãn chuẩn.')},true)}>Đưa vào hàng rà dữ liệu</button>
       </section>}
       {code==='A15'&&<p>MFI live · NOT_RUN. Xem metadata phiên bản và hợp đồng đã đăng ký. Chưa gọi receiver.</p>}
+      {['A07','A15','A17'].includes(code)&&<details><summary>Khả năng phục vụ hiện tại từ máy chủ</summary>
+       {capability?<pre>{display(capability)}</pre>:<p>Chưa đọc được capability hiện tại. Không suy ra dịch vụ sẵn sàng từ metadata artifact.</p>}
+      </details>}
       {code==='A17'&&<p>Cấu hình AI và TTL chỉ đọc. Không có quyền bật model hoặc sửa thời hạn toàn cục từ giao diện này.</p>}
      </>}
      <details><summary>Tùy chọn phiên</summary><label><input type="checkbox" checked={remember} onChange={e=>{toggleRemember(e.target.checked);setFilters({})}}/> Nhớ bộ lọc trong phiên</label>
