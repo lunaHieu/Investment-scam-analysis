@@ -160,7 +160,11 @@ try{
  await cmd('Fetch.disable');changed()
  await click('Ngắt kết nối');await wait("document.querySelector('#access')")
  assert(!await js("document.body.innerText.includes('phí mở khóa')"));observations.push('U04-05')
- await cmd('Page.reload');await wait("document.querySelector('#access')?.value===''")
+ const loaded=new Promise(resolve=>{
+   const done=b.on('Page.loadEventFired',()=>{done();resolve()})
+ })
+ await cmd('Page.reload');await loaded
+ await wait("document.querySelector('#access')?.value===''")
  assert(await js('!localStorage.length&&!sessionStorage.length'));observations.push('U04-06')
  // Local fault injection: a tab returning to foreground lost both capability and authorization.
  await input('#access',token);await click('Kết nối');await wait("document.querySelector('#disconnect')")
