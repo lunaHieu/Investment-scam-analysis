@@ -1,6 +1,6 @@
 """Bounded one-shot orchestration; infrastructure owns provider/DB IO."""
 from concurrent.futures import ThreadPoolExecutor,TimeoutError as FutureTimeout
-from datetime import datetime,timezone
+from datetime import datetime,timezone,timedelta
 from hashlib import sha256
 from threading import BoundedSemaphore
 from time import monotonic
@@ -29,15 +29,18 @@ class LlmExplanationService:
         self.now=now or (lambda:datetime.now(timezone.utc));self.clock=clock
         self.last_reason="NOT_RUN"
     def explain(self,request,*,enabled=True,include_explanation=True,caller_mode="WORKBENCH",
-                decision_status=None,processing_status="COMPLETED",risk_maturity="FINAL",kn_hit=False):
-        start=self.clock();deadline=start+3.0
+                decision_status=None,processing_status="COMPLETED",risk_maturity="FINAL",kn_hit=False,timeout_s=3.0):
+        if not 0<timeout_s<=3:
+            self.last_reason="TIMEOUT";return fallback()
+        start=self.clock();deadline=start+timeout_s
+        deadline_at=self.now()+timedelta(seconds=timeout_s)
         def remaining():
             value=deadline-self.clock()
             if value<=0:raise TimeoutError("Explanation deadline")
             return value
         def finish(status,result,usage=None):
-            return self.ledger.complete(attempt.attempt_id,attempt.dispatch_token,status,
-                result.model_dump(mode="json"),usage or {})
+            return bounded(lambda:self.ledger.complete(attempt.attempt_id,attempt.dispatch_token,status,
+                result.model_dump(mode="json"),usage or {}),remaining())
         if not include_explanation:
             self.last_reason="EXPLANATION_DISABLED";return fallback("SKIPPED")
         if kn_hit:
@@ -45,41 +48,43 @@ class LlmExplanationService:
         if (not self.enabled or not enabled or caller_mode not in ("WORKBENCH","BENCHMARK")
             or decision_status=="ABSTAINED" or processing_status!="COMPLETED" or risk_maturity!="FINAL"):
             self.last_reason="INELIGIBLE";return fallback()
-        attempt=None;sent=False
+        attempt=None;sent=False;response=None;usage={}
         try:
-            if not self.authorize(request) or self.now()>=request.valid_until:
+            if not bounded(lambda:self.authorize(request),remaining()) or self.now()>=request.valid_until:
                 self.last_reason="SCOPE_OR_RIGHTS_DENIED";return fallback()
             prompt=build_llm_prompt(request)
             digest=sha256(prompt.encode()).hexdigest()
-            attempt=self.ledger.reserve_generation(request,digest,self.provider.provider,self.provider.model,
-                                                   self.provider.reserve_microusd)
+            attempt=bounded(lambda:self.ledger.reserve_generation(request,digest,self.provider.provider,self.provider.model,
+                                                   self.provider.reserve_microusd,deadline_at=deadline_at),remaining())
             if attempt.replay:
                 self.last_reason="REPLAY"
                 if attempt.result is not None:return Explanation.model_validate(attempt.result)
                 return fallback()
             if not attempt.dispatch_token:raise ValueError("Reservation lease missing")
-            if not self.ledger.claim_count(attempt.attempt_id,attempt.dispatch_token):raise ValueError("Token count lease lost")
+            if not bounded(lambda:self.ledger.claim_count(attempt.attempt_id,attempt.dispatch_token),remaining()):raise ValueError("Token count lease lost")
             tokens=bounded(lambda:self.provider.count_tokens(request,timeout_s=remaining()),remaining())
             if type(tokens) is not int or not 0<tokens<=6000:raise ValueError("Input cap or counter invalid")
-            if not self.authorize(request) or self.now()>=request.valid_until:raise ValueError("Scope revoked")
+            if not bounded(lambda:self.authorize(request),remaining()) or self.now()>=request.valid_until:raise ValueError("Scope revoked")
             remaining()
-            if not self.ledger.mark_sent(attempt.attempt_id,attempt.dispatch_token):raise ValueError("Dispatch lease lost")
+            if not bounded(lambda:self.ledger.mark_sent(attempt.attempt_id,attempt.dispatch_token),remaining()):raise ValueError("Dispatch lease lost")
             sent=True
             response=bounded(lambda:self.provider.generate(request,idempotency_key=attempt.attempt_id,timeout_s=remaining()),remaining())
+            if isinstance(response,GenerationResponse):usage=response.model_dump(exclude={"draft"})
             if not isinstance(response,GenerationResponse) or response.status!="OK" or response.draft is None:
                 raise ValueError("Provider response not accepted")
-            if not self.authorize(request) or self.now()>=request.valid_until:raise ValueError("Stale or revoked")
+            if not bounded(lambda:self.authorize(request),remaining()) or self.now()>=request.valid_until:raise ValueError("Stale or revoked")
             remaining()
             out=render_grounded_explanation(validate_grounded_draft(response.draft,request,now=self.now()),request)
             validate_grounded_output(out,request)
-            usage=response.model_dump(exclude={"draft"})
             if not finish("SUCCEEDED",out,usage):raise ValueError("Publish scope/CAS lost")
+            remaining()
             self.last_reason="LLM_GROUNDED"
             return out
         except Exception as exc:
-            self.last_reason="TIMEOUT" if isinstance(exc,TimeoutError) else "GENERATION_REJECTED"
+            self.last_reason="TIMEOUT" if isinstance(exc,TimeoutError) else (
+                "PROVIDER_"+response.status if isinstance(response,GenerationResponse) and response.status!="OK" else "GENERATION_REJECTED")
             out=fallback()
             if attempt and not attempt.replay and attempt.dispatch_token:
-                try:finish("SENT_UNCONFIRMED" if sent else "FAILED",out)
+                try:finish("SENT_UNCONFIRMED" if sent and response is None else "FAILED",out,usage)
                 except Exception:pass
             return out

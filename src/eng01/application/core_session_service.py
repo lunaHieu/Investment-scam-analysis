@@ -100,7 +100,10 @@ class CoreSessionService:
 
     def explain(self,request_id,token,payload):
         from .core_postcommit_explanation import explain_committed
-        return explain_committed(self,request_id,digest(token),payload)
+        try:
+            return explain_committed(self,request_id,digest(token),payload)
+        except (SnapshotInvalid,KeyError,TypeError,ValueError,TimeoutError) as exc:
+            raise CoreUnavailable() from exc
 
     def facts(self, request_id, token):
         row=self.store.load(request_id,digest(token))

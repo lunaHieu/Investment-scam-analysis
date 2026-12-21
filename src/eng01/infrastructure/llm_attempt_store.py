@@ -1,5 +1,6 @@
 """Owner-authenticated ledger operations; no transaction spans outbound IO."""
 import json
+from datetime import datetime,timezone,timedelta
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from eng01.contracts import GenerationAttempt
@@ -19,10 +20,11 @@ class PostgresGenerationStore:
             return self._query("SELECT public.eng01_llm_scope(:credential,:request,CAST(:scope AS jsonb))",
                 scope=request.model_dump_json()) is True
         except GenerationStoreError:return False
-    def reserve_generation(self,request,prompt_hash,provider,model,reserve_microusd):
+    def reserve_generation(self,request,prompt_hash,provider,model,reserve_microusd,*,deadline_at=None):
+        deadline_at=deadline_at or datetime.now(timezone.utc)+timedelta(seconds=3)
         row=self._query("""SELECT public.eng01_llm_reserve(:credential,:request,CAST(:scope AS jsonb),
-             :hash,:provider,:model,:reserve)""",scope=request.model_dump_json(),hash=prompt_hash,
-             provider=provider,model=model,reserve=reserve_microusd)
+             :hash,:provider,:model,:reserve,:deadline)""",scope=request.model_dump_json(),hash=prompt_hash,
+             provider=provider,model=model,reserve=reserve_microusd,deadline=deadline_at)
         if not isinstance(row,dict) or row.get("error"):raise GenerationStoreError("GENERATION_RESERVE_REJECTED")
         return GenerationAttempt.model_validate(row)
     def _transition(self,attempt_id,dispatch_token,action,result=None,usage=None):

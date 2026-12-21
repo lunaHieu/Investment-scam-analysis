@@ -19,6 +19,7 @@ CREATE TABLE llm_generation_attempts(
  budget_id TEXT NOT NULL REFERENCES llm_generation_budget,
  reserve_microusd INTEGER NOT NULL CHECK(reserve_microusd IN (3300,7200)),
  dispatch_token UUID NOT NULL DEFAULT gen_random_uuid(),
+ deadline_at TIMESTAMPTZ NOT NULL,
  count_started BOOLEAN NOT NULL DEFAULT FALSE,
  status TEXT NOT NULL DEFAULT 'RESERVED' CHECK(status IN ('RESERVED','SENT','SUCCEEDED','FAILED','SENT_UNCONFIRMED')),
  result JSONB, usage JSONB,
@@ -36,6 +37,11 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public,pg_temp AS $
 DECLARE actor UUID; snap JSONB; target JSONB; evaluation JSONB;
 BEGIN
  actor:=public.eng01_core_owner(p_credential,p_request);
+ IF jsonb_typeof(p_scope) IS DISTINCT FROM 'object'
+    OR NOT (p_scope ?& ARRAY['owner_id','case_id','origin_turn_id','target_id','revision','snapshot_hash','fact_ids','rule_ids','valid_until','authorized','synthetic','data_right'])
+    OR jsonb_typeof(p_scope->'fact_ids') IS DISTINCT FROM 'array'
+    OR jsonb_typeof(p_scope->'rule_ids') IS DISTINCT FROM 'array'
+    THEN RETURN FALSE; END IF;
  IF actor IS NULL OR actor::text IS DISTINCT FROM p_scope->>'owner_id'
     OR p_scope->>'authorized' IS DISTINCT FROM 'true' OR p_scope->>'synthetic' IS DISTINCT FROM 'true'
     OR p_scope->>'data_right' IS DISTINCT FROM 'LLM_OUTBOUND_ALLOWED'
@@ -51,7 +57,8 @@ BEGIN
     WHERE t->>'target_id'=p_scope->>'target_id';
  IF target IS NULL OR evaluation IS NULL OR target->>'processing_status'<>'COMPLETED'
     OR target->>'risk_maturity'<>'FINAL' THEN RETURN FALSE; END IF;
- IF jsonb_array_length(p_scope->'fact_ids')<1 OR EXISTS(
+ IF jsonb_array_length(p_scope->'fact_ids') NOT BETWEEN 1 AND 32
+    OR jsonb_array_length(p_scope->'rule_ids') NOT BETWEEN 1 AND 38 OR EXISTS(
     SELECT 1 FROM jsonb_array_elements_text(p_scope->'fact_ids') f
     WHERE NOT EXISTS(SELECT 1 FROM jsonb_array_elements(evaluation->'evidence') e WHERE e->>'evidence_id'=f))
     OR EXISTS(SELECT 1 FROM jsonb_array_elements_text(p_scope->'rule_ids') r
@@ -60,11 +67,12 @@ BEGIN
 END $$;
 
 CREATE FUNCTION eng01_llm_reserve(p_credential TEXT,p_request TEXT,p_scope JSONB,p_hash TEXT,
- p_provider TEXT,p_model TEXT,p_reserve INTEGER) RETURNS JSONB
+ p_provider TEXT,p_model TEXT,p_reserve INTEGER,p_deadline TIMESTAMPTZ) RETURNS JSONB
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public,pg_temp AS $$
 DECLARE actor UUID; budget public.llm_generation_budget%ROWTYPE; item public.llm_generation_attempts%ROWTYPE;
 BEGIN
  IF NOT public.eng01_llm_scope(p_credential,p_request,p_scope) THEN RETURN '{"error":"DENIED"}'; END IF;
+ IF p_deadline IS NULL OR p_deadline<=clock_timestamp() OR p_deadline>clock_timestamp()+interval '3 seconds' THEN RETURN '{"error":"DEADLINE"}'; END IF;
  actor:=public.eng01_core_owner(p_credential,p_request);
  IF NOT ((p_provider='GEMINI' AND p_model='gemini-3.5-flash-lite' AND p_reserve=3300)
     OR (p_provider='OPENAI' AND p_model='gpt-5.4-mini-2026-03-17' AND p_reserve=7200))
@@ -76,12 +84,15 @@ BEGIN
  IF FOUND THEN
     IF item.scope<>p_scope OR item.prompt_sha256<>p_hash OR item.provider<>p_provider OR item.model<>p_model
        THEN RETURN '{"error":"CONFLICT"}'; END IF;
+    IF item.deadline_at<=clock_timestamp() AND item.status IN ('RESERVED','SENT') THEN
+       UPDATE public.llm_generation_attempts SET status=CASE WHEN status='SENT' THEN 'SENT_UNCONFIRMED' ELSE 'FAILED' END WHERE attempt_id=item.attempt_id RETURNING * INTO item;
+    END IF;
     RETURN jsonb_build_object('attempt_id',item.attempt_id,'status',item.status,'replay',true,'result',item.result);
  END IF;
  IF budget.reserved_attempts>=budget.max_attempts OR budget.reserved_microusd+p_reserve>budget.max_microusd
     THEN RETURN '{"error":"BUDGET_EXHAUSTED"}'; END IF;
- INSERT INTO public.llm_generation_attempts(principal_id,request_id,origin_turn_id,scope,prompt_sha256,provider,model,budget_id,reserve_microusd)
- VALUES(actor,p_request,p_scope->>'origin_turn_id',p_scope,p_hash,p_provider,p_model,budget.budget_id,p_reserve)
+ INSERT INTO public.llm_generation_attempts(principal_id,request_id,origin_turn_id,scope,prompt_sha256,provider,model,budget_id,reserve_microusd,deadline_at)
+ VALUES(actor,p_request,p_scope->>'origin_turn_id',p_scope,p_hash,p_provider,p_model,budget.budget_id,p_reserve,p_deadline)
  RETURNING * INTO item;
  UPDATE public.llm_generation_budget SET reserved_attempts=reserved_attempts+1,reserved_microusd=reserved_microusd+p_reserve WHERE budget_id=budget.budget_id;
  RETURN jsonb_build_object('attempt_id',item.attempt_id,'dispatch_token',item.dispatch_token,'status',item.status,'replay',false);
@@ -99,6 +110,7 @@ BEGIN
  IF NOT FOUND THEN RETURN FALSE; END IF;
  IF p_action IN ('COUNT','SENT','SUCCEEDED') AND NOT public.eng01_llm_scope(p_credential,p_request,item.scope)
     THEN RETURN FALSE; END IF;
+ IF p_action IN ('COUNT','SENT','SUCCEEDED') AND clock_timestamp()>=item.deadline_at THEN RETURN FALSE; END IF;
  IF p_action='COUNT' AND item.status='RESERVED' AND NOT item.count_started THEN
     UPDATE public.llm_generation_attempts SET count_started=true,updated_at=clock_timestamp() WHERE attempt_id=p_attempt;
  ELSIF p_action='SENT' AND item.status='RESERVED' AND item.count_started THEN
@@ -113,7 +125,7 @@ BEGIN
  END IF;
  RETURN TRUE;
 END $$;
-REVOKE ALL ON FUNCTION eng01_llm_scope(TEXT,TEXT,JSONB),eng01_llm_reserve(TEXT,TEXT,JSONB,TEXT,TEXT,TEXT,INTEGER),
+REVOKE ALL ON FUNCTION eng01_llm_scope(TEXT,TEXT,JSONB),eng01_llm_reserve(TEXT,TEXT,JSONB,TEXT,TEXT,TEXT,INTEGER,TIMESTAMPTZ),
  eng01_llm_transition(TEXT,TEXT,UUID,UUID,TEXT,JSONB,JSONB) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION eng01_llm_scope(TEXT,TEXT,JSONB),eng01_llm_reserve(TEXT,TEXT,JSONB,TEXT,TEXT,TEXT,INTEGER),
+GRANT EXECUTE ON FUNCTION eng01_llm_scope(TEXT,TEXT,JSONB),eng01_llm_reserve(TEXT,TEXT,JSONB,TEXT,TEXT,TEXT,INTEGER,TIMESTAMPTZ),
  eng01_llm_transition(TEXT,TEXT,UUID,UUID,TEXT,JSONB,JSONB) TO eng01_app;

@@ -9,7 +9,7 @@ def upgrade():
     op.execute(Path(__file__).with_suffix(".sql").read_text(encoding="utf8"))
 def downgrade():
     op.execute("""DROP FUNCTION eng01_llm_transition(TEXT,TEXT,UUID,UUID,TEXT,JSONB,JSONB);
-DROP FUNCTION eng01_llm_reserve(TEXT,TEXT,JSONB,TEXT,TEXT,TEXT,INTEGER);
+DROP FUNCTION eng01_llm_reserve(TEXT,TEXT,JSONB,TEXT,TEXT,TEXT,INTEGER,TIMESTAMPTZ);
 DROP FUNCTION eng01_llm_scope(TEXT,TEXT,JSONB);
 DROP TABLE llm_generation_attempts;
 DROP TABLE llm_generation_budget;""")

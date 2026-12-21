@@ -12,7 +12,7 @@ class Provider:
         return GenerationResponse(status=self.status,draft=GroundedExplanationDraft.model_validate(draft(req)) if self.status=="OK" else None)
 class Ledger:
     def __init__(self):self.saved=None;self.result=None;self.sent=0
-    def reserve_generation(self,request,prompt_hash,provider,model,reserve_microusd):
+    def reserve_generation(self,request,prompt_hash,provider,model,reserve_microusd,**kw):
         if self.saved:
             return GenerationAttempt(attempt_id="id",status="SUCCEEDED" if self.result else "SENT_UNCONFIRMED",replay=True,result=self.result)
         self.saved=(request,prompt_hash)

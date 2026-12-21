@@ -1,11 +1,13 @@
 """Read committed CORE state before generating supplementary explanation."""
 from datetime import datetime,timezone
+from time import monotonic
 from eng01.agent import build_generation_request
 from eng01.contracts import CoreExplanationReceipt
-from .llm_explanation import fallback
+from .llm_explanation import fallback,bounded
 from .core_session_ports import CoreConflict,CoreMissing
 def explain_committed(service,request_id,credential,payload):
-    row=service.store.load(request_id,credential)
+    deadline=monotonic()+3
+    row=bounded(lambda:service.store.load(request_id,credential),3)
     if not row["snapshot"]:raise CoreMissing()
     if row["state_version"]!=payload.expected_version:raise CoreConflict()
     session=service._restore(row)
@@ -28,7 +30,7 @@ def explain_committed(service,request_id,credential,payload):
                     revision=session.revision,snapshot_hash=session.last_result.snapshot_hash,
                     fact_ids=tuple(dict.fromkeys(e.evidence_id for e in evaluation.evidence)),rule_ids=target.matched_rules,
                     authorized=True,synthetic=True,now=runtime.now())
-                output=runtime.explain(request)
+                output=runtime.explain(request,timeout_s=max(0,deadline-monotonic()))
             except ValueError:pass
     return CoreExplanationReceipt(request_id=request_id,target_id=target.target_id,
         state_version=row["state_version"],revision=session.revision,snapshot_hash=session.last_result.snapshot_hash,
