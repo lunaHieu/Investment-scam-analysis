@@ -128,6 +128,18 @@ try{
  await wait("document.querySelector('#content-0')")
  assert.equal(await js("document.querySelectorAll('[id^=content-]').length"),2,'no prior answers in revised original')
  await click('Hủy sửa')
+ let fact_changed=false
+ if(process.env.ENG01_B09_FACTS==='true'){
+   await js("[...document.querySelectorAll('summary')].find(e=>e.textContent==='Dữ kiện tự khai')?.click()")
+   await click('Sửa')
+   await input('article details[open] input','Bên mời chưa đưa tên chính thức')
+   await click('Lưu sửa đổi')
+   await wait("document.querySelector('[data-version=\"3\"]')")
+   const path=writes.findLast(x=>x.endsWith('/facts'))
+   const facts=await (await fetch(base+path,{headers:{Authorization:'Bearer '+token}})).json()
+   fact_changed=facts.facts.some(f=>f.status==='ACTIVE'&&f.value==='Bên mời chưa đưa tên chính thức')
+   assert(fact_changed)
+ }
  await click('Hướng dẫn')
  await cmd('Accessibility.enable')
  const ax=(await cmd('Accessibility.getFullAXTree')).nodes.filter(n=>!n.ignored)
@@ -146,7 +158,7 @@ try{
  assert(await js('!localStorage.length&&!sessionStorage.length'));observations.push('U04-06')
  assert.deepEqual(outside,[]);observations.push('U05-06')
  assert.deepEqual(b.errors,[])
- await writeFile(dir+'/observations.json',JSON.stringify({request,observations}))
+ await writeFile(dir+'/observations.json',JSON.stringify({request,observations,fact_changed}))
 } catch(e){
  console.error(await js("fetch('/api/v1/scam/capabilities').then(r=>r.json()).then(c=>c.capabilities?.map(p=>p.name+' '+p.reason))"),observations,await js('document.body.innerText.slice(-600)'))
  throw e
