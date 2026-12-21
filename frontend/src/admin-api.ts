@@ -51,3 +51,10 @@ export async function collectSnapshot(page:Page,read:(query:Record<string,string
  if(items.length!==page.total)throw Error('Bản xuất chưa đủ dữ liệu.')
  return {...page,items,offset:0,next_offset:null}
 }
+
+export function allowedScreens(person:Entry){
+ const grants=Array.isArray(person.grants)?person.grants as string[]:[]
+ if(person.role==='CASE_REVIEWER')return screens.filter(s=>['A13','A17'].includes(s.code))
+ return screens.filter(s=>s.code==='A17'||(['A10','A11','A12'].includes(s.code)
+   ?grants.some(g=>['KN_PREPARE','KN_REVIEW','RELEASE_ADMIN'].includes(g)):grants.includes('OPS_READ')))
+}

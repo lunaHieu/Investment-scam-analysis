@@ -71,7 +71,7 @@ def create_application(*, core_reference_override=None, core_reference_clock=Non
         release_admin_service=ReleaseAdminService(PostgresReleaseAdminStore(lambda:make_engine(settings))) if getattr(settings,'backend_admin_enabled',False) else None,
         batch_service=BatchService(PostgresBatchStore(lambda:make_engine(settings)),{'release_id':capabilities.release.release_id,
             'release_sha256':capabilities.release.review_digest(),'profile':capabilities.release.scope}) if getattr(settings,'batch_enabled',False) else None,
-        admin_workbench_service=AdminWorkbenchService(PostgresAdminWorkbenchStore(lambda:make_engine(settings))) if settings.backend_admin_enabled else None,
+        admin_workbench_service=AdminWorkbenchService(PostgresAdminWorkbenchStore(lambda:make_engine(settings))) if getattr(settings,"backend_admin_enabled",False) else None,
         operations_service=OperationsService(PostgresOperationStore(lambda:make_engine(settings),capabilities.release.release_id)) if getattr(settings,'backend_admin_enabled',False) else None,
         agent_knowledge_service=knowledge,
         verification_service=VerificationService(verification_store) if verification_store else None,

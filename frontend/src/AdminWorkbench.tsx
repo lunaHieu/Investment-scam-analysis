@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react'
 import {ApiError,request} from './agent-api'
-import {screens,screen,readAdmin,collectSnapshot,canCompare,saveJSON,type Page,type Entry} from './admin-api'
+import {screens,screen,allowedScreens,readAdmin,collectSnapshot,canCompare,saveJSON,type Page,type Entry} from './admin-api'
 import {BatchAudit} from './BatchAudit'
 import './user.css'
 import './admin.css'
@@ -13,6 +13,7 @@ export function AdminWorkbench(){
  const [search,setSearch]=useState(''),[state,setState]=useState(''),[busy,wait]=useState(false),[error,warn]=useState(''),[notice,say]=useState('')
  const [document,setDocument]=useState(''),[subject,setSubject]=useState(''),[kind,setKind]=useState('KN'),[reason,setReason]=useState('')
  const [pending,savePending]=useState<null|(()=>Promise<void>)>(null)
+ const [conclusion,setConclusion]=useState('CORRECTION_NEEDED')
  const [first,setFirst]=useState(''),[second,setSecond]=useState(''),[score,setScore]=useState('50'),[comparison,setComparison]=useState<Entry|null>(null)
  const [remember,toggleRemember]=useState(false),[filters,setFilters]=useState<Record<string,{search:string;state:string}>>({})
  const generation=useRef(0),lock=useRef(false)
@@ -30,6 +31,24 @@ export function AdminWorkbench(){
  }
  const s=screen(code),grants=(who?.grants??[]) as string[]
  const reader=who?.role==='CASE_REVIEWER'
+ useEffect(()=>{
+  if(!token)return
+  let gone=false
+  const refresh=async()=>{
+   try{
+    const next=await read(token,{section:'session'})
+    if(gone)return
+    if(JSON.stringify(next.items[0].grants)!==JSON.stringify(who?.grants)){
+     setWho(next.items[0]);setPage(null);select(null);setDocument('');savePending(null)
+     say('Quyền đã thay đổi. Hãy chọn lại chức năng được cấp.')
+     setCode('A17')
+    }
+   }catch(e){if(!gone&&e instanceof ApiError&&[401,403].includes(e.status))logout()}
+  }
+  window.addEventListener('focus',refresh)
+  const timer=setInterval(()=>{if(!window.document.hidden)void refresh()},30000)
+  return ()=>{gone=true;clearInterval(timer);window.removeEventListener('focus',refresh)}
+ },[token,who])
  function logout(){
   generation.current++;auth('');setKey('');setWho(null);setPage(null);select(null);setDocument('');setReason('');setSubject('');setFirst('');setSecond('');setComparison(null);setSearch('');setState('');setFilters({});toggleRemember(false);savePending(null);lock.current=false;wait(false)
  }
@@ -68,6 +87,7 @@ export function AdminWorkbench(){
   const result=await read(value,{section:'session'})
   if(epoch!==generation.current)return
   setWho(result.items[0]);auth(value);setKey('')
+  if(!allowedScreens(result.items[0]).some(x=>x.code===code))setCode(allowedScreens(result.items[0])[0]?.code??'A17')
  }
  function navigate(next:string){
   if(pending){warn('Hoàn tất hoặc đối chiếu yêu cầu chờ trước khi đổi màn.');return}
@@ -98,7 +118,7 @@ export function AdminWorkbench(){
   <header><div className="bar"><strong>ENG01 · Quản trị</strong><span>Phần mềm nội bộ · AI mặc định tắt</span>
    {token&&<button onClick={logout}>Ngắt kết nối</button>}</div></header>
   <div className="admin-layout">
-   <nav aria-label="Chức năng quản trị">{screens.filter(x=>!reader||['A13','A17'].includes(x.code)).map(x=>
+   <nav aria-label="Chức năng quản trị">{(who?allowedScreens(who):screens).map(x=>
     <button key={x.code} disabled={busy} aria-current={code===x.code?'page':undefined} onClick={()=>navigate(x.code)}>{x.code} · {x.title}</button>)}</nav>
    <main>
     <h1 id="admin-title" tabIndex={-1}>{s.code} · {s.title}</h1>
@@ -140,12 +160,12 @@ export function AdminWorkbench(){
        }catch{warn('JSON chưa hợp lệ.')}}}>Đăng ký</button>
       </details>}
       {['A11','A12'].includes(code)&&<section><h2>Thao tác phiên bản</h2>
-       <label>Loại<select value={kind} onChange={e=>setKind(e.target.value)}><option>KN</option><option>PRODUCT</option></select></label>
+       <label>Loại<select value={kind} onChange={e=>{setKind(e.target.value);select(null)}}><option>KN</option><option>PRODUCT</option></select></label>
        <label>ID<input value={subject} onChange={e=>{setSubject(e.target.value);select(null)}}/></label>
        <label>Mã lý do<input placeholder="SOURCE_REVIEWED" value={reason} onChange={e=>setReason(e.target.value)}/></label>
        <label>Document cho bản nháp<textarea rows={7} value={document} onChange={e=>setDocument(e.target.value)}/></label>
        <p>Chu trình DRAFT → PENDING_REVIEW → APPROVED → PUBLISHED. Người lập và người duyệt khác nhau. Sửa nội dung làm hết hiệu lực duyệt cũ.</p>
-       {['CREATE','EDIT','SUBMIT','APPROVE','REJECT','PUBLISH','REVOKE','ROLLBACK'].map(a=><button disabled={busy||!!pending} key={a} onClick={()=>{try{act(a)}catch(e){warn((e as Error).message)}}}>{a}</button>)}
+       {['CREATE','EDIT','SUBMIT','APPROVE','REJECT','PUBLISH','REVOKE','ROLLBACK'].map(a=><button disabled={busy||!!pending||!(kind==='PRODUCT'?grants.includes('RELEASE_ADMIN'):grants.includes(['CREATE','EDIT','SUBMIT'].includes(a)?'KN_PREPARE':'KN_REVIEW'))} key={a} onClick={()=>{try{act(a)}catch(e){warn((e as Error).message)}}}>{a}</button>)}
       </section>}
       {code==='A08'&&<section><h2>So sánh hai run</h2><label>ID run thứ nhất<input value={first} onChange={e=>setFirst(e.target.value)}/></label>
        <label>ID run thứ hai<input value={second} onChange={e=>setSecond(e.target.value)}/></label>
@@ -166,13 +186,16 @@ export function AdminWorkbench(){
        }}>Chạy mô phỏng</button>
       </section>}
       {comparison&&<pre>{display(comparison)}</pre>}
-      {code==='A13'&&selected&&<section><h2>Rà phản hồi được giao</h2><label>Lý do<textarea value={reason} onChange={e=>setReason(e.target.value)}/></label>
-       <button disabled={busy||!!pending} onClick={()=>{
+      {code==='A13'&&selected&&<section><h2>Rà phản hồi được giao</h2>
+       <label>Kết luận<select value={conclusion} onChange={e=>setConclusion(e.target.value)}>
+        <option value="CONFIRMED">Đã xác nhận</option><option value="CORRECTION_NEEDED">Cần chỉnh sửa</option><option value="INSUFFICIENT_EVIDENCE">Chưa đủ căn cứ</option>
+       </select></label><label>Lý do<textarea value={reason} onChange={e=>setReason(e.target.value)}/></label>
+       <button disabled={busy||!!pending||!reader||selected.state==='RESOLVED'} onClick={()=>{
         if(!reason.trim()){warn('Hãy nêu lý do.');return}
-        const payload={expected_revision:selected.revision,reason,conclusion:'CORRECTION_NEEDED'},id=selected.id,key=crypto.randomUUID()
+        const payload={expected_revision:selected.revision,reason,conclusion},id=selected.id,key=crypto.randomUUID()
         void run(async()=>{await api('/api/v1/scam/feedback/'+id+'/resolve',token,'POST',payload,key);say('Đã ghi kết luận, giữ nguyên P1.');await load()},true)
-       }}>Yêu cầu chỉnh sửa</button>
-       <button disabled={busy||!!pending} onClick={()=>void run(async()=>{await api(base+'/feedback/'+selected.id+'/quarantine?revision='+selected.revision,token,'POST');say('Đã đánh dấu cần rà dữ liệu, chưa phải nhãn chuẩn.')},true)}>Đưa vào hàng rà dữ liệu</button>
+       }}>Ghi kết luận rà soát</button>
+       <button disabled={busy||!!pending||!reader} onClick={()=>void run(async()=>{await api(base+'/feedback/'+selected.id+'/quarantine?revision='+selected.revision,token,'POST');say('Đã đánh dấu cần rà dữ liệu, chưa phải nhãn chuẩn.')},true)}>Đưa vào hàng rà dữ liệu</button>
       </section>}
       {code==='A15'&&<p>MFI live · NOT_RUN. Xem metadata phiên bản và hợp đồng đã đăng ký. Chưa gọi receiver.</p>}
       {code==='A17'&&<p>Cấu hình AI và TTL chỉ đọc. Không có quyền bật model hoặc sửa thời hạn toàn cục từ giao diện này.</p>}
