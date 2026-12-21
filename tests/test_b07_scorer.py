@@ -1,6 +1,12 @@
 """No fake precision, human labels or independent sample count."""
 import pytest
 from scripts.evaluate_b07 import score_observations,wilson_lower
+
+def test_smoke_allowance_is_shared_across_runs_not_reset_by_new_database():
+    from scripts.evaluate_b07 import smoke_allowance
+    assert smoke_allowance({},'GEMINI')==8
+    assert smoke_allowance({'generations':{'a':{'provider':'GEMINI'},'b':{'provider':'OPENAI'}}},'GEMINI')==7
+    assert smoke_allowance({'generations':{str(i):{'provider':'GEMINI'} for i in range(8)}},'GEMINI')==0
 def test_missing_review_is_unknown_not_zero_error():
     row={"provider":"GEMINI","case_group":"g","origin_turn_id":"t","generate_sent":True,
          "generation_mode":"LLM_GROUNDED","elapsed_s":.2}

@@ -31,7 +31,7 @@ def test_live_smoke_fictional_data(db):
         transport=capture)
     admin,runtime=db;records=[];failed=0
     with admin.begin() as conn:conn.execute(text("UPDATE llm_generation_budget SET active=true"))
-    for i in range(8):
+    for i in range(min(8,int(os.environ.get('B07_SMOKE_ATTEMPTS','8')))):
         row,token,owner=owner_case(admin)
         original=b06_service(PostgresCoreSessionStore(runtime)).execute("EVALUATE",row["request_id"],token,"start",
             CoreEvaluate(expected_version=0,case_input=_c01_case()))
@@ -54,7 +54,8 @@ def test_live_smoke_fictional_data(db):
                   or usage.get("status") in ("OK","REFUSED","ERROR","TIMEOUT"))
         records.append({"provider":provider_name,"model":provider.model,"case_group":"fictional-c01-smoke",
             "origin_turn_id":f"smoke-{i}","generate_sent":sent,"generation_mode":result.generation_mode,
-            "dispatch_certainty":"RESPONSE_OBSERVED" if usage else "APP_DISPATCH_RESERVED_OR_UNKNOWN",
+            "dispatch_certainty":("RESPONSE_OBSERVED" if usage.get('request_id') or usage.get('model_version') else
+                "HTTP_ERROR_OBSERVED" if str(usage.get('error_code','')).startswith('HTTP_') else "APP_DISPATCH_RESERVED_OR_UNKNOWN"),
             "elapsed_s":elapsed,"reason":service.last_reason,"usage":usage,"human_reviewed":False,
             "response_sha256":sha256(result.model_dump_json().encode()).hexdigest(),
             "timestamp":datetime.now(timezone.utc).isoformat(),"quality_scope":"REPEATED_SOFTWARE_SMOKE_NOT_INDEPENDENT_CASES"})

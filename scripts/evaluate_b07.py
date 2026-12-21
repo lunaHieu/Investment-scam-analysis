@@ -101,6 +101,9 @@ def software(output):
     report={"scope":"SOFTWARE_FAKE_PROVIDER_ONLY","count":len(rows),"matched":sum(r["match"] for r in rows),"cases":rows}
     (output/"software-results.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n","utf8")
     return {"count":len(rows),"matched":report["matched"],"live_calls":0}
+def smoke_allowance(campaign,provider):
+    return max(0,8-sum(g.get('provider')==provider for g in campaign.get('generations',{}).values()))
+
 def live(output,provider):
     config_path=Path(os.environ.get("B07_CONFIG_FILE",str(ROOT/"reports/local/delivery-b07/provider.env"))).resolve()
     if not config_path.exists():return {"status":"BLOCKED_CONFIG_MISSING","live_calls":0}
@@ -113,9 +116,13 @@ def live(output,provider):
         return {"status":"BLOCKED_KEY_OR_LIVE_GRANT","live_calls":0}
     if provider=="GEMINI" and cfg.get("GEMINI_PAID_SERVICES","").lower()!="true":
         return {"status":"BLOCKED_PAID_ACCOUNT_NOT_CONFIRMED","live_calls":0}
+    campaign_file=config_path.parent/"campaign_budget.json"
+    campaign=json.loads(campaign_file.read_text('utf8')) if campaign_file.exists() else {}
+    allowance=smoke_allowance(campaign,provider)
+    if not allowance:return {"status":"BLOCKED_SMOKE_CAP_REACHED","live_calls":0}
     check_lock();output.mkdir(parents=True,exist_ok=True)
     env={**os.environ,"B07_RUN_LIVE":provider,"B07_LIVE_OUTPUT":str(output),
-         "B07_CAMPAIGN_FILE":str(config_path.parent/"campaign_budget.json"),
+         "B07_CAMPAIGN_FILE":str(campaign_file),"B07_SMOKE_ATTEMPTS":str(allowance),
          "B07_PRIVATE_API_KEY":key}
     command=[sys.executable,"-X","utf8","-B","scripts/check_core021.py","--log-dir",str(output/"pg"),
              "--","-q","-m","integration","tests/test_b07_live.py"]
