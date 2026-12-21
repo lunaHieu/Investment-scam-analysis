@@ -17,6 +17,7 @@ def test_operations_filters_empty_denominator_and_sanitized_trace(db):
     values=ops.execute(token,{'route':route})
     assert values['total']==3 and values['errors']==1 and len(values['items'])==3 and values['error_rate']==1/3
     assert ops.execute(token,{'route':route,'status':503})['total']==1
+    assert ops.execute(token,{'trace_id':values['items'][0]['trace_id']})['total']==1
     assert all(set(row)=={'trace_id','method','route','status','duration_ms','created_at','release_id','snapshot_hash','state_version','stop_code','phase'} for row in values['items'])
     with pytest.raises(BackendError):ops.execute('bad',{})
 def test_expired_payload_and_metadata_purge(db):

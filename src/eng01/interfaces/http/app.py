@@ -58,6 +58,7 @@ def create_app(
             except Exception:
                 if operations_service is None:raise
                 response=JSONResponse(status_code=500,content=Problem(code='INTERNAL_ERROR',message='The request could not be completed.').model_dump())
+                request.state.stop_code='INTERNAL_ERROR'
             response.headers["Cache-Control"] = "no-store"
             response.headers["X-Request-ID"] = trace_id
             if operations_service is not None:
@@ -65,7 +66,8 @@ def create_app(
                 credential=credential[7:] if credential.startswith('Bearer ') else None
                 metadata={'credential':credential,'trace_id':trace_id,'method':request.method,
                     'route':getattr(request.scope.get('route'),'path','UNMATCHED'),'status':response.status_code,
-                    'request_id':request.path_params.get('request_id'),'duration_ms':(perf_counter()-started)*1000}
+                    'request_id':request.path_params.get('request_id'),'duration_ms':(perf_counter()-started)*1000,
+                    'stop_code':getattr(request.state,'stop_code',{400:'INVALID_REQUEST',401:'UNAUTHENTICATED',403:'FORBIDDEN',404:'NOT_FOUND',409:'CONFLICT',413:'PAYLOAD_TOO_LARGE',422:'VALIDATION_ERROR',429:'QUOTA',503:'UNAVAILABLE'}.get(response.status_code))}
                 try:
                     remaining=deadline-monotonic()
                     if remaining<=0:raise TimeoutError()
@@ -80,6 +82,7 @@ def create_app(
         malformed = any(error["type"] == "json_invalid" for error in exc.errors())
         problem = Problem(code="INVALID_JSON" if malformed else "VALIDATION_ERROR",
                           message="Invalid JSON body." if malformed else "Invalid text/URL input or unsupported request fields.")
+        request.state.stop_code=problem.code
         return JSONResponse(status_code=400 if malformed else 422, content=problem.model_dump())
 
     @app.get("/api/v1/scam/health")

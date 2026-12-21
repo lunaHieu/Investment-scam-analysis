@@ -10,6 +10,7 @@ def test_ingress_trace_id_survives_validation_and_records_no_payload():
     assert response.status_code==422 and response.headers['X-Request-ID']
     assert trace.rows[0]['trace_id']==response.headers['X-Request-ID']
     assert trace.rows[0]['duration_ms']>0 and 'private' not in str(trace.rows)
+    assert trace.rows[0]['stop_code']=='VALIDATION_ERROR'
 
 def test_trace_uses_remaining_half_second_instead_of_fixed_tenth():
     from time import sleep,monotonic

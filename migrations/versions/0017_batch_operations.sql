@@ -129,7 +129,7 @@ BEGIN
   SELECT binding INTO bind FROM public.backend_case_bindings WHERE request_id=p_meta->>'request_id';
  END IF;
  INSERT INTO public.backend_request_traces(trace_id,principal_id,method,route,status,duration_ms,release_id,snapshot_hash,state_version,stop_code)
- VALUES(p_trace,actor,p_method,p_route,p_status,p_duration,coalesce(bind->>'release_id',p_meta->>'release_id'),snap#>>'{state,last_result,snapshot_hash}',version,snap#>>'{state,last_result,trace,-1,step_code}') ON CONFLICT DO NOTHING;
+ VALUES(p_trace,actor,p_method,p_route,p_status,p_duration,coalesce(bind->>'release_id',p_meta->>'release_id'),snap#>>'{state,last_result,snapshot_hash}',version,coalesce(p_meta->>'stop_code',snap#>>'{state,last_result,trace,-1,step_code}')) ON CONFLICT DO NOTHING;
  RETURN true;
 END $$;
 
@@ -141,7 +141,8 @@ BEGIN
  WITH chosen AS(SELECT trace_id,method,route,status,duration_ms,created_at,release_id,snapshot_hash,state_version,stop_code,phase FROM public.backend_request_traces
  WHERE created_at>=greatest(coalesce((p_filter->>'from')::timestamptz,clock_timestamp()-interval '7 days'),clock_timestamp()-interval '7 days')
  AND created_at<=coalesce((p_filter->>'until')::timestamptz,clock_timestamp())
- AND (p_filter->>'route' IS NULL OR route=p_filter->>'route') AND (p_filter->>'status' IS NULL OR status=(p_filter->>'status')::int))
+ AND (p_filter->>'route' IS NULL OR route=p_filter->>'route') AND (p_filter->>'status' IS NULL OR status=(p_filter->>'status')::int)
+ AND (p_filter->>'trace_id' IS NULL OR trace_id=(p_filter->>'trace_id')::uuid))
  SELECT count(*),count(*) FILTER(WHERE status>=500),avg(duration_ms),coalesce((SELECT jsonb_agg(x) FROM(SELECT * FROM chosen ORDER BY created_at DESC,trace_id LIMIT 1000)x),'[]'::jsonb)
  INTO total,errors,mean_ms,items FROM chosen;
  RETURN jsonb_build_object('total',total,'errors',errors,'error_rate',CASE WHEN total=0 THEN NULL ELSE errors::float/total END,'mean_duration_ms',mean_ms,'items',items,'truncated',total>1000);

@@ -1,4 +1,5 @@
 from typing import Annotated,Literal
+from uuid import UUID
 from pydantic import Field,AwareDatetime
 from .schemas import Contract
 from .shadow_routing import ProcessingStatus,RiskMaturity,RiskLevel
@@ -7,6 +8,7 @@ class BatchReceipt(Contract):
     status: Literal['QUEUED','RUNNING','SUCCEEDED','PARTIAL','FAILED','CANCELLED','EXPIRED']
     replay: bool=False
 class OperationsFilter(Contract):
+    trace_id: UUID | None=None
     route: Annotated[str,Field(max_length=160,pattern=r'^[A-Za-z0-9/{}/_.:-]+$')] | None=None
     status: Annotated[int,Field(ge=100,le=599)] | None=None
     from_: AwareDatetime | None=Field(None,alias='from')
