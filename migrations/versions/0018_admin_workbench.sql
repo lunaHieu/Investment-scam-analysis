@@ -160,7 +160,7 @@ BEGIN
    WHERE f.feedback_id::text=params->>'subject' AND r.principal_id=principal.principal_id AND a.expires_at>clock_timestamp() AND a.caller_mode='kltn_workbench';
  ELSIF sec='feedback' THEN
   SELECT coalesce(jsonb_agg(to_jsonb(x) ORDER BY x.created_at DESC,x.id),'[]') INTO rows FROM(
-   SELECT f.feedback_id::text id,f.request_id,f.p1_id,f.input_revision,f.category,f.note,f.revision,f.status state,f.created_at,
+   SELECT f.feedback_id::text id,f.request_id,f.p1_id,f.input_revision,f.category,f.revision,f.status state,f.created_at,
     f.reason,f.conclusion,f.resolved_at,a.expires_at,(q.feedback_id IS NOT NULL) quarantined
    FROM public.case_feedback f JOIN public.case_reviewers r USING(request_id) JOIN public.analysis_requests a USING(request_id)
    LEFT JOIN public.admin_feedback_quarantine q USING(feedback_id)
@@ -215,3 +215,21 @@ BEGIN
 END $$;
 REVOKE ALL ON FUNCTION eng01_admin_release(text,text,text,text,text,jsonb) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION eng01_admin_release(text,text,text,text,text,jsonb) TO eng01_app;
+
+ALTER FUNCTION eng01_backend_purge(integer) RENAME TO eng01_backend_purge_b08;
+CREATE FUNCTION eng01_backend_purge(p_limit INTEGER) RETURNS JSONB
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public,pg_temp AS $$
+DECLARE result JSONB;queries INTEGER;commands INTEGER;
+BEGIN
+ result:=public.eng01_backend_purge_b08(p_limit);
+ DELETE FROM public.admin_query_snapshots WHERE id IN(
+  SELECT id FROM public.admin_query_snapshots WHERE expires_at<=clock_timestamp() ORDER BY expires_at LIMIT greatest(1,least(p_limit,10000)));
+ GET DIAGNOSTICS queries=ROW_COUNT;
+ DELETE FROM public.admin_release_commands WHERE (actor,key_hash) IN(
+  SELECT actor,key_hash FROM public.admin_release_commands WHERE created_at<clock_timestamp()-interval '30 days' LIMIT greatest(1,least(p_limit,10000)));
+ GET DIAGNOSTICS commands=ROW_COUNT;
+ DELETE FROM public.admin_policy_comparisons WHERE created_at<clock_timestamp()-interval '30 days';
+ RETURN result||jsonb_build_object('admin_queries_deleted',queries,'admin_commands_deleted',commands);
+END $$;
+REVOKE ALL ON FUNCTION eng01_backend_purge(integer) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION eng01_backend_purge(integer) TO eng01_maintenance;

@@ -23,3 +23,12 @@ def test_time_cohort_error_counts_and_all_export_pages_share_snapshot(db):
     assert svc.query(token,query)['total']==52
     assert svc.query(token,{**query,'cohort':'RUNTIME'})['total']==0
     assert svc.query(token,{**query,'from':(now+timedelta(days=1)).isoformat()})['total']==0
+
+def test_existing_retention_worker_also_purges_admin_query_metadata(db):
+    token,_=operator(db);svc=AdminWorkbenchService(PostgresAdminWorkbenchStore(db[1]))
+    row=svc.query(token,{'section':'session'})
+    with db[0].begin() as c:
+        c.execute(text("UPDATE admin_query_snapshots SET expires_at=clock_timestamp()-interval '1 second' WHERE id=CAST(:id AS uuid)"),{'id':row['snapshot_id']})
+        result=c.execute(text('SELECT eng01_backend_purge(1000)')).scalar_one()
+        assert result['admin_queries_deleted']>=1
+        assert c.execute(text('SELECT count(*) FROM admin_query_snapshots WHERE id=CAST(:id AS uuid)'),{'id':row['snapshot_id']}).scalar_one()==0
