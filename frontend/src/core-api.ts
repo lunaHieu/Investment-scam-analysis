@@ -6,7 +6,8 @@ export type Processing='RUNNING'|'NEEDS_INPUT'|'COMPLETED'|'UNAVAILABLE'|'INCONC
 export type CaseSource={source:InputSource;provenance:'USER_PROVIDED'|'USER_REPORTED'|'SIMULATED'}
 export type Message={message_id:string;source_id:string;speaker:string|null;occurred:{precision:'UNKNOWN'|'DATE'|'INSTANT';on_date:string|null;at:string|null}}
 export type CaseInput={schema_version:'case-input-0.1.0';case_id:string;revision:number;sources:CaseSource[];
- messages:Message[];events:unknown[];web_snapshots:unknown[]}
+ messages:Message[];events:{event_id:string;kind:string;source_ids:string[];provenance:'USER_REPORTED'|'SIMULATED';occurred:Message['occurred'];amount:string|null;currency:string|null}[];
+ web_snapshots:{snapshot_id:string;text_source_id:string;url_source_id:string|null}[]}
 export type Evidence={reference:{evidence_id:string;source_id:string;start:number;end:number;provenance:string;role:string|null};
  availability:'AVAILABLE'|'EXTERNAL';matched_text:string|null}
 export type Action={action_id:string;target_id:string;message:string;evidence_ids:string[];lifecycle:'KEEP'|'REPLACE'|'REMOVE';advisory_only:boolean}
@@ -43,7 +44,7 @@ function declaredTime(t:Message['occurred']){
 const risk=(x:unknown)=>x===null||['LOW','MEDIUM','HIGH'].includes(x as string)
 const fail=():never=>{throw Error('Dữ liệu phiên hoặc bằng chứng không khớp. Hãy tải lại hồ sơ.')}
 
-function parseReceipt(value:unknown):CoreReceipt {
+export function parseReceipt(value:unknown):CoreReceipt {
  if(!object(value))return fail()
  const x=value as CoreReceipt,r=x.result
  if(x.schema_version!=='core-session.1'||x.test_only!==true||!integer(x.state_version,1)||!object(r)
@@ -100,7 +101,7 @@ function checkReference(value:unknown,targetId:string,snapshot:string){
  }else if(x.citations.length||x.clauses.length)return fail()
 }
 
-function checkCase(value:unknown):CaseInput {
+export function checkCase(value:unknown):CaseInput {
  if(!object(value))return fail()
  const c=value as CaseInput
  if(c.schema_version!=='case-input-0.1.0'||!text(c.case_id)||!integer(c.revision,1)
@@ -122,6 +123,19 @@ function checkCase(value:unknown):CaseInput {
    ||!(m.speaker===null||text(m.speaker))||!object(m.occurred)
    ||!declaredTime(m.occurred))return fail()
   mids.add(m.message_id)
+ }
+ for(const node of [...c.events,...c.web_snapshots]){
+  if(!object(node))return fail()
+  const key='event_id' in node?node.event_id:node.snapshot_id
+  if(!id(key)||mids.has(key))return fail()
+  mids.add(key)
+  if('event_id' in node){
+   if(!Array.isArray(node.source_ids)||!node.source_ids.length||node.source_ids.length>16
+    ||!['USER_REPORTED','SIMULATED'].includes(node.provenance)||!object(node.occurred)||!declaredTime(node.occurred)
+    ||typeof node.kind!=='string'||node.source_ids.some(k=>!ids.has(k)||
+     (node.provenance!=='SIMULATED'&&c.sources.some(s=>s.source.source_id===k&&s.provenance==='SIMULATED'))))return fail()
+  }else if(!c.sources.some(s=>s.source.source_id===node.text_source_id&&s.source.kind==='TEXT')||
+    (node.url_source_id!==null&&!c.sources.some(s=>s.source.source_id===node.url_source_id&&s.source.kind==='URL')))return fail()
  }
  return c
 }
