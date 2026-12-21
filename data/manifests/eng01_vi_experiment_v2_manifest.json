@@ -1,0 +1,66 @@
+{
+  "data_manifest_id": "eng01_vi_experiment_v2",
+  "split_manifest_id": "eng01_vi_experiment_v2_seed_20261221",
+  "created_at_utc": "2026-12-21T15:25:04.368383+00:00",
+  "gate_verdict": "EXPERIMENT_ONLY",
+  "gate_note": "Open-license VI expansion (vietnamese_sms CC BY 4.0 + VNPhish CC BY-NC 4.0 + E3 + synthetic probes); NOT two-human gold.",
+  "quarantine_counts": {
+    "sms_pos_outside_investment_domain": 707,
+    "vnphish_pos_outside_investment_domain": 1105,
+    "near_or_group_label_conflict": 839
+  },
+  "binary_kept_rows": 798,
+  "unique_components": 643,
+  "unknown_oos_rows": 15,
+  "near_duplicate_pairs_085": 66,
+  "partitions": {
+    "train.csv": {
+      "sha256": "056a4ecffad563a6d6f9857fba810a3b1698b4be385550039507941e0621b04f",
+      "rows": 441,
+      "pos": 107,
+      "neg": 334,
+      "by_source_family": {
+        "e3_approved": 5,
+        "vi_synthetic_probes": 58,
+        "vietnamese_sms_ccby4": 292,
+        "vnphish_ccbync4": 86
+      }
+    },
+    "validation.csv": {
+      "sha256": "25a56cdda09fa6d0992b38d58ed6eb3352210c314ddf40864211cf397135d46f",
+      "rows": 118,
+      "pos": 26,
+      "neg": 92,
+      "by_source_family": {
+        "e3_approved": 1,
+        "vi_synthetic_probes": 16,
+        "vietnamese_sms_ccby4": 79,
+        "vnphish_ccbync4": 22
+      }
+    },
+    "calibration.csv": {
+      "sha256": "52dec49a8d5ff4ddba4fddef4df71f8f6d0e6ff84fadeb288804ecff00d959b3",
+      "rows": 80,
+      "pos": 20,
+      "neg": 60,
+      "by_source_family": {
+        "e3_approved": 1,
+        "vi_synthetic_probes": 11,
+        "vietnamese_sms_ccby4": 53,
+        "vnphish_ccbync4": 15
+      }
+    },
+    "test.csv": {
+      "sha256": "57f2ff2efe4dfc4a0397c70535c9df75f16c702e7486609340afacf04aa475d2",
+      "rows": 159,
+      "pos": 37,
+      "neg": 122,
+      "by_source_family": {
+        "e3_approved": 2,
+        "vi_synthetic_probes": 21,
+        "vietnamese_sms_ccby4": 106,
+        "vnphish_ccbync4": 30
+      }
+    }
+  }
+}

@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import re
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -264,6 +265,264 @@ def build_vi_experiment_corpus(
         "partitions": part_meta,
     }
     (out_manifest_dir / "eng01_vi_experiment_v1_manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    return manifest
+
+
+_VI_INV_CUE_RE = re.compile(
+    r"(?i)(đầu tư|dau tu|lợi nhuận|loi nhuan|lãi suất|lai suat|bao lỗ|bao lo|"
+    r"rút vốn|rut von|mở khóa|mo khoa|nạp tiền|nap tien|nạp thêm|nap them|"
+    r"ủy thác|uy thac|chứng khoán|chung khoan|tiền ảo|tien ao|crypto|forex|"
+    r"cổ phiếu|co phieu|hoàn vốn|hoan von|hoa hồng|hoa hong|nhiệm vụ|nhiem vu|"
+    r"lệnh rút|lenh rut|giải ngân|giai ngan)"
+)
+_VI_FIN_BENIGN_RE = re.compile(
+    r"(?i)(ngân hàng|ngan hang|tài khoản|tai khoan|giao dịch|giao dich|"
+    r"số dư|so du|chuyển khoản|chuyen khoan|lãi suất|lai suat|phí|phi|"
+    r"rút tiền|rut tien|thanh toán|thanh toan|hóa đơn|hoa don|vay|"
+    r"chứng khoán|chung khoan|quỹ|quy|tiết kiệm|tiet kiem)"
+)
+_SPACED_EMAIL_RE = re.compile(r"[\w.-]+\s+@\s+[\w.-]+\s*\.\s*[A-Za-z]{2,}")
+
+
+def build_vi_experiment_v2(
+    *,
+    raw_dir: Path,
+    e3_approved_csv: Path | None,
+    out_data_dir: Path,
+    out_manifest_dir: Path,
+    max_sms_benign: int = 500,
+    seed: int = 20261221,
+) -> dict[str, Any]:
+    """Build eng01_vi_experiment_v2 combining E3, synthetic probes, vietnamese_sms (CC BY 4.0), and VNPhish (CC BY-NC 4.0)."""
+    raw_records: list[dict[str, Any]] = []
+    quarantine: Counter[str] = Counter()
+
+    if e3_approved_csv is not None and e3_approved_csv.exists():
+        with e3_approved_csv.open(encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f):
+                lbl = {"PRESENT": "1", "ABSENT": "0", "UNKNOWN": "UNKNOWN"}[row["review_label"].strip()]
+                raw_records.append({
+                    "sample_id": row["record_id"].strip(),
+                    "slice_name": "e3_owner_approved",
+                    "source_family": "e3_approved",
+                    "label": lbl,
+                    "text": row["review_text"].strip(),
+                    "group_hint": f"e3_{row['group_id'].strip()}",
+                    "is_synthetic": False,
+                    "review_status": "PROJECT_OWNER_APPROVED_E3",
+                })
+
+    for cid, sl, lbl, txt in (*_VI_CHALLENGE_CASES, *_SYNTHETIC_VI_EXTRA):
+        raw_records.append({
+            "sample_id": cid,
+            "slice_name": sl,
+            "source_family": "vi_synthetic_probes",
+            "label": lbl,
+            "text": txt,
+            "group_hint": f"syn_{cid}",
+            "is_synthetic": True,
+            "review_status": "PRELIMINARY_AI_SYNTHETIC_EXPERIMENT_ONLY",
+        })
+
+    sms_path = raw_dir / "vietnamese_sms_full.csv"
+    if sms_path.exists():
+        with sms_path.open(encoding="utf-8-sig", newline="") as f:
+            sms_rows = list(csv.DictReader(f))
+        sms_benign_kept = 0
+        # Sort deterministically by hash(seed + message_id) before capping benign SMS
+        sms_sorted = sorted(
+            sms_rows,
+            key=lambda r: hashlib.sha256(f"{seed}:{r['message_id']}".encode()).hexdigest(),
+        )
+        for r in sms_sorted:
+            txt = r["message"].strip()
+            lbl = r["label"].strip()
+            if lbl == "1":
+                if not _VI_INV_CUE_RE.search(txt):
+                    quarantine["sms_pos_outside_investment_domain"] += 1
+                    continue
+                raw_records.append({
+                    "sample_id": f"sms_{r['message_id']}",
+                    "slice_name": "vi_sms_real_scam",
+                    "source_family": "vietnamese_sms_ccby4",
+                    "label": "1",
+                    "text": txt,
+                    "group_hint": f"sms_{r['message_id']}",
+                    "is_synthetic": False,
+                    "review_status": "SOURCE_INHERITED_DOMAIN_FILTERED_EXPERIMENT_ONLY",
+                })
+            elif lbl == "0":
+                if not _VI_FIN_BENIGN_RE.search(txt):
+                    continue
+                if sms_benign_kept >= max_sms_benign:
+                    continue
+                sms_benign_kept += 1
+                raw_records.append({
+                    "sample_id": f"sms_{r['message_id']}",
+                    "slice_name": "vi_sms_real_benign",
+                    "source_family": "vietnamese_sms_ccby4",
+                    "label": "0",
+                    "text": txt,
+                    "group_hint": f"sms_{r['message_id']}",
+                    "is_synthetic": False,
+                    "review_status": "SOURCE_INHERITED_EXPERIMENT_ONLY",
+                })
+
+    for fname in ("vnphish_train.jsonl", "vnphish_val.jsonl", "vnphish_test.jsonl"):
+        fpath = raw_dir / fname
+        if not fpath.exists():
+            continue
+        with fpath.open(encoding="utf-8") as f:
+            for idx, line in enumerate(f):
+                if not line.strip():
+                    continue
+                r = json.loads(line)
+                txt = r["text"].strip()
+                src_lbl = str(r["label"])
+                seed_id = str(r.get("seed_id", f"{fname}_{idx}"))
+                if src_lbl == "benign":
+                    lbl = "0"
+                elif _VI_INV_CUE_RE.search(txt):
+                    lbl = "1"
+                else:
+                    quarantine["vnphish_pos_outside_investment_domain"] += 1
+                    continue
+                raw_records.append({
+                    "sample_id": f"vnp_{hashlib.sha256(f'{fname}:{idx}:{txt}'.encode()).hexdigest()[:16]}",
+                    "slice_name": f"vnphish_{src_lbl}",
+                    "source_family": "vnphish_ccbync4",
+                    "label": lbl,
+                    "text": txt,
+                    "group_hint": f"vnp_seed_{seed_id}",
+                    "is_synthetic": True,
+                    "review_status": "SOURCE_INHERITED_DOMAIN_FILTERED_EXPERIMENT_ONLY",
+                })
+
+    unknown_oos = [r for r in raw_records if r["label"] not in ("0", "1")]
+    binary_raw = [r for r in raw_records if r["label"] in ("0", "1")]
+
+    # Quality gate + exact dedup
+    by_nh: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in binary_raw:
+        txt = r["text"]
+        if "\ufffd" in txt:
+            quarantine["corrupted_u_fffd"] += 1
+            continue
+        if len(re.findall(r"\w+", txt)) < 3:
+            quarantine["under_3_tokens"] += 1
+            continue
+        if _SPACED_EMAIL_RE.search(txt):
+            quarantine["spaced_contact_pii"] += 1
+            continue
+        nh = text_sha256(normalize_text_key(txt))
+        r["normalized_text_sha256"] = nh
+        by_nh[nh].append(r)
+
+    deduped: list[dict[str, Any]] = []
+    for nh in sorted(by_nh):
+        grp = by_nh[nh]
+        if len({g["label"] for g in grp}) > 1:
+            quarantine["exact_label_conflict"] += len(grp)
+            continue
+        deduped.append(grp[0])
+
+    near_pairs = find_near_duplicate_pairs([r["text"] for r in deduped], threshold=0.85)
+    edges: list[tuple[int, int]] = [(a, b) for a, b, _ in near_pairs]
+    hint_idx: dict[str, list[int]] = defaultdict(list)
+    for i, r in enumerate(deduped):
+        hint_idx[r["group_hint"]].append(i)
+    for idxs in hint_idx.values():
+        for j in idxs[1:]:
+            edges.append((idxs[0], j))
+
+    comp_ids = _connected_components(len(deduped), edges)
+    comp_members: dict[int, list[int]] = defaultdict(list)
+    for i, cid in enumerate(comp_ids):
+        comp_members[cid].append(i)
+
+    kept: list[dict[str, Any]] = []
+    for cid in sorted(comp_members):
+        members = comp_members[cid]
+        if len({deduped[i]["label"] for i in members}) > 1:
+            quarantine["near_or_group_label_conflict"] += len(members)
+            continue
+        comp_hex = hashlib.sha256(f"viexp2:{deduped[members[0]]['sample_id']}".encode()).hexdigest()[:16]
+        for i in members:
+            deduped[i]["component_id"] = f"vi2_cmp_{comp_hex}"
+            kept.append(deduped[i])
+
+    # Stratified grouped 4-way split (55% train / 15% validation / 10% calibration / 20% test)
+    comp_to_rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in kept:
+        comp_to_rows[r["component_id"]].append(r)
+
+    strata: dict[tuple[str, str], list[str]] = defaultdict(list)
+    for cid, c_rows in comp_to_rows.items():
+        strata[(c_rows[0]["source_family"], c_rows[0]["label"])].append(cid)
+
+    targets = [("train", 0.55), ("validation", 0.15), ("calibration", 0.10), ("test", 0.20)]
+    part_assign: dict[str, str] = {}
+    for skey in sorted(strata):
+        cids = sorted(strata[skey], key=lambda c: hashlib.sha256(f"{seed}:{c}".encode()).hexdigest())
+        total = sum(len(comp_to_rows[c]) for c in cids)
+        counts = {"train": 0, "validation": 0, "calibration": 0, "test": 0}
+        for c in cids:
+            best = max(targets, key=lambda p: (p[1] * total - counts[p[0]], p[1]))[0]
+            part_assign[c] = best
+            counts[best] += len(comp_to_rows[c])
+
+    out_data_dir.mkdir(parents=True, exist_ok=True)
+    out_manifest_dir.mkdir(parents=True, exist_ok=True)
+
+    by_part: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in kept:
+        r["partition"] = part_assign[r["component_id"]]
+        by_part[r["partition"]].append(r)
+
+    cols = [
+        "sample_id", "component_id", "partition", "slice_name", "source_family",
+        "text", "label", "is_synthetic", "review_status", "normalized_text_sha256",
+    ]
+    part_meta: dict[str, Any] = {}
+    for p in ("train", "validation", "calibration", "test"):
+        p_path = out_data_dir / f"{p}.csv"
+        p_rows = sorted(by_part[p], key=lambda x: x["sample_id"])
+        with p_path.open("w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=cols)
+            w.writeheader()
+            for r in p_rows:
+                w.writerow({k: r[k] for k in cols})
+        part_meta[f"{p}.csv"] = {
+            "sha256": hashlib.sha256(p_path.read_bytes()).hexdigest(),
+            "rows": len(p_rows),
+            "pos": sum(r["label"] == "1" for r in p_rows),
+            "neg": sum(r["label"] == "0" for r in p_rows),
+            "by_source_family": dict(Counter(r["source_family"] for r in p_rows)),
+        }
+
+    unk_path = out_data_dir / "unknown_oos.csv"
+    with unk_path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["sample_id", "slice_name", "label", "text", "review_status"])
+        w.writeheader()
+        for r in unknown_oos:
+            w.writerow({k: r[k] for k in ("sample_id", "slice_name", "label", "text", "review_status")})
+
+    manifest = {
+        "data_manifest_id": "eng01_vi_experiment_v2",
+        "split_manifest_id": f"eng01_vi_experiment_v2_seed_{seed}",
+        "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "gate_verdict": "EXPERIMENT_ONLY",
+        "gate_note": "Open-license VI expansion (vietnamese_sms CC BY 4.0 + VNPhish CC BY-NC 4.0 + E3 + synthetic probes); NOT two-human gold.",
+        "quarantine_counts": dict(quarantine),
+        "binary_kept_rows": len(kept),
+        "unique_components": len(comp_to_rows),
+        "unknown_oos_rows": len(unknown_oos),
+        "near_duplicate_pairs_085": len(near_pairs),
+        "partitions": part_meta,
+    }
+    (out_manifest_dir / "eng01_vi_experiment_v2_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     return manifest
