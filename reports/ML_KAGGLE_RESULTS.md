@@ -37,5 +37,9 @@ Qualitative probes (non-benchmark):
 
 ## 4. Latency, Memory, M2 & Fusion Status
 - **Local CPU (`local_Windows_AMD64`):** 20 warm-up + 200 single calls: P50=`5.50 ms`, P95=`11.38 ms`, batch-200=`53.12 ms`, traced peak=`0.90 MB`. (Not a Kaggle GPU measurement or production SLA.)
-- **M2 Encoder:** `DEFERRED` (corpus is English/ASCII, no Vietnamese/multilingual gold data, no remote Kaggle GPU session, `torch`/`transformers` not in `mlops.lock.txt`).
-- **Fusion:** `F0_SINGLE_BRANCH_DEFAULT_F1_DEFERRED` (`BLOCKED_FUSION_POLICY`: only 1 branch evaluated).
+- **Vietnamese Phase 2 (`M1-VI` on `eng01_vi_experiment_v1`, n_train=63, n_test=25, `EXPERIMENT_ONLY`):** `m1_c1_balanced_c1` + `raw` (portable JSON+NPZ): Macro-F1=`0.6305`, PR-AUC=`0.6836`, FPR@0.50=`0.2857`, Brier=`0.2303`, ECE-10=`0.0750`, Coverage=`0.2800`, CPU P95=`3.23 ms`.
+- **Vietnamese Phase 3 (`M2` `Qualcomm-AI-Research/BamiBERT` on Kaggle GPU T4 x2, `notebookfda98dea02` Version 5 / `run/385991521`, 129.1s, `torch 2.11.0+cu130`, `transformers 5.20.2`):**
+  - Selected on validation: `m2_bamibert_ht512_lr3e5` + `raw` (`T=1.0`, `val_macro_f1=0.7847`, `val_log_loss=0.5196`).
+  - Test (`n=25`): Macro-F1=`0.5484`, PR-AUC=`0.5152`, FPR@0.50=`0.3571`, Brier=`0.2755`, Log-loss=`0.7523`, ECE-10=`0.1525`, Coverage=`0.8800`, Selective Risk Error=`0.4545`.
+  - Diagnosis: BamiBERT improved `negation_and_warning` (`FPR=0.0`, `Brier=0.0998` vs M1-VI `0.40`/`0.2394`), but overfitted on 63 training rows (`benign_loan_fee_commission` FPR=`0.60`, `unaccented_teencode` F1=`0.3333`). Both M1-VI and M2 remain `EXPERIMENT_ONLY` (fail `APPROVED` `acceptance_policy.json` thresholds).
+- **Fusion:** `F0_SINGLE_BRANCH_DEFAULT_F1_DEFERRED` (`BLOCKED_FUSION_POLICY`: neither VI branch meets acceptance bar; requires larger 2-human adjudicated Vietnamese corpus).
