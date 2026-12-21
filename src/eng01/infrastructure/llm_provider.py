@@ -37,17 +37,28 @@ def post_json(url,headers,body,timeout):
         raise LlmTransportFailure("TRANSPORT_FAILURE") from None
 _MODELS={"GEMINI":("gemini-3.5-flash-lite",3300),"OPENAI":("gpt-5.4-mini-2026-03-17",7200)}
 
-def _gemini_wire_schema(node):
-    """Keep structural grammar; Python contracts/grounding enforce all bounds.
+def _gemini_wire_schema(request):
+    """Only wording choices go on the wire; the server owns claim/support IDs."""
+    return {'type':'object','properties':{
+        c.claim_id:{'type':'string','enum':[v for v,_ in c.variants]} for c in request.claims},
+        'required':[c.claim_id for c in request.claims],'additionalProperties':False}
 
-    Nested bounded arrays/strings can exceed Gemini's serving state space. This
-    projection is wire-only and never mutates the authoritative draft schema.
-    """
-    if isinstance(node,dict):
-        return {key:_gemini_wire_schema(value) for key,value in node.items()
-                if key not in ('title','minLength','maxLength','minItems','maxItems')}
-    if isinstance(node,list):return [_gemini_wire_schema(value) for value in node]
-    return node
+def _unique_object(pairs):
+    value=dict(pairs)
+    if len(value)!=len(pairs):raise ValueError('Duplicate selection key')
+    return value
+
+def _gemini_draft(text,request):
+    selection=json.loads(text,object_pairs_hook=_unique_object)
+    if not isinstance(selection,dict) or set(selection)!={c.claim_id for c in request.claims}:
+        raise ValueError('All required choices must be explicitly returned')
+    sections={}
+    for c in request.claims:
+        variant=selection[c.claim_id]
+        if not isinstance(variant,str) or variant not in dict(c.variants):raise ValueError('Unapproved choice')
+        sections.setdefault(c.section,[]).append({'claim_id':c.claim_id,'variant_id':variant,'support_ids':c.support_ids})
+    return GroundedExplanationDraft.model_validate({'sections':[
+        {'section':section,'claims':claims} for section,claims in sections.items()]})
 
 @dataclass(frozen=True)
 class RestLanguageModelProvider:
@@ -66,7 +77,7 @@ class RestLanguageModelProvider:
         prompt=build_llm_prompt(request);schema=draft_schema()
         if self.provider=="GEMINI":
             return {"contents":[{"role":"user","parts":[{"text":prompt}]}],
-                "generationConfig":{"responseMimeType":"application/json","responseJsonSchema":_gemini_wire_schema(schema),
+                "generationConfig":{"responseMimeType":"application/json","responseJsonSchema":_gemini_wire_schema(request),
                 "maxOutputTokens":600,"thinkingConfig":{"thinkingLevel":"MINIMAL"}}}
         return {"model":self.model,"input":prompt,"store":False,"max_output_tokens":600,
             "reasoning":{"effort":"none"},"text":{"format":{"type":"json_schema","name":"grounded_explanation",
@@ -125,7 +136,8 @@ class RestLanguageModelProvider:
                 return GenerationResponse(status="ERROR",**meta)
             if meta.get("output_tokens") is not None and meta["output_tokens"]>600:
                 return GenerationResponse(status="ERROR",**meta)
-            return GenerationResponse(status="OK",draft=GroundedExplanationDraft.model_validate_json(text),**meta)
+            draft=_gemini_draft(text,request) if self.provider=='GEMINI' else GroundedExplanationDraft.model_validate_json(text)
+            return GenerationResponse(status="OK",draft=draft,**meta)
         except LlmTransportFailure as exc:
             return GenerationResponse(status="ERROR",error_code=exc.public_code)
         except Exception:

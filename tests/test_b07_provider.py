@@ -13,7 +13,7 @@ def test_request_schema_no_raw_ids_tools_store_or_retry(name):
         records.append((url,headers,body))
         if "countTokens" in url:return {"totalTokens":100},{}
         if "input_tokens" in url:return {"input_tokens":100},{}
-        if name=="GEMINI":return {"candidates":[{"finishReason":"STOP","content":{"parts":[{"text":json.dumps(draft(request()))}]}}],"responseId":"id","modelVersion":"version","usageMetadata":{"promptTokenCount":100,"candidatesTokenCount":60,"thoughtsTokenCount":5}},{}
+        if name=="GEMINI":return {"candidates":[{"finishReason":"STOP","content":{"parts":[{"text":json.dumps({c.claim_id:'v1' for c in request().claims})}]}}],"responseId":"id","modelVersion":"version","usageMetadata":{"promptTokenCount":100,"candidatesTokenCount":60,"thoughtsTokenCount":5}},{}
         return {"id":"id","model":"version","status":"completed","output":[{"type":"message","content":[{"type":"output_text","text":json.dumps(draft(request()))}]}],"usage":{"input_tokens":100,"output_tokens":65}},{}
     p=provider(name,send);assert p.count_tokens(request(),timeout_s=1)==100
     out=p.generate(request(),idempotency_key="attempt",timeout_s=1)
