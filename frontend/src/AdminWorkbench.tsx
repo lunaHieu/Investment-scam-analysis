@@ -7,6 +7,7 @@ import './admin.css'
 const base='/internal/v1/admin'
 const display=(v:unknown)=>v===null||v===undefined?'Chưa có dữ liệu':typeof v==='object'?JSON.stringify(v,null,2):String(v)
 export function AdminWorkbench(){
+ const [menuOpen,setMenuOpen]=useState(false)
  const [capability,setCapability]=useState<Entry|null>(null)
  const [token,auth]=useState(''),[keyText,setKey]=useState(''),[who,setWho]=useState<Entry|null>(null)
  const [code,setCode]=useState(()=>screen(location.hash.replace('#admin-','')).code)
@@ -114,7 +115,7 @@ export function AdminWorkbench(){
   if((document||reason)&&!confirm('Đổi màn sẽ bỏ bản nháp chưa gửi. Tiếp tục?'))return
   if(remember)setFilters({...filters,[code]:{search,state}})
   const f=remember?filters[next]:null;setSearch(f?.search??'');setState(f?.state??'')
-  setFromTime('');setUntilTime('');setCohort('');setCode(next);history.replaceState(null,'','#admin-'+next)
+  setFromTime('');setUntilTime('');setCohort('');setMenuOpen(false);setCode(next);history.replaceState(null,'','#admin-'+next)
   setPage(null);select(null);setDocument('');setSubject('');setReason('');setComparison(null)
  }
  useEffect(()=>{
@@ -164,8 +165,21 @@ export function AdminWorkbench(){
   <header><div className="bar"><strong>ENG01 · Quản trị</strong><span>Phần mềm nội bộ · AI mặc định tắt</span>
    {token&&<button onClick={logout}>Ngắt kết nối</button>}</div></header>
   <div className="admin-layout">
-   <nav aria-label="Chức năng quản trị">{(who?allowedScreens(who):screens).map(x=>
-    <button key={x.code} disabled={busy} aria-current={code===x.code?'page':undefined} onClick={()=>navigate(x.code)}>{x.code} · {x.title}</button>)}</nav>
+   <button className="admin-menu" aria-expanded={menuOpen} aria-controls="admin-navigation" onClick={()=>setMenuOpen(!menuOpen)}>Chức năng quản trị</button>
+   <nav id="admin-navigation" className={menuOpen?'is-open':''} aria-label="Chức năng quản trị">
+    {[
+     ['Vận hành',['A01','A02','A03','A04','A05']],
+     ['Dữ liệu và tri thức',['A06','A09','A10','A11']],
+     ['Model và đánh giá',['A07','A08','A14']],
+     ['Phát hành và tích hợp',['A12','A15']],
+     ['Rà soát và quản trị',['A13','A16','A17']]
+    ].map(([title,codes])=>{
+     const items=(who?allowedScreens(who):screens).filter(x=>(codes as string[]).includes(x.code))
+     return items.length?<section key={String(title)} aria-label={String(title)}><h2>{title}</h2>
+      {items.map(x=><button key={x.code} disabled={busy} aria-current={code===x.code?'page':undefined} onClick={()=>navigate(x.code)}>{x.code} · {x.title}</button>)}
+     </section>:null
+    })}
+   </nav>
    <main>
     <h1 id="admin-title" tabIndex={-1}>{s.code} · {s.title}</h1>
     <p>Thông tin theo quyền của phiên. Thiếu dữ liệu được ghi rõ, các kết quả tổng hợp không xác nhận chất lượng phát hiện.</p>

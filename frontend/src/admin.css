@@ -8,3 +8,9 @@
 .admin dl>div{padding:10px 0;border-bottom:1px solid #d5dfe3}.admin dt{font-weight:600}.admin dd{margin:4px 0}
 .admin section>button{margin:6px 8px 6px 0}.admin section>label{margin:14px 0}
 @media(max-width:767px){.admin-layout{display:block}.admin-layout>nav{display:grid;grid-template-columns:1fr 1fr;max-height:240px;overflow:auto}.admin-records>button{grid-template-columns:1fr}.admin-layout>nav button{font-size:13px}}
+
+.admin-menu{display:none}
+.admin-layout>nav section{margin-bottom:12px}
+.admin-layout>nav h2{font-size:13px;color:#486172;margin:12px 10px 5px;text-transform:uppercase;letter-spacing:.03em}
+.admin-layout>nav button{display:block;width:100%;margin-bottom:4px}
+@media(max-width:767px){.admin-menu{display:block;margin:12px 3%}.admin-layout>nav{display:none}.admin-layout>nav.is-open{display:grid;grid-template-columns:1fr;max-height:45vh;overflow:auto}.admin-layout>nav button{font-size:15px}}

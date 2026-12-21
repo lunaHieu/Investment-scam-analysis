@@ -14,6 +14,7 @@ await cmd('Runtime.enable');await cmd('Network.enable')
  await wait("document.body.innerText.includes('Quyền hiện tại')")
  for(let i=1;i<=17;i++){
   const code='A'+String(i).padStart(2,'0')
+  if(await js('innerWidth<768&&getComputedStyle(document.querySelector("#admin-navigation")).display==="none"'))await click('Chức năng quản trị')
   await js('Array.from(document.querySelectorAll("nav button")).find(b=>b.textContent.startsWith('+JSON.stringify(code)+')).click()')
   await wait('document.querySelector("#admin-title").innerText.startsWith('+JSON.stringify(code)+')')
   await wait('document.querySelector("[data-admin-loaded=yes]") && !document.body.innerText.includes("Đang tải…")')
