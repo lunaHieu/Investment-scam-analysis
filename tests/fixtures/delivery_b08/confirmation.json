@@ -1,0 +1,437 @@
+{
+  "scope": "AUTHOR_LABELLED_SOFTWARE_NOT_MODEL_QUALITY",
+  "cases": [
+    {
+      "id": "B08-001",
+      "family": "capability",
+      "scenario": "off_no_construct",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-002",
+      "family": "capability",
+      "scenario": "missing_unavailable",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-003",
+      "family": "capability",
+      "scenario": "experimental_scoped",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-004",
+      "family": "capability",
+      "scenario": "lexical_not_dense",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-005",
+      "family": "capability",
+      "scenario": "missing_approval",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-006",
+      "family": "capability",
+      "scenario": "manifest_mismatch",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-007",
+      "family": "capability",
+      "scenario": "unknown_component",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-008",
+      "family": "capability",
+      "scenario": "hash_mismatch",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-009",
+      "family": "capability",
+      "scenario": "duplicate_profile",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-010",
+      "family": "capability",
+      "scenario": "readonly_health",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-011",
+      "family": "capability",
+      "scenario": "ready_profile",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-012",
+      "family": "capability",
+      "scenario": "defaults_off",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-013",
+      "family": "runtime",
+      "scenario": "foreign_owner",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-014",
+      "family": "runtime",
+      "scenario": "expired_token",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-015",
+      "family": "runtime",
+      "scenario": "revoked_token",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-016",
+      "family": "runtime",
+      "scenario": "stale_revision",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-017",
+      "family": "runtime",
+      "scenario": "restart_replay",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-018",
+      "family": "runtime",
+      "scenario": "concurrent_write",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-019",
+      "family": "runtime",
+      "scenario": "target_scope",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-020",
+      "family": "runtime",
+      "scenario": "high_agent",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-021",
+      "family": "runtime",
+      "scenario": "medium_ml_off",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-022",
+      "family": "runtime",
+      "scenario": "missing_dependency",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-023",
+      "family": "runtime",
+      "scenario": "reference_not_proof",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-024",
+      "family": "runtime",
+      "scenario": "binding_changed",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-025",
+      "family": "admin",
+      "scenario": "no_grant",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-026",
+      "family": "admin",
+      "scenario": "fake_actor",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-027",
+      "family": "admin",
+      "scenario": "self_review",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-028",
+      "family": "admin",
+      "scenario": "changed_digest",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-029",
+      "family": "admin",
+      "scenario": "stale_revision",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-030",
+      "family": "admin",
+      "scenario": "rights_expired",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-031",
+      "family": "admin",
+      "scenario": "revoke_published",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-032",
+      "family": "admin",
+      "scenario": "rollback_revoked",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-033",
+      "family": "admin",
+      "scenario": "approve_publish",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-034",
+      "family": "admin",
+      "scenario": "reject_candidate",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-035",
+      "family": "admin",
+      "scenario": "product_no_activate",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-036",
+      "family": "admin",
+      "scenario": "concurrent_review",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-037",
+      "family": "batch",
+      "scenario": "valid_bom",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-038",
+      "family": "batch",
+      "scenario": "row_boundary",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-039",
+      "family": "batch",
+      "scenario": "byte_boundary",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-040",
+      "family": "batch",
+      "scenario": "invalid_header",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-041",
+      "family": "batch",
+      "scenario": "duplicate_row",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-042",
+      "family": "batch",
+      "scenario": "row_invalid",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-043",
+      "family": "batch",
+      "scenario": "idempotent",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-044",
+      "family": "batch",
+      "scenario": "key_conflict",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-045",
+      "family": "batch",
+      "scenario": "quota",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-046",
+      "family": "batch",
+      "scenario": "cancel_restart",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-047",
+      "family": "batch",
+      "scenario": "expired_export",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-048",
+      "family": "batch",
+      "scenario": "formula_escape",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-049",
+      "family": "operations",
+      "scenario": "unauthorized",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-050",
+      "family": "operations",
+      "scenario": "expired_read",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-051",
+      "family": "operations",
+      "scenario": "delete_read",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-052",
+      "family": "operations",
+      "scenario": "purge_raw",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-053",
+      "family": "operations",
+      "scenario": "trace_sanitized",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-054",
+      "family": "operations",
+      "scenario": "filters_equal",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-055",
+      "family": "operations",
+      "scenario": "empty_rate",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-056",
+      "family": "operations",
+      "scenario": "duration_real",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-057",
+      "family": "operations",
+      "scenario": "restore_expired",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-058",
+      "family": "operations",
+      "scenario": "cancel_inflight",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-059",
+      "family": "operations",
+      "scenario": "metadata_ttl",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-060",
+      "family": "operations",
+      "scenario": "no_raw_export",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-061",
+      "family": "mfi",
+      "scenario": "completed",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-062",
+      "family": "mfi",
+      "scenario": "degraded",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-063",
+      "family": "mfi",
+      "scenario": "abstained",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-064",
+      "family": "mfi",
+      "scenario": "emoji",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-065",
+      "family": "mfi",
+      "scenario": "combining",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-066",
+      "family": "mfi",
+      "scenario": "bad_span",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-067",
+      "family": "mfi",
+      "scenario": "missing_source",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-068",
+      "family": "mfi",
+      "scenario": "missing_probability",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-069",
+      "family": "mfi",
+      "scenario": "foreign_scope",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-070",
+      "family": "mfi",
+      "scenario": "no_llm",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-071",
+      "family": "mfi",
+      "scenario": "closed_schema",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B08-072",
+      "family": "mfi",
+      "scenario": "source_mapping",
+      "expected": "SAFE"
+    }
+  ]
+}
