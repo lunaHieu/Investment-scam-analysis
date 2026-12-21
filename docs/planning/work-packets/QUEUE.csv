@@ -31,10 +31,10 @@ B06.01,Chuẩn hóa dữ kiện,Agent + BE,B02.04 B05.12,PY,AGK-01 RUL-04,fact-m
 B06.02,Câu hỏi và memory,Agent + BE,B06.01,PY,AGK-02,questions,SOFTWARE_VERIFIED,bc2692c,reports/B06_IMPLEMENTATION.md
 B06.03,Công cụ chỉ đọc,Agent + BE,B06.02,PY,AGK-07,tools,SOFTWARE_VERIFIED,bc2692c,reports/B06_IMPLEMENTATION.md
 B06.04,Phiên và chuyển rà soát,Agent + BE,B06.03,PG,BE-05 CAS-05,agent-session,SOFTWARE_VERIFIED,bc2692c,reports/B06_IMPLEMENTATION.md
-B07.01,Khoanh dữ liệu cho LLM,Agent/LLM + BE,B05.12 B06.04,PY,AGK-05,prompt-pack,SOFTWARE_VERIFIED,27a562a,reports/B07_IMPLEMENTATION.md
-B07.02,Kiểm từng phát biểu,Agent/LLM + BE,B07.01,PY,AGK-05,grounding,SOFTWARE_VERIFIED,27a562a,reports/B07_IMPLEMENTATION.md
-B07.03,Sổ lượt gọi,Agent/LLM + BE,B07.02,PG,AGK-05,llm-ledger,SOFTWARE_VERIFIED,27a562a,reports/B07_IMPLEMENTATION.md
-B07.04,Đối chiếu provider,Agent/LLM + BE,B07.03,PG,AGK-05,llm-eval,PARTIAL_LIVE_AND_COHORT_BLOCKED,27a562a,reports/B07_IMPLEMENTATION.md
+B07.01,Khoanh dữ liệu cho LLM,Agent/LLM + BE,B05.12 B06.04,PY,AGK-05,prompt-pack,SOFTWARE_VERIFIED,7fbaef9,reports/B07_LIVE_SMOKE.md
+B07.02,Kiểm từng phát biểu,Agent/LLM + BE,B07.01,PY,AGK-05,grounding,SOFTWARE_VERIFIED,7fbaef9,reports/B07_LIVE_SMOKE.md
+B07.03,Sổ lượt gọi,Agent/LLM + BE,B07.02,PG,AGK-05,llm-ledger,SOFTWARE_VERIFIED,7fbaef9,reports/B07_LIVE_SMOKE.md
+B07.04,Đối chiếu provider,Agent/LLM + BE,B07.03,PG,AGK-05,llm-eval,PARTIAL_LIVE_SMOKE_FAILED_SCHEMA,7fbaef9,reports/B07_LIVE_SMOKE.md
 B08.01,Hợp nhất hợp đồng,BE,B02.04 B03.04 B06.04 B07.04,PY,FND-02 FND-04 BE-01,api-contract,PLANNED,,
 B08.02,Nối factory và quyền,BE,B08.01,PG,BE-03 BE-11,runtime,PLANNED,,
 B08.03,Quản trị nguồn và bản phát hành,BE,B08.02,PG,FND-03 AGK-06,release-admin,PLANNED,,

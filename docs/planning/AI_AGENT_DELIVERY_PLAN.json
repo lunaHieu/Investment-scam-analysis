@@ -707,7 +707,7 @@
     "B04": "SOFTWARE_ACCEPTED_IN_CHAT",
     "B05": "STRUCTURED_REQUIREMENTS_SOFTWARE_VERIFIED",
     "B06": "SOFTWARE_VERIFIED",
-    "B07": "SOFTWARE_VERIFIED_LIVE_AND_QUALITY_PENDING",
+    "B07": "SOFTWARE_VERIFIED_LIVE_SMOKE_FAILED_SCHEMA",
     "B08": "PARTIAL_INTERNAL_DELIVERY",
     "B09": "PARTIAL_INTERNAL_DELIVERY",
     "B10": "PROTOTYPE_AND_PARTIAL_APIS",
@@ -718,6 +718,6 @@
   "dependency_policy": "Software contracts, explicit unavailable states and tested fallbacks unblock downstream software work. Release quality gates remain mandatory.",
   "latest_block_evidence": {
     "B06": "reports/B06_IMPLEMENTATION.md",
-    "B07": "reports/B07_IMPLEMENTATION.md"
+    "B07": "reports/B07_LIVE_SMOKE.md"
   }
 }
