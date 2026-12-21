@@ -2,3 +2,5 @@
 from .offsets import to_utf16_span
 
 __all__ = ["to_utf16_span"]
+from .adapter import MfiMappingContext,to_analysis_channel,MfiEng01Adapter
+__all__ += ['MfiMappingContext','to_analysis_channel','MfiEng01Adapter']

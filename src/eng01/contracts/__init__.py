@@ -57,3 +57,4 @@ from .llm_generation import (AllowedClaim, GroundedGenerationRequest, GroundedEx
 from .llm_generation import CoreExplain,CoreExplanationReceipt
 from .release_admin import ReleaseMutation,KnowledgeReleaseDraft,KnowledgeDraftDocument
 from .batch import BatchReceipt,OperationsFilter
+from .mfi import AnalysisChannel,MfiEvidence,MfiAttribution,MfiTextLocator
