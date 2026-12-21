@@ -1,0 +1,109 @@
+{
+  "source_commit": "27a562a",
+  "base_commit": "d527a06",
+  "branch": "feature/b07-grounded-llm",
+  "archive": "reports/local/tasks/B07/committed-27a562a/source",
+  "status": "SOFTWARE_VERIFIED_LIVE_AND_QUALITY_PENDING",
+  "python_non_integration": {
+    "exit_code": 0,
+    "passed": 4620,
+    "skipped": 4,
+    "deselected": 172,
+    "warnings": 2,
+    "seconds": 38.38
+  },
+  "postgres": {
+    "exit_code": 0,
+    "passed": 157,
+    "skipped": 15,
+    "deselected": 4624,
+    "seconds": 56.9,
+    "server": "17.12",
+    "pgvector": "1.0.0",
+    "migration": "0014_llm_generation",
+    "dedicated_db": true,
+    "cleanup": true,
+    "b07_direct_tests": 9
+  },
+  "frontend": {
+    "typecheck": 0,
+    "tests_passed": 15,
+    "build": 0,
+    "existing_browser_modes": [
+      "scripted",
+      "context",
+      "reference"
+    ],
+    "new_llm_ui": false
+  },
+  "architecture": "PASS",
+  "contract_export": {
+    "match": true,
+    "files": 27
+  },
+  "confirmation": {
+    "n": 96,
+    "first_run": 96,
+    "current_matched": 96,
+    "residual_ids": [],
+    "scope": "AUTHOR_LABELLED_LOGIC_FAKE_PROVIDERS_NOT_MODEL_QUALITY",
+    "gold_sha256": "f53491a9fe8baccbf2fcee585aacb9f4a4e8144cd718b607c24de2b630694604"
+  },
+  "review": {
+    "fresh_context": true,
+    "important_found": 3,
+    "resolved_with_red_green_tests": 3,
+    "second_review": false,
+    "remaining_reported_important": 0,
+    "unverified": [
+      "paid provider availability and wire acceptance",
+      "live latency and utility",
+      "human cohort authenticity and qualification"
+    ]
+  },
+  "live": {
+    "status": "NOT_RUN_AWAITING_OWNER_CONFIG_CONFIRMATION",
+    "generate_calls": 0,
+    "token_count_http_calls": 0,
+    "actual_usage": null,
+    "billed_cost": null,
+    "quality": "NOT_QUALIFIED"
+  },
+  "cohort": {
+    "topic_inventory": 38,
+    "dev60_ready": false,
+    "final300_ready": false,
+    "human_reviewed_groups": 0,
+    "do_not_treat_inventory_as_independent_cases": true
+  },
+  "approved_caps": {
+    "usd": 10,
+    "generate": 1000,
+    "count_http": 1000,
+    "input_tokens": 6000,
+    "output_tokens": 600,
+    "deadline_seconds": 3
+  },
+  "skips": {
+    "non_db": "M1 bundle3 and processed dataset1 absent in archive",
+    "integration": "14 B05 optional offline experiments;1 explicitly gated paid B07 live test"
+  },
+  "earlier_runs": [
+    {
+      "source": "6f739af",
+      "unit_failed": 1,
+      "cause": "new LLM protocol changed source-locked legacy ports; preserved original ports and moved LLM protocol separately"
+    },
+    {
+      "source": "22957e7",
+      "postgres_passed": 150,
+      "postgres_skipped": 15,
+      "postgres_failed": 1,
+      "postgres_errors": 6,
+      "cause": "DB readiness did not recognize new0014 migration; corrected at27a562a and reran all"
+    }
+  ],
+  "source_activation_changes": [],
+  "b05_behavior_files_changed": [],
+  "dependency_changes": []
+}

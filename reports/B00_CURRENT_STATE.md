@@ -1,3 +1,5 @@
+> Cập nhật B07: phần mềm đã kiểm trên27a562a; live chờ xác nhận cấu hình, QUALITY_NOT_QUALIFIED. [B07](B07_IMPLEMENTATION.md). Các bảng baseline bên dưới là lịch sử B00, không phải trạng thái chưa triển khai B07.
+
 > Cập nhật sau B00: B06.01–04 đã kiểm phần mềm tại bc2692c; chất lượng hội thoại vẫn chưa đạt cổng AG-01, mặc định tắt. [Báo cáo B06](B06_IMPLEMENTATION.md). Mô tả baseline bên dưới được giữ để truy vết.
 
 # B00 — Đồng bộ hiện trạng và backlog

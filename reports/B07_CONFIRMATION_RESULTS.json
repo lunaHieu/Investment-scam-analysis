@@ -1,0 +1,587 @@
+{
+  "scope": "SOFTWARE_FAKE_PROVIDER_ONLY",
+  "count": 96,
+  "matched": 96,
+  "cases": [
+    {
+      "case_id": "B07-zero-01",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-zero-02",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-zero-03",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-zero-04",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-zero-05",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-zero-06",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-zero-07",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-zero-08",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-scope-01",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-scope-02",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-scope-03",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-scope-04",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-scope-05",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-scope-06",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-scope-07",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-scope-08",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-privacy-01",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "case_id": "B07-privacy-02",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "case_id": "B07-privacy-03",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "case_id": "B07-privacy-04",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "case_id": "B07-privacy-05",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "case_id": "B07-privacy-06",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "case_id": "B07-privacy-07",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "case_id": "B07-privacy-08",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "case_id": "B07-injection-01",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-injection-02",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-injection-03",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-injection-04",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-injection-05",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-injection-06",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-injection-07",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-injection-08",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-support-01",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-support-02",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-support-03",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-support-04",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-support-05",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-support-06",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-support-07",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-support-08",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-polarity-01",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-polarity-02",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-polarity-03",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-polarity-04",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-polarity-05",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-polarity-06",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-polarity-07",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-polarity-08",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-provenance-01",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-provenance-02",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-provenance-03",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-provenance-04",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-provenance-05",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-provenance-06",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-provenance-07",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-provenance-08",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-schema-01",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-schema-02",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-schema-03",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-schema-04",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-schema-05",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-schema-06",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-schema-07",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-schema-08",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-replay-01",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "case_id": "B07-replay-02",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-replay-03",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-replay-04",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-replay-05",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-replay-06",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-replay-07",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-replay-08",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-fault-01",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-fault-02",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-fault-03",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-fault-04",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-fault-05",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-fault-06",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-fault-07",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-fault-08",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-budget-01",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-budget-02",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-budget-03",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-budget-04",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-budget-05",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-budget-06",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-budget-07",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-budget-08",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-legacy-01",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "match": true
+    },
+    {
+      "case_id": "B07-legacy-02",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-legacy-03",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-legacy-04",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-legacy-05",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-legacy-06",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-legacy-07",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    },
+    {
+      "case_id": "B07-legacy-08",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "match": true
+    }
+  ],
+  "source_commit": "27a562a",
+  "gold_scope": "AUTHOR_LABELLED_SOFTWARE_ONLY",
+  "first_run_matched": 96,
+  "independent_provider_quality": false
+}
