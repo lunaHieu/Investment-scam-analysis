@@ -59,7 +59,7 @@ class BatchWorker:
             if claim['binding']!=self.binding:raise BackendError('RELEASE_UNAVAILABLE')
             key='batch-'+sha256((claim['job_id']+'\0'+claim['row_id']).encode()).hexdigest()
             payload=AssessmentCreate.model_validate({**claim['payload'],'include_explanation':False})
-            receipt=self.assessment.execute_hashed(claim['credential_hash'],payload,key)
+            receipt=self.assessment.for_batch(claim).execute_hashed(claim['credential_hash'],payload,key)
             request_id=receipt['request_id'];result={'request_id':request_id,'intake_state':receipt['state'],'release_id':self.binding['release_id']}
             status,error='UNAVAILABLE','COMPONENT_UNAVAILABLE'
             if self.core is not None:

@@ -20,7 +20,7 @@ def test_worker_restarts_after_assessment_commit_without_duplicate_assessment(db
     from eng01.contracts import AssessmentCreate
     key='batch-'+sha256((claim['job_id']+'\0'+claim['row_id']).encode()).hexdigest()
     payload=AssessmentCreate.model_validate(claim['payload'])
-    first=CaseAssessmentService(PilotVerificationStore(lambda:db[1]),AnalysisService()).execute_hashed(claim['credential_hash'],payload,key)
+    first=CaseAssessmentService(PilotVerificationStore(lambda:db[1]),AnalysisService()).for_batch(claim).execute_hashed(claim['credential_hash'],payload,key)
     with db[0].begin() as c:c.execute(text("UPDATE batch_rows SET lease_until=clock_timestamp()-interval '1 second' WHERE job_id=CAST(:j AS uuid)"),{'j':receipt.job_id})
     assert worker(db,store).tick()
     result=service.access(token,receipt.job_id)
@@ -49,3 +49,29 @@ def test_expired_batch_and_deleted_case_never_export_cached_result(db):
     assert service.access(token,receipt.job_id)['rows'][0]['result'] is None
     with db[0].begin() as c:c.execute(text("UPDATE batch_jobs SET expires_at=clock_timestamp()-interval '1 second' WHERE job_id=CAST(:j AS uuid)"),{'j':receipt.job_id})
     with pytest.raises(BackendError,match='NOT_FOUND'):service.export(token,receipt.job_id)
+
+def test_delayed_worker_inherits_original_raw_deadline_across_assessment_and_core(db):
+    from time import sleep
+    from eng01.application import CoreMissing,VerifyMissing
+    store,service,receipt,token,_=setup_batch(db)
+    with db[0].begin() as c:
+        deadline=c.execute(text("UPDATE batch_jobs SET created_at=clock_timestamp()-interval '9 minutes',expires_at=clock_timestamp()+interval '2 seconds' WHERE job_id=CAST(:j AS uuid) RETURNING expires_at"),{'j':receipt.job_id}).scalar_one()
+    core=b06_service(PostgresCoreSessionStore(db[1]))
+    assert worker(db,store,core).tick()
+    data=service.access(token,receipt.job_id)
+    request_id=data['rows'][0]['result']['request_id']
+    with db[0].connect() as c:
+        assert c.execute(text('SELECT expires_at FROM analysis_requests WHERE request_id=:r'),{'r':request_id}).scalar_one()==deadline
+        assert c.execute(text('SELECT bool_and(expires_at=:deadline) FROM analysis_sources WHERE request_id=:r'),{'r':request_id,'deadline':deadline}).scalar_one()
+    sleep(2.05)
+    with pytest.raises(VerifyMissing):CaseAssessmentService(PilotVerificationStore(lambda:db[1]),AnalysisService()).read(token,request_id)
+    with pytest.raises(CoreMissing):core.execute('READ',request_id,token)
+
+def test_expiry_between_claim_and_assessment_creation_cannot_copy_raw(db,monkeypatch):
+    store,_,receipt,_,owner=setup_batch(db);claim=store.claim()
+    with db[0].begin() as c:
+        before=c.execute(text('SELECT count(*) FROM case_assessments WHERE principal_id=CAST(:p AS uuid)'),{'p':owner}).scalar_one()
+        c.execute(text("UPDATE batch_jobs SET expires_at=clock_timestamp()-interval '1 second' WHERE job_id=CAST(:j AS uuid)"),{'j':receipt.job_id})
+    monkeypatch.setattr(store,'claim',lambda:claim)
+    assert worker(db,store).tick()
+    with db[0].connect() as c:assert c.execute(text('SELECT count(*) FROM case_assessments WHERE principal_id=CAST(:p AS uuid)'),{'p':owner}).scalar_one()==before

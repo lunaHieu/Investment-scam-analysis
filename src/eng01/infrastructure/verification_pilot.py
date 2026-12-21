@@ -22,6 +22,9 @@ WHERE c.request_id = :request_id AND c.request_id = eng01_live_verify_request(:t
 
 
 class PilotVerificationStore:
+    def for_batch(self,claim):
+        from .batch_assessment_store import BatchAssessmentStore
+        return BatchAssessmentStore(self,claim)
     def __init__(self, engine):
         self.make_engine = engine
 

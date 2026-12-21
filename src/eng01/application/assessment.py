@@ -15,6 +15,7 @@ from .verification import VerifyConflict, VerifyMissing, VerifyUnavailable, dige
 class CaseAssessmentService:
     store: object
     analysis: object
+    def for_batch(self,claim):return CaseAssessmentService(self.store.for_batch(claim),self.analysis)
 
     def execute(self, credential: str, payload: AssessmentCreate, key: str):
         return self.execute_hashed(digest(credential),payload,key)

@@ -2,7 +2,7 @@ CREATE TABLE batch_jobs(
  job_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),principal_id UUID NOT NULL REFERENCES case_principals,
  key_hash TEXT NOT NULL CHECK(key_hash ~ '^[a-f0-9]{64}$'),body_hash TEXT NOT NULL CHECK(body_hash ~ '^[a-f0-9]{64}$'),binding JSONB NOT NULL,
  status TEXT NOT NULL DEFAULT 'QUEUED' CHECK(status IN ('QUEUED','RUNNING','SUCCEEDED','PARTIAL','FAILED','CANCELLED','EXPIRED')),
- created_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),expires_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp()+interval '10 minutes',
+ created_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),expires_at TIMESTAMPTZ NOT NULL DEFAULT now()+interval '10 minutes',
  UNIQUE(principal_id,key_hash));
 CREATE INDEX batch_jobs_expiry ON batch_jobs(expires_at);
 CREATE TABLE batch_rows(
@@ -82,7 +82,7 @@ BEGIN
  token:=gen_random_uuid();UPDATE public.batch_rows SET status='RUNNING',lease_token=token,lease_until=clock_timestamp()+interval '30 seconds' WHERE job_id=item.job_id AND row_id=item.row_id;
  UPDATE public.batch_jobs SET status='RUNNING' WHERE job_id=item.job_id;
  SELECT credential_sha256 INTO credential FROM public.case_principals WHERE principal_id=job.principal_id AND NOT revoked AND expires_at>clock_timestamp() FOR SHARE;
- RETURN jsonb_build_object('job_id',job.job_id,'row_id',item.row_id,'payload',item.raw,'lease_token',token,'credential_hash',credential,'binding',job.binding);
+ RETURN jsonb_build_object('job_id',job.job_id,'row_id',item.row_id,'payload',item.raw,'lease_token',token,'credential_hash',credential,'binding',job.binding,'expires_at',job.expires_at);
 END $$;
 
 CREATE FUNCTION eng01_batch_finish(p_job UUID,p_row TEXT,p_token UUID,p_status TEXT,p_error TEXT,p_result JSONB,p_request TEXT) RETURNS BOOLEAN

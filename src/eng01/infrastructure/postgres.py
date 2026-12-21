@@ -76,7 +76,8 @@ def check_database(settings: Settings) -> dict:
             functions=[]
             if settings.core_sessions:functions+=['eng01_runtime_pin(text,text,jsonb,boolean)','eng01_runtime_core_commit(text,text,text,text,integer,jsonb,jsonb,jsonb)']
             if getattr(settings,'backend_admin_enabled',False):functions+=['eng01_backend_release(text,text,text,text,jsonb)','eng01_runtime_release(text,text)','eng01_knowledge_ticket(text)','eng01_operations(text,jsonb)']
-            if getattr(settings,'batch_enabled',False):functions+=['eng01_batch_create(text,text,text,jsonb,jsonb)','eng01_batch_claim()','eng01_backend_purge(integer)']
+            if getattr(settings,'batch_enabled',False):functions+=['eng01_batch_create(text,text,text,jsonb,jsonb)','eng01_batch_claim()','eng01_backend_purge(integer)',
+                'eng01_batch_assessment(text,text,text,text,text,text,integer,text,jsonb,jsonb,jsonb,jsonb)']
             for signature in functions:
                 lookup_ready=bool(connection.execute(text('SELECT to_regprocedure(:sig) IS NOT NULL'),{'sig':'public.'+signature}).scalar_one()) and lookup_ready
         required = APPLICATION_TABLES | PILOT_TABLES | OWNERSHIP_TABLES
