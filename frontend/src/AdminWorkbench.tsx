@@ -10,6 +10,7 @@ export function AdminWorkbench(){
  const [token,auth]=useState(''),[keyText,setKey]=useState(''),[who,setWho]=useState<Entry|null>(null)
  const [code,setCode]=useState(()=>screen(location.hash.replace('#admin-','')).code)
  const [page,setPage]=useState<Page|null>(null),[selected,select]=useState<Entry|null>(null)
+ const [fromTime,setFromTime]=useState(''),[untilTime,setUntilTime]=useState(''),[cohort,setCohort]=useState('')
  const [search,setSearch]=useState(''),[state,setState]=useState(''),[busy,wait]=useState(false),[error,warn]=useState(''),[notice,say]=useState('')
  const [document,setDocument]=useState(''),[subject,setSubject]=useState(''),[kind,setKind]=useState('KN'),[reason,setReason]=useState('')
  const [pending,savePending]=useState<null|(()=>Promise<void>)>(null)
@@ -38,6 +39,10 @@ export function AdminWorkbench(){
    try{
     const next=await read(token,{section:'session'})
     if(gone)return
+    if(selected&&code==='A13'){
+     const access=await read(token,{section:'feedback-detail',subject:String(selected.id)})
+     if(!access.items.length){select(null);setPage(null);setReason('');say('Phân công hồ sơ không còn hiệu lực.')}
+    }
     if(JSON.stringify(next.items[0].grants)!==JSON.stringify(who?.grants)){
      setWho(next.items[0]);setPage(null);select(null);setDocument('');savePending(null)
      say('Quyền đã thay đổi. Hãy chọn lại chức năng được cấp.')
@@ -48,9 +53,9 @@ export function AdminWorkbench(){
   window.addEventListener('focus',refresh)
   const timer=setInterval(()=>{if(!window.document.hidden)void refresh()},30000)
   return ()=>{gone=true;clearInterval(timer);window.removeEventListener('focus',refresh)}
- },[token,who])
+ },[token,who,selected,code])
  function logout(){
-  generation.current++;auth('');setKey('');setWho(null);setPage(null);select(null);setDocument('');setReason('');setSubject('');setFirst('');setSecond('');setComparison(null);setSearch('');setState('');setFilters({});toggleRemember(false);savePending(null);lock.current=false;wait(false)
+  generation.current++;auth('');setKey('');setWho(null);setPage(null);select(null);setDocument('');setReason('');setSubject('');setFirst('');setSecond('');setComparison(null);setSearch('');setState('');setFromTime('');setUntilTime('');setCohort('');setFilters({});toggleRemember(false);savePending(null);lock.current=false;wait(false)
  }
  useEffect(()=>()=>{
   generation.current++
@@ -60,6 +65,15 @@ export function AdminWorkbench(){
   const timer=setTimeout(logout,Math.max(0,Date.parse(String(who.expires_at))-Date.now()))
   return ()=>clearTimeout(timer)
  },[who])
+ useEffect(()=>{
+  const declared=selected?.expires_at??(selected?.document as Entry|undefined)?.rights_until
+  if(typeof declared!=='string')return
+  const timer=setTimeout(()=>{
+   select(null);setPage(null);setReason('');setDocument('');savePending(null)
+   warn('Hồ sơ hoặc quyền nguồn đã hết hạn. Nội dung đã được đóng.')
+  },Math.max(0,Date.parse(declared)-Date.now()))
+  return ()=>clearTimeout(timer)
+ },[selected])
  useEffect(()=>{
   window.document.title=s.title+' · ENG01 Admin'
   window.document.getElementById('admin-title')?.focus()
@@ -79,7 +93,7 @@ export function AdminWorkbench(){
  async function load(nextCode=code,offset=0,snapshot?:string){
   const cfg=screen(nextCode);if(cfg.section==='batch'){setPage(null);return}
   const epoch=generation.current
-  const result=await read(token,{section:cfg.section,kind:cfg.kind,search,state,offset,snapshot_id:snapshot})
+  const result=await read(token,{section:cfg.section,kind:cfg.kind,search,state,offset,snapshot_id:snapshot,from:fromTime?new Date(fromTime).toISOString():undefined,until:untilTime?new Date(untilTime).toISOString():undefined,cohort:cohort||undefined})
   if(epoch===generation.current){setPage(result);select(null)}
  }
  async function connect(){
@@ -95,7 +109,7 @@ export function AdminWorkbench(){
   if((document||reason)&&!confirm('Đổi màn sẽ bỏ bản nháp chưa gửi. Tiếp tục?'))return
   if(remember)setFilters({...filters,[code]:{search,state}})
   const f=remember?filters[next]:null;setSearch(f?.search??'');setState(f?.state??'')
-  setCode(next);history.replaceState(null,'','#admin-'+next)
+  setFromTime('');setUntilTime('');setCohort('');setCode(next);history.replaceState(null,'','#admin-'+next)
   setPage(null);select(null);setDocument('');setSubject('');setReason('');setComparison(null)
  }
  useEffect(()=>{
@@ -160,12 +174,19 @@ export function AdminWorkbench(){
       <form className="row" onSubmit={e=>{e.preventDefault();void run(()=>load())}}>
        <label>Tìm theo ID hoặc metadata<input value={search} onChange={e=>setSearch(e.target.value)}/></label>
        <label>Trạng thái<input value={state} onChange={e=>setState(e.target.value)}/></label>
+       {['ops','sessions','agentops','audit'].includes(s.section)&&<>
+        <label>Từ thời điểm (giờ địa phương)<input type="datetime-local" value={fromTime} onChange={e=>setFromTime(e.target.value)}/></label>
+        <label>Đến thời điểm<input type="datetime-local" value={untilTime} onChange={e=>setUntilTime(e.target.value)}/></label>
+       </>}
+       {s.section==='ops'&&<label>Nhóm lượt chạy<select value={cohort} onChange={e=>setCohort(e.target.value)}>
+        <option value="">Tất cả, gồm chưa phân loại</option><option value="UNCLASSIFIED">Chưa phân loại</option><option value="RUNTIME">Runtime đã gắn nhãn</option><option value="SIMULATED">Mô phỏng đã gắn nhãn</option>
+       </select></label>}
        <button disabled={busy||!!pending}>Áp dụng</button>
-       <button type="button" disabled={busy} onClick={()=>{setSearch('');setState('');setPage(null)}}>Xóa bộ lọc</button>
+       <button type="button" disabled={busy} onClick={()=>{setSearch('');setState('');setFromTime('');setUntilTime('');setCohort('');setPage(null)}}>Xóa bộ lọc</button>
       </form>
       {page&&<>
        <p>{page.total} bản ghi · Tại {new Date(page.as_of).toLocaleString('vi-VN')}</p>
-       {s.section==='ops'&&<div className="notice">Mẫu số {page.summary.sample_count} · Thời gian xử lý HTTP trung bình {page.summary.mean_duration_ms===null?'Chưa đo':page.summary.mean_duration_ms.toFixed(2)+' ms'}. Chưa có số đo inference thì không suy ra độ trễ model.</div>}
+       {s.section==='ops'&&<div className="notice">Mẫu số {page.summary.sample_count} · Lỗi máy chủ {page.summary.errors??'Chưa đo'} · Thời gian xử lý HTTP trung bình {page.summary.mean_duration_ms===null?'Chưa đo':page.summary.mean_duration_ms.toFixed(2)+' ms'}. Chưa có số đo inference thì không suy ra độ trễ model.</div>}
        {!page.items.length&&<p>Chưa có bản ghi phù hợp. Kiểm tra bộ lọc hoặc đăng ký metadata có quyền.</p>}
        <div className="admin-records">{page.items.map((r,i)=><button key={String(r.kind??r.kb_version??"")+"-"+String(r.id??i)} disabled={busy||!!pending} onClick={()=>void run(()=>choose(r))}>
         <strong>{display(r.id??r.subject_id)}</strong><span>{display(r.state??r.role??r.provenance)}</span><small>{display(r.kind??r.route??r.created_at)}</small>

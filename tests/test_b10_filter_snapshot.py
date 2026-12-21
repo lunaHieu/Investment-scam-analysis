@@ -1,0 +1,25 @@
+import os
+from datetime import datetime,timedelta,timezone
+from uuid import uuid4
+import pytest
+from sqlalchemy import text
+from tests.test_core_021_postgres import db
+from tests.test_b08_release_admin_postgres import operator
+from eng01.application import AdminWorkbenchService
+from eng01.infrastructure.admin_workbench_store import PostgresAdminWorkbenchStore
+pytestmark=[pytest.mark.integration,pytest.mark.skipif(not os.getenv('ENG01_CORE_TEST_RUNTIME_URL'),reason='B10 filter snapshot DB')]
+def test_time_cohort_error_counts_and_all_export_pages_share_snapshot(db):
+    token,_=operator(db);svc=AdminWorkbenchService(PostgresAdminWorkbenchStore(db[1]));group=uuid4().hex
+    with db[0].begin() as c:
+        for n in range(51):c.execute(text("INSERT INTO backend_request_traces(trace_id,method,route,status,duration_ms,traffic_kind) VALUES(CAST(:id AS uuid),'GET',:r,:s,5,'SIMULATED')"),{'id':str(uuid4()),'r':'/b10/'+group,'s':500 if n==0 else 200})
+    now=datetime.now(timezone.utc)
+    query={'section':'ops','search':group,'cohort':'SIMULATED','from':(now-timedelta(minutes=1)).isoformat(),'until':(now+timedelta(minutes=1)).isoformat()}
+    first=svc.query(token,query)
+    assert first['total']==51 and len(first['items'])==50 and first['summary']['errors']==1
+    with db[0].begin() as c:c.execute(text("INSERT INTO backend_request_traces(trace_id,method,route,status,duration_ms,traffic_kind) VALUES(CAST(:id AS uuid),'GET',:r,200,5,'SIMULATED')"),{'id':str(uuid4()),'r':'/b10/'+group})
+    second=svc.query(token,{**query,'snapshot_id':first['snapshot_id'],'offset':50})
+    assert second['total']==51 and second['summary']==first['summary'] and len(second['items'])==1
+    assert len({i['id'] for i in first['items']+second['items']})==51
+    assert svc.query(token,query)['total']==52
+    assert svc.query(token,{**query,'cohort':'RUNTIME'})['total']==0
+    assert svc.query(token,{**query,'from':(now+timedelta(days=1)).isoformat()})['total']==0

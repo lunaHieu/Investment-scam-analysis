@@ -86,6 +86,49 @@
       "title": "Offset",
       "type": "integer"
     },
+    "from": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "From"
+    },
+    "until": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Until"
+    },
+    "cohort": {
+      "anyOf": [
+        {
+          "enum": [
+            "UNCLASSIFIED",
+            "RUNTIME",
+            "SIMULATED"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cohort"
+    },
     "as_of": {
       "anyOf": [
         {

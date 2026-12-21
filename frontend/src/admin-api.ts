@@ -1,7 +1,7 @@
 import {request} from './agent-api.ts'
 export type Section='session'|'ops'|'sessions'|'agentops'|'sources'|'releases'|'audit'|'feedback'|'catalog'
 export type Entry=Record<string,unknown>
-export type Page={items:Entry[];total:number;offset:number;next_offset:number|null;as_of:string;snapshot_id:string;applied_filters:Entry;summary:{sample_count:number;mean_duration_ms:number|null}}
+export type Page={items:Entry[];total:number;offset:number;next_offset:number|null;as_of:string;snapshot_id:string;applied_filters:Entry;summary:{errors?:number|null;sample_count:number;mean_duration_ms:number|null}}
 export const screens=[
  ['A01','Tổng quan vận hành','ops'],['A02','Giám sát phiên','sessions'],['A03','Luồng điều phối','sessions'],['A04','Trace và hồ sơ chạy','ops'],
  ['A05','AgentOps','agentops'],['A06','Rà soát lô CSV','batch'],['A07','Model registry','catalog','model'],

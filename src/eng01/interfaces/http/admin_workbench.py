@@ -7,9 +7,9 @@ def register_admin_workbench(app,service):
     base='/internal/v1/admin'
     @app.get(base+'/workspace',response_model=AdminPage)
     def query(credential:Bearer,section:str='session',subject:str|None=None,kind:str|None=None,state:str|None=None,
-              search:str|None=None,offset:int=0,as_of:str|None=None,snapshot_id:str|None=None):
+              search:str|None=None,offset:int=0,as_of:str|None=None,snapshot_id:str|None=None,from_:str|None=Query(None,alias='from'),until:str|None=None,cohort:str|None=None):
         return run_backend(lambda:service.query(authenticate_bearer(credential),
-            {k:v for k,v in locals_values(section,subject,kind,state,search,offset,as_of,snapshot_id).items() if v is not None}))
+            {k:v for k,v in dict(locals_values(section,subject,kind,state,search,offset,as_of,snapshot_id),**{'from':from_,'until':until,'cohort':cohort}).items() if v is not None}))
     @app.post(base+'/catalog')
     def register(credential:Bearer,payload:CatalogRecord):
         return run_backend(lambda:service.register(authenticate_bearer(credential),payload.model_dump(mode='json')))

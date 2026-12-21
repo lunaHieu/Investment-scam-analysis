@@ -1,7 +1,7 @@
 """Internal admin read models and finite simulation inputs."""
 from datetime import datetime
 from typing import Annotated,Literal
-from pydantic import Field,model_validator
+from pydantic import Field,model_validator,AwareDatetime
 from .schemas import Contract
 class AdminQuery(Contract):
     section: Literal['session','ops','sessions','agentops','sources','releases','audit','feedback','catalog','policy','release-detail','feedback-detail']
@@ -10,7 +10,10 @@ class AdminQuery(Contract):
     state: Annotated[str,Field(max_length=64)] | None=None
     search: Annotated[str,Field(max_length=160)] | None=None
     offset: Annotated[int,Field(ge=0,le=100000)]=0
-    as_of: datetime | None=None
+    from_: AwareDatetime | None=Field(None,alias='from')
+    until: AwareDatetime | None=None
+    cohort: Literal['UNCLASSIFIED','RUNTIME','SIMULATED'] | None=None
+    as_of: AwareDatetime | None=None
     snapshot_id: str | None=None
 class AdminPage(Contract):
     items: tuple[dict,...]

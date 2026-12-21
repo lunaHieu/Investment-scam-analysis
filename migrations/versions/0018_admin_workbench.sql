@@ -1,3 +1,5 @@
+ALTER TABLE backend_request_traces ADD COLUMN traffic_kind TEXT NOT NULL DEFAULT 'UNCLASSIFIED'
+ CHECK(traffic_kind IN ('UNCLASSIFIED','RUNTIME','SIMULATED'));
 CREATE TABLE admin_catalog(
  kind TEXT NOT NULL CHECK(kind IN ('model','evaluation','data','policy','integration')),
  id TEXT NOT NULL CHECK(id ~ '^[A-Za-z0-9_.:-]{1,160}$'),
@@ -53,7 +55,7 @@ BEGIN
   n:=jsonb_array_length(cache.rows);
   SELECT coalesce(jsonb_agg(value ORDER BY ord),'[]') INTO rows FROM jsonb_array_elements(cache.rows) WITH ORDINALITY e(value,ord) WHERE ord>off AND ord<=off+50;
   RETURN jsonb_build_object('items',rows,'total',n,'offset',off,'next_offset',CASE WHEN off+50<n THEN off+50 ELSE NULL END,'as_of',cache.as_of,'snapshot_id',cache.id,
-   'applied_filters',cache.filters,'summary',jsonb_build_object('sample_count',n,'mean_duration_ms',(SELECT avg((v->>'duration_ms')::numeric) FROM jsonb_array_elements(cache.rows) v WHERE v ? 'duration_ms')));
+   'applied_filters',cache.filters,'summary',jsonb_build_object('sample_count',n,'errors',CASE WHEN sec='ops' THEN (SELECT count(*) FROM jsonb_array_elements(cache.rows) v WHERE (v->>'state')::int>=500) ELSE NULL END,'mean_duration_ms',(SELECT avg((v->>'duration_ms')::numeric) FROM jsonb_array_elements(cache.rows) v WHERE v ? 'duration_ms')));
  END IF;
  IF action='REGISTER' THEN
   IF principal.role<>'OPS_ADMIN' OR NOT(grants ? 'RELEASE_ADMIN') THEN RETURN '{"error":"FORBIDDEN"}';END IF;
@@ -107,13 +109,15 @@ BEGIN
    INTO rows FROM public.admin_catalog WHERE created_at<=stamp AND (params->>'kind' IS NULL OR kind=params->>'kind');
  ELSIF sec='ops' THEN
   SELECT coalesce(jsonb_agg(to_jsonb(x) ORDER BY x.created_at DESC,x.id),'[]') INTO rows
-   FROM(SELECT trace_id::text id,method,route,status::text state,duration_ms,created_at,release_id,snapshot_hash,state_version,stop_code,phase
+   FROM(SELECT trace_id::text id,method,route,status::text state,duration_ms,created_at,release_id,snapshot_hash,state_version,stop_code,phase,traffic_kind, 'ACTUAL_HTTP'::text measurement_kind
     FROM public.backend_request_traces WHERE created_at<=stamp AND created_at>clock_timestamp()-interval '7 days')x;
  ELSIF sec IN ('sessions','agentops') THEN
   SELECT coalesce(jsonb_agg(to_jsonb(x) ORDER BY x.id),'[]') INTO rows FROM(
    SELECT c.request_id id,c.state_version,c.updated_at,
     c.snapshot#>>'{state,last_result,processing_status}' state,c.snapshot#>>'{state,last_result,processing_reason}' reason,
     c.snapshot#>'{state,last_result,trace}' trace,c.snapshot#>'{state,last_result,turns_used}' turns_used,
+    CASE WHEN c.snapshot#>'{state,agent_receipts}' IS NOT NULL THEN jsonb_array_length(c.snapshot#>'{state,agent_receipts}') ELSE NULL END tool_receipt_count,
+    a.expires_at,
     NULL::numeric token_usage,NULL::numeric cost,
     jsonb_build_object('test_only',true,'scope','SOFTWARE_INTERNAL') provenance
     FROM public.core_sessions c JOIN public.analysis_requests a USING(request_id)
@@ -149,7 +153,7 @@ BEGIN
   rows:=coalesce(rows,'[]');
  ELSIF sec='feedback-detail' THEN
   SELECT coalesce(jsonb_agg(jsonb_build_object('id',f.feedback_id,'request_id',f.request_id,'input_revision',f.input_revision,
-   'state',f.status,'revision',f.revision,'note',f.note,'p1',to_jsonb(p),
+   'state',f.status,'revision',f.revision,'note',f.note,'expires_at',a.expires_at,'p1',to_jsonb(p),
    'sources',(SELECT coalesce(jsonb_agg(jsonb_build_object('source_id',s.source_id,'kind',s.kind,'content',s.content)),'[]') FROM public.analysis_sources s WHERE s.request_id=f.request_id AND s.expires_at>clock_timestamp()))),'[]')
    INTO rows FROM public.case_feedback f JOIN public.case_reviewers r USING(request_id)
    JOIN public.analysis_requests a USING(request_id) JOIN public.p1_assessments p ON p.p1_id=f.p1_id
@@ -157,7 +161,7 @@ BEGIN
  ELSIF sec='feedback' THEN
   SELECT coalesce(jsonb_agg(to_jsonb(x) ORDER BY x.created_at DESC,x.id),'[]') INTO rows FROM(
    SELECT f.feedback_id::text id,f.request_id,f.p1_id,f.input_revision,f.category,f.note,f.revision,f.status state,f.created_at,
-    f.reason,f.conclusion,f.resolved_at,(q.feedback_id IS NOT NULL) quarantined
+    f.reason,f.conclusion,f.resolved_at,a.expires_at,(q.feedback_id IS NOT NULL) quarantined
    FROM public.case_feedback f JOIN public.case_reviewers r USING(request_id) JOIN public.analysis_requests a USING(request_id)
    LEFT JOIN public.admin_feedback_quarantine q USING(feedback_id)
    WHERE r.principal_id=principal.principal_id AND f.created_at<=stamp AND a.expires_at>clock_timestamp() AND a.caller_mode='kltn_workbench')x;
@@ -167,6 +171,9 @@ BEGIN
  WHERE (params->>'subject' IS NULL OR value->>'id'=params->>'subject' OR value->>'subject_id'=params->>'subject')
  AND (params->>'kind' IS NULL OR sec IN ('catalog','release-detail') OR value->>'kind'=params->>'kind')
  AND (params->>'state' IS NULL OR value->>'state'=params->>'state')
+ AND (params->>'cohort' IS NULL OR value->>'traffic_kind'=params->>'cohort')
+ AND (params->>'from' IS NULL OR coalesce(value->>'created_at',value->>'updated_at')::timestamptz>=(params->>'from')::timestamptz)
+ AND (params->>'until' IS NULL OR coalesce(value->>'created_at',value->>'updated_at')::timestamptz<=(params->>'until')::timestamptz)
  AND (params->>'search' IS NULL OR position(lower(params->>'search') IN lower(value::text))>0);
  n:=jsonb_array_length(filtered);
  IF n>10000 THEN RETURN '{"error":"QUOTA"}';END IF;
@@ -175,7 +182,7 @@ BEGIN
  ELSE sid:='00000000-0000-0000-0000-000000000000';END IF;
  SELECT coalesce(jsonb_agg(value ORDER BY ord),'[]') INTO rows FROM jsonb_array_elements(filtered) WITH ORDINALITY e(value,ord) WHERE ord>off AND ord<=off+50;
  RETURN jsonb_build_object('items',rows,'total',n,'offset',off,'next_offset',CASE WHEN off+50<n THEN off+50 ELSE NULL END,
- 'as_of',stamp,'snapshot_id',sid,'applied_filters',params-'offset','summary',jsonb_build_object('sample_count',n,
+ 'as_of',stamp,'snapshot_id',sid,'applied_filters',params-'offset','summary',jsonb_build_object('sample_count',n,'errors',CASE WHEN sec='ops' THEN (SELECT count(*) FROM jsonb_array_elements(filtered) v WHERE (v->>'state')::int>=500) ELSE NULL END,
  'mean_duration_ms',(SELECT avg((v->>'duration_ms')::numeric) FROM jsonb_array_elements(filtered) v WHERE v ? 'duration_ms')));
 END $$;
 REVOKE ALL ON FUNCTION eng01_admin_workbench(text,text,jsonb) FROM PUBLIC;
