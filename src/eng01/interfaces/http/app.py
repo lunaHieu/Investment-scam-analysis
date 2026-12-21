@@ -36,9 +36,13 @@ def create_app(
     release_admin_service=None,
     batch_service=None,
     operations_service=None,
+    admin_workbench_service=None,
 ) -> FastAPI:
     app = FastAPI(title="ENG01", version=health_service.engine_version)
     app.openapi_version = "3.1.0"
+    if admin_workbench_service is not None:
+        from .admin_workbench import register_admin_workbench
+        register_admin_workbench(app,admin_workbench_service)
     if release_admin_service is not None:register_releases(app,release_admin_service)
     if batch_service is not None:register_batch(app,batch_service)
     if operations_service is not None:register_operations(app,operations_service)

@@ -61,3 +61,5 @@ from .mfi import AnalysisChannel,MfiEvidence,MfiAttribution,MfiTextLocator
 from .capabilities import RuntimeDescriptor
 from .capabilities import CapabilityResponse
 from .batch import BatchDetail,BatchList,BatchRowResult,BatchRowReceipt,OperationsPage,OperationSpan
+
+from .admin_workbench import AdminQuery,AdminPage,CatalogRecord,PolicyComparison
