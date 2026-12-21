@@ -6,7 +6,7 @@ from sqlalchemy import text,create_engine
 from alembic import command
 from alembic.config import Config
 from eng01.agent import build_llm_prompt
-from eng01.application import LlmExplanationService
+from eng01.application import LlmExplanationService,make_llm_explanation_factory
 from eng01.infrastructure.config import Settings
 from eng01.infrastructure.postgres import check_database
 from tests.test_core_021_postgres import db
@@ -25,14 +25,22 @@ def test_missing_lookup_is_read_only_and_has_no_dispatch_token(db):
     assert found.replay and found.attempt_id==lease.attempt_id and found.dispatch_token is None
 def test_lookup_success_works_with_budget_disabled(db):
     _,_,req,store=setup(db);p=Provider()
-    out=LlmExplanationService(p,store,enabled=True,authorize=store.authorized,**runtime_kwargs()).explain(req)
+    factory=make_llm_explanation_factory(p,lambda request_id,credential:store,profile_id='postgres-test')
+    service=factory('already-bound-request','already-bound-credential')
+    out=service.explain(req)
     assert out.generation_mode=='LLM_GROUNDED'
+    gate=factory.provider_gate
+    gate.complete(gate.acquire(service.provider_key),'TRANSIENT',http_status=429)
+    before=counters(db[0])
     with db[0].begin() as c:c.execute(text('UPDATE llm_generation_budget SET active=false'))
     try:
         found=lookup(store,req)
         assert found.status=='SUCCEEDED' and found.result['generation_mode']=='LLM_GROUNDED' and found.dispatch_token is None
+        assert factory('already-bound-request','already-bound-credential').explain(req)==out
+        assert p.counts==p.sends==1 and counters(db[0])==before and gate.state(service.provider_key)=='OPEN'
     finally:
         with db[0].begin() as c:c.execute(text('UPDATE llm_generation_budget SET active=true'))
+        factory.provider_executor.shutdown()
 def test_lookup_conflict_and_foreign_scope_never_become_missing(db):
     _,_,req,store=setup(db)
     store.reserve_generation(req,digest(req),'GEMINI','gemini-3.5-flash-lite',3300)
