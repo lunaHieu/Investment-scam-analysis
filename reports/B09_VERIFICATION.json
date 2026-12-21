@@ -1,0 +1,41 @@
+{
+  "status": "PARTIAL_SCREEN_READER_PENDING",
+  "source_commit": "c1e72e5",
+  "base": "0ed06b1",
+  "locked_commit": "8ccc979",
+  "matrix": {
+    "total": 60,
+    "pass_count": 59,
+    "blocked": [
+      "U05-12"
+    ]
+  },
+  "checks": {
+    "non_integration": {
+      "passed": 4749,
+      "skipped": 4,
+      "warnings": 2,
+      "seconds": 43.32
+    },
+    "postgres": {
+      "passed": 253,
+      "skipped": 16,
+      "seconds": 79.2
+    },
+    "frontend": {
+      "passed": 40,
+      "check": "PASS",
+      "build": "PASS"
+    },
+    "legacy_browser_suites": 4,
+    "architecture": "PASS"
+  },
+  "hax": "reports/B09_UI_MATRIX.md",
+  "external_api_calls": 0,
+  "defaults_changed": false,
+  "limitations": [
+    "Screen reader speech not verified because Windows automation kernel failed to initialize",
+    "AI quality and production release gates remain open",
+    "B06 editable facts tested via explicit test composition"
+  ]
+}
