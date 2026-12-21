@@ -38,3 +38,5 @@ from .llm_explanation import LlmExplanationService,make_llm_explanation_factory
 from .core_llm_explanation import CoreLlmExplanationPort
 from .llm_ports import ProviderCallFailure
 from .provider_resilience import ProviderGate,ResiliencePolicy
+from .capabilities import CapabilityService,ComponentRuntime
+from .runtime_registry import RuntimeRegistry,RuntimeBinding

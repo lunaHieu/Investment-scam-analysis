@@ -19,16 +19,24 @@ class HealthService:
     engine_version: str
     extractor_version: str | None = None
     rule_coverage: tuple[dict, ...] = ()
+    capability_service: object = None
 
     def execute(self) -> dict:
         database = self.database_probe()
-        return {
+        result = {
             "engine_id": "ENG-01", "version": self.engine_version, "status": "BOOTSTRAP",
             "policy_version": load_decision_policy().version, "model_ready": False,
             "database_ready": database["ready"], "database": database,
             "extractor_version": self.extractor_version, "configured_rule_coverage": self.rule_coverage,
             "rule_detectors_ready": False, "knowledge_ready": False, "llm_enabled": False,
         }
+        if self.capability_service is not None:
+            caps={r.name:r.state for r in self.capability_service.get_capabilities()}
+            usable=lambda name:caps.get(name) in ('READY','EXPERIMENT_ONLY') and database['ready']
+            result.update(model_ready=usable('classifier') and usable('calibrator'),
+                rule_detectors_ready=usable('rule_detectors'),knowledge_ready=usable('lexical') or usable('dense'),
+                llm_enabled=caps.get('llm')!='OFF',capabilities=self.capability_service.execute())
+        return result
 
 
 @dataclass(frozen=True)

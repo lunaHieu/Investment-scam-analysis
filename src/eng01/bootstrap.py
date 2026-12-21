@@ -7,6 +7,7 @@ from eng01.infrastructure.config import Settings
 from eng01.infrastructure.postgres import check_database, make_knowledge_retriever, make_verification_store, make_rule_extractor, make_core_session_store
 from eng01.interfaces.http import create_app
 from eng01.application import make_llm_explanation_factory
+from eng01.infrastructure import build_capabilities
 
 
 def create_application(*, core_reference_override=None, core_reference_clock=None,
@@ -30,12 +31,16 @@ def create_application(*, core_reference_override=None, core_reference_clock=Non
     if llm_enabled:
         core.explanation_factory=llm_explanation_factory
         core.explanation_data_grant=llm_data_grant
+    capabilities=build_capabilities(settings,{'rule_evaluator':core,'agent':core,'lexical':knowledge,
+        'llm':llm_explanation_factory,'verifier':verification_store})
     return create_app(
         health_service=HealthService(
             database_probe=lambda: check_database(settings), engine_version=__version__,
             extractor_version=extractor.version, rule_coverage=tuple(asdict(row) for row in extractor.readiness),
+            capability_service=capabilities,
         ),
         analysis_service=analysis,
+        capability_service=capabilities,
         agent_knowledge_service=knowledge,
         verification_service=VerificationService(verification_store) if verification_store else None,
         case_access_service=CaseAccessService(verification_store) if verification_store else None,
