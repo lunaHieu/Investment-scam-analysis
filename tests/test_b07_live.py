@@ -16,9 +16,30 @@ from tests.test_core_020_b2_b3 import _c01_case
 pytestmark=[pytest.mark.integration,pytest.mark.skipif(
     os.getenv("B07_RUN_LIVE") not in ("GEMINI","OPENAI") or not os.getenv("ENG01_CORE_TEST_RUNTIME_URL"),
     reason="Explicit paid B07 campaign, private key and isolated DB required")]
-def test_live_smoke_fictional_data(db):
+def test_live_smoke_fictional_data(db,monkeypatch):
     provider_name=os.environ["B07_RUN_LIVE"]
     output=Path(os.environ["B07_LIVE_OUTPUT"]);output.mkdir(parents=True,exist_ok=True)
+    # Retain private, key-redacted error bodies for diagnosis; restore the stream so
+    # the production transport still sees exactly the same HTTP error. No extra send.
+    import eng01.infrastructure.llm_provider as wire
+    from urllib.error import HTTPError
+    from io import BytesIO
+    import re
+    original_opener=wire.build_opener;http_errors=[]
+    def observed_opener(*args):
+        opener=original_opener(*args);original_open=opener.open
+        def observed_open(*a,**kw):
+            try:return original_open(*a,**kw)
+            except HTTPError as exc:
+                raw=exc.read(8192)
+                safe=raw.decode('utf8',errors='replace').replace(os.environ['B07_PRIVATE_API_KEY'],'[KEY]')
+                safe=re.sub(r'[\w.+-]+@[\w.-]+','[EMAIL]',safe)
+                http_errors.append({'http_status':exc.code,'redacted_body':safe})
+                (output/'http-errors.json').write_text(json.dumps(http_errors,ensure_ascii=False,indent=2)+'\n','utf8')
+                raise HTTPError(exc.url,exc.code,exc.msg,exc.hdrs,BytesIO(raw)) from None
+        opener.open=observed_open
+        return opener
+    monkeypatch.setattr(wire,'build_opener',observed_opener)
     campaign=GenerationCampaignBudget(os.environ["B07_CAMPAIGN_FILE"])
     raw_responses=[]
     transport=CampaignTransport(campaign,provider_name)
