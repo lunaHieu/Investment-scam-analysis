@@ -43,10 +43,11 @@ class BatchService:
         rows=parse_csv(csv_bytes)
         return BatchReceipt.model_validate(checked(self.store.create(credential,idempotency_key,csv_bytes,rows,self.binding)))
     def access(self,credential,job_id=None,action='READ'):return checked(self.store.access(credential,job_id,action))
-    def export(self,credential,job_id):
+    def export(self,credential,job_id,status=None):
         data=self.access(credential,job_id)
         if data['status']=='EXPIRED':raise BackendError('NOT_FOUND')
-        return export_csv(data['rows'])
+        if status is not None and status not in ('QUEUED','RUNNING','COMPLETED','INVALID','UNAVAILABLE','FAILED','CANCELLED','EXPIRED'):raise BackendError('INVALID')
+        return export_csv([r for r in data['rows'] if status is None or r['status']==status])
 
 class BatchWorker:
     def __init__(self,store,assessment,*,binding,core=None):

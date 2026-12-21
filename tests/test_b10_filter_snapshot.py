@@ -32,3 +32,12 @@ def test_existing_retention_worker_also_purges_admin_query_metadata(db):
         result=c.execute(text('SELECT eng01_backend_purge(1000)')).scalar_one()
         assert result['admin_queries_deleted']>=1
         assert c.execute(text('SELECT count(*) FROM admin_query_snapshots WHERE id=CAST(:id AS uuid)'),{'id':row['snapshot_id']}).scalar_one()==0
+
+def test_batch_filtered_export_rechecks_owner(db):
+    from tests.test_b08_batch_postgres import setup_batch
+    from eng01.application import BackendError
+    store,service,job,owner,_=setup_batch(db)
+    service.access(owner,job.job_id,'CANCEL')
+    assert 'CANCELLED' in service.export(owner,job.job_id,'CANCELLED')
+    assert len(service.export(owner,job.job_id,'FAILED').splitlines())==1
+    with pytest.raises(BackendError):service.export('foreign',job.job_id,'CANCELLED')

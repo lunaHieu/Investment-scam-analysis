@@ -59,8 +59,12 @@ await cmd('Runtime.enable');await cmd('Network.enable')
  await input('section textarea','row_id,text,url\n1,Synthetic investment message,\n')
  await click('Tạo lô');await wait('document.body.innerText.includes("QUEUED")')
  await click('Hủy lô');await wait('document.body.innerText.includes("CANCELLED")')
+ await click('Mở các lô của chủ hồ sơ');await wait('document.querySelectorAll("section ul button").length>0')
+ await js('document.querySelector("section ul button").click()')
+ await wait('!document.body.innerText.includes("Đang tải…")')
+ await js('(()=>{const e=[...document.querySelectorAll("label")].find(l=>l.textContent.startsWith("Lọc trạng thái dòng")).querySelector("select");Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,"value").set.call(e,"CANCELLED");e.dispatchEvent(new Event("change",{bubbles:true}))})()')
  await cmd('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:dir})
- await click('Xuất toàn bộ lô')
+ await click('Xuất các dòng đã lọc')
  let csv=''
  for(let n=0;n<40;n++){try{csv=await readFile(dir+'/batch-results.csv','utf8');break}catch{await new Promise(r=>setTimeout(r,50))}}
  assert(csv.startsWith('row_id,status,error_code,request_id'))

@@ -24,6 +24,6 @@ def register_batch(app,service):
     @app.post(base+'/{job_id}/cancellation',response_model=BatchDetail)
     def cancel(job_id:UUID,credential:Bearer):return run_backend(lambda:service.access(authenticate_bearer(credential),str(job_id),'CANCEL'))
     @app.get(base+'/{job_id}/results.csv')
-    def export(job_id:UUID,credential:Bearer):
-        result=run_backend(lambda:service.export(authenticate_bearer(credential),str(job_id)))
+    def export(job_id:UUID,credential:Bearer,status:str|None=None):
+        result=run_backend(lambda:service.export(authenticate_bearer(credential),str(job_id),status))
         return Response(result,media_type='text/csv; charset=utf-8',headers={'Content-Disposition':'attachment; filename="batch-results.csv"'})
