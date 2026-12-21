@@ -101,9 +101,9 @@ def software(output):
     report={"scope":"SOFTWARE_FAKE_PROVIDER_ONLY","count":len(rows),"matched":sum(r["match"] for r in rows),"cases":rows}
     (output/"software-results.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n","utf8")
     return {"count":len(rows),"matched":report["matched"],"live_calls":0}
-# Owner approved eight additional Gemini smoke attempts after the first eight
-# failed. This is a cumulative cap, not eight new attempts on every execution.
-APPROVED_SMOKE_CAPS={'GEMINI':16,'OPENAI':8}
+# Owner approved8 initial+8schema follow-up+4phase-latency probes for Gemini.
+# This is cumulative: no new allowance on replay, restart or database reset.
+APPROVED_SMOKE_CAPS={'GEMINI':20,'OPENAI':8}
 
 def smoke_allowance(campaign,provider):
     return max(0,APPROVED_SMOKE_CAPS[provider]-sum(g.get('provider')==provider for g in campaign.get('generations',{}).values()))

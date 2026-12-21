@@ -1,0 +1,49 @@
+{
+  "base_commit": "0a41d7f",
+  "authorization": "Owner explicitly approved at most4real latency measurements within original10USD budget; total3s unchanged",
+  "prior_generate_reservations": 16,
+  "prior_count_reservations": 16,
+  "prior_microusd_reserved": 52800,
+  "new_max_attempts": 4,
+  "cumulative_gemini_cap": 20,
+  "stop": "two consecutive failures or allowance exhausted",
+  "stages": [
+    "authorize_initial",
+    "prompt_hash",
+    "reserve",
+    "count_lease",
+    "token_count",
+    "authorize_send",
+    "mark_sent",
+    "generate",
+    "authorize_publish",
+    "validate_render",
+    "publish",
+    "fallback_publish"
+  ],
+  "http_stages": [
+    "headers_wait",
+    "tcp_connect",
+    "connect_tls",
+    "body_read"
+  ],
+  "measurement_semantics": {
+    "application": "caller-observed wait includes worker dispatch and DB/client work",
+    "headers_wait": "includes connection setup, request send and time to headers; not pure model compute",
+    "tcp_connect": "DNS/TCP and any proxy tunnel in original HTTPConnection.connect",
+    "connect_tls": "nested transport connect plus TLS, not additive with headers_wait",
+    "snapshot": "completion after cutoff remains IN_FLIGHT_AT_RETURN; immutable as-of caller return"
+  },
+  "historical_limit": "OldSCHEMA07/08have totalTIMEOUT only; cannot reconstruct missing phases retroactively",
+  "expected_payload_sha256": [
+    "aa8b6acda2b9694f9e0909d3831ec17ca5903fdc524c57d87d2fe4cac1a01acb"
+  ],
+  "expected_server_schema_sha256": [
+    "4552a75c78897889a27bababd09831fb01808cdbc05477830953221573a36d2b"
+  ],
+  "expected_wire_schema_sha256": [
+    "b9fe8051cebff83a327bf8df6ba9696e8cc073ad9d4091c387377ec7e13b42f8"
+  ],
+  "provider_payload_validator_and_defaults_change": false,
+  "published_trace_contains": "fixed stage labels, timings and outcomes only; no key/headers/IDs/usertext"
+}

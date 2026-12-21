@@ -1,5 +1,6 @@
 """Explicitly opt-in paid smoke on fictional cases; never runs in normal suites."""
 import os,json
+import copy
 from pathlib import Path
 from time import monotonic
 from hashlib import sha256
@@ -39,7 +40,10 @@ def test_live_smoke_fictional_data(db,monkeypatch):
                 raise HTTPError(exc.url,exc.code,exc.msg,exc.hdrs,BytesIO(raw)) from None
         opener.open=observed_open
         return opener
-    monkeypatch.setattr(wire,'build_opener',observed_opener)
+    from tests.b07_latency_support import HttpTimingProbe
+    http_probe=HttpTimingProbe()
+    http_probe.install_connections(monkeypatch)
+    monkeypatch.setattr(wire,'build_opener',http_probe.wrap_factory(observed_opener))
     campaign=GenerationCampaignBudget(os.environ["B07_CAMPAIGN_FILE"])
     raw_responses=[]
     transport=CampaignTransport(campaign,provider_name,provider_generate_cap=int(os.environ['B07_SMOKE_TOTAL_CAP']))
@@ -65,7 +69,9 @@ def test_live_smoke_fictional_data(db,monkeypatch):
             synthetic=True,authorized=True,now=datetime.now(timezone.utc))
         ledger=PostgresGenerationStore(runtime,row["request_id"],sha256(token.encode()).hexdigest())
         service=LlmExplanationService(provider,ledger,enabled=True,authorize=ledger.authorized)
-        before=monotonic();result=service.explain(request);elapsed=monotonic()-before
+        before=monotonic();result=service.explain(request);returned=monotonic();elapsed=returned-before
+        phase_timings=copy.deepcopy(service.last_timings)
+        http_timings=http_probe.snapshot(before,returned)
         original_reason=service.last_reason
         if i==0:
             budget_before=json.loads(campaign.path.read_text('utf8'))
@@ -88,6 +94,7 @@ def test_live_smoke_fictional_data(db,monkeypatch):
             "payload_sha256":sha256(json.dumps(provider.payload(request),ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest(),
             "prompt_sha256":sha256(build_llm_prompt(request).encode()).hexdigest(),
             "replay_checked":i==0,"core_snapshot_unchanged":True,
+            "phase_timings":phase_timings,"http_timings":http_timings,
             "origin_turn_id":f"smoke-{i}","generate_sent":sent,"generation_mode":result.generation_mode,
             "dispatch_certainty":("RESPONSE_OBSERVED" if usage.get('request_id') or usage.get('model_version') else
                 "HTTP_ERROR_OBSERVED" if str(usage.get('error_code','')).startswith('HTTP_') else "APP_DISPATCH_RESERVED_OR_UNKNOWN"),
