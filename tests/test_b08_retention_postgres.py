@@ -44,3 +44,12 @@ def test_upgrade_downgrade_and_function_readiness(db):
         with migration.begin() as c:cfg.attributes['connection']=c;command.upgrade(cfg,'head')
         migration.dispose()
     assert check_database(settings)['ready']
+
+def test_expired_case_binding_metadata_is_bounded_to_thirty_days(db):
+    request_id='historical-'+uuid4().hex
+    with db[0].begin() as c:
+        c.execute(text("INSERT INTO analysis_requests(request_id,caller_mode,created_at,expires_at,url_fingerprints) VALUES(:r,'mfi_backend',now()-interval '31 days',now()-interval '31 days'+interval '5 minutes','[]'::jsonb)"),{'r':request_id})
+        c.execute(text("INSERT INTO backend_case_bindings VALUES(:r,'{}'::jsonb)"),{'r':request_id})
+        result=c.execute(text('SELECT eng01_backend_purge(1000)')).scalar_one()
+        assert result['bindings_deleted']>=1
+        assert c.execute(text('SELECT count(*) FROM backend_case_bindings WHERE request_id=:r'),{'r':request_id}).scalar_one()==0
