@@ -1,6 +1,6 @@
 """HTTP transport only: use cases are injected by the composition root."""
 from uuid import uuid4
-from time import perf_counter
+from time import perf_counter,monotonic
 import asyncio
 from fastapi.concurrency import run_in_threadpool
 
@@ -12,6 +12,7 @@ from eng01.application import (
     AgentKnowledgeService, AnalysisService, AnalysisUnavailableError, CaseAssessmentService, CaseAccessService, HealthService,
     KnowledgeUnavailableError, ModelUnavailableError, UnsupportedProfileError, VerificationService, CoreSessionService,
 )
+from eng01.application import operation_deadline
 from .verification import register_verification
 from .case_access import register_case_access
 from .feedback import register_feedback
@@ -49,22 +50,30 @@ def create_app(
     async def prevent_cache(request: Request, call_next):
         trace_id=str(uuid4());started=perf_counter()
         request.state.trace_id=trace_id
-        try:response = await call_next(request)
-        except Exception:
-            if operations_service is None:raise
-            response=JSONResponse(status_code=500,content=Problem(code='INTERNAL_ERROR',message='The request could not be completed.').model_dump())
-        response.headers["Cache-Control"] = "no-store"
-        response.headers["X-Request-ID"] = trace_id
-        if operations_service is not None:
-            credential=request.headers.get('Authorization','')
-            credential=credential[7:] if credential.startswith('Bearer ') else None
-            metadata={'credential':credential,'trace_id':trace_id,'method':request.method,
-                'route':getattr(request.scope.get('route'),'path','UNMATCHED'),'status':response.status_code,
-                'request_id':request.path_params.get('request_id'),
-                'duration_ms':(perf_counter()-started)*1000}
-            try:await asyncio.wait_for(run_in_threadpool(lambda:operations_service.observe(**metadata)),timeout=.1)
-            except Exception:response.headers['X-Trace-Status']='UNAVAILABLE'
-        return response
+        budget=3. if request.url.path.endswith('/session/explanation') else .5
+        deadline=monotonic()+budget
+        token=operation_deadline.set(deadline) if operations_service is not None else None
+        try:
+            try:response = await call_next(request)
+            except Exception:
+                if operations_service is None:raise
+                response=JSONResponse(status_code=500,content=Problem(code='INTERNAL_ERROR',message='The request could not be completed.').model_dump())
+            response.headers["Cache-Control"] = "no-store"
+            response.headers["X-Request-ID"] = trace_id
+            if operations_service is not None:
+                credential=request.headers.get('Authorization','')
+                credential=credential[7:] if credential.startswith('Bearer ') else None
+                metadata={'credential':credential,'trace_id':trace_id,'method':request.method,
+                    'route':getattr(request.scope.get('route'),'path','UNMATCHED'),'status':response.status_code,
+                    'request_id':request.path_params.get('request_id'),'duration_ms':(perf_counter()-started)*1000}
+                try:
+                    remaining=deadline-monotonic()
+                    if remaining<=0:raise TimeoutError()
+                    await asyncio.wait_for(run_in_threadpool(lambda:operations_service.observe(**metadata)),timeout=remaining)
+                except Exception:response.headers['X-Trace-Status']='UNAVAILABLE'
+            return response
+        finally:
+            if token is not None:operation_deadline.reset(token)
 
     @app.exception_handler(RequestValidationError)
     async def invalid_input(request: Request, exc: RequestValidationError):

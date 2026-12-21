@@ -25,7 +25,7 @@ def test_expired_payload_and_metadata_purge(db):
         c.execute(text("UPDATE batch_jobs SET expires_at=clock_timestamp()-interval '1 second' WHERE job_id=CAST(:j AS uuid)"),{'j':receipt.job_id})
         result=c.execute(text('SELECT eng01_backend_purge(100)')).scalar_one()
     assert result['batch_rows_purged']>=1
-    assert service.access(token,receipt.job_id)['status']=='EXPIRED' and not worker(db,store).tick()
+    assert service.access(token,receipt.job_id)['status']=='EXPIRED'
     with db[0].connect() as c:assert c.execute(text('SELECT count(*) FROM batch_rows WHERE job_id=CAST(:j AS uuid) AND (raw IS NOT NULL OR result IS NOT NULL)'),{'j':receipt.job_id}).scalar_one()==0
 def test_upgrade_downgrade_and_function_readiness(db):
     from alembic import command

@@ -14,14 +14,15 @@ from tests.test_b08_release_admin_postgres import operator
 from tests.test_b08_batch_postgres import setup_batch
 pytestmark=[pytest.mark.integration,pytest.mark.skipif(os.getenv('ENG01_B08_BENCHMARK')!='1' or not os.getenv('ENG01_CORE_TEST_RUNTIME_URL'),reason='Explicit locked B08 isolated API benchmark')]
 
-def test_locked_non_model_api_latency(db,monkeypatch):
+def test_locked_non_model_api_latency(db,monkeypatch,request):
     protocol=json.loads(Path('tests/fixtures/delivery_b08/latency_protocol.json').read_text('utf8'))
     u=db[1].url
     settings=Settings(_env_file=None,db_host=u.host,db_port=u.port,db_name=u.database,db_user=u.username,db_password=u.password,
         core_sessions=True,backend_admin_enabled=True,batch_enabled=True,agent_knowledge_preview=False)
     monkeypatch.setattr(bootstrap,'Settings',lambda:settings)
     app=bootstrap.create_application();row,owner_token,_=owner_case(db[0]);ops_token,actor=operator(db)
-    _,_,batch, batch_token,_=setup_batch(db)
+    _,batch_service,batch, batch_token,_=setup_batch(db)
+    request.addfinalizer(lambda:batch_service.access(batch_token,batch.job_id,'CANCEL'))
     with db[0].begin() as c:c.execute(text("""INSERT INTO backend_request_traces(trace_id,principal_id,method,route,status,duration_ms)
       SELECT gen_random_uuid(),CAST(:p AS uuid),'GET','/benchmark-record',200,.25 FROM generate_series(1,1000)"""),{'p':actor})
     core=f"/internal/v1/core/cases/{row['request_id']}/session"
@@ -36,7 +37,7 @@ def test_locked_non_model_api_latency(db,monkeypatch):
             url,token=routes[kind];headers={'Authorization':'Bearer '+token} if token else {}
             started=perf_counter()
             response=client.post(url,json={'text':{'invalid':'SYNTHETIC'}},headers=headers) if kind=='invalid_input' else client.get(url,headers=headers)
-            return {'kind':kind,'elapsed_ms':(perf_counter()-started)*1000,'status':response.status_code,'trace_unavailable':response.headers.get('X-Trace-Status')=='UNAVAILABLE'}
+            return {'kind':kind,'elapsed_ms':(perf_counter()-started)*1000,'status':response.status_code,'trace_id':response.headers.get('X-Request-ID'),'trace_unavailable':response.headers.get('X-Trace-Status')=='UNAVAILABLE'}
         for kind in mix[:protocol['warmup']]:invoke(kind)
         rows=[];clusters=[]
         with ThreadPoolExecutor(protocol['concurrency']) as pool:

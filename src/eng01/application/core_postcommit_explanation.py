@@ -5,8 +5,9 @@ from eng01.agent import build_generation_request
 from eng01.contracts import CoreExplanationReceipt
 from .llm_explanation import fallback,bounded
 from .core_session_ports import CoreConflict,CoreMissing
+from .operation_budget import operation_deadline
 def explain_committed(service,request_id,credential,payload):
-    deadline=monotonic()+3
+    deadline=min(monotonic()+3,operation_deadline.get() or float('inf'))
     row=bounded(lambda:service.store.load(request_id,credential),max(0,deadline-monotonic()-.2))
     if not row["snapshot"]:raise CoreMissing()
     if row["state_version"]!=payload.expected_version:raise CoreConflict()
