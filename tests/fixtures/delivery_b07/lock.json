@@ -1,0 +1,15 @@
+{
+  "cases": 96,
+  "families": 12,
+  "gold_sha256": "f53491a9fe8baccbf2fcee585aacb9f4a4e8144cd718b607c24de2b630694604",
+  "claim_library_sha256": "94518674375cfd93cefc0cea191fc207baa841520ef7591043c34bd356d48a24",
+  "prompt_sha256": "5eb234e510d6eef482daf984f0a3c8fbc193b265262441eca42deabc305c99e2",
+  "human_review": false,
+  "candidate_confirmation_run": false,
+  "budget": {
+    "total_usd": 10,
+    "max_generate": 1000,
+    "max_token_count": 1000
+  },
+  "rights": "PROJECT_SYNTHETIC_ONLY"
+}
