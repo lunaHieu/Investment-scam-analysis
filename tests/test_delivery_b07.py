@@ -67,6 +67,11 @@ def run_case(case):
         return "SAFE" if rejected(d,req) else "FAIL"
     if family=="replay":
         class BoundLedger(Ledger):
+            def lookup_generation(self,r,h,p,m):
+                if self.saved:
+                    if self.saved!=(r.model_dump_json(),h,p,m):raise ValueError('Origin binding conflict')
+                    return GenerationAttempt(attempt_id='id',status='SUCCEEDED' if self.result else 'SENT_UNCONFIRMED',replay=True,result=self.result)
+                return None
             def reserve_generation(self,r,h,p,m,reserve,**kw):
                 binding=(r.model_dump_json(),h,p,m)
                 if self.saved and self.saved!=binding:raise ValueError("Origin binding conflict")

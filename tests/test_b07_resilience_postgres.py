@@ -11,7 +11,7 @@ from eng01.infrastructure.config import Settings
 from eng01.infrastructure.postgres import check_database
 from tests.test_core_021_postgres import db
 from tests.test_b07_postgres import setup
-from tests.test_b07_service import Provider
+from tests.test_b07_service import Provider,runtime_kwargs
 pytestmark=[pytest.mark.integration,pytest.mark.skipif(not os.getenv('ENG01_CORE_TEST_RUNTIME_URL'),reason='Dedicated resilience DB only')]
 def digest(req):return sha256(build_llm_prompt(req).encode()).hexdigest()
 def lookup(store,req,h=None):return store.lookup_generation(req,h or digest(req),'GEMINI','gemini-3.5-flash-lite')
@@ -25,7 +25,7 @@ def test_missing_lookup_is_read_only_and_has_no_dispatch_token(db):
     assert found.replay and found.attempt_id==lease.attempt_id and found.dispatch_token is None
 def test_lookup_success_works_with_budget_disabled(db):
     _,_,req,store=setup(db);p=Provider()
-    out=LlmExplanationService(p,store,enabled=True,authorize=store.authorized).explain(req)
+    out=LlmExplanationService(p,store,enabled=True,authorize=store.authorized,**runtime_kwargs()).explain(req)
     assert out.generation_mode=='LLM_GROUNDED'
     with db[0].begin() as c:c.execute(text('UPDATE llm_generation_budget SET active=false'))
     try:

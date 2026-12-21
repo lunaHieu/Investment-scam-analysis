@@ -3,6 +3,12 @@ import pytest
 import eng01.application as app
 from eng01.contracts import GenerationResponse,GroundedExplanationDraft,GenerationAttempt
 from tests.test_b07_grounding import request,draft,NOW
+from eng01.application.provider_execution import ProviderExecutionPool
+from eng01.application.provider_resilience import ProviderGate
+TEST_PROVIDER_POOL=ProviderExecutionPool()
+def runtime_kwargs(**kw):
+    return dict(provider_gate=kw.get('provider_gate') or ProviderGate(clock=kw.get('clock',__import__('time').monotonic)),
+        provider_executor=kw.get('provider_executor') or TEST_PROVIDER_POOL,provider_profile_id=kw.get('provider_profile_id','test'))
 class Provider:
     provider="GEMINI";model="gemini-3.5-flash-lite";reserve_microusd=3300
     def __init__(self,status="OK"):self.counts=0;self.sends=0;self.status=status
@@ -21,9 +27,15 @@ class Ledger:
     def mark_sent(self,attempt_id,dispatch_token):self.sent+=1;return self.sent==1
     def complete(self,attempt_id,dispatch_token,status,result,usage):
         self.result=result;return True
+    def lookup_generation(self,req,h,provider,model):
+        if self.saved:
+            if self.saved!=(req,h):raise RuntimeError('CONFLICT')
+            return GenerationAttempt(attempt_id='id',status='SUCCEEDED' if self.result else 'SENT_UNCONFIRMED',replay=True,result=self.result)
+        return None
 def service(provider=None,ledger=None,**kw):
     assert hasattr(app,"LlmExplanationService"),"B07 orchestration missing"
     kw.setdefault("authorize",lambda request:True)
+    for key,value in runtime_kwargs(**kw).items():kw.setdefault(key,value)
     return app.LlmExplanationService(provider or Provider(),ledger or Ledger(),now=lambda:NOW,**kw)
 @pytest.mark.parametrize("flag,value",[("enabled",False),("include_explanation",False),("caller_mode","MFI"),
     ("decision_status","ABSTAINED"),("processing_status","INCONCLUSIVE"),("risk_maturity","PROVISIONAL"),("kn_hit",True)])

@@ -14,7 +14,7 @@ from eng01.agent import build_generation_request
 from eng01.contracts import CoreEvaluate
 from tests.test_core_021_postgres import db,owner_case
 from tests.test_core_020_b2_b3 import _c01_case
-from tests.test_b07_service import Provider
+from tests.test_b07_service import Provider,runtime_kwargs
 pytestmark=[pytest.mark.integration,pytest.mark.skipif(not os.getenv("ENG01_CORE_TEST_RUNTIME_URL"),reason="Dedicated B07 DB")]
 def setup(db):
     assert hasattr(infra,"PostgresGenerationStore"),"B07 attempt store missing"
@@ -33,7 +33,7 @@ def setup(db):
     return row,token,req,store
 def test_success_replay_and_no_direct_table_access(db):
     row,token,req,store=setup(db);p=Provider()
-    service=LlmExplanationService(p,store,enabled=True,authorize=store.authorized)
+    service=LlmExplanationService(p,store,enabled=True,authorize=store.authorized,**runtime_kwargs())
     a=service.explain(req);b=service.explain(req)
     assert a==b and a.generation_mode=="LLM_GROUNDED" and p.sends==p.counts==1
     with db[1].begin() as conn:
@@ -44,7 +44,7 @@ def test_concurrent_origin_reserves_only_one_send(db):
         engine=create_engine(db[1].url,hide_parameters=True)
         try:
             ledger=infra.PostgresGenerationStore(engine,row["request_id"],sha256(token.encode()).hexdigest())
-            s=LlmExplanationService(p,ledger,enabled=True,authorize=ledger.authorized)
+            s=LlmExplanationService(p,ledger,enabled=True,authorize=ledger.authorized,**runtime_kwargs())
             barrier.wait(5);return s.explain(req)
         finally:engine.dispose()
     with ThreadPoolExecutor(max_workers=2) as ex:out=list(ex.map(worker,(0,1)))
@@ -56,14 +56,14 @@ def test_crash_after_sent_or_changed_prompt_never_retries(db):
     attempt=store.reserve_generation(req,h,"GEMINI","gemini-3.5-flash-lite",3300)
     assert store.claim_count(attempt.attempt_id,attempt.dispatch_token)
     assert store.mark_sent(attempt.attempt_id,attempt.dispatch_token)
-    p=Provider();s=LlmExplanationService(p,store,enabled=True,authorize=store.authorized)
+    p=Provider();s=LlmExplanationService(p,store,enabled=True,authorize=store.authorized,**runtime_kwargs())
     assert s.explain(req).generation_mode=="DETERMINISTIC_FALLBACK" and p.counts==p.sends==0
     with pytest.raises(Exception):store.reserve_generation(req,"f"*64,"GEMINI","gemini-3.5-flash-lite",3300)
 def test_revoked_owner_or_disabled_budget_zero_calls(db):
     row,token,req,store=setup(db);p=Provider()
     with db[0].begin() as conn:conn.execute(text("UPDATE llm_generation_budget SET active=false"))
     try:
-        out=LlmExplanationService(p,store,enabled=True,authorize=store.authorized).explain(req)
+        out=LlmExplanationService(p,store,enabled=True,authorize=store.authorized,**runtime_kwargs()).explain(req)
         assert out.generation_mode=="DETERMINISTIC_FALLBACK" and p.counts==0
     finally:
         with db[0].begin() as conn:conn.execute(text("UPDATE llm_generation_budget SET active=true"))
@@ -73,7 +73,7 @@ def test_stale_or_cross_scope_does_not_reserve(db):
     _,_,req,store=setup(db)
     for change in ({"revision":req.revision+1},{"snapshot_hash":"other"},{"owner_id":"other"},{"target_id":"other"},{"fact_ids":("other",)}):
         p=Provider()
-        out=LlmExplanationService(p,store,enabled=True,authorize=store.authorized).explain(req.model_copy(update=change))
+        out=LlmExplanationService(p,store,enabled=True,authorize=store.authorized,**runtime_kwargs()).explain(req.model_copy(update=change))
         assert out.generation_mode=="DETERMINISTIC_FALLBACK" and p.counts==p.sends==0
 
 def test_postcommit_http_with_real_ledger_replays_without_mutating_core(db):
@@ -84,7 +84,7 @@ def test_postcommit_http_with_real_ledger_replays_without_mutating_core(db):
     core=b06_service(PostgresCoreSessionStore(db[1]))
     def factory(request_id,credential):
         ledger=infra.PostgresGenerationStore(db[1],request_id,credential)
-        return LlmExplanationService(p,ledger,enabled=True,authorize=ledger.authorized)
+        return LlmExplanationService(p,ledger,enabled=True,authorize=ledger.authorized,**runtime_kwargs())
     core.explanation_factory=factory;core.explanation_data_grant=lambda case:True
     app=FastAPI();register_core_session(app,core);client=TestClient(app)
     url=f'/internal/v1/core/cases/{row["request_id"]}/session'

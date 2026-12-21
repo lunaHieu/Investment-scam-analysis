@@ -7,7 +7,8 @@ from hashlib import sha256
 from datetime import datetime,timezone
 import pytest
 from sqlalchemy import text
-from eng01.application import LlmExplanationService,b06_service
+from eng01.application import LlmExplanationService,b06_service,ProviderGate
+from eng01.application.provider_execution import ProviderExecutionPool
 from eng01.infrastructure import RestLanguageModelProvider,PostgresGenerationStore,GenerationCampaignBudget,CampaignTransport
 from eng01.infrastructure.core_session_store import PostgresCoreSessionStore
 from eng01.agent import build_generation_request,build_llm_prompt,draft_schema
@@ -45,6 +46,7 @@ def test_live_smoke_fictional_data(db,monkeypatch):
     http_probe.install_connections(monkeypatch)
     monkeypatch.setattr(wire,'build_opener',http_probe.wrap_factory(observed_opener))
     campaign=GenerationCampaignBudget(os.environ["B07_CAMPAIGN_FILE"])
+    provider_gate=ProviderGate();provider_executor=ProviderExecutionPool()
     raw_responses=[]
     transport=CampaignTransport(campaign,provider_name,provider_generate_cap=int(os.environ['B07_SMOKE_TOTAL_CAP']))
     def capture(url,headers,body,timeout):
@@ -68,7 +70,7 @@ def test_live_smoke_fictional_data(db,monkeypatch):
             fact_ids=tuple(e["evidence_id"] for e in target["evidence"]),rule_ids=tuple(target["matched_rules"]),
             synthetic=True,authorized=True,now=datetime.now(timezone.utc))
         ledger=PostgresGenerationStore(runtime,row["request_id"],sha256(token.encode()).hexdigest())
-        service=LlmExplanationService(provider,ledger,enabled=True,authorize=ledger.authorized)
+        service=LlmExplanationService(provider,ledger,enabled=True,authorize=ledger.authorized,provider_gate=provider_gate,provider_executor=provider_executor,provider_profile_id="primary")
         before=monotonic();result=service.explain(request);returned=monotonic();elapsed=returned-before
         phase_timings=copy.deepcopy(service.last_timings)
         http_timings=http_probe.snapshot(before,returned)

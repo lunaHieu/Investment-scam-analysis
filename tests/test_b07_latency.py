@@ -3,6 +3,7 @@ import copy,json
 from threading import Event
 from time import monotonic
 from tests.test_b07_grounding import request
+from eng01.application import ProviderGate,ResiliencePolicy
 from tests.test_b07_service import Provider,Ledger,service
 
 def test_phase_trace_attributes_count_and_generate_without_private_values():
@@ -31,7 +32,8 @@ def test_timeout_phase_is_retained_and_late_worker_cannot_change_trace():
             release.wait(2)
             try:return super().generate(*args,**kw)
             finally:done.set()
-    p=BlockedProvider();ledger=Ledger();s=service(p,ledger,enabled=True)
+    p=BlockedProvider();ledger=Ledger();s=service(p,ledger,enabled=True,
+        provider_gate=ProviderGate(ResiliencePolicy(finalization_reserve_s=.02,count_timeout_s=.05,min_provider_window_s=.01)))
     begin=monotonic()
     try:
         result=s.explain(request(),timeout_s=.15)

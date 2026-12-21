@@ -6,6 +6,7 @@ from eng01.application import AgentKnowledgeService, AnalysisService, CaseAssess
 from eng01.infrastructure.config import Settings
 from eng01.infrastructure.postgres import check_database, make_knowledge_retriever, make_verification_store, make_rule_extractor, make_core_session_store
 from eng01.interfaces.http import create_app
+from eng01.application import make_llm_explanation_factory
 
 
 def create_application(*, core_reference_override=None, core_reference_clock=None,

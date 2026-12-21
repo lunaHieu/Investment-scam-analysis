@@ -7,7 +7,7 @@ from .llm_explanation import fallback,bounded
 from .core_session_ports import CoreConflict,CoreMissing
 def explain_committed(service,request_id,credential,payload):
     deadline=monotonic()+3
-    row=bounded(lambda:service.store.load(request_id,credential),3)
+    row=bounded(lambda:service.store.load(request_id,credential),max(0,deadline-monotonic()-.2))
     if not row["snapshot"]:raise CoreMissing()
     if row["state_version"]!=payload.expected_version:raise CoreConflict()
     session=service._restore(row)
@@ -24,9 +24,9 @@ def explain_committed(service,request_id,credential,payload):
         if evaluation is not None and evaluation.evidence:
             try:
                 grant=bounded(lambda:getattr(service,"explanation_data_grant",lambda case:False)(session.last_case_input),
-                              max(0,deadline-monotonic()))
+                              max(0,deadline-monotonic()-.2))
                 if grant is not True:raise ValueError("No outbound grant")
-                runtime=bounded(lambda:service.explanation_factory(request_id,credential),max(0,deadline-monotonic()))
+                runtime=bounded(lambda:service.explanation_factory(request_id,credential),max(0,deadline-monotonic()-.2))
                 request=build_generation_request(owner_id=session.owner_id,case_id=session.case_id,
                     origin_turn_id=f"assessment-{session.assessment_counter}",target_id=target.target_id,
                     revision=session.revision,snapshot_hash=session.last_result.snapshot_hash,
