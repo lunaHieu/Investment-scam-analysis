@@ -51,3 +51,25 @@ test('HAX 11/13/14: explain uncertainty and only suggest after opt-in and repeat
  assert.equal(suggestKind(true,['event','url']),null)
  assert.equal(suggestKind(true,['message','url','url']),'url')
 })
+
+test('Reject a 17-digit integer before intake',()=>{
+ assert.throws(()=>buildCaseInput([msg,{...source('event','Tiền'),amount:'12345678901234567'}],'q'))
+})
+test('Reject malformed URL before the first write',()=>{
+ for(const link of ['https:foo','https://foo.invalid/%ZZ','https://bad_host.invalid'])
+   assert.throws(()=>buildCaseInput([msg,source('url',link)],'q'))
+})
+test('Do not join facts to a timeline that changed mid-read',async t=>{
+ const {loadFile}=await import('./user-session.ts')
+ const snapshot=JSON.parse(readFileSync('tests/fixtures/core-timeline.json','utf8')).initial
+ const id=snapshot.request_id
+ const item={request_id:id,input_revision:1,metadata_revision:1,label:'test',expired:false,expires_at:null,created_at:'2026-01-01',p1:null}
+ const assessment={...item,parent_request_id:null,state:'MODEL_UNAVAILABLE',gate1:'PASSED_INPUT_SIZE',guidance:'test',word_count:1,char_count:3,has_url:false,result:null}
+ t.mock.method(globalThis,'fetch',async(path:string)=>{
+   if(path.includes('case-assessments'))return Response.json({assessment,sources:[{source_id:'a',kind:'TEXT',content:'abc'}]})
+   if(path.endsWith('/facts'))return Response.json({schema_version:'agent-state.1',case_id:snapshot.case_input.case_id,facts:[]})
+   if(path.endsWith('/timeline'))return Response.json(snapshot)
+   return Response.json({...snapshot.receipt,state_version:2})
+ })
+ await assert.rejects(loadFile('synthetic',item,new AbortController().signal),{status:409})
+})

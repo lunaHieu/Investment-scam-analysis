@@ -1,8 +1,8 @@
-import {request,ApiError} from './agent-api'
-import {readIntake,createIntake,type Intake} from './assessment-api'
-import {readHistory,casePath,type HistoryItem} from './case-api'
-import {readTimeline,sendCore,parseReceipt,type Timeline,type PendingCore} from './core-api'
-import {buildCaseInput,transaction,type Draft} from './product-api'
+import {request,ApiError} from './agent-api.ts'
+import {readIntake,createIntake,type Intake} from './assessment-api.ts'
+import {readHistory,casePath,type HistoryItem} from './case-api.ts'
+import {readTimeline,sendCore,parseReceipt,type Timeline,type PendingCore} from './core-api.ts'
+import {buildCaseInput,transaction,type Draft} from './product-api.ts'
 import type {Rights} from './EvidenceView'
 import type {State,Operation} from './ContextPanel'
 
@@ -29,6 +29,11 @@ export async function loadFile(token:string,item:HistoryItem,signal:AbortSignal,
         if(raw.request_id===id&&Array.isArray(raw.references))rights=raw.references
       }catch(e){if(e instanceof ApiError&&[401,403].includes(e.status))throw e}
     }
+    // AgentState.version and CORE state_version count different things.
+    // Confirm the enclosing receipt after reading auxiliary views.
+    const head=parseReceipt(await request(sessionPath(id),token))
+    if(head.state_version!==timeline.state_version||head.result.case_id!==result.case_id||
+       head.result.snapshot_hash!==result.snapshot_hash)throw new ApiError(409)
   }
   return {item,detail,timeline,facts,rights}
 }

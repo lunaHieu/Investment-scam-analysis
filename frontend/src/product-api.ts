@@ -31,7 +31,10 @@ export function buildCaseInput(rows:Draft[],caseId:string,revision=1):CaseInput 
     if(!r.content.trim())throw Error('Hãy nhập nội dung nguồn '+(i+1)+'.')
     if(r.kind==='url'){
       const url=URL.parse(r.content)
-      if(!url||!['http:','https:'].includes(url.protocol)||url.username||url.password||/\s/.test(r.content)||Array.from(r.content).length>2048)
+      if(!url||!/^https?:\/\/[^/]/i.test(r.content)||/[\\|^<>"`{}]|%(?![0-9a-f]{2})/i.test(r.content)||
+        (!url.hostname.startsWith('[')&&(url.hostname.replace(/\.$/,'').length>253||
+         url.hostname.replace(/\.$/,'').split('.').some(part=>!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(part))))||
+        !['http:','https:'].includes(url.protocol)||url.username||url.password||/\s/.test(r.content)||Array.from(r.content).length>2048)
         throw Error('Liên kết phải dùng http hoặc https, tối đa 2.048 ký tự và không chứa thông tin đăng nhập.')
     }
     const occurred={precision:r.date?'DATE' as const:'UNKNOWN' as const,on_date:r.date||null,at:null}
@@ -42,7 +45,7 @@ export function buildCaseInput(rows:Draft[],caseId:string,revision=1):CaseInput 
     if(r.kind==='snapshot')c.web_snapshots.push({snapshot_id:'w-'+r.id,text_source_id:r.id,
       url_source_id:r.urlId==='none'?null:r.urlId||(links.length===1?links[0].id:null)})
     if(r.kind==='event'){
-      if(r.amount&&(!/^\d+(\.\d{1,8})?$/.test(r.amount)||Number(r.amount)<=0||r.amount.replace('.','').length>24||!/^[A-Z][A-Z0-9]{2,9}$/.test(r.currency)))
+      if(r.amount&&(!/^\d+(\.\d{1,8})?$/.test(r.amount)||r.amount.split('.')[0].length>16||Number(r.amount)<=0||r.amount.replace('.','').length>24||!/^[A-Z][A-Z0-9]{2,9}$/.test(r.currency)))
         throw Error('Nhập số tiền dương và mã tiền tệ hợp lệ, ví dụ VND.')
       c.events.push({event_id:'e-'+r.id,kind:r.event,source_ids:[r.id],provenance,occurred,amount:r.amount||null,currency:r.amount?r.currency:null})
     }
