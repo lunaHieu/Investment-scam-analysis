@@ -1,0 +1,38 @@
+{
+  "base_commit": "2635359",
+  "authorization": "Owner approved compact Gemini schema, unchanged server validator, at most8additional smoke within original10USD/1000generate/1000count",
+  "prior_generate_reservations": 8,
+  "prior_reserve_microusd": 26400,
+  "new_smoke_max": 8,
+  "cumulative_gemini_smoke_cap": 16,
+  "per_run_stop": "two consecutive failures",
+  "total_deadline_seconds": 3,
+  "server_schema_sha256": "4552a75c78897889a27bababd09831fb01808cdbc05477830953221573a36d2b",
+  "wire_schema_sha256": "25c4223cabd778ec8c790eca31c1fe74d4faf99ab7bcc856d5cad2612566c331",
+  "wire_removed_keywords": [
+    "title",
+    "minLength",
+    "maxLength",
+    "minItems",
+    "maxItems"
+  ],
+  "server_schema_and_validator_modified": false,
+  "frozen96_lock": {
+    "cases": 96,
+    "families": 12,
+    "gold_sha256": "f53491a9fe8baccbf2fcee585aacb9f4a4e8144cd718b607c24de2b630694604",
+    "claim_library_sha256": "362c46c855cbee8dbdcc7bc50ecab7430c0dd9dd66ba8e8c6e36908c50df4593",
+    "prompt_sha256": "5eb234e510d6eef482daf984f0a3c8fbc193b265262441eca42deabc305c99e2",
+    "human_review": false,
+    "candidate_confirmation_run": false,
+    "budget": {
+      "total_usd": 10,
+      "max_generate": 1000,
+      "max_token_count": 1000
+    },
+    "rights": "PROJECT_SYNTHETIC_ONLY",
+    "preexecution_vocabulary_revision": "All38 reviewed rule topics; no confirmation has run."
+  },
+  "quality_scope": "Repeated fictional profile, diagnostic smoke only; not final human-reviewed cohort",
+  "defaults_remain_off": true
+}

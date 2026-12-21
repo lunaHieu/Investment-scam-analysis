@@ -66,6 +66,7 @@ def test_live_smoke_fictional_data(db,monkeypatch):
         ledger=PostgresGenerationStore(runtime,row["request_id"],sha256(token.encode()).hexdigest())
         service=LlmExplanationService(provider,ledger,enabled=True,authorize=ledger.authorized)
         before=monotonic();result=service.explain(request);elapsed=monotonic()-before
+        original_reason=service.last_reason
         if i==0:
             budget_before=json.loads(campaign.path.read_text('utf8'))
             replay=service.explain(request)
@@ -90,7 +91,7 @@ def test_live_smoke_fictional_data(db,monkeypatch):
             "origin_turn_id":f"smoke-{i}","generate_sent":sent,"generation_mode":result.generation_mode,
             "dispatch_certainty":("RESPONSE_OBSERVED" if usage.get('request_id') or usage.get('model_version') else
                 "HTTP_ERROR_OBSERVED" if str(usage.get('error_code','')).startswith('HTTP_') else "APP_DISPATCH_RESERVED_OR_UNKNOWN"),
-            "elapsed_s":elapsed,"reason":service.last_reason,"usage":usage,"human_reviewed":False,
+            "elapsed_s":elapsed,"reason":original_reason,"usage":usage,"human_reviewed":False,
             "response_sha256":sha256(result.model_dump_json().encode()).hexdigest(),
             "timestamp":datetime.now(timezone.utc).isoformat(),"quality_scope":"REPEATED_SOFTWARE_SMOKE_NOT_INDEPENDENT_CASES"})
         (output/"observations.json").write_text(json.dumps(records,ensure_ascii=False,indent=2)+"\n","utf8")
