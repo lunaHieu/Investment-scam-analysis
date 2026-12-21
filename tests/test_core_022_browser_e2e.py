@@ -115,7 +115,7 @@ def test_browser_through_real_api_and_postgres(db,provider):
         if provider == "b09":
             report=json.loads((output/"observations.json").read_text("utf8"))
             with admin.connect() as c:
-                assert c.execute(text("SELECT count(*) FROM case_assessments WHERE principal_id=CAST(:owner AS uuid)"),{"owner":owner}).scalar_one()==2
+                assert c.execute(text("SELECT count(*) FROM case_assessments WHERE principal_id=CAST(:owner AS uuid)"),{"owner":owner}).scalar_one()==3
                 assert c.execute(text("SELECT count(*) FROM core_commands WHERE request_id=:r"),{"r":report["request"]}).scalar_one()==2
             return
         with admin.connect() as c:

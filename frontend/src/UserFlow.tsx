@@ -26,6 +26,7 @@ function Workspace({reset}:{reset:()=>void}){
   const [file,show]=useState<FileView|null>(null),[list,setList]=useState(empty)
   const [rows,setRows]=useState<Draft[]>(()=>[source('message')]),[editing,edit]=useState(false)
   const [value,setValue]=useState(''),[note,setNote]=useState(''),[category,setCategory]=useState('MISSING_CONTEXT')
+  const [comparison,compare]=useState('')
   const [busy,setBusy]=useState(false),[error,warn]=useState(''),[info,inform]=useState('')
   const [retry,setRetry]=useState<Job|null>(null)
   const epoch=useRef(0),lock=useRef(false),controller=useRef(new AbortController())
@@ -87,7 +88,7 @@ function Workspace({reset}:{reset:()=>void}){
   function perform(job:Job,replay=false,saved?:()=>unknown){
     if(lock.current)return
     const ticket=++epoch.current
-    lock.current=true;setBusy(true);warn('');inform('');setRetry(null)
+    lock.current=true;setBusy(true);warn('');inform('');if(replay)setRetry(null)
     const abort=new AbortController();controller.current=abort
     job(abort.signal).catch(e=>{
       if(abort.signal.aborted)return
@@ -96,14 +97,15 @@ function Workspace({reset}:{reset:()=>void}){
       }
       const repeat=replay&&(!(e instanceof ApiError)||e.status>=500)
       if(repeat)setRetry(()=>job)
-      const msg=e instanceof ApiError&&e.status===409?'Hồ sơ đã thay đổi. Hãy đối chiếu phiên bản mới trong lịch sử trước khi gửi.':e.message
+      const msg=e instanceof ApiError&&e.status===409?'Phiên đã thay đổi hoặc nội dung chưa khớp khoản đang hỏi. Kiểm tra thông tin trước khi gửi lại.':e.message
       warn((saved?.()?'Đã lưu nguồn chính. Chưa xác nhận đầy đủ phiên. ':'')+(msg||'Không thể xử lý yêu cầu.'))
     }).finally(()=>{if(current(ticket,epoch.current,0,0)){lock.current=false;setBusy(false)}})
   }
-  function accept(v:FileView,ask=false){
+  function accept(v:FileView,ask=false,keepDraft=false){
     if(v.item.expired||isExpired(v.item.expires_at))throw new ApiError(410)
     if(file?.item.request_id===v.item.request_id&&(file.timeline?.state_version??0)>(v.timeline?.state_version??0))throw new ApiError(409)
-    show(v);setValue('');setNote('');edit(false);setRows([source('message')])
+    show(v);setValue('');compare('');if(!keepDraft)setNote('');edit(false)
+    if(!keepDraft)setRows([source('message')])
     go(ask&&v.timeline?.receipt.result.targets.some(x=>x.pending_question_id)?'user-context':'user-reports')
   }
   function historyPage(more=false){
@@ -114,8 +116,36 @@ function Workspace({reset}:{reset:()=>void}){
     })
   }
   function open(item:HistoryItem){
+    if(retry)return
     if(dirty&&!confirm('Mở hồ sơ sẽ bỏ nội dung chưa gửi. Tiếp tục?'))return
     perform(async signal=>{const v=await loadFile(token,item,signal);signal.throwIfAborted();accept(v)})
+  }
+  function reconcile(){
+    if(!file)return
+    perform(async signal=>{
+      const latest=await loadFile(token,file.item,signal)
+      signal.throwIfAborted()
+      if(!latest.timeline||latest.timeline.state_version===file.timeline?.state_version){
+        inform('Phiên chưa thay đổi. Kiểm tra lại khoản và nội dung vừa nhập.');return
+      }
+      accept(latest,false,true)
+      compare(value)
+      inform('Đã tải phiên mới. Nội dung cũ không được gửi lại tự động.')
+    })
+  }
+  function remove(record:HistoryItem){
+    if(!confirm('Xóa hồ sơ và phản hồi liên quan? Không thể hoàn tác.'))return
+    perform(async signal=>{
+      const deleted=await request(casePath(record.request_id),token,'DELETE') as {deleted:boolean}
+      signal.throwIfAborted()
+      if(!deleted.deleted)throw Error('Chưa xác nhận xóa.')
+      if(file?.item.request_id===record.request_id){
+        show(null);setValue('');setNote('');compare('')
+        if(editing){edit(false);setRows([source('message')])}
+      }
+      setList(empty());go('user-history')
+      const data=await readHistory(token);signal.throwIfAborted();setList(data);inform('Đã xóa hồ sơ.')
+    })
   }
   function submit(){
     warn('')
@@ -127,10 +157,11 @@ function Workspace({reset}:{reset:()=>void}){
   }
   function update(command:PendingCore|Operation){
     if(!file||!t)return
+    if(editing){warn('Hãy hoàn tất hoặc hủy bản sửa đầu vào trước khi cập nhật phiếu.');return}
     const task=mutate(file,command)
     perform(async signal=>{
       const v=await task(token,signal);signal.throwIfAborted()
-      accept(v,true)
+      accept(v,true,true)
     },true)
   }
   const command=(kind:'ANSWER'|'APPEND',body:Partial<PendingCore['body']>)=>{
@@ -140,7 +171,21 @@ function Workspace({reset}:{reset:()=>void}){
     if(!file)return
     if(dirty&&!confirm("Sửa đầu vào sẽ thay nội dung nháp. Tiếp tục?"))return
     try{
-      const next=file.timeline?editable(file.timeline.case_input):file.detail.sources.map(s=>source(s.kind==='URL'?'url':'message',s.content))
+      const projections=new Set(file.facts?.facts.map(f=>f.projection_source_id).filter(Boolean))
+      const original=file.timeline?.case_input
+      // Older CORE profiles expose generated answer messages but no /facts state.
+      for(const m of original?.messages??[]){
+        const id=m.source_id
+        if(/^ans_[0-9]+$/.test(id)&&m.message_id==='m_'+id&&m.speaker==='Khách hàng'&&
+          original?.sources.some(s=>s.source.source_id===id&&s.provenance==='USER_REPORTED')&&
+          !original.events.some(e=>e.source_ids.includes(id))&&!original.web_snapshots.some(w=>w.text_source_id===id))
+          projections.add(id)
+      }
+      const next=original?editable({...original,
+        sources:original.sources.filter(s=>!projections.has(s.source.source_id)),
+        messages:original.messages.filter(m=>!projections.has(m.source_id))}):file.detail.sources.map(s=>source(s.kind==='URL'?'url':'message',s.content))
+      if(!next.length)throw Error('Không có nguồn gốc để sửa.')
+      if(projections.size)inform('Chỉ sửa nguồn gốc. Lời khai bổ sung vẫn nằm trên phiếu trước.')
       setRows(next);edit(true);go('user-analysis')
     }catch(e){warn((e as Error).message)}
   }
@@ -165,8 +210,10 @@ function Workspace({reset}:{reset:()=>void}){
         <button disabled={busy}>Kết nối</button><small>Dùng mã đã được cấp. Chỉ giữ trong phiên này.</small></form>}
       {error&&<p id="problem" role="alert" tabIndex={-1}>{error}</p>}
       <div role="status">{busy?'Đang gửi yêu cầu…':info}</div>
-      {retry&&<div className="row"><button onClick={()=>perform(retry,true)}>Thử lại cùng yêu cầu</button>
-        <button onClick={()=>{if(confirm('Máy chủ có thể đã ghi dữ liệu. Kiểm tra lịch sử trước khi tạo lại.')){setRetry(null);historyPage()}}}>Đối chiếu lịch sử</button></div>}
+      {file&&error.startsWith('Phiên đã thay đổi')&&<button disabled={busy} onClick={reconcile}>Đối chiếu phiên mới</button>}
+      {comparison&&<div className="notice">Câu trả lời trước · {comparison}<button onClick={()=>compare('')}>Bỏ bản đối chiếu</button></div>}
+      {retry&&<div className="row"><button disabled={busy} onClick={()=>perform(retry,true)}>Thử lại cùng yêu cầu</button>
+        <button disabled={busy} onClick={()=>{if(confirm('Máy chủ có thể đã ghi dữ liệu. Kiểm tra lịch sử trước khi tạo lại.')){setRetry(null);historyPage()}}}>Bỏ yêu cầu chờ và xem lịch sử</button></div>}
       {active==='user-analysis'&&<SourceEditor rows={rows} suggestion={suggestKind(suggestions,recent)} set={next=>{
         if(suggestions&&next.length>rows.length)remember([...recent,next[next.length-1].kind].slice(-2))
         setRows(next);warn('')
@@ -177,10 +224,10 @@ function Workspace({reset}:{reset:()=>void}){
       {active==='user-guide'&&<UserGuide cap={cap}/>}
       {active==='user-history'&&token&&<section className="paper">
         {!list.items.length&&<p>Chưa có hồ sơ. Chọn Kiểm tra để bắt đầu.</p>}
-        {list.items.map(x=><button key={x.request_id} className="record" disabled={busy||x.expired||isExpired(x.expires_at)} onClick={()=>open(x)}>
+        {list.items.map(x=><div key={x.request_id}><button className="record" disabled={busy||!!retry||x.expired||isExpired(x.expires_at)} onClick={()=>open(x)}>
           <strong>{x.label}</strong><span>{date(x.created_at)}</span><span>Bản nhập {x.input_revision}</span>
           <span>{x.expired||isExpired(x.expires_at)?'Đã hết hạn':x.p1?'Có kết quả':'Xem hồ sơ'}</span>
-        </button>)}
+        </button>{(x.expired||isExpired(x.expires_at))&&<button data-delete-expired disabled={busy||!!retry} onClick={()=>remove(x)}>Xóa hồ sơ hết hạn</button>}</div>)}
         {list.next_cursor&&<button disabled={busy} onClick={()=>historyPage(true)}>Xem thêm</button>}
       </section>}
       {active==='user-reports'&&file&&item&&<fieldset className="layout" disabled={busy||!!retry}>
@@ -210,12 +257,7 @@ function Workspace({reset}:{reset:()=>void}){
                 setNote('');inform('Đã gửi để rà soát. Phản hồi không tự thay đổi kết quả.')
               },true)
             }}>Gửi phản hồi</button></details>:<p>Chưa có kết quả phân loại để phản hồi.</p>}
-          <button className="quiet" onClick={()=>{if(confirm('Xóa hồ sơ và phản hồi liên quan? Không thể hoàn tác.'))perform(async signal=>{
-            const deleted=await request(casePath(item.request_id),token,'DELETE') as {deleted:boolean}
-            signal.throwIfAborted();if(!deleted.deleted)throw Error('Chưa xác nhận xóa.')
-            show(null);setList(empty());setRows([source('message')]);edit(false);setValue('');setNote('');go('user-history')
-            const data=await readHistory(token);signal.throwIfAborted();setList(data);inform('Đã xóa hồ sơ.')
-          })}}>Xóa hồ sơ</button>
+          <button className="quiet" onClick={()=>remove(item)}>Xóa hồ sơ</button>
         </aside>
       </fieldset>}
       <details className="preferences"><summary>Tùy chọn phiên</summary>

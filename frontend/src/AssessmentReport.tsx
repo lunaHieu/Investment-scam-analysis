@@ -21,6 +21,7 @@ export function AssessmentReport({t,rights,state,save,append,resume}:{t:Timeline
       {!!target.missing_facts.length&&<p>Chưa rõ · {target.missing_facts.map(k=>fieldNames[k]||k).join(', ')}</p>}
       {!!target.conflicts.length&&<p>Mâu thuẫn · {target.conflicts.join(', ')}</p>}
       <EvidenceView timeline={t} target={target} rights={rights}/>
+      {!state&&<p>Phiên này chưa hỗ trợ sửa từng lời khai. Bạn có thể tạo bản mới từ nguồn gốc.</p>}
       {state&&<Facts facts={state.facts} target={target.target_id} save={save}/>}
     </section>:<p>Chưa xác định được khoản cần đánh giá.</p>}
     <details><summary id="original">Nội dung gốc · {c.sources.length} nguồn</summary>

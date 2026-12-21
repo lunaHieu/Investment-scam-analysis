@@ -2,14 +2,14 @@ import {useState} from 'react'
 import {cleanTarget,describe,fieldNames as fields,answer,changeFact,type Fact} from './product-api'
 import type {Target,Timeline} from './core-api'
 
-type SavedFact=Fact & {value:string|boolean|null;status:string;case_id:string;owner_id:string}
+type SavedFact=Fact & {projection_source_id?:string|null;value:string|boolean|null;status:string;case_id:string;owner_id:string}
 export type State={facts:SavedFact[];case_id:string;owner_id:string;schema_version:string}
 export type Operation={action:string;target_id:string;field:string;value:string|null;fact_id?:string}
 export function ContextPanel({timeline:t,target:q,send,defer,busy,value,set}:{timeline:Timeline;target:Target;send:(s:string)=>void;defer:()=>void;busy:boolean;value:string;set:(s:string)=>void}){
   const r=t.receipt.result
   return <div className="layout"><form className="paper" onSubmit={e=>{e.preventDefault();if(value.trim())send(value)}}>
     <p className="eyeline">{cleanTarget(q.target_id)} · {r.turns_used} / {r.max_turns} lượt đã dùng</p>
-    <h2 id="prompt" data-target={q.target_id} tabIndex={-1}>{q.pending_question_prompt}</h2>
+    <h2 id="prompt" data-target={q.target_id} tabIndex={-1}>{q.pending_question_prompt?.replace(/^Khoản DEFAULT_TARGET: /,'')}</h2>
     <p>Cần làm rõ {fields[q.pending_question_field||'']?.toLowerCase()||'thông tin của khoản này'}. Phản hồi sẽ được lưu dưới dạng lời khai và có thể thay đổi đánh giá.</p>
     <label>Câu trả lời<textarea rows={4} value={value} onChange={e=>set(e.target.value)} disabled={busy}/></label>
     <div className="row"><button className="primary" disabled={busy||!value.trim()}>Gửi trả lời</button>
