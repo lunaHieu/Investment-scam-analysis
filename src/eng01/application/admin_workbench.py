@@ -7,7 +7,8 @@ def validate_catalog(record):
 class AdminWorkbenchService:
     def __init__(self,store):self.store=store
     def query(self,credential,values):
-        query=AdminQuery.model_validate(values)
+        try:query=AdminQuery.model_validate(values)
+        except ValueError:raise BackendError('INVALID') from None
         return checked(self.store.execute(credential,'READ',query.model_dump(mode='json',exclude_none=True)))
     def register(self,credential,values):
         record=validate_catalog(values)

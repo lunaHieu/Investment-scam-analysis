@@ -1,0 +1,36 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "first": {
+      "pattern": "^[A-Za-z0-9_.:-]{1,160}$",
+      "title": "First",
+      "type": "string"
+    },
+    "second": {
+      "pattern": "^[A-Za-z0-9_.:-]{1,160}$",
+      "title": "Second",
+      "type": "string"
+    },
+    "score": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Score",
+      "type": "number"
+    },
+    "idempotency_key": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Idempotency Key",
+      "type": "string"
+    }
+  },
+  "required": [
+    "first",
+    "second",
+    "score",
+    "idempotency_key"
+  ],
+  "title": "PolicyComparison",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

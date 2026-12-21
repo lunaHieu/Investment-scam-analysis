@@ -6,7 +6,7 @@ from pathlib import Path
 from eng01.api import app
 from eng01.bootstrap import create_application
 from eng01.infrastructure.config import Settings
-from eng01.contracts import (
+from eng01.contracts import (AdminQuery,AdminPage,CatalogRecord,PolicyComparison,
     AnalyzeRequest, AssessmentCreate, AssessmentDetail, IntakeAssessment, CaseInput, EngineResponse,
     ModelManifest, NormalizedTextContext, RuleMatch, Source, CoreReferenceContext, CoreScenarioContext,
     EmbeddingProfile, EmbeddingDocument, VectorIndexBundle, EmbeddingQuery,
@@ -26,7 +26,7 @@ def main():
                   AgentFact, AgentState, CoreFactUpdate, ToolCallRequest, ToolCallReceipt,
                   GroundedGenerationRequest, GroundedExplanationDraft, GenerationResponse, CoreExplain, CoreExplanationReceipt,
                   CapabilityResponse,RuntimeDescriptor,ReleaseMutation,ReleaseReceipt,KnowledgeReleaseDraft,BatchReceipt,BatchDetail,BatchList,
-                  OperationsFilter,OperationsPage,AnalysisChannel):
+                  OperationsFilter,OperationsPage,AnalysisChannel,AdminQuery,AdminPage,CatalogRecord,PolicyComparison):
         schema = model.model_json_schema()
         schema["$schema"] = "https://json-schema.org/draft/2020-12/schema"
         (destination / f"{model.__name__}.schema.json").write_text(

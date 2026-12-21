@@ -23,6 +23,7 @@ DECLARE principal public.case_principals%ROWTYPE;sec TEXT:=params->>'section';sc
 BEGIN
  SELECT * INTO principal FROM public.case_principals p WHERE p.credential_sha256=credential AND NOT p.revoked AND p.expires_at>clock_timestamp() FOR SHARE;
  IF NOT FOUND THEN RETURN '{"error":"FORBIDDEN"}';END IF;
+ PERFORM 1 FROM public.backend_actor_grants g WHERE g.principal_id=principal.principal_id FOR SHARE;
  SELECT coalesce(jsonb_agg(g.scope ORDER BY g.scope),'[]') INTO grants FROM public.backend_actor_grants g WHERE g.principal_id=principal.principal_id;
  IF principal.role='OPS_ADMIN' THEN
   scope:=CASE WHEN sec IN ('sources','releases') THEN 'KN_REVIEW' ELSE 'OPS_READ' END;
@@ -50,6 +51,10 @@ BEGIN
   INSERT INTO public.admin_catalog(kind,id,document,digest) VALUES(params->>'kind',params->>'id',params,h) ON CONFLICT DO NOTHING;
   SELECT document,digest INTO result,k FROM public.admin_catalog WHERE kind=params->>'kind' AND id=params->>'id';
   IF k<>h THEN RETURN '{"error":"CONFLICT"}';END IF;
+  IF NOT EXISTS(SELECT 1 FROM public.backend_release_audit b WHERE b.kind='CATALOG' AND b.subject_id=params->>'id' AND b.digest=k) THEN
+   INSERT INTO public.backend_release_audit(kind,subject_id,action,actor,revision,digest,reason_code)
+    VALUES('CATALOG',params->>'id','REGISTER',principal.principal_id,1,k,'METADATA_REGISTERED');
+  END IF;
   RETURN result||jsonb_build_object('digest',k);
  ELSIF action='COMPARE' THEN
   IF principal.role<>'OPS_ADMIN' OR NOT(grants ? 'RELEASE_ADMIN') THEN RETURN '{"error":"FORBIDDEN"}';END IF;
@@ -69,12 +74,18 @@ BEGIN
     CASE WHEN (params->>'score')::numeric >= (first_doc#>>'{metadata,high}')::numeric THEN 'HIGH' WHEN (params->>'score')::numeric >= (first_doc#>>'{metadata,medium}')::numeric THEN 'MEDIUM' ELSE 'LOW' END,
     CASE WHEN (params->>'score')::numeric >= (second_doc#>>'{metadata,high}')::numeric THEN 'HIGH' WHEN (params->>'score')::numeric >= (second_doc#>>'{metadata,medium}')::numeric THEN 'MEDIUM' ELSE 'LOW' END));
   INSERT INTO public.admin_policy_comparisons(actor,key_hash,payload_hash,result) VALUES(principal.principal_id,k,h,result);
+  INSERT INTO public.backend_release_audit(kind,subject_id,action,actor,revision,digest,reason_code)
+   VALUES('SIMULATION',k,'COMPARE',principal.principal_id,1,h,'LOCAL_POLICY_COMPARISON');
   RETURN result;
  ELSIF action='QUARANTINE' THEN
   PERFORM 1 FROM public.case_feedback f JOIN public.case_reviewers r USING(request_id)
    WHERE f.feedback_id=(params->>'subject')::uuid AND r.principal_id=principal.principal_id AND f.revision=(params->>'revision')::int FOR SHARE;
   IF NOT FOUND THEN RETURN '{"error":"CONFLICT"}';END IF;
   INSERT INTO public.admin_feedback_quarantine(feedback_id,actor,revision) VALUES((params->>'subject')::uuid,principal.principal_id,(params->>'revision')::int) ON CONFLICT DO NOTHING;
+  IF NOT EXISTS(SELECT 1 FROM public.backend_release_audit b WHERE b.kind='FEEDBACK' AND b.subject_id=params->>'subject' AND b.action='QUARANTINE') THEN
+   INSERT INTO public.backend_release_audit(kind,subject_id,action,actor,revision,digest,reason_code)
+    VALUES('FEEDBACK',params->>'subject','QUARANTINE',principal.principal_id,(params->>'revision')::int,encode(sha256(convert_to(params::text,'UTF8')),'hex'),'REVIEW_REQUESTED');
+  END IF;
   RETURN jsonb_build_object('status','QUARANTINED','subject',params->>'subject');
  ELSIF action<>'READ' THEN RETURN '{"error":"INVALID"}';
  END IF;
@@ -123,6 +134,7 @@ BEGIN
  END IF;
  SELECT coalesce(jsonb_agg(value ORDER BY ord),'[]') INTO filtered FROM jsonb_array_elements(rows) WITH ORDINALITY e(value,ord)
  WHERE (params->>'subject' IS NULL OR value->>'id'=params->>'subject' OR value->>'subject_id'=params->>'subject')
+ AND (params->>'kind' IS NULL OR sec='catalog' OR value->>'kind'=params->>'kind')
  AND (params->>'state' IS NULL OR value->>'state'=params->>'state')
  AND (params->>'search' IS NULL OR position(lower(params->>'search') IN lower(value::text))>0);
  n:=jsonb_array_length(filtered);
