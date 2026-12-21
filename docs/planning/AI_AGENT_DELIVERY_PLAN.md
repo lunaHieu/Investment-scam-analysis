@@ -1,4 +1,6 @@
-> B08.01–06 đã kiểm phần mềm trên `ea02df4`. [Báo cáo B08](../../reports/B08_IMPLEMENTATION.md). Chưa kiểm bên nhận MFI thật. B09 chờ duyệt phương án.
+> B09 U01–U05 đã triển khai. 59/60 ca đạt trên c1e72e5, U05-12 còn chờ kiểm trình đọc màn hình. [Báo cáo B09](../../reports/B09_IMPLEMENTATION.md).
+
+> B08.01–06 đã kiểm phần mềm trên `ea02df4`. [Báo cáo B08](../../reports/B08_IMPLEMENTATION.md). Chưa kiểm bên nhận MFI thật.
 
 > B07: provider resilience SOFTWARE_VERIFIED trênbbb0c1f; live latency và chất lượng vẫn chưa đạt, các mặc định tắt. [Báo cáo](../../reports/B07_PROVIDER_RESILIENCE.md).
 
