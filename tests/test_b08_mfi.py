@@ -30,3 +30,14 @@ def test_client_wrapper_forces_zero_local_llm():
         def execute(self,payload):assert payload.include_explanation is False;return response()
     out=MfiEng01Adapter(Client()).analyze('hello',None,context=context())
     assert out.score==.3 and out.latency_ms>=0
+
+def test_wrapper_binds_fresh_server_id_and_preserves_explicit_expected_id():
+    class Client:
+        calls=0
+        def execute(self,payload):self.calls+=1;return response().model_copy(update={'request_id':'server-generated'})
+    client=Client();adapter=MfiEng01Adapter(client)
+    bridge=adapter.analyze_with_metadata('hello',None,context=context(request_id=None))
+    assert bridge.channel.status=='COMPLETED' and bridge.internal_response.request_id=='server-generated'
+    assert adapter.analyze('hello',None,context=context(request_id='foreign')).status=='ERROR'
+    assert adapter.analyze('   ',None,context=context(scope='nckh')).status=='NOT_SUBMITTED'
+    assert client.calls==2
