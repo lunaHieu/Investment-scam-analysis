@@ -54,7 +54,7 @@ class RestLanguageModelProvider:
         if self.provider=="GEMINI":
             return {"contents":[{"role":"user","parts":[{"text":prompt}]}],
                 "generationConfig":{"responseMimeType":"application/json","responseJsonSchema":schema,
-                "maxOutputTokens":600,"thinkingConfig":{"thinkingLevel":"minimal"}}}
+                "maxOutputTokens":600,"thinkingConfig":{"thinkingLevel":"MINIMAL"}}}
         return {"model":self.model,"input":prompt,"store":False,"max_output_tokens":600,
             "reasoning":{"effort":"none"},"text":{"format":{"type":"json_schema","name":"grounded_explanation",
             "strict":True,"schema":schema}}}

@@ -22,6 +22,7 @@ def test_request_schema_no_raw_ids_tools_store_or_retry(name):
     assert "secret-account" not in raw and "private-fact-id" not in raw
     assert "tools" not in records[-1][2]
     if name=="OPENAI":assert records[-1][2]["store"] is False
+    else:assert records[-1][2]['generationConfig']['thinkingConfig']['thinkingLevel']=='MINIMAL'
 def test_unpaid_gemini_and_unapproved_provider_rejected():
     with pytest.raises(ValueError):provider("UNAPPROVED",None)
     with pytest.raises(ValueError):infra.RestLanguageModelProvider("GEMINI",api_key="test",paid_confirmed=False)
