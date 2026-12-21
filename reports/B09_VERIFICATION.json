@@ -1,12 +1,15 @@
 {
-  "status": "PARTIAL_SCREEN_READER_PENDING",
+  "status": "SOFTWARE_VERIFIED_INTERNAL",
   "source_commit": "c1e72e5",
   "base": "0ed06b1",
   "locked_commit": "8ccc979",
   "matrix": {
     "total": 60,
     "pass_count": 59,
-    "blocked": [
+    "blocked": [],
+    "required_total": 59,
+    "required_passed": 59,
+    "deferred": [
       "U05-12"
     ]
   },
@@ -46,5 +49,13 @@
     "cua_repl": "KERNEL_ASSET_PATH_ERROR_AFTER_RESET",
     "speech_observed": false,
     "report": "reports/B09_U05_12_RECHECK.md"
+  },
+  "acceptance_adjustment": {
+    "authority": "Owner approval in conversation",
+    "change": "U05-12 moved to subsequent accessibility improvement",
+    "locked_fixture_unchanged": true,
+    "new_execution": false,
+    "original_results": "59 PASS, 1 BLOCKED",
+    "ai_quality_approved": false
   }
 }

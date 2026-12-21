@@ -58,4 +58,4 @@ U05-08,contract,"local, synthetic, AI off",URL,no active link,product-api.test.t
 U05-09,contract,"local, synthetic, AI off",untrusted HTML,plain text,product-api.test.ts,c1e72e5,PASS
 U05-10,contract,"local, synthetic, AI off",unknown route,input,product-api.test.ts,c1e72e5,PASS
 U05-11,interaction,"local, synthetic, AI off",zoom,readable,delivery-user-browser.mjs,c1e72e5,PASS
-U05-12,interaction,"local, synthetic, AI off",screen reader,real spoken labels,Windows automation kernel os error 3,c1e72e5,BLOCKED
+U05-12,interaction,"local, synthetic, AI off",screen reader,real spoken labels,"Owner-approved later improvement; original execution BLOCKED, Windows automation kernel os error 3",c1e72e5,DEFERRED

@@ -1,6 +1,6 @@
 # B09 · Giao diện kiểm tra lời mời
 
-**PARTIAL · 59/60**. Bản triển khai c1e72e5 trên feature/b09-user-flow, từ 0ed06b1. Khóa trước 60 ca tại 8ccc979. Không có ca sai còn mở trong số đã thực thi. U05-12 chưa xác nhận được âm thanh của trình đọc màn hình. Không cấp nghiệm thu toàn block hoặc chất lượng AI.
+**SOFTWARE_VERIFIED_INTERNAL · 59/59 ca bắt buộc đạt; 1 ca cải thiện sau.** Bản triển khai c1e72e5 trên feature/b09-user-flow, từ 0ed06b1. Khóa trước 60 ca tại 8ccc979. Không có ca sai còn mở trong số đã thực thi. Theo quyết định mới của chủ dự án, U05-12 chuyển sang cải thiện khả năng tiếp cận sau B09. B09 được chốt trong phạm vi phần mềm nội bộ. Kiểm trình đọc màn hình và chất lượng AI vẫn có trạng thái riêng.
 
 [Ma trận HAX và phạm vi kiểm](B09_UI_MATRIX.md) · [Kết quả từng ca](B09_CASE_RESULTS.csv) · [Kế hoạch](../docs/superpowers/plans/2026-12-21-b09-user-flow.md)
 
@@ -52,4 +52,14 @@ Bộ khóa gồm 30 ca qua trình duyệt nối backend và PostgreSQL, 20 ca h�
 
 ![Phiếu trên mobile](B09/report-mobile.png)
 
-[Kiểm lại U05-12 và lỗi môi trường](B09_U05_12_RECHECK.md). Hai kênh điều khiển Windows vẫn lỗi khởi tạo sau reset. Chưa nghe tiếng đọc, giữ trạng thái PARTIAL.
+[Kiểm lại U05-12 và lỗi môi trường](B09_U05_12_RECHECK.md). Hai kênh điều khiển Windows vẫn lỗi khởi tạo sau reset. Đây là kết quả kiểm lịch sử. Theo quyết định mới, ca này được hoãn và không chặn B09.
+
+## Chốt phạm vi nghiệm thu
+
+Chủ dự án đã cho phép chuyển kiểm trình đọc màn hình U05-12 sang cải thiện sau. Giữ bộ 60 ca khóa và hash tại 8ccc979. Kết quả chạy vẫn là 59 đạt và 1 ca bị chặn ở lần kiểm lịch sử. Danh sách nghiệm thu hiện tại gồm 59 ca bắt buộc đạt, 1 ca DEFERRED. Không ghi U05-12 thành PASS hoặc coi đây là lần chạy kiểm thử mới.
+
+Đã rà lại đủ U01–U05, trạng thái loading và lỗi, dữ liệu và bằng chứng theo khoản, xử lý retry và revision, quyền hồ sơ, lịch sử, hướng dẫn, bàn phím và kích thước màn hình. Các đối chứng và kết quả trên c1e72e5 giữ nguyên. 18 HAX có ma trận truy vết thiết kế và hành vi, chưa phải chứng nhận khả dụng với người dùng thực.
+
+VAL-06 tiếp tục theo dõi kiểm trình đọc màn hình và phần Admin thuộc B10. FE-02 và CAS-06 giữ những cổng artifact, cấu hình phát hành và dữ liệu thực chưa đạt của dự án. Việc chốt B09 không tự đóng các mục liên khối này. Luật, classifier, dense index và LLM tiếp tục mặc định tắt.
+
+Đợt chốt này chỉ sửa tài liệu, backlog và bằng chứng nghiệm thu. Kiểm tính nhất quán JSON/CSV, liên kết, bảng tài liệu và diff. Không chạy lại ứng dụng vì source giữ nguyên c1e72e5.
