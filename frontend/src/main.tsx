@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {UserFlow} from './UserFlow'
+import {AdminWorkbench} from './AdminWorkbench'
 const legacy=location.hash==='#workbench'
 if(legacy)void import('./style.css')
 import { AgentWorkbench } from './AgentWorkbench'
@@ -64,4 +65,4 @@ function App() {
   </main>
 }
 
-createRoot(document.getElementById('root')!).render(<React.StrictMode>{legacy?<App />:<UserFlow />}</React.StrictMode>)
+createRoot(document.getElementById('root')!).render(<React.StrictMode>{legacy?<App />:location.hash.startsWith('#admin')?<AdminWorkbench />:<UserFlow />}</React.StrictMode>)

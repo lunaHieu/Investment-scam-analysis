@@ -1,0 +1,50 @@
+import {useState} from 'react'
+import {request} from './agent-api'
+import {saveJSON} from './admin-api'
+type Batch={job_id:string;status:string;rows?:{row_id:string;status:string;error_code:string|null;result:unknown}[]}
+export function BatchAudit(){
+ const [token,auth]=useState(''),[csv,text]=useState('row_id,text,url\n'),[job,show]=useState<Batch|null>(null)
+ const [error,warn]=useState(''),[busy,wait]=useState(false),[pending,setPending]=useState<{key:string;body:string}|null>(null)
+ async function run(action:string){
+  if(busy)return
+  wait(true);warn('')
+  try{
+   if(action==='CREATE'){
+    const next=pending??{key:crypto.randomUUID(),body:csv};setPending(next)
+    const r=await fetch('/api/v1/scam/batches',{method:'POST',cache:'no-store',
+     headers:{Authorization:'Bearer '+token,'Content-Type':'text/csv','Idempotency-Key':next.key},body:next.body})
+    if(!r.ok)throw Error('Chưa tạo được lô. Mã '+r.status)
+    const receipt=await r.json();show(receipt);setPending(null)
+   }else if(job){
+    const base='/api/v1/scam/batches/'+encodeURIComponent(job.job_id)
+    show(await request(base+(action==='CANCEL'?'/cancellation':''),token,action==='CANCEL'?'POST':'GET') as Batch)
+   }
+  }catch(e){warn((e as Error).message)}finally{wait(false)}
+ }
+ return <section>
+  <p>Lô thuộc chủ hồ sơ. Dùng mã của chủ lô được cấp, quyền đọc vận hành không thay quyền này. Mã chỉ giữ trong tab.</p>
+  <label>Mã chủ lô<input type="password" value={token} onChange={e=>{auth(e.target.value);show(null);setPending(null)}} autoComplete="off"/></label>
+  <label>CSV UTF-8<textarea rows={5} value={csv} disabled={!!pending} onChange={e=>text(e.target.value)}/></label>
+  <label>Chọn tệp CSV<input type="file" accept=".csv,text/csv" disabled={!!pending} onChange={async e=>{
+   const f=e.target.files?.[0];if(!f)return
+   if(f.size>1000000){warn('Tối đa 1.000.000 byte.');return}
+   try{text(new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer()))}catch{warn('Tệp cần UTF-8 hợp lệ.')}
+  }}/></label>
+  <p>Header row_id,text,url. Tối đa100 dòng và1MB. Luật và classifier tắt có thể làm kết quả UNAVAILABLE.</p>
+  <button disabled={busy||!token} onClick={()=>void run('CREATE')}>{pending?'Gửi lại cùng lô':'Tạo lô'}</button>
+  {pending&&<button onClick={()=>{if(confirm('Kiểm tra lô đã tạo trước khi bỏ yêu cầu chờ?'))setPending(null)}}>Bỏ yêu cầu chờ</button>}
+  {error&&<p role="alert">{error}</p>}
+  {job&&<><p>{job.job_id} · {job.status}</p>
+   <button disabled={busy} onClick={()=>void run('READ')}>Tải trạng thái</button>
+   <button disabled={busy} onClick={()=>{if(confirm('Hủy phần chưa xử lý của lô?'))void run('CANCEL')}}>Hủy lô</button>
+   <button onClick={async()=>{
+    if(!confirm('Tải kết quả CSV của lô này?'))return
+    try{
+     const r=await fetch('/api/v1/scam/batches/'+job.job_id+'/results.csv',{headers:{Authorization:'Bearer '+token},cache:'no-store'})
+     if(!r.ok)throw Error('Không có quyền tải hoặc lô đã hết hạn.')
+     const url=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=url;a.download='batch-results.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),0)
+    }catch(e){warn((e as Error).message)}
+   }}>Xuất toàn bộ lô</button>
+   <ul>{job.rows?.map(r=><li key={r.row_id}>{r.row_id} · {r.status} · {r.error_code}</li>)}</ul></>}
+ </section>
+}
