@@ -7,7 +7,9 @@ from eng01.infrastructure.config import Settings
 from eng01.infrastructure.postgres import check_database, make_knowledge_retriever, make_verification_store, make_rule_extractor, make_core_session_store
 from eng01.interfaces.http import create_app
 from eng01.application import make_llm_explanation_factory
-from eng01.infrastructure import build_capabilities
+from eng01.infrastructure.postgres import build_capabilities
+from eng01.infrastructure.postgres import ReleaseBoundCoreStore,PostgresReleaseAdminStore,make_engine
+from eng01.application import ReleaseAdminService
 
 
 def create_application(*, core_reference_override=None, core_reference_clock=None,
@@ -33,6 +35,7 @@ def create_application(*, core_reference_override=None, core_reference_clock=Non
         core.explanation_data_grant=llm_data_grant
     capabilities=build_capabilities(settings,{'rule_evaluator':core,'agent':core,'lexical':knowledge,
         'llm':llm_explanation_factory,'verifier':verification_store})
+    if core is not None:core.store=ReleaseBoundCoreStore(core.store,capabilities.release)
     return create_app(
         health_service=HealthService(
             database_probe=lambda: check_database(settings), engine_version=__version__,
@@ -41,6 +44,7 @@ def create_application(*, core_reference_override=None, core_reference_clock=Non
         ),
         analysis_service=analysis,
         capability_service=capabilities,
+        release_admin_service=ReleaseAdminService(PostgresReleaseAdminStore(make_engine(settings))) if getattr(settings,'backend_admin_enabled',False) else None,
         agent_knowledge_service=knowledge,
         verification_service=VerificationService(verification_store) if verification_store else None,
         case_access_service=CaseAccessService(verification_store) if verification_store else None,

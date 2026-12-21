@@ -49,6 +49,7 @@ class PostgresVectorIndex:
             if not release:raise ValueError("Unknown index release")
             if (release["embedding_model"],release["embedding_dimensions"],release["embedding_version"])!=(p.model,p.dimension,p.digest()):
                 raise ValueError("Index profile changed")
+            if release.get('backend_state')=='REVOKED':return ()
             if not preview and (release["status"]!="PUBLISHED" or not release["active"]):return ()
             rows=c.execute(text("""SELECT *,embedding::text AS vector_text,
                 1-(embedding <=> CAST(:q AS vector)) AS cosine

@@ -1,6 +1,7 @@
 """Fingerprint installed modules without constructing optional providers."""
 from hashlib import sha256
 from pathlib import Path
+import json
 from eng01.application import ComponentRuntime,RuntimeRegistry,CapabilityService
 from eng01.contracts import ComponentPin,ProductReleaseManifest
 
@@ -18,7 +19,8 @@ def build_capabilities(settings,adapters):
         digest=sha256((folder/file).read_bytes()).hexdigest()
         pins.append(ComponentPin(name=name,version='b08-internal-1',profile='SOFTWARE_INTERNAL',sha256=digest,required=False))
         components[name]=ComponentRuntime(enabled[name],adapters.get(name),digest,experimental=name in ('rule_evaluator','agent','llm','verifier'))
-    release=ProductReleaseManifest(release_id='eng01-internal-'+sha256(''.join(p.sha256 for p in pins).encode()).hexdigest()[:16],
+    identity=json.dumps([[(p.name,p.sha256) for p in pins],enabled,settings.core_reference_plan],sort_keys=True)
+    release=ProductReleaseManifest(release_id='eng01-internal-'+sha256(identity.encode()).hexdigest()[:16],
         scope='SOFTWARE_INTERNAL',code_commit='04e5a4225b3107be49b733b316ef2434abf7e127',policy_version='b08-internal-1',components=tuple(pins))
     # Built-in profile uses only explicitly configured existing software. This is
     # not a DP approval, quality qualification, or production activation record.

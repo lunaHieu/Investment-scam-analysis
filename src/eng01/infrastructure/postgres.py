@@ -7,6 +7,9 @@ from .knowledge_preview import FusionKnowledgeRetriever
 from .verification_pilot import PilotVerificationStore
 from .fin_url_extractor import FinUrlExtractor
 from .core_session_store import PostgresCoreSessionStore
+from .runtime_registry import build_capabilities
+from .runtime_binding import ReleaseBoundCoreStore
+from .release_admin_store import PostgresReleaseAdminStore
 
 APPLICATION_TABLES = frozenset({
     "analysis_requests", "extracted_features", "model_predictions", "p1_assessments",
@@ -19,6 +22,7 @@ SCHEMA_REVISION = "0012_case_assessments"
 CORE_SCHEMA_REVISION = "0013_core_sessions"
 LLM_SCHEMA_REVISION = "0014_llm_generation"
 LLM_REPLAY_SCHEMA_REVISION = '0015_llm_attempt_lookup'
+BACKEND_SCHEMA_REVISION='0016_release_admin'
 LLM_TABLES = frozenset({"llm_generation_budget", "llm_generation_attempts"})
 CORE_TABLES = frozenset({"core_sessions", "core_commands"})
 PILOT_TABLES = frozenset({"agent_verification_cases", "agent_verification_sessions",
@@ -74,6 +78,10 @@ def check_database(settings: Settings) -> dict:
         if settings.llm_explanations:
             required = required | LLM_TABLES
             revisions = (LLM_REPLAY_SCHEMA_REVISION,)
+        revisions=(*revisions,BACKEND_SCHEMA_REVISION,'0017_batch_operations')
+        if getattr(settings,'backend_admin_enabled',False):
+            required=required|{'backend_actor_grants','product_releases','backend_release_audit','backend_case_bindings'}
+            if revision not in (BACKEND_SCHEMA_REVISION,'0017_batch_operations'):lookup_ready=False
         missing = sorted(required - tables)
         safe_role = not any(role[k] for k in ("rolsuper", "rolcreatedb", "rolcreaterole", "rolbypassrls"))
         ready = version_num >= 150000 and bool(vector) and not missing and revision in revisions and safe_role and lookup_ready

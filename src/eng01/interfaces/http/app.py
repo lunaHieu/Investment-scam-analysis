@@ -14,6 +14,7 @@ from .case_access import register_case_access
 from .feedback import register_feedback
 from .assessment import register_assessment
 from .core_session import register_core_session
+from .releases import register_releases
 
 from eng01.contracts import AnalyzeRequest, EngineResponse, KnowledgeAnswer, KnowledgeQuestion, Problem
 
@@ -26,9 +27,11 @@ def create_app(
     assessment_service: CaseAssessmentService | None = None,
     core_session_service: CoreSessionService | None = None,
     capability_service=None,
+    release_admin_service=None,
 ) -> FastAPI:
     app = FastAPI(title="ENG01", version=health_service.engine_version)
     app.openapi_version = "3.1.0"
+    if release_admin_service is not None:register_releases(app,release_admin_service)
     if capability_service is not None:
         @app.get('/api/v1/scam/capabilities')
         def capabilities():return capability_service.execute()

@@ -40,3 +40,5 @@ from .llm_ports import ProviderCallFailure
 from .provider_resilience import ProviderGate,ResiliencePolicy
 from .capabilities import CapabilityService,ComponentRuntime
 from .runtime_registry import RuntimeRegistry,RuntimeBinding
+from .backend_errors import BackendError
+from .release_admin import ReleaseAdminService
