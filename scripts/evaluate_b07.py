@@ -30,14 +30,22 @@ def score_observations(rows,review_manifest=None):
     # and later human output adjudication to the exact response digest.
     dossier=review_manifest or {}
     input_lock=dossier.get("input_lock",{})
+    cohort=dossier.get("cohort",[])
+    def digest(value):return sha256(json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+    cohort_map={c.get("case_group"):c for c in cohort if isinstance(c,dict)}
     reviews=dossier.get("output_reviews",[])
     by_origin={(r.get("provider"),r.get("case_group"),r.get("origin_turn_id")):r for r in reviews}
     approved_groups=set(input_lock.get("case_groups",[]))
     reviewed=bool(sent) and bool(input_lock.get("gold_sha256")) and input_lock.get("human_grouping_reviewed") is True
     reviewed=reviewed and input_lock.get("source_rights_reviewed") is True and bool(input_lock.get("locked_at"))
+    reviewed=reviewed and bool(cohort) and len(cohort_map)==len(cohort) and digest(cohort)==input_lock.get("gold_sha256")
+    reviewed=reviewed and approved_groups==set(cohort_map)
     for row in sent:
         review=by_origin.get((row["provider"],row["case_group"],row["origin_turn_id"]),{})
+        case=cohort_map.get(row["case_group"],{})
         reviewed=reviewed and (row["case_group"] in approved_groups and review.get("reviewer_role") in ("PROJECT_OWNER","INDEPENDENT_REVIEWER")
+            and bool(case.get("bundle")) and bool(case.get("gold"))
+            and row.get("input_bundle_sha256")==digest(case.get("bundle"))
             and bool(review.get("reviewed_at")) and bool(row.get("response_sha256"))
             and review.get("response_sha256")==row.get("response_sha256")
             and ordered_review(input_lock.get("locked_at"),row.get("timestamp"),review.get("reviewed_at"))
@@ -47,6 +55,9 @@ def score_observations(rows,review_manifest=None):
     configurations={(r.get("provider"),r.get("model"),r.get("model_version"),r.get("prompt_sha256"),
                      r.get("library_sha256"),r.get("policy_sha256")) for r in sent}
     pinned_config=(len(configurations)==1 and all(next(iter(configurations)))) if configurations else False
+    config_keys=("provider","model","model_version","prompt_sha256","library_sha256","policy_sha256")
+    locked_config=tuple(input_lock.get("selected_configuration",{}).get(k) for k in config_keys)
+    pinned_config=pinned_config and next(iter(configurations))==locked_config
     # Existing ZERO_UPPER_95 gate requires zero major unsupported claims; no invented CI for missing labels.
     qualified=(reviewed and pinned_config and len(groups)>=300 and len(sent)>=300 and bad==0 and upper<=.01
         and wilson_lower(direct,len(sent))>=.95 and wilson_lower(timely,len(sent))>=.90)

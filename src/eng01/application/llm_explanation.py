@@ -6,6 +6,7 @@ from threading import BoundedSemaphore
 from time import monotonic
 from eng01.contracts import Explanation,GenerationResponse
 from eng01.agent import build_llm_prompt,validate_grounded_draft,render_grounded_explanation,validate_grounded_output
+from .llm_ports import LanguageModelProvider
 _POOL=ThreadPoolExecutor(max_workers=2,thread_name_prefix="eng01-llm")
 _SLOTS=BoundedSemaphore(2)
 def fallback(mode="DETERMINISTIC_FALLBACK"):
@@ -23,7 +24,7 @@ def bounded(call,seconds):
         future.cancel()
         raise TimeoutError("Caller deadline; provider may still run") from None
 class LlmExplanationService:
-    def __init__(self,provider,ledger,*,enabled=False,authorize=None,now=None,clock=monotonic):
+    def __init__(self,provider:LanguageModelProvider,ledger,*,enabled=False,authorize=None,now=None,clock=monotonic):
         self.provider,self.ledger=provider,ledger
         self.enabled=enabled;self.authorize=authorize or (lambda request:False)
         self.now=now or (lambda:datetime.now(timezone.utc));self.clock=clock

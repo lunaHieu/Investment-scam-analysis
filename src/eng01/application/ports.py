@@ -3,11 +3,7 @@ from typing import Protocol
 from dataclasses import dataclass
 from datetime import date
 
-from eng01.contracts import KnowledgeCitation, KnowledgeClause, ModelManifest, RuleMatch, GroundedGenerationRequest, GenerationResponse
-
-class LanguageModelProvider(Protocol):
-    def count_tokens(self, request: GroundedGenerationRequest, *, timeout_s: float) -> int: ...
-    def generate(self, request: GroundedGenerationRequest, *, idempotency_key: str, timeout_s: float) -> GenerationResponse: ...
+from eng01.contracts import KnowledgeCitation, KnowledgeClause, ModelManifest, RuleMatch
 from eng01.domain import NormalizedInput
 
 
