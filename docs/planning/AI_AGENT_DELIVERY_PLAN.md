@@ -1,3 +1,5 @@
+> B10 A01–A17 đã kiểm phần mềm nội bộ tại b4faf14 và giao diện39b1fb9. [Báo cáo](../../reports/B10_IMPLEMENTATION.md). Chất lượng model và vận hành production giữ cổng riêng.
+
 > B09 U01–U05 đã triển khai. Chốt phần mềm nội bộ, 59/59 ca bắt buộc đạt trên c1e72e5. U05-12 chuyển cải thiện sau theo duyệt của chủ dự án. [Báo cáo B09](../../reports/B09_IMPLEMENTATION.md).
 
 > B08.01–06 đã kiểm phần mềm trên `ea02df4`. [Báo cáo B08](../../reports/B08_IMPLEMENTATION.md). Chưa kiểm bên nhận MFI thật.

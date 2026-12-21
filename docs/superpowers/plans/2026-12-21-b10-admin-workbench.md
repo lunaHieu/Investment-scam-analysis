@@ -1,8 +1,8 @@
 # B10 · Giao diện quản trị A01–A17
 
-**Trạng thái** PROPOSED · chờ chủ dự án duyệt · baseline 11c8bb9 · 21/12/2026.
+**Trạng thái** APPROVED · SOFTWARE_VERIFIED_INTERNAL · baseline 11c8bb9 · 21/12/2026.
 
-Dùng kỹ năng writing-plans, frontend-design và executing-plans khi triển khai. Thực hiện trọn block, ghi log từng task, commit nhỏ và báo cáo một lần cuối block. Đây là kế hoạch, chưa cấp quyền kích hoạt runtime.
+Dùng kỹ năng writing-plans, frontend-design và executing-plans khi triển khai. Thực hiện trọn block, ghi log từng task, commit nhỏ và báo cáo một lần cuối block. Đã triển khai theo duyệt, [minh chứng](../../../reports/B10_IMPLEMENTATION.md). Quyền kích hoạt runtime vẫn theo cổng riêng.
 
 **Mục tiêu** Người quản trị có thể tra nguyên nhân xử lý, quản lý nguồn và phiên bản, xem bằng chứng đánh giá, xử lý phản hồi và lô dữ liệu qua backend có quyền thực.
 
