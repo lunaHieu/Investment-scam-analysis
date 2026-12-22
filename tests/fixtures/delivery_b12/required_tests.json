@@ -708,6 +708,7 @@
     "tests.test_b12_restore_policy::test_stale_registry_is_no_go",
     "tests.test_b12_restore_policy::test_tampered_registry_is_no_go",
     "tests.test_b12_restore_policy::test_wrong_pilot_is_no_go",
+    "tests.test_b12_runner::test_entrypoint_uses_own_checkout_with_competing_pythonpath",
     "tests.test_b12_runner::test_integration_stage_uses_real_database_runner[browser]",
     "tests.test_b12_runner::test_integration_stage_uses_real_database_runner[cases]",
     "tests.test_b12_runner::test_integration_stage_uses_real_database_runner[performance]",

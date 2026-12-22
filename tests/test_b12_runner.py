@@ -15,3 +15,14 @@ def test_unit_stage_uses_pytest_without_database():
 
 def test_unknown_stage_rejected():
     with pytest.raises(ValueError):stage_command(['python'],'new_unclassified_stage',[],Path('private'))
+
+
+def test_entrypoint_uses_own_checkout_with_competing_pythonpath(tmp_path):
+    import os,subprocess,sys
+    fake=tmp_path/'eng01';fake.mkdir()
+    (fake/'__init__.py').write_text("raise RuntimeError('OTHER_CHECKOUT_IMPORTED')")
+    root=Path(__file__).resolve().parents[1]
+    result=subprocess.run([sys.executable,str(root/'scripts/check_b12.py'),'--help'],cwd=tmp_path,
+        env={**os.environ,'PYTHONPATH':str(tmp_path)},capture_output=True,text=True,timeout=20)
+    assert result.returncode==0,result.stderr
+    assert '--output' in result.stdout

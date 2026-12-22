@@ -5,6 +5,7 @@ from uuid import uuid4
 import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
+sys.path.insert(0,str(ROOT/'src'))
 from scripts.check_b11 import environment,preflight,frontend_names
 from scripts.b12_evidence import check_bundle,file_hash
 
