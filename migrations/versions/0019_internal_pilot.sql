@@ -6,7 +6,7 @@ CREATE TABLE pilot_state (
 CREATE TABLE pilot_events (
  sequence bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
  event_id uuid NOT NULL DEFAULT gen_random_uuid() UNIQUE,
- actor uuid, action text NOT NULL CHECK(action IN ('CONTROL','INCIDENT','DELETE_CASE','REVOKE_PRINCIPAL')), subject text CHECK(subject ~ '^([a-f0-9]{64}|[a-f0-9-]{36})$'), epoch bigint NOT NULL,
+ actor uuid, action text NOT NULL CHECK(action IN ('CONTROL','INCIDENT','DELETE_CASE','REVOKE_PRINCIPAL','REVOKE_TOKEN')), subject text CHECK(subject ~ '^([a-f0-9]{64}|[a-f0-9-]{36})$'), epoch bigint NOT NULL,
  revision integer NOT NULL DEFAULT 1, state text CHECK(state IN ('OPEN','CONTAINED','RESOLVED')), reason_code text NOT NULL CHECK(reason_code ~ '^[A-Z][A-Z0-9_]{0,63}$'),
  evidence_ref text CHECK(evidence_ref ~ '^[a-f0-9]{64}$'),next_block text CHECK(next_block ~ '^B(0[1-9]|10)$'),key_hash text CHECK(key_hash ~ '^[a-f0-9]{64}$'),payload_hash text CHECK(payload_hash ~ '^[a-f0-9]{64}$'),receipt jsonb,
  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),UNIQUE(actor,key_hash));
@@ -26,7 +26,7 @@ DECLARE e bigint;admitted text;
 BEGIN
  e:=public.eng01_pilot_admit();
  IF e IS NULL THEN RETURN NEW;END IF;
- IF TG_TABLE_NAME IN ('core_sessions','core_commands') THEN
+ IF TG_TABLE_NAME IN ('core_sessions','core_commands') OR (TG_TABLE_NAME='analysis_requests' AND session_user='eng01_app') THEN
   admitted:=current_setting('eng01.pilot_epoch',true);
   IF admitted IS NULL OR admitted='' OR admitted::bigint<>e THEN RAISE EXCEPTION 'STALE_PILOT_EPOCH' USING ERRCODE='P0001';END IF;
  END IF;
@@ -152,3 +152,16 @@ BEGIN
 END $$;
 REVOKE ALL ON FUNCTION eng01_pilot_validate_claim(jsonb) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION eng01_pilot_validate_claim(jsonb) TO eng01_app;
+
+CREATE FUNCTION eng01_pilot_token_event() RETURNS trigger
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public,pg_temp AS $$
+DECLARE s public.pilot_state%ROWTYPE;
+BEGIN
+ SELECT * INTO s FROM public.pilot_state WHERE singleton FOR SHARE;
+ IF FOUND AND (TG_OP='DELETE' OR NEW.token_sha256 IS DISTINCT FROM OLD.token_sha256) THEN
+  INSERT INTO public.pilot_events(action,subject,epoch,reason_code) VALUES('REVOKE_TOKEN',OLD.token_sha256,s.epoch,'TOKEN_INVALIDATED');
+ END IF;
+ IF TG_OP='DELETE' THEN RETURN OLD;END IF;RETURN NEW;
+END $$;
+CREATE TRIGGER pilot_token BEFORE DELETE OR UPDATE OF token_sha256 ON case_verify_tokens FOR EACH ROW EXECUTE FUNCTION eng01_pilot_token_event();
+REVOKE ALL ON FUNCTION eng01_pilot_token_event() FROM PUBLIC;

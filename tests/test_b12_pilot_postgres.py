@@ -134,3 +134,17 @@ def test_b12_erasure_event_rolls_back_with_delete(db,pilot):
         trans=c.begin();c.execute(text('DELETE FROM analysis_requests WHERE request_id=:r'),{'r':row['request_id']});trans.rollback()
         assert c.execute(text('SELECT 1 FROM analysis_requests WHERE request_id=:r'),{'r':row['request_id']}).first()
         assert c.exec_driver_sql("SELECT count(*) FROM pilot_events WHERE action='DELETE_CASE'").scalar_one()==0
+
+
+def test_b12_intake_old_epoch_cannot_commit_after_resume(db,pilot):
+    from tests.test_core_021_postgres import owner_case
+    from eng01.application import CaseAssessmentService,AnalysisService,VerifyUnavailable
+    from eng01.infrastructure.verification_pilot import PilotVerificationStore
+    from eng01.contracts import AssessmentCreate
+    row,token,_=owner_case(db[0]);control(pilot,'RESUME',0)
+    class Interrupted:
+        def execute(self,request):
+            control(pilot,'PAUSE',1);control(pilot,'RESUME',2)
+            return AnalysisService().execute(request)
+    svc=CaseAssessmentService(PilotVerificationStore(lambda:db[1]),Interrupted())
+    with pytest.raises(VerifyUnavailable):svc.execute(token,AssessmentCreate(text='Synthetic investment message '*20),'interrupted')

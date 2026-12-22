@@ -66,6 +66,7 @@ class CaseAssessmentService:
             payload_hash=hashed_payload, parent=payload.parent_request_id, expected=payload.expected_input_revision,
             proposed=request_id, input=request.model_dump(mode="json"), output=data,
             sources=[s.model_dump(mode="json") for s in normalized.sources],
+            **({"pilot_epoch":previous["pilot_epoch"]} if previous.get("pilot_epoch") is not None else {}),
         )
         return self._check(outcome)
 
