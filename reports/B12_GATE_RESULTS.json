@@ -1,0 +1,79 @@
+{
+  "report_type": "SUMMARY_NOT_EXECUTABLE_MANIFEST",
+  "status": "INTERNAL_REHEARSAL_VERIFIED",
+  "source_commit": "74e2bf4128d18b36b303d1561b4a5b8b5a4bc229",
+  "branch": "feature/b12-internal-rehearsal",
+  "date": "2026-12-23",
+  "production_eligible": false,
+  "model_quality": "NOT_QUALIFIED",
+  "external_api_calls": 0,
+  "ai_flags": {
+    "rules": false,
+    "classifier": false,
+    "dense_index": false,
+    "llm": false
+  },
+  "private_manifest_sha256": "d1c061d4309b744860e31a2635bdd847ee9a49667500f6bec1163394415467f2",
+  "gates": {
+    "unit": {
+      "count": 4845,
+      "skipped": 5,
+      "elapsed_s": 44.45127099999809,
+      "exit_code": 0,
+      "junit_sha256": "050695bc330634fd52696fb1a84b1bce3c9aa11dd1533725365cd04202dd5e40",
+      "log_sha256": "21272540cb7b5762d5f3d736545dc46d83c0abe9524fc9110833423f18c405a8"
+    },
+    "postgres": {
+      "count": 430,
+      "skipped": 19,
+      "elapsed_s": 130.33193209999445,
+      "exit_code": 0,
+      "junit_sha256": "7a72562ca2aa7f6dd0909570725dfbf72b3c2b74538fca79ab9c4c7a1c9d7ae7",
+      "log_sha256": "e9bc20f15f3fd5459846c4d565a504115c44535eb0ff9b8b111b998fde914681"
+    },
+    "browser": {
+      "count": 1,
+      "skipped": 0,
+      "elapsed_s": 7.746952800000145,
+      "exit_code": 0,
+      "junit_sha256": "b6a1f4a60ec6a313c8b52121a10dbbcd1a950843fbbb90ed71e21537eba4775c",
+      "log_sha256": "bc2a16bf94464a019cb609108128d95305ca6d1dffccf6004835cef3e94574ea"
+    },
+    "cases": {
+      "count": 60,
+      "skipped": 0,
+      "elapsed_s": 17.859635299995716,
+      "exit_code": 0,
+      "junit_sha256": "cb6a2cfa9a18f31aaf97c201878f5bebcf414064e10b51b2350df28e9b70753d",
+      "log_sha256": "7c6df27f2737300f8af0256f5065f32dde67def4a32ac36d08e4f40451daec12"
+    },
+    "rehearsal": {
+      "count": 1,
+      "skipped": 0,
+      "elapsed_s": 1206.2081512000004,
+      "exit_code": 0,
+      "junit_sha256": "ad10a492ff87ac2d371940466aaa3df257ce04e462ae1ff33e1fe63e998bf751",
+      "log_sha256": "88d542f9a4eaf5e8b75c7b0aba5df06c85297a4439e581f280f62a3550a48a12"
+    },
+    "restore": {
+      "count": 2,
+      "skipped": 0,
+      "elapsed_s": 8.259457699998165,
+      "exit_code": 0,
+      "junit_sha256": "404479fe27c6b0739bfd5815143f99e73d3746af995776d4c7f8dee3d6af56ec",
+      "log_sha256": "d1097a7d1121cf5c0b21cda8bce56b432b66f84bd74a1bbdd4653f5fd4585a38"
+    },
+    "performance": {
+      "count": 1,
+      "skipped": 0,
+      "elapsed_s": 30.679683499998646,
+      "exit_code": 0,
+      "junit_sha256": "5e20ebec83118ccbd5ae19079dc63dd281c6b1eb6990d1df8be5c4f243ba7566",
+      "log_sha256": "94712a4311a2a9d771a293a67c6f1bbc45761b58115f052bc14c2514a396df91"
+    },
+    "frontend": {
+      "count": 45,
+      "log_sha256": "0d13c595d1c6528fd2aec11f8dc99132cc281ad2c8fcabf8631c20267b1d2b99"
+    }
+  }
+}

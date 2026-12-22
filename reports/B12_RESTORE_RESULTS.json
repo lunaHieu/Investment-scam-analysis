@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "source_commit": "74e2bf4128d18b36b303d1561b4a5b8b5a4bc229",
+  "drills": [
+    {
+      "index": 1,
+      "status": "PASS",
+      "readiness": "READY",
+      "state": "PAUSED",
+      "elapsed_s": 1.168985900003463,
+      "dump_sha256": "3d87d5d85571d62b6e3c46fb904a0f2c081265dd825a4609170c16ab2c8bbc7e",
+      "journal_sha256": "5ba46b9c5cbbe9f6dedef4986ff63f65d4b1af5acf92886b51b9cd25938e7ccd",
+      "source_commit": "74e2bf4128d18b36b303d1561b4a5b8b5a4bc229"
+    },
+    {
+      "index": 2,
+      "status": "PASS",
+      "readiness": "READY",
+      "state": "PAUSED",
+      "elapsed_s": 1.1451653999974951,
+      "dump_sha256": "0a13113e4676343cac781cd75f45ea30286026fd7b33ac1f2254e43be983819e",
+      "journal_sha256": "aa66861a10fad1e70ef90d7717a910253614f48d8122c0660472769424b8b4cd",
+      "source_commit": "74e2bf4128d18b36b303d1561b4a5b8b5a4bc229"
+    }
+  ],
+  "production_eligible": false
+}

@@ -1,0 +1,49 @@
+{
+  "status": "INTERNAL_REHEARSAL_VERIFIED",
+  "source_commit": "74e2bf4128d18b36b303d1561b4a5b8b5a4bc229",
+  "elapsed_s": 1200.1192311999985,
+  "phases": [
+    300,
+    300,
+    600
+  ],
+  "probe_count": 121,
+  "end_state": "PAUSED",
+  "automation": true,
+  "human_participants": 0,
+  "external_api_calls": 0,
+  "operations": [
+    {
+      "action": "INTAKE_CORE_CONTEXT_HISTORY",
+      "phase": 0,
+      "elapsed_s": 0.6135577999957604
+    },
+    {
+      "action": "BROWSER_PAUSE_RESUME",
+      "phase": 0,
+      "elapsed_s": 2.538933600000746
+    },
+    {
+      "action": "FEEDBACK_QUARANTINED",
+      "phase": 0,
+      "elapsed_s": 2.5389729000016814
+    },
+    {
+      "action": "WORKER_COMMITTED",
+      "phase": 0,
+      "elapsed_s": 2.538973499998974
+    },
+    {
+      "action": "PAUSED_ADMISSION_DENIED",
+      "phase": 1,
+      "elapsed_s": 300.1442883999989
+    },
+    {
+      "action": "OLD_BACKUP_RESTORE_AFTER_DELETE_AND_TOKEN_REVOKE",
+      "phase": 2,
+      "elapsed_s": 602.2179861999975
+    }
+  ],
+  "raw_sha256": "fc7da9760bd7438c4f996f196ea4b7ac54d747429a83c75fcbe1ff87ee46dc2a",
+  "production_eligible": false
+}
