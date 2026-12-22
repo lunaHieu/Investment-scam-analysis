@@ -11,6 +11,7 @@ export default defineConfig(({ mode }) => {
       proxy: {
         '/api': { target: env.ENG01_API_TARGET || 'http://127.0.0.1:8001', changeOrigin: false },
         '/internal/v1/admin': { target: env.ENG01_API_TARGET || 'http://127.0.0.1:8001', changeOrigin: false },
+        '/internal/v1/pilot': { target: env.ENG01_API_TARGET || 'http://127.0.0.1:8001', changeOrigin: false },
         '/internal/v1/core': { target: env.ENG01_API_TARGET || 'http://127.0.0.1:8001', changeOrigin: false },
       },
     },

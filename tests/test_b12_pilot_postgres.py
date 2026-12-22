@@ -79,3 +79,58 @@ def test_b12_runtime_cannot_edit_journal(db,pilot):
 def test_b12_pause_blocks_intake(db,pilot):
     control(pilot,'PAUSE',0)
     with pytest.raises(DBAPIError):owner_case(db[0])
+
+
+def test_b12_batch_pause_claim_and_late_finish(db,pilot):
+    from tests.test_b08_batch_postgres import setup_batch
+    store,svc,receipt,token,owner=setup_batch(db)
+    control(pilot,'RESUME',0)
+    claim=store.claim();assert claim['job_id']==receipt.job_id
+    control(pilot,'PAUSE',1)
+    with pytest.raises(BackendError):store.finish(claim,'COMPLETED',None,{'sample':'metadata'},None)
+    control(pilot,'RESUME',2)
+    with pytest.raises(BackendError):store.finish(claim,'COMPLETED',None,{'sample':'metadata'},None)
+    svc.access(token,receipt.job_id,'CANCEL')
+
+def test_b12_startup_pauses_and_changes_epoch(db,pilot):
+    control(pilot,'RESUME',0)
+    PostgresPilotOperationsStore(db[1]).initialize()
+    r=pilot[0].status(pilot[1]);assert r['state']=='PAUSED' and r['epoch']==2
+
+def test_b12_summary_empty(db,pilot):
+    r=pilot[0].summary(pilot[1]);assert r['summary']['quality']=='NOT_MEASURED'
+    assert r['summary']['sample_count']==0 and r['summary']['unexpected_error_rate'] is None
+
+
+@pytest.mark.parametrize('change',["revoked=true","expires_at=clock_timestamp()-interval '1 second'"])
+def test_b12_authority_checked_before_control_replay(db,pilot,change):
+    control(pilot,'RESUME',0,'authority')
+    with db[0].begin() as c:c.execute(text('UPDATE case_principals SET '+change+' WHERE principal_id=CAST(:id AS uuid)'),{'id':pilot[2]})
+    with pytest.raises(BackendError,match='FORBIDDEN'):control(pilot,'RESUME',0,'authority')
+
+def test_b12_expired_lease_blocks_mutation(db,pilot):
+    import time
+    row,token,_=owner_case(db[0]);control(pilot,'RESUME',0,seconds=1)
+    time.sleep(1.05)
+    assert pilot[0].status(pilot[1])['state']=='PAUSED'
+    with pytest.raises(CoreUnavailable):service(db[1]).execute('EVALUATE',row['request_id'],token,'after-lease',CoreEvaluate(expected_version=0,case_input=_c01_case()))
+
+def test_b12_read_delete_history_while_paused(db,pilot):
+    from eng01.application import CaseAccessService,CoreMissing
+    from eng01.infrastructure.verification_pilot import PilotVerificationStore
+    row,token,_=owner_case(db[0]);control(pilot,'RESUME',0)
+    core=service(db[1]);payload=CoreEvaluate(expected_version=0,case_input=_c01_case())
+    first=core.execute('EVALUATE',row['request_id'],token,'history',payload)
+    control(pilot,'PAUSE',1)
+    assert core.execute('READ',row['request_id'],token)==first
+    assert core.timeline(row['request_id'],token).receipt==first
+    CaseAccessService(PilotVerificationStore(lambda:db[1])).execute('DELETE',token,row['request_id'])
+    with pytest.raises(CoreMissing):core.execute('READ',row['request_id'],token)
+    with db[0].connect() as c:assert c.execute(text("SELECT count(*) FROM pilot_events WHERE action='DELETE_CASE'")).scalar_one()==1
+
+def test_b12_erasure_event_rolls_back_with_delete(db,pilot):
+    control(pilot,'RESUME',0);row,token,_=owner_case(db[0])
+    with db[0].connect() as c:
+        trans=c.begin();c.execute(text('DELETE FROM analysis_requests WHERE request_id=:r'),{'r':row['request_id']});trans.rollback()
+        assert c.execute(text('SELECT 1 FROM analysis_requests WHERE request_id=:r'),{'r':row['request_id']}).first()
+        assert c.exec_driver_sql("SELECT count(*) FROM pilot_events WHERE action='DELETE_CASE'").scalar_one()==0

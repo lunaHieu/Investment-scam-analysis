@@ -1,5 +1,6 @@
 """Composition root: the one place selecting runtime technical implementations."""
 from dataclasses import asdict
+from contextlib import asynccontextmanager
 
 from eng01 import __version__
 from eng01.application import AgentKnowledgeService, AnalysisService, CaseAssessmentService, CaseAccessService, HealthService, VerificationService, reference_service
@@ -86,7 +87,12 @@ def create_application(*, core_reference_override=None, core_reference_clock=Non
             if verification_store else None,
     )
     if getattr(settings,'internal_pilot_enabled',False):
-        app.add_event_handler('startup',lambda:PostgresPilotOperationsStore(lambda:make_engine(settings)).initialize())
+        previous_lifespan=app.router.lifespan_context
+        @asynccontextmanager
+        async def pilot_lifespan(application):
+            PostgresPilotOperationsStore(lambda:make_engine(settings)).initialize()
+            async with previous_lifespan(application) as state:yield state
+        app.router.lifespan_context=pilot_lifespan
     if getattr(settings,'batch_enabled',False):
         from eng01.infrastructure.config import settings_for
         app.state.batch_worker_factory=lambda:BatchWorker(

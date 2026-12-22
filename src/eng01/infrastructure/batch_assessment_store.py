@@ -13,6 +13,8 @@ class BatchAssessmentStore:
         try:
             with self.base.engine.begin() as c:
                 c.exec_driver_sql("SET LOCAL statement_timeout='5s'")
+                if c.exec_driver_sql("SELECT to_regprocedure('public.eng01_pilot_validate_claim(jsonb)')").scalar_one() is not None:
+                    c.execute(text('SELECT eng01_pilot_validate_claim(CAST(:origin AS jsonb))'),{'origin':values['origin']})
                 return c.execute(text('''SELECT eng01_batch_assessment(:credential,:operation,:requested,:key_hash,:payload_hash,
                     :parent,:expected,:proposed,CAST(:input AS jsonb),CAST(:output AS jsonb),CAST(:sources AS jsonb),CAST(:origin AS jsonb))'''),values).scalar_one()
         except SQLAlchemyError:raise VerifyUnavailable() from None

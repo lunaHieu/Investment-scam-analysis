@@ -58,6 +58,7 @@ class PostgresCoreSessionStore:
         try:
             with self.engine.begin() as c:
                 c.exec_driver_sql("SET LOCAL statement_timeout='500ms'")
+                if c.exec_driver_sql("SELECT to_regprocedure('public.eng01_pilot_admit()')").scalar_one() is None:return None
                 return c.exec_driver_sql('SELECT eng01_pilot_admit()').scalar_one()
         except SQLAlchemyError:raise CoreUnavailable() from None
 

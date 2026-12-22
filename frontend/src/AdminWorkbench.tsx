@@ -2,6 +2,7 @@ import {useEffect,useRef,useState} from 'react'
 import {ApiError,request} from './agent-api'
 import {screens,screen,allowedScreens,readAdmin,collectSnapshot,canCompare,saveJSON,type Page,type Entry} from './admin-api'
 import {BatchAudit} from './BatchAudit'
+import {PilotControl} from './PilotControl'
 import './user.css'
 import './admin.css'
 const base='/internal/v1/admin'
@@ -274,6 +275,7 @@ export function AdminWorkbench(){
       {['A07','A15','A17'].includes(code)&&<details><summary>Khả năng phục vụ hiện tại từ máy chủ</summary>
        {capability?<pre>{display(capability)}</pre>:<p>Chưa đọc được capability hiện tại. Không suy ra dịch vụ sẵn sàng từ metadata artifact.</p>}
       </details>}
+      {code==='A17'&&<PilotControl key={token} token={token} canControl={grants.includes('RELEASE_ADMIN')}/>}
       {code==='A17'&&<p>Cấu hình AI và TTL chỉ đọc. Không có quyền bật model hoặc sửa thời hạn toàn cục từ giao diện này.</p>}
      </>}
      <details><summary>Tùy chọn phiên</summary><label><input type="checkbox" checked={remember} onChange={e=>{toggleRemember(e.target.checked);setFilters({})}}/> Nhớ bộ lọc trong phiên</label>

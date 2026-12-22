@@ -140,3 +140,15 @@ BEGIN
 END $$;
 REVOKE ALL ON FUNCTION eng01_pilot_initialize() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION eng01_pilot_initialize() TO eng01_app;
+
+CREATE FUNCTION eng01_pilot_validate_claim(origin jsonb) RETURNS boolean
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public,pg_temp AS $$
+DECLARE e bigint;claimed bigint;
+BEGIN
+ e:=public.eng01_pilot_admit();IF e IS NULL THEN RETURN true;END IF;
+ SELECT pilot_epoch INTO claimed FROM public.batch_rows WHERE job_id=(origin->>'job_id')::uuid AND row_id=origin->>'row_id' AND lease_token=(origin->>'lease_token')::uuid AND lease_until>clock_timestamp() AND status='RUNNING' FOR SHARE;
+ IF NOT FOUND OR claimed IS DISTINCT FROM e THEN RAISE EXCEPTION 'STALE_PILOT_CLAIM';END IF;
+ RETURN true;
+END $$;
+REVOKE ALL ON FUNCTION eng01_pilot_validate_claim(jsonb) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION eng01_pilot_validate_claim(jsonb) TO eng01_app;
