@@ -16,6 +16,7 @@ def test_b12_twenty_minute_rehearsal(db,pilot):
     token=pilot[1];u=db[1].url
     app=create_application(settings_override=Settings(_env_file=None,db_host=u.host,db_port=u.port,db_name=u.database,db_user=u.username,db_password=u.password,
         internal_pilot_enabled=True,backend_admin_enabled=True,batch_enabled=True,agent_verification=True,core_sessions=True,agent_knowledge_preview=False))
+    operations=[]
     rows=[];started=time.monotonic();incident=None;contained=None;phase=-1
     h={'Authorization':'Bearer '+token}
     with TestClient(app) as client:
@@ -34,6 +35,12 @@ def test_b12_twenty_minute_rehearsal(db,pilot):
         batch_store,batch_service,batch,batch_token,_=setup_batch(db)
         assert worker(db,batch_store).tick()
         row,owner,_=owner_case(db[0])
+        from tests.test_b12_pilot_browser import run_pilot_browser
+        browser_proof=run_pilot_browser(db,preserve_pilot=True)
+        command('RESUME')
+        operations.append(dict(action='BROWSER_PAUSE_RESUME',elapsed_s=time.monotonic()-started,phase=0,evidence=os.path.relpath(browser_proof['artifact'],folder),sha256=browser_proof['sha256']))
+        operations.append(dict(action='FEEDBACK_QUARANTINED',elapsed_s=time.monotonic()-started,phase=0))
+        operations.append(dict(action='WORKER_COMMITTED',elapsed_s=time.monotonic()-started,phase=0))
         for tick in range(121):
             target=started+tick*10
             while time.monotonic()<target:time.sleep(max(0,min(.1,target-time.monotonic())))
@@ -46,6 +53,11 @@ def test_b12_twenty_minute_rehearsal(db,pilot):
                     assert opened.status_code==200;incident=opened.json()
                     command('PAUSE')
                 elif phase==2:
+                    from tests.test_b12_restore_postgres import test_backup_before_delete_revoke_does_not_resurrect
+                    from unittest.mock import patch
+                    with patch.dict(os.environ,{'ENG01_B12_EVIDENCE_DIR':str(folder/'recovery')}):
+                        for index in (1,2):test_backup_before_delete_revoke_does_not_resurrect(db,pilot,folder,index)
+                    operations.append(dict(action='OLD_BACKUP_RESTORE_AFTER_DELETE_AND_TOKEN_REVOKE',elapsed_s=time.monotonic()-started,phase=2,evidence=[{'path':f'recovery/restore-{i}.json','sha256':hashlib.sha256((folder/f'recovery/restore-{i}.json').read_bytes()).hexdigest()} for i in (1,2)]))
                     CaseAccessService(PilotVerificationStore(lambda:db[1])).execute('DELETE',owner,row['request_id'])
                     contained=client.post('/internal/v1/pilot/incidents/'+incident['incident_id']+'/transitions',headers={**h,'Idempotency-Key':'rehearsal-contain'},json={'reason_code':'CONTAINED','expected_revision':1,'state':'CONTAINED'})
                     assert contained.status_code==200
@@ -59,5 +71,5 @@ def test_b12_twenty_minute_rehearsal(db,pilot):
             (folder/'rehearsal-progress.json').write_text(json.dumps({'source_commit':os.environ.get('ENG01_B12_SOURCE_COMMIT'),'rows':rows},indent=2)+'\n')
         end=command('PAUSE')
         assert time.monotonic()-started>=1200 and end['state']=='PAUSED'
-        result=dict(source_commit=os.environ.get('ENG01_B12_SOURCE_COMMIT'),elapsed_s=time.monotonic()-started,phases=[300,300,600],rows=rows,end_state='PAUSED',status='PASS',automation=True,human_participants=0,external_api_calls=0,production_eligible=False)
+        result=dict(source_commit=os.environ.get('ENG01_B12_SOURCE_COMMIT'),elapsed_s=time.monotonic()-started,phases=[300,300,600],rows=rows,end_state='PAUSED',status='PASS',operations=operations,automation=True,human_participants=0,external_api_calls=0,production_eligible=False)
         (folder/'rehearsal.json').write_text(json.dumps(result,indent=2)+'\n')

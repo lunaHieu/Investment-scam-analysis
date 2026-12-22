@@ -89,7 +89,10 @@ def test_locked_b12_case(case,db,pilot,tmp_path):
         elif s=='wrong_binding':policy.test_wrong_pilot_is_no_go()
         elif s in ('backup_before_delete','backup_before_revoke','target_paused','no_shared_kn_delete','two_independent_drills'):
             from tests.test_b12_restore_postgres import test_backup_before_delete_revoke_does_not_resurrect
-            for index in ([1,2] if s=='two_independent_drills' else [1]):test_backup_before_delete_revoke_does_not_resurrect(db,pilot,tmp_path,index)
+            from unittest.mock import patch
+            folder=Path(os.environ['ENG01_B12_EVIDENCE_DIR'])/'case-drills'/case['id']
+            with patch.dict(os.environ,{'ENG01_B12_EVIDENCE_DIR':str(folder)}):
+                for index in ([1,2] if s=='two_independent_drills' else [1]):test_backup_before_delete_revoke_does_not_resurrect(db,pilot,tmp_path,index)
         else:raise AssertionError(s)
     elif g=='feedback':
         if s in ('quarantine','no_auto_train','no_auto_reindex','no_auto_prompt','no_auto_publish'):_feedback(db,pilot)

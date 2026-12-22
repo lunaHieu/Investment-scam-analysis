@@ -11,7 +11,7 @@ from eng01.infrastructure.admin_workbench_store import PostgresAdminWorkbenchSto
 from tests.test_core_021_postgres import db,owner_case
 from tests.test_b08_release_admin_postgres import operator
 pytestmark=[pytest.mark.integration,pytest.mark.skipif(not os.getenv('ENG01_CORE_TEST_RUNTIME_URL'),reason='Dedicated B10 browser')]
-def test_b12_pilot_browser(db):
+def run_pilot_browser(db,*,preserve_pilot=False):
     root=Path.cwd();token,actor=operator(db)
     svc=AdminWorkbenchService(PostgresAdminWorkbenchStore(db[1]))
     for kind in ('model','data','integration'):
@@ -48,4 +48,9 @@ def test_b12_pilot_browser(db):
     finally:
         if process:process.terminate();process.wait(timeout=10)
         server.should_exit=True;thread.join(timeout=10);sock.close()
-        with db[0].begin() as c:c.exec_driver_sql('DELETE FROM pilot_events; DELETE FROM pilot_state')
+        if not preserve_pilot:
+            with db[0].begin() as c:c.exec_driver_sql('DELETE FROM pilot_events; DELETE FROM pilot_state')
+
+    return {'artifact':str(output/'results.json'),'sha256':__import__('hashlib').sha256((output/'results.json').read_bytes()).hexdigest()}
+
+def test_b12_pilot_browser(db):run_pilot_browser(db)

@@ -17,14 +17,14 @@ def execute(output,sha):
     python=[sys.executable,'-B'];receipts={}
     def run(name,args,db=False,extra=None):
         xml=output/(name+'.xml');log=output/(name+'.log');started=time.monotonic()
-        command=python+(['scripts/check_core021.py','--log-dir',str(output/(name+'-db')),'--'] if db else ['-m','pytest'])+args+['--junitxml='+str(xml),'-o','junit_family=xunit1']
+        command=python+(['scripts/check_core021.py','--log-dir',str(output/(name+'-db')),'--'] if db else ['-m','pytest'])+args+['--basetemp='+str(output/('tmp-'+name)),'--junitxml='+str(xml),'-o','junit_family=xunit1']
         with log.open('w',encoding='utf8') as f:r=subprocess.run(command,cwd=ROOT,env={**env,**(extra or {})},stdout=f,stderr=subprocess.STDOUT,timeout=2400)
         if r.returncode:raise RuntimeError(name+' failed; inspect '+str(log))
         tree=ET.parse(xml);cases=tree.findall('.//testcase')
         if not cases or tree.findall('.//failure') or tree.findall('.//error'):raise ValueError('Invalid test receipt '+name)
         identities=[c.attrib.get('classname','')+'::'+c.attrib['name'] for c in cases]
         if len(identities)!=len(set(identities)):raise ValueError('Duplicate test identity')
-        doc=dict(status='PASS',source_commit=sha,elapsed_s=time.monotonic()-started,count=len(cases),skipped=len(tree.findall('.//skipped')),test_identities=identities,junit=xml.name,junit_sha256=file_hash(xml),log=log.name,log_sha256=file_hash(log),command=command)
+        doc=dict(status='PASS',exit_code=0,source_commit=sha,elapsed_s=time.monotonic()-started,count=len(cases),skipped=len(tree.findall('.//skipped')),test_identities=identities,junit=xml.name,junit_sha256=file_hash(xml),log=log.name,log_sha256=file_hash(log),command=command)
         dump(output/(name+'-receipt.json'),doc);receipts[name]=doc;print(name,'PASS',len(cases),flush=True)
         return doc
     # The real-time stage runs first so the final locked case checks can inspect it.
@@ -35,7 +35,9 @@ def execute(output,sha):
     run('unit',['-q','-m','not integration'])
     run('postgres',['-q','-m','integration','--ignore=tests/test_delivery_b12.py','--ignore=tests/test_b12_rehearsal_postgres.py','--ignore=tests/test_b12_performance_postgres.py'])
     run('browser',['tests/test_b12_pilot_browser.py','-q'],True)
-    node=shutil.which('node');commands=[['-m','eng01.architecture_check'],['-m','eng01.export_contracts'],['scripts/sync_doc_tables.py','--check']]
+    node=shutil.which('node')
+    if subprocess.check_output([node,'--version'],text=True).strip()!='v22.20.0':raise ValueError('Node pin mismatch')
+    commands=[['-m','eng01.architecture_check'],['-m','eng01.export_contracts'],['scripts/sync_doc_tables.py','--check']]
     before={p.name:p.read_text('utf8') for p in (ROOT/'contracts').glob('*.json')}
     for args in commands:subprocess.run(python+args,cwd=ROOT,env=env,check=True,timeout=60)
     if before!={p.name:p.read_text('utf8') for p in (ROOT/'contracts').glob('*.json')}:raise ValueError('Generated contract mismatch')
@@ -54,7 +56,7 @@ def execute(output,sha):
         matches=[t for t in observed if t.attrib['name'].endswith('['+case['id']+']')]
         if len(matches)!=1:raise ValueError('Missing required case '+case['id'])
         case_rows.append(dict(id=case['id'],status='PASS',evidence='cases.xml::'+matches[0].attrib['name']))
-    dump(output/'cases.json',dict(status='PASS',source_commit=sha,cases=case_rows))
+    dump(output/'cases.json',{**receipts['cases'],'cases':case_rows})
     files={}
     for name,path in dict(unit='unit-receipt.json',postgres='postgres-receipt.json',browser='browser-receipt.json',frontend='frontend-receipt.json',performance='performance.json',restore1='restore-1.json',restore2='restore-2.json',rehearsal='rehearsal.json',cases='cases.json').items():
         files[name]={'path':path,'sha256':file_hash(output/path)}
