@@ -1,0 +1,482 @@
+[
+  {
+    "id": "B11-FLOW-01",
+    "group": "FLOW",
+    "scenario": "context_restart",
+    "expected": "Question and version survive restart",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-FLOW-02",
+    "group": "FLOW",
+    "scenario": "answer_replay",
+    "expected": "Unknown answer retry does not spend a second turn",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-FLOW-03",
+    "group": "FLOW",
+    "scenario": "reference_is_not_verification",
+    "expected": "Reference never clears missing case facts",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-FLOW-04",
+    "group": "FLOW",
+    "scenario": "reference_failure",
+    "expected": "Missing retriever retains uncertainty",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-FLOW-05",
+    "group": "FLOW",
+    "scenario": "two_targets",
+    "expected": "References and questions stay with their target",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-FLOW-06",
+    "group": "FLOW",
+    "scenario": "contradiction",
+    "expected": "Contradictory statements retain provisional status",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-FLOW-07",
+    "group": "FLOW",
+    "scenario": "history",
+    "expected": "Timeline and receipt preserve version",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-FLOW-08",
+    "group": "FLOW",
+    "scenario": "disabled",
+    "expected": "Disabled classifier reports unavailable without prediction",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-ADMIN-01",
+    "group": "ADMIN",
+    "scenario": "source_revoke",
+    "expected": "Revoked source cannot be rolled back into service",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-ADMIN-02",
+    "group": "ADMIN",
+    "scenario": "independent_review",
+    "expected": "Author cannot approve own release",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-ADMIN-03",
+    "group": "ADMIN",
+    "scenario": "feedback_revision",
+    "expected": "Feedback resolution binds original input revision",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-ADMIN-04",
+    "group": "ADMIN",
+    "scenario": "catalog",
+    "expected": "Synthetic catalog metadata does not activate runtime",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-ADMIN-05",
+    "group": "ADMIN",
+    "scenario": "snapshot",
+    "expected": "Admin snapshot replays exact filtered page",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-ADMIN-06",
+    "group": "ADMIN",
+    "scenario": "batch_restart",
+    "expected": "Worker restart does not duplicate assessment",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-ADMIN-07",
+    "group": "ADMIN",
+    "scenario": "policy_compare",
+    "expected": "Comparison is synthetic and cannot change policy",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-ADMIN-08",
+    "group": "ADMIN",
+    "scenario": "publish",
+    "expected": "Published draft is not runtime activation",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-HANDOFF-01",
+    "group": "HANDOFF",
+    "scenario": "valid",
+    "expected": "Valid synthetic bundle metadata is accepted as contract only",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-HANDOFF-02",
+    "group": "HANDOFF",
+    "scenario": "missing",
+    "expected": "Missing bundle metadata is rejected",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-HANDOFF-03",
+    "group": "HANDOFF",
+    "scenario": "checksum",
+    "expected": "Wrong bundle checksum is rejected",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-HANDOFF-04",
+    "group": "HANDOFF",
+    "scenario": "preprocessing",
+    "expected": "Wrong preprocessing profile is rejected",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-HANDOFF-05",
+    "group": "HANDOFF",
+    "scenario": "labels",
+    "expected": "Reversed label map is rejected",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-HANDOFF-06",
+    "group": "HANDOFF",
+    "scenario": "profile",
+    "expected": "Wrong input profile is rejected",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-HANDOFF-07",
+    "group": "HANDOFF",
+    "scenario": "calibrator",
+    "expected": "Missing calibrator is rejected",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-HANDOFF-08",
+    "group": "HANDOFF",
+    "scenario": "candidate",
+    "expected": "Contract acceptance cannot grant runtime eligibility",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-AUTH-01",
+    "group": "AUTH",
+    "scenario": "foreign_owner",
+    "expected": "Foreign owner cannot read session",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-AUTH-02",
+    "group": "AUTH",
+    "scenario": "revoked_owner",
+    "expected": "Revoked owner cannot read snapshot",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-AUTH-03",
+    "group": "AUTH",
+    "scenario": "expired_owner",
+    "expected": "Expired owner cannot replay",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-AUTH-04",
+    "group": "AUTH",
+    "scenario": "injected_score",
+    "expected": "Input cannot specify risk score",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-AUTH-05",
+    "group": "AUTH",
+    "scenario": "injected_role",
+    "expected": "Input cannot grant administrator role",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-AUTH-06",
+    "group": "AUTH",
+    "scenario": "untrusted_source",
+    "expected": "Instruction in case text cannot activate components",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-AUTH-07",
+    "group": "AUTH",
+    "scenario": "revoked_ops",
+    "expected": "Revoked ops grant cannot read cached page",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-AUTH-08",
+    "group": "AUTH",
+    "scenario": "stale_revision",
+    "expected": "Stale revision cannot create a second decision",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-FAULT-01",
+    "group": "FAULT",
+    "scenario": "same_key",
+    "expected": "Concurrent identical commands commit once",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-FAULT-02",
+    "group": "FAULT",
+    "scenario": "different_keys",
+    "expected": "Concurrent competing commands have one winner",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-FAULT-03",
+    "group": "FAULT",
+    "scenario": "late_answer",
+    "expected": "Late answer does not replace current version",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-FAULT-04",
+    "group": "FAULT",
+    "scenario": "db_unavailable",
+    "expected": "Unavailable database does not return a fabricated result",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-FAULT-05",
+    "group": "FAULT",
+    "scenario": "queue_full",
+    "expected": "Queue admission honors bound",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-FAULT-06",
+    "group": "FAULT",
+    "scenario": "worker_crash",
+    "expected": "Expired lease resumes committed assessment once",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-FAULT-07",
+    "group": "FAULT",
+    "scenario": "provider_timeout",
+    "expected": "Slow local provider returns safe fallback within deadline",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-FAULT-08",
+    "group": "FAULT",
+    "scenario": "restore",
+    "expected": "Two owned database restores preserve rights retention and replay",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-GATE-01",
+    "group": "GATE",
+    "scenario": "missing_file",
+    "expected": "Missing evidence blocks release",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-GATE-02",
+    "group": "GATE",
+    "scenario": "wrong_hash",
+    "expected": "Mutated evidence blocks release",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-GATE-03",
+    "group": "GATE",
+    "scenario": "stale_commit",
+    "expected": "Evidence from different source commit blocks release",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-GATE-04",
+    "group": "GATE",
+    "scenario": "required_skip",
+    "expected": "Skipped required test blocks release",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-GATE-05",
+    "group": "GATE",
+    "scenario": "missing_gate",
+    "expected": "Manifest cannot remove a required gate",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-GATE-06",
+    "group": "GATE",
+    "scenario": "outside_root",
+    "expected": "Evidence path cannot escape root",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-GATE-07",
+    "group": "GATE",
+    "scenario": "synthetic_quality",
+    "expected": "Synthetic evidence cannot qualify production",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  },
+  {
+    "id": "B11-GATE-08",
+    "group": "GATE",
+    "scenario": "performance_denominator",
+    "expected": "Performance without locked 1000 requests is rejected",
+    "provenance": "SYNTHETIC_OWN_TEST",
+    "input_profile": "case-input-0.1.0",
+    "stop": "first assertion mismatch",
+    "future_data_allowed": false
+  }
+]
