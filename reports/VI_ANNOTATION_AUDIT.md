@@ -22,13 +22,18 @@ Kiểm tra trùng khớp **văn bản chuẩn hóa chính xác** (`lower` + coll
 
 ## 2. Kết quả tách riêng từng Model (KHÔNG gộp chéo chất lượng M2 với tốc độ M1)
 
-- **Ứng viên tích hợp đề xuất (giữ mặc định TẮT, `EXPERIMENT_ONLY`):** **`M2 BamiBERT v10`** (`scriptVersionId=386348759`, `m2_bamibert_ht512_lr2e5` + `temperature_scaling T=1.0`). **Chưa đo hiệu năng CPU/ONNX** (`max_cpu_p95_ms <= 50.0` chưa kiểm chứng).
+- **Ứng viên tích hợp đề xuất (giữ mặc định TẮT, `EXPERIMENT_ONLY`):** **`M2 BamiBERT v10`** (`scriptVersionId=386348759`, `m2_bamibert_ht512_lr2e5` + `temperature_scaling T=1.0`), đã đóng gói đầy đủ tại `artifacts/ml_vi_v3/m2_bamibert_v10_selected/` (`model.safetensors` `411.83 MB`, `onnx/model.onnx` `412.09 MB`, `tokenizer.json`, `calibrator.json`, `manifest.json` khớp SHA-256).
+  - **Parity ONNX vs Kaggle GPU (`reference_io.json`, n=10):** `max_abs_diff = 1.647e-06`.
+  - **Hiệu năng CPU thực tế (`onnxruntime` `CPUExecutionProvider`):**
+    - *Dynamic seq (100 calls):* `P50 = 46.55 ms`, **`P95 = 124.75 ms`** (**vượt ngưỡng `max_cpu_p95_ms <= 50.0 ms`**), `mean = 56.10 ms`.
+    - *Pad-512 cố định (30 calls):* `P50 = 667.02 ms`, `P95 = 884.37 ms`.
+    - *RAM (process RSS):* trước khi nạp `45.3 MB` → sau khi nạp `model.onnx` **`451.0 MB`** (`delta = +405.7 MB`, `peak = 508.8 MB`).
 - **Nhánh baseline CPU nhẹ (chưa đạt đủ ngưỡng chất lượng):** **`M1-VI v3`** (`artifacts/ml_vi_v3/m1_vi_v3_selected`, `CPU P50 = 1.745 ms`, `P95 = 3.546 ms`, `peak = 0.106 MB`): chưa đạt `Recall@0.58 >= 0.75` trên `t_166_gold` (`0.7368`) và vượt `FPR@0.80 <= 0.03` (`0.0667`), `ECE <= 0.05` (`0.0816`) trên `adv_48_gold`.
 
 | Model & Tập đánh giá | Macro-F1 (@0.50) | PR-AUC | Recall (@0.58) | FPR (@0.58) | FPR (@0.80) | ECE-10 | Coverage | Runtime đo được |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`M2 v10`** · `t_166_gold` (`n=166`) | `0.9276` (`FP=1, FN=7`) | `0.9830` | `0.7895` | `0.0078` | `0.0000` | `0.0351` | `0.9940` | GPU T4 x2 (`572.1s`), **chưa đo CPU** |
-| **`M2 v10`** · `adv_48_gold` (`n=48`) | `0.9775` (`FP=0, FN=1`) | `1.0000` | `0.9444` | `0.0000` | `0.0000` | `0.0350` | `0.9792` | GPU T4 x2, **chưa đo CPU** |
+| **`M2 v10`** · `t_166_gold` (`n=166`) | `0.9276` (`FP=1, FN=7`) | `0.9830` | `0.7895` | `0.0078` | `0.0000` | `0.0351` | `0.9940` | CPU ONNX dyn `P95 = 124.75 ms`, RSS `451 MB` |
+| **`M2 v10`** · `adv_48_gold` (`n=48`) | `0.9775` (`FP=0, FN=1`) | `1.0000` | `0.9444` | `0.0000` | `0.0000` | `0.0350` | `0.9792` | CPU ONNX dyn `P95 = 124.75 ms`, RSS `451 MB` |
 | `M1-VI v3` · `t_166_gold` (`n=166`) | `0.9095` (`FP=2, FN=8`) | `0.9678` | `0.7368` | `0.0156` | `0.0000` | `0.0472` | `0.9759` | CPU `P95 = 3.546 ms` |
 | `M1-VI v3` · `adv_48_gold` (`n=48`) | `0.8901` (`FP=2, FN=3`) | `0.9510` | `0.8889` | `0.0667` | `0.0667` | `0.0816` | `0.9792` | CPU `P95 = 3.546 ms` |
 
@@ -44,6 +49,8 @@ Kiểm tra trùng khớp **văn bản chuẩn hóa chính xác** (`lower` + coll
   - `unaccented_teencode` (`n=6`, `4+/2-`): `Macro-F1 = 0.4857`, `FPR = 0.0`
   - `vi_sms_real_benign` (`n=90`, `0+/90-`): `FPR = 0.0` | `vi_sms_real_scam` (`n=16`, `16+/0-`): `16` dương
   - `vnphish_benign` (`n=20`, `0+/20-`): `FPR = 0.0` | `vnphish_zalo_social_engineering` (`n=10`, `10+/0-`): `10` dương
-- **Hai lát cắt bắt buộc trong `acceptance_policy.json` chưa xuất riêng trong file kết quả M2:**
-  - `short_lt_15w`: hiện chỉ có `n = 3` mẫu trong `t_166_gold` và `n = 0` trong `adv_48_gold`.
-  - `vi_or_mixed`: `n = 160` trong `t_166_gold` và `n = 48` trong `adv_48_gold` (chưa tách metric riêng trong `m2_bamibert_eval_results.json`).
+- **Hai lát cắt bắt buộc trong `acceptance_policy.json` (đo trực tiếp trên `M2 v10 ONNX`):**
+  - `vi_or_mixed` trên `t_166_gold` (`n=107`, `37+/70-`): `Macro-F1 = 0.9138`, `PR-AUC = 0.9830`, `Recall@0.58 = 0.7838`, `FPR@0.58 = 0.0143`, `FPR@0.80 = 0.0000`, `ECE-10 = 0.0640` (`> 0.05`), `Coverage = 0.9907`.
+  - `vi_or_mixed` trên `adv_48_gold` (`n=48`, `18+/30-`): `Macro-F1 = 0.9775`, `PR-AUC = 1.0000`, `Recall@0.58 = 0.9444`, `FPR@0.58 = 0.0000`, `FPR@0.80 = 0.0000`, `ECE-10 = 0.0350`, `Coverage = 0.9792`.
+  - `short_lt_15w` trên `t_166_gold` (`n=3`, `0+/3-`): `Macro-F1 = UNDEFINED`, `Recall@0.58 = UNDEFINED`, `FPR@0.58 = 0.0000`, `FPR@0.80 = 0.0000`, `ECE-10 = 0.0218` (cỡ mẫu quá nhỏ, 0 mẫu dương → cần bổ sung mẫu `< 15` từ nếu muốn đánh giá lát cắt này).
+  - `short_lt_15w` trên `adv_48_gold`: `support = 0`.
