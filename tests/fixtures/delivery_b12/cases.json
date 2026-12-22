@@ -1,0 +1,422 @@
+[
+  {
+    "id": "B12-01-01",
+    "group": "observation",
+    "scenario": "empty_denominator",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-01-02",
+    "group": "observation",
+    "scenario": "no_label_no_accuracy",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-01-03",
+    "group": "observation",
+    "scenario": "nineteen_low_sample",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-01-04",
+    "group": "observation",
+    "scenario": "twenty_ready",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-01-05",
+    "group": "observation",
+    "scenario": "five_percent_boundary",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-01-06",
+    "group": "observation",
+    "scenario": "over_five_percent",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-01-07",
+    "group": "observation",
+    "scenario": "p95_boundary",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-01-08",
+    "group": "observation",
+    "scenario": "p95_over_boundary",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-01-09",
+    "group": "observation",
+    "scenario": "raw_errors_retained",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-01-10",
+    "group": "observation",
+    "scenario": "disabled_ai_not_run",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-02-01",
+    "group": "pause",
+    "scenario": "default_paused",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-02-02",
+    "group": "pause",
+    "scenario": "resume_epoch",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-02-03",
+    "group": "pause",
+    "scenario": "pause_epoch",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-02-04",
+    "group": "pause",
+    "scenario": "late_commit",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-02-05",
+    "group": "pause",
+    "scenario": "two_connections",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-02-06",
+    "group": "pause",
+    "scenario": "replay_authority",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-02-07",
+    "group": "pause",
+    "scenario": "control_idempotency",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-02-08",
+    "group": "pause",
+    "scenario": "stale_control",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-02-09",
+    "group": "pause",
+    "scenario": "lease_expired",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-02-10",
+    "group": "pause",
+    "scenario": "resume_no_activation",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-03-01",
+    "group": "access",
+    "scenario": "owner_denied_control",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-03-02",
+    "group": "access",
+    "scenario": "ops_read_only",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-03-03",
+    "group": "access",
+    "scenario": "revoked_operator",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-03-04",
+    "group": "access",
+    "scenario": "expired_operator",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-03-05",
+    "group": "access",
+    "scenario": "raw_table_denied",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-03-06",
+    "group": "access",
+    "scenario": "event_append_only",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-03-07",
+    "group": "access",
+    "scenario": "read_while_paused",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-03-08",
+    "group": "access",
+    "scenario": "delete_while_paused",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-03-09",
+    "group": "access",
+    "scenario": "history_preserved",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-03-10",
+    "group": "access",
+    "scenario": "no_quota_reset",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-04-01",
+    "group": "restore",
+    "scenario": "backup_before_delete",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-04-02",
+    "group": "restore",
+    "scenario": "backup_before_revoke",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-04-03",
+    "group": "restore",
+    "scenario": "missing_registry",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-04-04",
+    "group": "restore",
+    "scenario": "wrong_hash",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-04-05",
+    "group": "restore",
+    "scenario": "wrong_watermark",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-04-06",
+    "group": "restore",
+    "scenario": "stale_registry",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-04-07",
+    "group": "restore",
+    "scenario": "wrong_binding",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-04-08",
+    "group": "restore",
+    "scenario": "target_paused",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-04-09",
+    "group": "restore",
+    "scenario": "two_independent_drills",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-04-10",
+    "group": "restore",
+    "scenario": "no_shared_kn_delete",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-05-01",
+    "group": "feedback",
+    "scenario": "quarantine",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-05-02",
+    "group": "feedback",
+    "scenario": "no_auto_train",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-05-03",
+    "group": "feedback",
+    "scenario": "no_auto_reindex",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-05-04",
+    "group": "feedback",
+    "scenario": "no_auto_prompt",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-05-05",
+    "group": "feedback",
+    "scenario": "no_auto_publish",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-05-06",
+    "group": "feedback",
+    "scenario": "incident_open",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-05-07",
+    "group": "feedback",
+    "scenario": "incident_contained",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-05-08",
+    "group": "feedback",
+    "scenario": "unverified_close_denied",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-05-09",
+    "group": "feedback",
+    "scenario": "revision_conflict",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-05-10",
+    "group": "feedback",
+    "scenario": "verified_resolve",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-06-01",
+    "group": "rehearsal",
+    "scenario": "protocol_locked",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-06-02",
+    "group": "rehearsal",
+    "scenario": "three_phases",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-06-03",
+    "group": "rehearsal",
+    "scenario": "twenty_minutes",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-06-04",
+    "group": "rehearsal",
+    "scenario": "end_paused",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-06-05",
+    "group": "rehearsal",
+    "scenario": "no_external_api",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-06-06",
+    "group": "rehearsal",
+    "scenario": "all_ai_off",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-06-07",
+    "group": "rehearsal",
+    "scenario": "source_sha_bound",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-06-08",
+    "group": "rehearsal",
+    "scenario": "evidence_hash_bound",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-06-09",
+    "group": "rehearsal",
+    "scenario": "required_case_missing",
+    "expected": "PASS",
+    "evidence_required": true
+  },
+  {
+    "id": "B12-06-10",
+    "group": "rehearsal",
+    "scenario": "production_ineligible",
+    "expected": "PASS",
+    "evidence_required": true
+  }
+]
