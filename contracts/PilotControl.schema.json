@@ -1,0 +1,38 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "enum": [
+        "PAUSE",
+        "RESUME"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "expected_epoch": {
+      "minimum": 0,
+      "title": "Expected Epoch",
+      "type": "integer"
+    },
+    "reason_code": {
+      "pattern": "^[A-Z][A-Z0-9_]{0,63}$",
+      "title": "Reason Code",
+      "type": "string"
+    },
+    "lease_seconds": {
+      "default": 1800,
+      "maximum": 1800,
+      "minimum": 1,
+      "title": "Lease Seconds",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "action",
+    "expected_epoch",
+    "reason_code"
+  ],
+  "title": "PilotControl",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

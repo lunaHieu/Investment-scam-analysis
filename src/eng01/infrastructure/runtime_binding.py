@@ -23,3 +23,9 @@ class ReleaseBoundCoreStore:
         return self.store._query('SELECT eng01_runtime_core_commit(:credential,:request,:key,:hash,:expected,CAST(:snapshot AS jsonb),CAST(:receipt AS jsonb),CAST(:binding AS jsonb))',
             {'credential':credential,'request':request,'key':key,'hash':payload_hash,'expected':expected,
              'snapshot':json.dumps(snapshot,ensure_ascii=False,allow_nan=False),'receipt':json.dumps(receipt,ensure_ascii=False,allow_nan=False),'binding':json.dumps(self.binding)})
+
+    def admit(self):return self.store.admit()
+    def commit_guarded(self,epoch,request,credential,key,payload_hash,expected,snapshot,receipt):
+        return self.store._query('SELECT eng01_runtime_core_commit(:credential,:request,:key,:hash,:expected,CAST(:snapshot AS jsonb),CAST(:receipt AS jsonb),CAST(:binding AS jsonb))',
+            {'credential':credential,'request':request,'key':key,'hash':payload_hash,'expected':expected,
+             'snapshot':json.dumps(snapshot,ensure_ascii=False,allow_nan=False),'receipt':json.dumps(receipt,ensure_ascii=False,allow_nan=False),'binding':json.dumps(self.binding)},pilot_epoch=epoch)

@@ -64,3 +64,5 @@ from .batch import BatchDetail,BatchList,BatchRowResult,BatchRowReceipt,Operatio
 
 from .admin_workbench import AdminQuery,AdminPage,CatalogRecord,PolicyComparison
 from .release_evidence import ReleaseEvidence
+
+from .pilot_operations import PilotControl,PilotIncident

@@ -12,6 +12,8 @@ from eng01.infrastructure.postgres import ReleaseBoundCoreStore,PostgresReleaseA
 from eng01.application import ReleaseAdminService,BatchService,BatchWorker,OperationsService
 from eng01.application import ManagedKnowledgeRetriever,AdminWorkbenchService
 from eng01.infrastructure.postgres import PostgresAdminWorkbenchStore
+from eng01.application import PilotOperationsService
+from eng01.infrastructure.postgres import PostgresPilotOperationsStore
 from eng01.application import scenario_service
 from eng01.contracts import ProductReleaseManifest
 from eng01.infrastructure.postgres import PostgresBatchStore,PostgresOperationStore
@@ -60,7 +62,10 @@ def create_application(*, core_reference_override=None, core_reference_clock=Non
     capabilities.probe=lambda:check_database(settings)
     if core is not None:core.store=ReleaseBoundCoreStore(core.store,capabilities.release,managed_knowledge=True,allow_unmanaged=True)
     binding={'release_id':capabilities.release.release_id,'release_sha256':capabilities.release.review_digest(),'profile':capabilities.release.scope}
+    if settings.internal_pilot_enabled and not settings.backend_admin_enabled:
+        raise ValueError("Internal pilot requires admin operations")
     app=create_app(
+        pilot_operations_service=PilotOperationsService(PostgresPilotOperationsStore(lambda:make_engine(settings))) if settings.internal_pilot_enabled else None,
         health_service=HealthService(
             database_probe=lambda: check_database(settings), engine_version=__version__,
             extractor_version=extractor.version, rule_coverage=tuple(asdict(row) for row in extractor.readiness),
