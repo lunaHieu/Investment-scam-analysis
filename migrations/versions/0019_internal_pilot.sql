@@ -110,3 +110,33 @@ BEGIN
 END $$;
 CREATE TRIGGER pilot_batch_row BEFORE UPDATE ON batch_rows FOR EACH ROW EXECUTE FUNCTION eng01_pilot_batch_guard();
 REVOKE ALL ON FUNCTION eng01_pilot_batch_guard() FROM PUBLIC;
+
+CREATE FUNCTION eng01_pilot_erasure_event() RETURNS trigger
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public,pg_temp AS $$
+DECLARE s public.pilot_state%ROWTYPE;subject_id text;kind text;
+BEGIN
+ SELECT * INTO s FROM public.pilot_state WHERE singleton FOR SHARE;
+ IF NOT FOUND THEN IF TG_OP='DELETE' THEN RETURN OLD;END IF;RETURN NEW;END IF;
+ IF TG_TABLE_NAME='analysis_requests' THEN
+  subject_id:=encode(sha256(convert_to(OLD.request_id,'UTF8')),'hex');kind:='DELETE_CASE';
+ ELSE
+  IF NOT NEW.revoked OR OLD.revoked THEN RETURN NEW;END IF;
+  subject_id:=OLD.principal_id::text;kind:='REVOKE_PRINCIPAL';
+ END IF;
+ INSERT INTO public.pilot_events(action,subject,epoch,reason_code) VALUES(kind,subject_id,s.epoch,'RETENTION_AUTHORITY');
+ IF TG_OP='DELETE' THEN RETURN OLD;END IF;RETURN NEW;
+END $$;
+CREATE TRIGGER pilot_delete BEFORE DELETE ON analysis_requests FOR EACH ROW EXECUTE FUNCTION eng01_pilot_erasure_event();
+CREATE TRIGGER pilot_revoke BEFORE UPDATE OF revoked ON case_principals FOR EACH ROW EXECUTE FUNCTION eng01_pilot_erasure_event();
+REVOKE ALL ON FUNCTION eng01_pilot_erasure_event() FROM PUBLIC;
+
+CREATE FUNCTION eng01_pilot_initialize() RETURNS boolean
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,public,pg_temp AS $$
+BEGIN
+ PERFORM pg_advisory_xact_lock(1700120019);
+ INSERT INTO public.pilot_state(singleton) VALUES(true) ON CONFLICT DO NOTHING;
+ UPDATE public.pilot_state SET state='PAUSED',epoch=epoch+1,valid_until=clock_timestamp(),reason_code='PROCESS_START' WHERE singleton;
+ RETURN true;
+END $$;
+REVOKE ALL ON FUNCTION eng01_pilot_initialize() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION eng01_pilot_initialize() TO eng01_app;
