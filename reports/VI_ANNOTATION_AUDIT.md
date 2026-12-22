@@ -11,6 +11,7 @@ Kiểm tra trùng lặp văn bản chuẩn hóa (`lower` + collapse whitespace +
 | Tập Gold (2 người thật) | Số mẫu | `kappa` IAA | Trùng `train` (461) | Trùng `val` (124) | Trùng `cal` (83) | Trạng thái Benchmark |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
 | `t_166_gold` (`T_166_gold_adjudicated.csv`) | 166 (`38+/128-`) | `0.9666` | **0** | **0** | **0** | **VALID_CLEAN_BENCHMARK (0% leak)** |
+| `adv_48_gold` (`adv_48_gold.csv`) | 48 (`18+/30-`) | `1.0000` | **0** | **0** | **0** | **VALID_CLEAN_ADVERSARIAL (0% leak)** |
 | `vi_36_gold` (`VI_36_gold_adjudicated.csv`) | 36 (`14+/22-`) | `0.9436` | **18** | **3** | **2** | **EXCLUDED_LEAKED (23/36 = 63.9% trùng tập học; chỉ 13 mẫu unseen)** |
 
 > [!WARNING]
@@ -22,8 +23,9 @@ Kiểm tra trùng lặp văn bản chuẩn hóa (`lower` + collapse whitespace +
 
 | Model | Macro-F1 (@0.50) | Recall (@0.58) | FPR (@0.58) | FPR (@0.80) | ECE-10 | Coverage | Cờ chất lượng |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| `M1-VI v2` (`m1_vi_v2_selected`) | `0.8995` (`FP=7, FN=5`) | `0.8158` | `0.0469` (`FP=6`) | `0.0156` (`FP=2`) | — | `0.9699` | `EXPERIMENT_ONLY` |
-| `M2 BamiBERT v7` (`scriptVersionId=386233415`, `raw T=1.0`) | `0.9210` (`FP=3, FN=6`) | `0.8421` | `0.0234` (`FP=3`) | `0.0156` (`FP=2`) | `0.0356` | `1.0000` | **`OVERCONFIDENT_COVERAGE_1_0`** |
+| `M1-VI v2` (`m1_vi_v2_selected`) on `t_166_gold` | `0.8995` (`FP=7, FN=5`) | `0.8158` | `0.0469` (`FP=6`) | `0.0156` (`FP=2`) | — | `0.9699` | `EXPERIMENT_ONLY` |
+| `M1-VI v2` (`m1_vi_v2_selected`) on `adv_48_gold` | `0.7078` (`FP=12, FN=2`) | `0.8333` | `0.2667` (`FP=8`) | `0.1333` (`FP=4`) | — | `0.8750` | `FAILS_ADVERSARIAL_FPR` |
+| `M2 BamiBERT v7` (`scriptVersionId=386233415`, `raw T=1.0`) on `t_166_gold` | `0.9210` (`FP=3, FN=6`) | `0.8421` | `0.0234` (`FP=3`) | `0.0156` (`FP=2`) | `0.0356` | `1.0000` | **`OVERCONFIDENT_COVERAGE_1_0`** |
 
 ### Tự đánh giá lại sau Bước 1
 1. **Điểm tốt:** Trên tập sạch `t_166_gold`, `M2 BamiBERT v7` vượt `M1-VI v2` về `Macro-F1` (`0.9210` vs `0.8995`) và giảm nửa `FPR@0.58` (`0.0234` vs `0.0469`).
