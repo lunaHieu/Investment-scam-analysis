@@ -184,9 +184,14 @@ def run_m2_experiment(
                 opt.step()
         train_sec = time.perf_counter() - t_start
 
-        def predict_logits_diff(texts: list[str]) -> np.ndarray:
-            model.eval()
-            enc = head_tail_encode(tokenizer, texts, max_length=max_len)
+        def predict_logits_diff(
+            texts: list[str],
+            _model: Any = model,
+            _tok: Any = tokenizer,
+            _max_len: int = max_len,
+        ) -> np.ndarray:
+            _model.eval()
+            enc = head_tail_encode(_tok, texts, max_length=_max_len)
             ds = TensorDataset(
                 torch.tensor(enc["input_ids"], dtype=torch.long),
                 torch.tensor(enc["attention_mask"], dtype=torch.long),
@@ -195,7 +200,7 @@ def run_m2_experiment(
             diffs: list[np.ndarray] = []
             with torch.no_grad():
                 for ids, mask in dl:
-                    logits = model(input_ids=ids.to(device), attention_mask=mask.to(device)).logits
+                    logits = _model(input_ids=ids.to(device), attention_mask=mask.to(device)).logits
                     diffs.append((logits[:, 1] - logits[:, 0]).detach().cpu().numpy())
             return np.concatenate(diffs, axis=0).astype(np.float64)
 
