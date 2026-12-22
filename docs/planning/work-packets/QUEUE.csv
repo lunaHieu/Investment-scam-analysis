@@ -67,6 +67,6 @@ B11.01,Chốt bằng chứng và CI,"Cả bốn khối, BE điều phối",B01.0
 B11.02,Đánh giá toàn luồng,"Cả bốn khối, BE điều phối",B11.01,FULL,VAL-03 CAS-07,system-eval,SOFTWARE_VERIFIED_INTERNAL,163bffd,reports/B11_IMPLEMENTATION.md
 B11.03,Diễn tập phục hồi,"Cả bốn khối, BE điều phối",B11.02,PG,BE-07 VAL-07,restore,SOFTWARE_VERIFIED_INTERNAL,163bffd,reports/B11_IMPLEMENTATION.md
 B11.04,Gói bàn giao,"Cả bốn khối, BE điều phối",B11.03,DOC,VAL-04 VAL-05 INT-03,release-review,SOFTWARE_VERIFIED_INTERNAL,163bffd,reports/B11_IMPLEMENTATION.md
-B12.01,Theo dõi sau phát hành,"Cả bốn khối, owner vận hành",B11.04,PY,BE-10,monitoring,PLANNED,,
-B12.02,Thu hồi và xóa,"Cả bốn khối, owner vận hành",B12.01,PG,BE-06,forget,PLANNED,,
-B12.03,Đóng vòng cải tiến,"Cả bốn khối, owner vận hành",B12.02,DOC,VAL-07,runbook,PLANNED,,
+B12.01,Theo dõi sau phát hành,"Cả bốn khối, owner vận hành",B11.04,PY,BE-10,monitoring,INTERNAL_REHEARSAL_VERIFIED,74e2bf4128d18b36b303d1561b4a5b8b5a4bc229,reports/B12_IMPLEMENTATION.md
+B12.02,Thu hồi và xóa,"Cả bốn khối, owner vận hành",B12.01,PG,BE-06,forget,INTERNAL_REHEARSAL_VERIFIED,74e2bf4128d18b36b303d1561b4a5b8b5a4bc229,reports/B12_IMPLEMENTATION.md
+B12.03,Đóng vòng cải tiến,"Cả bốn khối, owner vận hành",B12.02,DOC,VAL-07,runbook,INTERNAL_REHEARSAL_VERIFIED,74e2bf4128d18b36b303d1561b4a5b8b5a4bc229,reports/B12_IMPLEMENTATION.md

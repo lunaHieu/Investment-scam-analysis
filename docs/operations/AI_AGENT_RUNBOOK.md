@@ -39,3 +39,15 @@ Keep feedback in quarantine until an assigned reviewer confirms it. Preserve the
 ## Acceptance boundary
 
 A completed synthetic rehearsal establishes internal software operation only. Human usability, real model quality, field drift, external integrations and production activation remain separate acceptance work.
+
+## Reproduce the committed candidate
+
+Use the existing pinned Python environment with Docker Desktop and the cached project image ready. Commit source changes first and choose a new output directory. The runner uses its own checkout imports, exports the commit, strips provider credentials, and creates owned test databases.
+
+```powershell
+.venv/Scripts/python.exe scripts/check_b12.py --output reports/local/b12-rehearsal-001
+```
+
+The opt-in server setting is ENG01_INTERNAL_PILOT_ENABLED. Its default is false. It requires backend admin operations and migration0019. The runner enables it only in its isolated profile. Keep real environment files and databases unchanged when reproducing this rehearsal.
+
+Runtime engine factories use NullPool to release connections at transaction end. This avoids accumulating idle pools across short-lived applications and stores. The non-model latency gate is rerun with this behavior. A future connection reuse change must preserve lifecycle cleanup and pass the same performance and concurrency checks.

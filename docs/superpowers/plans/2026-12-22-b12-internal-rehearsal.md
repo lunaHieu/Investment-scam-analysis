@@ -1,8 +1,8 @@
 # B12 — Internal Rehearsal Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. Thực hiện trọn block, commit nhỏ; báo cáo một lần khi kết thúc, không xin duyệt từng bước.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking. Thực hiện trọn block, commit nhỏ; báo cáo một lần khi kết thúc, không xin duyệt từng bước.
 
-**Trạng thái:** PROPOSED — chờ chủ dự án duyệt. Ngày22/12/2026. Baseline nhánh CORE `9d25e4c`; B11 đã kiểm source `163bffd`.
+**Trạng thái:** APPROVED_IN_CHAT — đã được chủ dự án duyệt và triển khai. Ngày22/12/2026. Baseline nhánh CORE `9d25e4c`; B11 đã kiểm source `163bffd`.
 
 **Goal:** Diễn tập một vòng vận hành nội bộ từ quan sát, phát hiện sự cố, tạm dừng, xử lý thu hồi/xóa, phục hồi đến review cải tiến và đóng phiên, có bằng chứng từ API/FE/worker/DB thật trên dữ liệu tổng hợp.
 
@@ -88,11 +88,11 @@ Contract do Python sở hữu, schema/OpenAPI sinh bằng công cụ hiện có.
 - Store thực hiện quyền, CAS và event trong DB; guard lấy admission epoch và kiểm lại nguyên tử khi commit. Không dựa vào cache trong một process để quyết định.
 - Pilot summary tách dữ liệu thực/fixture/unavailable; không sửa định nghĩa raw operations metric hiện có.
 
-- [ ] Khóa protocol,60ca mới và cohort/expected status trước khi chạy. Chia6nhóm×10: quan sát; pause/epoch; owner/TTL/xóa; revoke/restore; feedback/review; diễn tập/gate. Mỗi ca có bước, expected, evidence và điểm dừng riêng; không tính thành cỡ mẫu chất lượng AI.
-- [ ] Viết và thấy fail các test `test_b12_unlabelled_drift_not_called_accuracy_drop`, `test_b12_empty_window_keeps_null_denominator`, `test_b12_pause_wins_against_late_commit`, `test_b12_two_processes_share_pause_epoch`, `test_b12_replay_rechecks_authority_while_paused`, `test_b12_control_retry_cannot_reset_quota`.
-- [ ] Triển khai migration additive, contracts/service/store/API, guard và phần UI tối thiểu. Chứng minh history không đổi và không có đường bật AI khi RESUME.
-- [ ] Kiểm lại alert threshold bằng các mốc19/20mẫu,5%/hơn5%,500ms/hơn500ms; thời gian từ server, không phụ thuộc đồng hồ trình duyệt.
-- [ ] Chạy unit, architecture, PostgreSQL hai kết nối/hai app, schema, frontend check/test/build và browser User/Admin cần thiết. Commit riêng control/monitoring và UI khi đã đạt.
+- [x] Khóa protocol,60ca mới và cohort/expected status trước khi chạy. Chia6nhóm×10: quan sát; pause/epoch; owner/TTL/xóa; revoke/restore; feedback/review; diễn tập/gate. Mỗi ca có bước, expected, evidence và điểm dừng riêng; không tính thành cỡ mẫu chất lượng AI.
+- [x] Viết và thấy fail các test `test_b12_unlabelled_drift_not_called_accuracy_drop`, `test_b12_empty_window_keeps_null_denominator`, `test_b12_pause_wins_against_late_commit`, `test_b12_two_processes_share_pause_epoch`, `test_b12_replay_rechecks_authority_while_paused`, `test_b12_control_retry_cannot_reset_quota`.
+- [x] Triển khai migration additive, contracts/service/store/API, guard và phần UI tối thiểu. Chứng minh history không đổi và không có đường bật AI khi RESUME.
+- [x] Kiểm lại alert threshold bằng các mốc19/20mẫu,5%/hơn5%,500ms/hơn500ms; thời gian từ server, không phụ thuộc đồng hồ trình duyệt.
+- [x] Chạy unit, architecture, PostgreSQL hai kết nối/hai app, schema, frontend check/test/build và browser User/Admin cần thiết. Commit riêng control/monitoring và UI khi đã đạt.
 
 **Expected:** PAUSE đã được DB xác nhận thì không commit kết quả mới với epoch cũ; request được phát sau receipt PAUSE bị chặn. Trong môi trường thử, receipt PAUSE≤3giây. Read/delete/revoke đúng quyền còn hoạt động. Không mất P1/lịch sử/quota và không có báo cáo chất lượng giả.
 
@@ -104,15 +104,15 @@ Contract do Python sở hữu, schema/OpenAPI sinh bằng công cụ hiện có.
 - Delete/revoke thành công ghi event metadata trong cùng giao dịch với thay đổi nghiệp vụ. Không xuất dữ kiện xóa ra log. Không áp cascade xóa mất audit bắt buộc.
 - `reconcile_pilot_restore(..., journal, expected_watermark)` chỉ trả READY khi migration/profile/pins, chủ sở hữu, hạn và registry xóa/thu hồi mới nhất đã được đối chiếu. READY không đồng nghĩa tự RESUME.
 
-- [ ] Viết và thấy fail ca backup trước delete/revoke, cache đã mở, job đang chạy, câu trả lời muộn và quyền bị rút sau snapshot.
-- [ ] Lập ma trận các bản sao thực có trong hệ thống: case/source/fact/memory, assessment/core snapshot, kết quả batch, index/vector thuộc case nếu có, cache/FE, telemetry và file thử. Tách global legal KN khỏi dữ liệu của case; không xóa KN dùng chung vì xóa một hồ sơ.
-- [ ] Kiểm ngăn đọc ngay sau delete/revoke; sau tối đa2lượt sweep có giới hạn thì raw/derived đang hoạt động được purge theo policy. Không kéo dài TTL hoặc xóa metadata audit còn phải giữ.
-- [ ] Dùng dữ liệu/vector tổng hợp trong DB test để kiểm cascade mà không bật dense index hoặc chạy encoder. Chỗ không có bản sao phải ghi NOT_APPLICABLE kèm bằng chứng, không dựng thêm kho để được tick.
-- [ ] Xuất registry xóa/thu hồi metadata hiện hành ra vùng quản trị riêng trên E, nằm ngoài dump cũ. Snapshot gắn pilot/epoch/watermark/hash; chụp khi đã pause, kiểm watermark chưa đổi trước cutover. Không lấy registry trong chính backup cũ làm căn cứ mới nhất.
-- [ ] Thực hiện2vòng restore độc lập sang DB mới: áp registry mới, purge/deny bản bị xóa/thu hồi, kiểm history/owner/TTL/replay rồi mới đánh dấu có thể xem xét resume. Thiếu registry, sai hash/watermark, sai release hoặc không xác nhận được tính hiện hành thì NO_GO.
-- [ ] Cutover diễn ra trong maintenance barrier: dừng listener/worker phía cũ, chờ giao dịch đang chạy kết thúc có hạn, xác nhận lại watermark và giữ DB đích PAUSED. Chỉ sau đối chiếu mới cho listener đích phục vụ. Không coi hash là bằng chứng độc lập rằng registry đã mới nhất.
-- [ ] Kiểm lỗi giữa delete và event để bảo đảm cùng rollback hoặc cùng commit. Nếu crash chưa có registry mới đủ căn cứ thì giữ dừng; không cam kết xóa mọi byte trong backup bất biến.
-- [ ] Commit theo từng nhóm sửa đã có test; giữ dump/test artifacts riêng và cleanup chỉ tài nguyên đã xác nhận thuộc runner.
+- [x] Viết và thấy fail ca backup trước delete/revoke, cache đã mở, job đang chạy, câu trả lời muộn và quyền bị rút sau snapshot.
+- [x] Lập ma trận các bản sao thực có trong hệ thống: case/source/fact/memory, assessment/core snapshot, kết quả batch, index/vector thuộc case nếu có, cache/FE, telemetry và file thử. Tách global legal KN khỏi dữ liệu của case; không xóa KN dùng chung vì xóa một hồ sơ.
+- [x] Kiểm ngăn đọc ngay sau delete/revoke; sau tối đa2lượt sweep có giới hạn thì raw/derived đang hoạt động được purge theo policy. Không kéo dài TTL hoặc xóa metadata audit còn phải giữ.
+- [x] Dùng dữ liệu/vector tổng hợp trong DB test để kiểm cascade mà không bật dense index hoặc chạy encoder. Chỗ không có bản sao phải ghi NOT_APPLICABLE kèm bằng chứng, không dựng thêm kho để được tick.
+- [x] Xuất registry xóa/thu hồi metadata hiện hành ra vùng quản trị riêng trên E, nằm ngoài dump cũ. Snapshot gắn pilot/epoch/watermark/hash; chụp khi đã pause, kiểm watermark chưa đổi trước cutover. Không lấy registry trong chính backup cũ làm căn cứ mới nhất.
+- [x] Thực hiện2vòng restore độc lập sang DB mới: áp registry mới, purge/deny bản bị xóa/thu hồi, kiểm history/owner/TTL/replay rồi mới đánh dấu có thể xem xét resume. Thiếu registry, sai hash/watermark, sai release hoặc không xác nhận được tính hiện hành thì NO_GO.
+- [x] Cutover diễn ra trong maintenance barrier: dừng listener/worker phía cũ, chờ giao dịch đang chạy kết thúc có hạn, xác nhận lại watermark và giữ DB đích PAUSED. Chỉ sau đối chiếu mới cho listener đích phục vụ. Không coi hash là bằng chứng độc lập rằng registry đã mới nhất.
+- [x] Kiểm lỗi giữa delete và event để bảo đảm cùng rollback hoặc cùng commit. Nếu crash chưa có registry mới đủ căn cứ thì giữ dừng; không cam kết xóa mọi byte trong backup bất biến.
+- [x] Commit theo từng nhóm sửa đã có test; giữ dump/test artifacts riêng và cleanup chỉ tài nguyên đã xác nhận thuộc runner.
 
 **Expected:**0lỗi tái truy cập hoặc sống lại dữ liệu/quyền sau restore;2/2vòng đạt và≤30phút/vòng. Chỉ công nhận boundary DB/cache/file thử đã quan sát, không chứng nhận physical erasure hoặc khôi phục khi đồng thời mất cả registry hiện hành.
 
@@ -124,15 +124,15 @@ Contract do Python sở hữu, schema/OpenAPI sinh bằng công cụ hiện có.
 
 Full regression của source mới chạy với policy/inventory B12 bao gồm test mới. Bằng chứng B11 cũ tiếp tục kiểm bằng checker trong archive B11; không sửa inventory cũ hoặc ẩn test mới để ép profile B11 nhận source khác.
 
-- [ ] Giữ bộ60ca đã khóa từ B12.01; bổ sung regression dev riêng khi tìm lỗi, không đổi expected để lấy PASS. Mọi required test có identity duy nhất; required skip, evidence sai SHA/hash, dùng nhầm policy hoặc thiếu giai đoạn diễn tập đều chặn.
-- [ ] Viết test `test_b12_feedback_quarantine_before_training_or_kn`, `test_b12_retrain_reindex_prompt_change_requires_fresh_eval_and_approval`, `test_b12_resume_does_not_activate_disabled_components`, `test_b12_pilot_cannot_claim_human_or_model_quality` và kiểm receipt/gate không nhận report cũ.
-- [ ] Chạy một phiên20phút thật trên API/FE/worker/DB riêng, với schedule đã khóa:5phút bình thường,5phút lỗi/containment,10phút phục hồi và kiểm lại. Probe tối đa1request/10giây, thêm thao tác nghiệp vụ cố định; không kéo dài run để thay mẫu xấu bằng mẫu đẹp.
-- [ ] Luồng chính: nhập case→CORE thiếu thành phần→bổ sung/UNKNOWN→history→feedback→reviewer cách ly; ops nhận incident→PAUSE→thu hồi nguồn/xóa case thử→reconcile/restore→kiểm lại→RESUME có điều kiện→đóng phiên PAUSED. P1 không bị feedback sửa.
-- [ ] Ghi rõ phần thực sự do automation/browser thực hiện, không giả có người tham gia. Thành phần DB bị ngắt có thể không ghi trace DB; phải ghi TRACE_UNAVAILABLE trong bằng chứng bên runner và đối chiếu sau phục hồi, không bịa trace.
-- [ ] Diễn tập rollback một candidate metadata đã đổi trong DB riêng và phiên bản schema thử; binding/quality/approval không phù hợp thì giữ no-go. Không hạ version DB hay release thật.
-- [ ] Chạy lại benchmark API không model1.000request theo protocol B11, cùng concurrency2/warmup20/bootstrap1.000; có pilot guard bật trong profile riêng. P95 và cận trên95%≤500ms, lỗi bất ngờ và cận trên95%≤1%; không trộn request cố tình gây lỗi vào benchmark không lỗi. Giữ mọi quan sát của mỗi run.
-- [ ] Runbook có vai trò điều hành/reviewer/owner, bảng mã lỗi, pause/resume, quyền/retention, backup/restore, rollback, kết thúc phiên, xoay quyền và điều kiện decommission. Khóa đường thay đổi: data/nhãn→B01; luật→B02; ML/fusion→B03; encoder/index→B04; retrieval→B05; Agent→B06; LLM/prompt→B07; contract/runtime→B08. Đổi artifact phải eval và duyệt lại, không tự chạy các block đó.
-- [ ] Review độc lập một lần toàn nhánh; sửa lỗi bằng ca tái hiện; chạy toàn bộ trên archive commit cuối; commit nhỏ, đồng bộ backlog/HANDOFF và báo cáo một lần.
+- [x] Giữ bộ60ca đã khóa từ B12.01; bổ sung regression dev riêng khi tìm lỗi, không đổi expected để lấy PASS. Mọi required test có identity duy nhất; required skip, evidence sai SHA/hash, dùng nhầm policy hoặc thiếu giai đoạn diễn tập đều chặn.
+- [x] Viết test `test_b12_feedback_quarantine_before_training_or_kn`, `test_b12_retrain_reindex_prompt_change_requires_fresh_eval_and_approval`, `test_b12_resume_does_not_activate_disabled_components`, `test_b12_pilot_cannot_claim_human_or_model_quality` và kiểm receipt/gate không nhận report cũ.
+- [x] Chạy một phiên20phút thật trên API/FE/worker/DB riêng, với schedule đã khóa:5phút bình thường,5phút lỗi/containment,10phút phục hồi và kiểm lại. Probe tối đa1request/10giây, thêm thao tác nghiệp vụ cố định; không kéo dài run để thay mẫu xấu bằng mẫu đẹp.
+- [x] Luồng chính: nhập case→CORE thiếu thành phần→bổ sung/UNKNOWN→history→feedback→reviewer cách ly; ops nhận incident→PAUSE→thu hồi nguồn/xóa case thử→reconcile/restore→kiểm lại→RESUME có điều kiện→đóng phiên PAUSED. P1 không bị feedback sửa.
+- [x] Ghi rõ phần thực sự do automation/browser thực hiện, không giả có người tham gia. Thành phần DB bị ngắt có thể không ghi trace DB; phải ghi TRACE_UNAVAILABLE trong bằng chứng bên runner và đối chiếu sau phục hồi, không bịa trace.
+- [x] Diễn tập rollback một candidate metadata đã đổi trong DB riêng và phiên bản schema thử; binding/quality/approval không phù hợp thì giữ no-go. Không hạ version DB hay release thật.
+- [x] Chạy lại benchmark API không model1.000request theo protocol B11, cùng concurrency2/warmup20/bootstrap1.000; có pilot guard bật trong profile riêng. P95 và cận trên95%≤500ms, lỗi bất ngờ và cận trên95%≤1%; không trộn request cố tình gây lỗi vào benchmark không lỗi. Giữ mọi quan sát của mỗi run.
+- [x] Runbook có vai trò điều hành/reviewer/owner, bảng mã lỗi, pause/resume, quyền/retention, backup/restore, rollback, kết thúc phiên, xoay quyền và điều kiện decommission. Khóa đường thay đổi: data/nhãn→B01; luật→B02; ML/fusion→B03; encoder/index→B04; retrieval→B05; Agent→B06; LLM/prompt→B07; contract/runtime→B08. Đổi artifact phải eval và duyệt lại, không tự chạy các block đó.
+- [x] Review độc lập một lần toàn nhánh; sửa lỗi bằng ca tái hiện; chạy toàn bộ trên archive commit cuối; commit nhỏ, đồng bộ backlog/HANDOFF và báo cáo một lần.
 
 ## 6. Tiêu chí nghiệm thu đề nghị duyệt cùng block
 
@@ -157,3 +157,7 @@ Không đạt cổng nào thì báo PARTIAL/NO_GO cùng minh chứng, không m�
 Đề nghị duyệt một lần: B12.01–03; API nội bộ opt-in; một migration additive; DB/container/ports thử riêng;60ca khóa trước chạy; phiên20phút;2restore; các ngưỡng ở mục6; quyền sửa tối thiểu các điểm admission/commit/retention cần chứng minh invariant. Không dependency mới, API ngoài hoặc ML thật.
 
 Sau block này mới xem xét người dùng thật, dữ liệu thật có quyền, tích hợp artifact ML, model/drift/grounding/cost thật, dashboard nâng cao, remote CI, MFI receiver và production activation. Các phần đó không được âm thầm cộng vào block đã duyệt.
+
+## Kết quả thực hiện
+
+INTERNAL_REHEARSAL_VERIFIED trên `74e2bf4128d18b36b303d1561b4a5b8b5a4bc229` ngày 23/12/2026. [Báo cáo](../../../reports/B12_IMPLEMENTATION.md) ghi cổng, ca còn lệch và giới hạn. Các tên test trong checklist được đối chiếu bằng hành vi và danh tính thực tại `tests/fixtures/delivery_b12/required_tests.json`. Luật, classifier, dense index và LLM giữ tắt.

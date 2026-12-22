@@ -1,3 +1,5 @@
+> B12.01–03 đã kiểm chạy thử nội bộ trên `74e2bf4`. 60/60 ca bắt buộc đạt, phiên 20 phút kết thúc PAUSED. Luật, classifier, dense index và LLM giữ tắt. Chất lượng AI, người dùng thật và production còn cổng riêng. [Báo cáo B12](../../reports/B12_IMPLEMENTATION.md). Các mốc bên dưới giữ làm lịch sử đối chiếu.
+
 > B11.01–04 đã kiểm phần mềm nội bộ trên `163bffd`.48/48ca,9/9gate đạt. Remote CI cấu hình chưa chạy; model quality/MFI live/pilot còn cổng riêng. [B11](../../reports/B11_IMPLEMENTATION.md).
 
 > B10 A01–A17 đã kiểm phần mềm nội bộ tại b4faf14 và giao diện39b1fb9. [Báo cáo](../../reports/B10_IMPLEMENTATION.md). Chất lượng model và vận hành production giữ cổng riêng.

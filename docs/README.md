@@ -1,3 +1,5 @@
+> B12.01–03 đã kiểm chạy thử nội bộ trên `74e2bf4`. 60/60 ca bắt buộc đạt, phiên 20 phút kết thúc PAUSED. Luật, classifier, dense index và LLM giữ tắt. Chất lượng AI, người dùng thật và production còn cổng riêng. [Báo cáo B12](../reports/B12_IMPLEMENTATION.md). Các mốc bên dưới giữ làm lịch sử đối chiếu.
+
 # Tài liệu ENG01
 
 **B11 · 22/12/2026:** [Báo cáo tích hợp phần mềm nội bộ](../reports/B11_IMPLEMENTATION.md), [kết quả từng ca](../reports/B11_CASE_RESULTS.csv) và [cổng còn mở](../reports/B11_GATE_RESULTS.json). Source đã kiểm163bffd; remote CI chưa chạy, các thành phần AI giữ tắt.
