@@ -9,32 +9,40 @@ from scripts.check_b11 import environment,preflight,frontend_names
 from scripts.b12_evidence import check_bundle,file_hash
 
 def dump(path,value):Path(path).write_text(json.dumps(value,indent=2)+'\n',encoding='utf8')
+DATABASE_STAGES=frozenset({'rehearsal','restore','performance','cases','postgres','browser'})
+def stage_command(python,name,args,output):
+    if name not in DATABASE_STAGES|{'unit'}:raise ValueError('Unknown test stage')
+    prefix=['scripts/check_core021.py','--log-dir',str(output/(name+'-db')),'--'] if name in DATABASE_STAGES else ['-m','pytest']
+    return python+prefix+args
+
 def execute(output,sha):
     env=environment();env.update(PYTHONPATH=os.pathsep.join((str(ROOT/'src'),str(ROOT))),PYTHONUTF8='1',ENG01_PROJECT_ROOT=str(ROOT),ENG01_B12_SOURCE_COMMIT=sha,ENG01_B12_EVIDENCE_DIR=str(output),ENG01_B11_SOURCE_COMMIT=sha,ENG01_B11_EVIDENCE_DIR=str(output),ENG01_LLM_EXPLANATIONS='false')
     dump(output/'environment.json',preflight(ROOT))
     lock=json.loads((ROOT/'tests/fixtures/delivery_b12/lock.json').read_text('utf8'))
     if file_hash(ROOT/'tests/fixtures/delivery_b12/cases.json')!=lock['sha256']:raise ValueError('Scenario lock mismatch')
     python=[sys.executable,'-B'];receipts={}
-    def run(name,args,db=False,extra=None):
+    def run(name,args,*,extra=None):
         xml=output/(name+'.xml');log=output/(name+'.log');started=time.monotonic()
-        command=python+(['scripts/check_core021.py','--log-dir',str(output/(name+'-db')),'--'] if db else ['-m','pytest'])+args+['--basetemp='+str(output/('tmp-'+name)),'--junitxml='+str(xml),'-o','junit_family=xunit1']
+        command=stage_command(python,name,args,output)+['--basetemp='+str(output/('tmp-'+name)),'--junitxml='+str(xml),'-o','junit_family=xunit1']
         with log.open('w',encoding='utf8') as f:r=subprocess.run(command,cwd=ROOT,env={**env,**(extra or {})},stdout=f,stderr=subprocess.STDOUT,timeout=2400)
         if r.returncode:raise RuntimeError(name+' failed; inspect '+str(log))
         tree=ET.parse(xml);cases=tree.findall('.//testcase')
         if not cases or tree.findall('.//failure') or tree.findall('.//error'):raise ValueError('Invalid test receipt '+name)
+        allowed=json.loads((ROOT/'tests/fixtures/delivery_b11/allowed_skips.json').read_text('utf8')).get(name,[])
+        if any(c.find('skipped') is not None and c.attrib.get('classname','')+'::'+c.attrib['name'] not in allowed for c in cases):raise ValueError('Required test skipped in '+name)
         identities=[c.attrib.get('classname','')+'::'+c.attrib['name'] for c in cases]
         if len(identities)!=len(set(identities)):raise ValueError('Duplicate test identity')
         doc=dict(status='PASS',exit_code=0,source_commit=sha,elapsed_s=time.monotonic()-started,count=len(cases),skipped=len(tree.findall('.//skipped')),test_identities=identities,junit=xml.name,junit_sha256=file_hash(xml),log=log.name,log_sha256=file_hash(log),command=command)
         dump(output/(name+'-receipt.json'),doc);receipts[name]=doc;print(name,'PASS',len(cases),flush=True)
         return doc
     # The real-time stage runs first so the final locked case checks can inspect it.
-    run('rehearsal',['tests/test_b12_rehearsal_postgres.py','-q'],True,{'ENG01_B12_REHEARSAL':'1'})
-    run('restore',['tests/test_b12_restore_postgres.py','-q'],True)
-    run('performance',['tests/test_b12_performance_postgres.py','-q'],True,{'ENG01_B11_BENCHMARK':'1'})
-    run('cases',['tests/test_delivery_b12.py','-q'],True,{'ENG01_B12_ACCEPTANCE':'1'})
+    run('rehearsal',['tests/test_b12_rehearsal_postgres.py','-q'],extra={'ENG01_B12_REHEARSAL':'1'})
+    run('restore',['tests/test_b12_restore_postgres.py','-q'])
+    run('performance',['tests/test_b12_performance_postgres.py','-q'],extra={'ENG01_B11_BENCHMARK':'1'})
+    run('cases',['tests/test_delivery_b12.py','-q'],extra={'ENG01_B12_ACCEPTANCE':'1'})
     run('unit',['-q','-m','not integration'])
     run('postgres',['-q','-m','integration','--ignore=tests/test_delivery_b12.py','--ignore=tests/test_b12_rehearsal_postgres.py','--ignore=tests/test_b12_performance_postgres.py'])
-    run('browser',['tests/test_b12_pilot_browser.py','-q'],True)
+    run('browser',['tests/test_b12_pilot_browser.py','-q'])
     node=shutil.which('node')
     if subprocess.check_output([node,'--version'],text=True).strip()!='v22.20.0':raise ValueError('Node pin mismatch')
     commands=[['-m','eng01.architecture_check'],['-m','eng01.export_contracts'],['scripts/sync_doc_tables.py','--check']]
