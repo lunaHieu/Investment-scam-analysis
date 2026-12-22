@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import platform
@@ -126,6 +127,7 @@ def run_m2_experiment(
     policy_path: Path,
     artifact_dir: Path,
     report_dir: Path,
+    gold_dir: Path | None = None,
 ) -> dict[str, Any]:
     import torch
     from torch.utils.data import DataLoader, TensorDataset
@@ -262,6 +264,27 @@ def run_m2_experiment(
         idxs = [i for i, r in enumerate(test_rows) if r["slice_name"] == sname]
         by_slice[sname] = evaluate_predictions(y_test[idxs], test_probs[idxs], threshold=0.50)
 
+    gold_eval: dict[str, Any] = {}
+    if gold_dir is not None and gold_dir.exists():
+        for gpath in sorted(gold_dir.glob("*.csv")):
+            with gpath.open("r", encoding="utf-8-sig") as f:
+                grows = [r for r in csv.DictReader(f) if r.get("label", "").strip() in ("0", "1")]
+            if not grows:
+                continue
+            gx = [r["text"] for r in grows]
+            gy = np.array([int(r["label"].strip()) for r in grows], dtype=np.int64)
+            gp = apply_temperature(win_art["predict_logits_diff"](gx), win_temp)
+            g_metrics = evaluate_predictions(gy, gp, threshold=0.50)
+            pos_n = int((gy == 1).sum())
+            neg_n = int((gy == 0).sum())
+            gold_eval[gpath.stem] = {
+                **g_metrics,
+                "recall_at_0_58": float(((gp >= 0.58) & (gy == 1)).sum() / pos_n) if pos_n else 0.0,
+                "fpr_at_0_58": float(((gp >= 0.58) & (gy == 0)).sum() / neg_n) if neg_n else 0.0,
+                "fpr_at_0_80": float(((gp >= 0.80) & (gy == 0)).sum() / neg_n) if neg_n else 0.0,
+                "coverage_outside_0_42_0_58": float(((gp < 0.42) | (gp > 0.58)).sum() / len(gy)),
+            }
+
     # Reference parity samples
     val_probs_ref = apply_temperature(win_art["predict_logits_diff"](x_val[:10]), win_temp)
     (bundle_dir / "reference_io.json").write_text(
@@ -285,6 +308,7 @@ def run_m2_experiment(
         "test_overall": test_overall,
         "test_ci95": test_ci,
         "by_slice": by_slice,
+        "gold_eval": gold_eval,
         "policy_id": policy["policy_id"],
     }
     (report_dir / "m2_bamibert_eval_results.json").write_text(
@@ -301,6 +325,7 @@ def main() -> None:
     parser.add_argument("--policy", type=Path, default=Path("experiments/ml_kaggle_v1/acceptance_policy.json"))
     parser.add_argument("--artifact-dir", type=Path, default=Path("artifacts/ml_vi_v1"))
     parser.add_argument("--report-dir", type=Path, default=Path("reports/local/ml-kaggle-v1"))
+    parser.add_argument("--gold-dir", type=Path, default=None)
     args = parser.parse_args()
 
     res = run_m2_experiment(
@@ -310,6 +335,7 @@ def main() -> None:
         policy_path=args.policy,
         artifact_dir=args.artifact_dir,
         report_dir=args.report_dir,
+        gold_dir=args.gold_dir,
     )
     print(json.dumps(res["selected"], indent=2))
     print(json.dumps({k: res["test_overall"][k] for k in ("support", "macro_f1", "pr_auc", "fpr", "brier", "ece_10", "coverage")}, indent=2))
