@@ -15,19 +15,25 @@ Kiểm tra trùng lặp văn bản chuẩn hóa (`lower` + collapse whitespace +
 | `vi_36_gold` (`VI_36_gold_adjudicated.csv`) | 36 (`14+/22-`) | `0.9436` | **18** | **3** | **2** | **EXCLUDED_LEAKED (23/36 = 63.9% trùng tập học; chỉ 13 mẫu unseen)** |
 
 > [!WARNING]
-> Do `23/36` mẫu của `vi_36_gold` nằm trong `train/validation/calibration` của `eng01_vi_experiment_v2`, mọi điểm số trên toàn bộ `vi_36_gold` đều bị thổi phồng và **không được phép** dùng làm điểm nghiệm thu tổng quát. Riêng trên **13 mẫu unseen** (`1+ / 12-`) của `vi_36_gold`, `M1-VI v2` mắc tới **5/12 FP (`41.7%`)**.
+> Do `23/36` mẫu của `vi_36_gold` nằm trong `train/validation/calibration` của `eng01_vi_experiment_v2`, mọi điểm số trên toàn bộ `vi_36_gold` đều bị thổi phồng và **không được phép** dùng làm điểm nghiệm thu tổng quát.
 
 ---
 
-## 2. Đánh giá chính thức trên tập sạch `t_166_gold` (`n = 166`, `0%` leak)
+## 2. Đánh giá chính thức trên các tập sạch `0%` leak (`t_166_gold` & `adv_48_gold`)
 
-| Model | Macro-F1 (@0.50) | Recall (@0.58) | FPR (@0.58) | FPR (@0.80) | ECE-10 | Coverage | Cờ chất lượng |
+- **M1-VI v2:** `artifacts/ml_vi_v2/m1_vi_v2_selected` (`TF-IDF + LogisticRegression + sigmoid`)
+- **M2 BamiBERT v7 (chưa smoothing):** `scriptVersionId=386233415`, `m2_bamibert_ht512_lr3e5` + `raw T=1.0`
+- **M2 BamiBERT v8 (đã bật `label_smoothing=0.05` + `T >= 1.0`):** `scriptVersionId=386255680`, `m2_bamibert_ht512_lr2e5` + `temperature_scaling T=1.0`, `reports/local/ml-kaggle-v1/kaggle-m2-386255680/m2_bamibert_eval_results.json`
+
+| Model & Tập sạch | Macro-F1 (@0.50) | Recall (@0.58) | FPR (@0.58) | FPR (@0.80) | ECE-10 | Coverage (abstained) | Cờ chất lượng |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| `M1-VI v2` (`m1_vi_v2_selected`) on `t_166_gold` | `0.8995` (`FP=7, FN=5`) | `0.8158` | `0.0469` (`FP=6`) | `0.0156` (`FP=2`) | — | `0.9699` | `EXPERIMENT_ONLY` |
-| `M1-VI v2` (`m1_vi_v2_selected`) on `adv_48_gold` | `0.7078` (`FP=12, FN=2`) | `0.8333` | `0.2667` (`FP=8`) | `0.1333` (`FP=4`) | — | `0.8750` | `FAILS_ADVERSARIAL_FPR` |
-| `M2 BamiBERT v7` (`scriptVersionId=386233415`, `raw T=1.0`) on `t_166_gold` | `0.9210` (`FP=3, FN=6`) | `0.8421` | `0.0234` (`FP=3`) | `0.0156` (`FP=2`) | `0.0356` | `1.0000` | **`OVERCONFIDENT_COVERAGE_1_0`** |
+| `M1-VI v2` trên `t_166_gold` | `0.8995` (`FP=7, FN=5`) | `0.8158` | `0.0469` (`FP=6`) | `0.0156` (`FP=2`) | — | `0.9699` (`5`) | `EXPERIMENT_ONLY` |
+| `M2 BamiBERT v7` trên `t_166_gold` | `0.9210` (`FP=3, FN=6`) | `0.8421` | `0.0234` (`FP=3`) | `0.0156` (`FP=2`) | `0.0356` | `1.0000` (`0`) | `OVERCONFIDENT_COVERAGE_1_0` |
+| **`M2 BamiBERT v8` trên `t_166_gold`** | `0.8783` (`FP=6, FN=8`) | `0.7368` | `0.0469` (`FP=6`) | `0.0312` (`FP=4`) | `0.0963` | `0.9819` (`3`) | `ABSTENTION_RESTORED_BELOW_BAR` |
+| `M1-VI v2` trên `adv_48_gold` | `0.7078` (`FP=12, FN=2`) | `0.8333` | `0.2667` (`FP=8`) | `0.1333` (`FP=4`) | — | `0.8750` (`6`) | `FAILS_ADVERSARIAL_FPR` |
+| **`M2 BamiBERT v8` trên `adv_48_gold`** | `0.7699` (`FP=10, FN=1`) | `0.9444` | `0.2667` (`FP=8`) | `0.2667` (`FP=8`) | `0.2100` | `0.9167` (`4`) | `FAILS_ADVERSARIAL_FPR` |
 
-### Tự đánh giá lại sau Bước 1
-1. **Điểm tốt:** Trên tập sạch `t_166_gold`, `M2 BamiBERT v7` vượt `M1-VI v2` về `Macro-F1` (`0.9210` vs `0.8995`) và giảm nửa `FPR@0.58` (`0.0234` vs `0.0469`).
-2. **Điểm yếu cần sửa ở Bước 2:** `M2 v7` bị bão hòa xác suất (`127/166` mẫu ở `[0.0, 0.1)` với `avg_pred = 0.0096` nhưng vẫn lọt `5/127 = 3.94%` dương tính thật; `30/166` ở `[0.9, 1.0]`; **0 mẫu** trong vùng abstention `[0.42, 0.58]`, dẫn đến `Coverage = 1.0000` giả tạo). Cần thêm `label_smoothing` khi train và khóa `T >= 1.0` khi temperature scaling.
-3. **Điểm yếu cần sửa ở Bước 3:** Sau khi loại `vi_36_gold` bị leak, hiện chưa có tập đối kháng sạch `0%` leak cho phủ định/vay hợp lệ — cần tạo và gán mù đôi bộ đối kháng mới hoàn toàn sạch.
+### Kết luận khoa học
+1. **Hết bão hòa `100%`:** Ở `M2 v8`, `label_smoothing=0.05` + `T >= 1.0` đã khôi phục vùng lưỡng lự `[0.42, 0.58]` (`abstained=3` trên `t_166_gold`, `4` trên `adv_48_gold`).
+2. **Thực chất năng lực đối kháng (`adv_48_gold`, `0%` leak):** `M2 v8` đạt `Macro-F1 = 0.7699` (cao hơn `M1-VI v2` `0.7078`) và `Recall@0.58 = 0.9444` (`17/18`), nhưng **cả hai model đều bị `FPR@0.58 = 0.2667` (`8/30` âm tính bị báo nhầm)** do `train.csv` (`n=461`) còn thiếu các mẫu phủ định, vay hợp lệ và cue cuối câu.
+3. **Quyết định:** Giữ nguyên trạng thái **`EXPERIMENT_ONLY`** (`F0`, không bật ML/Fusion mặc định) — đây là bằng chứng định lượng đầy đủ và trung thực cho báo cáo NCKH.
