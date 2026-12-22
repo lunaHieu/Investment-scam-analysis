@@ -24,6 +24,12 @@ def dump(path,value):
     path.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 
 
+def write_receipt(output,name,value):
+    path=output/(name+'-receipt.json')
+    dump(path,value)
+    return {'gate':name,'path':path.name,'sha256':file_hash(path)}
+
+
 def environment():
     allowed={'PATH','PATHEXT','SYSTEMROOT','WINDIR','COMSPEC','USERPROFILE','LOCALAPPDATA','APPDATA',
              'TEMP','TMP','HOMEDRIVE','HOMEPATH','PROGRAMFILES','PROGRAMFILES(X86)','SYSTEMDRIVE'}
@@ -83,8 +89,7 @@ def execute(root,output,sha):
             'log':name+'.log','log_sha256':file_hash(output/(name+'.log'))}
         if name=='performance' and (output/'performance.json').is_file():
             receipt['performance']={'path':'performance.json','sha256':file_hash(output/'performance.json')}
-        dump(output/(name+'.json'),receipt)
-        receipts.append({'gate':name,'path':name+'.json','sha256':file_hash(output/(name+'.json'))})
+        receipts.append(write_receipt(output,name,receipt))
         print(name,'exit',code,flush=True)
         if code:raise RuntimeError('Gate failed: '+name+'; inspect '+str(output/(name+'.log')))
     def pytest_command(name,arguments,db=False):
@@ -103,8 +108,8 @@ def execute(root,output,sha):
     total=re.search(r'^# tests (\d+)$',tap,re.M);passed=re.search(r'^# pass (\d+)$',tap,re.M)
     if total is None or passed is None or int(total[1])!=int(passed[1]) or int(passed[1])<45:raise RuntimeError('Frontend TAP incomplete')
     junit_commands(output/'frontend.xml',[(f'node_test_{i}',0) for i in range(int(passed[1]))]+[('typecheck',0),('build',0)])
-    frontend_receipt=json.loads((output/'frontend.json').read_text('utf8'));frontend_receipt['junit_sha256']=file_hash(output/'frontend.xml')
-    dump(output/'frontend.json',frontend_receipt);next(r for r in receipts if r['gate']=='frontend')['sha256']=file_hash(output/'frontend.json')
+    frontend_receipt=json.loads((output/'frontend-receipt.json').read_text('utf8'));frontend_receipt['junit_sha256']=file_hash(output/'frontend.xml')
+    next(r for r in receipts if r['gate']=='frontend').update(write_receipt(output,'frontend',frontend_receipt))
     gate('browser',[pytest_command('browser',['tests/test_core_022_browser_e2e.py','tests/test_b10_browser.py','tests/test_b11_system_browser.py','-q'],True)],pytest_xml=True)
     gate('trajectories',[pytest_command('trajectories',['tests/test_delivery_b11.py','-q'],True)],pytest_xml=True)
     gate('performance',[pytest_command('performance',['tests/test_b11_performance_postgres.py','-q'],True)],pytest_xml=True,extra_env={'ENG01_B11_BENCHMARK':'1'})

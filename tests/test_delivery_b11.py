@@ -205,14 +205,20 @@ def fault(n,db,monkeypatch):
         from tests.test_b07_postgres import setup
         from tests.test_b07_service import Provider,runtime_kwargs
         from eng01.application import LlmExplanationService
-        from time import sleep,perf_counter
+        from time import perf_counter
+        from threading import Event
+        from eng01.application.provider_execution import ProviderExecutionPool
         _,_,req,store=setup(db)
-        provider=Provider()
-        provider.count_tokens=lambda *a,**kw:(sleep(.12) or 100)
-        service=LlmExplanationService(provider,store,enabled=True,authorize=store.authorized,**runtime_kwargs())
-        start=perf_counter();result=service.explain(req,timeout_s=.06)
-        assert result.generation_mode=='DETERMINISTIC_FALLBACK' and perf_counter()-start<3
-        assert provider.sends==0
+        provider=Provider();release=Event();pool=ProviderExecutionPool()
+        def slow_count(*args,**kwargs):
+            provider.counts+=1;release.wait(2);return 100
+        provider.count_tokens=slow_count
+        service=LlmExplanationService(provider,store,enabled=True,authorize=store.authorized,**runtime_kwargs(provider_executor=pool))
+        try:
+            start=perf_counter();result=service.explain(req)
+            assert result.generation_mode=='DETERMINISTIC_FALLBACK' and perf_counter()-start<3
+            assert provider.counts==1 and provider.sends==0
+        finally:release.set();pool.shutdown()
         return
     if n=='db_unavailable':
         from sqlalchemy import create_engine

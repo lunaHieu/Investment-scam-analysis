@@ -62,7 +62,7 @@ def performance_valid(value):
             and value.get('protocol_sha256')==file_hash(protocol_path))
 
 
-def check_release(manifest, evidence_dir, *, expected_commit, strict_coverage=True):
+def check_release(manifest, evidence_dir, *, expected_commit):
     errors=[]
     try:
         data=ReleaseEvidence.model_validate(manifest)
@@ -86,22 +86,22 @@ def check_release(manifest, evidence_dir, *, expected_commit, strict_coverage=Tr
                 if test.find('skipped') is not None and test.get('classname','')+'::'+test.get('name','') not in allowed:
                     raise ValueError('Required test skipped')
             passed=[t for t in tests if t.find('skipped') is None]
-            if strict_coverage and len(passed)<POLICY['min_tests'][entry.gate]:raise ValueError('Insufficient gate coverage')
-            if entry.gate=='performance' and ('performance' in receipt or strict_coverage):
+            if len(passed)<POLICY['min_tests'][entry.gate]:raise ValueError('Insufficient gate coverage')
+            if entry.gate=='performance':
                 perf=json.loads(read_checked(evidence_dir,receipt['performance']['path'],receipt['performance']['sha256']).read_text('utf8'))
                 if perf['source_commit']!=expected_commit or not performance_valid(perf):raise ValueError('Invalid performance evidence')
-            if entry.gate=='trajectories' and strict_coverage:
+            if entry.gate=='trajectories':
                 cases=json.loads((Path(__file__).resolve().parents[1]/'tests/fixtures/delivery_b11/cases.json').read_text('utf8'))
                 for case in cases:
                     if sum(case['id'] in t.get('name','') for t in passed)!=1:raise ValueError('Missing or duplicated frozen case')
         for name,digest in data.pins.items():
-            if strict_coverage and file_hash(contained(Path(__file__).resolve().parents[1],name))!=digest:raise ValueError('Source pin mismatch')
-        if strict_coverage and not {'tests/fixtures/delivery_b11/cases.json','tests/fixtures/delivery_b11/lock.json','requirements.lock.txt','frontend/package-lock.json','contracts/ReleaseEvidence.schema.json'}<=data.pins.keys():raise ValueError('Missing source pins')
+            if file_hash(contained(Path(__file__).resolve().parents[1],name))!=digest:raise ValueError('Source pin mismatch')
+        if not {'tests/fixtures/delivery_b11/cases.json','tests/fixtures/delivery_b11/lock.json','requirements.lock.txt','frontend/package-lock.json','contracts/ReleaseEvidence.schema.json'}<=data.pins.keys():raise ValueError('Missing source pins')
     except (ValueError,KeyError,TypeError,OSError,ET.ParseError,AttributeError) as error:
         errors.append(str(error))
     return {'status':'BLOCKED' if errors else 'PASS','errors':errors,'profile':'SOFTWARE_INTERNAL',
             'production_eligible':False,'remote_ci':'CONFIGURED_NOT_RUN','model_quality':'NOT_RUN',
-            'evidence_basis':'LOCAL_EXECUTION_NOT_INDEPENDENT_ATTESTATION','coverage_enforced':strict_coverage}
+            'evidence_basis':'LOCAL_EXECUTION_NOT_INDEPENDENT_ATTESTATION','coverage_enforced':True}
 
 
 def main():

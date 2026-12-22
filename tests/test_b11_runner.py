@@ -7,6 +7,14 @@ from scripts.check_product_release import performance_valid,file_hash
 from scripts.b11_statistics import statistics
 
 
+def test_gate_receipt_never_overwrites_raw_measurement(tmp_path):
+    from scripts.check_b11 import write_receipt
+    raw=tmp_path/'performance.json';raw.write_text('RAW_MEASUREMENTS')
+    entry=write_receipt(tmp_path,'performance',{'exit_code':0})
+    assert raw.read_text()=='RAW_MEASUREMENTS'
+    assert entry['path']=='performance-receipt.json'
+
+
 def test_schema_export_is_independent_of_runtime_environment(tmp_path):
     import subprocess,sys,os
     root=Path(__file__).resolve().parents[1]
@@ -30,6 +38,13 @@ def test_command_failure_is_a_junit_failure(tmp_path):
     import xml.etree.ElementTree as ET
     p=tmp_path/'result.xml';junit_commands(p,[('real_command',7)])
     assert ET.parse(p).find('.//failure') is not None
+
+
+def test_protocol_lock_is_stable_across_line_endings():
+    import hashlib
+    p=Path('tests/fixtures/delivery_b11')
+    lock=json.loads((p/'lock.json').read_text('utf8'))
+    assert lock['protocol_sha256_lf']==hashlib.sha256((p/'latency_protocol.json').read_text('utf8').encode()).hexdigest()
 
 
 @pytest.mark.parametrize('change',['none','forged_bound','wrong_mix','wrong_expected','nan','missing_trace','short','error'])

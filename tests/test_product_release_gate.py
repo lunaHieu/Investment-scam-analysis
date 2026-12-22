@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts.check_product_release import check_release, policy_digest, REQUIRED_GATES
+from scripts.check_product_release import check_release, policy_digest, REQUIRED_GATES, POLICY, file_hash
 
 
 def write(root, name, value):
@@ -19,22 +19,30 @@ def bundle(root):
     sha = 'a' * 40
     gates = []
     for gate in REQUIRED_GATES:
-        junit = '<testsuites><testsuite><testcase classname="tests.required" name="test_ok"/></testsuite></testsuites>'
+        cases=json.loads(Path('tests/fixtures/delivery_b11/cases.json').read_text('utf8'))
+        names=[f"test_case[{c['id']}]" for c in cases] if gate=='trajectories' else [f'test_{i}' for i in range(POLICY['min_tests'][gate])]
+        junit = '<testsuites><testsuite>'+''.join(f'<testcase classname="tests.required" name="{name}"/>' for name in names)+'</testsuite></testsuites>'
         xhash = write(root, gate + '.xml', junit)
         receipt = dict(source_commit=sha, gate=gate, exit_code=0, argv=['python', '-m', 'pytest'],
                        junit=gate + '.xml', junit_sha256=xhash, log=gate + '.log',
                        log_sha256=write(root, gate + '.log', 'actual test output\n'))
+        if gate=='performance':
+            from scripts.b11_statistics import statistics
+            p=Path('tests/fixtures/delivery_b11/latency_protocol.json');protocol=json.loads(p.read_text('utf8'))
+            rows=[dict(kind=k,elapsed_ms=10.,status=422 if k=='invalid_input' else 200,expected_status=422 if k=='invalid_input' else 200,trace_unavailable=False) for k,n in protocol['mix'].items() for _ in range(n)]
+            perf=dict(source_commit=sha,rows=rows,sample_count=1000,protocol=protocol,protocol_sha256=file_hash(p),**statistics(rows,protocol))
+            receipt['performance']={'path':'performance-raw.json','sha256':write(root,'performance-raw.json',json.dumps(perf))}
         digest = write(root, gate + '.json', json.dumps(receipt))
         gates.append(dict(gate=gate, path=gate + '.json', sha256=digest))
     return dict(schema_version='b11-evidence-1', source_commit=sha, profile='SOFTWARE_INTERNAL',
                 policy_sha256=policy_digest(), flags=dict(rules=False, classifier=False, dense=False, llm=False),
-                gates=gates, pins={'fixture':'b'*64}, environment={'dependency_reuse':True},
+                gates=gates, pins={p:file_hash(Path(p)) for p in ('tests/fixtures/delivery_b11/cases.json','tests/fixtures/delivery_b11/lock.json','requirements.lock.txt','frontend/package-lock.json','contracts/ReleaseEvidence.schema.json')}, environment={'dependency_reuse':True},
                 remote_ci='CONFIGURED_NOT_RUN', production_eligible=False)
 
 
 def test_complete_software_evidence_is_not_production(tmp_path):
     manifest = bundle(tmp_path)
-    result = check_release(manifest, tmp_path, expected_commit='a'*40, strict_coverage=False)
+    result = check_release(manifest, tmp_path, expected_commit='a'*40)
     assert result['status'] == 'PASS' and result['production_eligible'] is False
 
 
@@ -70,8 +78,8 @@ def rejects(root, kind):
     elif kind == 'duplicate_gate': manifest['gates'].append(copy.deepcopy(entry))
     if kind not in ('missing_file','wrong_hash','outside_root'):
         entry['sha256'] = write(root, entry['path'], json.dumps(receipt))
-    return check_release(manifest, root, expected_commit='a'*40, strict_coverage=False)['status'] == 'BLOCKED'
+    return check_release(manifest, root, expected_commit='a'*40)['status'] == 'BLOCKED'
 
 
 def test_stale_manifest_source_blocks_even_when_receipts_match(tmp_path):
-    assert check_release(bundle(tmp_path),tmp_path,expected_commit='f'*40,strict_coverage=False)['status']=='BLOCKED'
+    assert check_release(bundle(tmp_path),tmp_path,expected_commit='f'*40)['status']=='BLOCKED'
