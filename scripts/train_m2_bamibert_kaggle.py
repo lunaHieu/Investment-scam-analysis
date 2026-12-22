@@ -92,7 +92,7 @@ def head_tail_encode(tokenizer: Any, texts: list[str], max_length: int = 512) ->
 
 
 def fit_temperature_scaler(logits_pos_diff: np.ndarray, labels: np.ndarray) -> float:
-    """Fit scalar temperature T > 0 on calibration logits (logit_1 - logit_0) via NLL minimization."""
+    """Fit scalar temperature T >= 1.0 on calibration logits (logit_1 - logit_0) via NLL minimization."""
     from scipy.optimize import minimize_scalar
 
     def nll(temp: float) -> float:
@@ -101,7 +101,7 @@ def fit_temperature_scaler(logits_pos_diff: np.ndarray, labels: np.ndarray) -> f
         loss = np.logaddexp(0.0, scaled) - labels * scaled
         return float(np.mean(loss))
 
-    res = minimize_scalar(nll, bounds=(0.1, 10.0), method="bounded")
+    res = minimize_scalar(nll, bounds=(1.0, 10.0), method="bounded")
     return float(res.x)
 
 
@@ -171,14 +171,16 @@ def run_m2_experiment(
         )
         loader_tr = DataLoader(ds_tr, batch_size=int(cfg["batch_size"]), shuffle=True)
         opt = torch.optim.AdamW(model.parameters(), lr=float(cfg["learning_rate"]), weight_decay=float(cfg["weight_decay"]))
+        loss_fn = torch.nn.CrossEntropyLoss(label_smoothing=0.05)
 
         model.train()
         t_start = time.perf_counter()
         for _ in range(int(cfg["epochs"])):
             for ids, mask, lbls in loader_tr:
                 opt.zero_grad()
-                out = model(input_ids=ids.to(device), attention_mask=mask.to(device), labels=lbls.to(device))
-                out.loss.backward()
+                out = model(input_ids=ids.to(device), attention_mask=mask.to(device))
+                loss = loss_fn(out.logits, lbls.to(device))
+                loss.backward()
                 opt.step()
         train_sec = time.perf_counter() - t_start
 
