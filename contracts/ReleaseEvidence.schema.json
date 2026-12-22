@@ -1,0 +1,103 @@
+{
+  "$defs": {
+    "EvidenceFile": {
+      "additionalProperties": false,
+      "properties": {
+        "gate": {
+          "title": "Gate",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "gate",
+        "path",
+        "sha256"
+      ],
+      "title": "EvidenceFile",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "b11-evidence-1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_commit": {
+      "pattern": "^[a-f0-9]{40}$",
+      "title": "Source Commit",
+      "type": "string"
+    },
+    "profile": {
+      "const": "SOFTWARE_INTERNAL",
+      "title": "Profile",
+      "type": "string"
+    },
+    "policy_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Policy Sha256",
+      "type": "string"
+    },
+    "flags": {
+      "additionalProperties": {
+        "type": "boolean"
+      },
+      "title": "Flags",
+      "type": "object"
+    },
+    "gates": {
+      "items": {
+        "$ref": "#/$defs/EvidenceFile"
+      },
+      "title": "Gates",
+      "type": "array"
+    },
+    "pins": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Pins",
+      "type": "object"
+    },
+    "environment": {
+      "additionalProperties": true,
+      "title": "Environment",
+      "type": "object"
+    },
+    "remote_ci": {
+      "const": "CONFIGURED_NOT_RUN",
+      "title": "Remote Ci",
+      "type": "string"
+    },
+    "production_eligible": {
+      "const": false,
+      "title": "Production Eligible",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "source_commit",
+    "profile",
+    "policy_sha256",
+    "flags",
+    "gates",
+    "pins",
+    "environment",
+    "remote_ci",
+    "production_eligible"
+  ],
+  "title": "ReleaseEvidence",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

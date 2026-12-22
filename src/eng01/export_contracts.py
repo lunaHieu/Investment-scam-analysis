@@ -6,6 +6,7 @@ from pathlib import Path
 from eng01.api import app
 from eng01.bootstrap import create_application
 from eng01.infrastructure.config import Settings
+from eng01.contracts import ReleaseEvidence
 from eng01.contracts import (AdminQuery,AdminPage,CatalogRecord,PolicyComparison,
     AnalyzeRequest, AssessmentCreate, AssessmentDetail, IntakeAssessment, CaseInput, EngineResponse,
     ModelManifest, NormalizedTextContext, RuleMatch, Source, CoreReferenceContext, CoreScenarioContext,
@@ -20,7 +21,7 @@ from eng01.contracts import (AdminQuery,AdminPage,CatalogRecord,PolicyComparison
 def main():
     destination = Path("contracts")
     destination.mkdir(exist_ok=True)
-    for model in (AnalyzeRequest, EngineResponse, ModelManifest, RuleMatch, Source, NormalizedTextContext, CaseInput,
+    for model in (ReleaseEvidence, AnalyzeRequest, EngineResponse, ModelManifest, RuleMatch, Source, NormalizedTextContext, CaseInput,
                   AssessmentCreate, IntakeAssessment, AssessmentDetail, CoreReferenceContext, CoreScenarioContext,
                   EmbeddingProfile, EmbeddingDocument, VectorIndexBundle, EmbeddingQuery,
                   AgentFact, AgentState, CoreFactUpdate, ToolCallRequest, ToolCallReceipt,

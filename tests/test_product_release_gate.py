@@ -1,0 +1,77 @@
+"""Counterexamples for the offline evidence gate, not an attestation service."""
+import copy
+import hashlib
+import json
+from pathlib import Path
+
+import pytest
+
+from scripts.check_product_release import check_release, policy_digest, REQUIRED_GATES
+
+
+def write(root, name, value):
+    p = root / name
+    p.write_text(value, encoding='utf8')
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def bundle(root):
+    sha = 'a' * 40
+    gates = []
+    for gate in REQUIRED_GATES:
+        junit = '<testsuites><testsuite><testcase classname="tests.required" name="test_ok"/></testsuite></testsuites>'
+        xhash = write(root, gate + '.xml', junit)
+        receipt = dict(source_commit=sha, gate=gate, exit_code=0, argv=['python', '-m', 'pytest'],
+                       junit=gate + '.xml', junit_sha256=xhash, log=gate + '.log',
+                       log_sha256=write(root, gate + '.log', 'actual test output\n'))
+        digest = write(root, gate + '.json', json.dumps(receipt))
+        gates.append(dict(gate=gate, path=gate + '.json', sha256=digest))
+    return dict(schema_version='b11-evidence-1', source_commit=sha, profile='SOFTWARE_INTERNAL',
+                policy_sha256=policy_digest(), flags=dict(rules=False, classifier=False, dense=False, llm=False),
+                gates=gates, pins={'fixture':'b'*64}, environment={'dependency_reuse':True},
+                remote_ci='CONFIGURED_NOT_RUN', production_eligible=False)
+
+
+def test_complete_software_evidence_is_not_production(tmp_path):
+    manifest = bundle(tmp_path)
+    result = check_release(manifest, tmp_path, expected_commit='a'*40, strict_coverage=False)
+    assert result['status'] == 'PASS' and result['production_eligible'] is False
+
+
+@pytest.mark.parametrize('kind', ['missing_file','wrong_hash','stale_commit','required_skip','missing_gate',
+                                 'outside_root','synthetic_quality','performance_denominator',
+                                 'xml_error','empty_xml','nonzero','unknown_policy','enabled','duplicate_gate'])
+def test_counterexamples_block_release(tmp_path, kind):
+    assert rejects(tmp_path, kind)
+
+
+def rejects(root, kind):
+    manifest = bundle(root)
+    entry = manifest['gates'][0]
+    receipt = json.loads((root / entry['path']).read_text())
+    if kind == 'missing_file': (root / entry['path']).unlink()
+    elif kind == 'wrong_hash': (root / entry['path']).write_text('{}')
+    elif kind == 'stale_commit': receipt['source_commit'] = 'c'*40
+    elif kind == 'required_skip':
+        receipt['junit_sha256'] = write(root, receipt['junit'], '<testsuites><testsuite><testcase name="required"><skipped/></testcase></testsuite></testsuites>')
+    elif kind == 'missing_gate': manifest['gates'].pop()
+    elif kind == 'outside_root': entry['path'] = '../outside.json'
+    elif kind == 'synthetic_quality': manifest['profile'] = 'PRODUCTION'; manifest['production_eligible'] = True
+    elif kind == 'performance_denominator':
+        entry = next(x for x in manifest['gates'] if x['gate'] == 'performance')
+        receipt = json.loads((root/entry['path']).read_text())
+        receipt['performance'] = {'sample_count':0, 'status':'PASS'}
+    elif kind == 'xml_error':
+        receipt['junit_sha256'] = write(root, receipt['junit'], '<testsuites><testsuite><testcase name="x"><error/></testcase></testsuite></testsuites>')
+    elif kind == 'empty_xml': receipt['junit_sha256'] = write(root, receipt['junit'], '<testsuites/>')
+    elif kind == 'nonzero': receipt['exit_code'] = 1
+    elif kind == 'unknown_policy': manifest['policy_sha256'] = 'e'*64
+    elif kind == 'enabled': manifest['flags']['classifier'] = True
+    elif kind == 'duplicate_gate': manifest['gates'].append(copy.deepcopy(entry))
+    if kind not in ('missing_file','wrong_hash','outside_root'):
+        entry['sha256'] = write(root, entry['path'], json.dumps(receipt))
+    return check_release(manifest, root, expected_commit='a'*40, strict_coverage=False)['status'] == 'BLOCKED'
+
+
+def test_stale_manifest_source_blocks_even_when_receipts_match(tmp_path):
+    assert check_release(bundle(tmp_path),tmp_path,expected_commit='f'*40,strict_coverage=False)['status']=='BLOCKED'
