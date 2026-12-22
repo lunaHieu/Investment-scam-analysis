@@ -34,6 +34,8 @@ class Settings(BaseSettings):
     runtime_release_id: str | None = Field(None,max_length=160,pattern='^[A-Za-z0-9_.:/-]+$')
     runtime_release_digest: str | None = Field(None,pattern='^[a-f0-9]{64}$')
     build_commit: str | None=Field(None,pattern='^[a-f0-9]{40}$')
+    ml_enabled: bool = False
+    ml_bundle_dir: Path = PROJECT_ROOT / "artifacts" / "ml_vi_v3" / "m1_vi_v3_selected"
 
     def database_url(self) -> URL:
         if self.db_password is None or self.db_password.get_secret_value() == "CHANGE_ME_USE_SETUP":

@@ -27,7 +27,9 @@ from eng01.infrastructure.ml_inference import (
     _apply_calibrator,
     _positive_class_index,
     build_target_snapshot_texts,
+    make_core_target_ml_port,
 )
+from eng01.infrastructure.config import Settings
 
 BUNDLE_DIR = Path("artifacts/ml_kaggle_v1/m1_selected")
 
@@ -373,3 +375,19 @@ def test_build_target_snapshot_texts_isolates_targets_and_excludes_user_reported
             else:
                 assert t.target_id == "DEFAULT_TARGET"
                 assert port.check_input(t, "snap-123").reason == "MISSING_TEXT_SNAPSHOT"
+
+
+def test_m1_vi_v3_portable_bundle_and_opt_in_settings() -> None:
+    default_settings = Settings(_env_file=None)
+    assert default_settings.ml_enabled is False
+    assert default_settings.ml_bundle_dir.name == "m1_vi_v3_selected"
+
+    vi_v3_bundle = Path("artifacts/ml_vi_v3/m1_vi_v3_selected")
+    if vi_v3_bundle.exists():
+        port = make_core_target_ml_port(vi_v3_bundle)
+        assert port._bundle.portable_runtime is not None
+        assert port._bundle.load_warnings == ()
+        assert "m1-vi-v3" in port._bundle.manifest.model_version
+        scam_score = port._bundle.score_text("Cam kết lợi nhuận 30% mỗi tháng, bao lỗ 100%, chuyển cọc giữ chỗ ngay.")
+        benign_score = port._bundle.score_text("Ngân hàng nhắc khách hàng tuyệt đối không chuyển tiền đặt cọc cho cá nhân.")
+        assert 0.0 <= benign_score < scam_score <= 1.0

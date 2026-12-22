@@ -478,3 +478,13 @@ def build_target_snapshot_texts(
         if parts:
             snapshots[(target.target_id, snapshot_hash)] = "\n".join(parts)
     return snapshots
+
+
+def make_core_target_ml_port(
+    bundle_dir: Path,
+    *,
+    timeout_ms: float | None = 50.0,
+) -> CoreTargetMlPort:
+    """Load a portable ML bundle and wrap it in a target-isolated CoreTargetMlPort."""
+    bundle = LoadedMlBundle.load(bundle_dir, prefer_portable=True)
+    return CoreTargetMlPort(bundle, timeout_ms=timeout_ms)
