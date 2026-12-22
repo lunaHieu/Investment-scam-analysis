@@ -117,6 +117,7 @@ def execute(root,output,sha):
     gate('restore',[pytest_command('restore',['tests/test_b11_restore_postgres.py','-q'],True)],pytest_xml=True)
     gate('smoke',[pytest_command('smoke',['tests/test_b11_smoke_postgres.py','-q'],True)],pytest_xml=True)
     pins=['tests/fixtures/delivery_b11/cases.json','tests/fixtures/delivery_b11/lock.json',
+          'tests/fixtures/delivery_b11/required_tests.json',
           'tests/fixtures/delivery_b11/latency_protocol.json','tests/fixtures/delivery_b11/allowed_skips.json',
           'requirements.lock.txt','frontend/package-lock.json','contracts/ReleaseEvidence.schema.json','infrastructure/images.lock.json']
     pins += [p.relative_to(root).as_posix() for p in (root/'migrations/versions').glob('*') if p.is_file()]

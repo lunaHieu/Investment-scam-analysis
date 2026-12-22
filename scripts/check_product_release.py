@@ -5,10 +5,14 @@ import json
 import math
 from pathlib import Path
 import subprocess
+import sys
 import xml.etree.ElementTree as ET
 from collections import Counter
 
 from eng01.contracts import ReleaseEvidence
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
 
 REQUIRED_GATES = ('static','unit','postgres','frontend','browser','trajectories','performance','restore','smoke')
 POLICY = {'id':'b11-software-1','gates':REQUIRED_GATES,'min_tests':
@@ -19,7 +23,13 @@ POLICY = {'id':'b11-software-1','gates':REQUIRED_GATES,'min_tests':
 
 
 def policy_digest():
-    return hashlib.sha256(json.dumps(POLICY,sort_keys=True).encode()).hexdigest()
+    body={'policy':POLICY,'inventories':{name:hashlib.sha256((ROOT/'tests/fixtures/delivery_b11'/name).read_text('utf8').encode()).hexdigest()
+          for name in ('required_tests.json','allowed_skips.json','latency_protocol.json')}}
+    return hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()
+
+
+def required_inventory():
+    return json.loads((ROOT/'tests/fixtures/delivery_b11/required_tests.json').read_text('utf8'))['gates']
 
 
 def file_hash(path):
@@ -79,6 +89,9 @@ def check_release(manifest, evidence_dir, *, expected_commit):
             xml=read_checked(evidence_dir,receipt['junit'],receipt['junit_sha256'])
             tree=ET.parse(xml);tests=tree.findall('.//testcase')
             if not tests or tree.findall('.//failure') or tree.findall('.//error'):raise ValueError('Empty or failed JUnit')
+            identities=[t.get('classname','')+'::'+t.get('name','') for t in tests]
+            required=required_inventory()[entry.gate]
+            if len(set(identities))!=len(identities) or set(identities)!=set(required):raise ValueError('Required test identities mismatch')
             # Optional legacy tests are listed by exact node identity in repo policy.
             allow_path=Path(__file__).resolve().parents[1]/'tests/fixtures/delivery_b11/allowed_skips.json'
             allowed=set(json.loads(allow_path.read_text('utf8')).get(entry.gate,[])) if allow_path.exists() else set()
@@ -96,7 +109,10 @@ def check_release(manifest, evidence_dir, *, expected_commit):
                     if sum(case['id'] in t.get('name','') for t in passed)!=1:raise ValueError('Missing or duplicated frozen case')
         for name,digest in data.pins.items():
             if file_hash(contained(Path(__file__).resolve().parents[1],name))!=digest:raise ValueError('Source pin mismatch')
-        if not {'tests/fixtures/delivery_b11/cases.json','tests/fixtures/delivery_b11/lock.json','requirements.lock.txt','frontend/package-lock.json','contracts/ReleaseEvidence.schema.json'}<=data.pins.keys():raise ValueError('Missing source pins')
+        if not {'tests/fixtures/delivery_b11/cases.json','tests/fixtures/delivery_b11/lock.json',
+                'tests/fixtures/delivery_b11/required_tests.json','tests/fixtures/delivery_b11/allowed_skips.json',
+                'tests/fixtures/delivery_b11/latency_protocol.json','requirements.lock.txt','frontend/package-lock.json',
+                'contracts/ReleaseEvidence.schema.json'}<=data.pins.keys():raise ValueError('Missing source pins')
         if set(data.artifacts)!={'runtime-source.zip','package.json'}:raise ValueError('Required package artifacts missing')
         for name,digest in data.artifacts.items():read_checked(evidence_dir,name,digest)
         package=json.loads(contained(evidence_dir,'package.json').read_text('utf8'))

@@ -47,6 +47,11 @@ def test_protocol_lock_is_stable_across_line_endings():
     assert lock['protocol_sha256_lf']==hashlib.sha256((p/'latency_protocol.json').read_text('utf8').encode()).hexdigest()
 
 
+def test_required_inventory_preserves_ipv6_parameter_identity():
+    from scripts.check_product_release import required_inventory
+    assert 'tests.test_normalization::test_local_url_validation_preserves_supported_original_strings[http://[::1]:8001/]' in required_inventory()['unit']
+
+
 @pytest.mark.parametrize('change',['none','forged_bound','wrong_mix','wrong_expected','nan','missing_trace','short','error'])
 def test_performance_recomputes_locked_denominators_and_bounds(change):
     p=Path('tests/fixtures/delivery_b11/latency_protocol.json');protocol=json.loads(p.read_text('utf8'))

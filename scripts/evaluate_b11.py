@@ -5,8 +5,11 @@ import hashlib
 import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
+import sys
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from scripts.check_product_release import check_release,read_checked
 
 
 def table(path,rows):
@@ -16,7 +19,11 @@ def table(path,rows):
 
 def evaluate(evidence,destination):
     manifest=json.loads((evidence/'manifest.json').read_text('utf8'));sha=manifest['source_commit']
-    tests=ET.parse(evidence/'trajectories.xml').findall('.//testcase')
+    checked=check_release(manifest,evidence,expected_commit=sha)
+    if checked['status']!='PASS':raise ValueError('Evidence integrity blocked: '+str(checked['errors']))
+    entry=next(e for e in manifest['gates'] if e['gate']=='trajectories')
+    receipt=json.loads(read_checked(evidence,entry['path'],entry['sha256']).read_text('utf8'))
+    tests=ET.parse(read_checked(evidence,receipt['junit'],receipt['junit_sha256'])).findall('.//testcase')
     cases=json.loads((ROOT/'tests/fixtures/delivery_b11/cases.json').read_text('utf8'));results=[]
     for case in cases:
         hits=[t for t in tests if '['+case['id']+']' in t.get('name','')]
