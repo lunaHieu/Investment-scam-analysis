@@ -18,14 +18,14 @@ from tests.test_core_024_reference import reported
 from tests.test_b08_runtime_postgres import bound
 
 
-def run_drills(db):
+def run_drills(db,indices=(1,2)):
     container=os.environ.get('ENG01_TEST_CONTAINER','')
     if not re.fullmatch('eng01-core021-[a-f0-9]{32}',container):raise ValueError('Owned container required')
     docker=['docker','--host','npipe:////./pipe/dockerDesktopLinuxEngine']
     owner=subprocess.check_output(docker+['inspect','--format','{{index .Config.Labels "eng01.test-owner"}}',container],text=True).strip()
     if owner!=container:raise ValueError('Container ownership mismatch')
     results=[]
-    for index in (1,2):
+    for index in indices:
         start=perf_counter();items={}
         for kind in ('live','revoked','deleted','expired'):
             row,token,actor=owner_case(db[0],ttl=1.3 if kind=='expired' else 590);body=CoreEvaluate(expected_version=0,case_input=reported())
@@ -75,5 +75,5 @@ def run_drills(db):
             master.dispose()
     folder=Path(os.getenv('ENG01_B11_EVIDENCE_DIR','reports/local/b11'))
     folder.mkdir(parents=True,exist_ok=True)
-    (folder/'restore.json').write_text(json.dumps({'source_commit':os.getenv('ENG01_B11_SOURCE_COMMIT','DEVELOPMENT_NOT_ACCEPTANCE'),'drills':results},indent=2)+'\n',encoding='utf8')
+    (folder/('restore-'+''.join(map(str,indices))+'.json')).write_text(json.dumps({'source_commit':os.getenv('ENG01_B11_SOURCE_COMMIT','DEVELOPMENT_NOT_ACCEPTANCE'),'drills':results},indent=2)+'\n',encoding='utf8')
     return results

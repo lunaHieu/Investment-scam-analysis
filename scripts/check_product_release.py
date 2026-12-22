@@ -6,6 +6,7 @@ import math
 from pathlib import Path
 import subprocess
 import xml.etree.ElementTree as ET
+from collections import Counter
 
 from eng01.contracts import ReleaseEvidence
 
@@ -45,15 +46,20 @@ def read_checked(root,name,digest):
 
 
 def performance_valid(value):
+    from scripts.b11_statistics import statistics
+    protocol_path=Path(__file__).resolve().parents[1]/'tests/fixtures/delivery_b11/latency_protocol.json'
+    protocol=json.loads(protocol_path.read_text('utf8'))
     rows=value.get('rows',[])
     if len(rows)!=1000 or value.get('sample_count')!=1000:
         return False
-    if any(not isinstance(r.get('elapsed_ms'),(int,float)) or not math.isfinite(r['elapsed_ms']) or r['elapsed_ms']<0 for r in rows):return False
-    errors=sum(r['status']!=r['expected_status'] for r in rows)
-    return (errors==0 and value.get('unexpected_errors')==errors
-            and value.get('error_upper95',1)<=.01
-            and 0<=value.get('p95_ms',-1)<=value.get('upper_95_ms',-1)<=500
-            and value.get('protocol_sha256')==file_hash(Path(__file__).resolve().parents[1]/'tests/fixtures/delivery_b11/latency_protocol.json'))
+    if Counter(r.get('kind') for r in rows)!=protocol['mix']:return False
+    if any(type(r.get('elapsed_ms')) not in (int,float) or not math.isfinite(r['elapsed_ms']) or r['elapsed_ms']<0 for r in rows):return False
+    if any(r.get('expected_status')!=protocol['expected_status'].get(r['kind'],protocol['expected_status']['other']) or r.get('trace_unavailable',True) for r in rows):return False
+    measured=statistics(rows,protocol)
+    if any(type(value.get(k)) not in (int,float) or not math.isfinite(value[k]) or abs(value[k]-v)>1e-8 for k,v in measured.items()):return False
+    return (measured['unexpected_errors']==0 and measured['error_upper95']<=.01
+            and measured['upper_95_ms']<=500 and value.get('protocol')==protocol
+            and value.get('protocol_sha256')==file_hash(protocol_path))
 
 
 def check_release(manifest, evidence_dir, *, expected_commit, strict_coverage=True):
@@ -91,7 +97,7 @@ def check_release(manifest, evidence_dir, *, expected_commit, strict_coverage=Tr
         for name,digest in data.pins.items():
             if strict_coverage and file_hash(contained(Path(__file__).resolve().parents[1],name))!=digest:raise ValueError('Source pin mismatch')
         if strict_coverage and not {'tests/fixtures/delivery_b11/cases.json','tests/fixtures/delivery_b11/lock.json','requirements.lock.txt','frontend/package-lock.json','contracts/ReleaseEvidence.schema.json'}<=data.pins.keys():raise ValueError('Missing source pins')
-    except (ValueError,KeyError,TypeError,OSError,ET.ParseError) as error:
+    except (ValueError,KeyError,TypeError,OSError,ET.ParseError,AttributeError) as error:
         errors.append(str(error))
     return {'status':'BLOCKED' if errors else 'PASS','errors':errors,'profile':'SOFTWARE_INTERNAL',
             'production_eligible':False,'remote_ci':'CONFIGURED_NOT_RUN','model_quality':'NOT_RUN',

@@ -36,7 +36,7 @@ def test_locked_non_model_api_latency(db,monkeypatch,request):
         def invoke(kind):
             url,token=routes[kind];headers={'Authorization':'Bearer '+token} if token else {}
             started=perf_counter()
-            response=client.post(url,json={'text':{'invalid':'SYNTHETIC'}},headers=headers) if kind=='invalid_input' else client.post(url,json={'section':'ops','search':'b11-empty-locked'},headers=headers) if kind=='admin_summary' else client.get(url,headers=headers)
+            response=client.post(url,json={'text':{'invalid':'SYNTHETIC'}},headers=headers) if kind=='invalid_input' else client.get(url,params={'section':'ops','search':'b11-empty-locked'},headers=headers) if kind=='admin_summary' else client.get(url,headers=headers)
             return {'kind':kind,'elapsed_ms':(perf_counter()-started)*1000,'status':response.status_code,'expected_status':422 if kind=='invalid_input' else 200,'trace_id':response.headers.get('X-Request-ID'),'trace_unavailable':response.headers.get('X-Trace-Status')=='UNAVAILABLE'}
         for kind in mix[:protocol['warmup']]:invoke(kind)
         rows=[];clusters=[]

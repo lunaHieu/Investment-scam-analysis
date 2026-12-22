@@ -1,0 +1,30 @@
+{
+  "unit": [
+    "tests.test_b10_artifact_trust::test_artifact_symlink_outside_allowlist",
+    "tests.test_ml_core_integration::test_real_bundle_loads_and_matches_reference_parity",
+    "tests.test_ml_core_integration::test_bundle_rejects_tampered_checksums_missing_files_and_calibrator_mismatch",
+    "tests.test_ml_core_integration::test_offline_core_routing_harness_with_real_bundle",
+    "tests.test_ml_kaggle_pipeline::test_processed_partitions_are_disjoint_on_disk"
+  ],
+  "postgres": [
+    "tests.test_b05_agent_runtime_postgres::test_r2_bootstrap_scoped_fallback_and_replay",
+    "tests.test_b05_agent_runtime_postgres::test_warm_agent_latency",
+    "tests.test_b05_agent_runtime_postgres::test_warm_multi_query_core_reference",
+    "tests.test_b05_amendment_fee_postgres::test_r2_amendment",
+    "tests.test_b05_authority_document_postgres::test_r2_authority_document",
+    "tests.test_b05_context_binding_postgres::test_r2_context_binding",
+    "tests.test_b05_intervening_scope_postgres::test_r2_intervening_scope",
+    "tests.test_b05_local_compare_postgres::test_same_corpus_modes",
+    "tests.test_b05_reference_followup_postgres::test_r2_followup",
+    "tests.test_b05_support_conditions_postgres::test_r2_conditions",
+    "tests.test_b05_support_effects_postgres::test_r2_effects",
+    "tests.test_b05_support_scope_postgres::test_r2_scope_release",
+    "tests.test_b05_topic_change_postgres::test_r2_topic_change",
+    "tests.test_b07_live::test_live_smoke_fictional_data",
+    "tests.test_b08_performance_postgres::test_locked_non_model_api_latency",
+    "tests.test_b11_performance_postgres::test_locked_non_model_api_latency",
+    "tests.test_delivery_b04_postgres::test_actual_encoder_vectors_roundtrip_and_independent_cosine[bge]",
+    "tests.test_delivery_b04_postgres::test_actual_encoder_vectors_roundtrip_and_independent_cosine[gemini]",
+    "tests.test_delivery_b05_block_c_postgres::test_b05_validation_or_frozen_confirmation"
+  ]
+}
