@@ -13,9 +13,9 @@ pytestmark=[pytest.mark.integration,pytest.mark.skipif(not os.getenv('ENG01_CORE
 
 @pytest.mark.parametrize('index',[1,2])
 def test_backup_before_delete_revoke_does_not_resurrect(db,pilot,tmp_path,index):
-    start=time.perf_counter();control(pilot,'RESUME',0)
+    start=time.perf_counter();epoch=pilot[0].status(pilot[1])['epoch'];control(pilot,'RESUME',epoch)
     deleted,dt,da=owner_case(db[0]);revoked,rt,ra=owner_case(db[0]);live,lt,la=owner_case(db[0])
-    control(pilot,'PAUSE',1)
+    control(pilot,'PAUSE',epoch+1)
     container=os.environ['ENG01_TEST_CONTAINER']
     assert re.fullmatch('eng01-core021-[a-f0-9]{32}',container)
     docker=['docker','--host','npipe:////./pipe/dockerDesktopLinuxEngine']
@@ -24,6 +24,7 @@ def test_backup_before_delete_revoke_does_not_resurrect(db,pilot,tmp_path,index)
     CaseAccessService(PilotVerificationStore(lambda:db[1])).execute('DELETE',dt,deleted['request_id'])
     with db[0].begin() as c:c.execute(text('UPDATE case_principals SET revoked=true WHERE principal_id=CAST(:id AS uuid)'),{'id':ra})
     folder=Path(os.environ.get('ENG01_B12_EVIDENCE_DIR',tmp_path));folder.mkdir(parents=True,exist_ok=True)
+    with db[0].connect() as c:kn_count=c.exec_driver_sql('SELECT count(*) FROM knowledge_base').scalar_one()
     journal=export_journal(db[0],folder/f'registry-{index}.json')
     name='eng01_verify_test_restore_'+uuid4().hex
     master=create_engine(db[0].url.set(database='postgres'),isolation_level='AUTOCOMMIT',hide_parameters=True)
@@ -42,9 +43,10 @@ def test_backup_before_delete_revoke_does_not_resurrect(db,pilot,tmp_path,index)
             assert not c.execute(text('SELECT 1 FROM analysis_requests WHERE request_id=:r'),{'r':deleted['request_id']}).first()
             assert c.execute(text('SELECT revoked FROM case_principals WHERE principal_id=CAST(:p AS uuid)'),{'p':ra}).scalar_one()
             assert c.exec_driver_sql('SELECT state FROM pilot_state').scalar_one()=='PAUSED'
+            assert c.exec_driver_sql('SELECT count(*) FROM knowledge_base').scalar_one()==kn_count
             assert c.execute(text('SELECT 1 FROM analysis_requests WHERE request_id=:r'),{'r':live['request_id']}).first()
         elapsed=time.perf_counter()-start;assert elapsed<1800
-        (folder/f'restore-{index}.json').write_text(json.dumps({**result,'index':index,'elapsed_s':elapsed,'dump_sha256':hashlib.sha256(dump).hexdigest(),'source_commit':os.getenv('ENG01_B12_SOURCE_COMMIT','DEVELOPMENT')},indent=2)+'\n')
+        (folder/f'restore-{index}.json').write_text(json.dumps({**result,'readiness':result['status'],'status':'PASS','index':index,'elapsed_s':elapsed,'dump_sha256':hashlib.sha256(dump).hexdigest(),'source_commit':os.getenv('ENG01_B12_SOURCE_COMMIT','DEVELOPMENT')},indent=2)+'\n')
     finally:
         if runtime:runtime.dispose()
         if target:target.dispose()

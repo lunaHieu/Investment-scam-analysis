@@ -6,9 +6,9 @@ CREATE TABLE pilot_state (
 CREATE TABLE pilot_events (
  sequence bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
  event_id uuid NOT NULL DEFAULT gen_random_uuid() UNIQUE,
- actor uuid, action text NOT NULL, subject text, epoch bigint NOT NULL,
- revision integer NOT NULL DEFAULT 1, state text, reason_code text NOT NULL,
- evidence_ref text,next_block text,key_hash text,payload_hash text,receipt jsonb,
+ actor uuid, action text NOT NULL CHECK(action IN ('CONTROL','INCIDENT','DELETE_CASE','REVOKE_PRINCIPAL')), subject text CHECK(subject ~ '^([a-f0-9]{64}|[a-f0-9-]{36})$'), epoch bigint NOT NULL,
+ revision integer NOT NULL DEFAULT 1, state text CHECK(state IN ('OPEN','CONTAINED','RESOLVED')), reason_code text NOT NULL CHECK(reason_code ~ '^[A-Z][A-Z0-9_]{0,63}$'),
+ evidence_ref text CHECK(evidence_ref ~ '^[a-f0-9]{64}$'),next_block text CHECK(next_block ~ '^B(0[1-9]|10)$'),key_hash text CHECK(key_hash ~ '^[a-f0-9]{64}$'),payload_hash text CHECK(payload_hash ~ '^[a-f0-9]{64}$'),receipt jsonb,
  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),UNIQUE(actor,key_hash));
 REVOKE ALL ON pilot_state,pilot_events FROM PUBLIC,eng01_app,eng01_maintenance;
 CREATE FUNCTION eng01_pilot_admit() RETURNS bigint

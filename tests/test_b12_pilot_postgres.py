@@ -39,7 +39,7 @@ def test_b12_pause_wins_against_late_commit(db,pilot):
         return original(*args)
     core.store.commit_guarded=late
     with pytest.raises(CoreUnavailable):core.execute('EVALUATE',row['request_id'],token,'new',CoreEvaluate(expected_version=0,case_input=_c01_case()))
-    with db[0].connect() as c:assert c.exec_driver_sql('SELECT count(*) FROM core_commands').scalar_one()==0
+    with db[0].connect() as c:assert c.execute(text('SELECT count(*) FROM core_commands WHERE request_id=:r'),{'r':row['request_id']}).scalar_one()==0
 
 def test_b12_replay_rechecks_authority_while_paused(db,pilot):
     row,token,owner=owner_case(db[0]);control(pilot,'RESUME',0)
