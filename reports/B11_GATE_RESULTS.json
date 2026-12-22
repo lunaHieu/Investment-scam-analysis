@@ -1,0 +1,121 @@
+{
+  "report_type": "SUMMARY_NOT_EXECUTABLE_MANIFEST",
+  "status": "SOFTWARE_VERIFIED_INTERNAL",
+  "source_commit": "163bffdea49194be1b6fd2d9faadef18c2a62424",
+  "branch": "feature/b11-system-integration-ci",
+  "gates": {
+    "static": {
+      "passed": 3,
+      "skipped": [],
+      "elapsed_s": 2.948546300001908,
+      "exit_code": 0,
+      "receipt_sha256": "c8894f877fca6dff91c53c51b7722710ce45941f5dea06813b74db3b60e84d99"
+    },
+    "unit": {
+      "passed": 4805,
+      "skipped": [
+        "tests.test_b10_artifact_trust::test_artifact_symlink_outside_allowlist",
+        "tests.test_ml_core_integration::test_real_bundle_loads_and_matches_reference_parity",
+        "tests.test_ml_core_integration::test_bundle_rejects_tampered_checksums_missing_files_and_calibrator_mismatch",
+        "tests.test_ml_core_integration::test_offline_core_routing_harness_with_real_bundle",
+        "tests.test_ml_kaggle_pipeline::test_processed_partitions_are_disjoint_on_disk"
+      ],
+      "elapsed_s": 44.66837329999544,
+      "exit_code": 0,
+      "receipt_sha256": "a760ab33d5092650f01950a8257d5b09d3e19bb5837343c551f4ff208e274629"
+    },
+    "postgres": {
+      "passed": 388,
+      "skipped": [
+        "tests.test_b05_agent_runtime_postgres::test_r2_bootstrap_scoped_fallback_and_replay",
+        "tests.test_b05_agent_runtime_postgres::test_warm_agent_latency",
+        "tests.test_b05_agent_runtime_postgres::test_warm_multi_query_core_reference",
+        "tests.test_b05_amendment_fee_postgres::test_r2_amendment",
+        "tests.test_b05_authority_document_postgres::test_r2_authority_document",
+        "tests.test_b05_context_binding_postgres::test_r2_context_binding",
+        "tests.test_b05_intervening_scope_postgres::test_r2_intervening_scope",
+        "tests.test_b05_local_compare_postgres::test_same_corpus_modes",
+        "tests.test_b05_reference_followup_postgres::test_r2_followup",
+        "tests.test_b05_support_conditions_postgres::test_r2_conditions",
+        "tests.test_b05_support_effects_postgres::test_r2_effects",
+        "tests.test_b05_support_scope_postgres::test_r2_scope_release",
+        "tests.test_b05_topic_change_postgres::test_r2_topic_change",
+        "tests.test_b07_live::test_live_smoke_fictional_data",
+        "tests.test_b08_performance_postgres::test_locked_non_model_api_latency",
+        "tests.test_b11_performance_postgres::test_locked_non_model_api_latency",
+        "tests.test_delivery_b04_postgres::test_actual_encoder_vectors_roundtrip_and_independent_cosine[bge]",
+        "tests.test_delivery_b04_postgres::test_actual_encoder_vectors_roundtrip_and_independent_cosine[gemini]",
+        "tests.test_delivery_b05_block_c_postgres::test_b05_validation_or_frozen_confirmation"
+      ],
+      "elapsed_s": 120.91564559999824,
+      "exit_code": 0,
+      "receipt_sha256": "1b857f3c356b639de979b6457e9180f5f5f264af1e5ee15e5a7e022be93cfed8"
+    },
+    "frontend": {
+      "passed": 47,
+      "skipped": [],
+      "elapsed_s": 1.4032993000000715,
+      "exit_code": 0,
+      "receipt_sha256": "795d385fd23ecfa3e15cbefa05d74132928a0d2336e35c3127786e8e34947a1a"
+    },
+    "browser": {
+      "passed": 11,
+      "skipped": [],
+      "elapsed_s": 38.44907339999918,
+      "exit_code": 0,
+      "receipt_sha256": "581247f33768ecd5dd93bbe7f6a836f20e563282ccaa198c6bbc3c22c7367e57"
+    },
+    "trajectories": {
+      "passed": 48,
+      "skipped": [],
+      "elapsed_s": 18.288597899998422,
+      "exit_code": 0,
+      "receipt_sha256": "7335b6cc01a24f56b9ce898de0d174bd0ff7b53d7644af00da5bad702adca235"
+    },
+    "performance": {
+      "passed": 1,
+      "skipped": [],
+      "elapsed_s": 17.850384499994107,
+      "exit_code": 0,
+      "receipt_sha256": "c0a0d7adc1e1a80367ce2bbb0d55a7d585e3e7e1a311d208db5b1270b942908f"
+    },
+    "restore": {
+      "passed": 2,
+      "skipped": [],
+      "elapsed_s": 10.473109600003227,
+      "exit_code": 0,
+      "receipt_sha256": "3e91ad818b0d4cb8c1dbbd2c0dfd28c84e69524a06eedf3b4cd80d1035a5d674"
+    },
+    "smoke": {
+      "passed": 1,
+      "skipped": [],
+      "elapsed_s": 7.53295849999995,
+      "exit_code": 0,
+      "receipt_sha256": "893555e13b147ce727471f90666bb697c7ae557be4e825d5d2268fa1170d57d7"
+    }
+  },
+  "locked_cases": 48,
+  "legacy_baseline_mapped": 58,
+  "legacy_baseline_all_pass": false,
+  "flags": {
+    "rules": false,
+    "classifier": false,
+    "dense": false,
+    "llm": false
+  },
+  "production_eligible": false,
+  "remote_ci": "CONFIGURED_NOT_RUN",
+  "model_quality": "NOT_RUN",
+  "mfi_receiver": "NOT_RUN",
+  "dependency_environment": "REUSED_PIN_MATCHED_NOT_FRESH_INSTALL",
+  "manifest_sha256": "a923f27f6eee6ceb8b6687708d86e8d9d31997923db950d8ee33fc1cc11b0c1c",
+  "policy_sha256": "9d3eecf53439a10b45d41c1e67cf9fa48ca8b6fe71d398fd23933d6a9cf44ae7",
+  "runtime_package": {
+    "source_commit": "163bffdea49194be1b6fd2d9faadef18c2a62424",
+    "sha256": "5cadaf9877bae92df34d6177a7906cb87431f347f16ed6709b78ec2daaabede0",
+    "files": 274,
+    "dependencies_included": false,
+    "deployment_ready": false
+  },
+  "unresolved_required_cases": []
+}

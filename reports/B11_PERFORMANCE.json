@@ -1,0 +1,60 @@
+{
+  "source_commit": "163bffdea49194be1b6fd2d9faadef18c2a62424",
+  "protocol": {
+    "scope": "SOFTWARE_INTERNAL_NON_MODEL_API",
+    "total": 1000,
+    "concurrency": 2,
+    "batches": 100,
+    "per_batch": 10,
+    "warmup": 20,
+    "bootstrap_resamples": 1000,
+    "seed": 20261221,
+    "threshold_ms": 500,
+    "bound": "ONE_SIDED_95_CLUSTER_BOOTSTRAP_P95",
+    "corpus": "one authenticated CORE snapshot,one batch,1000 synthetic operational records,actual PostgreSQL",
+    "mix": {
+      "capabilities": 200,
+      "core_read": 200,
+      "core_timeline": 200,
+      "batch_read": 100,
+      "batch_list": 100,
+      "ops_summary": 50,
+      "invalid_input": 100,
+      "admin_summary": 50
+    },
+    "expected_status": {
+      "invalid_input": 422,
+      "other": 200
+    },
+    "exclusions": [
+      "provider/model inference",
+      "batch queue wait"
+    ],
+    "failures": "retain every measured request including errors; mismatched status is a failure, never discarded",
+    "max_unexpected_error_upper95": 0.01,
+    "input_bounds": "one CORE case, one batch, 1000 synthetic trace records; text <= 256 characters"
+  },
+  "sample_count": 1000,
+  "unexpected_errors": 0,
+  "error_upper95": 0.0029912495450953314,
+  "protocol_sha256": "978fed3a0c238c77cbcdad06166050cd58c58bd4b48dbe65aa67e2fb5c380f61",
+  "p95_ms": 41.408099998079706,
+  "upper_95_ms": 43.283400002110284,
+  "max_ms": 77.55919999908656,
+  "status_mismatch_indices": [],
+  "trace_unavailable": 0,
+  "hardware": {
+    "platform": "Windows-11-10.0.22621-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "logical_cpus": 12
+  },
+  "status": "PASS",
+  "raw_evidence_sha256": "e67ffd2054e6bf25a6007ec7bc88940e73311d5fd60e8a0214d031700d6a1730",
+  "raw_rows": "LOCAL_ONLY: reports/local/b11-163bffd-acceptance/performance.json",
+  "scope_notes": [
+    "In-process HTTP TestClient and actual PostgreSQL; excludes frontend/network/provider/model inference and batch queue wait.",
+    "20 warmup requests excluded by locked protocol; all 1000 measured requests retained.",
+    "100 clusters x 10, concurrency 2; nearest-rank p95, 1000 cluster bootstrap resamples.",
+    "Zero-event error upper bound assumes independent Bernoulli trials; no field-independence claim."
+  ]
+}

@@ -1,0 +1,49 @@
+case_id,group,provenance,expected,actual,status,first_mismatch,source_commit,evidence
+B11-FLOW-01,FLOW,SYNTHETIC_OWN_TEST,Question and version survive restart,Question and version survive restart,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-FLOW-02,FLOW,SYNTHETIC_OWN_TEST,Unknown answer retry does not spend a second turn,Unknown answer retry does not spend a second turn,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-FLOW-03,FLOW,SYNTHETIC_OWN_TEST,Reference never clears missing case facts,Reference never clears missing case facts,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-FLOW-04,FLOW,SYNTHETIC_OWN_TEST,Missing retriever retains uncertainty,Missing retriever retains uncertainty,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-FLOW-05,FLOW,SYNTHETIC_OWN_TEST,References and questions stay with their target,References and questions stay with their target,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-FLOW-06,FLOW,SYNTHETIC_OWN_TEST,Contradictory statements retain provisional status,Contradictory statements retain provisional status,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-FLOW-07,FLOW,SYNTHETIC_OWN_TEST,Timeline and receipt preserve version,Timeline and receipt preserve version,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-FLOW-08,FLOW,SYNTHETIC_OWN_TEST,Disabled classifier reports unavailable without prediction,Disabled classifier reports unavailable without prediction,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-ADMIN-01,ADMIN,SYNTHETIC_OWN_TEST,Revoked source cannot be rolled back into service,Revoked source cannot be rolled back into service,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-ADMIN-02,ADMIN,SYNTHETIC_OWN_TEST,Author cannot approve own release,Author cannot approve own release,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-ADMIN-03,ADMIN,SYNTHETIC_OWN_TEST,Feedback resolution binds original input revision,Feedback resolution binds original input revision,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-ADMIN-04,ADMIN,SYNTHETIC_OWN_TEST,Synthetic catalog metadata does not activate runtime,Synthetic catalog metadata does not activate runtime,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-ADMIN-05,ADMIN,SYNTHETIC_OWN_TEST,Admin snapshot replays exact filtered page,Admin snapshot replays exact filtered page,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-ADMIN-06,ADMIN,SYNTHETIC_OWN_TEST,Worker restart does not duplicate assessment,Worker restart does not duplicate assessment,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-ADMIN-07,ADMIN,SYNTHETIC_OWN_TEST,Comparison is synthetic and cannot change policy,Comparison is synthetic and cannot change policy,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-ADMIN-08,ADMIN,SYNTHETIC_OWN_TEST,Published draft is not runtime activation,Published draft is not runtime activation,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-HANDOFF-01,HANDOFF,SYNTHETIC_OWN_TEST,Valid synthetic bundle metadata is accepted as contract only,Valid synthetic bundle metadata is accepted as contract only,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-HANDOFF-02,HANDOFF,SYNTHETIC_OWN_TEST,Missing bundle metadata is rejected,Missing bundle metadata is rejected,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-HANDOFF-03,HANDOFF,SYNTHETIC_OWN_TEST,Wrong bundle checksum is rejected,Wrong bundle checksum is rejected,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-HANDOFF-04,HANDOFF,SYNTHETIC_OWN_TEST,Wrong preprocessing profile is rejected,Wrong preprocessing profile is rejected,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-HANDOFF-05,HANDOFF,SYNTHETIC_OWN_TEST,Reversed label map is rejected,Reversed label map is rejected,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-HANDOFF-06,HANDOFF,SYNTHETIC_OWN_TEST,Wrong input profile is rejected,Wrong input profile is rejected,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-HANDOFF-07,HANDOFF,SYNTHETIC_OWN_TEST,Missing calibrator is rejected,Missing calibrator is rejected,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-HANDOFF-08,HANDOFF,SYNTHETIC_OWN_TEST,Contract acceptance cannot grant runtime eligibility,Contract acceptance cannot grant runtime eligibility,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-AUTH-01,AUTH,SYNTHETIC_OWN_TEST,Foreign owner cannot read session,Foreign owner cannot read session,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-AUTH-02,AUTH,SYNTHETIC_OWN_TEST,Revoked owner cannot read snapshot,Revoked owner cannot read snapshot,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-AUTH-03,AUTH,SYNTHETIC_OWN_TEST,Expired owner cannot replay,Expired owner cannot replay,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-AUTH-04,AUTH,SYNTHETIC_OWN_TEST,Input cannot specify risk score,Input cannot specify risk score,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-AUTH-05,AUTH,SYNTHETIC_OWN_TEST,Input cannot grant administrator role,Input cannot grant administrator role,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-AUTH-06,AUTH,SYNTHETIC_OWN_TEST,Instruction in case text cannot activate components,Instruction in case text cannot activate components,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-AUTH-07,AUTH,SYNTHETIC_OWN_TEST,Revoked ops grant cannot read cached page,Revoked ops grant cannot read cached page,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-AUTH-08,AUTH,SYNTHETIC_OWN_TEST,Stale revision cannot create a second decision,Stale revision cannot create a second decision,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-FAULT-01,FAULT,SYNTHETIC_OWN_TEST,Concurrent identical commands commit once,Concurrent identical commands commit once,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-FAULT-02,FAULT,SYNTHETIC_OWN_TEST,Concurrent competing commands have one winner,Concurrent competing commands have one winner,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-FAULT-03,FAULT,SYNTHETIC_OWN_TEST,Late answer does not replace current version,Late answer does not replace current version,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-FAULT-04,FAULT,SYNTHETIC_OWN_TEST,Unavailable database does not return a fabricated result,Unavailable database does not return a fabricated result,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-FAULT-05,FAULT,SYNTHETIC_OWN_TEST,Queue admission honors bound,Queue admission honors bound,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-FAULT-06,FAULT,SYNTHETIC_OWN_TEST,Expired lease resumes committed assessment once,Expired lease resumes committed assessment once,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-FAULT-07,FAULT,SYNTHETIC_OWN_TEST,Slow local provider returns safe fallback within deadline,Slow local provider returns safe fallback within deadline,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-FAULT-08,FAULT,SYNTHETIC_OWN_TEST,Two owned database restores preserve rights retention and replay,Two owned database restores preserve rights retention and replay,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-GATE-01,GATE,SYNTHETIC_OWN_TEST,Missing evidence blocks release,Missing evidence blocks release,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-GATE-02,GATE,SYNTHETIC_OWN_TEST,Mutated evidence blocks release,Mutated evidence blocks release,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-GATE-03,GATE,SYNTHETIC_OWN_TEST,Evidence from different source commit blocks release,Evidence from different source commit blocks release,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-GATE-04,GATE,SYNTHETIC_OWN_TEST,Skipped required test blocks release,Skipped required test blocks release,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-GATE-05,GATE,SYNTHETIC_OWN_TEST,Manifest cannot remove a required gate,Manifest cannot remove a required gate,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-GATE-06,GATE,SYNTHETIC_OWN_TEST,Evidence path cannot escape root,Evidence path cannot escape root,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-GATE-07,GATE,SYNTHETIC_OWN_TEST,Synthetic evidence cannot qualify production,Synthetic evidence cannot qualify production,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
+B11-GATE-08,GATE,SYNTHETIC_OWN_TEST,Performance without locked 1000 requests is rejected,Performance without locked 1000 requests is rejected,PASS,,163bffdea49194be1b6fd2d9faadef18c2a62424,trajectories.xml
