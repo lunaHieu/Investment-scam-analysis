@@ -55,7 +55,7 @@ def check_bundle(root,manifest,source_commit):
     for i,row in enumerate(rehearsal['rows']):
         expected_phase=0 if i<30 else 1 if i<60 else 2
         if row.get('phase')!=expected_phase or not i*10<=row.get('elapsed_s',-1)<i*10+30:raise ValueError('Rehearsal schedule mismatch')
-    required_actions={'BROWSER_PAUSE_RESUME','FEEDBACK_QUARANTINED','WORKER_COMMITTED','OLD_BACKUP_RESTORE_AFTER_DELETE_AND_TOKEN_REVOKE'}
+    required_actions={'INTAKE_CORE_CONTEXT_HISTORY','PAUSED_ADMISSION_DENIED','BROWSER_PAUSE_RESUME','FEEDBACK_QUARANTINED','WORKER_COMMITTED','OLD_BACKUP_RESTORE_AFTER_DELETE_AND_TOKEN_REVOKE'}
     if not required_actions<={op.get('action') for op in rehearsal.get('operations',[])}:raise ValueError('Missing recovery lifecycle')
     for operation in rehearsal['operations']:
         if operation.get('action') in required_actions:
@@ -69,6 +69,8 @@ def check_bundle(root,manifest,source_commit):
                     doc=json.loads(checked(item['path'],item['sha256']).read_text('utf8'))
                     if doc.get('status')!='PASS' or doc.get('source_commit')!=source_commit or doc.get('state')!='PAUSED':raise ValueError('Recovery restore mismatch')
                 if not 600<=elapsed<1200 or operation.get('phase')!=2:raise ValueError('Recovery outside scheduled phase')
+            elif operation.get('action')=='PAUSED_ADMISSION_DENIED':
+                if not 300<=elapsed<600 or operation.get('phase')!=1 or operation.get('status')!=503 or not operation.get('trace'):raise ValueError('Missing actual admission failure')
             elif not 0<=elapsed<300 or operation.get('phase')!=0:raise ValueError('Normal operation outside scheduled phase')
     from scripts.check_product_release import performance_valid
     perf=documents['performance']

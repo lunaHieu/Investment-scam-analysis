@@ -30,12 +30,13 @@ def valid_bundle(root):
     files['cases']=put('cases',{**receipts['cases'],'cases':[dict(id=c['id'],status='PASS',evidence='cases.xml::test_locked_b12_case['+c['id']+']') for c in locked]})
     operations=[dict(action=a,phase=0 if a!='OLD_BACKUP_RESTORE_AFTER_DELETE_AND_TOKEN_REVOKE' else 2,elapsed_s=1 if a!='OLD_BACKUP_RESTORE_AFTER_DELETE_AND_TOKEN_REVOKE' else 605) for a in ('BROWSER_PAUSE_RESUME','FEEDBACK_QUARANTINED','WORKER_COMMITTED','OLD_BACKUP_RESTORE_AFTER_DELETE_AND_TOKEN_REVOKE')]
     browser_path=root/'live-browser.json';browser_path.write_text(json.dumps(dict(status='PASS',observations=list(range(5)))))
+    operations.extend([dict(action='INTAKE_CORE_CONTEXT_HISTORY',elapsed_s=1,phase=0),dict(action='PAUSED_ADMISSION_DENIED',elapsed_s=301,phase=1,status=503,trace='fixture')])
     operations[0].update(evidence=browser_path.name,sha256=file_hash(browser_path))
     recovery=[]
     for i in (1,2):
         proof=root/f'recovery-{i}.json';proof.write_text(json.dumps(dict(source_commit=sha,status='PASS',state='PAUSED')))
         recovery.append({'path':proof.name,'sha256':file_hash(proof)})
-    operations[-1]['evidence']=recovery
+    operations[3]['evidence']=recovery
     files['rehearsal']=put('rehearsal' ,dict(source_commit=sha,status='PASS',elapsed_s=1200,end_state='PAUSED',phases=[300,300,600],operations=operations,rows=[dict(trace=str(i),elapsed_s=i*10,phase=0 if i<30 else 1 if i<60 else 2) for i in range(121)]))
     protocol_path=Path('tests/fixtures/delivery_b11/latency_protocol.json');protocol=json.loads(protocol_path.read_text('utf8'))
     rows=[dict(kind=k,elapsed_ms=1,status=protocol['expected_status'].get(k,protocol['expected_status']['other']),expected_status=protocol['expected_status'].get(k,protocol['expected_status']['other']),trace_unavailable=False) for k,n in protocol['mix'].items() for _ in range(n)]

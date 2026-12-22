@@ -4910,6 +4910,7 @@
     "tests.test_b11_restore_postgres::test_independent_restore[2]",
     "tests.test_b11_smoke_postgres::test_candidate_api_worker_history_and_admin",
     "tests.test_b11_system_browser::test_b11_cross_surface_browser",
+    "tests.test_b12_case_flow_postgres::test_b12_real_intake_core_context_history_and_paused_admission",
     "tests.test_b12_pilot_browser::test_b12_pilot_browser",
     "tests.test_b12_pilot_postgres::test_b12_authority_checked_before_control_replay[expires_at=clock_timestamp()-interval '1 second']",
     "tests.test_b12_pilot_postgres::test_b12_authority_checked_before_control_replay[revoked=true]",

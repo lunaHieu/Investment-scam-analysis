@@ -35,6 +35,9 @@ def test_b12_twenty_minute_rehearsal(db,pilot):
         batch_store,batch_service,batch,batch_token,_=setup_batch(db)
         assert worker(db,batch_store).tick()
         row,owner,_=owner_case(db[0])
+        from tests.b12_case_flow import run_case_flow
+        flow=run_case_flow(client,owner)
+        operations.append(dict(action='INTAKE_CORE_CONTEXT_HISTORY',elapsed_s=time.monotonic()-started,phase=0,result=flow))
         from tests.test_b12_pilot_browser import run_pilot_browser
         browser_proof=run_pilot_browser(db,preserve_pilot=True)
         command('RESUME')
@@ -52,6 +55,9 @@ def test_b12_twenty_minute_rehearsal(db,pilot):
                     opened=client.post('/internal/v1/pilot/incidents',headers={**h,'Idempotency-Key':'rehearsal-incident'},json={'reason_code':'CONTROLLED_PAUSE'})
                     assert opened.status_code==200;incident=opened.json()
                     command('PAUSE')
+                    blocked=client.post('/api/v1/scam/case-assessments',headers={'Authorization':'Bearer '+owner,'Idempotency-Key':'paused-intake'},json={'text':'New synthetic intake '*20})
+                    assert blocked.status_code==503,blocked.text
+                    operations.append(dict(action='PAUSED_ADMISSION_DENIED',elapsed_s=time.monotonic()-started,phase=1,status=blocked.status_code,trace=blocked.headers.get('X-Request-ID')))
                 elif phase==2:
                     from tests.test_b12_restore_postgres import test_backup_before_delete_revoke_does_not_resurrect
                     from unittest.mock import patch
