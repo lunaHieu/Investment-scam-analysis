@@ -97,6 +97,10 @@ def check_release(manifest, evidence_dir, *, expected_commit):
         for name,digest in data.pins.items():
             if file_hash(contained(Path(__file__).resolve().parents[1],name))!=digest:raise ValueError('Source pin mismatch')
         if not {'tests/fixtures/delivery_b11/cases.json','tests/fixtures/delivery_b11/lock.json','requirements.lock.txt','frontend/package-lock.json','contracts/ReleaseEvidence.schema.json'}<=data.pins.keys():raise ValueError('Missing source pins')
+        if set(data.artifacts)!={'runtime-source.zip','package.json'}:raise ValueError('Required package artifacts missing')
+        for name,digest in data.artifacts.items():read_checked(evidence_dir,name,digest)
+        package=json.loads(contained(evidence_dir,'package.json').read_text('utf8'))
+        if package['source_commit']!=expected_commit or package['deployment_ready'] is not False:raise ValueError('Package scope mismatch')
     except (ValueError,KeyError,TypeError,OSError,ET.ParseError,AttributeError) as error:
         errors.append(str(error))
     return {'status':'BLOCKED' if errors else 'PASS','errors':errors,'profile':'SOFTWARE_INTERNAL',

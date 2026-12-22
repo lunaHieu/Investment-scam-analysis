@@ -20,5 +20,6 @@ class ReleaseEvidence(Contract):
     gates: tuple[EvidenceFile, ...]
     pins: dict[str, str]
     environment: dict
+    artifacts: dict[str, Sha256]
     remote_ci: Literal['CONFIGURED_NOT_RUN']
     production_eligible: Literal[False]

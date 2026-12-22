@@ -74,6 +74,14 @@
       "title": "Environment",
       "type": "object"
     },
+    "artifacts": {
+      "additionalProperties": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "title": "Artifacts",
+      "type": "object"
+    },
     "remote_ci": {
       "const": "CONFIGURED_NOT_RUN",
       "title": "Remote Ci",
@@ -94,6 +102,7 @@
     "gates",
     "pins",
     "environment",
+    "artifacts",
     "remote_ci",
     "production_eligible"
   ],

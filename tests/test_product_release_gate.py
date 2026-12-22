@@ -37,6 +37,8 @@ def bundle(root):
     return dict(schema_version='b11-evidence-1', source_commit=sha, profile='SOFTWARE_INTERNAL',
                 policy_sha256=policy_digest(), flags=dict(rules=False, classifier=False, dense=False, llm=False),
                 gates=gates, pins={p:file_hash(Path(p)) for p in ('tests/fixtures/delivery_b11/cases.json','tests/fixtures/delivery_b11/lock.json','requirements.lock.txt','frontend/package-lock.json','contracts/ReleaseEvidence.schema.json')}, environment={'dependency_reuse':True},
+                artifacts={'runtime-source.zip':write(root,'runtime-source.zip','INERT_TEST_PACKAGE'),
+                           'package.json':write(root,'package.json',json.dumps({'source_commit':sha,'deployment_ready':False}))},
                 remote_ci='CONFIGURED_NOT_RUN', production_eligible=False)
 
 
@@ -48,7 +50,7 @@ def test_complete_software_evidence_is_not_production(tmp_path):
 
 @pytest.mark.parametrize('kind', ['missing_file','wrong_hash','stale_commit','required_skip','missing_gate',
                                  'outside_root','synthetic_quality','performance_denominator',
-                                 'xml_error','empty_xml','nonzero','unknown_policy','enabled','duplicate_gate'])
+                                 'xml_error','empty_xml','nonzero','unknown_policy','enabled','duplicate_gate','package_tamper'])
 def test_counterexamples_block_release(tmp_path, kind):
     assert rejects(tmp_path, kind)
 
@@ -76,6 +78,7 @@ def rejects(root, kind):
     elif kind == 'unknown_policy': manifest['policy_sha256'] = 'e'*64
     elif kind == 'enabled': manifest['flags']['classifier'] = True
     elif kind == 'duplicate_gate': manifest['gates'].append(copy.deepcopy(entry))
+    elif kind == 'package_tamper': (root/'runtime-source.zip').write_text('MUTATED_PACKAGE')
     if kind not in ('missing_file','wrong_hash','outside_root'):
         entry['sha256'] = write(root, entry['path'], json.dumps(receipt))
     return check_release(manifest, root, expected_commit='a'*40)['status'] == 'BLOCKED'

@@ -119,15 +119,16 @@ def execute(root,output,sha):
           'tests/fixtures/delivery_b11/latency_protocol.json','tests/fixtures/delivery_b11/allowed_skips.json',
           'requirements.lock.txt','frontend/package-lock.json','contracts/ReleaseEvidence.schema.json','infrastructure/images.lock.json']
     pins += [p.relative_to(root).as_posix() for p in (root/'migrations/versions').glob('*') if p.is_file()]
+    package(root,output,sha)
     manifest={'schema_version':'b11-evidence-1','source_commit':sha,'profile':'SOFTWARE_INTERNAL',
         'policy_sha256':policy_digest(),'flags':{'rules':False,'classifier':False,'dense':False,'llm':False},
         'gates':receipts,'pins':{p:file_hash(root/p) for p in pins},'environment':info,
+        'artifacts':{name:file_hash(output/name) for name in ('runtime-source.zip','package.json')},
         'remote_ci':'CONFIGURED_NOT_RUN','production_eligible':False}
     dump(output/'manifest.json',manifest)
     result=check_release(manifest,output,expected_commit=sha)
     dump(output/'gate-result.json',result)
     if result['status']!='PASS':raise RuntimeError('Evidence gate blocked: '+str(result['errors']))
-    package(root,output,sha)
     return result
 
 
