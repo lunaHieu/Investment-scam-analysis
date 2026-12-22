@@ -1,6 +1,7 @@
 """Readiness checks do not create tables or alter existing databases."""
 
 from sqlalchemy import create_engine, text
+from sqlalchemy.pool import NullPool
 
 from eng01.infrastructure.config import PROJECT_ROOT, Settings
 from .knowledge_preview import FusionKnowledgeRetriever
@@ -43,7 +44,9 @@ def make_verification_store(settings: Settings):
 
 
 def make_engine(settings: Settings):
-    return create_engine(settings.database_url(), pool_pre_ping=True, hide_parameters=True,
+    # Factories are lazy and may outlive a short-lived app without a lifespan exit.
+    # Never retain one idle pool per store/application instance.
+    return create_engine(settings.database_url(), poolclass=NullPool, pool_pre_ping=True, hide_parameters=True,
                          connect_args={"connect_timeout": settings.db_connect_timeout})
 
 
