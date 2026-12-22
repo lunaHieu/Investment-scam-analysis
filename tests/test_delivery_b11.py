@@ -113,6 +113,16 @@ def admin(n,db):
         row,_,reviewer,f=feedback_case(db)
         page=svc.query(reviewer,{'section':'feedback-detail','subject':f['feedback_id']})
         assert page['items'][0]['input_revision']==1 and page['items'][0]['p1']['p1_id']==f['p1_id']
+        before=page['items'][0]['p1'];client=TestClient(app(db));path='/api/v1/scam/feedback/'+f['feedback_id']+'/resolve'
+        headers={'Authorization':'Bearer '+reviewer,'Idempotency-Key':'b11-resolve'}
+        body=dict(expected_revision=1,reason='Own synthetic revision check',conclusion='CORRECTION_NEEDED')
+        assert client.post(path,headers=headers,json={**body,'p1_id':str(uuid4())}).status_code==422
+        response=client.post(path,headers=headers,json=body)
+        assert response.status_code==200,response.text
+        assert client.post(path,headers=headers,json=body).json()==response.json()
+        after=svc.query(reviewer,{'section':'feedback-detail','subject':f['feedback_id']})['items'][0]
+        assert after['p1']==before and after['input_revision']==1
+        assert response.json()['status']=='RESOLVED'
         return
     if n=='batch_restart':
         from tests.test_b08_batch_postgres import test_worker_restarts_after_assessment_commit_without_duplicate_assessment

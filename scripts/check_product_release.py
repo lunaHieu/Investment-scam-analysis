@@ -12,7 +12,7 @@ from eng01.contracts import ReleaseEvidence
 
 REQUIRED_GATES = ('static','unit','postgres','frontend','browser','trajectories','performance','restore','smoke')
 POLICY = {'id':'b11-software-1','gates':REQUIRED_GATES,'min_tests':
-          {'static':3,'unit':4753,'postgres':350,'frontend':45,'browser':6,
+          {'static':3,'unit':4753,'postgres':350,'frontend':45,'browser':11,
            'trajectories':48,'performance':1,'restore':2,'smoke':1},
           'flags':{'rules':False,'classifier':False,'dense':False,'llm':False},
           'production_eligible':False}

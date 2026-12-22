@@ -45,6 +45,7 @@ def junit_commands(path,results):
 
 
 def preflight(root):
+    if platform.python_version()!='3.13.2':raise RuntimeError('B11 verified interpreter pin is Python 3.13.2')
     versions={}
     for line in (root/'requirements.lock.txt').read_text('utf8').splitlines():
         if '==' not in line:continue
@@ -110,7 +111,7 @@ def execute(root,output,sha):
     junit_commands(output/'frontend.xml',[(f'node_test_{i}',0) for i in range(int(passed[1]))]+[('typecheck',0),('build',0)])
     frontend_receipt=json.loads((output/'frontend-receipt.json').read_text('utf8'));frontend_receipt['junit_sha256']=file_hash(output/'frontend.xml')
     next(r for r in receipts if r['gate']=='frontend').update(write_receipt(output,'frontend',frontend_receipt))
-    gate('browser',[pytest_command('browser',['tests/test_core_022_browser_e2e.py','tests/test_b10_browser.py','tests/test_b11_system_browser.py','-q'],True)],pytest_xml=True)
+    gate('browser',[pytest_command('browser',['tests/test_core_022_browser_e2e.py','tests/test_b10_browser.py','tests/test_b11_system_browser.py','tests/test_b11_legacy_browser.py','-q'],True)],pytest_xml=True)
     gate('trajectories',[pytest_command('trajectories',['tests/test_delivery_b11.py','-q'],True)],pytest_xml=True)
     gate('performance',[pytest_command('performance',['tests/test_b11_performance_postgres.py','-q'],True)],pytest_xml=True,extra_env={'ENG01_B11_BENCHMARK':'1'})
     gate('restore',[pytest_command('restore',['tests/test_b11_restore_postgres.py','-q'],True)],pytest_xml=True)
