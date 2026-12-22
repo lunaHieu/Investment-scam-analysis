@@ -7,6 +7,17 @@ from scripts.check_product_release import performance_valid,file_hash
 from scripts.b11_statistics import statistics
 
 
+def test_schema_export_is_independent_of_runtime_environment(tmp_path):
+    import subprocess,sys,os
+    root=Path(__file__).resolve().parents[1]
+    env={**os.environ,'PYTHONPATH':str(root/'src'),'ENG01_PROJECT_ROOT':str(tmp_path),
+         'ENG01_AGENT_KNOWLEDGE_PREVIEW':'false'}
+    run=subprocess.run([sys.executable,'-m','eng01.export_contracts'],cwd=tmp_path,env=env,capture_output=True)
+    assert run.returncode==0,run.stderr.decode('utf8')
+    actual=json.loads((tmp_path/'contracts/openapi.json').read_text('utf8'))
+    assert '/api/v1/agent/knowledge-preview' in actual['paths']
+
+
 def test_child_environment_does_not_inherit_provider_or_database_credentials(monkeypatch):
     monkeypatch.setenv('GEMINI_API_KEY','private');monkeypatch.setenv('ENG01_DB_PASSWORD','private')
     monkeypatch.setenv('B07_LIVE_ENABLED','true')

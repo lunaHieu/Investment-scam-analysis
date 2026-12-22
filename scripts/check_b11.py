@@ -90,9 +90,9 @@ def execute(root,output,sha):
     def pytest_command(name,arguments,db=False):
         args=arguments+['--junitxml='+str(output/(name+'.xml')),'-o','junit_family=xunit1']
         return python+(['scripts/check_core021.py','--log-dir',str(output/(name+'-db')),'--'] if db else [])+(['-m','pytest'] if not db else [])+args
-    contracts_before={p.name:p.read_bytes() for p in (root/'contracts').glob('*.json')}
+    contracts_before={p.name:p.read_text('utf8') for p in (root/'contracts').glob('*.json')}
     gate('static',[python+['-m','eng01.architecture_check'],python+['-m','eng01.export_contracts'],python+['scripts/sync_doc_tables.py','--check']])
-    if contracts_before!={p.name:p.read_bytes() for p in (root/'contracts').glob('*.json')}:raise RuntimeError('Generated contracts differ from source commit')
+    if contracts_before!={p.name:p.read_text('utf8') for p in (root/'contracts').glob('*.json')}:raise RuntimeError('Generated contracts differ from source commit')
     gate('unit',[pytest_command('unit',['-q','-m','not integration'])],pytest_xml=True)
     gate('postgres',[pytest_command('postgres',['-q','-m','integration'],True)],pytest_xml=True)
     frontend_tests=json.loads((root/'frontend/package.json').read_text('utf8'))['scripts']['test'].split()[1:]
