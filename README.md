@@ -1,11 +1,13 @@
 # ENG01
 
+**B11 · 22/12/2026:** [Ứng viên phần mềm nội bộ đã kiểm trên commit163bffd](reports/B11_IMPLEMENTATION.md), gồm User/Admin, CORE/Agent, DB, phục hồi và pipeline CI cục bộ. Luật, classifier, dense index và LLM vẫn tắt; CI từ xa, chất lượng model và receiver MFI thật chưa được chứng nhận. Các mốc nền bên dưới được giữ để đối chiếu lịch sử.
+
 **B00 17/12/2026:** [Kế hoạch bốn khối đã duyệt; gói quyết định/ngưỡng B00 chờ duyệt.](docs/planning/B00_DECISION_PACKAGE.md)
 
 
 Codebase ENG01 ENG01 từ 13/12/2026. Xem [thiết kế v4.1 và ánh xạ 22 màn hình](docs/specs/eng01/v4.1/README.md), [Workbench ngoại tuyến](docs/specs/eng01/v4.1/ENG01_Workbench_v4.1.html) và [thứ tự triển khai](docs/NEXT_STEPS.md). Dịch vụ áp dụng các quyết định đã duyệt theo ENG01 v3.0 và ADD-01–04. [Mục lục tài liệu](docs/README.md).
 
-## Hiện có
+## Mốc nền ngày 13/12/2026
 
 - Môi trường Python riêng, cấu trúc package, dependency lock và kiểm thử.
 - Schema input, EngineResponse, RuleMatch và ModelManifest; OpenAPI xuất từ ứng dụng thật.

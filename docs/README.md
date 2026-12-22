@@ -1,5 +1,7 @@
 # Tài liệu ENG01
 
+**B11 · 22/12/2026:** [Báo cáo tích hợp phần mềm nội bộ](../reports/B11_IMPLEMENTATION.md), [kết quả từng ca](../reports/B11_CASE_RESULTS.csv) và [cổng còn mở](../reports/B11_GATE_RESULTS.json). Source đã kiểm163bffd; remote CI chưa chạy, các thành phần AI giữ tắt.
+
 **B00 17/12/2026:** [B00 đã chuẩn bị cổng kiểm tra và gói DP01–DP10; nội dung quyết định chờ duyệt.](planning/B00_DECISION_PACKAGE.md)
 
 

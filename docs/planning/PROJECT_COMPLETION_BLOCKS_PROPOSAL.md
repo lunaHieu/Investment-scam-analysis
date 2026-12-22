@@ -1,3 +1,5 @@
+> B11.01–04 đã kiểm phần mềm nội bộ trên `163bffd`.48/48ca,9/9gate đạt. Remote CI cấu hình chưa chạy; model quality/MFI live/pilot còn cổng riêng. [B11](../../reports/B11_IMPLEMENTATION.md).
+
 # Kế hoạch hoàn thiện toàn dự án theo block
 
 Trạng thái APPROVED_IN_CHAT. Chủ dự án đã duyệt kế hoạch tổng thể và giao thực hiện B00 đồng bộ. Hiện trạng mới xem reports/B00_CURRENT_STATE.md. Các ngưỡng đang ghi PROPOSED_OWNER_REVIEW trong B00 cần đồng bộ với quyết định hội thoại trước khi khóa protocol mới.

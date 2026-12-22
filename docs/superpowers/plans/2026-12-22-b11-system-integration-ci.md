@@ -2,7 +2,7 @@
 
 > Dùng kỹ năng executing-plans khi được duyệt triển khai. Thực hiện trọn bốn task, commit nhỏ, tự sửa lỗi và báo cáo một lần cuối block.
 
-**Trạng thái** APPROVED · chủ dự án duyệt toàn block trong hội thoại · baseline df8d797 · 22/12/2026.
+**Trạng thái** SOFTWARE_VERIFIED_INTERNAL · source 163bffd · remote CI CONFIGURED_NOT_RUN · baseline df8d797 · 22/12/2026.
 
 **Mục tiêu** Tạo bản ứng viên phần mềm nội bộ có thể tái lập từ commit, kiểm xuyên User/CORE/Agent/KN/Admin, có CI và manifest bằng chứng. Có thể làm ngay khi ML đang train.
 
@@ -48,11 +48,11 @@ Với luật/model tắt, đánh giá đúng là nhận ra chưa có kết quả
 
 **File dự kiến** scripts/check_product_release.py, scripts/check_b11.py, contracts/release_evidence.schema.json sinh từ contracts Python mới, .github/workflows/product-checks.yml, tests/test_product_release_gate.py. Reuse export_contracts, architecture_check và check_core021.
 
-- [ ] Đọc và map đủ58ID trong ACCEPTANCE_TRACKER.csv sang policy/version/test/run. Giữ kết quả gốc. Ca thuộc hợp đồng cũ được chỉ rõ LEGACY hoặc SUPERSEDED kèm căn cứ, không thay expected để lấy PASS. Ca chưa có artifact ghi NOT_RUN. Không tự đóng toàn bộ VAL-01.
-- [ ] Tạo schema manifest gồm source SHA, profile, policy digest, lock/schema/migration versions, tập ca và digest, environment, provenance, lệnh chạy, exit code, pass/fail/skip, đường bằng chứng và capability flags. Không lưu env hoặc credential.
-- [ ] Viết scorer gate trước bằng đối chứng thiếu file, sai hash, bằng chứng từ commit khác, JUnit lỗi/thiếu test, ca bắt buộc skip, số liệu không có mẫu số, fixture giả thành chất lượng thật, manifest tự bỏ gate và thiếu approval/activation.
-- [ ] Runner dùng argv có cấu trúc, timeout hữu hạn, dừng lỗi, bảo toàn exitcode của pytest/browser. Không dùng thành công của lệnh đọc log để kết luận bộ kiểm thành công. Bản evidence chứa digest của file thực, không chỉ số tổng do người viết khai.
-- [ ] Giữ ma trận hiện có, không viết lại runner DB. Tách adapter môi trường Windows/Docker Desktop hiện có khỏi cấu hình CI. Ban đầu kiểm chính trên máy Windows hiện có, không chuyển sang Linux chỉ để workflow trông hoàn chỉnh.
+- [x] Đọc và map đủ58ID trong ACCEPTANCE_TRACKER.csv sang policy/version/test/run. Giữ kết quả gốc. Ca thuộc hợp đồng cũ được chỉ rõ LEGACY hoặc SUPERSEDED kèm căn cứ, không thay expected để lấy PASS. Ca chưa có artifact ghi NOT_RUN. Không tự đóng toàn bộ VAL-01.
+- [x] Tạo schema manifest gồm source SHA, profile, policy digest, lock/schema/migration versions, tập ca và digest, environment, provenance, lệnh chạy, exit code, pass/fail/skip, đường bằng chứng và capability flags. Không lưu env hoặc credential.
+- [x] Viết scorer gate trước bằng đối chứng thiếu file, sai hash, bằng chứng từ commit khác, JUnit lỗi/thiếu test, ca bắt buộc skip, số liệu không có mẫu số, fixture giả thành chất lượng thật, manifest tự bỏ gate và thiếu approval/activation.
+- [x] Runner dùng argv có cấu trúc, timeout hữu hạn, dừng lỗi, bảo toàn exitcode của pytest/browser. Không dùng thành công của lệnh đọc log để kết luận bộ kiểm thành công. Bản evidence chứa digest của file thực, không chỉ số tổng do người viết khai.
+- [x] Giữ ma trận hiện có, không viết lại runner DB. Tách adapter môi trường Windows/Docker Desktop hiện có khỏi cấu hình CI. Ban đầu kiểm chính trên máy Windows hiện có, không chuyển sang Linux chỉ để workflow trông hoàn chỉnh.
 
 ### Pipeline đề xuất
 
@@ -72,25 +72,25 @@ Workflow GitHub dành cho runner Windows tự quản có tools và cache đã pi
 
 **File dự kiến** tests/test_delivery_b11.py, tests/fixtures/delivery_b11/cases.json và lock.json, frontend/tests/delivery-system-browser.mjs, tests/test_b11_system_browser.py, scripts/evaluate_b11.py.
 
-- [ ] Khóa48ca tổng hợp mới trước chạy, 6nhóm×8ca. Mỗi ca có đầu vào, cấu hình, provenance, trạng thái/các bước mong đợi, evidence và tiêu chí dừng.
-- [ ] Sáu nhóm gồm User/Agent/KN; Admin/release/feedback; version/contract/ML-handoff; owner/authority/untrusted input; lỗi/concurrency/restart; gate/manifest/hiệu năng. Chọn các ca nối nhiều block, không nhân bản kiểm cùng một endpoint48lần.
-- [ ] Chấm cả đường đi và trạng thái cuối. Ghi bước đầu tiên lệch, sai khoản/nguồn, câu hỏi lặp, số lượt, kết quả mutation và idempotency. UNKNOWN, UNAVAILABLE và OUT_OF_SCOPE giữ trong mẫu số.
-- [ ] Phân biệt phép đo phần mềm với model quality. Không có predictions thật thì precision/recall/FPR/ECE/MLcoverage là NOT_RUN, không0 hoặc100%.
-- [ ] Khóa đầu vào và snapshot theo thời điểm quan sát. Ca thêm tin sau không được dùng để làm kết quả trước đó đúng hơn. Không trộn tự nhiên và mô phỏng.
-- [ ] Chuẩn bị bộ tiếp nhận ML bằng bundle/schema tổng hợp và đối chứng artifact vắng, sai checksum, lệch preprocessing/label/profile/calibrator. Chỉ kiểm hợp đồng qua test adapter. Không chạm bundle Anti đang train, không load classifier thật.
-- [ ] Map tiêu chí nghiên cứu/đánh giá cũ sang bằng chứng kỹ thuật và phần chưa đo trong tài liệu nội bộ. Bản công khai mô tả dự án, không chứa thông tin trường lớp hoặc mục đích học thuật.
+- [x] Khóa48ca tổng hợp mới trước chạy, 6nhóm×8ca. Mỗi ca có đầu vào, cấu hình, provenance, trạng thái/các bước mong đợi, evidence và tiêu chí dừng.
+- [x] Sáu nhóm gồm User/Agent/KN; Admin/release/feedback; version/contract/ML-handoff; owner/authority/untrusted input; lỗi/concurrency/restart; gate/manifest/hiệu năng. Chọn các ca nối nhiều block, không nhân bản kiểm cùng một endpoint48lần.
+- [x] Chấm cả đường đi và trạng thái cuối. Ghi bước đầu tiên lệch, sai khoản/nguồn, câu hỏi lặp, số lượt, kết quả mutation và idempotency. UNKNOWN, UNAVAILABLE và OUT_OF_SCOPE giữ trong mẫu số.
+- [x] Phân biệt phép đo phần mềm với model quality. Không có predictions thật thì precision/recall/FPR/ECE/MLcoverage là NOT_RUN, không0 hoặc100%.
+- [x] Khóa đầu vào và snapshot theo thời điểm quan sát. Ca thêm tin sau không được dùng để làm kết quả trước đó đúng hơn. Không trộn tự nhiên và mô phỏng.
+- [x] Chuẩn bị bộ tiếp nhận ML bằng bundle/schema tổng hợp và đối chứng artifact vắng, sai checksum, lệch preprocessing/label/profile/calibrator. Chỉ kiểm hợp đồng qua test adapter. Không chạm bundle Anti đang train, không load classifier thật.
+- [x] Map tiêu chí nghiên cứu/đánh giá cũ sang bằng chứng kỹ thuật và phần chưa đo trong tài liệu nội bộ. Bản công khai mô tả dự án, không chứa thông tin trường lớp hoặc mục đích học thuật.
 
 ## 6. B11.03 · Lỗi, phục hồi và smoke
 
 **File dự kiến** tests/test_b11_faults_postgres.py, tests/b11_restore_drill.py, tests/test_b11_restore_postgres.py, scripts/smoke_internal_candidate.py. Reuse tests/b08_restore_drill.py và cơ chế nhận diện container được sở hữu.
 
-- [ ] Dựng code từ git archive trong thư mục E mới. Ghi riêng nguồn sạch, DB sạch và mức sạch của dependency environment. Dùng pin/cached packages đã được phép, không tự tải.
-- [ ] Diễn tập mất DB, port không sẵn sàng, thao tác timeout, queue đầy, worker chết sau commit, request gửi hai lần, thu hồi quyền khi đang xem/xuất và kết quả trả muộn.
-- [ ] Các ca provider chậm dùng double cục bộ của B07 và ledger thật trong DB riêng. Giữ validator và tổng hạn3giây. Chạy chế độ provider thật vẫn tắt.
-- [ ] Hai vòng backup/restore độc lập vào DB riêng, có bản ghi sống, bản ghi hết hạn, thu hồi và tombstone/xóa. Kiểm lại trước khi cho phục vụ. Dùng tên/nhãn container/DB do runner tạo để cleanup.
-- [ ] Sau restore kiểm digest cấu hình tương thích, số bản ghi nghiệp vụ liên quan, quyền đọc, lịch sử/revision và replay command. Giữ nguyên hết hạn, không hồi sinh raw.
-- [ ] Thử rollback release và migration trong DB thử, cùng đọc lịch sử phiên cũ. Không rollback phiên bản trên DB người dùng.
-- [ ] Smoke cục bộ khởi động API/FE và worker được phép, đi qua ít nhất User intake/report/history và Admin trace/release. Không dựng prediction giả cho demo.
+- [x] Dựng code từ git archive trong thư mục E mới. Ghi riêng nguồn sạch, DB sạch và mức sạch của dependency environment. Dùng pin/cached packages đã được phép, không tự tải.
+- [x] Diễn tập mất DB, port không sẵn sàng, thao tác timeout, queue đầy, worker chết sau commit, request gửi hai lần, thu hồi quyền khi đang xem/xuất và kết quả trả muộn.
+- [x] Các ca provider chậm dùng double cục bộ của B07 và ledger thật trong DB riêng. Giữ validator và tổng hạn3giây. Chạy chế độ provider thật vẫn tắt.
+- [x] Hai vòng backup/restore độc lập vào DB riêng, có bản ghi sống, bản ghi hết hạn, thu hồi và tombstone/xóa. Kiểm lại trước khi cho phục vụ. Dùng tên/nhãn container/DB do runner tạo để cleanup.
+- [x] Sau restore kiểm digest cấu hình tương thích, số bản ghi nghiệp vụ liên quan, quyền đọc, lịch sử/revision và replay command. Giữ nguyên hết hạn, không hồi sinh raw.
+- [x] Thử rollback release và migration trong DB thử, cùng đọc lịch sử phiên cũ. Không rollback phiên bản trên DB người dùng.
+- [x] Smoke cục bộ khởi động API/FE và worker được phép, đi qua ít nhất User intake/report/history và Admin trace/release. Không dựng prediction giả cho demo.
 
 ## 7. Ngưỡng nghiệm thu đề nghị chốt cùng phương án
 
@@ -111,10 +111,12 @@ OPS-02 dense/hybrid, OPS-03 inference thật, COV-01/02, calibration và quality
 
 ## 8. B11.04 · Gói bàn giao
 
-- [ ] Tạo archive/bundle theo commit, không chứa .env, key, raw cases, cache, dump hoặc thông tin trường lớp. Dependency image/wheel inventory và hash ghi theo thực tế.
-- [ ] scripts/check_product_release.py kiểm manifest và evidence độc lập, không cần đọc lịch sử chat. Các đường file phải trong evidence root, chống path traversal và thiếu file.
-- [ ] Chạy trên commit, một review độc lập toàn nhánh cuối block, sửa bằng ca tái hiện, kiểm lại trên commit sửa. Commit nhỏ theo runner/gate/E2E/drill/docs.
-- [ ] Xuất reports/B11_IMPLEMENTATION.md, B11_GATE_RESULTS.json, B11_CASE_RESULTS.csv, B11_ACCEPTANCE_MAPPING.csv, B11_PERFORMANCE.json, B11_RESTORE_RESULTS.json và B11_RELEASE_REVIEW.md.
-- [ ] Cập nhật backlog theo từng tiêu chí. VAL-03/CAS-07 còn phần dữ liệu thật; INT-03 còn MFI receiver. Không đóng chúng chỉ vì phần mềm B11 đạt. Đồng bộ HANDOFF và lệnh tái lập.
+- [x] Tạo archive/bundle theo commit, không chứa .env, key, raw cases, cache, dump hoặc thông tin trường lớp. Dependency image/wheel inventory và hash ghi theo thực tế.
+- [x] scripts/check_product_release.py kiểm manifest và evidence độc lập, không cần đọc lịch sử chat. Các đường file phải trong evidence root, chống path traversal và thiếu file.
+- [x] Chạy trên commit, một review độc lập toàn nhánh cuối block, sửa bằng ca tái hiện, kiểm lại trên commit sửa. Commit nhỏ theo runner/gate/E2E/drill/docs.
+- [x] Xuất reports/B11_IMPLEMENTATION.md, B11_GATE_RESULTS.json, B11_CASE_RESULTS.csv, B11_ACCEPTANCE_MAPPING.csv, B11_PERFORMANCE.json, B11_RESTORE_RESULTS.json và B11_RELEASE_REVIEW.md.
+- [x] Cập nhật backlog theo từng tiêu chí. VAL-03/CAS-07 còn phần dữ liệu thật; INT-03 còn MFI receiver. Không đóng chúng chỉ vì phần mềm B11 đạt. Đồng bộ HANDOFF và lệnh tái lập.
 
 Đề nghị nghiệm thu B11 ở mức SOFTWARE_VERIFIED_INTERNAL khi đủ các cổng trên. Báo REMOTE_CI CONFIGURED_NOT_RUN, ML/MFI live NOT_RUN và production_eligible=false. B12 là bước xem xét triển khai thử và vận hành riêng sau đó.
+
+[Kết quả và giới hạn B11](../../../reports/B11_IMPLEMENTATION.md). Dependency tái dùng, schema chuẩn hóa xuống dòng; không chứng nhận cài sạch, remote CI, chất lượng ML hay MFI live.
