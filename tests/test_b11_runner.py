@@ -16,6 +16,8 @@ def test_schema_export_is_independent_of_runtime_environment(tmp_path):
     assert run.returncode==0,run.stderr.decode('utf8')
     actual=json.loads((tmp_path/'contracts/openapi.json').read_text('utf8'))
     assert '/api/v1/agent/knowledge-preview' in actual['paths']
+    internal=json.loads((tmp_path/'contracts/openapi.backend-internal.json').read_text('utf8'))
+    assert '/api/v1/agent/knowledge-preview' in internal['paths']
 
 
 def test_child_environment_does_not_inherit_provider_or_database_credentials(monkeypatch):

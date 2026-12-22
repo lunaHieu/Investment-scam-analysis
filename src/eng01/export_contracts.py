@@ -32,13 +32,13 @@ def main():
         (destination / f"{model.__name__}.schema.json").write_text(
             json.dumps(schema, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     # Schema profile is fixed; runtime .env/feature flags must not rewrite contracts.
-    schema_app=create_application(settings_override=Settings(_env_file=None,agent_knowledge_preview=True,
+    schema_app=create_application(settings_override=Settings(_env_file=None,_env_prefix='ENG01_SCHEMA_ONLY_',agent_knowledge_preview=True,
         core_sessions=False,backend_admin_enabled=False,batch_enabled=False,agent_verification=False,
         llm_explanations=False,core_reference_plan=False,runtime_release_id=None,runtime_release_digest=None))
     (destination / "openapi.json").write_text(
         json.dumps(schema_app.openapi(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     # This instance is never served and makes no I/O/probe/provider calls.
-    internal=create_application(settings_override=Settings(_env_file=None,core_sessions=True,
+    internal=create_application(settings_override=Settings(_env_file=None,_env_prefix='ENG01_SCHEMA_ONLY_',core_sessions=True,
         backend_admin_enabled=True,batch_enabled=True,agent_verification=True))
     for route in internal.routes:
         if hasattr(route,'include_in_schema'):route.include_in_schema=True
