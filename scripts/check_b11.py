@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -42,6 +43,10 @@ def junit_commands(path,results):
         case=ET.SubElement(suite,'testcase',classname='b11.commands',name=name)
         if code:ET.SubElement(case,'failure',message='Command failed; inspect bounded private log')
     ET.ElementTree(root).write(path,encoding='utf8',xml_declaration=True)
+
+
+def frontend_names(tap):
+    return re.findall(r'^# Subtest: (.+)$',tap,re.M)
 
 
 def preflight(root):
@@ -105,10 +110,11 @@ def execute(root,output,sha):
     # Node TAP remains in its log; JUnit conversion uses actual TAP test totals below.
     gate('frontend',[[node,*frontend_tests],[node,'node_modules/typescript/bin/tsc','--noEmit'],[node,'node_modules/vite/bin/vite.js','build']],frontend=True)
     tap=(output/'frontend.log').read_text('utf8')
-    import re
     total=re.search(r'^# tests (\d+)$',tap,re.M);passed=re.search(r'^# pass (\d+)$',tap,re.M)
     if total is None or passed is None or int(total[1])!=int(passed[1]) or int(passed[1])<45:raise RuntimeError('Frontend TAP incomplete')
-    junit_commands(output/'frontend.xml',[(f'node_test_{i}',0) for i in range(int(passed[1]))]+[('typecheck',0),('build',0)])
+    names=frontend_names(tap)
+    if len(names)!=int(passed[1]) or len(set(names))!=len(names):raise RuntimeError('Missing or duplicate frontend test identities')
+    junit_commands(output/'frontend.xml',[(name,0) for name in names]+[('typecheck',0),('build',0)])
     frontend_receipt=json.loads((output/'frontend-receipt.json').read_text('utf8'));frontend_receipt['junit_sha256']=file_hash(output/'frontend.xml')
     next(r for r in receipts if r['gate']=='frontend').update(write_receipt(output,'frontend',frontend_receipt))
     gate('browser',[pytest_command('browser',['tests/test_core_022_browser_e2e.py','tests/test_b10_browser.py','tests/test_b11_system_browser.py','tests/test_b11_legacy_browser.py','-q'],True)],pytest_xml=True)

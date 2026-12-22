@@ -4,6 +4,9 @@ import json
 import os
 from pathlib import Path
 import sys
+import re
+import shutil
+import subprocess
 import pytest
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -34,7 +37,12 @@ def main():
         if code or not collector.nodes or len(set(collector.nodes))!=len(collector.nodes):raise RuntimeError('Invalid collection: '+gate)
         values[gate]=sorted(collector.nodes)
     values['static']=['b11.commands::'+x for x in ('-B -m eng01.architecture_check','-B -m eng01.export_contracts','-B scripts/sync_doc_tables.py --check')]
-    values['frontend']=['b11.commands::node_test_'+str(i) for i in range(45)]+['b11.commands::typecheck','b11.commands::build']
+    argv=json.loads((ROOT/'frontend/package.json').read_text('utf8'))['scripts']['test'].split()[1:]
+    collected=subprocess.run([shutil.which('node'),*argv],cwd=ROOT/'frontend',capture_output=True,text=True,encoding='utf8',timeout=60)
+    (root/'frontend.txt').write_text(collected.stdout+collected.stderr,encoding='utf8')
+    names=re.findall(r'^# Subtest: (.+)$',collected.stdout,re.M)
+    if collected.returncode or len(names)!=45 or len(set(names))!=45:raise RuntimeError('Invalid frontend inventory')
+    values['frontend']=['b11.commands::'+name for name in names]+['b11.commands::typecheck','b11.commands::build']
     path=ROOT/'tests/fixtures/delivery_b11/required_tests.json'
     path.write_text(json.dumps({'schema_version':'b11-test-inventory-1','gates':values},indent=2)+'\n',encoding='utf8')
     print(json.dumps({k:len(v) for k,v in values.items()}))

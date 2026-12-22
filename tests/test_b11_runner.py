@@ -38,6 +38,8 @@ def test_command_failure_is_a_junit_failure(tmp_path):
     import xml.etree.ElementTree as ET
     p=tmp_path/'result.xml';junit_commands(p,[('real_command',7)])
     assert ET.parse(p).find('.//failure') is not None
+    from scripts.check_b11 import frontend_names
+    assert frontend_names('# Subtest: An actual named test\nok 1 - An actual named test\n')==['An actual named test']
 
 
 def test_protocol_lock_is_stable_across_line_endings():
