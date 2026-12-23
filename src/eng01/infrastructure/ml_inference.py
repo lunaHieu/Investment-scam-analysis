@@ -219,3 +219,25 @@ class CoreTargetMlPort(MlPort):
                 calibration_version=cv,
                 error_code="ML_INFERENCE_ERROR",
             )
+
+
+class ClassifierOnlyFusion:
+    """F0 evaluation adapter. Proposal only, CORE retains authority and disagreement gates."""
+    version = "f0-classifier-only-058-080-v1"
+
+    def __init__(self, model_version: str, calibration_version: str):
+        if not model_version or not calibration_version:
+            raise ValueError("Explicit paired model and calibration required")
+        self.model_version,self.calibration_version=model_version,calibration_version
+
+    def fuse(self, target, ml_output, snapshot_hash):
+        from eng01.application import FusionOutput
+        score=ml_output.score
+        if (not snapshot_hash or ml_output.status!='VALID'
+                or ml_output.model_version!=self.model_version
+                or ml_output.calibration_version!=self.calibration_version
+                or isinstance(score,bool) or not isinstance(score,(float,int))
+                or not math.isfinite(score) or not 0<=score<=1):
+            return FusionOutput('ERROR',fusion_version=self.version,error_code='F0_INVALID_MODEL_OUTPUT')
+        level='HIGH' if score>=.80 else 'MEDIUM' if score>=.58 else 'LOW'
+        return FusionOutput('VALID',proposed_level=level,fusion_version=self.version)
