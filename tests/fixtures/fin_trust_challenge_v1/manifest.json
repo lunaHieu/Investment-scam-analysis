@@ -1,0 +1,46 @@
+{
+  "material": "SYNTHETIC_CHALLENGE",
+  "label_review": "PENDING_SECOND_REVIEWER",
+  "roles": {
+    "author": "Antigravity (project agent)",
+    "source_maintainer": "Frozen at commit 247ff709af263a9f978590dc60ce97ccafa2e8a0 (no tuning)",
+    "independent_reviewer": "PENDING_SECOND_REVIEWER (human project owner / independent reviewer)"
+  },
+  "protocol": {
+    "lock_before_run": true,
+    "no_tuning_after_open": true,
+    "rules_disabled_and_ml_deferred": true,
+    "dimensions": [
+      "multi_speaker",
+      "multi_item",
+      "multi_recipient"
+    ],
+    "gate1_checks": [
+      "MODEL_UNAVAILABLE",
+      "no_matches",
+      "complete_false",
+      "all_9_rules_disabled_and_policy_ineligible"
+    ],
+    "evidence_checks": [
+      "source_id_text",
+      "valid_bounds",
+      "exact_original_substring"
+    ]
+  },
+  "source_commit": "247ff709af263a9f978590dc60ce97ccafa2e8a0",
+  "phase": "CHALLENGE_LOCKED_BEFORE_RUN",
+  "counts": {
+    "challenge": 24
+  },
+  "data_sha256": {
+    "challenge": "2afee3487f80f8ff7c4e986ec9f70b3c32276be91c4f2f500ca3afbfb9425ad8"
+  },
+  "candidate_source_sha256": {
+    "src/eng01/domain/fin_scope.py": "48f92350f0a7104e3aab2972386d5a097fc91984ca523ba1bac3ec6fb635dc70",
+    "src/eng01/domain/fin_investment_grammar.py": "0382a42d0f31f87970eb529da2d3ff127781b3c29b99909fc5c1e990969b7cf1",
+    "src/eng01/domain/fin_candidates.py": "96ac016c4124375244d94e62c7b95152cafc7ccf2580d64f59df052588f2f290",
+    "src/eng01/infrastructure/fin_url_extractor.py": "a643fccad830c38645c634b7a04e0c6182cca7b08f92d894f662d17b13378f2b",
+    "src/eng01/application/ports.py": "362d48473c93ccb8a312696c3275388c6bc30602fffd0a9a353ff7d4196cadbe"
+  },
+  "limits": "Synthetic multi-speaker, multi-item, and multi-recipient challenge cases for FIN03/04. Locked before running frozen extractor 1.3; second reviewer pending; not operational prevalence."
+}

@@ -1,0 +1,21 @@
+{
+  "material": "SYNTHETIC_ONLY",
+  "label_review": "PENDING_SECOND_REVIEWER",
+  "source_commit": "a7773a5119bc9599fc07a8f268bcaf8556c29240",
+  "phase": "CONFIRMATION_AFTER_DEV_NO_TUNING",
+  "counts": {
+    "dev": 40,
+    "confirmation": 32
+  },
+  "data_sha256": {
+    "dev": "03cbbf6b7711a66f8a3c224eb2f1205cb6f1828e043acfae9d0218a7da4c250f",
+    "confirmation": "999e731ee9fffbdb3b4644c6f309fd283b4a0857311b916581a96a511dcbab46"
+  },
+  "candidate_source_sha256": {
+    "src/eng01/domain/fin_scope.py": "2770e41d88b2e84174ca56943d4411f0eb044669041acf6b39c549f7e9cb8c4e",
+    "src/eng01/domain/fin_candidates.py": "0770c851201294d6918755e61a5fdfcdb1235927304bb0e6817b7a96c1f44275",
+    "src/eng01/infrastructure/fin_url_extractor.py": "ba10c39829b983175b7eb5e67ac2b685fcec70b46679e40d8faf8ccef3212d68",
+    "src/eng01/application/ports.py": "362d48473c93ccb8a312696c3275388c6bc30602fffd0a9a353ff7d4196cadbe"
+  },
+  "explanation": "Scope confirmation uses the existing claim grammar; it does not establish coverage of new investment-action paraphrases. All labels/evidence locked before first confirmation replay."
+}

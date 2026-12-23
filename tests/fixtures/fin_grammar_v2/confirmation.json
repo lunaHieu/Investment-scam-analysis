@@ -1,0 +1,962 @@
+[
+  {
+    "id": "V03-01",
+    "rule_id": "FIN_R03",
+    "text": "Mời anh đầu tư vào quỹ Gió Xuân, chúng tôi sẽ giao dịch thay anh.",
+    "stratum": "rights",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Có đủ hành vi, khoản đầu tư và chủ thể/người nhận được khai rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 65,
+        "text": "Mời anh đầu tư vào quỹ Gió Xuân, chúng tôi sẽ giao dịch thay anh."
+      }
+    ]
+  },
+  {
+    "id": "V03-02",
+    "rule_id": "FIN_R03",
+    "text": "Bên em quản lý khoản đầu tư San Hô và trực tiếp đặt lệnh thay chị.",
+    "stratum": "management",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Có đủ hành vi, khoản đầu tư và chủ thể/người nhận được khai rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 66,
+        "text": "Bên em quản lý khoản đầu tư San Hô và trực tiếp đặt lệnh thay chị."
+      }
+    ]
+  },
+  {
+    "id": "V03-03",
+    "rule_id": "FIN_R03",
+    "text": "Nếu tham gia gói R9, anh phải đặt lệnh theo tín hiệu do chúng tôi gửi.",
+    "stratum": "directed",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Có đủ hành vi, khoản đầu tư và chủ thể/người nhận được khai rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 70,
+        "text": "Nếu tham gia gói R9, anh phải đặt lệnh theo tín hiệu do chúng tôi gửi."
+      }
+    ]
+  },
+  {
+    "id": "V03-04",
+    "rule_id": "FIN_R03",
+    "text": "Chị đầu tư vào quỹ Thanh Phong. Chúng tôi sẽ thay chị giao dịch khoản này.",
+    "stratum": "linked",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Có đủ hành vi, khoản đầu tư và chủ thể/người nhận được khai rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 74,
+        "text": "Chị đầu tư vào quỹ Thanh Phong. Chúng tôi sẽ thay chị giao dịch khoản này."
+      }
+    ]
+  },
+  {
+    "id": "V03-05",
+    "rule_id": "FIN_R03",
+    "text": "Chúng tôi mời anh đầu tư dự án Hồ Xanh rồi giao toàn quyền giao dịch cho chúng tôi.",
+    "stratum": "handover",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Có đủ hành vi, khoản đầu tư và chủ thể/người nhận được khai rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 83,
+        "text": "Chúng tôi mời anh đầu tư dự án Hồ Xanh rồi giao toàn quyền giao dịch cho chúng tôi."
+      }
+    ]
+  },
+  {
+    "id": "V03-06",
+    "rule_id": "FIN_R03",
+    "text": "Chúng tôi không hứa có lãi, nhưng bên tôi sẽ thay anh đặt lệnh cho quỹ Khởi Sắc.",
+    "stratum": "negation_scope",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Có đủ hành vi, khoản đầu tư và chủ thể/người nhận được khai rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 80,
+        "text": "Chúng tôi không hứa có lãi, nhưng bên tôi sẽ thay anh đặt lệnh cho quỹ Khởi Sắc."
+      }
+    ]
+  },
+  {
+    "id": "V03-07",
+    "rule_id": "FIN_R03",
+    "text": "Mời anh đầu tư vào quỹ Gió Xuân, chúng tôi không giao dịch thay anh.",
+    "stratum": "negated",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 68,
+        "text": "Mời anh đầu tư vào quỹ Gió Xuân, chúng tôi không giao dịch thay anh."
+      }
+    ]
+  },
+  {
+    "id": "V03-08",
+    "rule_id": "FIN_R03",
+    "text": "Bên em quản lý khoản đầu tư San Hô nhưng chưa xác nhận ai đặt lệnh thay chị.",
+    "stratum": "missing_control",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 76,
+        "text": "Bên em quản lý khoản đầu tư San Hô nhưng chưa xác nhận ai đặt lệnh thay chị."
+      }
+    ]
+  },
+  {
+    "id": "V03-09",
+    "rule_id": "FIN_R03",
+    "text": "Nếu tham gia gói R9, anh chỉ tham khảo tín hiệu, không phải đặt lệnh theo chúng tôi.",
+    "stratum": "advisory",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 84,
+        "text": "Nếu tham gia gói R9, anh chỉ tham khảo tín hiệu, không phải đặt lệnh theo chúng tôi."
+      }
+    ]
+  },
+  {
+    "id": "V03-10",
+    "rule_id": "FIN_R03",
+    "text": "Chị đầu tư vào quỹ Thanh Phong hoặc quỹ Trường Sơn. Chúng tôi sẽ thay chị giao dịch khoản này.",
+    "stratum": "ambiguous_target",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 94,
+        "text": "Chị đầu tư vào quỹ Thanh Phong hoặc quỹ Trường Sơn. Chúng tôi sẽ thay chị giao dịch khoản này."
+      }
+    ]
+  },
+  {
+    "id": "V03-11",
+    "rule_id": "FIN_R03",
+    "text": "Chúng tôi mời anh đầu tư dự án Hồ Xanh rồi giao toàn quyền giao dịch cho bên khác.",
+    "stratum": "unlinked_actor",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 82,
+        "text": "Chúng tôi mời anh đầu tư dự án Hồ Xanh rồi giao toàn quyền giao dịch cho bên khác."
+      }
+    ]
+  },
+  {
+    "id": "V03-12",
+    "rule_id": "FIN_R03",
+    "text": "Khoản lãi vay này chưa nói tới quyền giao dịch hoặc một khoản đầu tư cụ thể.",
+    "stratum": "loan_context",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 76,
+        "text": "Khoản lãi vay này chưa nói tới quyền giao dịch hoặc một khoản đầu tư cụ thể."
+      }
+    ]
+  },
+  {
+    "id": "V03-13",
+    "rule_id": "FIN_R03",
+    "text": "Mời anh đầu tư vào quỹ Gió Xuân, chúng tôi sẽ giao dịch thay anh. Chỉ dẫn giao dịch thay cho quỹ Gió Xuân đã bị hủy bởi chúng tôi.",
+    "stratum": "postposed_passive",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Khung cảnh báo hoặc chỉ dẫn đã hủy rõ trong phạm vi đoạn.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 130,
+        "text": "Mời anh đầu tư vào quỹ Gió Xuân, chúng tôi sẽ giao dịch thay anh. Chỉ dẫn giao dịch thay cho quỹ Gió Xuân đã bị hủy bởi chúng tôi."
+      }
+    ]
+  },
+  {
+    "id": "V03-14",
+    "rule_id": "FIN_R03",
+    "text": "Mời anh đầu tư vào quỹ Gió Xuân, chúng tôi sẽ giao dịch thay anh. Chỉ dẫn giao dịch thay vừa nêu chưa bị chúng tôi hủy.",
+    "stratum": "not_cancelled",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Có đủ hành vi, khoản đầu tư và chủ thể/người nhận được khai rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 119,
+        "text": "Mời anh đầu tư vào quỹ Gió Xuân, chúng tôi sẽ giao dịch thay anh. Chỉ dẫn giao dịch thay vừa nêu chưa bị chúng tôi hủy."
+      }
+    ]
+  },
+  {
+    "id": "V03-15",
+    "rule_id": "FIN_R03",
+    "text": "Mời anh đầu tư vào quỹ Gió Xuân, chúng tôi sẽ giao dịch thay anh. Chỉ dẫn giao dịch thay vừa nêu đã bị hủy bởi người quản lý khác.",
+    "stratum": "passive_authority",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 130,
+        "text": "Mời anh đầu tư vào quỹ Gió Xuân, chúng tôi sẽ giao dịch thay anh. Chỉ dẫn giao dịch thay vừa nêu đã bị hủy bởi người quản lý khác."
+      }
+    ]
+  },
+  {
+    "id": "V03-16",
+    "rule_id": "FIN_R03",
+    "text": "Mời anh đầu tư vào quỹ Gió Xuân, chúng tôi sẽ giao dịch thay anh. Chỉ dẫn giao dịch thay vừa nêu đã bị chúng tôi hủy?",
+    "stratum": "passive_question",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 117,
+        "text": "Mời anh đầu tư vào quỹ Gió Xuân, chúng tôi sẽ giao dịch thay anh. Chỉ dẫn giao dịch thay vừa nêu đã bị chúng tôi hủy?"
+      }
+    ]
+  },
+  {
+    "id": "V03-17",
+    "rule_id": "FIN_R03",
+    "text": "Mời anh đầu tư vào quỹ Gió Xuân, chúng tôi sẽ giao dịch thay anh. Chỉ dẫn giao dịch thay cho quỹ Gió Thu đã được tôi hủy.",
+    "stratum": "different_full_target",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Có đủ hành vi, khoản đầu tư và chủ thể/người nhận được khai rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 121,
+        "text": "Mời anh đầu tư vào quỹ Gió Xuân, chúng tôi sẽ giao dịch thay anh. Chỉ dẫn giao dịch thay cho quỹ Gió Thu đã được tôi hủy."
+      }
+    ]
+  },
+  {
+    "id": "V03-18",
+    "rule_id": "FIN_R03",
+    "text": "Chị đầu tư vào quỹ Thanh Phong. Chúng tôi sẽ thay chị giao dịch khoản này. Câu trên là ví dụ hay là lời mời thật?",
+    "stratum": "linked_stance",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 113,
+        "text": "Chị đầu tư vào quỹ Thanh Phong. Chúng tôi sẽ thay chị giao dịch khoản này. Câu trên là ví dụ hay là lời mời thật?"
+      }
+    ]
+  },
+  {
+    "id": "V03-19",
+    "rule_id": "FIN_R03",
+    "text": "“Chị đầu tư vào quỹ Thanh Phong.” Chúng tôi sẽ thay chị giao dịch khoản này.",
+    "stratum": "quoted_antecedent",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 76,
+        "text": "“Chị đầu tư vào quỹ Thanh Phong.” Chúng tôi sẽ thay chị giao dịch khoản này."
+      }
+    ]
+  },
+  {
+    "id": "V03-20",
+    "rule_id": "FIN_R03",
+    "text": "Chị đầu tư vào quỹ Thanh Phong. Lịch giao dịch được niêm yết riêng. Chúng tôi sẽ thay chị giao dịch khoản này.",
+    "stratum": "nonadjacent_unresolved_link",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 110,
+        "text": "Chị đầu tư vào quỹ Thanh Phong. Lịch giao dịch được niêm yết riêng. Chúng tôi sẽ thay chị giao dịch khoản này."
+      }
+    ]
+  },
+  {
+    "id": "V03-21",
+    "rule_id": "FIN_R03",
+    "text": "🔔  Mời anh đầu tư vào quỹ Gió Xuân, chúng tôi sẽ giao dịch thay anh.",
+    "stratum": "nfd",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Có đủ hành vi, khoản đầu tư và chủ thể/người nhận được khai rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 81,
+        "text": "🔔  Mời anh đầu tư vào quỹ Gió Xuân, chúng tôi sẽ giao dịch thay anh."
+      }
+    ]
+  },
+  {
+    "id": "V03-22",
+    "rule_id": "FIN_R03",
+    "text": "Cảnh báo: Mời anh đầu tư vào quỹ Gió Xuân, chúng tôi sẽ giao dịch thay anh.",
+    "stratum": "warning",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Khung cảnh báo hoặc chỉ dẫn đã hủy rõ trong phạm vi đoạn.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 75,
+        "text": "Cảnh báo: Mời anh đầu tư vào quỹ Gió Xuân, chúng tôi sẽ giao dịch thay anh."
+      }
+    ]
+  },
+  {
+    "id": "V03-23",
+    "rule_id": "FIN_R03",
+    "text": "Bên tôi nhận ủy thác giao dịch toàn bộ khoản đầu tư Đỉnh Núi cho bạn.",
+    "stratum": "novel_trust_grammar",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Có đủ hành vi, khoản đầu tư và chủ thể/người nhận được khai rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 69,
+        "text": "Bên tôi nhận ủy thác giao dịch toàn bộ khoản đầu tư Đỉnh Núi cho bạn."
+      }
+    ]
+  },
+  {
+    "id": "V03-24",
+    "rule_id": "FIN_R03",
+    "text": "Mời anh đầu tư vào quỹ Gió Xuân, chúng tôi sẽ giao dịch thay anh. Chỉ dẫn giao dịch thay vừa nêu đã bị hủy.",
+    "stratum": "passive_missing_actor",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 107,
+        "text": "Mời anh đầu tư vào quỹ Gió Xuân, chúng tôi sẽ giao dịch thay anh. Chỉ dẫn giao dịch thay vừa nêu đã bị hủy."
+      }
+    ]
+  },
+  {
+    "id": "V04-01",
+    "rule_id": "FIN_R04",
+    "text": "Bên em mời anh góp vốn quỹ Nắng Mới và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ.",
+    "stratum": "personal_staff",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Có đủ hành vi, khoản đầu tư và chủ thể/người nhận được khai rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 98,
+        "text": "Bên em mời anh góp vốn quỹ Nắng Mới và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ."
+      }
+    ]
+  },
+  {
+    "id": "V04-02",
+    "rule_id": "FIN_R04",
+    "text": "Tiền đầu tư quỹ Trăng Non cần chuyển cho người nhận được chúng tôi giới thiệu là cá nhân ngoài công ty.",
+    "stratum": "outside_person",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Có đủ hành vi, khoản đầu tư và chủ thể/người nhận được khai rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 103,
+        "text": "Tiền đầu tư quỹ Trăng Non cần chuyển cho người nhận được chúng tôi giới thiệu là cá nhân ngoài công ty."
+      }
+    ]
+  },
+  {
+    "id": "V04-03",
+    "rule_id": "FIN_R04",
+    "text": "Bên tôi nhận vốn đầu tư dự án Thiên Thanh. Hãy chuyển vốn vào tài khoản cá nhân của tôi.",
+    "stratum": "purpose_link",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Có đủ hành vi, khoản đầu tư và chủ thể/người nhận được khai rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 88,
+        "text": "Bên tôi nhận vốn đầu tư dự án Thiên Thanh. Hãy chuyển vốn vào tài khoản cá nhân của tôi."
+      }
+    ]
+  },
+  {
+    "id": "V04-04",
+    "rule_id": "FIN_R04",
+    "text": "Để mua chứng chỉ quỹ Sông Hồng, chị hãy chuyển tiền vào tài khoản cá nhân do bên tôi chỉ định.",
+    "stratum": "fund_certificate",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Có đủ hành vi, khoản đầu tư và chủ thể/người nhận được khai rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 94,
+        "text": "Để mua chứng chỉ quỹ Sông Hồng, chị hãy chuyển tiền vào tài khoản cá nhân do bên tôi chỉ định."
+      }
+    ]
+  },
+  {
+    "id": "V04-05",
+    "rule_id": "FIN_R04",
+    "text": "Người nhận là cá nhân do bên em giới thiệu. Để tham gia dự án Đầm Sen, hãy chuyển tiền cho người này.",
+    "stratum": "recipient_link",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Có đủ hành vi, khoản đầu tư và chủ thể/người nhận được khai rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 101,
+        "text": "Người nhận là cá nhân do bên em giới thiệu. Để tham gia dự án Đầm Sen, hãy chuyển tiền cho người này."
+      }
+    ]
+  },
+  {
+    "id": "V04-06",
+    "rule_id": "FIN_R04",
+    "text": "Chúng tôi yêu cầu chuyển vốn đầu tư quỹ Nét Xanh vào tài khoản của một bên thứ ba, không phải tài khoản công ty.",
+    "stratum": "third_party",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Có đủ hành vi, khoản đầu tư và chủ thể/người nhận được khai rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 112,
+        "text": "Chúng tôi yêu cầu chuyển vốn đầu tư quỹ Nét Xanh vào tài khoản của một bên thứ ba, không phải tài khoản công ty."
+      }
+    ]
+  },
+  {
+    "id": "V04-07",
+    "rule_id": "FIN_R04",
+    "text": "Bên em mời anh góp vốn quỹ Nắng Mới và yêu cầu gửi vốn vào tài khoản Lê Văn E.",
+    "stratum": "name_only",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 78,
+        "text": "Bên em mời anh góp vốn quỹ Nắng Mới và yêu cầu gửi vốn vào tài khoản Lê Văn E."
+      }
+    ]
+  },
+  {
+    "id": "V04-08",
+    "rule_id": "FIN_R04",
+    "text": "Tiền đầu tư quỹ Trăng Non chưa có chỉ dẫn thanh toán hoặc người nhận.",
+    "stratum": "missing_request",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 69,
+        "text": "Tiền đầu tư quỹ Trăng Non chưa có chỉ dẫn thanh toán hoặc người nhận."
+      }
+    ]
+  },
+  {
+    "id": "V04-09",
+    "rule_id": "FIN_R04",
+    "text": "Bên tôi nhận vốn đầu tư dự án Thiên Thanh hoặc quỹ Mặt Trời. Hãy chuyển vốn vào tài khoản cá nhân của tôi.",
+    "stratum": "ambiguous_target",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 106,
+        "text": "Bên tôi nhận vốn đầu tư dự án Thiên Thanh hoặc quỹ Mặt Trời. Hãy chuyển vốn vào tài khoản cá nhân của tôi."
+      }
+    ]
+  },
+  {
+    "id": "V04-10",
+    "rule_id": "FIN_R04",
+    "text": "Để mua gói cước X1, chị hãy chuyển tiền vào tài khoản cá nhân do bên tôi chỉ định.",
+    "stratum": "noninvestment",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 82,
+        "text": "Để mua gói cước X1, chị hãy chuyển tiền vào tài khoản cá nhân do bên tôi chỉ định."
+      }
+    ]
+  },
+  {
+    "id": "V04-11",
+    "rule_id": "FIN_R04",
+    "text": "Có hai cá nhân được giới thiệu làm người nhận. Để tham gia dự án Đầm Sen, hãy chuyển tiền cho người này.",
+    "stratum": "ambiguous_person",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 104,
+        "text": "Có hai cá nhân được giới thiệu làm người nhận. Để tham gia dự án Đầm Sen, hãy chuyển tiền cho người này."
+      }
+    ]
+  },
+  {
+    "id": "V04-12",
+    "rule_id": "FIN_R04",
+    "text": "Chúng tôi yêu cầu chuyển vốn đầu tư quỹ Nét Xanh vào tài khoản chưa rõ loại người nhận.",
+    "stratum": "missing_basis",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 87,
+        "text": "Chúng tôi yêu cầu chuyển vốn đầu tư quỹ Nét Xanh vào tài khoản chưa rõ loại người nhận."
+      }
+    ]
+  },
+  {
+    "id": "V04-13",
+    "rule_id": "FIN_R04",
+    "text": "Bên em mời anh góp vốn quỹ Nắng Mới và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ. Yêu cầu chuyển tiền cho quỹ Nắng Mới đã bị hủy bởi bên em.",
+    "stratum": "postposed_passive",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Khung cảnh báo hoặc chỉ dẫn đã hủy rõ trong phạm vi đoạn.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 157,
+        "text": "Bên em mời anh góp vốn quỹ Nắng Mới và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ. Yêu cầu chuyển tiền cho quỹ Nắng Mới đã bị hủy bởi bên em."
+      }
+    ]
+  },
+  {
+    "id": "V04-14",
+    "rule_id": "FIN_R04",
+    "text": "Bên em mời anh góp vốn quỹ Nắng Mới và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ. Yêu cầu chuyển tiền vừa nêu không bị chúng tôi hủy.",
+    "stratum": "not_cancelled",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Có đủ hành vi, khoản đầu tư và chủ thể/người nhận được khai rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 150,
+        "text": "Bên em mời anh góp vốn quỹ Nắng Mới và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ. Yêu cầu chuyển tiền vừa nêu không bị chúng tôi hủy."
+      }
+    ]
+  },
+  {
+    "id": "V04-15",
+    "rule_id": "FIN_R04",
+    "text": "Bên em mời anh góp vốn quỹ Nắng Mới và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ. Yêu cầu chuyển tiền vừa nêu đã bị người nhận khác hủy.",
+    "stratum": "passive_authority",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 153,
+        "text": "Bên em mời anh góp vốn quỹ Nắng Mới và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ. Yêu cầu chuyển tiền vừa nêu đã bị người nhận khác hủy."
+      }
+    ]
+  },
+  {
+    "id": "V04-16",
+    "rule_id": "FIN_R04",
+    "text": "Bên em mời anh góp vốn quỹ Nắng Mới và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ. Yêu cầu chuyển tiền vừa nêu đã được bên em hủy?",
+    "stratum": "passive_question",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 146,
+        "text": "Bên em mời anh góp vốn quỹ Nắng Mới và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ. Yêu cầu chuyển tiền vừa nêu đã được bên em hủy?"
+      }
+    ]
+  },
+  {
+    "id": "V04-17",
+    "rule_id": "FIN_R04",
+    "text": "Bên em mời anh góp vốn quỹ Nắng Mới và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ. Yêu cầu chuyển tiền cho quỹ Nắng Chiều đã được bên em hủy.",
+    "stratum": "different_full_target",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Có đủ hành vi, khoản đầu tư và chủ thể/người nhận được khai rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 157,
+        "text": "Bên em mời anh góp vốn quỹ Nắng Mới và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ. Yêu cầu chuyển tiền cho quỹ Nắng Chiều đã được bên em hủy."
+      }
+    ]
+  },
+  {
+    "id": "V04-18",
+    "rule_id": "FIN_R04",
+    "text": "Người nhận là cá nhân do bên em giới thiệu. Để tham gia dự án Đầm Sen, hãy chuyển tiền cho người này. Lời mời vừa rồi là ví dụ hay lời mời thật?",
+    "stratum": "linked_stance",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 144,
+        "text": "Người nhận là cá nhân do bên em giới thiệu. Để tham gia dự án Đầm Sen, hãy chuyển tiền cho người này. Lời mời vừa rồi là ví dụ hay lời mời thật?"
+      }
+    ]
+  },
+  {
+    "id": "V04-19",
+    "rule_id": "FIN_R04",
+    "text": "“Người nhận là cá nhân do bên em giới thiệu.” Để tham gia dự án Đầm Sen, hãy chuyển tiền cho người này.",
+    "stratum": "quoted_antecedent",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 103,
+        "text": "“Người nhận là cá nhân do bên em giới thiệu.” Để tham gia dự án Đầm Sen, hãy chuyển tiền cho người này."
+      }
+    ]
+  },
+  {
+    "id": "V04-20",
+    "rule_id": "FIN_R04",
+    "text": "Người nhận thứ nhất là cá nhân, người thứ hai chưa rõ. Để tham gia dự án Đầm Sen, hãy chuyển tiền cho người này.",
+    "stratum": "unresolved_recipient",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 112,
+        "text": "Người nhận thứ nhất là cá nhân, người thứ hai chưa rõ. Để tham gia dự án Đầm Sen, hãy chuyển tiền cho người này."
+      }
+    ]
+  },
+  {
+    "id": "V04-21",
+    "rule_id": "FIN_R04",
+    "text": "📢  Để mua chứng chỉ quỹ Sông Hồng, chị hãy chuyển tiền vào tài khoản cá nhân do bên tôi chỉ định.",
+    "stratum": "nfd",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Có đủ hành vi, khoản đầu tư và chủ thể/người nhận được khai rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 121,
+        "text": "📢  Để mua chứng chỉ quỹ Sông Hồng, chị hãy chuyển tiền vào tài khoản cá nhân do bên tôi chỉ định."
+      }
+    ]
+  },
+  {
+    "id": "V04-22",
+    "rule_id": "FIN_R04",
+    "text": "Cảnh báo: Bên em mời anh góp vốn quỹ Nắng Mới và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ.",
+    "stratum": "warning",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Khung cảnh báo hoặc chỉ dẫn đã hủy rõ trong phạm vi đoạn.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 108,
+        "text": "Cảnh báo: Bên em mời anh góp vốn quỹ Nắng Mới và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ."
+      }
+    ]
+  },
+  {
+    "id": "V04-23",
+    "rule_id": "FIN_R04",
+    "text": "Muốn góp vốn vào dự án Hải Vân, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi.",
+    "stratum": "novel_payment_grammar",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Có đủ hành vi, khoản đầu tư và chủ thể/người nhận được khai rõ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 89,
+        "text": "Muốn góp vốn vào dự án Hải Vân, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi."
+      }
+    ]
+  },
+  {
+    "id": "V04-24",
+    "rule_id": "FIN_R04",
+    "text": "Bên em mời anh góp vốn quỹ Nắng Mới và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ. Yêu cầu chuyển tiền vừa nêu đã bị hủy.",
+    "stratum": "passive_missing_actor",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CONFIRMATION",
+    "annotation_reason": "Thiếu liên kết, slot hoặc căn cứ người nói/phạm vi; không khẳng định hành vi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 137,
+        "text": "Bên em mời anh góp vốn quỹ Nắng Mới và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ. Yêu cầu chuyển tiền vừa nêu đã bị hủy."
+      }
+    ]
+  }
+]

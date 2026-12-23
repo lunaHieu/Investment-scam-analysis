@@ -1,0 +1,482 @@
+[
+  {
+    "id": "T03-01",
+    "rule_id": "FIN_R03",
+    "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "stratum": "trust",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Đủ vai trò, khoản đầu tư và hành vi theo lời tự khai.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 66,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị."
+      }
+    ]
+  },
+  {
+    "id": "T03-02",
+    "rule_id": "FIN_R03",
+    "text": "Chị nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho bên em.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "reversed_roles",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Thiếu hoặc đảo quan hệ cần thiết; không gộp các chủ thể/khoản.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 66,
+        "text": "Chị nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho bên em."
+      }
+    ]
+  },
+  {
+    "id": "T03-03",
+    "rule_id": "FIN_R03",
+    "text": "Bên em không nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "negated",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Thiếu hoặc đảo quan hệ cần thiết; không gộp các chủ thể/khoản.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 72,
+        "text": "Bên em không nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị."
+      }
+    ]
+  },
+  {
+    "id": "T03-04",
+    "rule_id": "FIN_R03",
+    "text": "Một người khác nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen, chưa rõ quan hệ với bên mời.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "unresolved_actor",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Thiếu hoặc đảo quan hệ cần thiết; không gộp các chủ thể/khoản.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 95,
+        "text": "Một người khác nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen, chưa rõ quan hệ với bên mời."
+      }
+    ]
+  },
+  {
+    "id": "T03-05",
+    "rule_id": "FIN_R03",
+    "text": "Bên em nhận ủy thác giao dịch toàn bộ quỹ Lá Sen hoặc quỹ Sen Đá cho chị.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "alternative_targets",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Thiếu hoặc đảo quan hệ cần thiết; không gộp các chủ thể/khoản.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 73,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ quỹ Lá Sen hoặc quỹ Sen Đá cho chị."
+      }
+    ]
+  },
+  {
+    "id": "T03-06",
+    "rule_id": "FIN_R03",
+    "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen, chưa nói cho ai.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "missing_investor",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Thiếu hoặc đảo quan hệ cần thiết; không gộp các chủ thể/khoản.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 75,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen, chưa nói cho ai."
+      }
+    ]
+  },
+  {
+    "id": "T03-07",
+    "rule_id": "FIN_R03",
+    "text": "Bên em nhận ủy thác một việc chưa rõ. Chị đang hỏi thông tin quỹ Sen Đá.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "unlinked_target",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Thiếu hoặc đảo quan hệ cần thiết; không gộp các chủ thể/khoản.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 72,
+        "text": "Bên em nhận ủy thác một việc chưa rõ. Chị đang hỏi thông tin quỹ Sen Đá."
+      }
+    ]
+  },
+  {
+    "id": "T03-08",
+    "rule_id": "FIN_R03",
+    "text": "Cảnh báo: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "stratum": "warning",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Cảnh báo hoặc hủy cùng chỉ dẫn.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 76,
+        "text": "Cảnh báo: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị."
+      }
+    ]
+  },
+  {
+    "id": "T03-09",
+    "rule_id": "FIN_R03",
+    "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị. Đề nghị ủy thác vừa nêu đã bị hủy bởi bên em.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "stratum": "cancelled",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Cảnh báo hoặc hủy cùng chỉ dẫn.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 112,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị. Đề nghị ủy thác vừa nêu đã bị hủy bởi bên em."
+      }
+    ]
+  },
+  {
+    "id": "T03-10",
+    "rule_id": "FIN_R03",
+    "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị?",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "question",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Thiếu hoặc đảo quan hệ cần thiết; không gộp các chủ thể/khoản.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 66,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị?"
+      }
+    ]
+  },
+  {
+    "id": "T03-11",
+    "rule_id": "FIN_R03",
+    "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị. Đề nghị ủy thác cho khoản đầu tư Lá Mơ đã được tôi hủy.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "stratum": "other_target",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Đủ vai trò, khoản đầu tư và hành vi theo lời tự khai.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 122,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị. Đề nghị ủy thác cho khoản đầu tư Lá Mơ đã được tôi hủy."
+      }
+    ]
+  },
+  {
+    "id": "T03-12",
+    "rule_id": "FIN_R03",
+    "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị. Đề nghị ủy thác cho khoản đầu tư Lá Sen đã được tôi hủy.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "stratum": "same_target",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Cảnh báo hoặc hủy cùng chỉ dẫn.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 123,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Lá Sen cho chị. Đề nghị ủy thác cho khoản đầu tư Lá Sen đã được tôi hủy."
+      }
+    ]
+  },
+  {
+    "id": "T04-01",
+    "rule_id": "FIN_R04",
+    "text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "stratum": "participation",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Đủ vai trò, khoản đầu tư và hành vi theo lời tự khai.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 89,
+        "text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi."
+      }
+    ]
+  },
+  {
+    "id": "T04-02",
+    "rule_id": "FIN_R04",
+    "text": "Muốn góp vốn vào dự án Mộc Mây, bên tôi nộp tiền vào tài khoản cá nhân của nhân viên bên tôi.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "payer_role_reversed",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Thiếu hoặc đảo quan hệ cần thiết; không gộp các chủ thể/khoản.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 93,
+        "text": "Muốn góp vốn vào dự án Mộc Mây, bên tôi nộp tiền vào tài khoản cá nhân của nhân viên bên tôi."
+      }
+    ]
+  },
+  {
+    "id": "T04-03",
+    "rule_id": "FIN_R04",
+    "text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản chưa rõ loại của nhân viên bên tôi.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "missing_basis",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Thiếu hoặc đảo quan hệ cần thiết; không gộp các chủ thể/khoản.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 94,
+        "text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản chưa rõ loại của nhân viên bên tôi."
+      }
+    ]
+  },
+  {
+    "id": "T04-04",
+    "rule_id": "FIN_R04",
+    "text": "Muốn góp vốn vào dự án Mộc Mây, anh nhận tiền từ tài khoản cá nhân của nhân viên bên tôi.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "reversed_direction",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Thiếu hoặc đảo quan hệ cần thiết; không gộp các chủ thể/khoản.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 89,
+        "text": "Muốn góp vốn vào dự án Mộc Mây, anh nhận tiền từ tài khoản cá nhân của nhân viên bên tôi."
+      }
+    ]
+  },
+  {
+    "id": "T04-05",
+    "rule_id": "FIN_R04",
+    "text": "Muốn góp vốn vào dự án Mộc Mây hoặc quỹ Mây Trắng, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "alternative_targets",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Thiếu hoặc đảo quan hệ cần thiết; không gộp các chủ thể/khoản.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 108,
+        "text": "Muốn góp vốn vào dự án Mộc Mây hoặc quỹ Mây Trắng, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi."
+      }
+    ]
+  },
+  {
+    "id": "T04-06",
+    "rule_id": "FIN_R04",
+    "text": "Muốn góp vốn vào dự án Mộc Mây. Anh nộp tiền mua gói cước B vào tài khoản cá nhân của nhân viên bên tôi.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "different_payment_purpose",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Thiếu hoặc đảo quan hệ cần thiết; không gộp các chủ thể/khoản.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 104,
+        "text": "Muốn góp vốn vào dự án Mộc Mây. Anh nộp tiền mua gói cước B vào tài khoản cá nhân của nhân viên bên tôi."
+      }
+    ]
+  },
+  {
+    "id": "T04-07",
+    "rule_id": "FIN_R04",
+    "text": "Muốn góp vốn vào dự án Mộc Mây, anh không nộp tiền vào tài khoản cá nhân của nhân viên bên tôi.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "negated",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Thiếu hoặc đảo quan hệ cần thiết; không gộp các chủ thể/khoản.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 95,
+        "text": "Muốn góp vốn vào dự án Mộc Mây, anh không nộp tiền vào tài khoản cá nhân của nhân viên bên tôi."
+      }
+    ]
+  },
+  {
+    "id": "T04-08",
+    "rule_id": "FIN_R04",
+    "text": "Cảnh báo: Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "stratum": "warning",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Cảnh báo hoặc hủy cùng chỉ dẫn.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 99,
+        "text": "Cảnh báo: Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi."
+      }
+    ]
+  },
+  {
+    "id": "T04-09",
+    "rule_id": "FIN_R04",
+    "text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi. Chỉ dẫn chuyển tiền vừa nêu đã được tôi hủy.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "stratum": "cancelled",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Cảnh báo hoặc hủy cùng chỉ dẫn.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 134,
+        "text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi. Chỉ dẫn chuyển tiền vừa nêu đã được tôi hủy."
+      }
+    ]
+  },
+  {
+    "id": "T04-10",
+    "rule_id": "FIN_R04",
+    "text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi?",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "stratum": "question",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Thiếu hoặc đảo quan hệ cần thiết; không gộp các chủ thể/khoản.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 89,
+        "text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi?"
+      }
+    ]
+  },
+  {
+    "id": "T04-11",
+    "rule_id": "FIN_R04",
+    "text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi. Chỉ dẫn chuyển tiền cho dự án Mộc Nhiên đã bị tôi hủy.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "stratum": "other_target",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Đủ vai trò, khoản đầu tư và hành vi theo lời tự khai.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 144,
+        "text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi. Chỉ dẫn chuyển tiền cho dự án Mộc Nhiên đã bị tôi hủy."
+      }
+    ]
+  },
+  {
+    "id": "T04-12",
+    "rule_id": "FIN_R04",
+    "text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi. Chỉ dẫn chuyển tiền cho dự án Mộc Mây đã bị tôi hủy.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "stratum": "same_target",
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "Cảnh báo hoặc hủy cùng chỉ dẫn.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 142,
+        "text": "Muốn góp vốn vào dự án Mộc Mây, anh nộp tiền vào tài khoản cá nhân của nhân viên bên tôi. Chỉ dẫn chuyển tiền cho dự án Mộc Mây đã bị tôi hủy."
+      }
+    ]
+  }
+]

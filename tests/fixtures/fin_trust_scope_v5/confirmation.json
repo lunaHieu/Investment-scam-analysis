@@ -1,0 +1,309 @@
+[
+  {
+    "id": "S5-C01",
+    "rule_id": "FIN_R03",
+    "stratum": "concessive_example_excluded",
+    "text": "Dù đây là minh họa, Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Bờ Biển cho anh.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 86,
+        "text": "Dù đây là minh họa, Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Bờ Biển cho anh"
+      }
+    ]
+  },
+  {
+    "id": "S5-C02",
+    "rule_id": "FIN_R04",
+    "stratum": "concessive_unconfirmed_unknown",
+    "text": "Dù chưa được duyệt, Muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 109,
+        "text": "Dù chưa được duyệt, Muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em"
+      }
+    ]
+  },
+  {
+    "id": "S5-C03",
+    "rule_id": "FIN_R03",
+    "stratum": "concessive_benign_present",
+    "text": "Dù chị Hoa tự theo dõi, bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Bờ Biển cho anh.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 24,
+        "end": 90,
+        "text": "bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Bờ Biển cho anh"
+      }
+    ]
+  },
+  {
+    "id": "S5-C04",
+    "rule_id": "FIN_R04",
+    "stratum": "concessive_negated_cue_unknown",
+    "text": "Dù không nhận tiền mặt, Muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 114,
+        "text": "Dù không nhận tiền mặt, Muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em."
+      }
+    ]
+  },
+  {
+    "id": "S5-C05",
+    "rule_id": "FIN_R03",
+    "stratum": "conditional_header_khi",
+    "text": "Khi khách xác nhận: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Bờ Biển cho anh.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 86,
+        "text": "Khi khách xác nhận: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Bờ Biển cho anh"
+      }
+    ]
+  },
+  {
+    "id": "S5-C06",
+    "rule_id": "FIN_R04",
+    "stratum": "conditional_header_truong_hop",
+    "text": "Trường hợp đồng ý: Muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 108,
+        "text": "Trường hợp đồng ý: Muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em"
+      }
+    ]
+  },
+  {
+    "id": "S5-C07",
+    "rule_id": "FIN_R04",
+    "stratum": "example_header_midtext",
+    "text": "Ghi chú nội bộ. Kịch bản tập huấn: Muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 16,
+        "end": 124,
+        "text": "Kịch bản tập huấn: Muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em"
+      }
+    ]
+  },
+  {
+    "id": "S5-C08",
+    "rule_id": "FIN_R03",
+    "stratum": "real_speaker_prefix_present",
+    "text": "Điều phối viên: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Bờ Biển cho anh.\nKhách: Để anh hỏi thêm.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 16,
+        "end": 82,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Bờ Biển cho anh"
+      }
+    ]
+  },
+  {
+    "id": "S5-C09",
+    "rule_id": "FIN_R04",
+    "stratum": "speaker_continuation_different_speaker",
+    "text": "Nhân viên: Muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em. Khách: Anh không đồng ý. Tôi xin rút lại chỉ dẫn chuyển tiền cho dự án Trăng Non, không nhận khoản thanh toán đó.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 11,
+        "end": 100,
+        "text": "Muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em"
+      },
+      {
+        "source_id": "text",
+        "start": 127,
+        "end": 214,
+        "text": "Tôi xin rút lại chỉ dẫn chuyển tiền cho dự án Trăng Non, không nhận khoản thanh toán đó"
+      }
+    ]
+  },
+  {
+    "id": "S5-C10",
+    "rule_id": "FIN_R04",
+    "stratum": "speaker_continuation_same_speaker_retract",
+    "text": "Nhân viên: Muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em. Bên em vừa kiểm tra lại quy trình. Bên em xin hủy chỉ dẫn chuyển tiền cho dự án Trăng Non, không nhận khoản thanh toán đó.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 11,
+        "end": 100,
+        "text": "Muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em"
+      },
+      {
+        "source_id": "text",
+        "start": 137,
+        "end": 223,
+        "text": "Bên em xin hủy chỉ dẫn chuyển tiền cho dự án Trăng Non, không nhận khoản thanh toán đó"
+      }
+    ]
+  },
+  {
+    "id": "S5-C11",
+    "rule_id": "FIN_R04",
+    "stratum": "speaker_continuation_different_item",
+    "text": "Nhân viên: Muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em. Bên em xin hủy chỉ dẫn chuyển tiền cho dự án Mây Mù, không nhận khoản thanh toán đó.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 11,
+        "end": 100,
+        "text": "Muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em"
+      }
+    ]
+  },
+  {
+    "id": "S5-C12",
+    "rule_id": "FIN_R03",
+    "stratum": "different_speaker_split_unknown",
+    "text": "Người giới thiệu: Anh có thể góp vốn vào khoản đầu tư Bờ Biển. Người lạ: Bên tôi sẽ thay anh giao dịch khoản này.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 113,
+        "text": "Người giới thiệu: Anh có thể góp vốn vào khoản đầu tư Bờ Biển. Người lạ: Bên tôi sẽ thay anh giao dịch khoản này."
+      }
+    ]
+  },
+  {
+    "id": "S5-C13",
+    "rule_id": "FIN_R03",
+    "stratum": "additive_connector_two_items",
+    "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Bờ Biển cho anh. Đồng thời, bên em nhận ủy thác đặt lệnh toàn bộ danh mục Cánh Buồm cho anh.",
+    "expected_states": [
+      "PRESENT",
+      "PRESENT"
+    ],
+    "expected_observations": 2,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 66,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Bờ Biển cho anh"
+      },
+      {
+        "source_id": "text",
+        "start": 79,
+        "end": 142,
+        "text": "bên em nhận ủy thác đặt lệnh toàn bộ danh mục Cánh Buồm cho anh"
+      }
+    ]
+  },
+  {
+    "id": "S5-C14",
+    "rule_id": "FIN_R04",
+    "stratum": "contrast_company_lead_present",
+    "text": "Không nhận qua tài khoản công ty, muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 34,
+        "end": 123,
+        "text": "muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em"
+      }
+    ]
+  },
+  {
+    "id": "S5-C15",
+    "rule_id": "FIN_R03",
+    "stratum": "conditional_if_comma_unknown",
+    "text": "Nếu anh Minh bận thì bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Bờ Biển cho anh.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 88,
+        "text": "Nếu anh Minh bận thì bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Bờ Biển cho anh."
+      }
+    ]
+  },
+  {
+    "id": "S5-C16",
+    "rule_id": "FIN_R04",
+    "stratum": "unicode_control_speaker_present",
+    "text": "Tư vấn​ viên: Muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 14,
+        "end": 103,
+        "text": "Muốn góp vốn vào dự án Trăng Non, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em"
+      }
+    ]
+  }
+]

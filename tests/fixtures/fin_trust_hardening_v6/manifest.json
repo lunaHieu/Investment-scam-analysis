@@ -1,0 +1,23 @@
+{
+  "material": "SYNTHETIC_ONLY",
+  "provenance": "SAME_AI_AUTHORED_AND_EVALUATED_SYNTHETIC_SET",
+  "label_review": "PENDING_SECOND_REVIEWER",
+  "source_commit": "4157e2c421bb7857a5eacf062dfa5a53224e236a",
+  "phase": "HARDENING_CONFIRMATION_210_NO_TUNING",
+  "counts": {
+    "dev": 10,
+    "confirmation": 210
+  },
+  "data_sha256": {
+    "dev": "e428899a6304f99f08dbd5df520b98d20f81191b7cde9a19a2b20533efeb4dec",
+    "confirmation": "86c5e1e636d56a93863acf7c77442e52b3af0bf0cc7b3a9fa5124653cb68a96f"
+  },
+  "candidate_source_sha256": {
+    "src/eng01/domain/fin_scope.py": "6b677b9f93706e6651bca817f24e3a4a79286d4a39d8e83e27d13dee35cfaf16",
+    "src/eng01/domain/fin_investment_grammar.py": "0382a42d0f31f87970eb529da2d3ff127781b3c29b99909fc5c1e990969b7cf1",
+    "src/eng01/domain/fin_candidates.py": "96ac016c4124375244d94e62c7b95152cafc7ccf2580d64f59df052588f2f290",
+    "src/eng01/infrastructure/fin_url_extractor.py": "19262f5820e2dd4f1e5d844e47fa70a42290cc2f34d7c2350db424d54e0fb0a8",
+    "src/eng01/application/ports.py": "362d48473c93ccb8a312696c3275388c6bc30602fffd0a9a353ff7d4196cadbe"
+  },
+  "limits": "210 synthetic confirmation cases (105 FIN_R03, 105 FIN_R04; 35 per state). Same AI authored and evaluated; second human reviewer pending; not real-world prevalence."
+}

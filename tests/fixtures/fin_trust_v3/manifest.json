@@ -1,0 +1,22 @@
+{
+  "material": "SYNTHETIC_ONLY",
+  "label_review": "PENDING_SECOND_REVIEWER",
+  "source_commit": "247ff709af263a9f978590dc60ce97ccafa2e8a0",
+  "phase": "NEW_CONFIRMATION_NO_TUNING",
+  "counts": {
+    "dev": 24,
+    "confirmation": 32
+  },
+  "data_sha256": {
+    "dev": "3130741f4a1328ea8433153ac89601b7e24e5530f670fd1ee6691d3fa5cac30e",
+    "confirmation": "d4718d7d63a96594a824320f90c0be1dc01080ed08af3ab4af69b7508cd6ef29"
+  },
+  "candidate_source_sha256": {
+    "src/eng01/domain/fin_scope.py": "48f92350f0a7104e3aab2972386d5a097fc91984ca523ba1bac3ec6fb635dc70",
+    "src/eng01/domain/fin_investment_grammar.py": "0382a42d0f31f87970eb529da2d3ff127781b3c29b99909fc5c1e990969b7cf1",
+    "src/eng01/domain/fin_candidates.py": "96ac016c4124375244d94e62c7b95152cafc7ccf2580d64f59df052588f2f290",
+    "src/eng01/infrastructure/fin_url_extractor.py": "a643fccad830c38645c634b7a04e0c6182cca7b08f92d894f662d17b13378f2b",
+    "src/eng01/application/ports.py": "362d48473c93ccb8a312696c3275388c6bc30602fffd0a9a353ff7d4196cadbe"
+  },
+  "limits": "Fresh records within the two supported grammar families; actor/target/payment-direction/Unicode contrasts. Not natural messages, not operational precision or prevalence, second reviewer pending."
+}

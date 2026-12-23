@@ -4,6 +4,8 @@ import json
 from dataclasses import dataclass
 from importlib.resources import files
 
+from .validation import validate_rule_catalog
+
 
 @dataclass(frozen=True)
 class DecisionPolicy:
@@ -34,4 +36,13 @@ def load_decision_policy() -> DecisionPolicy:
     return DecisionPolicy(data["policy_version"], gate["min_words"], gate["min_characters"], low, high, risk)
 
 
-__all__ = ["DecisionPolicy", "load_decision_policy"]
+def load_rule_catalog() -> dict:
+    """Load a fresh validated design catalog; this does not enable any detector."""
+    package = files(__package__)
+    catalog = json.loads(package.joinpath('catalog.json').read_text(encoding='utf-8'))
+    registry = json.loads(package.joinpath('sources.json').read_text(encoding='utf-8'))
+    validate_rule_catalog(catalog, registry)
+    return catalog
+
+
+__all__ = ["DecisionPolicy", "load_decision_policy", "load_rule_catalog", "validate_rule_catalog"]

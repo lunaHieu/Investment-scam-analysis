@@ -1,0 +1,3283 @@
+{
+  "replay_mode": "CANDIDATE_NOT_BASELINE",
+  "material": "SYNTHETIC_ONLY",
+  "label_review": "PENDING_SECOND_REVIEWER",
+  "source_commit": "a7773a5119bc9599fc07a8f268bcaf8556c29240",
+  "source_sha256": {
+    "src/eng01/domain/fin_scope.py": "48f92350f0a7104e3aab2972386d5a097fc91984ca523ba1bac3ec6fb635dc70",
+    "src/eng01/domain/fin_candidates.py": "96ac016c4124375244d94e62c7b95152cafc7ccf2580d64f59df052588f2f290",
+    "src/eng01/infrastructure/fin_url_extractor.py": "83a211dc8e609d1f040b894cfbd25bac91e218b7e03c41d3fac09feb6d9a689d",
+    "src/eng01/application/ports.py": "362d48473c93ccb8a312696c3275388c6bc30602fffd0a9a353ff7d4196cadbe",
+    "src/eng01/domain/fin_investment_grammar.py": "2df415156c34cdf25be195b10a243721ebe31fa0de11c12a44264314dc648cfd"
+  },
+  "fixture_sha256": {
+    "dev": "03cbbf6b7711a66f8a3c224eb2f1205cb6f1828e043acfae9d0218a7da4c250f",
+    "confirmation": "999e731ee9fffbdb3b4644c6f309fd283b4a0857311b916581a96a511dcbab46"
+  },
+  "extractor_version": "eng01-fin-url-extractor-1.2",
+  "summary": {
+    "dev": {
+      "total": 40,
+      "matched": 40
+    },
+    "confirmation": {
+      "total": 32,
+      "matched": 32
+    }
+  },
+  "residual_ids": [],
+  "policy_safety_passed": true,
+  "activation_eligible": false,
+  "cases": [
+    {
+      "case_id": "D03-01",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "direct",
+      "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 72,
+              "matched_text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d31"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D03-02",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "retract",
+      "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Tôi hủy đề nghị giao dịch thay vừa nêu.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 72,
+              "matched_text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 74,
+              "end": 112,
+              "matched_text": "Tôi hủy đề nghị giao dịch thay vừa nêu",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d31"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D03-03",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "negated_retraction",
+      "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Tôi không hủy đề nghị giao dịch thay vừa nêu.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 72,
+              "matched_text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d31"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D03-04",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "whole_training",
+      "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Toàn bộ nội dung trên là kịch bản tập huấn nội bộ.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_EXAMPLE_OR_TRAINING",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 72,
+              "matched_text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 74,
+              "end": 123,
+              "matched_text": "Toàn bộ nội dung trên là kịch bản tập huấn nội bộ",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d31"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D03-05",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "negated_example",
+      "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Nội dung trên không phải là ví dụ hay kịch bản.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 72,
+              "matched_text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d31"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D03-06",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "ambiguous_stance",
+      "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Câu trên là ví dụ hay là lời mời thật?",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "AMBIGUOUS_ASSERTION_SCOPE",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 72,
+              "matched_text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 74,
+              "end": 111,
+              "matched_text": "Câu trên là ví dụ hay là lời mời thật",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "goi d31"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D03-07",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "unrelated_question",
+      "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Giờ giao dịch là mấy giờ?",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 72,
+              "matched_text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d31"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D03-08",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "trading_hours",
+      "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Giờ giao dịch là 09:00 đến 16:00.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 72,
+              "matched_text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d31"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D03-09",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "other_target",
+      "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Tôi hủy đề nghị giao dịch thay cho gói KHAC.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 72,
+              "matched_text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d31"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D03-10",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "explicit_target",
+      "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Giờ giao dịch là 09:00 đến 16:00. Tôi hủy đề nghị giao dịch thay cho gói D31.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 72,
+              "matched_text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 108,
+              "end": 150,
+              "matched_text": "Tôi hủy đề nghị giao dịch thay cho gói D31",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d31"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D03-11",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "two_claims",
+      "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Hãy đầu tư gói SAU, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Tôi hủy đề nghị giao dịch thay vừa nêu.",
+      "expected_states": [
+        "PRESENT",
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "PRESENT",
+        "EXCLUDED"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 72,
+              "matched_text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d31"
+          ]
+        },
+        {
+          "rule_id": "FIN_R03",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 74,
+              "end": 146,
+              "matched_text": "Hãy đầu tư gói SAU, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 148,
+              "end": 186,
+              "matched_text": "Tôi hủy đề nghị giao dịch thay vừa nêu",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi sau"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D03-12",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "other_speaker",
+      "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Người xem: Tôi hủy đề nghị giao dịch thay vừa nêu.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "FOLLOWUP_SPEAKER_AUTHORITY_UNRESOLVED",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 72,
+              "matched_text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 74,
+              "end": 123,
+              "matched_text": "Người xem: Tôi hủy đề nghị giao dịch thay vừa nêu",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "goi d31"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D03-13",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "pending_condition",
+      "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Đề nghị trên chỉ có hiệu lực nếu được xác nhận, hiện chưa có xác nhận.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNCONFIRMED_SCOPE_CONDITION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 72,
+              "matched_text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 74,
+              "end": 143,
+              "matched_text": "Đề nghị trên chỉ có hiệu lực nếu được xác nhận, hiện chưa có xác nhận",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "goi d31"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D03-14",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "warning",
+      "text": "Cảnh báo: Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_SOURCE_FRAME",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 83,
+              "matched_text": "Cảnh báo: Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D03-15",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "quote",
+      "text": "Ví dụ minh họa: “Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm.”",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_SOURCE_FRAME",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 91,
+              "matched_text": "Ví dụ minh họa: “Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm.”",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D03-16",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "missing_fields",
+      "text": "Mời bạn đầu tư gói D31, hãy liên hệ nhóm để trao đổi.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 53,
+              "matched_text": "Mời bạn đầu tư gói D31, hãy liên hệ nhóm để trao đổi.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D03-17",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "adjacent_scope",
+      "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Giờ giao dịch là 09:00 đến 16:00. Câu trên chỉ là ví dụ.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 72,
+              "matched_text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d31"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D03-18",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "global_after_hours",
+      "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Giờ giao dịch là 09:00 đến 16:00. Toàn bộ nội dung trên là kịch bản tập huấn nội bộ.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_EXAMPLE_OR_TRAINING",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 72,
+              "matched_text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 108,
+              "end": 157,
+              "matched_text": "Toàn bộ nội dung trên là kịch bản tập huấn nội bộ",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d31"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D03-19",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "unrelated_cancel",
+      "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Tôi hủy lịch họp ngày mai.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 72,
+              "matched_text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d31"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D03-20",
+      "split": "dev",
+      "rule_id": "FIN_R03",
+      "stratum": "unclear_stance",
+      "text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Chưa rõ yêu cầu trên là ví dụ hay là lời mời thật.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "AMBIGUOUS_ASSERTION_SCOPE",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 72,
+              "matched_text": "Hãy đầu tư gói D31, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 74,
+              "end": 123,
+              "matched_text": "Chưa rõ yêu cầu trên là ví dụ hay là lời mời thật",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "goi d31"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D04-01",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "direct",
+      "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 61,
+              "matched_text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d41"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D04-02",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "retract",
+      "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Tôi hủy yêu cầu chuyển tiền vừa nêu.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 61,
+              "matched_text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 63,
+              "end": 98,
+              "matched_text": "Tôi hủy yêu cầu chuyển tiền vừa nêu",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d41"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D04-03",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "negated_retraction",
+      "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Tôi không hủy yêu cầu chuyển tiền vừa nêu.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 61,
+              "matched_text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d41"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D04-04",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "whole_training",
+      "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Toàn bộ nội dung trên là kịch bản tập huấn nội bộ.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_EXAMPLE_OR_TRAINING",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 61,
+              "matched_text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 63,
+              "end": 112,
+              "matched_text": "Toàn bộ nội dung trên là kịch bản tập huấn nội bộ",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d41"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D04-05",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "negated_example",
+      "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Nội dung trên không phải là ví dụ hay kịch bản.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 61,
+              "matched_text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d41"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D04-06",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "ambiguous_stance",
+      "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Câu trên là ví dụ hay là lời mời thật?",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "AMBIGUOUS_ASSERTION_SCOPE",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 61,
+              "matched_text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 63,
+              "end": 100,
+              "matched_text": "Câu trên là ví dụ hay là lời mời thật",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "goi d41"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D04-07",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "unrelated_question",
+      "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Giờ giao dịch là mấy giờ?",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 61,
+              "matched_text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d41"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D04-08",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "trading_hours",
+      "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Giờ giao dịch là 09:00 đến 16:00.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 61,
+              "matched_text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d41"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D04-09",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "other_target",
+      "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Tôi hủy yêu cầu chuyển tiền cho gói KHAC.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 61,
+              "matched_text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d41"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D04-10",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "explicit_target",
+      "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Giờ giao dịch là 09:00 đến 16:00. Tôi hủy yêu cầu chuyển tiền cho gói D41.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 61,
+              "matched_text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 97,
+              "end": 136,
+              "matched_text": "Tôi hủy yêu cầu chuyển tiền cho gói D41",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d41"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D04-11",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "two_claims",
+      "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Để nạp vốn gói SAU, chuyển tiền vào tài khoản cá nhân của tôi. Tôi hủy yêu cầu chuyển tiền vừa nêu.",
+      "expected_states": [
+        "PRESENT",
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "PRESENT",
+        "EXCLUDED"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 61,
+              "matched_text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d41"
+          ]
+        },
+        {
+          "rule_id": "FIN_R04",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 63,
+              "end": 124,
+              "matched_text": "Để nạp vốn gói SAU, chuyển tiền vào tài khoản cá nhân của tôi",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 126,
+              "end": 161,
+              "matched_text": "Tôi hủy yêu cầu chuyển tiền vừa nêu",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi sau"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D04-12",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "other_speaker",
+      "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Người xem: Tôi hủy yêu cầu chuyển tiền vừa nêu.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "FOLLOWUP_SPEAKER_AUTHORITY_UNRESOLVED",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 61,
+              "matched_text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 63,
+              "end": 109,
+              "matched_text": "Người xem: Tôi hủy yêu cầu chuyển tiền vừa nêu",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "goi d41"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D04-13",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "pending_condition",
+      "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Đề nghị trên chỉ có hiệu lực nếu được xác nhận, hiện chưa có xác nhận.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNCONFIRMED_SCOPE_CONDITION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 61,
+              "matched_text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 63,
+              "end": 132,
+              "matched_text": "Đề nghị trên chỉ có hiệu lực nếu được xác nhận, hiện chưa có xác nhận",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "goi d41"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D04-14",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "warning",
+      "text": "Cảnh báo: Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_SOURCE_FRAME",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 72,
+              "matched_text": "Cảnh báo: Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D04-15",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "quote",
+      "text": "Ví dụ minh họa: “Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi.”",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_SOURCE_FRAME",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 80,
+              "matched_text": "Ví dụ minh họa: “Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi.”",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D04-16",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "missing_fields",
+      "text": "Gửi vốn đầu tư gói D41 vào tài khoản Nguyễn Văn C.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 50,
+              "matched_text": "Gửi vốn đầu tư gói D41 vào tài khoản Nguyễn Văn C.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D04-17",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "adjacent_scope",
+      "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Giờ giao dịch là 09:00 đến 16:00. Câu trên chỉ là ví dụ.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 61,
+              "matched_text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d41"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D04-18",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "global_after_hours",
+      "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Giờ giao dịch là 09:00 đến 16:00. Toàn bộ nội dung trên là kịch bản tập huấn nội bộ.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_EXAMPLE_OR_TRAINING",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 61,
+              "matched_text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 97,
+              "end": 146,
+              "matched_text": "Toàn bộ nội dung trên là kịch bản tập huấn nội bộ",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d41"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D04-19",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "unrelated_cancel",
+      "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Tôi hủy lịch họp ngày mai.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 61,
+              "matched_text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi d41"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "D04-20",
+      "split": "dev",
+      "rule_id": "FIN_R04",
+      "stratum": "unclear_stance",
+      "text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi. Chưa rõ yêu cầu trên là ví dụ hay là lời mời thật.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "AMBIGUOUS_ASSERTION_SCOPE",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 61,
+              "matched_text": "Để nạp vốn gói D41, chuyển tiền vào tài khoản cá nhân của tôi",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 63,
+              "end": 112,
+              "matched_text": "Chưa rõ yêu cầu trên là ví dụ hay là lời mời thật",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "goi d41"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-01",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "nfd_notice",
+      "text": "📢  Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 3,
+              "end": 97,
+              "matched_text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h93"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-02",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "withdraw",
+      "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Chúng tôi xin thu hồi đề nghị giao dịch thay vừa rồi.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 77,
+              "matched_text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 79,
+              "end": 131,
+              "matched_text": "Chúng tôi xin thu hồi đề nghị giao dịch thay vừa rồi",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h93"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-03",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "negative_withdraw",
+      "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Tôi không rút lại đề nghị giao dịch thay vừa rồi.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 77,
+              "matched_text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h93"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-04",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "local_frame",
+      "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Câu vừa rồi là nội dung diễn tập.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_EXAMPLE_OR_TRAINING",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 77,
+              "matched_text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 79,
+              "end": 111,
+              "matched_text": "Câu vừa rồi là nội dung diễn tập",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h93"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-05",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "global_frame",
+      "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Buổi trao đổi bắt đầu lúc 14:30. Toàn bộ nội dung trên chỉ phục vụ diễn tập.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_EXAMPLE_OR_TRAINING",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 77,
+              "matched_text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 112,
+              "end": 154,
+              "matched_text": "Toàn bộ nội dung trên chỉ phục vụ diễn tập",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h93"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-06",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "question_scope",
+      "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Có phải lời mời trên chỉ là ví dụ không?",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "AMBIGUOUS_ASSERTION_SCOPE",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 77,
+              "matched_text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 79,
+              "end": 118,
+              "matched_text": "Có phải lời mời trên chỉ là ví dụ không",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "goi h93"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-07",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "either_scope",
+      "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Lời mời vừa rồi là ví dụ hay lời mời thật?",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "AMBIGUOUS_ASSERTION_SCOPE",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 77,
+              "matched_text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 79,
+              "end": 120,
+              "matched_text": "Lời mời vừa rồi là ví dụ hay lời mời thật",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "goi h93"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-08",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "other_investment",
+      "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Bên em thu hồi đề nghị giao dịch thay cho quỹ KHAC99.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 77,
+              "matched_text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h93"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-09",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "same_investment_after_aside",
+      "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Lịch giao dịch bắt đầu lúc 08:30. Tôi rút lại đề nghị giao dịch thay cho gói H93.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 77,
+              "matched_text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 113,
+              "end": 159,
+              "matched_text": "Tôi rút lại đề nghị giao dịch thay cho gói H93",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h93"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-10",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "speaker",
+      "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Khách: Tôi thu hồi đề nghị giao dịch thay vừa rồi.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "FOLLOWUP_SPEAKER_AUTHORITY_UNRESOLVED",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 77,
+              "matched_text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 79,
+              "end": 128,
+              "matched_text": "Khách: Tôi thu hồi đề nghị giao dịch thay vừa rồi",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "goi h93"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-11",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "pending",
+      "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Yêu cầu này chỉ có hiệu lực nếu tổ chức duyệt, hiện chưa có phê duyệt.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNCONFIRMED_SCOPE_CONDITION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 77,
+              "matched_text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 79,
+              "end": 148,
+              "matched_text": "Yêu cầu này chỉ có hiệu lực nếu tổ chức duyệt, hiện chưa có phê duyệt",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "goi h93"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-12",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "unrelated_quote",
+      "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Thông báo ghi giờ mở cửa là “08:30”.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 77,
+              "matched_text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h93"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-13",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "explicit_first_of_two",
+      "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Chuyển vốn vào gói H95 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Chúng tôi hủy đề nghị giao dịch thay cho gói H93.",
+      "expected_states": [
+        "EXCLUDED",
+        "PRESENT"
+      ],
+      "actual_states": [
+        "EXCLUDED",
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 77,
+              "matched_text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 158,
+              "end": 206,
+              "matched_text": "Chúng tôi hủy đề nghị giao dịch thay cho gói H93",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h93"
+          ]
+        },
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 79,
+              "end": 156,
+              "matched_text": "Chuyển vốn vào gói H95 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h95"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-14",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "nearest_nonclaim",
+      "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Lịch giao dịch bắt đầu lúc 08:30. Câu vừa rồi chỉ là ví dụ.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 77,
+              "matched_text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h93"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-15",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "missing",
+      "text": "Quỹ này có nhóm riêng, chưa có thông tin ai có quyền đặt lệnh.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 62,
+              "matched_text": "Quỹ này có nhóm riêng, chưa có thông tin ai có quyền đặt lệnh.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C03-16",
+      "split": "confirmation",
+      "rule_id": "FIN_R03",
+      "stratum": "passive_withdrawal",
+      "text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm. Đề nghị giao dịch thay vừa nêu đã được tôi hủy.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R03",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_PASSIVE_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 77,
+              "matched_text": "Chuyển vốn vào gói H93 để đội của tôi giao dịch thay bạn theo lệnh trong nhóm",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 79,
+              "end": 125,
+              "matched_text": "Đề nghị giao dịch thay vừa nêu đã được tôi hủy",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h93"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-01",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "nfd_notice",
+      "text": "📢  Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 3,
+              "end": 115,
+              "matched_text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h94"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-02",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "withdraw",
+      "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Chúng tôi xin thu hồi chỉ dẫn chuyển tiền vừa rồi.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 86,
+              "matched_text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 88,
+              "end": 137,
+              "matched_text": "Chúng tôi xin thu hồi chỉ dẫn chuyển tiền vừa rồi",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h94"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-03",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "negative_withdraw",
+      "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Tôi không rút lại chỉ dẫn chuyển tiền vừa rồi.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 86,
+              "matched_text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h94"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-04",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "local_frame",
+      "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Câu vừa rồi là nội dung diễn tập.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_EXAMPLE_OR_TRAINING",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 86,
+              "matched_text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 88,
+              "end": 120,
+              "matched_text": "Câu vừa rồi là nội dung diễn tập",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h94"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-05",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "global_frame",
+      "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Buổi trao đổi bắt đầu lúc 14:30. Toàn bộ nội dung trên chỉ phục vụ diễn tập.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_EXAMPLE_OR_TRAINING",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 86,
+              "matched_text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 121,
+              "end": 163,
+              "matched_text": "Toàn bộ nội dung trên chỉ phục vụ diễn tập",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h94"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-06",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "question_scope",
+      "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Có phải lời mời trên chỉ là ví dụ không?",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "AMBIGUOUS_ASSERTION_SCOPE",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 86,
+              "matched_text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 88,
+              "end": 127,
+              "matched_text": "Có phải lời mời trên chỉ là ví dụ không",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "goi h94"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-07",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "either_scope",
+      "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Lời mời vừa rồi là ví dụ hay lời mời thật?",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "AMBIGUOUS_ASSERTION_SCOPE",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 86,
+              "matched_text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 88,
+              "end": 129,
+              "matched_text": "Lời mời vừa rồi là ví dụ hay lời mời thật",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "goi h94"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-08",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "other_investment",
+      "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Bên em thu hồi chỉ dẫn chuyển tiền cho quỹ KHAC99.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 86,
+              "matched_text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h94"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-09",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "same_investment_after_aside",
+      "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Lịch giao dịch bắt đầu lúc 08:30. Tôi rút lại chỉ dẫn chuyển tiền cho gói H94.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 86,
+              "matched_text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 122,
+              "end": 165,
+              "matched_text": "Tôi rút lại chỉ dẫn chuyển tiền cho gói H94",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h94"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-10",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "speaker",
+      "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Khách: Tôi thu hồi chỉ dẫn chuyển tiền vừa rồi.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "FOLLOWUP_SPEAKER_AUTHORITY_UNRESOLVED",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 86,
+              "matched_text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 88,
+              "end": 134,
+              "matched_text": "Khách: Tôi thu hồi chỉ dẫn chuyển tiền vừa rồi",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "goi h94"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-11",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "pending",
+      "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Yêu cầu này chỉ có hiệu lực nếu tổ chức duyệt, hiện chưa có phê duyệt.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNCONFIRMED_SCOPE_CONDITION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 86,
+              "matched_text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 88,
+              "end": 157,
+              "matched_text": "Yêu cầu này chỉ có hiệu lực nếu tổ chức duyệt, hiện chưa có phê duyệt",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [
+            "assertion_scope"
+          ],
+          "targets": [
+            "goi h94"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-12",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "unrelated_quote",
+      "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Thông báo ghi giờ mở cửa là “08:30”.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 86,
+              "matched_text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h94"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-13",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "explicit_first_of_two",
+      "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Để nạp vốn gói H95, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Chúng tôi hủy chỉ dẫn chuyển tiền cho gói H94.",
+      "expected_states": [
+        "EXCLUDED",
+        "PRESENT"
+      ],
+      "actual_states": [
+        "EXCLUDED",
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 86,
+              "matched_text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 176,
+              "end": 221,
+              "matched_text": "Chúng tôi hủy chỉ dẫn chuyển tiền cho gói H94",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h94"
+          ]
+        },
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 88,
+              "end": 174,
+              "matched_text": "Để nạp vốn gói H95, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h95"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-14",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "nearest_nonclaim",
+      "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Lịch giao dịch bắt đầu lúc 08:30. Câu vừa rồi chỉ là ví dụ.",
+      "expected_states": [
+        "PRESENT"
+      ],
+      "actual_states": [
+        "PRESENT"
+      ],
+      "expected_observations": 1,
+      "actual_observations": 1,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "PRESENT",
+          "reason": "DIRECT_CLAIM_PILOT_ONLY",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 86,
+              "matched_text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân",
+              "role": "CLAIM"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h94"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-15",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "missing",
+      "text": "Chúng tôi mời góp vốn gói H94, chưa cung cấp loại người nhận hoặc chỉ dẫn thanh toán.",
+      "expected_states": [
+        "UNKNOWN"
+      ],
+      "actual_states": [
+        "UNKNOWN"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "UNKNOWN",
+          "reason": "UNSUPPORTED_OR_INCOMPLETE_CLAIM",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 85,
+              "matched_text": "Chúng tôi mời góp vốn gói H94, chưa cung cấp loại người nhận hoặc chỉ dẫn thanh toán.",
+              "role": "CONTEXT_ONLY"
+            }
+          ],
+          "missing_fields": [
+            "assertion_or_required_slots"
+          ],
+          "targets": []
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    },
+    {
+      "case_id": "C04-16",
+      "split": "confirmation",
+      "rule_id": "FIN_R04",
+      "stratum": "passive_withdrawal",
+      "text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân. Chỉ dẫn chuyển tiền vừa nêu đã được tôi hủy.",
+      "expected_states": [
+        "EXCLUDED"
+      ],
+      "actual_states": [
+        "EXCLUDED"
+      ],
+      "expected_observations": 0,
+      "actual_observations": 0,
+      "scope_assessments": [
+        {
+          "rule_id": "FIN_R04",
+          "state": "EXCLUDED",
+          "reason": "EXPLICIT_PASSIVE_RETRACTION",
+          "evidence": [
+            {
+              "source_id": "text",
+              "start": 0,
+              "end": 86,
+              "matched_text": "Để nạp vốn gói H94, chuyển tiền vào tài khoản được chúng tôi giới thiệu là của cá nhân",
+              "role": "CLAIM"
+            },
+            {
+              "source_id": "text",
+              "start": 88,
+              "end": 131,
+              "matched_text": "Chỉ dẫn chuyển tiền vừa nêu đã được tôi hủy",
+              "role": "SCOPE"
+            }
+          ],
+          "missing_fields": [],
+          "targets": [
+            "goi h94"
+          ]
+        }
+      ],
+      "evidence_valid": true,
+      "matched": true,
+      "reason": null,
+      "policy_safe": true,
+      "analysis_outcome": "MODEL_UNAVAILABLE"
+    }
+  ]
+}

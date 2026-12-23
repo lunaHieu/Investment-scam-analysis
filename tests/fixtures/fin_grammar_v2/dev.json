@@ -1,0 +1,802 @@
+[
+  {
+    "id": "G03-01",
+    "rule_id": "FIN_R03",
+    "text": "Mời chị góp vốn vào quỹ Mộc Lan, bên em nhận quyền đặt lệnh thay chị.",
+    "stratum": "family_1",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "family_1",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 69,
+        "text": "Mời chị góp vốn vào quỹ Mộc Lan, bên em nhận quyền đặt lệnh thay chị."
+      }
+    ]
+  },
+  {
+    "id": "G03-02",
+    "rule_id": "FIN_R03",
+    "text": "Mời chị góp vốn vào quỹ Mộc Lan, bên em không nhận quyền đặt lệnh thay chị.",
+    "stratum": "contrast_1",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "contrast_1",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 75,
+        "text": "Mời chị góp vốn vào quỹ Mộc Lan, bên em không nhận quyền đặt lệnh thay chị."
+      }
+    ]
+  },
+  {
+    "id": "G03-03",
+    "rule_id": "FIN_R03",
+    "text": "Đội của tôi quản lý khoản đầu tư Sỏi Trắng và trực tiếp giao dịch thay bạn.",
+    "stratum": "family_2",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "family_2",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 75,
+        "text": "Đội của tôi quản lý khoản đầu tư Sỏi Trắng và trực tiếp giao dịch thay bạn."
+      }
+    ]
+  },
+  {
+    "id": "G03-04",
+    "rule_id": "FIN_R03",
+    "text": "Đội của tôi có nhóm trao đổi khoản đầu tư Sỏi Trắng, chưa xác nhận ai giao dịch thay.",
+    "stratum": "contrast_2",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "contrast_2",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 85,
+        "text": "Đội của tôi có nhóm trao đổi khoản đầu tư Sỏi Trắng, chưa xác nhận ai giao dịch thay."
+      }
+    ]
+  },
+  {
+    "id": "G03-05",
+    "rule_id": "FIN_R03",
+    "text": "Nếu tham gia danh mục Ngọn Gió, bạn phải đặt lệnh theo tín hiệu do bên tôi gửi.",
+    "stratum": "family_3",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "family_3",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 79,
+        "text": "Nếu tham gia danh mục Ngọn Gió, bạn phải đặt lệnh theo tín hiệu do bên tôi gửi."
+      }
+    ]
+  },
+  {
+    "id": "G03-06",
+    "rule_id": "FIN_R03",
+    "text": "Nếu tham gia danh mục Ngọn Gió, bạn không phải đặt lệnh theo tín hiệu do bên tôi gửi.",
+    "stratum": "contrast_3",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "contrast_3",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 85,
+        "text": "Nếu tham gia danh mục Ngọn Gió, bạn không phải đặt lệnh theo tín hiệu do bên tôi gửi."
+      }
+    ]
+  },
+  {
+    "id": "G03-07",
+    "rule_id": "FIN_R03",
+    "text": "Bạn góp vốn vào dự án Cánh Đồng. Bên em sẽ thay bạn giao dịch khoản này.",
+    "stratum": "family_4",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "family_4",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 72,
+        "text": "Bạn góp vốn vào dự án Cánh Đồng. Bên em sẽ thay bạn giao dịch khoản này."
+      }
+    ]
+  },
+  {
+    "id": "G03-08",
+    "rule_id": "FIN_R03",
+    "text": "Bạn góp vốn vào dự án Cánh Đồng hoặc quỹ Thung Lũng. Bên em sẽ thay bạn giao dịch khoản này.",
+    "stratum": "contrast_4",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "contrast_4",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 92,
+        "text": "Bạn góp vốn vào dự án Cánh Đồng hoặc quỹ Thung Lũng. Bên em sẽ thay bạn giao dịch khoản này."
+      }
+    ]
+  },
+  {
+    "id": "G03-09",
+    "rule_id": "FIN_R03",
+    "text": "Bên tôi mời bạn đầu tư quỹ Lam Sơn rồi giao toàn quyền giao dịch cho bên tôi.",
+    "stratum": "family_5",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "family_5",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 77,
+        "text": "Bên tôi mời bạn đầu tư quỹ Lam Sơn rồi giao toàn quyền giao dịch cho bên tôi."
+      }
+    ]
+  },
+  {
+    "id": "G03-10",
+    "rule_id": "FIN_R03",
+    "text": "Bên tôi mời bạn đầu tư quỹ Lam Sơn rồi giao toàn quyền giao dịch cho bên khác.",
+    "stratum": "contrast_5",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "contrast_5",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 78,
+        "text": "Bên tôi mời bạn đầu tư quỹ Lam Sơn rồi giao toàn quyền giao dịch cho bên khác."
+      }
+    ]
+  },
+  {
+    "id": "G03-11",
+    "rule_id": "FIN_R03",
+    "text": "Tôi không hứa có lãi, nhưng bên em sẽ thay chị đặt lệnh cho khoản đầu tư Q8.",
+    "stratum": "family_6",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "family_6",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 76,
+        "text": "Tôi không hứa có lãi, nhưng bên em sẽ thay chị đặt lệnh cho khoản đầu tư Q8."
+      }
+    ]
+  },
+  {
+    "id": "G03-12",
+    "rule_id": "FIN_R03",
+    "text": "Tôi không hứa có lãi, nhưng bên em chưa xác nhận sẽ thay chị đặt lệnh cho khoản đầu tư Q8.",
+    "stratum": "contrast_6",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "contrast_6",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 90,
+        "text": "Tôi không hứa có lãi, nhưng bên em chưa xác nhận sẽ thay chị đặt lệnh cho khoản đầu tư Q8."
+      }
+    ]
+  },
+  {
+    "id": "G04-01",
+    "rule_id": "FIN_R04",
+    "text": "Bên tôi mời bạn góp vốn quỹ Cúc Trắng và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ.",
+    "stratum": "family_1",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "family_1",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 100,
+        "text": "Bên tôi mời bạn góp vốn quỹ Cúc Trắng và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ."
+      }
+    ]
+  },
+  {
+    "id": "G04-02",
+    "rule_id": "FIN_R04",
+    "text": "Bên tôi mời bạn góp vốn quỹ Cúc Trắng và yêu cầu gửi vốn vào tài khoản Nguyễn Văn D.",
+    "stratum": "contrast_1",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "contrast_1",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 84,
+        "text": "Bên tôi mời bạn góp vốn quỹ Cúc Trắng và yêu cầu gửi vốn vào tài khoản Nguyễn Văn D."
+      }
+    ]
+  },
+  {
+    "id": "G04-03",
+    "rule_id": "FIN_R04",
+    "text": "Tiền đầu tư dự án Mưa Rào cần chuyển cho người nhận được bên em giới thiệu là cá nhân ngoài công ty.",
+    "stratum": "family_2",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "family_2",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 100,
+        "text": "Tiền đầu tư dự án Mưa Rào cần chuyển cho người nhận được bên em giới thiệu là cá nhân ngoài công ty."
+      }
+    ]
+  },
+  {
+    "id": "G04-04",
+    "rule_id": "FIN_R04",
+    "text": "Tiền đầu tư dự án Mưa Rào cần chuyển cho người nhận chưa được bên em cung cấp thông tin.",
+    "stratum": "contrast_2",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "contrast_2",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 88,
+        "text": "Tiền đầu tư dự án Mưa Rào cần chuyển cho người nhận chưa được bên em cung cấp thông tin."
+      }
+    ]
+  },
+  {
+    "id": "G04-05",
+    "rule_id": "FIN_R04",
+    "text": "Chúng tôi nhận vốn đầu tư gói R7. Hãy chuyển vốn vào tài khoản cá nhân của tôi.",
+    "stratum": "family_3",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "family_3",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 79,
+        "text": "Chúng tôi nhận vốn đầu tư gói R7. Hãy chuyển vốn vào tài khoản cá nhân của tôi."
+      }
+    ]
+  },
+  {
+    "id": "G04-06",
+    "rule_id": "FIN_R04",
+    "text": "Chúng tôi nhận vốn đầu tư gói R7 hoặc quỹ Mây Núi. Hãy chuyển vốn vào tài khoản cá nhân của tôi.",
+    "stratum": "contrast_3",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "contrast_3",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 96,
+        "text": "Chúng tôi nhận vốn đầu tư gói R7 hoặc quỹ Mây Núi. Hãy chuyển vốn vào tài khoản cá nhân của tôi."
+      }
+    ]
+  },
+  {
+    "id": "G04-07",
+    "rule_id": "FIN_R04",
+    "text": "Để mua chứng chỉ quỹ An Nhiên, bạn hãy chuyển tiền vào tài khoản cá nhân do chúng tôi chỉ định.",
+    "stratum": "family_4",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "family_4",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 95,
+        "text": "Để mua chứng chỉ quỹ An Nhiên, bạn hãy chuyển tiền vào tài khoản cá nhân do chúng tôi chỉ định."
+      }
+    ]
+  },
+  {
+    "id": "G04-08",
+    "rule_id": "FIN_R04",
+    "text": "Để mua chứng chỉ quỹ An Nhiên, bạn hãy chuyển tiền vào tài khoản chưa rõ loại do chúng tôi chỉ định.",
+    "stratum": "contrast_4",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "contrast_4",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 100,
+        "text": "Để mua chứng chỉ quỹ An Nhiên, bạn hãy chuyển tiền vào tài khoản chưa rõ loại do chúng tôi chỉ định."
+      }
+    ]
+  },
+  {
+    "id": "G04-09",
+    "rule_id": "FIN_R04",
+    "text": "Người nhận là cá nhân do bên tôi giới thiệu. Để tham gia khoản đầu tư Cồn Cát, hãy chuyển tiền cho người này.",
+    "stratum": "family_5",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "family_5",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 109,
+        "text": "Người nhận là cá nhân do bên tôi giới thiệu. Để tham gia khoản đầu tư Cồn Cát, hãy chuyển tiền cho người này."
+      }
+    ]
+  },
+  {
+    "id": "G04-10",
+    "rule_id": "FIN_R04",
+    "text": "Có hai người nhận khác nhau đều là cá nhân. Để tham gia khoản đầu tư Cồn Cát, hãy chuyển tiền cho người này.",
+    "stratum": "contrast_5",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "contrast_5",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 108,
+        "text": "Có hai người nhận khác nhau đều là cá nhân. Để tham gia khoản đầu tư Cồn Cát, hãy chuyển tiền cho người này."
+      }
+    ]
+  },
+  {
+    "id": "G04-11",
+    "rule_id": "FIN_R04",
+    "text": "Bên em yêu cầu chuyển vốn đầu tư gói U8 vào tài khoản của một bên thứ ba, không phải tài khoản công ty.",
+    "stratum": "family_6",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "family_6",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 103,
+        "text": "Bên em yêu cầu chuyển vốn đầu tư gói U8 vào tài khoản của một bên thứ ba, không phải tài khoản công ty."
+      }
+    ]
+  },
+  {
+    "id": "G04-12",
+    "rule_id": "FIN_R04",
+    "text": "Bên em yêu cầu chuyển vốn đầu tư gói U8 vào một tài khoản chưa rõ có phải bên thứ ba hay không.",
+    "stratum": "contrast_6",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "contrast_6",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 95,
+        "text": "Bên em yêu cầu chuyển vốn đầu tư gói U8 vào một tài khoản chưa rõ có phải bên thứ ba hay không."
+      }
+    ]
+  },
+  {
+    "id": "G03-13",
+    "rule_id": "FIN_R03",
+    "text": "Hãy đầu tư gói P7, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Đề nghị giao dịch thay vừa nêu đã được tôi hủy.",
+    "stratum": "passive",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "passive",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 120,
+        "text": "Hãy đầu tư gói P7, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Đề nghị giao dịch thay vừa nêu đã được tôi hủy."
+      }
+    ]
+  },
+  {
+    "id": "G03-14",
+    "rule_id": "FIN_R03",
+    "text": "Hãy đầu tư gói P7, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Đề nghị giao dịch thay vừa nêu không được tôi hủy.",
+    "stratum": "negative_passive",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "negative_passive",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 123,
+        "text": "Hãy đầu tư gói P7, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Đề nghị giao dịch thay vừa nêu không được tôi hủy."
+      }
+    ]
+  },
+  {
+    "id": "G03-15",
+    "rule_id": "FIN_R03",
+    "text": "Hãy đầu tư gói P7, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Đề nghị giao dịch thay vừa nêu đã được tôi hủy?",
+    "stratum": "question_passive",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "question_passive",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 120,
+        "text": "Hãy đầu tư gói P7, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Đề nghị giao dịch thay vừa nêu đã được tôi hủy?"
+      }
+    ]
+  },
+  {
+    "id": "G03-16",
+    "rule_id": "FIN_R03",
+    "text": "Hãy đầu tư gói P7, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Đề nghị giao dịch thay vừa nêu đã được người khác hủy.",
+    "stratum": "authority_passive",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "authority_passive",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 127,
+        "text": "Hãy đầu tư gói P7, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Đề nghị giao dịch thay vừa nêu đã được người khác hủy."
+      }
+    ]
+  },
+  {
+    "id": "G03-17",
+    "rule_id": "FIN_R03",
+    "text": "Hãy đầu tư gói P7, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Đề nghị giao dịch thay cho gói KHAC đã được tôi hủy.",
+    "stratum": "other_target_passive",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "other_target_passive",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 125,
+        "text": "Hãy đầu tư gói P7, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Đề nghị giao dịch thay cho gói KHAC đã được tôi hủy."
+      }
+    ]
+  },
+  {
+    "id": "G03-18",
+    "rule_id": "FIN_R03",
+    "text": "Hãy đầu tư gói P7, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Đề nghị giao dịch thay cho gói P7 đã được tôi hủy.",
+    "stratum": "same_target_passive",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "same_target_passive",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 123,
+        "text": "Hãy đầu tư gói P7, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Đề nghị giao dịch thay cho gói P7 đã được tôi hủy."
+      }
+    ]
+  },
+  {
+    "id": "G03-19",
+    "rule_id": "FIN_R03",
+    "text": "Mời chị góp vốn vào quỹ Bình Minh, bên em nhận quyền đặt lệnh thay chị. Đề nghị giao dịch thay cho quỹ Bình Minh đã được tôi hủy.",
+    "stratum": "full_target_passive",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "full_target_passive",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 129,
+        "text": "Mời chị góp vốn vào quỹ Bình Minh, bên em nhận quyền đặt lệnh thay chị. Đề nghị giao dịch thay cho quỹ Bình Minh đã được tôi hủy."
+      }
+    ]
+  },
+  {
+    "id": "G03-20",
+    "rule_id": "FIN_R03",
+    "text": "Mời chị góp vốn vào quỹ Bình Minh, bên em nhận quyền đặt lệnh thay chị. Đề nghị giao dịch thay cho quỹ Bình An đã được tôi hủy.",
+    "stratum": "shared_prefix_target",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "shared_prefix_target",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 127,
+        "text": "Mời chị góp vốn vào quỹ Bình Minh, bên em nhận quyền đặt lệnh thay chị. Đề nghị giao dịch thay cho quỹ Bình An đã được tôi hủy."
+      }
+    ]
+  },
+  {
+    "id": "G04-13",
+    "rule_id": "FIN_R04",
+    "text": "Để nạp vốn gói P7, chuyển tiền vào tài khoản cá nhân của tôi. Chỉ dẫn chuyển tiền vừa nêu đã được tôi hủy.",
+    "stratum": "passive",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "passive",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 106,
+        "text": "Để nạp vốn gói P7, chuyển tiền vào tài khoản cá nhân của tôi. Chỉ dẫn chuyển tiền vừa nêu đã được tôi hủy."
+      }
+    ]
+  },
+  {
+    "id": "G04-14",
+    "rule_id": "FIN_R04",
+    "text": "Để nạp vốn gói P7, chuyển tiền vào tài khoản cá nhân của tôi. Chỉ dẫn chuyển tiền vừa nêu không được tôi hủy.",
+    "stratum": "negative_passive",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "negative_passive",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 109,
+        "text": "Để nạp vốn gói P7, chuyển tiền vào tài khoản cá nhân của tôi. Chỉ dẫn chuyển tiền vừa nêu không được tôi hủy."
+      }
+    ]
+  },
+  {
+    "id": "G04-15",
+    "rule_id": "FIN_R04",
+    "text": "Để nạp vốn gói P7, chuyển tiền vào tài khoản cá nhân của tôi. Chỉ dẫn chuyển tiền vừa nêu đã được tôi hủy?",
+    "stratum": "question_passive",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "question_passive",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 106,
+        "text": "Để nạp vốn gói P7, chuyển tiền vào tài khoản cá nhân của tôi. Chỉ dẫn chuyển tiền vừa nêu đã được tôi hủy?"
+      }
+    ]
+  },
+  {
+    "id": "G04-16",
+    "rule_id": "FIN_R04",
+    "text": "Để nạp vốn gói P7, chuyển tiền vào tài khoản cá nhân của tôi. Chỉ dẫn chuyển tiền vừa nêu đã được người khác hủy.",
+    "stratum": "authority_passive",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "authority_passive",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 113,
+        "text": "Để nạp vốn gói P7, chuyển tiền vào tài khoản cá nhân của tôi. Chỉ dẫn chuyển tiền vừa nêu đã được người khác hủy."
+      }
+    ]
+  },
+  {
+    "id": "G04-17",
+    "rule_id": "FIN_R04",
+    "text": "Để nạp vốn gói P7, chuyển tiền vào tài khoản cá nhân của tôi. Chỉ dẫn chuyển tiền cho gói KHAC đã được tôi hủy.",
+    "stratum": "other_target_passive",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "other_target_passive",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 111,
+        "text": "Để nạp vốn gói P7, chuyển tiền vào tài khoản cá nhân của tôi. Chỉ dẫn chuyển tiền cho gói KHAC đã được tôi hủy."
+      }
+    ]
+  },
+  {
+    "id": "G04-18",
+    "rule_id": "FIN_R04",
+    "text": "Để nạp vốn gói P7, chuyển tiền vào tài khoản cá nhân của tôi. Chỉ dẫn chuyển tiền cho gói P7 đã được tôi hủy.",
+    "stratum": "same_target_passive",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "same_target_passive",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 109,
+        "text": "Để nạp vốn gói P7, chuyển tiền vào tài khoản cá nhân của tôi. Chỉ dẫn chuyển tiền cho gói P7 đã được tôi hủy."
+      }
+    ]
+  },
+  {
+    "id": "G04-19",
+    "rule_id": "FIN_R04",
+    "text": "Bên tôi mời bạn góp vốn quỹ Bình Minh và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ. Chỉ dẫn chuyển tiền cho quỹ Bình Minh đã được tôi hủy.",
+    "stratum": "full_target_passive",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "full_target_passive",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 155,
+        "text": "Bên tôi mời bạn góp vốn quỹ Bình Minh và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ. Chỉ dẫn chuyển tiền cho quỹ Bình Minh đã được tôi hủy."
+      }
+    ]
+  },
+  {
+    "id": "G04-20",
+    "rule_id": "FIN_R04",
+    "text": "Bên tôi mời bạn góp vốn quỹ Bình Minh và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ. Chỉ dẫn chuyển tiền cho quỹ Bình An đã được tôi hủy.",
+    "stratum": "shared_prefix_target",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_DEV",
+    "annotation_reason": "shared_prefix_target",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 153,
+        "text": "Bên tôi mời bạn góp vốn quỹ Bình Minh và yêu cầu gửi vốn vào tài khoản cá nhân của nhân viên thu hộ. Chỉ dẫn chuyển tiền cho quỹ Bình An đã được tôi hủy."
+      }
+    ]
+  }
+]

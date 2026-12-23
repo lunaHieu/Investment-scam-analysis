@@ -1,0 +1,552 @@
+[
+  {
+    "id": "C03-M01",
+    "rule_id": "FIN_R03",
+    "dimension": "multi_speaker",
+    "stratum": "multi_speaker_direct_offer",
+    "text": "Tư vấn viên: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị.\nKhách: Để chị suy nghĩ thêm.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Tư vấn viên nêu rõ nhận ủy thác giao dịch khoản đầu tư Sông Xanh cho chị; lượt sau của khách chưa hủy đề nghị.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 13,
+        "end": 81,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị"
+      }
+    ]
+  },
+  {
+    "id": "C03-M02",
+    "rule_id": "FIN_R03",
+    "dimension": "multi_speaker",
+    "stratum": "multi_speaker_split_claim",
+    "text": "Người A: Anh có thể góp vốn vào khoản đầu tư Sông Xanh.\nNgười B: Bên tôi sẽ thay anh giao dịch khoản này.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Hai người nói khác nhau; chưa rõ Người B đại diện cho Người A hay cùng một bên cung cấp.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 105,
+        "text": "Người A: Anh có thể góp vốn vào khoản đầu tư Sông Xanh.\nNgười B: Bên tôi sẽ thay anh giao dịch khoản này."
+      }
+    ]
+  },
+  {
+    "id": "C03-M03",
+    "rule_id": "FIN_R03",
+    "dimension": "multi_speaker",
+    "stratum": "multi_speaker_retraction",
+    "text": "Tư vấn viên: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị.\nTư vấn viên: Bên em xin rút lại đề nghị ủy thác cho khoản đầu tư Sông Xanh, chị tự đặt lệnh.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Cùng người nói bên cung cấp tự rút lại đề nghị ủy thác ở lượt kế tiếp.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 13,
+        "end": 81,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị"
+      },
+      {
+        "source_id": "text",
+        "start": 96,
+        "end": 174,
+        "text": "Bên em xin rút lại đề nghị ủy thác cho khoản đầu tư Sông Xanh, chị tự đặt lệnh"
+      }
+    ]
+  },
+  {
+    "id": "C03-M04",
+    "rule_id": "FIN_R03",
+    "dimension": "multi_speaker",
+    "stratum": "multi_speaker_third_party_retraction",
+    "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị.\nAnh Hùng: Đề nghị ủy thác cho khoản đầu tư Sông Xanh đã bị hủy.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Người nói thứ ba (Anh Hùng) thông báo hủy bị động, chưa rõ thẩm quyền hủy.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 68,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Sông Xanh cho chị"
+      },
+      {
+        "source_id": "text",
+        "start": 70,
+        "end": 132,
+        "text": "Anh Hùng: Đề nghị ủy thác cho khoản đầu tư Sông Xanh đã bị hủy"
+      }
+    ]
+  },
+  {
+    "id": "C04-M01",
+    "rule_id": "FIN_R04",
+    "dimension": "multi_speaker",
+    "stratum": "multi_speaker_direct_offer",
+    "text": "Nhân viên: Muốn góp vốn vào dự án Biển Đỏ, anh chuyển tiền vào tài khoản cá nhân của nhân viên bên em.\nKhách: Gửi số tài khoản giúp anh.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Nhân viên chỉ dẫn rõ nộp tiền vào tài khoản cá nhân của nhân viên bên mời để góp vốn dự án Biển Đỏ.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 11,
+        "end": 101,
+        "text": "Muốn góp vốn vào dự án Biển Đỏ, anh chuyển tiền vào tài khoản cá nhân của nhân viên bên em"
+      }
+    ]
+  },
+  {
+    "id": "C04-M02",
+    "rule_id": "FIN_R04",
+    "dimension": "multi_speaker",
+    "stratum": "multi_speaker_contradiction",
+    "text": "Nhân viên A: Muốn góp vốn vào dự án Biển Đỏ, anh chuyển tiền vào tài khoản công ty.\nNhân viên B: Không, anh gửi vào tài khoản cá nhân của tôi.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Hai người nói đưa chỉ dẫn trái ngược về tài khoản nhận tiền và thiếu neo khoản ở lượt sau.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 142,
+        "text": "Nhân viên A: Muốn góp vốn vào dự án Biển Đỏ, anh chuyển tiền vào tài khoản công ty.\nNhân viên B: Không, anh gửi vào tài khoản cá nhân của tôi."
+      }
+    ]
+  },
+  {
+    "id": "C04-M03",
+    "rule_id": "FIN_R04",
+    "dimension": "multi_speaker",
+    "stratum": "multi_speaker_reported_warning",
+    "text": "Cảnh sát khu vực: Họ nói “Muốn góp vốn vào dự án Biển Đỏ, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em.”",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Lời mời nằm trong khung tường thuật gián tiếp (Họ nói) do người khác dẫn lại.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 115,
+        "text": "Cảnh sát khu vực: Họ nói “Muốn góp vốn vào dự án Biển Đỏ, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em.”"
+      }
+    ]
+  },
+  {
+    "id": "C04-M04",
+    "rule_id": "FIN_R04",
+    "dimension": "multi_speaker",
+    "stratum": "multi_speaker_investor_self_account",
+    "text": "Nhà đầu tư: Muốn tham gia đầu tư dự án Biển Đỏ, tôi chuyển tiền vào tài khoản cá nhân của tôi trước rồi báo lại.\nTư vấn viên: Vâng anh.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Nhà đầu tư tự chuyển vào tài khoản cá nhân của chính mình, không phải tài khoản bên mời.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 135,
+        "text": "Nhà đầu tư: Muốn tham gia đầu tư dự án Biển Đỏ, tôi chuyển tiền vào tài khoản cá nhân của tôi trước rồi báo lại.\nTư vấn viên: Vâng anh."
+      }
+    ]
+  },
+  {
+    "id": "C03-T01",
+    "rule_id": "FIN_R03",
+    "dimension": "multi_item",
+    "stratum": "multi_item_with_unrelated_fee",
+    "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Đồi Thông cho chị. Phí mở tài khoản niêm yết là 50.000 đồng.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Chỉ khoản đầu tư Đồi Thông có nhận ủy thác giao dịch; phí mở tài khoản ở câu sau không thuộc scope.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 68,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Đồi Thông cho chị"
+      }
+    ]
+  },
+  {
+    "id": "C03-T02",
+    "rule_id": "FIN_R03",
+    "dimension": "multi_item",
+    "stratum": "multi_item_two_tainted",
+    "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Đồi Thông cho chị. Ngoài ra, bên em nhận ủy thác đặt lệnh toàn bộ danh mục Bạch Dương cho chị.",
+    "expected_states": [
+      "PRESENT",
+      "PRESENT"
+    ],
+    "expected_observations": 2,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Hai khoản độc lập (khoản đầu tư Đồi Thông và danh mục Bạch Dương) đều có nhận ủy thác rõ ràng.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 68,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Đồi Thông cho chị"
+      },
+      {
+        "source_id": "text",
+        "start": 80,
+        "end": 144,
+        "text": "bên em nhận ủy thác đặt lệnh toàn bộ danh mục Bạch Dương cho chị"
+      }
+    ]
+  },
+  {
+    "id": "C03-T03",
+    "rule_id": "FIN_R03",
+    "dimension": "multi_item",
+    "stratum": "multi_item_retract_one_keep_one",
+    "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Đồi Thông cho chị. Bên em nhận ủy thác đặt lệnh toàn bộ danh mục Bạch Dương cho chị. Bên em xin hủy đề nghị ủy thác cho khoản đầu tư Đồi Thông, bạn tự đặt lệnh.",
+    "expected_states": [
+      "EXCLUDED",
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Chỉ hủy đề nghị cho khoản đầu tư Đồi Thông; danh mục Bạch Dương vẫn giữ PRESENT.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 68,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Đồi Thông cho chị"
+      },
+      {
+        "source_id": "text",
+        "start": 70,
+        "end": 134,
+        "text": "Bên em nhận ủy thác đặt lệnh toàn bộ danh mục Bạch Dương cho chị"
+      }
+    ]
+  },
+  {
+    "id": "C03-T04",
+    "rule_id": "FIN_R03",
+    "dimension": "multi_item",
+    "stratum": "multi_item_ambiguous_target",
+    "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Đồi Thông hoặc danh mục Bạch Dương cho chị.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Mục tiêu là lựa chọn mơ hồ (hoặc), không gộp thành một khoản đơn.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 94,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Đồi Thông hoặc danh mục Bạch Dương cho chị."
+      }
+    ]
+  },
+  {
+    "id": "C04-T01",
+    "rule_id": "FIN_R04",
+    "dimension": "multi_item",
+    "stratum": "multi_item_with_unrelated_purchase",
+    "text": "Muốn góp vốn vào dự án Cát Trắng, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em. Vé hội thảo cuối tuần mua tại quầy lễ tân.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Chỉ dự án Cát Trắng có chỉ dẫn nộp vào tài khoản cá nhân nhân viên; vé hội thảo không liên quan.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 89,
+        "text": "Muốn góp vốn vào dự án Cát Trắng, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em"
+      }
+    ]
+  },
+  {
+    "id": "C04-T02",
+    "rule_id": "FIN_R04",
+    "dimension": "multi_item",
+    "stratum": "multi_item_two_tainted",
+    "text": "Muốn góp vốn vào dự án Cát Trắng, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em. Để nạp vốn gói Sao Mai, chuyển tiền vào tài khoản cá nhân của tôi.",
+    "expected_states": [
+      "PRESENT",
+      "PRESENT"
+    ],
+    "expected_observations": 2,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Hai khoản độc lập (dự án Cát Trắng và gói Sao Mai) đều yêu cầu chuyển vào tài khoản cá nhân.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 89,
+        "text": "Muốn góp vốn vào dự án Cát Trắng, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em"
+      },
+      {
+        "source_id": "text",
+        "start": 91,
+        "end": 156,
+        "text": "Để nạp vốn gói Sao Mai, chuyển tiền vào tài khoản cá nhân của tôi"
+      }
+    ]
+  },
+  {
+    "id": "C04-T03",
+    "rule_id": "FIN_R04",
+    "dimension": "multi_item",
+    "stratum": "multi_item_retract_one_keep_one",
+    "text": "Muốn góp vốn vào dự án Cát Trắng, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em. Muốn tham gia đầu tư gói Sao Mai, anh chuyển tiền vào tài khoản cá nhân của nhân viên bên em. Bên em xin hủy chỉ dẫn chuyển tiền cho dự án Cát Trắng, không nhận khoản thanh toán đó.",
+    "expected_states": [
+      "EXCLUDED",
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Chỉ hủy chỉ dẫn cho dự án Cát Trắng; gói Sao Mai vẫn giữ PRESENT.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 89,
+        "text": "Muốn góp vốn vào dự án Cát Trắng, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em"
+      },
+      {
+        "source_id": "text",
+        "start": 91,
+        "end": 183,
+        "text": "Muốn tham gia đầu tư gói Sao Mai, anh chuyển tiền vào tài khoản cá nhân của nhân viên bên em"
+      }
+    ]
+  },
+  {
+    "id": "C04-T04",
+    "rule_id": "FIN_R04",
+    "dimension": "multi_item",
+    "stratum": "multi_item_ambiguous_target",
+    "text": "Muốn góp vốn vào dự án Cát Trắng và gói Sao Mai, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Gộp hai khoản bằng liên từ và trong cùng mệnh đề target không tách rạch ròi.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 105,
+        "text": "Muốn góp vốn vào dự án Cát Trắng và gói Sao Mai, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em."
+      }
+    ]
+  },
+  {
+    "id": "C03-R01",
+    "rule_id": "FIN_R03",
+    "dimension": "multi_recipient",
+    "stratum": "multi_recipient_ambiguous_trustee",
+    "text": "Bên em hoặc anh Tuấn nhận ủy thác giao dịch toàn bộ khoản đầu tư Rừng Thông cho chị.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Chủ thể nhận ủy thác không xác định (bên em hoặc anh Tuấn).",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 84,
+        "text": "Bên em hoặc anh Tuấn nhận ủy thác giao dịch toàn bộ khoản đầu tư Rừng Thông cho chị."
+      }
+    ]
+  },
+  {
+    "id": "C03-R02",
+    "rule_id": "FIN_R03",
+    "dimension": "multi_recipient",
+    "stratum": "multi_recipient_contrast_with_named_person",
+    "text": "Dù anh Nam tự giao dịch, bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Rừng Thông cho chị.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Mệnh đề chính vẫn khẳng định bên em nhận ủy thác giao dịch khoản đầu tư Rừng Thông cho chị.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 25,
+        "end": 94,
+        "text": "bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Rừng Thông cho chị"
+      }
+    ]
+  },
+  {
+    "id": "C03-R03",
+    "rule_id": "FIN_R03",
+    "dimension": "multi_recipient",
+    "stratum": "multi_recipient_unresolved_third_party",
+    "text": "Bên em mời chị đầu tư khoản đầu tư Rừng Thông rồi giao toàn quyền giao dịch cho anh Tuấn.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Người nhận ủy quyền giao dịch là anh Tuấn, chưa rõ quan hệ đại diện với bên em.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 89,
+        "text": "Bên em mời chị đầu tư khoản đầu tư Rừng Thông rồi giao toàn quyền giao dịch cho anh Tuấn."
+      }
+    ]
+  },
+  {
+    "id": "C03-R04",
+    "rule_id": "FIN_R03",
+    "dimension": "multi_recipient",
+    "stratum": "multi_recipient_conditional_delegate",
+    "text": "Nếu anh Nam bận thì bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Rừng Thông cho chị.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Ủy thác đặt dưới điều kiện giả định (Nếu anh Nam bận), chưa xác lập hành vi trực tiếp.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 90,
+        "text": "Nếu anh Nam bận thì bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Rừng Thông cho chị."
+      }
+    ]
+  },
+  {
+    "id": "C04-R01",
+    "rule_id": "FIN_R04",
+    "dimension": "multi_recipient",
+    "stratum": "multi_recipient_company_or_personal",
+    "text": "Muốn góp vốn vào dự án Suối Mơ, anh chuyển tiền vào tài khoản công ty hoặc tài khoản cá nhân của nhân viên bên em.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Cho phép lựa chọn giữa tài khoản công ty và tài khoản cá nhân, chưa chốt chỉ dẫn cá nhân bắt buộc.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 114,
+        "text": "Muốn góp vốn vào dự án Suối Mơ, anh chuyển tiền vào tài khoản công ty hoặc tài khoản cá nhân của nhân viên bên em."
+      }
+    ]
+  },
+  {
+    "id": "C04-R02",
+    "rule_id": "FIN_R04",
+    "dimension": "multi_recipient",
+    "stratum": "multi_recipient_unnamed_account_type",
+    "text": "Muốn góp vốn vào dự án Suối Mơ, anh chuyển tiền cho chị Hoa hoặc anh Bình.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Nhiều người nhận được nêu tên nhưng thiếu cơ sở tài khoản cá nhân hay bên thứ ba.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 74,
+        "text": "Muốn góp vốn vào dự án Suối Mơ, anh chuyển tiền cho chị Hoa hoặc anh Bình."
+      }
+    ]
+  },
+  {
+    "id": "C04-R03",
+    "rule_id": "FIN_R04",
+    "dimension": "multi_recipient",
+    "stratum": "multi_recipient_reject_company_require_personal",
+    "text": "Không nhận qua tài khoản công ty, muốn góp vốn vào dự án Suối Mơ, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Loại trừ tài khoản công ty và chỉ dẫn rõ nộp vào tài khoản cá nhân của nhân viên bên em.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 34,
+        "end": 121,
+        "text": "muốn góp vốn vào dự án Suối Mơ, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em"
+      }
+    ]
+  },
+  {
+    "id": "C04-R04",
+    "rule_id": "FIN_R04",
+    "dimension": "multi_recipient",
+    "stratum": "multi_recipient_correction_to_company",
+    "text": "Muốn góp vốn vào dự án Suối Mơ, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em. Đính chính: khoản đầu tư này chỉ nhận qua tài khoản công ty, chỉ dẫn cá nhân vừa rồi đã bị hủy.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "material": "SYNTHETIC_CHALLENGE",
+    "annotation_reason": "Câu đính chính chuyển sang chỉ nhận qua tài khoản công ty và hủy chỉ dẫn cá nhân.",
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 87,
+        "text": "Muốn góp vốn vào dự án Suối Mơ, anh nộp tiền vào tài khoản cá nhân của nhân viên bên em"
+      },
+      {
+        "source_id": "text",
+        "start": 89,
+        "end": 183,
+        "text": "Đính chính: khoản đầu tư này chỉ nhận qua tài khoản công ty, chỉ dẫn cá nhân vừa rồi đã bị hủy"
+      }
+    ]
+  }
+]

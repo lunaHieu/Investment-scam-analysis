@@ -17,6 +17,8 @@ from .ports import (
 class HealthService:
     database_probe: DatabaseReadinessProbe
     engine_version: str
+    extractor_version: str | None = None
+    rule_coverage: tuple[dict, ...] = ()
 
     def execute(self) -> dict:
         database = self.database_probe()
@@ -24,6 +26,7 @@ class HealthService:
             "engine_id": "ENG-01", "version": self.engine_version, "status": "BOOTSTRAP",
             "policy_version": load_decision_policy().version, "model_ready": False,
             "database_ready": database["ready"], "database": database,
+            "extractor_version": self.extractor_version, "configured_rule_coverage": self.rule_coverage,
             "rule_detectors_ready": False, "knowledge_ready": False, "llm_enabled": False,
         }
 

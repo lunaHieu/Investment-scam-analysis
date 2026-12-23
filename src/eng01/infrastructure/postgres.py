@@ -5,6 +5,7 @@ from sqlalchemy import create_engine, text
 from eng01.infrastructure.config import PROJECT_ROOT, Settings
 from .knowledge_preview import FusionKnowledgeRetriever
 from .verification_pilot import PilotVerificationStore
+from .fin_url_extractor import FinUrlExtractor
 
 APPLICATION_TABLES = frozenset({
     "analysis_requests", "extracted_features", "model_predictions", "p1_assessments",
@@ -67,3 +68,7 @@ def check_database(settings: Settings) -> dict:
     finally:
         if engine is not None:
             engine.dispose()
+
+
+def make_rule_extractor():
+    return FinUrlExtractor()

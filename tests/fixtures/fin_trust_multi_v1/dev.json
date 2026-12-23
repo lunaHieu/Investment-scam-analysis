@@ -1,0 +1,201 @@
+[
+  {
+    "id": "M03-01",
+    "rule_id": "FIN_R03",
+    "stratum": "speaker_prefix_present",
+    "text": "Chuyên viên: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Mây Trắng cho anh.\nKhách: Để anh xem lại hợp đồng.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 13,
+        "end": 81,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Mây Trắng cho anh"
+      }
+    ]
+  },
+  {
+    "id": "M03-02",
+    "rule_id": "FIN_R03",
+    "stratum": "speaker_same_retraction",
+    "text": "Chuyên viên: Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Mây Trắng cho anh.\nChuyên viên: Bên em xin rút lại đề nghị ủy thác cho khoản đầu tư Mây Trắng, anh tự đặt lệnh.",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 13,
+        "end": 81,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Mây Trắng cho anh"
+      },
+      {
+        "source_id": "text",
+        "start": 96,
+        "end": 174,
+        "text": "Bên em xin rút lại đề nghị ủy thác cho khoản đầu tư Mây Trắng, anh tự đặt lệnh"
+      }
+    ]
+  },
+  {
+    "id": "M03-03",
+    "rule_id": "FIN_R03",
+    "stratum": "speaker_third_party_passive_retraction",
+    "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Mây Trắng cho anh.\nChị Mai: Đề nghị ủy thác cho khoản đầu tư Mây Trắng đã bị hủy.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 68,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Mây Trắng cho anh"
+      },
+      {
+        "source_id": "text",
+        "start": 70,
+        "end": 131,
+        "text": "Chị Mai: Đề nghị ủy thác cho khoản đầu tư Mây Trắng đã bị hủy"
+      }
+    ]
+  },
+  {
+    "id": "M03-04",
+    "rule_id": "FIN_R03",
+    "stratum": "speaker_split_different_speakers",
+    "text": "Người mời: Anh có thể góp vốn vào khoản đầu tư Mây Trắng.\nNgười lạ: Bên tôi sẽ thay anh giao dịch khoản này.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 108,
+        "text": "Người mời: Anh có thể góp vốn vào khoản đầu tư Mây Trắng.\nNgười lạ: Bên tôi sẽ thay anh giao dịch khoản này."
+      }
+    ]
+  },
+  {
+    "id": "M04-01",
+    "rule_id": "FIN_R04",
+    "stratum": "speaker_prefix_present",
+    "text": "Nhân viên tư vấn: Muốn góp vốn vào dự án Nắng Vàng, chị nộp tiền vào tài khoản cá nhân của nhân viên bên em.\nKhách: Chị đã rõ.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 18,
+        "end": 107,
+        "text": "Muốn góp vốn vào dự án Nắng Vàng, chị nộp tiền vào tài khoản cá nhân của nhân viên bên em"
+      }
+    ]
+  },
+  {
+    "id": "M04-02",
+    "rule_id": "FIN_R04",
+    "stratum": "speaker_reported_warning",
+    "text": "Tổ dân phố: Họ nói “Muốn góp vốn vào dự án Nắng Vàng, chị nộp tiền vào tài khoản cá nhân của nhân viên bên em.”",
+    "expected_states": [
+      "EXCLUDED"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 111,
+        "text": "Tổ dân phố: Họ nói “Muốn góp vốn vào dự án Nắng Vàng, chị nộp tiền vào tài khoản cá nhân của nhân viên bên em.”"
+      }
+    ]
+  },
+  {
+    "id": "M03-05",
+    "rule_id": "FIN_R03",
+    "stratum": "discourse_connector_two_items",
+    "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Mây Trắng cho anh. Ngoài ra, bên em nhận ủy thác đặt lệnh toàn bộ danh mục Gió Nam cho anh.",
+    "expected_states": [
+      "PRESENT",
+      "PRESENT"
+    ],
+    "expected_observations": 2,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 68,
+        "text": "Bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Mây Trắng cho anh"
+      },
+      {
+        "source_id": "text",
+        "start": 80,
+        "end": 141,
+        "text": "bên em nhận ủy thác đặt lệnh toàn bộ danh mục Gió Nam cho anh"
+      }
+    ]
+  },
+  {
+    "id": "M03-06",
+    "rule_id": "FIN_R03",
+    "stratum": "concessive_lead_present",
+    "text": "Dù chị Lan tự giao dịch, bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Mây Trắng cho anh.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 25,
+        "end": 93,
+        "text": "bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Mây Trắng cho anh"
+      }
+    ]
+  },
+  {
+    "id": "M03-07",
+    "rule_id": "FIN_R03",
+    "stratum": "conditional_lead_still_unknown",
+    "text": "Nếu chị Lan bận thì bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Mây Trắng cho anh.",
+    "expected_states": [
+      "UNKNOWN"
+    ],
+    "expected_observations": 0,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 0,
+        "end": 89,
+        "text": "Nếu chị Lan bận thì bên em nhận ủy thác giao dịch toàn bộ khoản đầu tư Mây Trắng cho anh."
+      }
+    ]
+  },
+  {
+    "id": "M04-03",
+    "rule_id": "FIN_R04",
+    "stratum": "contrast_company_lead_present",
+    "text": "Không nhận qua tài khoản công ty, muốn góp vốn vào dự án Nắng Vàng, chị chuyển tiền vào tài khoản cá nhân của nhân viên bên em.",
+    "expected_states": [
+      "PRESENT"
+    ],
+    "expected_observations": 1,
+    "evidence": [
+      {
+        "source_id": "text",
+        "start": 34,
+        "end": 126,
+        "text": "muốn góp vốn vào dự án Nắng Vàng, chị chuyển tiền vào tài khoản cá nhân của nhân viên bên em"
+      }
+    ]
+  }
+]

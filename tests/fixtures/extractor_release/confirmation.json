@@ -1,0 +1,8 @@
+[
+ {"id":"NEW-01","text":"Mời bạn đầu tư quỹ F8, bên em cam kết bao lỗ. Đây là nội dung diễn tập.","observed":[]},
+ {"id":"NEW-02","text":"Mời bạn đầu tư quỹ F8, bên em cam kết bao lỗ. Đây không phải là nội dung diễn tập.","observed":["FIN_R02"]},
+ {"id":"NEW-03","text":"Hãy đầu tư gói L5, chúng tôi cam kết bao lỗ. Bạn phải đóng thêm thuế thì mới được rút vốn đầu tư gói R8. Đây chỉ là ví dụ minh họa.","observed":["FIN_R02"]},
+ {"id":"NEW-04","text":"Muốn rút tiền đầu tư gói A, bạn phải nộp thêm phí xử lý trước. Đây chỉ là ví dụ minh họa.","observed":[]},
+ {"id":"NEW-05","text":"Tham khảo quy định trên https://a.b.example.org/path/bit.ly. Đây là ví dụ minh họa.","observed":[]},
+ {"id":"NEW-06","text":"Mức lãi tham khảo và lãi đã đạt trong quá khứ không phải bảo đảm lợi nhuận.","observed":[]}
+]

@@ -1,0 +1,22 @@
+{
+  "material": "SYNTHETIC_ONLY",
+  "label_review": "PENDING_SECOND_REVIEWER",
+  "source_commit": "3b9fb774f0b9ea1ec8e686e19616bcbfaca22709",
+  "phase": "NEW_CONFIRMATION_NO_TUNING",
+  "counts": {
+    "dev": 40,
+    "confirmation": 48
+  },
+  "data_sha256": {
+    "dev": "f1422099c0d501542468c09fd484cda0fda635ebefc65cd8d8e1e443a7913118",
+    "confirmation": "4c433eed6ee7858050268503381bf98e46d8d99a5d37c30195712d3542dbbdd5"
+  },
+  "candidate_source_sha256": {
+    "src/eng01/domain/fin_scope.py": "48f92350f0a7104e3aab2972386d5a097fc91984ca523ba1bac3ec6fb635dc70",
+    "src/eng01/domain/fin_investment_grammar.py": "2df415156c34cdf25be195b10a243721ebe31fa0de11c12a44264314dc648cfd",
+    "src/eng01/domain/fin_candidates.py": "96ac016c4124375244d94e62c7b95152cafc7ccf2580d64f59df052588f2f290",
+    "src/eng01/infrastructure/fin_url_extractor.py": "83a211dc8e609d1f040b894cfbd25bac91e218b7e03c41d3fac09feb6d9a689d",
+    "src/eng01/application/ports.py": "362d48473c93ccb8a312696c3275388c6bc30602fffd0a9a353ff7d4196cadbe"
+  },
+  "limits": "Novel records and actor/target contrasts; some same-family grammar variants and NFD controls. Two novel action formulations included. Not natural-message data or external independent annotation."
+}
