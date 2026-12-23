@@ -1,0 +1,88 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "call_id": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Call Id",
+      "type": "string"
+    },
+    "tool": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Tool",
+      "type": "string"
+    },
+    "case_id": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Case Id",
+      "type": "string"
+    },
+    "target_id": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Target Id",
+      "type": "string"
+    },
+    "revision": {
+      "minimum": 0,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "snapshot_hash": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Snapshot Hash",
+      "type": "string"
+    },
+    "deadline_ms": {
+      "maximum": 5000,
+      "minimum": 1,
+      "title": "Deadline Ms",
+      "type": "integer"
+    },
+    "purpose": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Purpose",
+      "type": "string"
+    },
+    "parameters": {
+      "default": [],
+      "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          },
+          {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          }
+        ],
+        "type": "array"
+      },
+      "maxItems": 32,
+      "title": "Parameters",
+      "type": "array"
+    }
+  },
+  "required": [
+    "call_id",
+    "tool",
+    "case_id",
+    "target_id",
+    "revision",
+    "snapshot_hash",
+    "deadline_ms",
+    "purpose"
+  ],
+  "title": "ToolCallRequest",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -3,7 +3,7 @@ from dataclasses import asdict
 from hashlib import sha256
 import json
 
-from eng01.contracts import ActionRecommendation, CaseInput, CaseRoutingResult, EvidenceRef, TraceEvent
+from eng01.contracts import ActionRecommendation, AgentState, ToolCallReceipt, CaseInput, CaseRoutingResult, EvidenceRef, TraceEvent
 from eng01.domain import CoreCaseEvaluation, CoreTargetEvaluation
 from .core_routing import CoreSession, FusionOutput
 from .core_scenario_session import ScenarioSession
@@ -58,7 +58,11 @@ def freeze_session(session: CoreSession) -> dict:
     if isinstance(session,ScenarioSession) and session.runtime_context_json is not None:
         state["transport_receipt_hashes"]=dict(session._transport_receipt_hashes)
         state["transport_result_sha256"]=sha256(_json(session.last_result).encode()).hexdigest()
-    body = _plain({"schema": 1, "context": _context(session), "state": state})
+    schema=1
+    if session.agent_state is not None:
+        state["agent_state"]=session.agent_state.model_dump(mode="json")
+        state["agent_receipts"]=[r.model_dump(mode="json") for r in session.agent_receipts]
+    body = _plain({"schema": schema, "context": _context(session), "state": state})
     raw = _json(body)
     if len(raw.encode("utf8")) > 2_000_000:
         raise SnapshotInvalid("Checkpoint exceeds bounded session size")
@@ -116,6 +120,12 @@ def restore_session(snapshot: dict, factory, case_id: str, owner_id: str) -> Cor
         state = snapshot["state"]
         required = set(_SCALARS) | set(_MAPS) | {"asked_keys", "pending_question", "last_case_input",
             "last_result", "trace", "prev_actions_by_target", "removed_actions_by_target", "evaluation", "fusion", "idempotency"}
+        if session.agent_state is not None:
+            required|={"agent_state","agent_receipts"}
+            session.agent_state=AgentState.model_validate(state["agent_state"])
+            if (session.agent_state.owner_id,session.agent_state.case_id)!=(owner_id,case_id):
+                raise ValueError("Foreign Agent state")
+            session.agent_receipts=tuple(ToolCallReceipt.model_validate(r) for r in state["agent_receipts"])
         if isinstance(session,ScenarioSession) and session.runtime_context_json is not None:
             required|={"transport_receipt_hashes","transport_result_sha256"}
             hashes=state["transport_receipt_hashes"]
@@ -163,6 +173,9 @@ def restore_session(snapshot: dict, factory, case_id: str, owner_id: str) -> Cor
         if session._trace_seq != len(session.trace):
             raise ValueError("Checkpoint trace sequence mismatch")
         result = session.last_result
+        if session.agent_state is not None:
+            if any(r.request.case_id!=case_id or r.request.revision>session.revision for r in session.agent_receipts):
+                raise ValueError("Foreign or future tool receipt")
         if result and (result.case_id != case_id or result.revision != session.revision
                        or result.fact_version != session.fact_version or result.turns_used != session.turns_used):
             raise ValueError("Checkpoint result/state mismatch")

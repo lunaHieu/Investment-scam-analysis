@@ -17,6 +17,9 @@ APPLICATION_TABLES = frozenset({
 
 SCHEMA_REVISION = "0012_case_assessments"
 CORE_SCHEMA_REVISION = "0013_core_sessions"
+LLM_SCHEMA_REVISION = "0014_llm_generation"
+LLM_REPLAY_SCHEMA_REVISION = '0015_llm_attempt_lookup'
+LLM_TABLES = frozenset({"llm_generation_budget", "llm_generation_attempts"})
 CORE_TABLES = frozenset({"core_sessions", "core_commands"})
 PILOT_TABLES = frozenset({"agent_verification_cases", "agent_verification_sessions",
                           "agent_verification_events", "agent_context_snapshots"})
@@ -63,12 +66,17 @@ def check_database(settings: Settings) -> dict:
             )).scalars())
             revision = connection.execute(text("SELECT version_num FROM alembic_version")).scalar_one_or_none() if "alembic_version" in tables else None
             role = dict(connection.execute(text("SELECT current_user AS name,rolsuper,rolcreatedb,rolcreaterole,rolbypassrls FROM pg_roles WHERE rolname=current_user")).mappings().one())
+            lookup_ready=bool(connection.execute(text("SELECT to_regprocedure('public.eng01_llm_lookup(text,text,jsonb,text,text,text)') IS NOT NULL")).scalar_one()) if settings.llm_explanations else True
         required = APPLICATION_TABLES | PILOT_TABLES | OWNERSHIP_TABLES
         if settings.core_sessions:
             required = required | CORE_TABLES
+        revisions = (CORE_SCHEMA_REVISION, LLM_SCHEMA_REVISION, LLM_REPLAY_SCHEMA_REVISION) if settings.core_sessions else (SCHEMA_REVISION, CORE_SCHEMA_REVISION, LLM_SCHEMA_REVISION, LLM_REPLAY_SCHEMA_REVISION)
+        if settings.llm_explanations:
+            required = required | LLM_TABLES
+            revisions = (LLM_REPLAY_SCHEMA_REVISION,)
         missing = sorted(required - tables)
         safe_role = not any(role[k] for k in ("rolsuper", "rolcreatedb", "rolcreaterole", "rolbypassrls"))
-        ready = version_num >= 150000 and bool(vector) and not missing and revision in ((CORE_SCHEMA_REVISION,) if settings.core_sessions else (SCHEMA_REVISION, CORE_SCHEMA_REVISION)) and safe_role
+        ready = version_num >= 150000 and bool(vector) and not missing and revision in revisions and safe_role and lookup_ready
         return {"ready": ready, "server_version_num": version_num, "pgvector_version": vector,
                 "schema_revision": revision, "missing_tables": missing, "role": role["name"], "role_safe": safe_role,
                 "reason": "READY" if ready else "VERSION_EXTENSION_OR_MIGRATION_REQUIRED"}

@@ -1,0 +1,28 @@
+{
+  "status": "IMPLEMENTER_SPEC_CORRECTION_NOT_OWNER_REVIEW",
+  "reason": "Existing migration0013 constraint requires outer schema=1. Approved no-DDL plan is implemented by versioning nested agent-state.1 and pinned B06 factory, not altering DB envelope. Original gold preserved.",
+  "evidence": "migrations/versions/0013_core_sessions.sql:6",
+  "cases": {
+    "B06-snapshot-01": {
+      "schema": 1
+    },
+    "B06-snapshot-02": {
+      "schema": 1
+    },
+    "B06-snapshot-03": {
+      "schema": 1
+    },
+    "B06-snapshot-04": {
+      "schema": 1
+    },
+    "B06-snapshot-05": {
+      "schema": 1
+    },
+    "B06-snapshot-06": {
+      "schema": 1
+    },
+    "B06-snapshot-07": {
+      "schema": 1
+    }
+  }
+}

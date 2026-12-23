@@ -1,0 +1,32 @@
+{
+  "authorization": "Same approved8additional smoke;2used by nested compact candidate, maximum6remain. No new quota granted.",
+  "prior_source": "6838964",
+  "prior_candidate_result": "two TIMEOUT at3s; no usable provider response, cannot claim schema acceptance",
+  "prior_generate_reservations": 10,
+  "prior_reserve_microusd": 33000,
+  "remaining_supplemental_smoke_max": 6,
+  "cumulative_gemini_smoke_cap": 16,
+  "global_budget_unchanged": true,
+  "total_deadline_seconds": 3,
+  "candidate": "flat required claim_id -> allowed variant_id choices, no nested arrays/refs/length bounds",
+  "adapter": "exact keys and allowed variants required; reject missing/extra/duplicate choices; derive claim/support/section from approved server catalog and parse full draft",
+  "server_schema_sha256": "4552a75c78897889a27bababd09831fb01808cdbc05477830953221573a36d2b",
+  "wire_schema_sha256": "b9fe8051cebff83a327bf8df6ba9696e8cc073ad9d4091c387377ec7e13b42f8",
+  "original_prompt_library_gold_lock": {
+    "cases": 96,
+    "families": 12,
+    "gold_sha256": "f53491a9fe8baccbf2fcee585aacb9f4a4e8144cd718b607c24de2b630694604",
+    "claim_library_sha256": "362c46c855cbee8dbdcc7bc50ecab7430c0dd9dd66ba8e8c6e36908c50df4593",
+    "prompt_sha256": "5eb234e510d6eef482daf984f0a3c8fbc193b265262441eca42deabc305c99e2",
+    "human_review": false,
+    "candidate_confirmation_run": false,
+    "budget": {
+      "total_usd": 10,
+      "max_generate": 1000,
+      "max_token_count": 1000
+    },
+    "rights": "PROJECT_SYNTHETIC_ONLY",
+    "preexecution_vocabulary_revision": "All38 reviewed rule topics; no confirmation has run."
+  },
+  "defaults_remain_off": true
+}

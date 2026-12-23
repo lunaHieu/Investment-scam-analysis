@@ -32,3 +32,9 @@ from .scenario_factory import make_scenario_session, scenario_profile_sha256, sc
 
 from .knowledge_index import build_vector_index
 from .embedding_ports import EmbeddingProvider
+from .agent_tools import AgentToolRegistry
+from .agent_runtime import b06_session, b06_service
+from .llm_explanation import LlmExplanationService,make_llm_explanation_factory
+from .core_llm_explanation import CoreLlmExplanationPort
+from .llm_ports import ProviderCallFailure
+from .provider_resilience import ProviderGate,ResiliencePolicy

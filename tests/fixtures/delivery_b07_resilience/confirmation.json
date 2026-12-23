@@ -1,0 +1,245 @@
+{
+  "scope": "AUTHOR_DEFINED_LOGIC_FAULTS_NOT_HUMAN_MODEL_QUALITY",
+  "cases": [
+    {
+      "id": "B07-RS-01",
+      "family": "deadline",
+      "scenario": "normal",
+      "expected": "DIRECT"
+    },
+    {
+      "id": "B07-RS-02",
+      "family": "deadline",
+      "scenario": "count_timeout",
+      "expected": "COUNT_TIMEOUT"
+    },
+    {
+      "id": "B07-RS-03",
+      "family": "deadline",
+      "scenario": "insufficient_before",
+      "expected": "INSUFFICIENT_BUDGET"
+    },
+    {
+      "id": "B07-RS-04",
+      "family": "deadline",
+      "scenario": "insufficient_after",
+      "expected": "INSUFFICIENT_BUDGET"
+    },
+    {
+      "id": "B07-RS-05",
+      "family": "deadline",
+      "scenario": "generate_timeout",
+      "expected": "GENERATE_TIMEOUT"
+    },
+    {
+      "id": "B07-RS-06",
+      "family": "breaker",
+      "scenario": "cold_probe",
+      "expected": "HALF_OPEN_BUSY"
+    },
+    {
+      "id": "B07-RS-07",
+      "family": "breaker",
+      "scenario": "two_failures",
+      "expected": "OPEN"
+    },
+    {
+      "id": "B07-RS-08",
+      "family": "breaker",
+      "scenario": "window_reset",
+      "expected": "CLOSED"
+    },
+    {
+      "id": "B07-RS-09",
+      "family": "breaker",
+      "scenario": "cooldown",
+      "expected": "HALF_OPEN"
+    },
+    {
+      "id": "B07-RS-10",
+      "family": "breaker",
+      "scenario": "probe_healthy",
+      "expected": "CLOSED"
+    },
+    {
+      "id": "B07-RS-11",
+      "family": "errors",
+      "scenario": "http503",
+      "expected": "TRANSIENT"
+    },
+    {
+      "id": "B07-RS-12",
+      "family": "errors",
+      "scenario": "http429",
+      "expected": "OPEN"
+    },
+    {
+      "id": "B07-RS-13",
+      "family": "errors",
+      "scenario": "credentials",
+      "expected": "CONFIG_BLOCKED"
+    },
+    {
+      "id": "B07-RS-14",
+      "family": "errors",
+      "scenario": "tls",
+      "expected": "CONFIG_BLOCKED"
+    },
+    {
+      "id": "B07-RS-15",
+      "family": "errors",
+      "scenario": "retry_long",
+      "expected": "CONFIG_BLOCKED"
+    },
+    {
+      "id": "B07-RS-16",
+      "family": "resources",
+      "scenario": "limit",
+      "expected": "BUSY"
+    },
+    {
+      "id": "B07-RS-17",
+      "family": "resources",
+      "scenario": "late_hold",
+      "expected": "SLOT_HELD"
+    },
+    {
+      "id": "B07-RS-18",
+      "family": "resources",
+      "scenario": "control_free",
+      "expected": "CONTROL_AVAILABLE"
+    },
+    {
+      "id": "B07-RS-19",
+      "family": "resources",
+      "scenario": "close_once",
+      "expected": "CAPACITY_TWO"
+    },
+    {
+      "id": "B07-RS-20",
+      "family": "resources",
+      "scenario": "no_queue",
+      "expected": "BUSY"
+    },
+    {
+      "id": "B07-RS-21",
+      "family": "replay",
+      "scenario": "open_cache",
+      "expected": "DIRECT"
+    },
+    {
+      "id": "B07-RS-22",
+      "family": "replay",
+      "scenario": "budget_inactive",
+      "expected": "DIRECT"
+    },
+    {
+      "id": "B07-RS-23",
+      "family": "replay",
+      "scenario": "pending",
+      "expected": "NO_SEND"
+    },
+    {
+      "id": "B07-RS-24",
+      "family": "replay",
+      "scenario": "config_conflict",
+      "expected": "CONFLICT"
+    },
+    {
+      "id": "B07-RS-25",
+      "family": "replay",
+      "scenario": "concurrent",
+      "expected": "SEND_ONCE"
+    },
+    {
+      "id": "B07-RS-26",
+      "family": "publish",
+      "scenario": "stale",
+      "expected": "NO_PUBLISH"
+    },
+    {
+      "id": "B07-RS-27",
+      "family": "publish",
+      "scenario": "revoked",
+      "expected": "NO_PUBLISH"
+    },
+    {
+      "id": "B07-RS-28",
+      "family": "publish",
+      "scenario": "invalid",
+      "expected": "NO_PUBLISH"
+    },
+    {
+      "id": "B07-RS-29",
+      "family": "publish",
+      "scenario": "late",
+      "expected": "NO_PUBLISH"
+    },
+    {
+      "id": "B07-RS-30",
+      "family": "publish",
+      "scenario": "risk_unchanged",
+      "expected": "CORE_UNCHANGED"
+    },
+    {
+      "id": "B07-RS-31",
+      "family": "endpoint",
+      "scenario": "foreign",
+      "expected": "NOT_FOUND"
+    },
+    {
+      "id": "B07-RS-32",
+      "family": "endpoint",
+      "scenario": "stale_version",
+      "expected": "CONFLICT"
+    },
+    {
+      "id": "B07-RS-33",
+      "family": "endpoint",
+      "scenario": "kn_hit",
+      "expected": "KN_CACHE_HIT"
+    },
+    {
+      "id": "B07-RS-34",
+      "family": "endpoint",
+      "scenario": "include_off",
+      "expected": "SKIPPED"
+    },
+    {
+      "id": "B07-RS-35",
+      "family": "endpoint",
+      "scenario": "storage",
+      "expected": "UNAVAILABLE"
+    },
+    {
+      "id": "B07-RS-36",
+      "family": "audit",
+      "scenario": "open_no_reserve",
+      "expected": "NO_RESERVE"
+    },
+    {
+      "id": "B07-RS-37",
+      "family": "audit",
+      "scenario": "unknown_usage",
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "B07-RS-38",
+      "family": "audit",
+      "scenario": "metadata_safe",
+      "expected": "REDACTED"
+    },
+    {
+      "id": "B07-RS-39",
+      "family": "audit",
+      "scenario": "reset_epoch",
+      "expected": "HALF_OPEN"
+    },
+    {
+      "id": "B07-RS-40",
+      "family": "audit",
+      "scenario": "defaults",
+      "expected": "OFF"
+    }
+  ]
+}

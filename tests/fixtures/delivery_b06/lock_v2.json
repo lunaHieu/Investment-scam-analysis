@@ -1,0 +1,9 @@
+{
+  "count": 64,
+  "groups": 8,
+  "protocol": "v1 is now regression; v2 lifecycle confirmation after scoped fixes; no external review claimed",
+  "sha256": "6f6446629dbbe0ca605bcbc5d122267d347184a95a87973555c507f8340639f9",
+  "candidate_executed": false,
+  "snapshot_envelope": 1,
+  "agent_state_schema": "agent-state.1"
+}

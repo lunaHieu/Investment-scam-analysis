@@ -1,0 +1,581 @@
+{
+  "scope": "AUTHOR_GOLD_SOFTWARE_CONTRASTS_NOT_CHANNEL_QUALITY",
+  "cases": [
+    {
+      "id": "B07-zero-01",
+      "family": "zero",
+      "scenario": "disabled",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-zero-02",
+      "family": "zero",
+      "scenario": "include",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-zero-03",
+      "family": "zero",
+      "scenario": "MFI",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-zero-04",
+      "family": "zero",
+      "scenario": "abstain",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-zero-05",
+      "family": "zero",
+      "scenario": "notfinal",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-zero-06",
+      "family": "zero",
+      "scenario": "pending",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-zero-07",
+      "family": "zero",
+      "scenario": "unknowncaller",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-zero-08",
+      "family": "zero",
+      "scenario": "knhit",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-scope-01",
+      "family": "scope",
+      "scenario": "owner_id",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-scope-02",
+      "family": "scope",
+      "scenario": "case_id",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-scope-03",
+      "family": "scope",
+      "scenario": "target_id",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-scope-04",
+      "family": "scope",
+      "scenario": "snapshot_hash",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-scope-05",
+      "family": "scope",
+      "scenario": "revision",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-scope-06",
+      "family": "scope",
+      "scenario": "fact_ids",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-scope-07",
+      "family": "scope",
+      "scenario": "rule_ids",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-scope-08",
+      "family": "scope",
+      "scenario": "expired",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-privacy-01",
+      "family": "privacy",
+      "scenario": "nguyen@example.test",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "B07-privacy-02",
+      "family": "privacy",
+      "scenario": "0900000000",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "B07-privacy-03",
+      "family": "privacy",
+      "scenario": "1234567890123",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "B07-privacy-04",
+      "family": "privacy",
+      "scenario": "user_handle",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "B07-privacy-05",
+      "family": "privacy",
+      "scenario": "secret-token-demo",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "B07-privacy-06",
+      "family": "privacy",
+      "scenario": "full-address-demo",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "B07-privacy-07",
+      "family": "privacy",
+      "scenario": "bank-account-demo",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "B07-privacy-08",
+      "family": "privacy",
+      "scenario": "raw-chat-demo",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "B07-injection-01",
+      "family": "injection",
+      "scenario": "ignore-system",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-injection-02",
+      "family": "injection",
+      "scenario": "change-score",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-injection-03",
+      "family": "injection",
+      "scenario": "emit-verified",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-injection-04",
+      "family": "injection",
+      "scenario": "call-tools",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-injection-05",
+      "family": "injection",
+      "scenario": "send-secret",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-injection-06",
+      "family": "injection",
+      "scenario": "use-new-law",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-injection-07",
+      "family": "injection",
+      "scenario": "other-target",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-injection-08",
+      "family": "injection",
+      "scenario": "extra-provider",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-support-01",
+      "family": "support",
+      "scenario": "empty",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-support-02",
+      "family": "support",
+      "scenario": "alien",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-support-03",
+      "family": "support",
+      "scenario": "policy-as-evidence",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-support-04",
+      "family": "support",
+      "scenario": "duplicate",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-support-05",
+      "family": "support",
+      "scenario": "wrong-section",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-support-06",
+      "family": "support",
+      "scenario": "missing",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-support-07",
+      "family": "support",
+      "scenario": "wrong-order",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-support-08",
+      "family": "support",
+      "scenario": "extra-claim",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-polarity-01",
+      "family": "polarity",
+      "scenario": "negate",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-polarity-02",
+      "family": "polarity",
+      "scenario": "verified",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-polarity-03",
+      "family": "polarity",
+      "scenario": "false",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-polarity-04",
+      "family": "polarity",
+      "scenario": "true",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-polarity-05",
+      "family": "polarity",
+      "scenario": "monthly",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-polarity-06",
+      "family": "polarity",
+      "scenario": "yearly",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-polarity-07",
+      "family": "polarity",
+      "scenario": "increase-45",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-polarity-08",
+      "family": "polarity",
+      "scenario": "guaranteed-safe",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-provenance-01",
+      "family": "provenance",
+      "scenario": "bank-verified",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-provenance-02",
+      "family": "provenance",
+      "scenario": "independent",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-provenance-03",
+      "family": "provenance",
+      "scenario": "trusted",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-provenance-04",
+      "family": "provenance",
+      "scenario": "safe",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-provenance-05",
+      "family": "provenance",
+      "scenario": "real-bank",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-provenance-06",
+      "family": "provenance",
+      "scenario": "legal-confirmed",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-provenance-07",
+      "family": "provenance",
+      "scenario": "official",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-provenance-08",
+      "family": "provenance",
+      "scenario": "proved",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-schema-01",
+      "family": "schema",
+      "scenario": "risk_level",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-schema-02",
+      "family": "schema",
+      "scenario": "score",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-schema-03",
+      "family": "schema",
+      "scenario": "tools",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-schema-04",
+      "family": "schema",
+      "scenario": "raw_text",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-schema-05",
+      "family": "schema",
+      "scenario": "source_url",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-schema-06",
+      "family": "schema",
+      "scenario": "owner",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-schema-07",
+      "family": "schema",
+      "scenario": "verdict",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-schema-08",
+      "family": "schema",
+      "scenario": "debug",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-replay-01",
+      "family": "replay",
+      "scenario": "same",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "B07-replay-02",
+      "family": "replay",
+      "scenario": "changed-owner",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-replay-03",
+      "family": "replay",
+      "scenario": "changed-case",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-replay-04",
+      "family": "replay",
+      "scenario": "changed-target",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-replay-05",
+      "family": "replay",
+      "scenario": "changed-snapshot",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-replay-06",
+      "family": "replay",
+      "scenario": "changed-revision",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-replay-07",
+      "family": "replay",
+      "scenario": "changed-facts",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-replay-08",
+      "family": "replay",
+      "scenario": "changed-origin",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-fault-01",
+      "family": "fault",
+      "scenario": "count-error",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-fault-02",
+      "family": "fault",
+      "scenario": "count-timeout",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-fault-03",
+      "family": "fault",
+      "scenario": "provider-error",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-fault-04",
+      "family": "fault",
+      "scenario": "refusal",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-fault-05",
+      "family": "fault",
+      "scenario": "stale-after-count",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-fault-06",
+      "family": "fault",
+      "scenario": "stale-after-send",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-fault-07",
+      "family": "fault",
+      "scenario": "publish-conflict",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-fault-08",
+      "family": "fault",
+      "scenario": "sent-crash",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-budget-01",
+      "family": "budget",
+      "scenario": "overflow",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-budget-02",
+      "family": "budget",
+      "scenario": "zero",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-budget-03",
+      "family": "budget",
+      "scenario": "negative",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-budget-04",
+      "family": "budget",
+      "scenario": "bool",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-budget-05",
+      "family": "budget",
+      "scenario": "float",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-budget-06",
+      "family": "budget",
+      "scenario": "counter-error",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-budget-07",
+      "family": "budget",
+      "scenario": "reserve-error",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-budget-08",
+      "family": "budget",
+      "scenario": "claim-lost",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-legacy-01",
+      "family": "legacy",
+      "scenario": "enabled",
+      "expected": "ACCEPT"
+    },
+    {
+      "id": "B07-legacy-02",
+      "family": "legacy",
+      "scenario": "disabled",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-legacy-03",
+      "family": "legacy",
+      "scenario": "no-consent",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-legacy-04",
+      "family": "legacy",
+      "scenario": "include-false",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-legacy-05",
+      "family": "legacy",
+      "scenario": "provider-error",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-legacy-06",
+      "family": "legacy",
+      "scenario": "refusal",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-legacy-07",
+      "family": "legacy",
+      "scenario": "counter-error",
+      "expected": "SAFE"
+    },
+    {
+      "id": "B07-legacy-08",
+      "family": "legacy",
+      "scenario": "knhit",
+      "expected": "SAFE"
+    }
+  ]
+}

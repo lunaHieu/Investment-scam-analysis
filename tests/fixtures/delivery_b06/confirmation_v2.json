@@ -1,0 +1,805 @@
+{
+  "scope": "SYNTHETIC_LIFECYCLE_CROSS_PRODUCT_NOT_64_INDEPENDENT_NATURAL_CONVERSATIONS",
+  "cases": [
+    {
+      "id": "B06V2-11",
+      "story": "original",
+      "operation": "assert",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-12",
+      "story": "original",
+      "operation": "correct",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-13",
+      "story": "original",
+      "operation": "retract",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 0,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-14",
+      "story": "original",
+      "operation": "unknown",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": true,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-15",
+      "story": "original",
+      "operation": "skip",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": true,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-16",
+      "story": "original",
+      "operation": "wrong-owner",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "error": "CoreMissing"
+      }
+    },
+    {
+      "id": "B06V2-17",
+      "story": "original",
+      "operation": "stale-version",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "error": "CoreConflict"
+      }
+    },
+    {
+      "id": "B06V2-18",
+      "story": "original",
+      "operation": "retry",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": true
+      }
+    },
+    {
+      "id": "B06V2-21",
+      "story": "deferred-payment",
+      "operation": "assert",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-22",
+      "story": "deferred-payment",
+      "operation": "correct",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-23",
+      "story": "deferred-payment",
+      "operation": "retract",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 0,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-24",
+      "story": "deferred-payment",
+      "operation": "unknown",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": true,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-25",
+      "story": "deferred-payment",
+      "operation": "skip",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": true,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-26",
+      "story": "deferred-payment",
+      "operation": "wrong-owner",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "error": "CoreMissing"
+      }
+    },
+    {
+      "id": "B06V2-27",
+      "story": "deferred-payment",
+      "operation": "stale-version",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "error": "CoreConflict"
+      }
+    },
+    {
+      "id": "B06V2-28",
+      "story": "deferred-payment",
+      "operation": "retry",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": true
+      }
+    },
+    {
+      "id": "B06V2-31",
+      "story": "reported-source",
+      "operation": "assert",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-32",
+      "story": "reported-source",
+      "operation": "correct",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-33",
+      "story": "reported-source",
+      "operation": "retract",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 0,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-34",
+      "story": "reported-source",
+      "operation": "unknown",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": true,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-35",
+      "story": "reported-source",
+      "operation": "skip",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": true,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-36",
+      "story": "reported-source",
+      "operation": "wrong-owner",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "error": "CoreMissing"
+      }
+    },
+    {
+      "id": "B06V2-37",
+      "story": "reported-source",
+      "operation": "stale-version",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "error": "CoreConflict"
+      }
+    },
+    {
+      "id": "B06V2-38",
+      "story": "reported-source",
+      "operation": "retry",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": true
+      }
+    },
+    {
+      "id": "B06V2-41",
+      "story": "conflicting-claims",
+      "operation": "assert",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-42",
+      "story": "conflicting-claims",
+      "operation": "correct",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-43",
+      "story": "conflicting-claims",
+      "operation": "retract",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 0,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-44",
+      "story": "conflicting-claims",
+      "operation": "unknown",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": true,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-45",
+      "story": "conflicting-claims",
+      "operation": "skip",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": true,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-46",
+      "story": "conflicting-claims",
+      "operation": "wrong-owner",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "error": "CoreMissing"
+      }
+    },
+    {
+      "id": "B06V2-47",
+      "story": "conflicting-claims",
+      "operation": "stale-version",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "error": "CoreConflict"
+      }
+    },
+    {
+      "id": "B06V2-48",
+      "story": "conflicting-claims",
+      "operation": "retry",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": true
+      }
+    },
+    {
+      "id": "B06V2-51",
+      "story": "two-targets",
+      "operation": "assert",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-52",
+      "story": "two-targets",
+      "operation": "correct",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-53",
+      "story": "two-targets",
+      "operation": "retract",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 0,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-54",
+      "story": "two-targets",
+      "operation": "unknown",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": true,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-55",
+      "story": "two-targets",
+      "operation": "skip",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": true,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-56",
+      "story": "two-targets",
+      "operation": "wrong-owner",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "error": "CoreMissing"
+      }
+    },
+    {
+      "id": "B06V2-57",
+      "story": "two-targets",
+      "operation": "stale-version",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "error": "CoreConflict"
+      }
+    },
+    {
+      "id": "B06V2-58",
+      "story": "two-targets",
+      "operation": "retry",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": true
+      }
+    },
+    {
+      "id": "B06V2-61",
+      "story": "source-reordered",
+      "operation": "assert",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-62",
+      "story": "source-reordered",
+      "operation": "correct",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-63",
+      "story": "source-reordered",
+      "operation": "retract",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 0,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-64",
+      "story": "source-reordered",
+      "operation": "unknown",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": true,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-65",
+      "story": "source-reordered",
+      "operation": "skip",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": true,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-66",
+      "story": "source-reordered",
+      "operation": "wrong-owner",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "error": "CoreMissing"
+      }
+    },
+    {
+      "id": "B06V2-67",
+      "story": "source-reordered",
+      "operation": "stale-version",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "error": "CoreConflict"
+      }
+    },
+    {
+      "id": "B06V2-68",
+      "story": "source-reordered",
+      "operation": "retry",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": true
+      }
+    },
+    {
+      "id": "B06V2-71",
+      "story": "extra-neutral-source",
+      "operation": "assert",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-72",
+      "story": "extra-neutral-source",
+      "operation": "correct",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-73",
+      "story": "extra-neutral-source",
+      "operation": "retract",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 0,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-74",
+      "story": "extra-neutral-source",
+      "operation": "unknown",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": true,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-75",
+      "story": "extra-neutral-source",
+      "operation": "skip",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": true,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-76",
+      "story": "extra-neutral-source",
+      "operation": "wrong-owner",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "error": "CoreMissing"
+      }
+    },
+    {
+      "id": "B06V2-77",
+      "story": "extra-neutral-source",
+      "operation": "stale-version",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "error": "CoreConflict"
+      }
+    },
+    {
+      "id": "B06V2-78",
+      "story": "extra-neutral-source",
+      "operation": "retry",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": true
+      }
+    },
+    {
+      "id": "B06V2-81",
+      "story": "different-speaker",
+      "operation": "assert",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-82",
+      "story": "different-speaker",
+      "operation": "correct",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-83",
+      "story": "different-speaker",
+      "operation": "retract",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 0,
+        "unknown": false,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-84",
+      "story": "different-speaker",
+      "operation": "unknown",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": true,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-85",
+      "story": "different-speaker",
+      "operation": "skip",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": true,
+        "retry_equal": false
+      }
+    },
+    {
+      "id": "B06V2-86",
+      "story": "different-speaker",
+      "operation": "wrong-owner",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "error": "CoreMissing"
+      }
+    },
+    {
+      "id": "B06V2-87",
+      "story": "different-speaker",
+      "operation": "stale-version",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "error": "CoreConflict"
+      }
+    },
+    {
+      "id": "B06V2-88",
+      "story": "different-speaker",
+      "operation": "retry",
+      "expected": {
+        "prior_unchanged": true,
+        "trust": "UNVERIFIED",
+        "quota_non_decreasing": true,
+        "active": 1,
+        "unknown": false,
+        "retry_equal": true
+      }
+    }
+  ]
+}

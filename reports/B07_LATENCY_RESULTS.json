@@ -1,0 +1,356 @@
+{
+  "status": "MEASURED_GENERATE_RESPONSE_TIMEOUT_AND_UPSTREAM_503",
+  "source_commit": "2bc797c",
+  "base_commit": "0a41d7f",
+  "authorization": {
+    "new_max_attempts": 4,
+    "used": 2,
+    "unused": 2,
+    "stop_reason": "two consecutive failed outcomes per locked protocol; no blind retries",
+    "cumulative_gemini_cap": 20
+  },
+  "findings": {
+    "measured_timeout_case": "B07-LAT-01",
+    "timeout_phase": "generate",
+    "timeout_http_stage": "waiting for headers after completed TCP/TLS connection",
+    "provider_unavailable_case": "B07-LAT-02",
+    "provider_http_status": 503,
+    "provider_status": "UNAVAILABLE",
+    "provider_message_class": "HIGH_DEMAND",
+    "not_observed_as_bottleneck": [
+      "DB-related waits",
+      "prompt construction",
+      "validator or success publisher (not reached)"
+    ],
+    "limits": [
+      "OldSCHEMA07/08onlytotalTIMEOUT: no retrospective exact phase attribution. The new run reproduces the timeout with the same provider payload/schema.",
+      "Headers waiting after completed connection includes upload/network/provider queue/inference/response path; cannot identify pure model compute or prove overload caused the historical timeouts.",
+      "HTTP timings are nested; do not add TCP+TLS+headers as independent stages. Error-open timing includes the private redacted error-body diagnostic.",
+      "OK on a phase means callable returned, not that the provider generation succeeded."
+    ]
+  },
+  "budget": {
+    "prior_generate_reserved": 16,
+    "now_generate_reserved": 18,
+    "count_reserved": 18,
+    "reserved_usd": 0.0594,
+    "this_run_max_reserve_usd": 0.0066,
+    "billed_total_usd": null,
+    "remaining_authorized_generate_attempts": 2,
+    "reservations_reset": false
+  },
+  "verification": {
+    "source_commit": "2bc797c",
+    "non_integration_passed": 4650,
+    "skipped": 4,
+    "deselected": 172,
+    "warnings": 2,
+    "seconds": 34.29,
+    "postgres_b07_passed": 9,
+    "postgres_seconds": 2.47,
+    "architecture": "PASS",
+    "dedicated_db_cleanup": true,
+    "gold96_regression": "96/96",
+    "new_timing_tests": 6,
+    "real_calls_in_regression": 0,
+    "default_activation_changes": false
+  },
+  "quality": "NOT_QUALIFIED",
+  "server_validator_and_provider_payload_modified": false,
+  "cases": [
+    {
+      "case_id": "B07-LAT-01",
+      "reason": "TIMEOUT",
+      "provider_error_code": null,
+      "total_ms": 3001.3686000002053,
+      "db_related_wait_ms": 37.50169999875652,
+      "token_count_ms": 295.30349999913597,
+      "generate_wait_ms": 2668.22030000003,
+      "budget_before_generate_ms": 2666.9243999986065,
+      "generate_tcp_dns_proxy_ms": 49.218400001336704,
+      "generate_tls_incremental_ms": 49.01839999729418,
+      "post_connection_headers_or_error_wait_ms": 2527.1082000017486,
+      "headers_state": "IN_FLIGHT_AT_RETURN",
+      "validate_render_ms": null,
+      "publish_ms": null,
+      "core_snapshot_unchanged": true,
+      "payload_matches_previous_candidate": true
+    },
+    {
+      "case_id": "B07-LAT-02",
+      "reason": "PROVIDER_ERROR",
+      "provider_error_code": "HTTP_503",
+      "total_ms": 1068.0309999988822,
+      "db_related_wait_ms": 32.843099997990066,
+      "token_count_ms": 232.25109999839333,
+      "generate_wait_ms": 802.6530999995884,
+      "budget_before_generate_ms": 2741.3911999992706,
+      "generate_tcp_dns_proxy_ms": 31.4751999994769,
+      "generate_tls_incremental_ms": 48.342199999751756,
+      "post_connection_headers_or_error_wait_ms": 680.2410000000236,
+      "headers_state": "ERROR",
+      "validate_render_ms": null,
+      "publish_ms": null,
+      "core_snapshot_unchanged": true,
+      "payload_matches_previous_candidate": true
+    }
+  ],
+  "phase_traces": [
+    {
+      "case_id": "B07-LAT-01",
+      "application": [
+        {
+          "phase": "authorize_initial",
+          "start_ms": 0.007800001185387373,
+          "elapsed_ms": 8.244900000136113,
+          "budget_before_ms": 2999.9921999988146,
+          "budget_after_ms": 2991.7472999986785,
+          "outcome": "OK"
+        },
+        {
+          "phase": "prompt_hash",
+          "start_ms": 8.275000000139698,
+          "elapsed_ms": 0.1781999999366235,
+          "budget_before_ms": 2991.7249999998603,
+          "budget_after_ms": 2991.5467999999237,
+          "outcome": "OK"
+        },
+        {
+          "phase": "reserve",
+          "start_ms": 8.456600000499748,
+          "elapsed_ms": 9.355399999549263,
+          "budget_before_ms": 2991.5433999995003,
+          "budget_after_ms": 2982.187999999951,
+          "outcome": "OK"
+        },
+        {
+          "phase": "count_lease",
+          "start_ms": 17.82470000034664,
+          "elapsed_ms": 7.408299999951851,
+          "budget_before_ms": 2982.1752999996534,
+          "budget_after_ms": 2974.7669999997015,
+          "outcome": "OK"
+        },
+        {
+          "phase": "token_count",
+          "start_ms": 25.240700000722427,
+          "elapsed_ms": 295.30349999913597,
+          "budget_before_ms": 2974.7592999992776,
+          "budget_after_ms": 2679.4558000001416,
+          "outcome": "OK"
+        },
+        {
+          "phase": "authorize_send",
+          "start_ms": 320.55420000142476,
+          "elapsed_ms": 6.309299998974893,
+          "budget_before_ms": 2679.4457999985752,
+          "budget_after_ms": 2673.1364999996003,
+          "outcome": "OK"
+        },
+        {
+          "phase": "mark_sent",
+          "start_ms": 326.88210000014806,
+          "elapsed_ms": 6.183800000144402,
+          "budget_before_ms": 2673.117899999852,
+          "budget_after_ms": 2666.9340999997075,
+          "outcome": "OK"
+        },
+        {
+          "phase": "generate",
+          "start_ms": 333.07560000139347,
+          "elapsed_ms": 2668.22030000003,
+          "budget_before_ms": 2666.9243999986065,
+          "budget_after_ms": 0,
+          "outcome": "TIMEOUT"
+        },
+        {
+          "phase": "fallback_publish",
+          "start_ms": 3001.3530000014725,
+          "elapsed_ms": 0.003600000127335079,
+          "budget_before_ms": 0,
+          "budget_after_ms": 0,
+          "outcome": "DEADLINE_EXHAUSTED"
+        }
+      ],
+      "http": [
+        {
+          "operation": "COUNT",
+          "stage": "headers_wait",
+          "start_ms": 76.65589999851363,
+          "elapsed_ms": 226.25930000140215,
+          "outcome": "OK"
+        },
+        {
+          "operation": "COUNT",
+          "stage": "connect_tls",
+          "start_ms": 76.81739999861747,
+          "elapsed_ms": 129.59680000130902,
+          "outcome": "OK"
+        },
+        {
+          "operation": "COUNT",
+          "stage": "tcp_connect",
+          "start_ms": 76.82139999997162,
+          "elapsed_ms": 82.88679999895976,
+          "outcome": "OK"
+        },
+        {
+          "operation": "COUNT",
+          "stage": "body_read",
+          "start_ms": 302.9281999988598,
+          "elapsed_ms": 0.20740000036312267,
+          "outcome": "OK"
+        },
+        {
+          "operation": "GENERATE",
+          "stage": "headers_wait",
+          "start_ms": 375.9206999984599,
+          "elapsed_ms": 2625.4479000017454,
+          "outcome": "IN_FLIGHT_AT_RETURN"
+        },
+        {
+          "operation": "GENERATE",
+          "stage": "connect_tls",
+          "start_ms": 376.0235999998258,
+          "elapsed_ms": 98.23679999863089,
+          "outcome": "OK"
+        },
+        {
+          "operation": "GENERATE",
+          "stage": "tcp_connect",
+          "start_ms": 376.0262999985571,
+          "elapsed_ms": 49.218400001336704,
+          "outcome": "OK"
+        }
+      ]
+    },
+    {
+      "case_id": "B07-LAT-02",
+      "application": [
+        {
+          "phase": "authorize_initial",
+          "start_ms": 0.006100000973674469,
+          "elapsed_ms": 4.151699999056291,
+          "budget_before_ms": 2999.9938999990263,
+          "budget_after_ms": 2995.84219999997,
+          "outcome": "OK"
+        },
+        {
+          "phase": "prompt_hash",
+          "start_ms": 4.1703000006236834,
+          "elapsed_ms": 0.1436000002286164,
+          "budget_before_ms": 2995.8296999993763,
+          "budget_after_ms": 2995.6860999991477,
+          "outcome": "OK"
+        },
+        {
+          "phase": "reserve",
+          "start_ms": 4.31639999987965,
+          "elapsed_ms": 5.490300000019488,
+          "budget_before_ms": 2995.6836000001204,
+          "budget_after_ms": 2990.193300000101,
+          "outcome": "OK"
+        },
+        {
+          "phase": "count_lease",
+          "start_ms": 9.814900000492344,
+          "elapsed_ms": 5.188600000110455,
+          "budget_before_ms": 2990.1850999995077,
+          "budget_after_ms": 2984.996499999397,
+          "outcome": "OK"
+        },
+        {
+          "phase": "token_count",
+          "start_ms": 15.01050000115356,
+          "elapsed_ms": 232.25109999839333,
+          "budget_before_ms": 2984.9894999988464,
+          "budget_after_ms": 2752.738400000453,
+          "outcome": "OK"
+        },
+        {
+          "phase": "authorize_send",
+          "start_ms": 247.269999999844,
+          "elapsed_ms": 5.310599999575061,
+          "budget_before_ms": 2752.730000000156,
+          "budget_after_ms": 2747.419400000581,
+          "outcome": "OK"
+        },
+        {
+          "phase": "mark_sent",
+          "start_ms": 252.59860000005574,
+          "elapsed_ms": 6.001800000376534,
+          "budget_before_ms": 2747.4013999999443,
+          "budget_after_ms": 2741.3995999995677,
+          "outcome": "OK"
+        },
+        {
+          "phase": "generate",
+          "start_ms": 258.6088000007294,
+          "elapsed_ms": 802.6530999995884,
+          "budget_before_ms": 2741.3911999992706,
+          "budget_after_ms": 1938.7380999996822,
+          "outcome": "OK"
+        },
+        {
+          "phase": "fallback_publish",
+          "start_ms": 1061.3119000008737,
+          "elapsed_ms": 6.700099998852238,
+          "budget_before_ms": 1938.6880999991263,
+          "budget_after_ms": 1931.988000000274,
+          "outcome": "OK"
+        }
+      ],
+      "http": [
+        {
+          "operation": "COUNT",
+          "stage": "headers_wait",
+          "start_ms": 50.51119999916409,
+          "elapsed_ms": 179.27349999990838,
+          "outcome": "OK"
+        },
+        {
+          "operation": "COUNT",
+          "stage": "connect_tls",
+          "start_ms": 50.58829999870795,
+          "elapsed_ms": 81.91110000007029,
+          "outcome": "OK"
+        },
+        {
+          "operation": "COUNT",
+          "stage": "tcp_connect",
+          "start_ms": 50.59079999955429,
+          "elapsed_ms": 29.144300000552903,
+          "outcome": "OK"
+        },
+        {
+          "operation": "COUNT",
+          "stage": "body_read",
+          "start_ms": 229.7984999986511,
+          "elapsed_ms": 1.845500000854372,
+          "outcome": "OK"
+        },
+        {
+          "operation": "GENERATE",
+          "stage": "headers_wait",
+          "start_ms": 300.95799999980954,
+          "elapsed_ms": 760.1366999988386,
+          "outcome": "ERROR"
+        },
+        {
+          "operation": "GENERATE",
+          "stage": "connect_tls",
+          "start_ms": 301.03629999939585,
+          "elapsed_ms": 79.81739999922866,
+          "outcome": "OK"
+        },
+        {
+          "operation": "GENERATE",
+          "stage": "tcp_connect",
+          "start_ms": 301.0388000002422,
+          "elapsed_ms": 31.4751999994769,
+          "outcome": "OK"
+        }
+      ]
+    }
+  ]
+}

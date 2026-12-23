@@ -1,0 +1,9 @@
+case_id,candidate,source_commit,expected,actual,reason,elapsed_s,input_tokens,output_tokens,model_version,request_id_sha256,core_snapshot_unchanged,replay_checked,cause
+B07-SCHEMA-01,nested-compact,6838964,LLM_GROUNDED_WITH_REAL_METADATA_WITHIN_3S,DETERMINISTIC_FALLBACK,TIMEOUT,3.014145,,,,,True,True,"No accepted generation before total3s deadline; no usable response/usage, precise phase not measured"
+B07-SCHEMA-02,nested-compact,6838964,LLM_GROUNDED_WITH_REAL_METADATA_WITHIN_3S,DETERMINISTIC_FALLBACK,TIMEOUT,3.004322,,,,,True,False,"No accepted generation before total3s deadline; no usable response/usage, precise phase not measured"
+B07-SCHEMA-03,flat-final,5ff1b44,LLM_GROUNDED_WITH_REAL_METADATA_WITHIN_3S,LLM_GROUNDED,LLM_GROUNDED,2.433753,353,39,gemini-3.5-flash-lite,3ee7092cbc8c91b8c034b73c50666768899be0903e901f5aa27513da7edc921a,True,True,
+B07-SCHEMA-04,flat-final,5ff1b44,LLM_GROUNDED_WITH_REAL_METADATA_WITHIN_3S,LLM_GROUNDED,LLM_GROUNDED,2.477497,353,39,gemini-3.5-flash-lite,086a1ad8b2c5fd860d4f2b55c65c3ba149035cecfffbbb7e8eb6b8f4218b922a,True,False,
+B07-SCHEMA-05,flat-final,5ff1b44,LLM_GROUNDED_WITH_REAL_METADATA_WITHIN_3S,LLM_GROUNDED,LLM_GROUNDED,2.246571,353,39,gemini-3.5-flash-lite,0b6a8ff09c57f42b7ec0ea120dfec983d6703c1e700063d179a0ba0b0b7f4a78,True,False,
+B07-SCHEMA-06,flat-final,5ff1b44,LLM_GROUNDED_WITH_REAL_METADATA_WITHIN_3S,LLM_GROUNDED,LLM_GROUNDED,2.34282,353,21,gemini-3.5-flash-lite,fc33633a8808ef0552167b69a21f46217422c6cee1fb10610ac0ed374eff7de3,True,False,
+B07-SCHEMA-07,flat-final,5ff1b44,LLM_GROUNDED_WITH_REAL_METADATA_WITHIN_3S,DETERMINISTIC_FALLBACK,TIMEOUT,3.010411,,,,,True,False,"No accepted generation before total3s deadline; no usable response/usage, precise phase not measured"
+B07-SCHEMA-08,flat-final,5ff1b44,LLM_GROUNDED_WITH_REAL_METADATA_WITHIN_3S,DETERMINISTIC_FALLBACK,TIMEOUT,3.00618,,,,,True,False,"No accepted generation before total3s deadline; no usable response/usage, precise phase not measured"

@@ -3,7 +3,7 @@
   "status": "OVERALL_COMPLETION_PLAN_APPROVED_B00_SYNCHRONIZED",
   "base_commit": "411d2e6",
   "date": "2026-12-19",
-  "runtime_code_verified_at": "ddc3bea",
+  "runtime_code_verified_at": "bbb0c1f",
   "deadline_policy": "Full delivery plan, no scope cuts to fit December25",
   "blocks": [
     {
@@ -706,8 +706,8 @@
     "B03": "PARTIAL_IMPLEMENTED",
     "B04": "SOFTWARE_ACCEPTED_IN_CHAT",
     "B05": "STRUCTURED_REQUIREMENTS_SOFTWARE_VERIFIED",
-    "B06": "PARTIAL_FOUNDATION",
-    "B07": "DESIGN_AND_PORTS",
+    "B06": "SOFTWARE_VERIFIED",
+    "B07": "RESILIENCE_SOFTWARE_VERIFIED_LIVE_LATENCY_AND_QUALITY_PENDING",
     "B08": "PARTIAL_INTERNAL_DELIVERY",
     "B09": "PARTIAL_INTERNAL_DELIVERY",
     "B10": "PROTOTYPE_AND_PARTIAL_APIS",
@@ -715,5 +715,9 @@
     "B12": "NOT_STARTED"
   },
   "current_state_evidence": "reports/B00_CURRENT_STATE.md",
-  "dependency_policy": "Software contracts, explicit unavailable states and tested fallbacks unblock downstream software work. Release quality gates remain mandatory."
+  "dependency_policy": "Software contracts, explicit unavailable states and tested fallbacks unblock downstream software work. Release quality gates remain mandatory.",
+  "latest_block_evidence": {
+    "B06": "reports/B06_IMPLEMENTATION.md",
+    "B07": "reports/B07_PROVIDER_RESILIENCE.md"
+  }
 }

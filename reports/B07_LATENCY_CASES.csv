@@ -1,0 +1,3 @@
+case_id,reason,provider_error_code,total_ms,db_related_wait_ms,token_count_ms,generate_wait_ms,budget_before_generate_ms,generate_tcp_dns_proxy_ms,generate_tls_incremental_ms,post_connection_headers_or_error_wait_ms,headers_state,validate_render_ms,publish_ms,core_snapshot_unchanged,payload_matches_previous_candidate
+B07-LAT-01,TIMEOUT,,3001.3686000002053,37.50169999875652,295.30349999913597,2668.22030000003,2666.9243999986065,49.218400001336704,49.01839999729418,2527.1082000017486,IN_FLIGHT_AT_RETURN,,,True,True
+B07-LAT-02,PROVIDER_ERROR,HTTP_503,1068.0309999988822,32.843099997990066,232.25109999839333,802.6530999995884,2741.3911999992706,31.4751999994769,48.342199999751756,680.2410000000236,ERROR,,,True,True

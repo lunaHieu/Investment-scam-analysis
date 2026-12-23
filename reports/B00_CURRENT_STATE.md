@@ -1,3 +1,7 @@
+> Cập nhật B07: schema trước đã gỡ; latency2bc797c tái hiện generate chờheader sauTCP/TLS vàprovider503.4650unit+9PGPASS,2/4lượt đo đã dùng,không bật mặc định. [Phân tích](B07_LATENCY_ANALYSIS.md). Các bảng baseline bên dưới là lịch sử.
+
+> Cập nhật sau B00: B06.01–04 đã kiểm phần mềm tại bc2692c; chất lượng hội thoại vẫn chưa đạt cổng AG-01, mặc định tắt. [Báo cáo B06](B06_IMPLEMENTATION.md). Mô tả baseline bên dưới được giữ để truy vết.
+
 # B00 — Đồng bộ hiện trạng và backlog
 
 Trạng thái: **DONE_DOC_AUDIT** trong phạm vi đồng bộ đã giao. Mốc source đối chiếu: `1402d7a5863a6b6f0d5e6359ae587a59489de6d9`. Đây là kiểm tài liệu, source và hồ sơ run đã lưu; không phải lần đo lại chất lượng hay nghiệm thu release.

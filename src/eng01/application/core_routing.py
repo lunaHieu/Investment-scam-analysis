@@ -9,8 +9,8 @@ import json
 from typing import Literal, Protocol
 
 from eng01.contracts import (
-    ActionRecommendation, CaseInput, CaseMessage, CaseRoutingResult, CaseSource,
-    ComponentVersions, CoreReferenceContext, GateResult, GatesSnapshot, MlStatus, ProcessingStatus,
+    ActionRecommendation, AgentState, ToolCallReceipt, CaseInput, CaseMessage, CaseRoutingResult, CaseSource,
+    ComponentVersions, CoreReferenceContext, Explanation, GateResult, GatesSnapshot, MlStatus, ProcessingStatus,
     RiskLevel, RiskMaturity, Source, TargetResult, TraceEvent,
 )
 from eng01.domain import CoreCaseEvaluation, CoreTargetEvaluation, evaluate_core_case
@@ -285,6 +285,10 @@ def _render_explanation(
     port = explanation_port or DefaultExplanationPort()
     try:
         text = port.render(target_result)
+        if isinstance(text,Explanation):
+            from .core_llm_explanation import explanation_text
+            return target_result.model_copy(update={"explanation":explanation_text(text),
+                "explanation_fallback_used":text.generation_mode=="DETERMINISTIC_FALLBACK"})
         if not _text(text):
             raise ValueError("Empty explanation")
         return target_result.model_copy(update={"explanation": text, "explanation_fallback_used": False})
@@ -314,6 +318,9 @@ class CoreSession:
     turns_used: int = 0
     max_turns: int = 3
     session_closed: bool = False
+    agent_state: AgentState | None = None
+    agent_receipts: tuple[ToolCallReceipt, ...] = ()
+    _agent_fact_transition: bool = field(default=False,init=False,repr=False)
     asked_keys: set[tuple[str, str]] = field(default_factory=set)
     pending_question: tuple[str, str, str] | None = None  # (target_id, field, question_id)
     idempotency_store: dict[tuple[str, str], tuple[str, CaseRoutingResult]] = field(default_factory=dict)
@@ -344,6 +351,9 @@ class CoreSession:
             raise ValueError("NO_ACTIVE_ASSESSMENT")
 
     def _evaluate_domain(self, case, **kwargs):
+        if self.agent_state is not None:
+            from .agent_runtime import current_projection_input
+            case=current_projection_input(self,case)
         return evaluate_core_case(case, **kwargs)
 
     def _input_digest(self, case, roles, hints, out_of_scope=False, extraction_error=False):
@@ -472,7 +482,12 @@ class CoreSession:
             and case.messages[:len(previous.messages)] == previous.messages
             and case.events == previous.events and case.web_snapshots == previous.web_snapshots
             and old_roles == new_roles)
-        hints = dict(self.message_target_hints) if append_only else {}
+        hints = dict(self.message_target_hints) if append_only or self._agent_fact_transition else {}
+        if self.agent_state is not None and previous and not append_only and not self._agent_fact_transition:
+            self.agent_state=self.agent_state.model_copy(update={
+                "version":self.agent_state.version+1,
+                "facts":tuple(f.model_copy(update={"status":"RETRACTED"}) for f in self.agent_state.facts)})
+            self.agent_receipts=()
         content_hash = self._input_digest(case, speaker_roles, hints, out_of_scope, extraction_error)
         if self.session_closed:
             if not reopen or self.last_input_hash == content_hash:
@@ -1480,6 +1495,10 @@ class CoreSession:
             snap_hash = _digest(self.last_input_hash, self.fact_version)
         self.revision += 1
         self.pending_question = None
+        if self.agent_state is not None:
+            from .agent_runtime import remember_answer
+            remember_answer(self, pq_target, pq_field, answer_value,
+                            None if unchanged else updated.messages[-1].source_id)
         self._append_trace(
             assessment_id=self.last_result.assessment_id, target_id=pq_target,
             snapshot_hash=snap_hash, step_code="06", event_type="ANSWER",
