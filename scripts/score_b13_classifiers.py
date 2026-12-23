@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 from time import perf_counter
 
-from eng01.infrastructure.ml_inference import LoadedMlBundle
+from scripts.evaluate_b13 import load_pinned_m1
 from eng01.infrastructure.onnx_inference import OnnxMlBundle
 
 
@@ -39,7 +39,7 @@ if __name__=='__main__':
         parser.add_argument('--'+name,type=Path,required=True)
     args=parser.parse_args()
     pin=Path(__file__).resolve().parents[1]/'requirements/inference-b13-model.json'
-    models={'M1':LoadedMlBundle.load(args.artifacts/'m1_vi_v3_selected'),
+    models={'M1':load_pinned_m1(args.artifacts/'m1_vi_v3_selected'),
             'M2':OnnxMlBundle.load(args.artifacts/'m2_bamibert_v10_selected',json.loads(pin.read_text('utf8')))}
     results={}
     for group in ('t_166_gold','adv_48_gold'):

@@ -17,6 +17,14 @@ from tests.test_core_020_extensions import make, reference, transaction
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def load_pinned_m1(directory):
+    pins=json.loads((ROOT/'requirements/inference-b13-m1.json').read_text('utf8'))
+    for name,expected in pins.items():
+        if sha256((directory/name).read_bytes()).hexdigest()!=expected:
+            raise ValueError('Local M1 artifact differs from pinned inventory')
+    return LoadedMlBundle.load(directory)
+
+
 class BoundClassifier:
     """One instance per evaluation. Only score original evidence spans for this target."""
     def __init__(self, case, bundle, fault=None):
@@ -145,7 +153,7 @@ def main():
     rows=list(map(json.loads,blob.splitlines()))
     if sha256(blob.encode()).hexdigest()!=lock['sha256_lf'] or len({r['id'] for r in rows})!=240 or Counter(r['group'] for r in rows)!=lock['counts']:
         raise ValueError('Invalid B13 lock')
-    m1=LoadedMlBundle.load(args.artifacts/'m1_vi_v3_selected')
+    m1=load_pinned_m1(args.artifacts/'m1_vi_v3_selected')
     m2=OnnxMlBundle.load(args.artifacts/'m2_bamibert_v10_selected',json.loads((ROOT/'requirements/inference-b13-model.json').read_text('utf8')))
     args.out.parent.mkdir(parents=True,exist_ok=True)
     with args.out.open('w',encoding='utf8') as out:
