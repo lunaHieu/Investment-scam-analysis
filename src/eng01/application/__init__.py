@@ -10,3 +10,5 @@ __all__ = ["AnalysisService", "HealthService", "ModelUnavailableError", "Analysi
 from .verification import VerificationService, VerifyConflict, VerifyMissing, VerifyUnavailable
 
 from .case_access import CaseAccessService, CaseUnauthenticated
+
+from .assessment import CaseAssessmentService

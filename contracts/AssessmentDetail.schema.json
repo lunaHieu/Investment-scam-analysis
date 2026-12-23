@@ -1,0 +1,577 @@
+{
+  "$defs": {
+    "AbstentionGuidance": {
+      "additionalProperties": false,
+      "properties": {
+        "reason_code": {
+          "enum": [
+            "INSUFFICIENT_CONTEXT",
+            "MODEL_UNCERTAINTY"
+          ],
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "explanation": {
+          "minLength": 1,
+          "title": "Explanation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason_code",
+        "explanation"
+      ],
+      "title": "AbstentionGuidance",
+      "type": "object"
+    },
+    "AgentContext": {
+      "additionalProperties": false,
+      "properties": {
+        "needs_verification": {
+          "default": false,
+          "title": "Needs Verification",
+          "type": "boolean"
+        },
+        "candidate_questions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Candidate Questions",
+          "type": "array"
+        },
+        "p2_shadow": {
+          "default": null,
+          "title": "P2 Shadow",
+          "type": "null"
+        }
+      },
+      "title": "AgentContext",
+      "type": "object"
+    },
+    "EngineResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "minLength": 1,
+          "title": "Request Id",
+          "type": "string"
+        },
+        "engine_id": {
+          "const": "ENG-01",
+          "default": "ENG-01",
+          "title": "Engine Id",
+          "type": "string"
+        },
+        "engine_version": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Engine Version",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "COMPLETED",
+            "DEGRADED",
+            "ABSTAINED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "model_version": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Version"
+        },
+        "calibration_version": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calibration Version"
+        },
+        "policy_version": {
+          "const": "eng01-policy-1.0",
+          "default": "eng01-policy-1.0",
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "rulebase_version": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Rulebase Version",
+          "type": "string"
+        },
+        "p1_assessment": {
+          "$ref": "#/$defs/P1Assessment"
+        },
+        "xai_tier1": {
+          "$ref": "#/$defs/XaiTier1"
+        },
+        "agent_ctx": {
+          "$ref": "#/$defs/AgentContext"
+        },
+        "abstention_guidance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AbstentionGuidance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "xai_tier2": {
+          "$ref": "#/$defs/Explanation"
+        },
+        "latency_ms": {
+          "$ref": "#/$defs/Latency"
+        }
+      },
+      "required": [
+        "request_id",
+        "engine_version",
+        "status",
+        "rulebase_version",
+        "p1_assessment",
+        "latency_ms"
+      ],
+      "title": "EngineResponse",
+      "type": "object"
+    },
+    "Explanation": {
+      "additionalProperties": false,
+      "properties": {
+        "generation_mode": {
+          "enum": [
+            "SKIPPED",
+            "KN_CACHE_HIT",
+            "LLM_GROUNDED",
+            "DETERMINISTIC_FALLBACK"
+          ],
+          "title": "Generation Mode",
+          "type": "string"
+        },
+        "suspected_pattern": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Suspected Pattern"
+        },
+        "extracted_evidences": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extracted Evidences",
+          "type": "array"
+        },
+        "regulatory_comparison": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Regulatory Comparison"
+        },
+        "verification_checklist": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Verification Checklist",
+          "type": "array"
+        }
+      },
+      "required": [
+        "generation_mode"
+      ],
+      "title": "Explanation",
+      "type": "object"
+    },
+    "IntakeAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "parent_request_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent Request Id"
+        },
+        "input_revision": {
+          "title": "Input Revision",
+          "type": "integer"
+        },
+        "state": {
+          "enum": [
+            "CONTEXT_REVIEW_REQUIRED",
+            "MODEL_UNAVAILABLE",
+            "ABSTAINED"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "gate1": {
+          "enum": [
+            "UNDETERMINED",
+            "PASSED_INPUT_SIZE",
+            "INSUFFICIENT_CONTEXT"
+          ],
+          "title": "Gate1",
+          "type": "string"
+        },
+        "guidance": {
+          "title": "Guidance",
+          "type": "string"
+        },
+        "char_count": {
+          "title": "Char Count",
+          "type": "integer"
+        },
+        "word_count": {
+          "title": "Word Count",
+          "type": "integer"
+        },
+        "has_url": {
+          "title": "Has Url",
+          "type": "boolean"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EngineResponse"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "parent_request_id",
+        "input_revision",
+        "state",
+        "gate1",
+        "guidance",
+        "char_count",
+        "word_count",
+        "has_url",
+        "result"
+      ],
+      "title": "IntakeAssessment",
+      "type": "object"
+    },
+    "Latency": {
+      "additionalProperties": false,
+      "properties": {
+        "total_ms": {
+          "minimum": 0,
+          "title": "Total Ms",
+          "type": "number"
+        }
+      },
+      "required": [
+        "total_ms"
+      ],
+      "title": "Latency",
+      "type": "object"
+    },
+    "ModelAttribution": {
+      "additionalProperties": false,
+      "properties": {
+        "attribution_id": {
+          "minLength": 1,
+          "title": "Attribution Id",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "method": {
+          "minLength": 1,
+          "title": "Method",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "limitation": {
+          "minLength": 1,
+          "title": "Limitation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "attribution_id",
+        "evidence_ids",
+        "method",
+        "value",
+        "limitation"
+      ],
+      "title": "ModelAttribution",
+      "type": "object"
+    },
+    "P1Assessment": {
+      "additionalProperties": false,
+      "properties": {
+        "decision_status": {
+          "enum": [
+            "SAFE",
+            "WARNING",
+            "HIGH_RISK",
+            "ABSTAINED"
+          ],
+          "title": "Decision Status",
+          "type": "string"
+        },
+        "decision_reason": {
+          "minLength": 1,
+          "title": "Decision Reason",
+          "type": "string"
+        },
+        "score_type": {
+          "anyOf": [
+            {
+              "const": "calibrated_probability",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score Type"
+        },
+        "calibrated_risk_score": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calibrated Risk Score"
+        }
+      },
+      "required": [
+        "decision_status",
+        "decision_reason"
+      ],
+      "title": "P1Assessment",
+      "type": "object"
+    },
+    "RuleMatch": {
+      "additionalProperties": false,
+      "properties": {
+        "span_id": {
+          "minLength": 1,
+          "title": "Span Id",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "rule_id": {
+          "enum": [
+            "FIN_R01",
+            "FIN_R02",
+            "FIN_R03",
+            "FIN_R04",
+            "FIN_R05",
+            "URL_R01",
+            "URL_R02",
+            "URL_R03",
+            "URL_R04"
+          ],
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "rulebase_version": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Rulebase Version",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "FINANCIAL_CLAIM",
+            "SUSPICIOUS_URL"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "matched_text": {
+          "minLength": 1,
+          "title": "Matched Text",
+          "type": "string"
+        },
+        "start_idx": {
+          "minimum": 0,
+          "title": "Start Idx",
+          "type": "integer"
+        },
+        "end_idx": {
+          "minimum": 1,
+          "title": "End Idx",
+          "type": "integer"
+        },
+        "offset_unit": {
+          "const": "unicode_code_point",
+          "default": "unicode_code_point",
+          "title": "Offset Unit",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "MEDIUM",
+            "HIGH"
+          ],
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "span_id",
+        "source_id",
+        "rule_id",
+        "rulebase_version",
+        "type",
+        "matched_text",
+        "start_idx",
+        "end_idx",
+        "severity"
+      ],
+      "title": "RuleMatch",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "TEXT",
+            "URL"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "content": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "kind",
+        "content"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "XaiTier1": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_spans": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RuleMatch"
+          },
+          "title": "Evidence Spans",
+          "type": "array"
+        },
+        "feature_contributions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ModelAttribution"
+          },
+          "title": "Feature Contributions",
+          "type": "array"
+        },
+        "retrieved_precedents": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Retrieved Precedents",
+          "type": "array"
+        }
+      },
+      "title": "XaiTier1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "assessment": {
+      "$ref": "#/$defs/IntakeAssessment"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "title": "Sources",
+      "type": "array"
+    }
+  },
+  "required": [
+    "assessment",
+    "sources"
+  ],
+  "title": "AssessmentDetail",
+  "type": "object"
+}

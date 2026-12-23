@@ -43,3 +43,18 @@ class TokenRevocation(Contract):
 
 class CaseOperations(Contract):
     owner_actions: int
+
+
+class CaseHistoryItem(OwnedCase):
+    created_at: datetime
+    expires_at: datetime | None
+    expired: bool
+    input_revision: int
+    p1: CaseP1 | None
+    parent_request_id: str | None = None
+    assessment_state: str | None = None
+
+
+class CaseHistoryPage(Contract):
+    items: tuple[CaseHistoryItem, ...]
+    next_cursor: str | None

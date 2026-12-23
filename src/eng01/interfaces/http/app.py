@@ -6,11 +6,13 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from eng01.application import (
-    AgentKnowledgeService, AnalysisService, AnalysisUnavailableError, CaseAccessService, HealthService,
+    AgentKnowledgeService, AnalysisService, AnalysisUnavailableError, CaseAssessmentService, CaseAccessService, HealthService,
     KnowledgeUnavailableError, ModelUnavailableError, UnsupportedProfileError, VerificationService,
 )
 from .verification import register_verification
 from .case_access import register_case_access
+from .feedback import register_feedback
+from .assessment import register_assessment
 
 from eng01.contracts import AnalyzeRequest, EngineResponse, KnowledgeAnswer, KnowledgeQuestion, Problem
 
@@ -20,6 +22,7 @@ def create_app(
     agent_knowledge_service: AgentKnowledgeService | None = None,
     verification_service: VerificationService | None = None,
     case_access_service: CaseAccessService | None = None,
+    assessment_service: CaseAssessmentService | None = None,
 ) -> FastAPI:
     app = FastAPI(title="ENG01", version=health_service.engine_version)
     app.openapi_version = "3.1.0"
@@ -76,5 +79,9 @@ def create_app(
 
     if case_access_service is not None:
         register_case_access(app, case_access_service)
+        register_feedback(app, case_access_service)
+
+    if assessment_service is not None:
+        register_assessment(app, assessment_service)
 
     return app

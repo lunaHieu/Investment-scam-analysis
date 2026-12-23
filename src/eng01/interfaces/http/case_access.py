@@ -1,11 +1,12 @@
 """Account bearer routes. Ownership is decided on the server for every request."""
 from typing import Annotated
+from uuid import UUID
 
-from fastapi import HTTPException, Path
+from fastapi import HTTPException, Path, Query
 
 from eng01.application import CaseUnauthenticated, VerifyConflict, VerifyMissing, VerifyUnavailable
 from eng01.contracts import (
-    CaseDeletion, CaseExport, CaseOperations, CaseRename, CaseVerificationToken, OwnedCase, TokenRevocation,
+    CaseHistoryPage, FeedbackPage, CaseDeletion, CaseExport, CaseOperations, CaseRename, CaseVerificationToken, OwnedCase, TokenRevocation,
 )
 from .verification import Bearer, authenticate_bearer
 
@@ -27,6 +28,24 @@ def register_case_access(app, service):
             raise HTTPException(409, "Case revision conflict") from None
         except VerifyUnavailable:
             raise HTTPException(503, "Case storage unavailable") from None
+
+    def history_result(credential, request_id=None, cursor=None, feedback_cursor=None):
+        try:
+            return service.history(authenticate_bearer(credential), request_id, cursor, feedback_cursor)
+        except CaseUnauthenticated:
+            raise HTTPException(401, "Account credential required") from None
+        except VerifyMissing:
+            raise HTTPException(404, "Case resource unavailable") from None
+        except VerifyUnavailable:
+            raise HTTPException(503, "Case storage unavailable") from None
+
+    @app.get("/api/v1/scam/cases", response_model=CaseHistoryPage)
+    def history(credential: Bearer, cursor: Annotated[str | None, Query(max_length=160)] = None):
+        return history_result(credential, cursor=cursor)
+
+    @app.get(cases + "/feedback", response_model=FeedbackPage)
+    def feedback_list(request_id: CaseId, credential: Bearer, cursor: UUID | None = None):
+        return history_result(credential, request_id=request_id, feedback_cursor=cursor)
 
     @app.get(cases, response_model=OwnedCase)
     def read(request_id: CaseId, credential: Bearer):
