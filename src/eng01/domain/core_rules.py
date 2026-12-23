@@ -363,8 +363,13 @@ def evaluate_core_case(
                 provenance=case_source.provenance,
             )
 
-            neutral = bool(re.search(r"^(?:gio (?:ho tro|lam viec)|lich (?:lam viec|hen)|quay se nghi|toi (?:vua nhan|se xem)|tai lieu da|da co lich)", folded))
-            if target_id == "DEFAULT_TARGET" and neutral and not _INVESTMENT_CONTEXT_RE.search(folded):
+            financial_content = bool(
+                _INVESTMENT_CONTEXT_RE.search(folded)
+                or _RETRACT_RE.search(folded)
+                or _EXTERNAL_PAY_RE.search(folded)
+                or re.search(r"\b(?:cam ket|bao lo|bao toan|loi nhuan|chuyen tien|nap tien|nop tien|tai khoan|co tuc|co phieu|chung chi)\b", folded)
+            )
+            if target_id == "DEFAULT_TARGET" and not financial_content:
                 continue
             bucket = _bucket(target_id, explicit_target)
             bucket["input_evidence"].append(ev_ref)
