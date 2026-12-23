@@ -1,0 +1,63 @@
+{
+  "status": "SOFTWARE_VERIFIED_INTERNAL",
+  "source_commit": "b4faf14a15d8c07d3e2b7611ed733b458e1b6be7",
+  "base": "11c8bb9",
+  "locked_commit": "ea1d1ef",
+  "matrix": {
+    "total": 102,
+    "passed": 102,
+    "api_postgres_cases": 85,
+    "browser_interaction_cases": 17,
+    "failed": []
+  },
+  "checks": {
+    "non_integration": {
+      "passed": 4753,
+      "skipped": 5,
+      "warnings": 2,
+      "seconds": 42.08
+    },
+    "postgres": {
+      "passed": 350,
+      "skipped": 16,
+      "seconds": 90.29,
+      "version": "17.12",
+      "pgvector": "1.0.0",
+      "migration": "0018_admin_workbench"
+    },
+    "frontend": {
+      "passed": 45,
+      "typecheck": "PASS",
+      "build": "PASS"
+    },
+    "architecture": "PASS",
+    "legacy_browser_suites": 4
+  },
+  "review": {
+    "base": "11c8bb9",
+    "head": "fa273ce",
+    "critical": 0,
+    "important": 6,
+    "minor": 1,
+    "corrections": "reports/B10_IMPLEMENTATION.md"
+  },
+  "external_api_calls": 0,
+  "defaults_changed": false,
+  "limitations": [
+    "Synthetic catalog/P1/policy fixtures prove software only",
+    "Local artifact hash is not model quality or runtime readiness",
+    "Legal effective dates absent in source schema remain null",
+    "Old traffic retains UNCLASSIFIED",
+    "Real symlink test skipped without Windows privilege",
+    "Screen reader remains deferred"
+  ],
+  "presentation_commit": "39b1fb9",
+  "presentation_checks": {
+    "archive_browser_postgres": "PASS",
+    "frontend_tests": 45,
+    "build": "PASS",
+    "architecture": "PASS",
+    "seconds": 6.99,
+    "changes": "Grouped navigation and mobile menu only"
+  }
+}

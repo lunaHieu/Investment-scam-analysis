@@ -1,0 +1,48 @@
+{
+  "status": "B08_SOFTWARE_VERIFIED",
+  "source": "ea02df4a1d78be583a8809ab0f1c9bf76e787811",
+  "base": "04e5a42",
+  "fixture_lock": "c102c3a",
+  "sha256_lf": "95763216bcac46c5121e6c8bf5d2bad43d2461bd18847437dac445abc308ea6e",
+  "matrix": {
+    "passed": 72,
+    "failed": 0,
+    "subset_of": "integration"
+  },
+  "non_integration": {
+    "passed": 4749,
+    "skipped": 4,
+    "warnings": 2,
+    "seconds": 41.6
+  },
+  "integration": {
+    "passed": 251,
+    "skipped": 15,
+    "seconds": 81.51,
+    "postgres": "17.12",
+    "pgvector": "1.0.0",
+    "migration": "0017_batch_operations",
+    "restore": "PASS"
+  },
+  "frontend": {
+    "check": "PASS",
+    "passed": 15,
+    "build": "PASS"
+  },
+  "architecture": "PASS",
+  "schema_files_matched": 39,
+  "external_calls": 0,
+  "b07_reserved": {
+    "count": 18,
+    "generate": 18,
+    "microusd": 59400
+  },
+  "mfi": "MFI_LIVE_NOT_RUN",
+  "production_approved": false,
+  "supplement": {
+    "test_only_commit": "1f02f3f",
+    "batch_postgres_passed": 7,
+    "new_cases": 1,
+    "rerun_cases": 6
+  }
+}

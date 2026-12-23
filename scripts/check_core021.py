@@ -89,6 +89,7 @@ def main():
         (output / "database.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf8")
         print(json.dumps(info), flush=True)
         child_env = {**os.environ, "PYTHONPATH": str(root / "src"), "PYTHONUTF8": "1",
+            "ENG01_TEST_CONTAINER":name,
             "ENG01_TEST_DATABASE": "1", "ENG01_VERIFY_TEST_ADMIN_URL": url("eng01").render_as_string(hide_password=False),
             "ENG01_CORE_TEST_RUNTIME_URL": url("eng01_app").render_as_string(hide_password=False),
             "ENG01_VERIFY_TEST_REVIEWER_URL": url("eng01_reviewer").render_as_string(hide_password=False),

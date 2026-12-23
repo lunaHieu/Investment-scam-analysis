@@ -15,11 +15,16 @@ from .verification import VerifyConflict, VerifyMissing, VerifyUnavailable, dige
 class CaseAssessmentService:
     store: object
     analysis: object
+    def for_batch(self,claim):return CaseAssessmentService(self.store.for_batch(claim),self.analysis)
 
     def execute(self, credential: str, payload: AssessmentCreate, key: str):
+        return self.execute_hashed(digest(credential),payload,key)
+
+    def execute_hashed(self,credential_hash,payload,key):
+        """Trusted worker entry; HTTP callers only use execute with bearer auth."""
         hashed_payload = sha256(json.dumps(payload.model_dump(mode="json"), sort_keys=True).encode("utf8")).hexdigest()
         previous = self._check(self.store.assessment(
-            credential=digest(credential), operation="LOOKUP", requested=None,
+            credential=credential_hash, operation="LOOKUP", requested=None,
             key_hash=digest(key), payload_hash=hashed_payload, parent=None, expected=None,
             proposed=None, input=None, output=None, sources=None,
         ))
@@ -57,7 +62,7 @@ class CaseAssessmentService:
         data = dict(extractor_version=getattr(extractor, "version", None), rule_coverage=coverage, state=state, gate1=gate, guidance=guidance, char_count=chars, word_count=words,
                     has_url=normalized.has_url, result=result.model_dump(mode="json") if result else None)
         outcome = self.store.assessment(
-            credential=digest(credential), operation="CREATE", requested=None, key_hash=digest(key),
+            credential=credential_hash, operation="CREATE", requested=None, key_hash=digest(key),
             payload_hash=hashed_payload, parent=payload.parent_request_id, expected=payload.expected_input_revision,
             proposed=request_id, input=request.model_dump(mode="json"), output=data,
             sources=[s.model_dump(mode="json") for s in normalized.sources],

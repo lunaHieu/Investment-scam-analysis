@@ -22,7 +22,7 @@ const MOCK="\nwindow.fixture={denied:false,fail:false,conflict:false,revision:1,
 
 try{
  await cmd('Page.enable');await cmd('Page.addScriptToEvaluateOnNewDocument',{source:MOCK})
- await cmd('Page.navigate',{url:process.env.ENG01_WORKBENCH_URL||'http://127.0.0.1:5173'})
+ await cmd('Page.navigate',{url:(process.env.ENG01_WORKBENCH_URL||'http://127.0.0.1:5173')+'#workbench'})
  await wait("document.querySelector('#history-credential')")
  await input('#history-credential','owner')
  await click('Mở lịch sử');await wait("document.querySelector('.history-row')")

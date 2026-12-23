@@ -5,6 +5,24 @@
     "version": "0.1.0"
   },
   "paths": {
+    "/api/v1/scam/capabilities": {
+      "get": {
+        "summary": "Capabilities",
+        "operationId": "capabilities_api_v1_scam_capabilities_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapabilityResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/scam/health": {
       "get": {
         "summary": "Health",
@@ -225,6 +243,102 @@
         "additionalProperties": false,
         "type": "object",
         "title": "AnalyzeRequest"
+      },
+      "CapabilityResponse": {
+        "properties": {
+          "release_id": {
+            "type": "string",
+            "title": "Release Id"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "SOFTWARE_INTERNAL",
+              "EXPERIMENTAL_PILOT",
+              "PRODUCTION"
+            ],
+            "title": "Scope"
+          },
+          "capabilities": {
+            "items": {
+              "$ref": "#/components/schemas/CapabilityState"
+            },
+            "type": "array",
+            "title": "Capabilities"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "release_id",
+          "scope",
+          "capabilities"
+        ],
+        "title": "CapabilityResponse"
+      },
+      "CapabilityState": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:/-]+$",
+            "title": "Name"
+          },
+          "profile": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:/-]+$",
+            "title": "Profile"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "OFF",
+              "READY",
+              "UNAVAILABLE",
+              "EXPERIMENT_ONLY"
+            ],
+            "title": "State"
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:/-]+$",
+            "title": "Version"
+          },
+          "artifact_sha256": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Artifact Sha256"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:/-]+$",
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "profile",
+          "state",
+          "version",
+          "reason"
+        ],
+        "title": "CapabilityState"
       },
       "EngineResponse": {
         "properties": {

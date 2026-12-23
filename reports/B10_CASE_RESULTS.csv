@@ -1,0 +1,103 @@
+id,screen,title,action,expected,mode,fixture,observed,result,tested_commit
+A01-01,A01,Tổng quan,valid workflow,cohort counts equal filtered IDs,browser-db,LOCAL_SYNTHETIC_AI_OFF,WORKFLOW_ASSERTIONS_PASS,PASS,b4faf14
+A01-02,A01,Tổng quan,denied principal,no data and no mutation,browser-db,LOCAL_SYNTHETIC_AI_OFF,DENIED,PASS,b4faf14
+A01-03,A01,Tổng quan,stale or revoked state,refuse stale mutation or refresh read with explicit state,browser-db,LOCAL_SYNTHETIC_AI_OFF,REVOKED_DENIED,PASS,b4faf14
+A01-04,A01,Tổng quan,no matching records,empty or null without fabricated metrics,contract,LOCAL_SYNTHETIC_AI_OFF,EMPTY_NULL,PASS,b4faf14
+A01-05,A01,Tổng quan,lost response and retry,"preserve draft and operation identity, no duplicate write",contract,LOCAL_SYNTHETIC_AI_OFF,EXACT_SNAPSHOT_REPLAY,PASS,b4faf14
+A01-06,A01,Tổng quan,keyboard and narrow viewport,"named controls, visible focus and no obstructed action",interaction,LOCAL_SYNTHETIC_AI_OFF,BROWSER_KEYBOARD_FOCUS_AX_360PX,PASS,39b1fb9
+A02-01,A02,Phiên,valid workflow,session metadata excludes raw,browser-db,LOCAL_SYNTHETIC_AI_OFF,WORKFLOW_ASSERTIONS_PASS,PASS,b4faf14
+A02-02,A02,Phiên,denied principal,no data and no mutation,browser-db,LOCAL_SYNTHETIC_AI_OFF,DENIED,PASS,b4faf14
+A02-03,A02,Phiên,stale or revoked state,refuse stale mutation or refresh read with explicit state,browser-db,LOCAL_SYNTHETIC_AI_OFF,REVOKED_DENIED,PASS,b4faf14
+A02-04,A02,Phiên,no matching records,empty or null without fabricated metrics,contract,LOCAL_SYNTHETIC_AI_OFF,EMPTY_NULL,PASS,b4faf14
+A02-05,A02,Phiên,lost response and retry,"preserve draft and operation identity, no duplicate write",contract,LOCAL_SYNTHETIC_AI_OFF,EXACT_SNAPSHOT_REPLAY,PASS,b4faf14
+A02-06,A02,Phiên,keyboard and narrow viewport,"named controls, visible focus and no obstructed action",interaction,LOCAL_SYNTHETIC_AI_OFF,BROWSER_KEYBOARD_FOCUS_AX_360PX,PASS,39b1fb9
+A03-01,A03,Điều phối,valid workflow,"actual routing trace, ML NOT_RUN",browser-db,LOCAL_SYNTHETIC_AI_OFF,WORKFLOW_ASSERTIONS_PASS,PASS,b4faf14
+A03-02,A03,Điều phối,denied principal,no data and no mutation,browser-db,LOCAL_SYNTHETIC_AI_OFF,DENIED,PASS,b4faf14
+A03-03,A03,Điều phối,stale or revoked state,refuse stale mutation or refresh read with explicit state,browser-db,LOCAL_SYNTHETIC_AI_OFF,REVOKED_DENIED,PASS,b4faf14
+A03-04,A03,Điều phối,no matching records,empty or null without fabricated metrics,contract,LOCAL_SYNTHETIC_AI_OFF,EMPTY_NULL,PASS,b4faf14
+A03-05,A03,Điều phối,lost response and retry,"preserve draft and operation identity, no duplicate write",contract,LOCAL_SYNTHETIC_AI_OFF,EXACT_SNAPSHOT_REPLAY,PASS,b4faf14
+A03-06,A03,Điều phối,keyboard and narrow viewport,"named controls, visible focus and no obstructed action",interaction,LOCAL_SYNTHETIC_AI_OFF,BROWSER_KEYBOARD_FOCUS_AX_360PX,PASS,39b1fb9
+A04-01,A04,Trace,valid workflow,lookup exact trace and release,browser-db,LOCAL_SYNTHETIC_AI_OFF,WORKFLOW_ASSERTIONS_PASS,PASS,b4faf14
+A04-02,A04,Trace,denied principal,no data and no mutation,browser-db,LOCAL_SYNTHETIC_AI_OFF,DENIED,PASS,b4faf14
+A04-03,A04,Trace,stale or revoked state,refuse stale mutation or refresh read with explicit state,browser-db,LOCAL_SYNTHETIC_AI_OFF,REVOKED_DENIED,PASS,b4faf14
+A04-04,A04,Trace,no matching records,empty or null without fabricated metrics,contract,LOCAL_SYNTHETIC_AI_OFF,EMPTY_NULL,PASS,b4faf14
+A04-05,A04,Trace,lost response and retry,"preserve draft and operation identity, no duplicate write",contract,LOCAL_SYNTHETIC_AI_OFF,EXACT_SNAPSHOT_REPLAY,PASS,b4faf14
+A04-06,A04,Trace,keyboard and narrow viewport,"named controls, visible focus and no obstructed action",interaction,LOCAL_SYNTHETIC_AI_OFF,BROWSER_KEYBOARD_FOCUS_AX_360PX,PASS,39b1fb9
+A05-01,A05,AgentOps,valid workflow,deduplicate questions and unavailable cost,browser-db,LOCAL_SYNTHETIC_AI_OFF,WORKFLOW_ASSERTIONS_PASS,PASS,b4faf14
+A05-02,A05,AgentOps,denied principal,no data and no mutation,browser-db,LOCAL_SYNTHETIC_AI_OFF,DENIED,PASS,b4faf14
+A05-03,A05,AgentOps,stale or revoked state,refuse stale mutation or refresh read with explicit state,browser-db,LOCAL_SYNTHETIC_AI_OFF,REVOKED_DENIED,PASS,b4faf14
+A05-04,A05,AgentOps,no matching records,empty or null without fabricated metrics,contract,LOCAL_SYNTHETIC_AI_OFF,EMPTY_NULL,PASS,b4faf14
+A05-05,A05,AgentOps,lost response and retry,"preserve draft and operation identity, no duplicate write",contract,LOCAL_SYNTHETIC_AI_OFF,EXACT_SNAPSHOT_REPLAY,PASS,b4faf14
+A05-06,A05,AgentOps,keyboard and narrow viewport,"named controls, visible focus and no obstructed action",interaction,LOCAL_SYNTHETIC_AI_OFF,BROWSER_KEYBOARD_FOCUS_AX_360PX,PASS,39b1fb9
+A06-01,A06,Batch,valid workflow,create job and export row outcomes,browser-db,LOCAL_SYNTHETIC_AI_OFF,WORKFLOW_ASSERTIONS_PASS,PASS,b4faf14
+A06-02,A06,Batch,denied principal,no data and no mutation,browser-db,LOCAL_SYNTHETIC_AI_OFF,DENIED,PASS,b4faf14
+A06-03,A06,Batch,stale or revoked state,refuse stale mutation or refresh read with explicit state,browser-db,LOCAL_SYNTHETIC_AI_OFF,REVOKED_DENIED,PASS,b4faf14
+A06-04,A06,Batch,no matching records,empty or null without fabricated metrics,contract,LOCAL_SYNTHETIC_AI_OFF,EMPTY_NULL,PASS,b4faf14
+A06-05,A06,Batch,lost response and retry,"preserve draft and operation identity, no duplicate write",contract,LOCAL_SYNTHETIC_AI_OFF,EXACT_SNAPSHOT_REPLAY,PASS,b4faf14
+A06-06,A06,Batch,keyboard and narrow viewport,"named controls, visible focus and no obstructed action",interaction,LOCAL_SYNTHETIC_AI_OFF,BROWSER_KEYBOARD_FOCUS_AX_360PX,PASS,39b1fb9
+A07-01,A07,Model,valid workflow,show registered manifest and missing artifact,browser-db,LOCAL_SYNTHETIC_AI_OFF,WORKFLOW_ASSERTIONS_PASS,PASS,b4faf14
+A07-02,A07,Model,denied principal,no data and no mutation,browser-db,LOCAL_SYNTHETIC_AI_OFF,DENIED,PASS,b4faf14
+A07-03,A07,Model,stale or revoked state,refuse stale mutation or refresh read with explicit state,browser-db,LOCAL_SYNTHETIC_AI_OFF,REVOKED_DENIED,PASS,b4faf14
+A07-04,A07,Model,no matching records,empty or null without fabricated metrics,contract,LOCAL_SYNTHETIC_AI_OFF,EMPTY_NULL,PASS,b4faf14
+A07-05,A07,Model,lost response and retry,"preserve draft and operation identity, no duplicate write",contract,LOCAL_SYNTHETIC_AI_OFF,EXACT_SNAPSHOT_REPLAY,PASS,b4faf14
+A07-06,A07,Model,keyboard and narrow viewport,"named controls, visible focus and no obstructed action",interaction,LOCAL_SYNTHETIC_AI_OFF,BROWSER_KEYBOARD_FOCUS_AX_360PX,PASS,39b1fb9
+A08-01,A08,Evaluation,valid workflow,compare compatible run metadata,browser-db,LOCAL_SYNTHETIC_AI_OFF,WORKFLOW_ASSERTIONS_PASS,PASS,b4faf14
+A08-02,A08,Evaluation,denied principal,no data and no mutation,browser-db,LOCAL_SYNTHETIC_AI_OFF,DENIED,PASS,b4faf14
+A08-03,A08,Evaluation,stale or revoked state,refuse stale mutation or refresh read with explicit state,browser-db,LOCAL_SYNTHETIC_AI_OFF,REVOKED_DENIED,PASS,b4faf14
+A08-04,A08,Evaluation,no matching records,empty or null without fabricated metrics,contract,LOCAL_SYNTHETIC_AI_OFF,EMPTY_NULL,PASS,b4faf14
+A08-05,A08,Evaluation,lost response and retry,"preserve draft and operation identity, no duplicate write",contract,LOCAL_SYNTHETIC_AI_OFF,EXACT_SNAPSHOT_REPLAY,PASS,b4faf14
+A08-06,A08,Evaluation,keyboard and narrow viewport,"named controls, visible focus and no obstructed action",interaction,LOCAL_SYNTHETIC_AI_OFF,BROWSER_KEYBOARD_FOCUS_AX_360PX,PASS,39b1fb9
+A09-01,A09,Dữ liệu,valid workflow,list licensed metadata and quarantine,browser-db,LOCAL_SYNTHETIC_AI_OFF,WORKFLOW_ASSERTIONS_PASS,PASS,b4faf14
+A09-02,A09,Dữ liệu,denied principal,no data and no mutation,browser-db,LOCAL_SYNTHETIC_AI_OFF,DENIED,PASS,b4faf14
+A09-03,A09,Dữ liệu,stale or revoked state,refuse stale mutation or refresh read with explicit state,browser-db,LOCAL_SYNTHETIC_AI_OFF,REVOKED_DENIED,PASS,b4faf14
+A09-04,A09,Dữ liệu,no matching records,empty or null without fabricated metrics,contract,LOCAL_SYNTHETIC_AI_OFF,EMPTY_NULL,PASS,b4faf14
+A09-05,A09,Dữ liệu,lost response and retry,"preserve draft and operation identity, no duplicate write",contract,LOCAL_SYNTHETIC_AI_OFF,EXACT_SNAPSHOT_REPLAY,PASS,b4faf14
+A09-06,A09,Dữ liệu,keyboard and narrow viewport,"named controls, visible focus and no obstructed action",interaction,LOCAL_SYNTHETIC_AI_OFF,BROWSER_KEYBOARD_FOCUS_AX_360PX,PASS,39b1fb9
+A10-01,A10,Nguồn,valid workflow,source locator and distinct rights/effective dates,browser-db,LOCAL_SYNTHETIC_AI_OFF,WORKFLOW_ASSERTIONS_PASS,PASS,b4faf14
+A10-02,A10,Nguồn,denied principal,no data and no mutation,browser-db,LOCAL_SYNTHETIC_AI_OFF,DENIED,PASS,b4faf14
+A10-03,A10,Nguồn,stale or revoked state,refuse stale mutation or refresh read with explicit state,browser-db,LOCAL_SYNTHETIC_AI_OFF,REVOKED_DENIED,PASS,b4faf14
+A10-04,A10,Nguồn,no matching records,empty or null without fabricated metrics,contract,LOCAL_SYNTHETIC_AI_OFF,EMPTY_NULL,PASS,b4faf14
+A10-05,A10,Nguồn,lost response and retry,"preserve draft and operation identity, no duplicate write",contract,LOCAL_SYNTHETIC_AI_OFF,EXACT_SNAPSHOT_REPLAY,PASS,b4faf14
+A10-06,A10,Nguồn,keyboard and narrow viewport,"named controls, visible focus and no obstructed action",interaction,LOCAL_SYNTHETIC_AI_OFF,BROWSER_KEYBOARD_FOCUS_AX_360PX,PASS,39b1fb9
+A11-01,A11,Thẩm duyệt,valid workflow,two actors review candidate,browser-db,LOCAL_SYNTHETIC_AI_OFF,WORKFLOW_ASSERTIONS_PASS,PASS,b4faf14
+A11-02,A11,Thẩm duyệt,denied principal,no data and no mutation,browser-db,LOCAL_SYNTHETIC_AI_OFF,DENIED,PASS,b4faf14
+A11-03,A11,Thẩm duyệt,stale or revoked state,refuse stale mutation or refresh read with explicit state,browser-db,LOCAL_SYNTHETIC_AI_OFF,REVOKED_DENIED,PASS,b4faf14
+A11-04,A11,Thẩm duyệt,no matching records,empty or null without fabricated metrics,contract,LOCAL_SYNTHETIC_AI_OFF,EMPTY_NULL,PASS,b4faf14
+A11-05,A11,Thẩm duyệt,lost response and retry,"preserve draft and operation identity, no duplicate write",contract,LOCAL_SYNTHETIC_AI_OFF,EXACT_SNAPSHOT_REPLAY,PASS,b4faf14
+A11-06,A11,Thẩm duyệt,keyboard and narrow viewport,"named controls, visible focus and no obstructed action",interaction,LOCAL_SYNTHETIC_AI_OFF,BROWSER_KEYBOARD_FOCUS_AX_360PX,PASS,39b1fb9
+A12-01,A12,Release,valid workflow,publish without activation then revoke,browser-db,LOCAL_SYNTHETIC_AI_OFF,WORKFLOW_ASSERTIONS_PASS,PASS,b4faf14
+A12-02,A12,Release,denied principal,no data and no mutation,browser-db,LOCAL_SYNTHETIC_AI_OFF,DENIED,PASS,b4faf14
+A12-03,A12,Release,stale or revoked state,refuse stale mutation or refresh read with explicit state,browser-db,LOCAL_SYNTHETIC_AI_OFF,REVOKED_DENIED,PASS,b4faf14
+A12-04,A12,Release,no matching records,empty or null without fabricated metrics,contract,LOCAL_SYNTHETIC_AI_OFF,EMPTY_NULL,PASS,b4faf14
+A12-05,A12,Release,lost response and retry,"preserve draft and operation identity, no duplicate write",contract,LOCAL_SYNTHETIC_AI_OFF,EXACT_SNAPSHOT_REPLAY,PASS,b4faf14
+A12-06,A12,Release,keyboard and narrow viewport,"named controls, visible focus and no obstructed action",interaction,LOCAL_SYNTHETIC_AI_OFF,BROWSER_KEYBOARD_FOCUS_AX_360PX,PASS,39b1fb9
+A13-01,A13,Phản hồi,valid workflow,assigned feedback resolve and owner outcome,browser-db,LOCAL_SYNTHETIC_AI_OFF,WORKFLOW_ASSERTIONS_PASS,PASS,b4faf14
+A13-02,A13,Phản hồi,denied principal,no data and no mutation,browser-db,LOCAL_SYNTHETIC_AI_OFF,DENIED,PASS,b4faf14
+A13-03,A13,Phản hồi,stale or revoked state,refuse stale mutation or refresh read with explicit state,browser-db,LOCAL_SYNTHETIC_AI_OFF,REVOKED_DENIED,PASS,b4faf14
+A13-04,A13,Phản hồi,no matching records,empty or null without fabricated metrics,contract,LOCAL_SYNTHETIC_AI_OFF,EMPTY_NULL,PASS,b4faf14
+A13-05,A13,Phản hồi,lost response and retry,"preserve draft and operation identity, no duplicate write",contract,LOCAL_SYNTHETIC_AI_OFF,EXACT_SNAPSHOT_REPLAY,PASS,b4faf14
+A13-06,A13,Phản hồi,keyboard and narrow viewport,"named controls, visible focus and no obstructed action",interaction,LOCAL_SYNTHETIC_AI_OFF,BROWSER_KEYBOARD_FOCUS_AX_360PX,PASS,39b1fb9
+A14-01,A14,Policy,valid workflow,compare policies with simulated inputs,browser-db,LOCAL_SYNTHETIC_AI_OFF,WORKFLOW_ASSERTIONS_PASS,PASS,b4faf14
+A14-02,A14,Policy,denied principal,no data and no mutation,browser-db,LOCAL_SYNTHETIC_AI_OFF,DENIED,PASS,b4faf14
+A14-03,A14,Policy,stale or revoked state,refuse stale mutation or refresh read with explicit state,browser-db,LOCAL_SYNTHETIC_AI_OFF,REVOKED_DENIED,PASS,b4faf14
+A14-04,A14,Policy,no matching records,empty or null without fabricated metrics,contract,LOCAL_SYNTHETIC_AI_OFF,EMPTY_NULL,PASS,b4faf14
+A14-05,A14,Policy,lost response and retry,"preserve draft and operation identity, no duplicate write",contract,LOCAL_SYNTHETIC_AI_OFF,EXACT_SNAPSHOT_REPLAY,PASS,b4faf14
+A14-06,A14,Policy,keyboard and narrow viewport,"named controls, visible focus and no obstructed action",interaction,LOCAL_SYNTHETIC_AI_OFF,BROWSER_KEYBOARD_FOCUS_AX_360PX,PASS,39b1fb9
+A15-01,A15,Tích hợp,valid workflow,show contract and MFI live NOT_RUN,browser-db,LOCAL_SYNTHETIC_AI_OFF,WORKFLOW_ASSERTIONS_PASS,PASS,b4faf14
+A15-02,A15,Tích hợp,denied principal,no data and no mutation,browser-db,LOCAL_SYNTHETIC_AI_OFF,DENIED,PASS,b4faf14
+A15-03,A15,Tích hợp,stale or revoked state,refuse stale mutation or refresh read with explicit state,browser-db,LOCAL_SYNTHETIC_AI_OFF,REVOKED_DENIED,PASS,b4faf14
+A15-04,A15,Tích hợp,no matching records,empty or null without fabricated metrics,contract,LOCAL_SYNTHETIC_AI_OFF,EMPTY_NULL,PASS,b4faf14
+A15-05,A15,Tích hợp,lost response and retry,"preserve draft and operation identity, no duplicate write",contract,LOCAL_SYNTHETIC_AI_OFF,EXACT_SNAPSHOT_REPLAY,PASS,b4faf14
+A15-06,A15,Tích hợp,keyboard and narrow viewport,"named controls, visible focus and no obstructed action",interaction,LOCAL_SYNTHETIC_AI_OFF,BROWSER_KEYBOARD_FOCUS_AX_360PX,PASS,39b1fb9
+A16-01,A16,Audit,valid workflow,filter actor subject action and export same IDs,browser-db,LOCAL_SYNTHETIC_AI_OFF,WORKFLOW_ASSERTIONS_PASS,PASS,b4faf14
+A16-02,A16,Audit,denied principal,no data and no mutation,browser-db,LOCAL_SYNTHETIC_AI_OFF,DENIED,PASS,b4faf14
+A16-03,A16,Audit,stale or revoked state,refuse stale mutation or refresh read with explicit state,browser-db,LOCAL_SYNTHETIC_AI_OFF,REVOKED_DENIED,PASS,b4faf14
+A16-04,A16,Audit,no matching records,empty or null without fabricated metrics,contract,LOCAL_SYNTHETIC_AI_OFF,EMPTY_NULL,PASS,b4faf14
+A16-05,A16,Audit,lost response and retry,"preserve draft and operation identity, no duplicate write",contract,LOCAL_SYNTHETIC_AI_OFF,EXACT_SNAPSHOT_REPLAY,PASS,b4faf14
+A16-06,A16,Audit,keyboard and narrow viewport,"named controls, visible focus and no obstructed action",interaction,LOCAL_SYNTHETIC_AI_OFF,BROWSER_KEYBOARD_FOCUS_AX_360PX,PASS,39b1fb9
+A17-01,A17,Cài đặt,valid workflow,read effective grants and immutable runtime flags,browser-db,LOCAL_SYNTHETIC_AI_OFF,WORKFLOW_ASSERTIONS_PASS,PASS,b4faf14
+A17-02,A17,Cài đặt,denied principal,no data and no mutation,browser-db,LOCAL_SYNTHETIC_AI_OFF,DENIED,PASS,b4faf14
+A17-03,A17,Cài đặt,stale or revoked state,refuse stale mutation or refresh read with explicit state,browser-db,LOCAL_SYNTHETIC_AI_OFF,REVOKED_DENIED,PASS,b4faf14
+A17-04,A17,Cài đặt,no matching records,empty or null without fabricated metrics,contract,LOCAL_SYNTHETIC_AI_OFF,EMPTY_NULL,PASS,b4faf14
+A17-05,A17,Cài đặt,lost response and retry,"preserve draft and operation identity, no duplicate write",contract,LOCAL_SYNTHETIC_AI_OFF,EXACT_SNAPSHOT_REPLAY,PASS,b4faf14
+A17-06,A17,Cài đặt,keyboard and narrow viewport,"named controls, visible focus and no obstructed action",interaction,LOCAL_SYNTHETIC_AI_OFF,BROWSER_KEYBOARD_FOCUS_AX_360PX,PASS,39b1fb9

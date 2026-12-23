@@ -34,8 +34,8 @@ def free_port():
         return sock.getsockname()[1]
 
 
-@pytest.mark.parametrize("provider",["scripted","context","reference"])
-def test_browser_through_real_api_and_postgres(db,provider):
+@pytest.mark.parametrize("provider",["scripted","context","reference","b09","b09-facts"])
+def test_browser_through_real_api_and_postgres(db,provider,monkeypatch):
     admin,runtime=db
     root=Path(__file__).resolve().parents[1]
     vite=root/"frontend/node_modules/vite/bin/vite.js"
@@ -67,6 +67,16 @@ def test_browser_through_real_api_and_postgres(db,provider):
         analysis_service=analysis,case_access_service=CaseAccessService(store),
         assessment_service=CaseAssessmentService(store,analysis),
         core_session_service=CoreSessionService(PostgresCoreSessionStore(runtime),session))
+    if provider.startswith("b09"):
+        from eng01.bootstrap import create_application
+        if provider == "b09-facts":
+            from eng01.application import b06_service
+            monkeypatch.setattr("eng01.bootstrap.reference_service",
+                                lambda store, knowledge, **options: b06_service(store,knowledge=knowledge))
+        u=runtime.url
+        app=create_application(settings_override=Settings(_env_file=None,db_host=u.host,db_port=u.port,
+            db_user=u.username,db_name=u.database,db_password=u.password,core_sessions=True,
+            agent_verification=True,agent_knowledge_preview=False))
     sock=socket.socket();sock.bind(("127.0.0.1",0))
     api_port=sock.getsockname()[1]
     server=uvicorn.Server(uvicorn.Config(app,host="127.0.0.1",port=api_port,log_level="error",access_log=False))
@@ -88,7 +98,7 @@ def test_browser_through_real_api_and_postgres(db,provider):
         system_keys={"PATH","PATHEXT","SYSTEMROOT","WINDIR","COMSPEC","USERPROFILE","LOCALAPPDATA","APPDATA",
                      "TEMP","TMP","HOMEDRIVE","HOMEPATH","PROGRAMFILES","PROGRAMFILES(X86)","SYSTEMDRIVE"}
         env={k:v for k,v in os.environ.items() if k.upper() in system_keys}
-        env.update(ENG01_API_TARGET=f"http://127.0.0.1:{api_port}",
+        env.update(ENG01_B09_FACTS=str(provider=="b09-facts").lower(),ENG01_API_TARGET=f"http://127.0.0.1:{api_port}",
                    ENG01_VITE_CACHE=str(output/"vite-cache"),
                    ENG01_WORKBENCH_URL=f"http://127.0.0.1:{vite_port}",
                    ENG01_BROWSER_ARTIFACTS=str(output),ENG01_E2E_TOKEN=credential,ENG01_E2E_REQUEST=request_id,ENG01_E2E_CONTEXT=str(provider in ("context","reference")).lower(),ENG01_E2E_REFERENCE=str(provider=="reference").lower())
@@ -102,10 +112,19 @@ def test_browser_through_real_api_and_postgres(db,provider):
                     assert process.poll() is None,"Vite failed; see private harness log"
                     time.sleep(.05)
             else:raise AssertionError("Vite did not become ready")
-            run=subprocess.run([node,"tests/core-real-browser.mjs"],cwd=root/"frontend",env=env,
+            run=subprocess.run([node,"tests/delivery-user-browser.mjs" if provider.startswith("b09") else "tests/core-real-browser.mjs"],cwd=root/"frontend",env=env,
                 capture_output=True,text=True,encoding="utf8",timeout=70)
         (output/"browser.txt").write_text(run.stdout+run.stderr,encoding="utf8")
         assert run.returncode==0,run.stdout+run.stderr
+        if provider.startswith("b09"):
+            report=json.loads((output/"observations.json").read_text("utf8"))
+            if provider=="b09-facts":
+                assert report["fact_changed"]
+                return
+            with admin.connect() as c:
+                assert c.execute(text("SELECT count(*) FROM case_assessments WHERE principal_id=CAST(:owner AS uuid)"),{"owner":owner}).scalar_one()==3
+                assert c.execute(text("SELECT count(*) FROM core_commands WHERE request_id=:r"),{"r":report["request"]}).scalar_one()==2
+            return
         with admin.connect() as c:
             assert c.execute(text("SELECT count(*) FROM core_commands WHERE request_id=:r"),{"r":request_id}).scalar_one()==3
             snapshot=c.execute(text("SELECT snapshot FROM core_sessions WHERE request_id=:r"),{"r":request_id}).scalar_one()

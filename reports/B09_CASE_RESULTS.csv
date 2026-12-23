@@ -1,0 +1,61 @@
+id,mode,setup,action,expected,evidence,commit,observed
+U01-01,browser-db,"local, synthetic, AI off",empty submit,required error,delivery-user-browser.mjs,c1e72e5,PASS
+U01-02,browser-db,"local, synthetic, AI off",connect,owner session,delivery-user-browser.mjs,c1e72e5,PASS
+U01-03,browser-db,"local, synthetic, AI off",compose speaker,name retained,delivery-user-browser.mjs,c1e72e5,PASS
+U01-04,browser-db,"local, synthetic, AI off",add link,second input,delivery-user-browser.mjs,c1e72e5,PASS
+U01-05,browser-db,"local, synthetic, AI off",double submit,one intake,delivery-user-browser.mjs,c1e72e5,PASS
+U01-06,browser-db,"local, synthetic, AI off",read timeline,originals exact,delivery-user-browser.mjs,c1e72e5,PASS
+U01-07,contract,"local, synthetic, AI off",10001 points,reject,product-api.test.ts,c1e72e5,PASS
+U01-08,contract,"local, synthetic, AI off",17 URLs,reject,product-api.test.ts,c1e72e5,PASS
+U01-09,contract,"local, synthetic, AI off",simulated event,provenance retained,product-api.test.ts,c1e72e5,PASS
+U01-10,contract,"local, synthetic, AI off",snapshot,text and URL linked,product-api.test.ts,c1e72e5,PASS
+U01-11,interaction,"local, synthetic, AI off",mobile entry,fits,delivery-user-browser.mjs,c1e72e5,PASS
+U01-12,interaction,"local, synthetic, AI off",keyboard,reachable submit,delivery-user-browser.mjs,c1e72e5,PASS
+U02-01,browser-db,"local, synthetic, AI off",question,correct target,delivery-user-browser.mjs,c1e72e5,PASS
+U02-02,browser-db,"local, synthetic, AI off",turn counter,server values,delivery-user-browser.mjs,c1e72e5,PASS
+U02-03,browser-db,"local, synthetic, AI off",defer,no turn,delivery-user-browser.mjs,c1e72e5,PASS
+U02-04,browser-db,"local, synthetic, AI off",reopen,same question,delivery-user-browser.mjs,c1e72e5,PASS
+U02-05,browser-db,"local, synthetic, AI off",answer unknown,one write,delivery-user-browser.mjs,c1e72e5,PASS
+U02-06,browser-db,"local, synthetic, AI off",reload,updated version,delivery-user-browser.mjs,c1e72e5,PASS
+U02-07,contract,"local, synthetic, AI off",stale response,ignored,product-api.test.ts,c1e72e5,PASS
+U02-08,contract,"local, synthetic, AI off",conflict,keep current draft,product-api.test.ts,c1e72e5,PASS
+U02-09,contract,"local, synthetic, AI off",withdraw fact,identified by ID,product-api.test.ts,c1e72e5,PASS
+U02-10,contract,"local, synthetic, AI off",skip,distinct answer,product-api.test.ts,c1e72e5,PASS
+U02-11,interaction,"local, synthetic, AI off",keyboard,focus prompt,delivery-user-browser.mjs,c1e72e5,PASS
+U02-12,interaction,"local, synthetic, AI off",narrow,visible answers,delivery-user-browser.mjs,c1e72e5,PASS
+U03-01,browser-db,"local, synthetic, AI off",report,test label,delivery-user-browser.mjs,c1e72e5,PASS
+U03-02,browser-db,"local, synthetic, AI off",target,correct state,delivery-user-browser.mjs,c1e72e5,PASS
+U03-03,browser-db,"local, synthetic, AI off",reason,visible,delivery-user-browser.mjs,c1e72e5,PASS
+U03-04,browser-db,"local, synthetic, AI off",evidence,exact source,delivery-user-browser.mjs,c1e72e5,PASS
+U03-05,browser-db,"local, synthetic, AI off",original,unchanged,delivery-user-browser.mjs,c1e72e5,PASS
+U03-06,browser-db,"local, synthetic, AI off",version,matches DB,delivery-user-browser.mjs,c1e72e5,PASS
+U03-07,contract,"local, synthetic, AI off",HIGH provisional,no final,product-api.test.ts,c1e72e5,PASS
+U03-08,contract,"local, synthetic, AI off",no risk,no zero,product-api.test.ts,c1e72e5,PASS
+U03-09,contract,"local, synthetic, AI off",reference,separate from proof,product-api.test.ts,c1e72e5,PASS
+U03-10,contract,"local, synthetic, AI off",emoji,exact highlight,product-api.test.ts,c1e72e5,PASS
+U03-11,interaction,"local, synthetic, AI off",mobile,no overflow,delivery-user-browser.mjs,c1e72e5,PASS
+U03-12,interaction,"local, synthetic, AI off",keyboard,open evidence,delivery-user-browser.mjs,c1e72e5,PASS
+U04-01,browser-db,"local, synthetic, AI off",history,own row,delivery-user-browser.mjs,c1e72e5,PASS
+U04-02,browser-db,"local, synthetic, AI off",open,correct revision,delivery-user-browser.mjs,c1e72e5,PASS
+U04-03,browser-db,"local, synthetic, AI off",edit,preserve original,delivery-user-browser.mjs,c1e72e5,PASS
+U04-04,browser-db,"local, synthetic, AI off",cancel edit,no writes,delivery-user-browser.mjs,c1e72e5,PASS
+U04-05,browser-db,"local, synthetic, AI off",logout,clear private data,delivery-user-browser.mjs,c1e72e5,PASS
+U04-06,browser-db,"local, synthetic, AI off",reload,no token,delivery-user-browser.mjs,c1e72e5,PASS
+U04-07,contract,"local, synthetic, AI off",expired,deny open,product-api.test.ts,c1e72e5,PASS
+U04-08,contract,"local, synthetic, AI off",late after logout,ignored,product-api.test.ts,c1e72e5,PASS
+U04-09,contract,"local, synthetic, AI off",wrong export,reject,product-api.test.ts,c1e72e5,PASS
+U04-10,contract,"local, synthetic, AI off",retry,same key,product-api.test.ts,c1e72e5,PASS
+U04-11,interaction,"local, synthetic, AI off",mobile,reachable history,delivery-user-browser.mjs,c1e72e5,PASS
+U04-12,interaction,"local, synthetic, AI off",keyboard,select row,delivery-user-browser.mjs,c1e72e5,PASS
+U05-01,browser-db,"local, synthetic, AI off",guide,instructions,delivery-user-browser.mjs,c1e72e5,PASS
+U05-02,browser-db,"local, synthetic, AI off",limitations,simulation,delivery-user-browser.mjs,c1e72e5,PASS
+U05-03,browser-db,"local, synthetic, AI off",privacy,retention,delivery-user-browser.mjs,c1e72e5,PASS
+U05-04,browser-db,"local, synthetic, AI off",capability,truthful,delivery-user-browser.mjs,c1e72e5,PASS
+U05-05,browser-db,"local, synthetic, AI off",back,intact navigation,delivery-user-browser.mjs,c1e72e5,PASS
+U05-06,browser-db,"local, synthetic, AI off",no provider,no remote requests,delivery-user-browser.mjs,c1e72e5,PASS
+U05-07,contract,"local, synthetic, AI off",unavailable,no readiness,product-api.test.ts,c1e72e5,PASS
+U05-08,contract,"local, synthetic, AI off",URL,no active link,product-api.test.ts,c1e72e5,PASS
+U05-09,contract,"local, synthetic, AI off",untrusted HTML,plain text,product-api.test.ts,c1e72e5,PASS
+U05-10,contract,"local, synthetic, AI off",unknown route,input,product-api.test.ts,c1e72e5,PASS
+U05-11,interaction,"local, synthetic, AI off",zoom,readable,delivery-user-browser.mjs,c1e72e5,PASS
+U05-12,interaction,"local, synthetic, AI off",screen reader,real spoken labels,"Owner-approved later improvement; original execution BLOCKED, Windows automation kernel os error 3",c1e72e5,DEFERRED

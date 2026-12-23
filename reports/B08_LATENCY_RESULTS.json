@@ -1,0 +1,45 @@
+{
+  "source_commit": "ea02df4",
+  "protocol": {
+    "scope": "SOFTWARE_INTERNAL_NON_MODEL_API",
+    "total": 1000,
+    "concurrency": 2,
+    "batches": 100,
+    "per_batch": 10,
+    "warmup": 20,
+    "bootstrap_resamples": 1000,
+    "seed": 20261221,
+    "threshold_ms": 500,
+    "bound": "ONE_SIDED_95_CLUSTER_BOOTSTRAP_P95",
+    "corpus": "one authenticated CORE snapshot,one batch,1000 synthetic operational records,actual PostgreSQL",
+    "mix": {
+      "capabilities": 200,
+      "core_read": 200,
+      "core_timeline": 200,
+      "batch_read": 100,
+      "batch_list": 100,
+      "ops_summary": 100,
+      "invalid_input": 100
+    },
+    "expected_status": {
+      "invalid_input": 422,
+      "other": 200
+    },
+    "exclusions": [
+      "provider/model inference",
+      "batch queue wait"
+    ],
+    "failures": "retain every measured request including errors; mismatched status is a failure, never discarded"
+  },
+  "p95_ms": 49.276799996732734,
+  "upper_95_ms": 50.48390000229119,
+  "max_ms": 147.1997000007832,
+  "status_mismatch_indices": [],
+  "trace_unavailable": 0,
+  "hardware": {
+    "platform": "Windows-11-10.0.22621-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "logical_cpus": 12
+  },
+  "status": "PASS"
+}

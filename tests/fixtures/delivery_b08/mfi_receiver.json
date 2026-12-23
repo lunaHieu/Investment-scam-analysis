@@ -1,0 +1,759 @@
+{
+  "source": "docs/context/mfi/MFI_04_Architecture_v0.9_embedded.md",
+  "source_sha256_lf": "d43b66402a391f2b269297f585e8c1f99b4a9e160bd9a479a503d62c0228ea7b",
+  "components": {
+    "schemas": {
+      "AnalysisChannel": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Một kênh. Chỉ COMPLETED/DEGRADED có score và priority. Mọi trạng thái khác, kể cả ABSTAINED: score_type/score/priority/threshold/audio/forgery_category = null, evidence/attributions = [].",
+        "properties": {
+          "engine": {
+            "enum": [
+              "ENG-01",
+              "ENG-02",
+              "ENG-03"
+            ]
+          },
+          "status": {
+            "enum": [
+              "NOT_SUBMITTED",
+              "QUEUED",
+              "RUNNING",
+              "COMPLETED",
+              "DEGRADED",
+              "ABSTAINED",
+              "UNAVAILABLE",
+              "ERROR",
+              "OUT_OF_SCOPE"
+            ]
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "enum": [
+                  "B0",
+                  "B1",
+                  "B3",
+                  "TEXT",
+                  "URL_CONTEXT",
+                  "AUDIO_VISUAL",
+                  "VISUAL_ONLY",
+                  "AUDIO_ONLY"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "enum": [
+                  "LOW",
+                  "MEDIUM",
+                  "HIGH"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "score_type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "calibrated_probability",
+                  "suspicion_score"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "threshold": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "audio": {
+            "anyOf": [
+              {
+                "enum": [
+                  "EVALUATED",
+                  "NOT_EVALUATED"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "forgery_category": {
+            "anyOf": [
+              {
+                "enum": [
+                  "REAL_VIDEO_REAL_AUDIO",
+                  "FAKE_VIDEO_REAL_AUDIO",
+                  "REAL_VIDEO_FAKE_AUDIO",
+                  "FAKE_VIDEO_FAKE_AUDIO"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "latency_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            }
+          },
+          "attributions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Attribution"
+            }
+          }
+        },
+        "required": [
+          "engine",
+          "status",
+          "mode",
+          "priority",
+          "score_type",
+          "score",
+          "threshold",
+          "model_version",
+          "audio",
+          "forgery_category",
+          "latency_ms",
+          "reason",
+          "warnings",
+          "evidence",
+          "attributions"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "NOT_SUBMITTED",
+                    "QUEUED",
+                    "RUNNING",
+                    "UNAVAILABLE",
+                    "ERROR",
+                    "OUT_OF_SCOPE",
+                    "ABSTAINED"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "priority": {
+                  "type": "null"
+                },
+                "score": {
+                  "type": "null"
+                },
+                "score_type": {
+                  "type": "null"
+                },
+                "threshold": {
+                  "type": "null"
+                },
+                "forgery_category": {
+                  "type": "null"
+                },
+                "audio": {
+                  "type": "null"
+                },
+                "evidence": {
+                  "maxItems": 0
+                },
+                "attributions": {
+                  "maxItems": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "engine": {
+                  "const": "ENG-01"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "mode": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "TEXT",
+                        "URL_CONTEXT"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "audio": {
+                  "type": "null"
+                },
+                "forgery_category": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "engine": {
+                  "const": "ENG-02"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "mode": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "B0",
+                        "B1",
+                        "B3"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "audio": {
+                  "type": "null"
+                },
+                "forgery_category": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "engine": {
+                  "const": "ENG-03"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "mode": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "AUDIO_VISUAL",
+                        "VISUAL_ONLY",
+                        "AUDIO_ONLY"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "mode": {
+                  "const": "VISUAL_ONLY"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "engine": {
+                  "const": "ENG-03"
+                },
+                "audio": {
+                  "const": "NOT_EVALUATED"
+                },
+                "forgery_category": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "mode": {
+                  "const": "AUDIO_ONLY"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "engine": {
+                  "const": "ENG-03"
+                },
+                "audio": {
+                  "const": "EVALUATED"
+                },
+                "forgery_category": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "forgery_category": {
+                  "type": "string"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "engine": {
+                  "const": "ENG-03"
+                },
+                "mode": {
+                  "const": "AUDIO_VISUAL"
+                },
+                "audio": {
+                  "const": "EVALUATED"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "score_type": {
+                  "const": "calibrated_probability"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "engine": {
+                  "const": "ENG-01"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "score_type": {
+                  "const": "calibrated_probability"
+                },
+                "status": {
+                  "enum": [
+                    "COMPLETED",
+                    "DEGRADED",
+                    "ABSTAINED"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "score_type": {
+                  "const": "suspicion_score"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "engine": {
+                  "enum": [
+                    "ENG-02",
+                    "ENG-03"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "COMPLETED",
+                    "DEGRADED"
+                  ]
+                },
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "score_type": {
+                  "type": "null"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "score": {
+                  "type": "null"
+                },
+                "threshold": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "engine": {
+                  "const": "ENG-01"
+                },
+                "status": {
+                  "enum": [
+                    "COMPLETED",
+                    "DEGRADED"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "TEXT",
+                    "URL_CONTEXT"
+                  ]
+                },
+                "score_type": {
+                  "const": "calibrated_probability"
+                },
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "priority": {
+                  "enum": [
+                    "LOW",
+                    "MEDIUM",
+                    "HIGH"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "engine": {
+                  "const": "ENG-02"
+                },
+                "status": {
+                  "enum": [
+                    "COMPLETED",
+                    "DEGRADED"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "B0",
+                    "B1",
+                    "B3"
+                  ]
+                },
+                "score_type": {
+                  "const": "suspicion_score"
+                },
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "priority": {
+                  "enum": [
+                    "LOW",
+                    "MEDIUM",
+                    "HIGH"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "engine": {
+                  "const": "ENG-03"
+                },
+                "status": {
+                  "enum": [
+                    "COMPLETED",
+                    "DEGRADED"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "AUDIO_VISUAL",
+                    "VISUAL_ONLY",
+                    "AUDIO_ONLY"
+                  ]
+                },
+                "score_type": {
+                  "const": "suspicion_score"
+                },
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "priority": {
+                  "enum": [
+                    "LOW",
+                    "MEDIUM",
+                    "HIGH"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "mode": {
+                  "const": "AUDIO_VISUAL"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "audio": {
+                  "const": "EVALUATED"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Evidence": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "XAI Tầng 1 — Bằng chứng quan sát trực tiếp trong dữ liệu đầu vào, gắn chặt với source_id và vị trí định vị loc.",
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "loc": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "start_char": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end_char": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "start_sec": {
+                "type": "number",
+                "minimum": 0
+              },
+              "end_sec": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "stream": {
+                "enum": [
+                  "VISUAL",
+                  "AUDIO"
+                ]
+              }
+            },
+            "dependentRequired": {
+              "start_char": [
+                "end_char"
+              ],
+              "end_char": [
+                "start_char"
+              ],
+              "start_sec": [
+                "end_sec"
+              ],
+              "end_sec": [
+                "start_sec"
+              ]
+            }
+          }
+        },
+        "required": [
+          "evidence_id",
+          "source_id",
+          "label",
+          "detail",
+          "loc"
+        ]
+      },
+      "Attribution": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "XAI Tầng 2 — Đóng góp đặc trưng/vùng chú ý từ mô hình (TF-IDF weights, SHAP, Grad-CAM), liên kết hai chiều về Tầng 1 qua evidence_ids và luôn kèm giới hạn kỹ thuật (limitation).",
+        "properties": {
+          "attribution_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            }
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "value_label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "limitation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "attribution_id",
+          "evidence_ids",
+          "method",
+          "label",
+          "value_label",
+          "limitation"
+        ]
+      }
+    }
+  }
+}

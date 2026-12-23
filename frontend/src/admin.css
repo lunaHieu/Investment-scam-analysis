@@ -1,0 +1,16 @@
+.admin-layout{display:grid;grid-template-columns:245px minmax(0,1fr);max-width:1440px;margin:auto}
+.admin-layout>nav{display:flex;flex-direction:column;align-items:stretch;padding:20px;gap:5px}
+.admin-layout>nav button{text-align:left}
+.admin-layout>main{width:94%;padding:24px 0}
+.admin-records{display:grid;gap:6px;margin:20px 0}
+.admin-records>button{display:grid;grid-template-columns:2fr 1fr 2fr;gap:10px;text-align:left}
+.admin pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:400px;overflow:auto;font-size:14px}
+.admin dl>div{padding:10px 0;border-bottom:1px solid #d5dfe3}.admin dt{font-weight:600}.admin dd{margin:4px 0}
+.admin section>button{margin:6px 8px 6px 0}.admin section>label{margin:14px 0}
+@media(max-width:767px){.admin-layout{display:block}.admin-layout>nav{display:grid;grid-template-columns:1fr 1fr;max-height:240px;overflow:auto}.admin-records>button{grid-template-columns:1fr}.admin-layout>nav button{font-size:13px}}
+
+.admin-menu{display:none}
+.admin-layout>nav section{margin-bottom:12px}
+.admin-layout>nav h2{font-size:13px;color:#486172;margin:12px 10px 5px;text-transform:uppercase;letter-spacing:.03em}
+.admin-layout>nav button{display:block;width:100%;margin-bottom:4px}
+@media(max-width:767px){.admin-menu{display:block;margin:12px 3%}.admin-layout>nav{display:none}.admin-layout>nav.is-open{display:grid;grid-template-columns:1fr;max-height:45vh;overflow:auto}.admin-layout>nav button{font-size:15px}}

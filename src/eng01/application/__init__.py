@@ -1,6 +1,7 @@
 """Public use-case facade. HTTP adapters import this boundary only."""
 from eng01.domain import ModelUnavailableError
-from .services import AnalysisService, HealthService
+from .services import AnalysisService
+from .health import HealthService
 from .ports import AnalysisUnavailableError, KnowledgeUnavailableError, UnsupportedProfileError
 from .knowledge import AgentKnowledgeService, KnowledgeEmbeddingAttemptError, TracedKnowledgeRetrieval
 
@@ -38,3 +39,14 @@ from .llm_explanation import LlmExplanationService,make_llm_explanation_factory
 from .core_llm_explanation import CoreLlmExplanationPort
 from .llm_ports import ProviderCallFailure
 from .provider_resilience import ProviderGate,ResiliencePolicy
+from .capabilities import CapabilityService,ComponentRuntime
+from .runtime_registry import RuntimeRegistry,RuntimeBinding
+from .backend_errors import BackendError
+from .release_admin import ReleaseAdminService
+from .batch import BatchService,BatchWorker
+from .operations import OperationsService
+from .managed_knowledge import ManagedKnowledgeRetriever
+from .mfi_client import MfiAnalysisClient
+from .operation_budget import operation_deadline
+
+from .admin_workbench import AdminWorkbenchService

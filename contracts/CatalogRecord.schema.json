@@ -1,0 +1,63 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "enum": [
+        "model",
+        "evaluation",
+        "data",
+        "policy",
+        "integration"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[A-Za-z0-9_.:-]{1,160}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "provenance": {
+      "enum": [
+        "ACTUAL",
+        "SYNTHETIC"
+      ],
+      "title": "Provenance",
+      "type": "string"
+    },
+    "rights_record": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Rights Record",
+      "type": "string"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    },
+    "artifact_inspection": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Artifact Inspection"
+    }
+  },
+  "required": [
+    "kind",
+    "id",
+    "provenance",
+    "rights_record",
+    "metadata"
+  ],
+  "title": "CatalogRecord",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

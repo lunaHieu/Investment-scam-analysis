@@ -55,3 +55,11 @@ from .agent_runtime import ToolCallRequest, ToolCallReceipt, ToolResult
 from .agent_runtime import CoreFactUpdate
 from .llm_generation import (AllowedClaim, GroundedGenerationRequest, GroundedExplanationDraft, GenerationResponse, GenerationAttempt)
 from .llm_generation import CoreExplain,CoreExplanationReceipt
+from .release_admin import ReleaseMutation,ReleaseReceipt,KnowledgeReleaseDraft,KnowledgeDraftDocument
+from .batch import BatchReceipt,OperationsFilter
+from .mfi import AnalysisChannel,MfiEvidence,MfiAttribution,MfiTextLocator
+from .capabilities import RuntimeDescriptor
+from .capabilities import CapabilityResponse
+from .batch import BatchDetail,BatchList,BatchRowResult,BatchRowReceipt,OperationsPage,OperationSpan
+
+from .admin_workbench import AdminQuery,AdminPage,CatalogRecord,PolicyComparison

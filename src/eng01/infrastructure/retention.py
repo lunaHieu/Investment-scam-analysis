@@ -11,6 +11,8 @@ def sweep(engine,batch_size=100):
     if type(batch_size) is not int or not 1<=batch_size<=1000:raise ValueError('Batch size must be 1..1000')
     with engine.begin() as c:
         result = c.execute(text('SELECT eng01_purge_expired(:size)'), {'size': batch_size}).scalar_one()
+        if c.execute(text("SELECT to_regprocedure('public.eng01_backend_purge(integer)') IS NOT NULL")).scalar_one():
+            result.update(c.execute(text('SELECT eng01_backend_purge(:size)'),{'size':batch_size}).scalar_one())
         if c.execute(text("SELECT to_regprocedure('public.eng01_core_purge_expired(integer)') IS NOT NULL")).scalar_one():
             result["core_sessions_deleted"] = c.execute(
                 text("SELECT public.eng01_core_purge_expired(:size)"), {"size": batch_size}).scalar_one()

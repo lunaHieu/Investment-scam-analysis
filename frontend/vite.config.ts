@@ -10,6 +10,7 @@ export default defineConfig(({ mode }) => {
       host: '127.0.0.1', port: 5173, strictPort: true,
       proxy: {
         '/api': { target: env.ENG01_API_TARGET || 'http://127.0.0.1:8001', changeOrigin: false },
+        '/internal/v1/admin': { target: env.ENG01_API_TARGET || 'http://127.0.0.1:8001', changeOrigin: false },
         '/internal/v1/core': { target: env.ENG01_API_TARGET || 'http://127.0.0.1:8001', changeOrigin: false },
       },
     },

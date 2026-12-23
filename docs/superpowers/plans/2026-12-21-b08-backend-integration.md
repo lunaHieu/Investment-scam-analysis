@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. Thực hiện native trọn block; một review toàn nhánh ở cuối, không giao implementation sang nhiều agent.
 
-**Status:** PROPOSED — chờ chủ dự án duyệt. Chỉ lập kế hoạch; chưa sửa runtime, tạo migration, chạy DB hoặc gọi API ngoài.
+**Status:** APPROVED · B08_SOFTWARE_VERIFIED. [Bằng chứng và các điều chỉnh](../../../reports/B08_IMPLEMENTATION.md). MFI_LIVE_NOT_RUN.
 
 **Goal:** Hoàn thiện B08.01–06 thành một backend có hợp đồng rõ, composition theo release, capability thực, quản trị có quyền, batch bền vững, retention/trace và adapter MFI có kiểm chứng.
 
@@ -87,42 +87,42 @@ Endpoint mới dự kiến: `GET /api/v1/scam/capabilities`; admin release/KN tr
 
 ### B08.01 — Contract/capability/release mapping
 
-- [ ] Lập ma trận analyze/intake/assessment/CORE/legacy: request/response/profile, version, owner, error, missing component, provenance. Giữ đường cũ tương thích; chỉ các API mới dùng envelope/version mới nếu cần.
-- [ ] Khóa fixture **72 ca phần mềm =6 nhóm×12 ca** cùng expected/evidence/config/hash trước chạy candidate. Đây là nhãn tác giả cho logic; không gọi là gold human/model quality. Thêm assertions/parametrized boundary ngoài72 khi cần tái hiện lỗi.
-- [ ] RED `tests/test_b08_capabilities.py`: OFF không instantiate provider; configured missing→UNAVAILABLE; experimental≠productionREADY; lexical khác dense; gate thiếu approval chặn; manifest/hash mismatch; health không có network; response cũ không thêm trường lạ.
-- [ ] Implement registry/capability tại bootstrap và schema. GREEN pytest file trên, architecture, export27 baseline+các DTO mới; kiểm consumer compatibility. Commit contract/capability riêng.
+- [x] Lập ma trận analyze/intake/assessment/CORE/legacy: request/response/profile, version, owner, error, missing component, provenance. Giữ đường cũ tương thích; chỉ các API mới dùng envelope/version mới nếu cần.
+- [x] Khóa fixture **72 ca phần mềm =6 nhóm×12 ca** cùng expected/evidence/config/hash trước chạy candidate. Đây là nhãn tác giả cho logic; không gọi là gold human/model quality. Thêm assertions/parametrized boundary ngoài72 khi cần tái hiện lỗi.
+- [x] RED `tests/test_b08_capabilities.py`: OFF không instantiate provider; configured missing→UNAVAILABLE; experimental≠productionREADY; lexical khác dense; gate thiếu approval chặn; manifest/hash mismatch; health không có network; response cũ không thêm trường lạ.
+- [x] Implement registry/capability tại bootstrap và schema. GREEN pytest file trên, architecture, export27 baseline+các DTO mới; kiểm consumer compatibility. Commit contract/capability riêng.
 
 ### B08.02 — Runtime theo release và quyền xuyên API
 
-- [ ] RED `tests/test_b08_runtime.py`, `tests/test_b08_runtime_postgres.py`: foreign owner, token TTL/revoked, stale revision, cùng case_id khác owner, restart/replay, concurrent write, missing dependency, HIGH/MEDIUM+ML OFF, reference≠verified.
-- [ ] Ghép factory qua registry; giữ request/snapshot/release binding. Quyền được kiểm trước truy cập nội dung/vector/tool; không sửa P1 bằng dữ kiện mới, không đổi assessment khi chỉ xem/giải thích.
-- [ ] GREEN HTTP+PG trên DB riêng và hồi quy B02/B06/B07. Kiểm0 LLM send; classifier/dense/rules mặc địnhOFF. Commit runtime riêng.
+- [x] RED `tests/test_b08_runtime.py`, `tests/test_b08_runtime_postgres.py`: foreign owner, token TTL/revoked, stale revision, cùng case_id khác owner, restart/replay, concurrent write, missing dependency, HIGH/MEDIUM+ML OFF, reference≠verified.
+- [x] Ghép factory qua registry; giữ request/snapshot/release binding. Quyền được kiểm trước truy cập nội dung/vector/tool; không sửa P1 bằng dữ kiện mới, không đổi assessment khi chỉ xem/giải thích.
+- [x] GREEN HTTP+PG trên DB riêng và hồi quy B02/B06/B07. Kiểm0 LLM send; classifier/dense/rules mặc địnhOFF. Commit runtime riêng.
 
 ### B08.03 — Governance nguồn/KN/release
 
-- [ ] RED `tests/test_b08_release_admin_postgres.py`: role giả/client actor bị bác; tự duyệt bị bác; payload đổi sau review; CAS conflict; source quyền hết hạn; revoke cạnh publish/retrieval; rollback không hồi sinh source revoked; public release không bật runtime.
-- [ ] Migration registry/grants mới, adapter/use case/router admin. Dùng scope/actor từ principal server và DB transaction, tái sử dụng knowledge functions hiện có với wrapper phân quyền; không chấp nhận reviewer string của client là bằng chứng duyệt.
-- [ ] GREEN lifecycle thật qua HTTP/PG; upgrade từ0015, downgrade riêng rồi nâng lại; readiness lỗi khi function/table bắt buộc thiếu. Commit migration/adapter và admin use case thành các khối dễ review.
+- [x] RED `tests/test_b08_release_admin_postgres.py`: role giả/client actor bị bác; tự duyệt bị bác; payload đổi sau review; CAS conflict; source quyền hết hạn; revoke cạnh publish/retrieval; rollback không hồi sinh source revoked; public release không bật runtime.
+- [x] Migration registry/grants mới, adapter/use case/router admin. Dùng scope/actor từ principal server và DB transaction, tái sử dụng knowledge functions hiện có với wrapper phân quyền; không chấp nhận reviewer string của client là bằng chứng duyệt.
+- [x] GREEN lifecycle thật qua HTTP/PG; upgrade từ0015, downgrade riêng rồi nâng lại; readiness lỗi khi function/table bắt buộc thiếu. Commit migration/adapter và admin use case thành các khối dễ review.
 
 ### B08.04 — Batch/job bền vững
 
-- [ ] RED `tests/test_b08_batch.py`, `tests/test_b08_batch_postgres.py`:100/101dòng,1MB/+1byte,UTF8/BOM/header/trùngrow_id, dòng lỗi, công thức CSV, idempotency cùng/khác body, quota, cancel, crash/restart, TTL, foreign export,0LLM.
-- [ ] Implement CSV parser hữu hạn, job/row store+worker, stable row idempotency và các endpoint. DB claim/row commit có lease/CAS; lỗi riêng dòng không rollback kết quả dòng khác. Quota đếm trong transaction, không chỉ tại router.
-- [ ] GREEN worker restart/commit race bằng process hoặc barrier kiểm soát trên PG thật; so digest kết quả dòng với single-request cùng cấu hình. Không gọi scorer thật hoặc chuyển missing component thành score0. Commit batch theo contract/store/worker/API khi từng phần kiểm được.
+- [x] RED `tests/test_b08_batch.py`, `tests/test_b08_batch_postgres.py`:100/101dòng,1MB/+1byte,UTF8/BOM/header/trùngrow_id, dòng lỗi, công thức CSV, idempotency cùng/khác body, quota, cancel, crash/restart, TTL, foreign export,0LLM.
+- [x] Implement CSV parser hữu hạn, job/row store+worker, stable row idempotency và các endpoint. DB claim/row commit có lease/CAS; lỗi riêng dòng không rollback kết quả dòng khác. Quota đếm trong transaction, không chỉ tại router.
+- [x] GREEN worker restart/commit race bằng process hoặc barrier kiểm soát trên PG thật; so digest kết quả dòng với single-request cùng cấu hình. Không gọi scorer thật hoặc chuyển missing component thành score0. Commit batch theo contract/store/worker/API khi từng phần kiểm được.
 
 ### B08.05 — Retention/trace/ops và restore
 
-- [ ] RED `tests/test_b08_operations.py`, `tests/test_b08_retention_postgres.py`: raw hết hạn trong khi batch chạy, xóa cạnh export/read, token hết hạn, trace lỗi input không lộ text, cùng filters→cùng counts, mẫu rỗng, restore bản chứa dữ liệu đã hết hạn không đọc lại được.
-- [ ] Nối trace theo phase; mở ops query có quyền; sweep dữ liệu B08 mới theo TTL. Chỉ lưu metadata hữu hạn, export được tạo lại theo quyền hiện hành. Kiểm audit không lộ token/payload trong lỗi DB và concurrency.
-- [ ] GREEN purge/cancel/export/cache, nâng/hạ toàn migration B08 và restore DB riêng; lưu log thô đã lược bí mật. Đo1000request không model, concurrency2,100batch đo, warmup20request riêng. Đề xuất OPS-01 p95 và cận trên95% bootstrap theo batch≤500ms (1.000resample,seed20261221); khóa trước route/input mix, tách mẫu đúng hợp đồng/lỗi/từ chối, không chỉ đo health hoặc bỏ request chậm; ghi máy/config/cohort/seed, không tính hàng đợi batch/LLM vào chỉ số này. Không đạt thì báo cổng hiệu năng chưa đạt, không nới ngưỡng.
-- [ ] Commit retention/trace riêng; vận hành dashboard frontend và hạ tầng backup production thuộc B10/B12.
+- [x] RED `tests/test_b08_operations.py`, `tests/test_b08_retention_postgres.py`: raw hết hạn trong khi batch chạy, xóa cạnh export/read, token hết hạn, trace lỗi input không lộ text, cùng filters→cùng counts, mẫu rỗng, restore bản chứa dữ liệu đã hết hạn không đọc lại được.
+- [x] Nối trace theo phase; mở ops query có quyền; sweep dữ liệu B08 mới theo TTL. Chỉ lưu metadata hữu hạn, export được tạo lại theo quyền hiện hành. Kiểm audit không lộ token/payload trong lỗi DB và concurrency.
+- [x] GREEN purge/cancel/export/cache, nâng/hạ toàn migration B08 và restore DB riêng; lưu log thô đã lược bí mật. Đo1000request không model, concurrency2,100batch đo, warmup20request riêng. Đề xuất OPS-01 p95 và cận trên95% bootstrap theo batch≤500ms (1.000resample,seed20261221); khóa trước route/input mix, tách mẫu đúng hợp đồng/lỗi/từ chối, không chỉ đo health hoặc bỏ request chậm; ghi máy/config/cohort/seed, không tính hàng đợi batch/LLM vào chỉ số này. Không đạt thì báo cổng hiệu năng chưa đạt, không nới ngưỡng.
+- [x] Commit retention/trace riêng; vận hành dashboard frontend và hạ tầng backup production thuộc B10/B12.
 
 ### B08.06 — Adapter MFI và nghiệm thu toàn block
 
-- [ ] RED `tests/test_b08_mfi.py`: đúng schema receiver được ghim; P1/P2 và calibrated_probability không đổi; ABSTAINED→score/score_type/priority/threshold=null,evidence/attributions=[]; emoji/dấu tổ hợp/UTF16/source-map; out-of-range offsets; foreign scope; missing probability;0LLM.
-- [ ] Implement pure mapper theo ADD-02 và wrapper client luôn include_explanation=false. Parse/validate schema receiver từ snapshot nhúng hiện có và lưu digest fixture; không tự đổi receiver schema cho hợp output. Không ép CORE RB score thành xác suất để xuất MFI. Nhánh chưa có calibrated result trả unavailable/error theo hợp đồng.
-- [ ] GREEN 72 ca và module regressions; chạy full non-integration, full PostgreSQL, architecture, contract export, FE typecheck/test/build/browser hiện có **trên git archive source commit**. Tắt biến live trong subprocess; kiểm campaign B07 giữ18/18/59400microUSD.
-- [ ] Một review fresh-context toàn nhánh; sửa Critical/Important bằng ca tái hiện, kiểm lại trên commit. Lưu reports/B08_IMPLEMENTATION.md, B08_VERIFICATION.json, B08_CASE_RESULTS.csv, API mapping, HANDOFF và backlog. Commit nhỏ, một báo cáo cuối, không push/merge tự động.
+- [x] RED `tests/test_b08_mfi.py`: đúng schema receiver được ghim; P1/P2 và calibrated_probability không đổi; ABSTAINED→score/score_type/priority/threshold=null,evidence/attributions=[]; emoji/dấu tổ hợp/UTF16/source-map; out-of-range offsets; foreign scope; missing probability;0LLM.
+- [x] Implement pure mapper theo ADD-02 và wrapper client luôn include_explanation=false. Parse/validate schema receiver từ snapshot nhúng hiện có và lưu digest fixture; không tự đổi receiver schema cho hợp output. Không ép CORE RB score thành xác suất để xuất MFI. Nhánh chưa có calibrated result trả unavailable/error theo hợp đồng.
+- [x] GREEN 72 ca và module regressions; chạy full non-integration, full PostgreSQL, architecture, contract export, FE typecheck/test/build/browser hiện có **trên git archive source commit**. Tắt biến live trong subprocess; kiểm campaign B07 giữ18/18/59400microUSD.
+- [x] Một review fresh-context toàn nhánh; sửa Critical/Important bằng ca tái hiện, kiểm lại trên commit. Lưu reports/B08_IMPLEMENTATION.md, B08_VERIFICATION.json, B08_CASE_RESULTS.csv, API mapping, HANDOFF và backlog. Commit nhỏ, một báo cáo cuối, không push/merge tự động.
 
 ## Review Focus
 
