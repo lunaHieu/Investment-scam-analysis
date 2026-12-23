@@ -92,7 +92,7 @@ class CoreTargetEvaluation:
     reference_facts: tuple[tuple[str, str, str, tuple[str, ...]], ...] = ()
     # Private session context for adapters only. Always self-declared.
     reported_answers: tuple[tuple[str, str], ...] = field(default=(), repr=False)
-    input_evidence: tuple[EvidenceRef, ...] = ()
+    input_evidence: tuple[EvidenceRef, ...] = field(default=(), compare=False)
 
 
 @dataclass(frozen=True)
