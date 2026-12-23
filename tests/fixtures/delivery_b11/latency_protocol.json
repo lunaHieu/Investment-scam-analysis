@@ -1,0 +1,34 @@
+{
+  "scope": "SOFTWARE_INTERNAL_NON_MODEL_API",
+  "total": 1000,
+  "concurrency": 2,
+  "batches": 100,
+  "per_batch": 10,
+  "warmup": 20,
+  "bootstrap_resamples": 1000,
+  "seed": 20261221,
+  "threshold_ms": 500,
+  "bound": "ONE_SIDED_95_CLUSTER_BOOTSTRAP_P95",
+  "corpus": "one authenticated CORE snapshot,one batch,1000 synthetic operational records,actual PostgreSQL",
+  "mix": {
+    "capabilities": 200,
+    "core_read": 200,
+    "core_timeline": 200,
+    "batch_read": 100,
+    "batch_list": 100,
+    "ops_summary": 50,
+    "invalid_input": 100,
+    "admin_summary": 50
+  },
+  "expected_status": {
+    "invalid_input": 422,
+    "other": 200
+  },
+  "exclusions": [
+    "provider/model inference",
+    "batch queue wait"
+  ],
+  "failures": "retain every measured request including errors; mismatched status is a failure, never discarded",
+  "max_unexpected_error_upper95": 0.01,
+  "input_bounds": "one CORE case, one batch, 1000 synthetic trace records; text <= 256 characters"
+}

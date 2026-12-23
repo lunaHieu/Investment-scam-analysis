@@ -92,6 +92,7 @@ class CoreTargetEvaluation:
     reference_facts: tuple[tuple[str, str, str, tuple[str, ...]], ...] = ()
     # Private session context for adapters only. Always self-declared.
     reported_answers: tuple[tuple[str, str], ...] = field(default=(), repr=False)
+    input_evidence: tuple[EvidenceRef, ...] = field(default=(), compare=False)
 
 
 @dataclass(frozen=True)
@@ -147,6 +148,16 @@ def _identity(value: str) -> str:
 
 
 def _action_units(text: str):
+    changes = list(re.finditer(r"\b(?:và|còn|nhưng|với)\s+(?=(?:gói|quỹ|dự án|khoản đầu tư)\s+[\w-]+)", text, re.IGNORECASE))
+    if changes:
+        previous = 0
+        for boundary in changes:
+            for left, right in _action_units(text[previous:boundary.start()]):
+                yield previous + left, previous + right
+            previous = boundary.end()
+        for left, right in _action_units(text[previous:]):
+            yield previous + left, previous + right
+        return
     """Keep a withdrawal block and its payment condition together, never a later exception."""
     boundaries = [0]
     for separator in re.finditer(
@@ -308,6 +319,7 @@ def evaluate_core_case(
             per_target[tid] = {
                 "rules": set(),
                 "evidence": [],
+                "input_evidence": [],
                 "evidence_keys": set(),
                 "missing": set(),
                 "no_fee": {},
@@ -351,7 +363,16 @@ def evaluate_core_case(
                 provenance=case_source.provenance,
             )
 
+            financial_content = bool(
+                _INVESTMENT_CONTEXT_RE.search(folded)
+                or _RETRACT_RE.search(folded)
+                or _EXTERNAL_PAY_RE.search(folded)
+                or re.search(r"\b(?:cam ket|bao lo|bao toan|loi nhuan|chuyen tien|nap tien|nop tien|tai khoan|co tuc|co phieu|chung chi)\b", folded)
+            )
+            if target_id == "DEFAULT_TARGET" and not financial_content:
+                continue
             bucket = _bucket(target_id, explicit_target)
+            bucket["input_evidence"].append(ev_ref)
             if _PROMOTER_ROLE_RE.search(folded):
                 bucket["rules"].add("OBS_R04")
 
@@ -520,6 +541,7 @@ def evaluate_core_case(
                 score=score,
                 rb_level=level,
                 evidence=tuple(bucket["evidence"]),
+                input_evidence=tuple(bucket["input_evidence"]),
                 missing_facts=tuple(sorted(bucket["missing"])),
                 has_immediate_payment=has_immediate,
                 has_unresolved_withdrawal_request=bucket["unresolved_request"],

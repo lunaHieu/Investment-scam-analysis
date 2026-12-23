@@ -1,0 +1,23 @@
+name: Internal software candidate (prepared offline Windows runner)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: eng01-internal-software
+  cancel-in-progress: false
+jobs:
+  software-internal:
+    runs-on: [self-hosted, Windows, X64, eng01-offline]
+    timeout-minutes: 120
+    steps:
+      - name: Verify prepared checkout and run pinned local pipeline
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $env:B11_PYTHON) { throw 'Configure the pinned existing B11_PYTHON on this runner.' }
+          & $env:B11_PYTHON scripts/check_b11.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+# No checkout/setup/download/upload action. Operator prepares exact GITHUB_SHA,
+# cached Node/Python/browser/image and Docker Desktop before dispatch.
+# CONFIGURED_NOT_RUN until a separately authorized remote execution exists.

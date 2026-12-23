@@ -65,6 +65,7 @@ class CoreSessionService:
                                         receipt=receipt,key_hash=key_hash)
                 _reference_dates(receipt.result)
                 return receipt
+            pilot_epoch=self.store.admit() if hasattr(self.store,"admit") else None
             if row["state_version"] != payload.expected_version:
                 raise CoreConflict()
             if row["snapshot"]:
@@ -95,6 +96,10 @@ class CoreSessionService:
             _reference_dates(result)
             receipt = CoreReceipt(state_version=row["state_version"] + 1, result=result)
             remember_scenario_receipt(session,key_hash,receipt)
+            if pilot_epoch is not None:
+                committed=self.store.commit_guarded(pilot_epoch,request_id,credential,key_hash,payload_hash,
+                    row["state_version"],freeze_session(session),receipt.model_dump(mode="json"))
+                return CoreReceipt.model_validate(committed)
             committed = self.store.commit(request_id, credential, key_hash, payload_hash,
                 row["state_version"], freeze_session(session), receipt.model_dump(mode="json"))
             return CoreReceipt.model_validate(committed)

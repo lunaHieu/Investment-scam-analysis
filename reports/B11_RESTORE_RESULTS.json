@@ -1,0 +1,44 @@
+{
+  "source_commit": "163bffdea49194be1b6fd2d9faadef18c2a62424",
+  "drills": [
+    {
+      "drill": 1,
+      "status": "PASS",
+      "elapsed_s": 2.267404999998689,
+      "snapshot_sha256": "47ad175e4167c4695497e202dfe7fe4efff43c8ea6a1256659ae47944f6cafbd",
+      "dump_sha256": "18b93e1eac164643823fb0ec28d975fb009054308282285f88b123c923b15d5d",
+      "migration": "0018_admin_workbench",
+      "checks": [
+        "live_read",
+        "exact_replay",
+        "history",
+        "expired_denied",
+        "revoked_denied",
+        "deleted_denied",
+        "no_duplicate_command",
+        "snapshot_equal"
+      ]
+    },
+    {
+      "drill": 2,
+      "status": "PASS",
+      "elapsed_s": 2.2354633000068134,
+      "snapshot_sha256": "ca3d94d58e45ffab765b28edf153f51c8785c192144f2898d24c89fdae2b7a1c",
+      "dump_sha256": "24568505fa51a4f73898114f1c2f96ba5cecb8a0f3558552bc76dea98d1bd02b",
+      "migration": "0018_admin_workbench",
+      "checks": [
+        "live_read",
+        "exact_replay",
+        "history",
+        "expired_denied",
+        "revoked_denied",
+        "deleted_denied",
+        "no_duplicate_command",
+        "snapshot_equal"
+      ]
+    }
+  ],
+  "status": "PASS",
+  "private_owned_databases_only": true,
+  "dump_persisted_or_published": false
+}

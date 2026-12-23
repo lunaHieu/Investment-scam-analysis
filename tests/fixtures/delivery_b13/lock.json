@@ -1,0 +1,18 @@
+{
+  "sha256_lf": "009d1f4e6cb661bde9f7597f55a8cc71e816e896af01d17ff22509978c12f895",
+  "counts": {
+    "benign": 40,
+    "clear": 30,
+    "staged": 30,
+    "quoted": 20,
+    "missing": 25,
+    "multiple": 20,
+    "mock": 15,
+    "disagreement": 15,
+    "fault": 20,
+    "replay": 10,
+    "kn": 15
+  },
+  "base": "b2b97a9",
+  "purpose": "functional regression; correlated synthetic variants; not independent quality data"
+}

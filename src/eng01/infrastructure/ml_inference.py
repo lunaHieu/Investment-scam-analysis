@@ -219,3 +219,48 @@ class CoreTargetMlPort(MlPort):
                 calibration_version=cv,
                 error_code="ML_INFERENCE_ERROR",
             )
+
+
+class ClassifierOnlyFusion:
+    """F0 evaluation adapter. Proposal only, CORE retains authority and disagreement gates."""
+    version = "f0-classifier-only-add01-v1"
+
+    def __init__(self, model_version: str, calibration_version: str):
+        if not model_version or not calibration_version:
+            raise ValueError("Explicit paired model and calibration required")
+        self.model_version,self.calibration_version=model_version,calibration_version
+
+    def fuse(self, target, ml_output, snapshot_hash):
+        from eng01.application import FusionOutput
+        score=ml_output.score
+        if (not snapshot_hash or ml_output.status!='VALID'
+                or ml_output.model_version!=self.model_version
+                or ml_output.calibration_version!=self.calibration_version
+                or isinstance(score,bool) or not isinstance(score,(float,int))
+                or not math.isfinite(score) or not 0<=score<=1):
+            return FusionOutput('ERROR',fusion_version=self.version,error_code='F0_INVALID_MODEL_OUTPUT')
+        from eng01.rulebase import load_decision_policy
+        policy=load_decision_policy()
+        if policy.uncertainty_low<=score<=policy.uncertainty_high:
+            return FusionOutput('ABSTAINED',fusion_version=self.version,error_code='MODEL_UNCERTAINTY')
+        level='HIGH' if score>=policy.high_risk_threshold else 'MEDIUM' if score>policy.uncertainty_high else 'LOW'
+        return FusionOutput('VALID',proposed_level=level,fusion_version=self.version)
+
+
+class EvidenceBoundClassifier(CoreTargetMlPort):
+    """Resolve current original evidence at prediction time, including after restore."""
+    def __init__(self, bundle, resolve_case):
+        super().__init__(bundle)
+        self.resolve_case = resolve_case
+
+    def _resolve_snapshot_text(self, target, snapshot_hash):
+        case = self.resolve_case(snapshot_hash)
+        if case is None:
+            return None
+        sources = {row.source.source_id: row.source.content for row in case.sources}
+        passages = []
+        for ref in (target.input_evidence or target.evidence):
+            source = sources.get(ref.source_id)
+            if source and 0 <= ref.start < ref.end <= len(source):
+                passages.append(source[ref.start:ref.end])
+        return ' '.join(dict.fromkeys(passages)) or None

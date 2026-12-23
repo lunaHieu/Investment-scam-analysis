@@ -1,5 +1,6 @@
 """Composition root: the one place selecting runtime technical implementations."""
 from dataclasses import asdict
+from contextlib import asynccontextmanager
 
 from eng01 import __version__
 from eng01.application import AgentKnowledgeService, AnalysisService, CaseAssessmentService, CaseAccessService, HealthService, VerificationService, reference_service
@@ -12,6 +13,8 @@ from eng01.infrastructure.postgres import ReleaseBoundCoreStore,PostgresReleaseA
 from eng01.application import ReleaseAdminService,BatchService,BatchWorker,OperationsService
 from eng01.application import ManagedKnowledgeRetriever,AdminWorkbenchService
 from eng01.infrastructure.postgres import PostgresAdminWorkbenchStore
+from eng01.application import PilotOperationsService
+from eng01.infrastructure.postgres import PostgresPilotOperationsStore
 from eng01.application import scenario_service
 from eng01.contracts import ProductReleaseManifest
 from eng01.infrastructure.postgres import PostgresBatchStore,PostgresOperationStore
@@ -60,7 +63,10 @@ def create_application(*, core_reference_override=None, core_reference_clock=Non
     capabilities.probe=lambda:check_database(settings)
     if core is not None:core.store=ReleaseBoundCoreStore(core.store,capabilities.release,managed_knowledge=True,allow_unmanaged=True)
     binding={'release_id':capabilities.release.release_id,'release_sha256':capabilities.release.review_digest(),'profile':capabilities.release.scope}
+    if getattr(settings,"internal_pilot_enabled",False) and not settings.backend_admin_enabled:
+        raise ValueError("Internal pilot requires admin operations")
     app=create_app(
+        pilot_operations_service=PilotOperationsService(PostgresPilotOperationsStore(lambda:make_engine(settings))) if getattr(settings,"internal_pilot_enabled",False) else None,
         health_service=HealthService(
             database_probe=lambda: check_database(settings), engine_version=__version__,
             extractor_version=extractor.version, rule_coverage=tuple(asdict(row) for row in extractor.readiness),
@@ -80,6 +86,13 @@ def create_application(*, core_reference_override=None, core_reference_clock=Non
         assessment_service=CaseAssessmentService(verification_store, analysis)
             if verification_store else None,
     )
+    if getattr(settings,'internal_pilot_enabled',False):
+        previous_lifespan=app.router.lifespan_context
+        @asynccontextmanager
+        async def pilot_lifespan(application):
+            PostgresPilotOperationsStore(lambda:make_engine(settings)).initialize()
+            async with previous_lifespan(application) as state:yield state
+        app.router.lifespan_context=pilot_lifespan
     if getattr(settings,'batch_enabled',False):
         from eng01.infrastructure.config import settings_for
         app.state.batch_worker_factory=lambda:BatchWorker(

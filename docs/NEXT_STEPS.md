@@ -1,3 +1,9 @@
+> Block liên kết đầu vào B13 đã kiểm trên 3fa606b. 188/188 hồ sơ hết FEATURE_ERROR ở E3. [Báo cáo và sáu ca còn lệch ở cấu hình đối chứng](../reports/B13_FEATURE_BINDING.md).
+
+> B13 đã chạy đánh giá tích hợp nội bộ. Cổng 240/240 chưa đạt. Xem [kết quả theo ca và các điều kiện còn thiếu](../reports/B13_IMPLEMENTATION.md).
+
+> B12.01–03 đã kiểm chạy thử nội bộ trên `74e2bf4`. 60/60 ca bắt buộc đạt, phiên 20 phút kết thúc PAUSED. Luật, classifier, dense index và LLM giữ tắt. Chất lượng AI, người dùng thật và production còn cổng riêng. [Báo cáo B12](../reports/B12_IMPLEMENTATION.md). Các mốc bên dưới giữ làm lịch sử đối chiếu.
+
 # Thứ tự ưu tiên triển khai ENG01
 
 **18/12/2026 — B02 chờ duyệt phương án:** [hướng triển khai và tiêu chí nghiệm thu](planning/B02_APPROACH_PROPOSAL.md). Chủ dự án đã đồng ý gói B00 trong hội thoại; chưa cấp quyền activation. B02 chưa thực thi; đề xuất tái sử dụng ScenarioSession vào API/DB thử nghiệm, giữ luật và ML thật tắt. Các ghi chú B00 bên dưới giữ làm lịch sử bàn giao.

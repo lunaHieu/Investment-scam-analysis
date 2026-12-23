@@ -63,10 +63,10 @@ B10.14,A14 Admin — Chính sách mô phỏng,FE + BE + MLOps,B10.13,UI,FE-07,A1
 B10.15,A15 Admin — Tích hợp MFI & API,FE + BE + MLOps,B10.14,UI,FE-07,A15,SOFTWARE_VERIFIED_INTERNAL,b4faf14,reports/B10_IMPLEMENTATION.md
 B10.16,A16 Admin — Nhật ký thao tác,FE + BE + MLOps,B10.15,UI,FE-07,A16,SOFTWARE_VERIFIED_INTERNAL,b4faf14,reports/B10_IMPLEMENTATION.md
 B10.17,A17 Admin — Cài đặt & riêng tư,FE + BE + MLOps,B10.16,UI,VAL-06,A17,SOFTWARE_VERIFIED_INTERNAL,b4faf14,reports/B10_IMPLEMENTATION.md
-B11.01,Chốt bằng chứng và CI,"Cả bốn khối, BE điều phối",B01.04 B02.04 B03.04 B04.02 B05.12 B06.04 B07.04 B08.06 B09.05 B10.17,FULL,VAL-01 VAL-02,ci,PLANNED,,
-B11.02,Đánh giá toàn luồng,"Cả bốn khối, BE điều phối",B11.01,FULL,VAL-03 CAS-07,system-eval,PLANNED,,
-B11.03,Diễn tập phục hồi,"Cả bốn khối, BE điều phối",B11.02,PG,BE-07 VAL-07,restore,PLANNED,,
-B11.04,Gói bàn giao,"Cả bốn khối, BE điều phối",B11.03,DOC,VAL-04 VAL-05 INT-03,release-review,PLANNED,,
-B12.01,Theo dõi sau phát hành,"Cả bốn khối, owner vận hành",B11.04,PY,BE-10,monitoring,PLANNED,,
-B12.02,Thu hồi và xóa,"Cả bốn khối, owner vận hành",B12.01,PG,BE-06,forget,PLANNED,,
-B12.03,Đóng vòng cải tiến,"Cả bốn khối, owner vận hành",B12.02,DOC,VAL-07,runbook,PLANNED,,
+B11.01,Chốt bằng chứng và CI,"Cả bốn khối, BE điều phối",B01.04 B02.04 B03.04 B04.02 B05.12 B06.04 B07.04 B08.06 B09.05 B10.17,FULL,VAL-01 VAL-02,ci,SOFTWARE_VERIFIED_INTERNAL,163bffd,reports/B11_IMPLEMENTATION.md
+B11.02,Đánh giá toàn luồng,"Cả bốn khối, BE điều phối",B11.01,FULL,VAL-03 CAS-07,system-eval,SOFTWARE_VERIFIED_INTERNAL,163bffd,reports/B11_IMPLEMENTATION.md
+B11.03,Diễn tập phục hồi,"Cả bốn khối, BE điều phối",B11.02,PG,BE-07 VAL-07,restore,SOFTWARE_VERIFIED_INTERNAL,163bffd,reports/B11_IMPLEMENTATION.md
+B11.04,Gói bàn giao,"Cả bốn khối, BE điều phối",B11.03,DOC,VAL-04 VAL-05 INT-03,release-review,SOFTWARE_VERIFIED_INTERNAL,163bffd,reports/B11_IMPLEMENTATION.md
+B12.01,Theo dõi sau phát hành,"Cả bốn khối, owner vận hành",B11.04,PY,BE-10,monitoring,INTERNAL_REHEARSAL_VERIFIED,74e2bf4128d18b36b303d1561b4a5b8b5a4bc229,reports/B12_IMPLEMENTATION.md
+B12.02,Thu hồi và xóa,"Cả bốn khối, owner vận hành",B12.01,PG,BE-06,forget,INTERNAL_REHEARSAL_VERIFIED,74e2bf4128d18b36b303d1561b4a5b8b5a4bc229,reports/B12_IMPLEMENTATION.md
+B12.03,Đóng vòng cải tiến,"Cả bốn khối, owner vận hành",B12.02,DOC,VAL-07,runbook,INTERNAL_REHEARSAL_VERIFIED,74e2bf4128d18b36b303d1561b4a5b8b5a4bc229,reports/B12_IMPLEMENTATION.md

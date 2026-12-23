@@ -108,15 +108,20 @@ class PilotVerificationStore:
             raise VerifyUnavailable() from exc
 
     def assessment(self, **values):
+        epoch=values.pop("pilot_epoch",None)
         for name in ("input", "output", "sources"):
             values[name] = json.dumps(values[name])
         try:
             with self.engine.begin() as c:
                 c.exec_driver_sql("SET LOCAL statement_timeout = '5s'")
-                return c.execute(text("""
+                if epoch is not None:c.execute(text("SELECT set_config('eng01.pilot_epoch',:e,true)"),{'e':str(epoch)})
+                row=c.execute(text("""
                     SELECT public.eng01_assessment(:credential,:operation,:requested,:key_hash,:payload_hash,
                         :parent,:expected,:proposed,CAST(:input AS jsonb),CAST(:output AS jsonb),CAST(:sources AS jsonb))
                 """), values).scalar_one()
+                if values['operation']=='LOOKUP' and row.get('missing') and c.exec_driver_sql("SELECT to_regprocedure('public.eng01_pilot_admit()')").scalar_one() is not None:
+                    row['pilot_epoch']=c.exec_driver_sql('SELECT eng01_pilot_admit()').scalar_one()
+                return row
         except SQLAlchemyError as exc:
             raise VerifyUnavailable() from exc
 

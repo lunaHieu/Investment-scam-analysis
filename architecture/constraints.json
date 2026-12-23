@@ -7,7 +7,7 @@
     "agent": {"depends_on": ["contracts", "domain", "rulebase"], "third_party": []},
     "knowledge": {"depends_on": ["contracts"], "third_party": []},
     "application": {"depends_on": ["contracts", "domain", "rulebase", "agent", "knowledge"], "third_party": []},
-    "infrastructure": {"depends_on": ["contracts", "application", "domain", "rulebase", "agent", "knowledge"], "third_party": ["pydantic", "pydantic_settings", "sqlalchemy", "psycopg", "pgvector", "numpy", "scipy", "sklearn", "joblib"]},
+    "infrastructure": {"depends_on": ["contracts", "application", "domain", "rulebase", "agent", "knowledge"], "third_party": ["pydantic", "pydantic_settings", "sqlalchemy", "psycopg", "pgvector", "numpy", "scipy", "sklearn", "joblib", "onnxruntime", "tokenizers"]},
     "interfaces": {"depends_on": ["contracts", "application"], "third_party": ["fastapi", "pydantic"]},
     "integrations": {"depends_on": ["contracts"], "third_party": []},
     "mlops": {"depends_on": ["contracts", "domain", "rulebase"], "third_party": ["numpy", "scipy", "sklearn", "joblib", "pandas"]},

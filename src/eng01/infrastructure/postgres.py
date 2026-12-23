@@ -1,6 +1,7 @@
 """Readiness checks do not create tables or alter existing databases."""
 
 from sqlalchemy import create_engine, text
+from sqlalchemy.pool import NullPool
 
 from eng01.infrastructure.config import PROJECT_ROOT, Settings
 from .knowledge_preview import FusionKnowledgeRetriever
@@ -43,7 +44,9 @@ def make_verification_store(settings: Settings):
 
 
 def make_engine(settings: Settings):
-    return create_engine(settings.database_url(), pool_pre_ping=True, hide_parameters=True,
+    # Factories are lazy and may outlive a short-lived app without a lifespan exit.
+    # Never retain one idle pool per store/application instance.
+    return create_engine(settings.database_url(), poolclass=NullPool, pool_pre_ping=True, hide_parameters=True,
                          connect_args={"connect_timeout": settings.db_connect_timeout})
 
 
@@ -87,16 +90,16 @@ def check_database(settings: Settings) -> dict:
         if settings.llm_explanations:
             required = required | LLM_TABLES
             revisions = (LLM_REPLAY_SCHEMA_REVISION,)
-        revisions=(*revisions,BACKEND_SCHEMA_REVISION,'0017_batch_operations','0018_admin_workbench')
+        revisions=(*revisions,BACKEND_SCHEMA_REVISION,'0017_batch_operations','0018_admin_workbench','0019_internal_pilot')
         if settings.core_sessions:
             required=required|{'backend_case_bindings'}
-            if revision not in (BACKEND_SCHEMA_REVISION,'0017_batch_operations','0018_admin_workbench'):lookup_ready=False
+            if revision not in (BACKEND_SCHEMA_REVISION,'0017_batch_operations','0018_admin_workbench','0019_internal_pilot'):lookup_ready=False
         if getattr(settings,'backend_admin_enabled',False):
             required=required|{'backend_actor_grants','product_releases','backend_release_audit','backend_case_bindings'}
-            if revision not in (BACKEND_SCHEMA_REVISION,'0017_batch_operations','0018_admin_workbench'):lookup_ready=False
+            if revision not in (BACKEND_SCHEMA_REVISION,'0017_batch_operations','0018_admin_workbench','0019_internal_pilot'):lookup_ready=False
         if getattr(settings,'batch_enabled',False):
             required=required|{'batch_jobs','batch_rows','backend_request_traces'}
-            if revision not in ('0017_batch_operations','0018_admin_workbench'):lookup_ready=False
+            if revision not in ('0017_batch_operations','0018_admin_workbench','0019_internal_pilot'):lookup_ready=False
         missing = sorted(required - tables)
         safe_role = not any(role[k] for k in ("rolsuper", "rolcreatedb", "rolcreaterole", "rolbypassrls"))
         ready = version_num >= 150000 and bool(vector) and not missing and revision in revisions and safe_role and lookup_ready
@@ -115,3 +118,5 @@ def make_rule_extractor():
     return FinUrlExtractor()
 
 from .admin_workbench_store import PostgresAdminWorkbenchStore
+
+from .pilot_operations_store import PostgresPilotOperationsStore

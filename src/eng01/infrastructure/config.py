@@ -29,6 +29,7 @@ class Settings(BaseSettings):
     core_reference_plan: bool = False
     llm_explanations: bool = False
     backend_admin_enabled: bool = False
+    internal_pilot_enabled: bool = False
     batch_enabled: bool = False
     runtime_release_id: str | None = Field(None,max_length=160,pattern='^[A-Za-z0-9_.:/-]+$')
     runtime_release_digest: str | None = Field(None,pattern='^[a-f0-9]{64}$')

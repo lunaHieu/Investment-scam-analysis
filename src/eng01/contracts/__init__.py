@@ -63,3 +63,6 @@ from .capabilities import CapabilityResponse
 from .batch import BatchDetail,BatchList,BatchRowResult,BatchRowReceipt,OperationsPage,OperationSpan
 
 from .admin_workbench import AdminQuery,AdminPage,CatalogRecord,PolicyComparison
+from .release_evidence import ReleaseEvidence
+
+from .pilot_operations import PilotControl,PilotIncident

@@ -1,0 +1,16 @@
+{
+  "sha256": "5469ac9c6fdec1a126ea0e95aebfa36dfad0c46bb290fb0f378ab4b646120fab",
+  "count": 60,
+  "protocol": {
+    "duration_seconds": 1200,
+    "phase_seconds": [
+      300,
+      300,
+      600
+    ],
+    "probe_interval_seconds": 10,
+    "benchmark_requests": 1000,
+    "all_ai_off": true,
+    "external_api_calls": 0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "upstream_commit": "ba16c5b",
+  "profile": "EXPERIMENT_ONLY",
+  "model": "M2-v10-ONNX",
+  "positive_class_index": 1,
+  "preprocessing": "head-tail-512-v1",
+  "max_tokens": 512,
+  "files": {
+    "onnx/model.onnx": "4480f5f63413692e21573f824f49ca000b1b18131f03bb308d8c7b5372724a3d",
+    "hf_model/tokenizer.json": "746cc4a588fb974f8a2d5316ec25940791d9ef1521f72b5294bc18474ea71491",
+    "hf_model/tokenizer_config.json": "f3449c6f70ab31bd16e19c43ec44c7bae3a32f0a27dc3d507eca0f46eed5e3c0",
+    "hf_model/config.json": "1a38bb6d931a902185b1cd37034bbb1733b3e0648d8e37c52dbe210e757195da",
+    "calibrator.json": "f4a6564914738cb794e6c281658e91af643bdd372c4045c9df621f516b1ace20",
+    "manifest.json": "5fd77f50a5e402c1c21ebe6b6108eeea3f5ac6d98c35aaf0b2aae5be1ad0d6cd",
+    "reference_io.json": "6ff34b487d01e7f5565ca40406dc30154e6e018b05c01dd84515f2161c5b44a6"
+  },
+  "dependencies": {
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3"
+  },
+  "quality_qualified": false
+}

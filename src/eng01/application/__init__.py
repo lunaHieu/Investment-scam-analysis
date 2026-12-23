@@ -50,3 +50,5 @@ from .mfi_client import MfiAnalysisClient
 from .operation_budget import operation_deadline
 
 from .admin_workbench import AdminWorkbenchService
+
+from .pilot_operations import PilotOperationsService
