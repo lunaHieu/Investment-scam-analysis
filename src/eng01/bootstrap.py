@@ -38,7 +38,7 @@ def create_application(*, core_reference_override=None, core_reference_clock=Non
         if not hasattr(core_reference_override,'reference_scope'):raise ValueError('Managed reference override requires a pinned scope')
         planned_knowledge=AgentKnowledgeService(ManagedKnowledgeRetriever(core_reference_override,admin_store.ticket,core_reference_override.reference_scope().corpus_release))
     verification_store = make_verification_store(settings) if settings.agent_verification else None
-    ml_port = make_ml_port(settings) if settings.ml_enabled else None
+    ml_port = make_ml_port(settings) if getattr(settings, "ml_enabled", False) else None
     extractor = make_rule_extractor()
     analysis = AnalysisService(engine_version=__version__, extractor=extractor)
     core=reference_service(
