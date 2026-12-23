@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "block": "B00",
+  "status": "B00_IMPLEMENTED_OWNER_DECISIONS_PENDING",
+  "branch": "delivery-b00-release-gates",
+  "base_commit": "6b144fd",
+  "review_head": "1612b6d0b7675552f989027acd779d47ccd83192",
+  "source_commit": "ca904b9",
+  "decision_package": "docs/planning/B00_DECISION_PACKAGE.md",
+  "decision_contents": "PROPOSED_AWAITING_OWNER_REVIEW",
+  "decisions": 10,
+  "metric_templates": 34,
+  "new_tests": {
+    "passed": 41,
+    "file": "tests/test_delivery_b00.py"
+  },
+  "committed_source_verification": {
+    "nonintegration_passed": 1807,
+    "skipped_ml_artifact_or_data": 4,
+    "integration_deselected": 100,
+    "existing_sklearn_future_warnings": 2,
+    "architecture": "PASS",
+    "log": "reports/local/delivery-b00/final-committed-tests.log"
+  },
+  "docs_checks": {
+    "local_links_before_report": 193,
+    "broken_links": 0,
+    "csv_package_match": true,
+    "existing_trackers_synced": true,
+    "diff_check": "PASS",
+    "local_links_checked": 198,
+    "package_lock": "PASS",
+    "syntax_valid_unsigned_metric_templates": 34,
+    "candidate_replay": "EXACT_MATCH_BLOCKED10"
+  },
+  "candidate_gate": {
+    "status": "BLOCKED",
+    "missing_decisions": 10,
+    "quality_qualified": false,
+    "activation_allowed": false
+  },
+  "authority_limit": "Pure trusted-internal advisory gate, not registry authentication or runtime enforcement; B08 wiring remains unimplemented.",
+  "anti_checkout_head_status_unchanged": true,
+  "not_run": [
+    "PostgreSQL integration tests (no DB paths/migrations changed)",
+    "FE build/browser (no FE changes)",
+    "project ML training or real model serving",
+    "encoder/reranker/provider execution",
+    "package installation/model weights download",
+    "deployment/push/merge"
+  ],
+  "preserved": [
+    "production9FINURL disabled",
+    "realML not wired in bootstrap and reference session uses ml_enabled=False",
+    "CORE API defaultfalse",
+    "existing CaseInput and P1/P2 contracts"
+  ],
+  "warnings": [
+    "Existing test_ml_kaggle_pipeline.py::test_fit_scope_rejects_cross_partition_and_only_learns_train_vocab: sklearn C future deprecation",
+    "Existing test_ml_kaggle_pipeline.py::test_calibrator_requires_calibration_split_and_single_class_metrics_are_undefined: sklearn average future default change"
+  ],
+  "rulings": [
+    "No bootstrap/config writes; pure gate is reviewed independently before B08 runtime wiring.",
+    "Do not sign owner decision contents when only preparation was authorized.",
+    "Thresholds are proposal choices; future data/component/hardware binding is required and never fabricated.",
+    "Native PowerShell ledger retained on E; no deletion of user/Anti data or scratch."
+  ],
+  "independent_review": {
+    "review_range": "6b144fd..1612b6d",
+    "reviewer": "fresh_context_gpt-6.3-astra",
+    "rounds": 1,
+    "critical_found": 0,
+    "important_found": 4,
+    "resolution": "One executor fix pass;10 adverse cases RED then GREEN;41 gate tests and1807 full nonintegration tests on committed source ca904b9. No second independent review claimed.",
+    "findings": [
+      {
+        "issue": "required metric can qualify inactive optional component",
+        "resolution": "metric component must be in accepted observed components; missing/OFF/UNAVAILABLE controls"
+      },
+      {
+        "issue": "evidence reusable under changed protocol or late policy approval",
+        "resolution": "policy digest includes metric/slice/language/sampling/operating point; proof bound to digest; policy <= start <= completion <= all release approvals"
+      },
+      {
+        "issue": "bool silently coerced into quality numbers",
+        "resolution": "strict finite threshold/value/CI fields, bool control tests"
+      },
+      {
+        "issue": "coverage lacked numerical budget",
+        "resolution": "COV-01 final coverage lower95>=80%,COV-02 valid ML prediction lower95>=95%,each min1000 predefined eligible groups"
+      }
+    ],
+    "documentation_notes": "Primary spec plan status synchronized; final candidate hash recipe included as part of required reproducibility evidence.",
+    "declined_rulings": [
+      "Registry signature/auth authority is explicitly B08, not supplied by DTOs.",
+      "Cross-block runtime focus remains B01-B12; B00 preserves boundaries rather than implementing later work.",
+      "Actual model/dependency/provider/data/DB/SLO qualification remains NOT_RUN; proposal only."
+    ],
+    "unresolved_critical_important": 0
+  },
+  "skipped_tests": [
+    "tests/test_ml_core_integration.py:69 - Trained M1 bundle not present",
+    "tests/test_ml_core_integration.py:92 - Trained M1 bundle not present",
+    "tests/test_ml_core_integration.py:167 - Trained M1 bundle not present",
+    "tests/test_ml_kaggle_pipeline.py:39 - Local processed dataset not generated"
+  ]
+}

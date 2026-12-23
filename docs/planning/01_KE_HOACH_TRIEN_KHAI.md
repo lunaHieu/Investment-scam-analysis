@@ -1,5 +1,8 @@
 # Kế hoạch triển khai ENG01 từ đầu
 
+**Cập nhật kế hoạch 17/12/2026:** [Bản dưới giữ làm lịch sử. Kế hoạch hoàn thiện mới đang chờ duyệt, bao phủ embedding, LLM và vòng đời vận hành.](AI_AGENT_DELIVERY_PLAN.md)
+
+
 Phiên bản 1.0; ngày 13/12/2026. Baseline: ENG01 v3.0 và ADD-01/02/03 v1.0 đã được chủ dự án chọn áp dụng.
 
 **Cập nhật 16/12/2026.** [Ma trận v4.1](../specs/eng01/v4.1/README.md) gắn User/Admin với [backlog hiện hành](BACKLOG.md). Ưu tiên BE-11 và BE-10 trước khi có model. Phần dưới ghi lại điểm xuất phát và các mốc dự kiến của kế hoạch gốc.

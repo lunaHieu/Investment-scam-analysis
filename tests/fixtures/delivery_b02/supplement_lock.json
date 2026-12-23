@@ -1,0 +1,18 @@
+{
+  "purpose": "Uniform time translations; not independent language samples. Helper and literal gold were designed before execution; manifest creation initially failed (missing json import). First run: 912 supplement checks passed, manifest check failed. No helper/gold edits after that run. Corrected only CRLF hash normalization in manifest test after first manifest check. Audit then caught overescaped date regex (no-op translation); corrected before evaluating translated inputs. Literal gold unchanged.",
+  "days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "gold": "Unchanged rule_seeds.json literal expectations",
+  "files": {
+    "tests/delivery_b02_supplement.py": "4602d13c273a1548cbd58b7d9df59e33cf3428a2c40161eba35361237717fb24",
+    "tests/test_delivery_b02_coverage.py": "5903bfc280eedbb9a454c77894d3704806804aaf3db113d48588974393c9db9e"
+  }
+}

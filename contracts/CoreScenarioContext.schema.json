@@ -1,0 +1,190 @@
+{
+  "$defs": {
+    "CoreScenarioFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "MATCHED",
+            "EXCLUDED",
+            "UNKNOWN",
+            "NOT_CONFIGURED",
+            "NOT_OBSERVED",
+            "SKIPPED_BY_EXPERIMENT",
+            "UNAVAILABLE"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Id"
+        },
+        "provenance": {
+          "title": "Provenance",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvidenceRef"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "reference_locators": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Reference Locators",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rule_id",
+        "state",
+        "provenance",
+        "reason"
+      ],
+      "title": "CoreScenarioFinding",
+      "type": "object"
+    },
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "start": {
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "title": "End",
+          "type": "integer"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role"
+        },
+        "provenance": {
+          "default": "USER_PROVIDED",
+          "title": "Provenance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "source_id",
+        "start",
+        "end"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "core-scenario.1",
+      "default": "core-scenario.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "profile": {
+      "const": "SCENARIO_DEMO",
+      "default": "SCENARIO_DEMO",
+      "title": "Profile",
+      "type": "string"
+    },
+    "demo_only": {
+      "const": true,
+      "default": true,
+      "title": "Demo Only",
+      "type": "boolean"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "snapshot_hash": {
+      "title": "Snapshot Hash",
+      "type": "string"
+    },
+    "release_id": {
+      "title": "Release Id",
+      "type": "string"
+    },
+    "release_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Release Sha256",
+      "type": "string"
+    },
+    "profile_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Profile Sha256",
+      "type": "string"
+    },
+    "mock_bundle_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mock Bundle Sha256"
+    },
+    "findings": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/CoreScenarioFinding"
+      },
+      "title": "Findings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "case_id",
+    "snapshot_hash",
+    "release_id",
+    "release_sha256",
+    "profile_sha256"
+  ],
+  "title": "CoreScenarioContext",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

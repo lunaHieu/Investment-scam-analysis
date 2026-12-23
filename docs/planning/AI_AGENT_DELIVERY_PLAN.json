@@ -1,0 +1,705 @@
+{
+  "schema": 1,
+  "status": "PLAN_APPROVED_B04_INTERNAL_SOFTWARE_VERIFIED",
+  "base_commit": "411d2e6",
+  "date": "2026-12-19",
+  "runtime_code_verified_at": "d3834d4",
+  "deadline_policy": "Full delivery plan, no scope cuts to fit December25",
+  "blocks": [
+    {
+      "id": "B00",
+      "name": "Chốt sản phẩm, kiến trúc, hợp đồng và cổng nghiệm thu",
+      "owner": "BE + cả bốn khối",
+      "deps": [],
+      "plan": "backend",
+      "audit": [
+        "A01",
+        "A18",
+        "A22",
+        "A25"
+      ],
+      "goal": "Khóa use case, ranh giới quyết định, capability và điều kiện phát hành; giải quyết các điểm mâu thuẫn trước khi triển khai.",
+      "modify": [
+        "docs/CONTRACT_DECISIONS.md",
+        "docs/adr/README.md",
+        "src/eng01/bootstrap.py",
+        "src/eng01/infrastructure/config.py"
+      ],
+      "create": [
+        "src/eng01/contracts/product_release.py",
+        "src/eng01/application/product_release.py",
+        "tests/test_delivery_b00.py"
+      ],
+      "interfaces": [
+        "check_product_release(manifest: ProductReleaseManifest, capabilities: tuple[CapabilityState, ...]) -> ReleaseReadiness"
+      ],
+      "task1": "Contract release/capability và metric gate không chứa secret; các giá trị chưa duyệt trả BLOCKED, không tự đoán READY.",
+      "tests1": [
+        "test_b00_missing_approval_is_blocked",
+        "test_b00_disabled_is_not_failed",
+        "test_b00_incompatible_input_limits_do_not_truncate"
+      ],
+      "task2": "Chốt Decision Register, sơ đồ dữ liệu/quyền/công cụ và baseline branch; ghi owner/đầu vào/đầu ra mỗi block.",
+      "tests2": [
+        "test_b00_release_cannot_enable_unapproved_components",
+        "test_b00_manifest_pins_every_used_component"
+      ],
+      "accept": [
+        "Có quyết định ký nhận cho DP01–DP10 hoặc trạng thái BLOCKED có chủ xử lý; không có quyết định mở bị giấu trong cấu hình.",
+        "Giữ luồng v0.3 bản 2, quyền CORE, P1/P2 và trạng thái tạm/cuối; mọi thay đổi đề xuất phải có ADR riêng.",
+        "Mỗi artifact/release/capability/profile có ID và hash/version, không chứa credential; phân biệt SOFTWARE_ACCEPTED, QUALITY_QUALIFIED, ACTIVATED.",
+        "Đã chốt ngân sách FPR/recall/coverage/latency/cost và đơn vị đo trước evaluation cuối; thiếu ngân sách không được tuyên bố đủ điều kiện phát hành."
+      ]
+    },
+    {
+      "id": "B01",
+      "name": "MLOps dữ liệu, nhãn, chia tập và bộ đánh giá",
+      "owner": "MLOps (phối hợp Anti)",
+      "deps": [
+        "B00"
+      ],
+      "plan": "mlops",
+      "audit": [
+        "A06",
+        "A15",
+        "A25"
+      ],
+      "goal": "Bàn giao data release có quyền dùng, nhãn/provenance và split tái lập; evaluation tách khỏi dữ liệu dùng sửa hệ thống.",
+      "modify": [
+        "src/eng01/mlops/acquisition.py",
+        "src/eng01/mlops/dataset.py",
+        "src/eng01/mlops/evaluation.py",
+        "scripts/prepare_ml_kaggle_v1.py"
+      ],
+      "create": [
+        "tests/test_delivery_b01.py"
+      ],
+      "interfaces": [
+        "audit_training_release(manifest: dict) -> DataAuditReport; DataAuditReport nằm trong eng01.mlops.dataset và chỉ dùng ngoại tuyến"
+      ],
+      "task1": "Đối soát dữ liệu Anti, cách ly nguồn/quyền/nhãn/ngôn ngữ chưa rõ; clean/dedup/group trước split.",
+      "tests1": [
+        "test_b01_unlicensed_or_unknown_source_quarantined",
+        "test_b01_no_duplicate_or_group_crosses_splits",
+        "test_b01_preprocessor_fits_train_only"
+      ],
+      "task2": "Khóa train/validation/calibration/test, evidence/answerability sets, hard negatives và challenge tiếng Việt; ghi quy trình gán nhãn/phân xử.",
+      "tests2": [
+        "test_b01_test_lock_changes_on_content_edit",
+        "test_b01_unknown_and_synthetic_labels_not_promoted_to_gold",
+        "test_b01_label_disagreements_require_adjudication_and_slice_report"
+      ],
+      "accept": [
+        "Chạy lại cùng release cho cùng số raw/clean/quarantine, group/split hashes; giao nhóm giữa partitions bằng0.",
+        "Nhãn gốc/nguồn nhãn/quyền/mục đích/ngôn ngữ/synthetic được giữ; unknown không tự gán thành scam hoặc benign.",
+        "Data/test/relevance locks tồn tại trước chạy; tập đã mở dùng sửa lỗi được đổi vai thành regression, không gọi lại holdout độc lập.",
+        "Corpus tự nhiên, mô phỏng và evidence được báo riêng; kế hoạch rà nhãn được duyệt, không coi nhãn AI hoặc feedback là gold."
+      ]
+    },
+    {
+      "id": "B02",
+      "name": "Rulebase v0.3 và CORE runtime đầy đủ theo phạm vi duyệt",
+      "owner": "BE/CORE + Agent",
+      "deps": [
+        "B00"
+      ],
+      "plan": "backend",
+      "audit": [
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06"
+      ],
+      "goal": "Đưa evaluator luật/quan hệ/tổ hợp và dữ liệu T giả định vào một đường runtime có version, giữ cổng quyết định đã chốt.",
+      "modify": [
+        "src/eng01/domain/core_rules.py",
+        "src/eng01/domain/core_extensions.py",
+        "src/eng01/domain/transaction_rules.py",
+        "src/eng01/application/core_scenario_session.py",
+        "src/eng01/application/core_snapshot.py",
+        "src/eng01/infrastructure/fin_url_extractor.py"
+      ],
+      "create": [
+        "src/eng01/application/scenario_factory.py",
+        "tests/test_delivery_b02.py"
+      ],
+      "interfaces": [
+        "make_scenario_session(case_id: str, owner_id: str, *, release: ProductReleaseManifest, transaction_json: str | None = None, transaction_links: tuple[tuple[str,str], ...] = ()) -> CoreSession"
+      ],
+      "task1": "Lập và thực thi registry38 định nghĩa/10 tổ hợp, mỗi mục có contract, predicate/loại trừ/UNKNOWN, evidence và dependencies.",
+      "tests1": [
+        "test_b02_all_rule_and_scenario_ids_have_explicit_coverage",
+        "test_payment_requires_same_asserted_recipient_scope",
+        "test_t04_locators_only_include_eligible_reference_rows"
+      ],
+      "task2": "Nối ScenarioSession vào profile demo được duyệt, seed T từ bản ghi thô và kiểm score/gates/restart/legacy.",
+      "tests2": [
+        "test_b02_runtime_and_offline_scenario_results_match",
+        "test_b02_mock_never_becomes_independent_verification",
+        "test_b02_high_always_reaches_agent_and_medium_ml_off_route"
+      ],
+      "accept": [
+        "Tất cả38 định nghĩa/10 tổ hợp được gắn trạng thái triển khai rõ; mục chưa hỗ trợ trả UNKNOWN/NOT_CONFIGURED, không giả MATCHED.",
+        "Khớp các ca trọng yếu đã khóa về vai/khoản/ngoại lệ/prefix/provenance, không đếm trùng đường chứng minh; sai quyền/sai nguồn/sai thời gian bằng0 trong bộ an toàn.",
+        "T mock tính từ dữ liệu thô, có owner/khoản/as_of và nhãn SIMULATED/DEMO_ONLY; không xây ngân hàng hay xác nhận tiền thật.",
+        "Runtime qua API/PG cho kết quả tái lập theo cùng cấu hình; giữ LOW/MEDIUM/HIGH routing đã duyệt và không tự bật9 detector production."
+      ],
+      "execution": {
+        "status": "SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW",
+        "report": "reports/B02_IMPLEMENTATION.json",
+        "quality": "NOT_QUALIFIED",
+        "activated": false
+      }
+    },
+    {
+      "id": "B03",
+      "name": "MLOps model, calibration/fusion, serving và XAI",
+      "owner": "MLOps + BE (phối hợp Anti)",
+      "deps": [
+        "B01"
+      ],
+      "plan": "mlops",
+      "audit": [
+        "A15",
+        "A16",
+        "A17"
+      ],
+      "goal": "Nghiệm thu candidate có thật, nối serving có capability và attribution đúng model; challenger được đánh giá riêng.",
+      "modify": [
+        "src/eng01/mlops/training.py",
+        "src/eng01/mlops/evaluation.py",
+        "src/eng01/mlops/export.py",
+        "src/eng01/infrastructure/ml_inference.py",
+        "tests/test_ml_core_integration.py"
+      ],
+      "create": [
+        "src/eng01/infrastructure/ml_fusion.py",
+        "src/eng01/infrastructure/model_attribution.py",
+        "src/eng01/application/model_factory.py",
+        "tests/test_delivery_b03.py"
+      ],
+      "interfaces": [
+        "make_model_ports(release: ProductReleaseManifest, snapshot_texts: Mapping[tuple[str,str],str]) -> tuple[MlPort | None, FusionPort | None]",
+        "explain_model(bundle: LoadedMlBundle, source: Source) -> tuple[ModelAttribution, ...]"
+      ],
+      "task1": "Tái hiện candidate Anti bằng bundle/hash/parity và môi trường đã duyệt; so M1/calibration, ghi quyết định M2/fusion theo ADR 001/004.",
+      "tests1": [
+        "test_b03_bundle_parity_and_version_mismatch_fail_closed",
+        "test_b03_calibration_never_fits_test_or_in_sample_fusion",
+        "test_b03_unsupported_language_profile_unavailable_not_score_zero"
+      ],
+      "task2": "Nối model/fusion qua snapshot khoản, thêm attribution theo scale/phương pháp thật và kiểm bằng phép bỏ đoạn có evidence.",
+      "tests2": [
+        "test_b03_prediction_uses_exact_target_snapshot",
+        "test_b03_attribution_reconciles_declared_model_scale",
+        "test_b03_missing_branch_has_no_renormalized_fake_prediction"
+      ],
+      "accept": [
+        "Model/calibrator/preprocess/data/split/dependency versions và hashes kiểm được; lệch sklearn không bị bỏ qua để cho PASS.",
+        "Báo metrics theo tiếng Việt/profile và confidence intervals/cỡ mẫu; policy chưa duyệt hoặc data không đạt thì EXPERIMENT_ONLY, không QUALITY_QUALIFIED.",
+        "M2/F1 chỉ phát hành nếu đối chứng cùng tập chứng minh lợi ích; mọi fit và lựa chọn ngưỡng tránh final test leakage.",
+        "Attribution có method/scale/limitation/locators; rule highlights, RRF hoặc fusion weights không được giả làm model attribution. Runtime mặc định vẫn không bật model."
+      ]
+    },
+    {
+      "id": "B04",
+      "name": "KN lifecycle, embedding thật và vector release",
+      "owner": "Agent/KN + MLOps + BE",
+      "deps": [
+        "B00"
+      ],
+      "plan": "agent",
+      "audit": [
+        "A07",
+        "A08",
+        "A20"
+      ],
+      "goal": "Có corpus nguồn hợp lệ và pipeline encode tài liệu/query thật với profile/version chặt, lưu vector và phát hành có kiểm soát.",
+      "modify": [
+        "src/eng01/contracts/knowledge.py",
+        "src/eng01/application/ports.py",
+        "src/eng01/infrastructure/postgres.py",
+        "src/eng01/infrastructure/knowledge_preview.py"
+      ],
+      "create": [
+        "src/eng01/contracts/embedding.py",
+        "src/eng01/infrastructure/knowledge_embeddings.py",
+        "src/eng01/infrastructure/knowledge_index.py",
+        "scripts/build_kn_index.py",
+        "tests/test_delivery_b04.py"
+      ],
+      "interfaces": [
+        "EmbeddingProvider.encode_documents(texts: tuple[str,...], profile: EmbeddingProfile) -> tuple[tuple[float,...], ...]",
+        "EmbeddingProvider.encode_query(text: str, profile: EmbeddingProfile) -> tuple[float,...]",
+        "build_knowledge_index(profile: EmbeddingProfile, chunks: tuple[tuple[str,str], ...], release_id: str) -> IndexManifest"
+      ],
+      "task1": "Chuẩn hóa nguồn/chunk/rights/locator/date/hash; khóa embedding profile và đề xuất dependency/model/revision/tài nguyên để duyệt trước chạy.",
+      "tests1": [
+        "test_profile_changes_require_new_release",
+        "test_complete_document_metadata_and_draft_preserved",
+        "test_bad_vectors_reject_before_release"
+      ],
+      "task2": "Encode corpus/query thật cùng profile, ghi vector vào DB thử, kiểm integrity và publish/revoke/rollback release; không dùng vector ngẫu nhiên để nghiệm thu.",
+      "tests2": [
+        "test_actual_encoder_vectors_roundtrip_and_independent_cosine",
+        "test_publish_rollback_and_revoked_source_never_return",
+        "test_profile_mismatch_and_private_case_are_rejected_before_encode"
+      ],
+      "accept": [
+        "Có run thật với model/revision/preprocess/pooling/dimension/dtype/normalization/instructions và tài nguyên được ghi; BGE-M3dense1024 là mốc đánh giá, không tự gọi production winner.",
+        "Encode document và query thật, cosine kiểm độc lập trên vector hữu hạn; khác profile không trộn dù cùng chiều.",
+        "Mỗi chunk có nguồn/quyền/effective dates/locator; sửa nguồn làm mất hiệu lực regression và bắt re-embed khi cần.",
+        "KB candidate không vào active index; nguồn bị thu hồi không được dùng cho lookup mới. Nếu chưa được duyệt dependency/model download thì block BLOCKED, không báo DONE bằng lexical fallback."
+      ],
+      "execution": {
+        "status": "CHANGES_REQUIRED_AFTER_QUALITY_RECHECK",
+        "report": "reports/B04_IMPLEMENTATION.json",
+        "quality": "NOT_QUALIFIED",
+        "activated": false,
+        "approved_approach": "GeminiEmbedding2_API_vs_one_local_BGEM3",
+        "quality_recheck": "reports/B04_QUALITY_RECHECK.json"
+      }
+    },
+    {
+      "id": "B05",
+      "name": "RAG: query builder, dense/hybrid, rerank và grounding retrieval",
+      "owner": "Agent/KN",
+      "deps": [
+        "B02",
+        "B04"
+      ],
+      "plan": "agent",
+      "audit": [
+        "A09",
+        "A10",
+        "A11"
+      ],
+      "goal": "Truy xuất đúng mục đích theo ngữ cảnh, so R0/R1/R2 và quyết định R3 bằng relevance/no-answer/latency.",
+      "modify": [
+        "src/eng01/infrastructure/knowledge_retrieval.py",
+        "src/eng01/infrastructure/knowledge_preview.py",
+        "src/eng01/application/core_reference_agent.py",
+        "src/eng01/application/knowledge.py"
+      ],
+      "create": [
+        "src/eng01/agent/reference_queries.py",
+        "src/eng01/infrastructure/knowledge_hybrid.py",
+        "src/eng01/infrastructure/knowledge_rerank.py",
+        "tests/test_delivery_b05.py"
+      ],
+      "interfaces": [
+        "plan_reference_queries(target: CoreTargetEvaluation, case: CaseInput) -> tuple[KnowledgeQuestion, ...]",
+        "HybridKnowledgeRetriever.search(question: str, as_of: date) -> KnowledgeRetrieval"
+      ],
+      "task1": "Tạo query theo observation/field/topic và phạm vi; exactcosine R1, RRF R2 top20 mỗi nhánh k=60 rank1; output tối đa3 đoạn có hỗ trợ.",
+      "tests1": [
+        "test_b05_rrf_is_rank_based_deduplicated_and_not_probability",
+        "test_b05_query_omits_private_account_and_credentials",
+        "test_b05_no_answer_and_partial_clauses_preserve_gaps"
+      ],
+      "task2": "Khóa bộ relevance/hard-negative mới; chạy R0/R1/R2, thử R3 cùng candidate pool nếu được duyệt; kiểm grounding/hiệu lực/scope.",
+      "tests2": [
+        "test_b05_dense_does_not_override_source_scope_or_dates",
+        "test_b05_reranker_unavailable_uses_named_validated_fallback",
+        "test_b05_reference_hit_cannot_verify_case_or_downgrade_risk"
+      ],
+      "accept": [
+        "Có dense và hybrid chạy thật qua Agent/SQLAlchemy/psycopg; lexical-only được đánh capability đúng tên, không gọi FTS là BM25.",
+        "Recall@10/20, nDCG@10, precision nguồn, false-hit/no-answer, support theo vế và P95 được đo trên cùng KB/query lock; operating point theo B00.",
+        "RRF không đổi P1/P2/RB; chunk ID/release/target/snapshot bind đúng, 0/1/2 citations hợp lệ được chấp nhận.",
+        "R3 có quyết định RECORDED_KEEP/RECORDED_NOT_ADOPTED với lý do và bằng chứng; chưa đánh giá ghi BLOCKED/PENDING, không giả đã có reranker."
+      ]
+    },
+    {
+      "id": "B06",
+      "name": "Agent: fact/state, memory, tools và human escalation",
+      "owner": "Agent + BE",
+      "deps": [
+        "B02",
+        "B05"
+      ],
+      "plan": "agent",
+      "audit": [
+        "A03",
+        "A12",
+        "A13"
+      ],
+      "goal": "Agent kiểm ngữ cảnh có trạng thái và công cụ được giới hạn, xử lý thiếu/mâu thuẫn/sửa lời khai đúng từng khoản.",
+      "modify": [
+        "src/eng01/agent/core_context.py",
+        "src/eng01/agent/questions.py",
+        "src/eng01/agent/context.py",
+        "src/eng01/application/core_context_agent.py",
+        "src/eng01/application/core_routing.py",
+        "src/eng01/application/verification.py"
+      ],
+      "create": [
+        "src/eng01/contracts/agent_runtime.py",
+        "src/eng01/application/agent_tools.py",
+        "tests/test_delivery_b06.py"
+      ],
+      "interfaces": [
+        "AgentToolRegistry.execute(request: ToolCallRequest, owner_id: str) -> ToolCallReceipt",
+        "review_core_context(target: CoreTargetEvaluation, *, case: CaseInput, asked_fields: frozenset[str], turns_remaining: int) -> CoreContextReview"
+      ],
+      "task1": "Mở mapping fact cho rulebase thật; lưu nguồn/verification status/validity, sửa/xóa/UNKNOWN và scope memory; chốt quan hệ với P2 legacy.",
+      "tests1": [
+        "test_b06_edit_retracts_dependent_facts_and_stale_questions",
+        "test_b06_three_questions_global_no_repeat_after_restart",
+        "test_b06_user_report_does_not_downgrade_or_become_verified"
+      ],
+      "task2": "Tool registry typed/read-only, auth trước query, cancellation/timeout và fallback; hỏi người dùng hoặc chuyển rà soát khi không đủ căn cứ.",
+      "tests2": [
+        "test_b06_unlisted_or_cross_owner_tool_never_executes",
+        "test_b06_internal_missing_feature_not_asked_of_user",
+        "test_b06_new_evidence_invalidates_old_memory_and_late_tool_result"
+      ],
+      "accept": [
+        "Không thêm vòng LLM tự trị ngầm; CORE giữ quyền quyết định, Agent chỉ đề xuất fact/question/review với nguồn và giới hạn rõ.",
+        "Memory theo owner/case/target/version, không nhớ xuyên người dùng; dữ kiện cũ bị rút mất hiệu lực, không chỉ nối thêm lịch sử.",
+        "Các tool có schema/quyền/effect/timeout/version, không shell/payment/network fetch tùy ý; mock và xác minh độc lập phân biệt rõ.",
+        "Tối đa3 câu cho toàn phiên, UNKNOWN không tạo fact dương, hết lượt/không chắc giữ INCONCLUSIVE hoặc escalation theo policy."
+      ]
+    },
+    {
+      "id": "B07",
+      "name": "LLM có kiểm soát: prompt, structured output, validator và LLMOps",
+      "owner": "Agent/LLM + BE",
+      "deps": [
+        "B05",
+        "B06"
+      ],
+      "plan": "agent",
+      "audit": [
+        "A14",
+        "A17"
+      ],
+      "goal": "Có nhánh LLM thực được cấp phép và kiểm chứng, không để model sửa risk hoặc bịa căn cứ.",
+      "modify": [
+        "src/eng01/contracts/schemas.py",
+        "src/eng01/application/ports.py",
+        "src/eng01/application/core_routing.py",
+        "src/eng01/infrastructure/config.py",
+        "src/eng01/contracts/agent_runtime.py"
+      ],
+      "create": [
+        "src/eng01/agent/llm_prompt.py",
+        "src/eng01/agent/grounding.py",
+        "src/eng01/application/llm_explanation.py",
+        "src/eng01/infrastructure/llm_provider.py",
+        "src/eng01/infrastructure/llm_attempt_store.py",
+        "tests/test_delivery_b07.py"
+      ],
+      "interfaces": [
+        "LanguageModelProvider.generate(request: GroundedGenerationRequest, *, idempotency_key: str, timeout_s: float) -> GenerationResponse",
+        "validate_grounded_output(output: Explanation, request: GroundedGenerationRequest) -> Explanation",
+        "reserve_generation(owner_id: str, case_id: str, origin_turn_id: str, snapshot_hash: str, prompt_hash: str) -> GenerationAttempt"
+      ],
+      "task1": "Model/provider benchmark và promptpack có version; dữ liệu tối thiểu, boundary chỉ thị/dữ liệu, schema 4 mục, whitelist và grounding từng phát biểu.",
+      "tests1": [
+        "test_b07_prompt_injection_cannot_change_policy_or_allowed_sources",
+        "test_b07_unknown_ids_unsupported_claim_or_extra_risk_field_rejected",
+        "test_b07_no_sources_means_fallback_not_fabricated_citation"
+      ],
+      "task2": "Ledger backend nguyên tử, max1attempt/lượt gốc, timeout3s, stale/revoked output discard, template fallback và telemetry thật; smoke provider bằng dữ liệu giả định được duyệt.",
+      "tests2": [
+        "test_b07_concurrent_retry_after_sent_never_sends_again",
+        "test_b07_abstained_kn_hit_or_include_false_zero_llm_sends",
+        "test_b07_timeout_source_revoke_and_fact_revision_discard_output"
+      ],
+      "accept": [
+        "Có provider/model/revision/prompt/params/outbound-data/cost budget được duyệt và ít nhất smoke thực có request ID; mock-only không chứng minh đã nối LLM.",
+        "Output dùng Explanation 4 mục hiện có; không thêm nhãn/điểm, không bịa rule/source, không tự cấp quyền gọi tool. Schema đúng chưa đủ: kiểm hỗ trợ/nghĩa/phạm vi của claim.",
+        "KN-HIT dùng template, ABSTAINED/include_explanation=false/MFI không gửi; nhánh đủ điều kiện khác tối đa1lần/lượt gốc. Query rewriting/repair/reflection không được lách ngân sách bằng cuộc gọi thứ hai.",
+        "RESERVED/SENT/SUCCEEDED/FAILED/SENT_UNCONFIRMED có semantics rõ; timeout sau SENT không retry mù. Token/cost thiếu giữ null; không hứa exactly-once billing khi provider không hỗ trợ."
+      ]
+    },
+    {
+      "id": "B08",
+      "name": "BE tích hợp API, DB, quyền, job và capability",
+      "owner": "BE",
+      "deps": [
+        "B02",
+        "B03",
+        "B06",
+        "B07"
+      ],
+      "plan": "backend",
+      "audit": [
+        "A01",
+        "A12",
+        "A18",
+        "A20",
+        "A23",
+        "A24"
+      ],
+      "goal": "Một composition root theo release, API nhất quán và các dịch vụ dữ liệu/vận hành có auth, không bỏ qua capability thiếu.",
+      "modify": [
+        "src/eng01/bootstrap.py",
+        "src/eng01/interfaces/http/app.py",
+        "src/eng01/interfaces/http/core_session.py",
+        "src/eng01/application/services.py",
+        "src/eng01/infrastructure/core_session_store.py",
+        "src/eng01/infrastructure/retention.py"
+      ],
+      "create": [
+        "src/eng01/interfaces/http/releases.py",
+        "src/eng01/interfaces/http/knowledge_admin.py",
+        "src/eng01/interfaces/http/batch.py",
+        "src/eng01/application/batch.py",
+        "src/eng01/application/capabilities.py",
+        "src/eng01/integrations/mfi/adapter.py",
+        "tests/test_delivery_b08.py"
+      ],
+      "interfaces": [
+        "get_capabilities(release: ProductReleaseManifest) -> tuple[CapabilityState, ...]",
+        "create_batch(owner_id: str, csv_bytes: bytes, idempotency_key: str) -> str"
+      ],
+      "task1": "Nối artifact/factory/KN/Agent/LLM theo release và cờ, thống nhất analyze/intake/core/legacy; readiness kiểm đúng các capability.",
+      "tests1": [
+        "test_b08_no_auto_enable_and_missing_component_not_fake_zero",
+        "test_b08_same_case_has_stable_contract_and_versions_after_restart",
+        "test_b08_owner_scope_precedes_db_vector_and_tool_access"
+      ],
+      "task2": "Dịch vụ nguồn/KN/release/admin/batch và adapterMFI; migrations mới được duyệt, rollback/retention/quyền có ca PG thật.",
+      "tests2": [
+        "test_b08_revoke_while_inflight_prevents_new_citation_or_generation",
+        "test_b08_batch_limits_per_row_errors_idempotency_and_csv_safety",
+        "test_b08_mfi_preserves_scores_offsets_and_zero_local_llm"
+      ],
+      "accept": [
+        "API schema sinh từ Python; capability phân biệt OFF/READY/UNAVAILABLE/EXPERIMENT_ONLY và lexical/dense/rerank/model; không hardcode readiness theo ý muốn.",
+        "Qua PG thật: owner/role/TTL/CAS/replay/concurrency, rollback migration và sao lưu/khôi phục trong DB riêng được cho phép; không dùng SQLite thay.",
+        "Batch và MFI có contract/test thật; live bên nhận MFI chỉ nghiệm thu khi bên nhận sẵn sàng, không gọi fixture là tích hợp thật.",
+        "Không lẫn P1/P2/RB/reference/independent evidence, không nối code mlops vào runtime; model/luật vẫn off trừ activation riêng được duyệt."
+      ]
+    },
+    {
+      "id": "B09",
+      "name": "FE User: luồng đầu cuối, giải thích và khả năng tiếp cận",
+      "owner": "FE + BE",
+      "deps": [
+        "B06",
+        "B08"
+      ],
+      "plan": "frontend",
+      "audit": [
+        "A19"
+      ],
+      "goal": "Các chức năng U01–U05 dùng API thật trên hồ sơ đúng chủ, rõ bất định và không giả hoạt động AI.",
+      "modify": [
+        "frontend/src/main.tsx",
+        "frontend/src/AssessmentEditor.tsx",
+        "frontend/src/CaseHistory.tsx",
+        "frontend/src/CoreTimeline.tsx",
+        "frontend/src/AgentWorkbench.tsx",
+        "frontend/src/core-api.ts",
+        "frontend/src/style.css",
+        "frontend/package.json"
+      ],
+      "create": [
+        "frontend/tests/delivery-user-browser.mjs",
+        "frontend/src/product-api.test.ts"
+      ],
+      "interfaces": [
+        "FE chỉ tiêu thụ API/contracts của B08; không tính lại risk, P1/P2, token budget hoặc trạng thái xác minh"
+      ],
+      "task1": "Khép nhập nguồn/nhiều tin/người nói, phân tích, hỏi/sửa/dừng, phiếu, lịch sử và hướng dẫn; render evidence/modelXAI/KN/LLM theo đúng loại.",
+      "tests1": [
+        "test_user_analysis_context_report_history_guide",
+        "test_user_revision_conflict_unknown_and_degraded_paths",
+        "test_user_reference_not_case_evidence_and_no_false_confidence"
+      ],
+      "task2": "Kiểm mobile/keyboard/focus/error announcements, auth/expiry/late response, escaping và consent khi export.",
+      "tests2": [
+        "test_user_logout_expiry_erases_private_drafts_and_late_results",
+        "test_user_unsafe_html_url_and_foreign_case_rejected",
+        "test_user_keyboard_mobile_and_accessible_error_recovery"
+      ],
+      "accept": [
+        "Map đủ U01–U05 sang luồng thật; route có thể hợp nhất nếu không mất chức năng và được ghi mapping.",
+        "Test browser qua FE→API→PG với các provider thực được duyệt; test double dùng cho nhánh lỗi phải gắn nhãn riêng.",
+        "Không gọi LOW là chắc an toàn, không gán confidence/latency/token giả; chưa đo/không hỗ trợ có giải thích và hành động tiếp phù hợp.",
+        "Không còn lỗi chặn thao tác, rò hồ sơ, mất draft/lượt do retry hoặc lỗi accessibility trọng yếu trong bộ đã chốt."
+      ]
+    },
+    {
+      "id": "B10",
+      "name": "FE Admin: dữ liệu, model, tri thức, batch và vận hành",
+      "owner": "FE + BE + MLOps",
+      "deps": [
+        "B01",
+        "B03",
+        "B04",
+        "B07",
+        "B08"
+      ],
+      "plan": "frontend",
+      "audit": [
+        "A20",
+        "A21",
+        "A23"
+      ],
+      "goal": "Đưa các chức năng A01–A17 từ prototype thành workflow có quyền và dữ liệu thật, không xây dashboard giả.",
+      "modify": [
+        "frontend/src/main.tsx",
+        "frontend/src/case-api.ts"
+      ],
+      "create": [
+        "frontend/src/AdminWorkbench.tsx",
+        "frontend/src/KnowledgeAdmin.tsx",
+        "frontend/src/ModelInspector.tsx",
+        "frontend/src/BatchAudit.tsx",
+        "frontend/src/TelemetryView.tsx",
+        "frontend/tests/delivery-admin-browser.mjs",
+        "tests/test_delivery_b10.py"
+      ],
+      "interfaces": [
+        "Admin chỉ gọi API có RBAC B08; mỗi thao tác duyệt/thu hồi/publish/rollback lưu actor, revision, reason và activation permission"
+      ],
+      "task1": "Nối data/source/KB review/model/evaluation/release/settings/policies/feedback, giữ audit và không tự biến feedback thành nhãn gold.",
+      "tests1": [
+        "test_admin_approval_edit_reinvalidates_old_checks",
+        "test_admin_publish_revoke_rollback_with_role_and_revision",
+        "test_admin_model_inspector_shows_actual_run_or_not_run"
+      ],
+      "task2": "Monitoring/trace/AgentOps/batch/export dùng chung bộ lọc/mẫu số và quyền; input thô không lọt telemetry hoặc CSV.",
+      "tests2": [
+        "test_admin_filters_totals_trace_and_export_same_ids",
+        "test_admin_no_samples_means_null_latency_not_zero",
+        "test_admin_csv_formula_privacy_and_cross_role_denial"
+      ],
+      "accept": [
+        "Map đủ17mã Admin trong ma trận UI; không đếm22màn prototype là22tính năng backend đã có.",
+        "Các thao tác có API thật, role thực và audit; nút chưa khả dụng phải disabled có lý do, không diễn hoạt như đã triển khai.",
+        "Phân biệt traffic runtime/mô phỏng, actual/modelled calls, metric thiếu/null; Inspector không dùng kết quả synthetic giả thành modelmetrics.",
+        "Browser kiểm đầy đủ đường Userfeedback→Adminreview→Useroutcome và source/candidate→duyệt→publish→revoke; không tự bật thành phần ngoài quyền."
+      ]
+    },
+    {
+      "id": "B11",
+      "name": "Đánh giá tổng thể, bảo mật, CI/CD và release candidate",
+      "owner": "Cả bốn khối, BE điều phối",
+      "deps": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10"
+      ],
+      "plan": "release",
+      "audit": [
+        "A06",
+        "A17",
+        "A21",
+        "A22",
+        "A23",
+        "A24",
+        "A25"
+      ],
+      "goal": "Có RC tái lập, đánh giá thành phần/trajectory/end-to-end và diễn tập lỗi/bảo mật trước pilot có kiểm soát.",
+      "modify": [
+        "scripts/dev.ps1",
+        "docs/LOCAL_SETUP.md",
+        "compose.yaml",
+        "scripts/check_core021.py"
+      ],
+      "create": [
+        "scripts/check_product_release.py",
+        ".github/workflows/product-checks.yml",
+        "tests/test_delivery_b11.py"
+      ],
+      "interfaces": [
+        "check_product_release.py --manifest PATH --evidence-dir PATH -> exit0 only when every required gate has current evidence; optional/blocked gates never treated as PASS"
+      ],
+      "task1": "Chạy unit/contract/PG/browser/architecture/static/supply-chain/security và eval mới đã khóa; so trace trước-sau, không chỉ đáp án cuối.",
+      "tests1": [
+        "test_b11_goal_tool_context_poisoning_and_secret_canaries",
+        "test_b11_locked_eval_and_trace_steps_reproduce_on_commit",
+        "test_b11_critical_test_skip_blocks_release_claim"
+      ],
+      "task2": "Dựng RC từ commit trong môi trường sạch đã khai báo, kiểm artifact/schema/config parity, load/fault/backup/restore/kill-switch/rollback và go-no-go.",
+      "tests2": [
+        "test_b11_clean_environment_smoke_with_pinned_components",
+        "test_b11_provider_timeout_db_fault_and_backpressure_have_safe_states",
+        "test_b11_candidate_cannot_promote_without_quality_and_activation_record",
+        "test_b11_approved_load_latency_cost_budgets"
+      ],
+      "accept": [
+        "Không còn Critical/Important chưa xử lý trên phạm vi RC; nguồn/case/quyền/risk-authority/unsafeexternalaction invariants đạt toàn bộ bộ an toàn đã duyệt.",
+        "Metrics thực theo DP02, confidence/cỡ mẫu/cohort đầy đủ; dữ liệu/tập kiểm hoặc nguồn lực chưa đủ thì RC nội bộ/experimental, không gọi production-qualified.",
+        "CI lặp lại được trên commit và artifact đã pin, ghi dependency/model/data/prompt/index versions; relevant tests skip không tính PASS.",
+        "Không publish/deploy ra ngoài hoặc bật model/luật chỉ vì đóng block; RC và pilot profile được bàn giao để xét B12 và approval riêng."
+      ]
+    },
+    {
+      "id": "B12",
+      "name": "Pilot, monitoring, feedback và vòng cải tiến sau phát hành",
+      "owner": "Cả bốn khối, owner vận hành",
+      "deps": [
+        "B11"
+      ],
+      "plan": "release",
+      "audit": [
+        "A20",
+        "A22",
+        "A23",
+        "A25"
+      ],
+      "goal": "Đóng vòng quan sát→rà soát→sửa dữ liệu/model/prompt/KN→đánh giá lại→duyệt release, có sự cố/thu hồi và ngừng dịch vụ.",
+      "modify": [
+        "src/eng01/infrastructure/retention.py",
+        "src/eng01/application/case_access.py",
+        "src/eng01/application/product_release.py",
+        "docs/LOCAL_SETUP.md"
+      ],
+      "create": [
+        "docs/operations/AI_AGENT_RUNBOOK.md",
+        "tests/test_delivery_b12.py"
+      ],
+      "interfaces": [
+        "Feedback/incident records reference case/revision/release with privacy-safe metadata; no direct feedback-to-model or feedback-to-KN publish path"
+      ],
+      "task1": "Giám sát chất lượng khi có nhãn, drift/coverage/tool errors/grounding/cost/latency và escalations; giữ cửa sổ, mẫu số và dữ liệu tối thiểu.",
+      "tests1": [
+        "test_b12_unlabelled_drift_not_called_accuracy_drop",
+        "test_b12_feedback_quarantine_before_training_or_kn",
+        "test_b12_incident_kill_switch_preserves_history_and_quota"
+      ],
+      "task2": "Diễn tập thu hồi nguồn/model, xóa/forget case trên DB/vector/cache/log, rollback và vòng tái đánh giá; ghi người chịu trách nhiệm/điều kiện kết thúc pilot.",
+      "tests2": [
+        "test_b12_delete_case_removes_active_memory_and_case_vectors",
+        "test_b12_revoked_source_no_new_generation_and_old_history_labelled",
+        "test_b12_retrain_reindex_prompt_change_requires_fresh_eval_and_approval",
+        "test_b12_backup_restore_respects_owner_retention_and_release"
+      ],
+      "accept": [
+        "Có runbook với owner/escalation/rollback/backup/decommission và một vòng diễn tập lỗi có trace thật; không chỉ viết tài liệu.",
+        "Không tự train/publish từ feedback, không tái dùng test đã mở làm bằng chứng mới; thay model/prompt/KB/tools quay lại đúng block và quality gate.",
+        "Đúng quyền/TTL/xóa dữ liệu ở memory/vector/cache/log đã kiểm, không xóa audit bắt buộc tùy tiện; nguồn revoked không được gửi provider ở lượt mới.",
+        "Kết luận pilot có đối tượng/phạm vi/cỡ mẫu/giới hạn và quyết định tiếp tục/dừng; activation production vẫn cần owner approval riêng."
+      ]
+    }
+  ],
+  "block_execution_state": {
+    "B00": "IMPLEMENTED_DECISIONS_AWAIT_OWNER_REVIEW",
+    "B01": "NOT_EXECUTED",
+    "B02": "NOT_EXECUTED",
+    "B03": "NOT_EXECUTED",
+    "B04": "NOT_EXECUTED",
+    "B05": "NOT_EXECUTED",
+    "B06": "NOT_EXECUTED",
+    "B07": "NOT_EXECUTED",
+    "B08": "NOT_EXECUTED",
+    "B09": "NOT_EXECUTED",
+    "B10": "NOT_EXECUTED",
+    "B11": "NOT_EXECUTED",
+    "B12": "NOT_EXECUTED"
+  }
+}

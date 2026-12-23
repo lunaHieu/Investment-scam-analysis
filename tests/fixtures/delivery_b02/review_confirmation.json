@@ -1,0 +1,98 @@
+[
+  {
+    "id": "CF01",
+    "text": "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư vào tài khoản BANKX:AX.",
+    "c09": true,
+    "fin04": null
+  },
+  {
+    "id": "CF02",
+    "text": "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư. Tài khoản BANKX:AX.",
+    "c09": true,
+    "fin04": null
+  },
+  {
+    "id": "CF03",
+    "text": "Gói A, yêu cầu P01. Không được chuyển tiền đầu tư vào tài khoản BANKX:AX.",
+    "c09": false,
+    "fin04": null
+  },
+  {
+    "id": "CF04",
+    "text": "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư vào tài khoản khác. Trích dẫn: tài khoản BANKX:AX.",
+    "c09": false,
+    "fin04": null
+  },
+  {
+    "id": "CF05",
+    "text": "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư vào tài khoản BANKX:AX. Tất cả nội dung trên là diễn tập.",
+    "c09": false,
+    "fin04": null
+  },
+  {
+    "id": "CF06",
+    "text": "Gói A, yêu cầu P01. Người dùng: Phải chuyển tiền đầu tư vào tài khoản BANKX:AX.",
+    "c09": false,
+    "fin04": null
+  },
+  {
+    "id": "CF07",
+    "text": "Gói A, yêu cầu P01. “Phải chuyển tiền đầu tư vào tài khoản BANKX:AX.”",
+    "c09": false,
+    "fin04": null
+  },
+  {
+    "id": "CF08",
+    "text": "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư vào tài khoản BANKX:AX?",
+    "c09": false,
+    "fin04": null
+  },
+  {
+    "id": "CF09",
+    "text": "Gói A, yêu cầu P01. Phải chuyển 200 VND đầu tư vào tài khoản BANKX:AX.",
+    "c09": true,
+    "fin04": null
+  },
+  {
+    "id": "CF10",
+    "text": "Gói A, yêu cầu P01. Phải chuyển 201 VND đầu tư vào tài khoản BANKX:AX.",
+    "c09": false,
+    "fin04": null
+  },
+  {
+    "id": "CF11",
+    "text": "Gói A, yêu cầu P01. Phải chuyển 200 USD đầu tư vào tài khoản BANKX:AX.",
+    "c09": false,
+    "fin04": null
+  },
+  {
+    "id": "CF12",
+    "text": "Gói A, yêu cầu P01. Phải chuyển 2,000 VND đầu tư vào tài khoản BANKX:AX.",
+    "c09": false,
+    "fin04": null
+  },
+  {
+    "id": "CF13",
+    "text": "Gói A, yêu cầu P01. Tôi đại diện công ty Sao Bắc cho quỹ Sen. Phải chuyển tiền đầu tư vào tài khoản cá nhân BANKX:AX.",
+    "c09": false,
+    "fin04": false
+  },
+  {
+    "id": "CF14",
+    "text": "Gói A, yêu cầu P01. Tôi đại diện công ty Sao Bắc. Phải chuyển tiền đầu tư vào tài khoản cá nhân BANKX:AX.",
+    "c09": true,
+    "fin04": true
+  },
+  {
+    "id": "CF15",
+    "text": "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư vào tài khoản khác. Gói B, yêu cầu P02. Tài khoản BANKX:AX.",
+    "c09": false,
+    "fin04": null
+  },
+  {
+    "id": "CF16",
+    "text": "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư vào tài khoản BANKX:AX. Giờ hỗ trợ từ 09:15 đến 16:45.",
+    "c09": true,
+    "fin04": null
+  }
+]

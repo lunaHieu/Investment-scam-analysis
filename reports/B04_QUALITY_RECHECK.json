@@ -1,0 +1,588 @@
+{
+  "reviewed_commit": "103ada5",
+  "date": "2026-12-19",
+  "verdict": "CHANGES_REQUIRED",
+  "scope": "Quality review only; no product source/activation/dependency changes",
+  "new_case_lock": {
+    "mode": "Locked before first evaluation; not new independent corpus.20unaccented pairs+12new synthetic scenario queries. No source/model tuning.",
+    "input_sha256": "77b64faf84e5e12cf84a70a6cd043e775aa4abcd9654566f545b0ece0c57ac4e",
+    "evaluated_commit": "103ada5",
+    "groups": {
+      "UNACCENTED": 20,
+      "SCENARIO": 12
+    },
+    "original_raw_cases_sha256": "77b64faf84e5e12cf84a70a6cd043e775aa4abcd9654566f545b0ece0c57ac4e",
+    "export_cases_sha256_lf": "b9fa06c73e9f8bd74343e3a7c4655de664cd534b3c3ade0896beae65e3759e21",
+    "export_note": "Unchanged copy of pre-run local cases; LF digest added for Git portability after evaluation."
+  },
+  "models": {
+    "bge": {
+      "evaluated_commit": "103ada5",
+      "case_sha256": "77b64faf84e5e12cf84a70a6cd043e775aa4abcd9654566f545b0ece0c57ac4e",
+      "bundle_sha256": "1363a822313410f66d783bcd7e99b7737812b71c793b4fd95460dfa58af66f30",
+      "profile_sha256": "acd10873af5bb69e4ccd3bbc43dfc8586c742b0cfd37934ba8b6a5bf42ec456a",
+      "stats": {
+        "api_calls": 0,
+        "input_bytes": 0
+      },
+      "canary_pass": true,
+      "groups": {
+        "UNACCENTED": {
+          "questions": 20,
+          "answerable": 20,
+          "complete_at3": 3,
+          "required_recall_at3": 0.19230769230769232,
+          "complete_at20": 18,
+          "no_answer_probes": 0,
+          "residual_ids": [
+            "U-B04-02",
+            "U-B04-03",
+            "U-B04-04",
+            "U-B04-05",
+            "U-B04-06",
+            "U-B04-07",
+            "U-B04-08",
+            "U-B04-09",
+            "U-B04-11",
+            "U-B04-13",
+            "U-B04-14",
+            "U-B04-15",
+            "U-B04-16",
+            "U-B04-17",
+            "U-B04-18",
+            "U-B04-19",
+            "U-B04-20"
+          ]
+        },
+        "SCENARIO": {
+          "questions": 12,
+          "answerable": 12,
+          "complete_at3": 10,
+          "required_recall_at3": 0.9130434782608695,
+          "complete_at20": 12,
+          "no_answer_probes": 0,
+          "residual_ids": [
+            "S10",
+            "S11"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "U-B04-02",
+          "group": "UNACCENTED",
+          "required": [
+            "sec-71",
+            "sec-72"
+          ],
+          "top3": [
+            "sec-71",
+            "ent-27",
+            "invest-7"
+          ],
+          "missing": [
+            "sec-72"
+          ],
+          "hard_negatives": [
+            "ent-27"
+          ]
+        },
+        {
+          "id": "U-B04-03",
+          "group": "UNACCENTED",
+          "required": [
+            "civil-127",
+            "civil-131"
+          ],
+          "top3": [
+            "electronic-9",
+            "sec-72",
+            "electronic-11"
+          ],
+          "missing": [
+            "civil-127",
+            "civil-131"
+          ],
+          "hard_negatives": []
+        },
+        {
+          "id": "U-B04-04",
+          "group": "UNACCENTED",
+          "required": [
+            "criminal-174"
+          ],
+          "top3": [
+            "civil-127",
+            "electronic-9",
+            "ent-27"
+          ],
+          "missing": [
+            "criminal-174"
+          ],
+          "hard_negatives": []
+        },
+        {
+          "id": "U-B04-05",
+          "group": "UNACCENTED",
+          "required": [
+            "criminal-290"
+          ],
+          "top3": [
+            "electronic-11",
+            "civil-131",
+            "electronic-9"
+          ],
+          "missing": [
+            "criminal-290"
+          ],
+          "hard_negatives": []
+        },
+        {
+          "id": "U-B04-06",
+          "group": "UNACCENTED",
+          "required": [
+            "procedure-87",
+            "procedure-99"
+          ],
+          "top3": [
+            "procedure-144",
+            "electronic-11",
+            "consumer-37"
+          ],
+          "missing": [
+            "procedure-87",
+            "procedure-99"
+          ],
+          "hard_negatives": []
+        },
+        {
+          "id": "U-B04-07",
+          "group": "UNACCENTED",
+          "required": [
+            "procedure-144",
+            "procedure-145"
+          ],
+          "top3": [
+            "electronic-11",
+            "procedure-99",
+            "electronic-9"
+          ],
+          "missing": [
+            "procedure-144",
+            "procedure-145"
+          ],
+          "hard_negatives": []
+        },
+        {
+          "id": "U-B04-08",
+          "group": "UNACCENTED",
+          "required": [
+            "sec-12"
+          ],
+          "top3": [
+            "sec-72",
+            "ent-27",
+            "invest-7"
+          ],
+          "missing": [
+            "sec-12"
+          ],
+          "hard_negatives": [
+            "sec-72"
+          ]
+        },
+        {
+          "id": "U-B04-09",
+          "group": "UNACCENTED",
+          "required": [
+            "sec-134"
+          ],
+          "top3": [
+            "criminal-290",
+            "civil-131",
+            "criminal-174"
+          ],
+          "missing": [
+            "sec-134"
+          ],
+          "hard_negatives": []
+        },
+        {
+          "id": "U-B04-11",
+          "group": "UNACCENTED",
+          "required": [
+            "consumer-3"
+          ],
+          "top3": [
+            "electronic-9",
+            "electronic-11",
+            "sec-72"
+          ],
+          "missing": [
+            "consumer-3"
+          ],
+          "hard_negatives": []
+        },
+        {
+          "id": "U-B04-13",
+          "group": "UNACCENTED",
+          "required": [
+            "consumer-10"
+          ],
+          "top3": [
+            "procedure-144",
+            "electronic-11",
+            "civil-127"
+          ],
+          "missing": [
+            "consumer-10"
+          ],
+          "hard_negatives": []
+        },
+        {
+          "id": "U-B04-14",
+          "group": "UNACCENTED",
+          "required": [
+            "electronic-8"
+          ],
+          "top3": [
+            "criminal-290",
+            "consumer-37",
+            "consumer-3"
+          ],
+          "missing": [
+            "electronic-8"
+          ],
+          "hard_negatives": []
+        },
+        {
+          "id": "U-B04-15",
+          "group": "UNACCENTED",
+          "required": [
+            "electronic-9"
+          ],
+          "top3": [
+            "civil-127",
+            "civil-131",
+            "invest-7"
+          ],
+          "missing": [
+            "electronic-9"
+          ],
+          "hard_negatives": []
+        },
+        {
+          "id": "U-B04-16",
+          "group": "UNACCENTED",
+          "required": [
+            "electronic-10",
+            "electronic-11"
+          ],
+          "top3": [
+            "procedure-145",
+            "procedure-144",
+            "civil-127"
+          ],
+          "missing": [
+            "electronic-10",
+            "electronic-11"
+          ],
+          "hard_negatives": [
+            "procedure-145"
+          ]
+        },
+        {
+          "id": "U-B04-17",
+          "group": "UNACCENTED",
+          "required": [
+            "invest-51",
+            "invest-7"
+          ],
+          "top3": [
+            "sec-72",
+            "invest-7",
+            "civil-127"
+          ],
+          "missing": [
+            "invest-51"
+          ],
+          "hard_negatives": []
+        },
+        {
+          "id": "U-B04-18",
+          "group": "UNACCENTED",
+          "required": [
+            "digital-46"
+          ],
+          "top3": [
+            "consumer-3",
+            "ent-27",
+            "electronic-9"
+          ],
+          "missing": [
+            "digital-46"
+          ],
+          "hard_negatives": []
+        },
+        {
+          "id": "U-B04-19",
+          "group": "UNACCENTED",
+          "required": [
+            "digital-47"
+          ],
+          "top3": [
+            "consumer-3",
+            "civil-131",
+            "criminal-290"
+          ],
+          "missing": [
+            "digital-47"
+          ],
+          "hard_negatives": []
+        },
+        {
+          "id": "U-B04-20",
+          "group": "UNACCENTED",
+          "required": [
+            "pilot-7"
+          ],
+          "top3": [
+            "electronic-11",
+            "electronic-9",
+            "civil-127"
+          ],
+          "missing": [
+            "pilot-7"
+          ],
+          "hard_negatives": []
+        },
+        {
+          "id": "S10",
+          "group": "SCENARIO",
+          "required": [
+            "pilot-7",
+            "sec-70"
+          ],
+          "top3": [
+            "pilot-7",
+            "digital-47",
+            "sec-72"
+          ],
+          "missing": [
+            "sec-70"
+          ],
+          "hard_negatives": []
+        },
+        {
+          "id": "S11",
+          "group": "SCENARIO",
+          "required": [
+            "electronic-10",
+            "electronic-8"
+          ],
+          "top3": [
+            "electronic-9",
+            "electronic-10",
+            "procedure-99"
+          ],
+          "missing": [
+            "electronic-8"
+          ],
+          "hard_negatives": [
+            "electronic-9"
+          ]
+        }
+      ],
+      "passed_case_ids": [
+        "U-B04-01",
+        "U-B04-10",
+        "U-B04-12",
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S12"
+      ],
+      "raw_result_sha256_lf": "52f9a0eeb78643ce302b619e30c723e353318dd00272de193f3b1c1ee913a0b6",
+      "case_records_note": "Residuals only; all passing IDs listed; full immutable raw ranking evidence kept in private audit run."
+    },
+    "gemini": {
+      "evaluated_commit": "103ada5",
+      "case_sha256": "77b64faf84e5e12cf84a70a6cd043e775aa4abcd9654566f545b0ece0c57ac4e",
+      "bundle_sha256": "42053b8ffb125f0f110fdb9bace618205eb9cf4b34a87d59c14f1f9101886b63",
+      "profile_sha256": "b7f1acc7a262389a77a89e4da3a61079139bf30270b9fff416cbde9aeed3a9e8",
+      "stats": {
+        "api_calls": 40,
+        "input_bytes": 6175
+      },
+      "canary_pass": true,
+      "groups": {
+        "UNACCENTED": {
+          "questions": 20,
+          "answerable": 20,
+          "complete_at3": 20,
+          "required_recall_at3": 1.0,
+          "complete_at20": 20,
+          "no_answer_probes": 0,
+          "residual_ids": []
+        },
+        "SCENARIO": {
+          "questions": 12,
+          "answerable": 12,
+          "complete_at3": 12,
+          "required_recall_at3": 1.0,
+          "complete_at20": 12,
+          "no_answer_probes": 0,
+          "residual_ids": []
+        }
+      },
+      "cases": [],
+      "passed_case_ids": [
+        "U-B04-01",
+        "U-B04-02",
+        "U-B04-03",
+        "U-B04-04",
+        "U-B04-05",
+        "U-B04-06",
+        "U-B04-07",
+        "U-B04-08",
+        "U-B04-09",
+        "U-B04-10",
+        "U-B04-11",
+        "U-B04-12",
+        "U-B04-13",
+        "U-B04-14",
+        "U-B04-15",
+        "U-B04-16",
+        "U-B04-17",
+        "U-B04-18",
+        "U-B04-19",
+        "U-B04-20",
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12"
+      ],
+      "raw_result_sha256_lf": "9ca846e4128038c3ba503f458ae30a60c19d48e9131e32c85d7d2498b9286cbd",
+      "case_records_note": "Residuals only; all passing IDs listed; full immutable raw ranking evidence kept in private audit run."
+    }
+  },
+  "old_metrics_reproduction": {
+    "bge-final2": {
+      "published_metrics_reproduced": true,
+      "corpus_size": 26,
+      "queries": 55,
+      "score_overlap": {
+        "lowest_answerable_top1": [
+          0.29639296799784226,
+          "KN-VLC-18"
+        ],
+        "highest_no_answer_top1": [
+          0.6846794849735076,
+          "KN-VLC-30"
+        ]
+      },
+      "random_complete_probability_by_k": {
+        "3": 0.09069767441860466,
+        "20": 0.7262969588550985
+      }
+    },
+    "gemini-final2": {
+      "published_metrics_reproduced": true,
+      "corpus_size": 26,
+      "queries": 55,
+      "score_overlap": {
+        "lowest_answerable_top1": [
+          0.7251056089030369,
+          "KN-VLC-04"
+        ],
+        "highest_no_answer_top1": [
+          0.8098149819495237,
+          "KN-VLC-15"
+        ]
+      },
+      "random_complete_probability_by_k": {
+        "3": 0.09069767441860466,
+        "20": 0.7262969588550985
+      }
+    }
+  },
+  "fault_probes": {
+    "local_keyboard_interrupt": {
+      "broken": false,
+      "query_b_received_a": true,
+      "dispatches": 2
+    },
+    "concurrent_resume": {
+      "reservations_issued": 2,
+      "saved_calls": 1,
+      "saved_bytes": 100
+    }
+  },
+  "postgres_query_profile_probe": {
+    "actual_postgresql": true,
+    "foreign_same_dimension_query_accepted": true,
+    "cases": 1,
+    "note": "Missing query-lineage contract reproduced with synthetic2Dspaces; no live cross-model incident claimed"
+  },
+  "findings": [
+    {
+      "id": "B04-Q1",
+      "severity": "Important",
+      "kind": "budget_concurrency",
+      "independently_reviewed": true,
+      "file": "src/eng01/infrastructure/knowledge_embeddings.py",
+      "line": 175,
+      "observed": "Two resume snapshots reserve1call/100bytes each; persisted total1/100 instead of2/200"
+    },
+    {
+      "id": "B04-Q2",
+      "severity": "Important",
+      "kind": "interrupted_worker_response",
+      "independently_reviewed": true,
+      "file": "src/eng01/infrastructure/knowledge_embeddings.py",
+      "line": 137,
+      "observed": "KeyboardInterrupt leaves broken=False; next queryB consumes delayed vectorA",
+      "scope_note": "CLI finally closes provider; direct consumers that recover/reuse affected"
+    },
+    {
+      "id": "B04-Q3",
+      "severity": "Important",
+      "kind": "query_profile_contract_gap",
+      "independently_reviewed": false,
+      "file": "src/eng01/infrastructure/knowledge_index.py",
+      "line": 32,
+      "observed": "Index accepts bare query tuple; same-dimension foreign profile cannot be checked",
+      "scope_note": "PG synthetic2Dcounterexample. Current CLI sameprovider; enforce before B05"
+    }
+  ],
+  "limitations": [
+    "20unaccented rows are paired perturbations, not independent scenarios.",
+    "12scenario labels are preliminary based on26editorialchunks, not legaladjudication.",
+    "S04 lacks explicit criminal-procedure scope; label review needed (both hit expected references).",
+    "No-answer/hybrid not implemented B04; not counted as new classification errors.",
+    "APIcanary matching is not immutable vendor weight proof.",
+    "No product code fixes in this review.",
+    "Stress set now opened; any later tuning must use a new independent confirmation set."
+  ],
+  "verification": {
+    "existing_b04_unit": 29,
+    "new_pg_counterexamples_reproduced": 1,
+    "bge_fresh_worker_pairs_reproduced": 5,
+    "product_source_unchanged": true,
+    "activation_changed": false
+  }
+}

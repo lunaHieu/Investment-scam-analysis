@@ -1,0 +1,672 @@
+{
+  "block": "B04",
+  "date": "2026-12-19",
+  "status": "SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW",
+  "base_commit": "79d1002",
+  "verified_source_commit": "d3834d41a50364667ce28dcc0590f3f0710bf9d3",
+  "branch": "delivery-b04-embedding-index",
+  "activation_allowed": false,
+  "quality_qualified": false,
+  "agent_default": "UNCHANGED_LEXICAL_CLAUSE_FUSION",
+  "models": {
+    "BGE-M3": {
+      "profile": {
+        "schema_version": "embedding.1",
+        "provider": "LOCAL",
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "tokenizer_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "dimension": 1024,
+        "pooling": "CLS",
+        "dtype": "float32",
+        "normalization": "L2",
+        "document_prefix": "",
+        "query_prefix": "",
+        "max_document_tokens": 512,
+        "max_query_tokens": 256,
+        "preprocessing": "NFC_NO_TRUNCATION_V1",
+        "run_namespace": "",
+        "artifact_inventory_sha256": "70ead448dcd467ae15c710abc0d939e7336dde2f1881e5115bd8a92fd7fa21f4"
+      },
+      "profile_sha256": "acd10873af5bb69e4ccd3bbc43dfc8586c742b0cfd37934ba8b6a5bf42ec456a",
+      "bundle_sha256": "1363a822313410f66d783bcd7e99b7737812b71c793b4fd95460dfa58af66f30",
+      "source_sha256": {
+        "src/eng01/contracts/embedding.py": "728ae46143a52da731e2201fdf2be7061c9dfb0eb10d50632a08746444f6a4c9",
+        "src/eng01/application/knowledge_index.py": "889ec9d7e34731cc903c5b8a4d30fe7d034d68729c4cdeb4b3baee9be059f4e1",
+        "src/eng01/infrastructure/knowledge_embeddings.py": "efbacfd77a2ad9f66d5c6136b29f0e0206f4b419cfa2dcea1691d6978e043cc8",
+        "scripts/build_kn_index.py": "7fbfa7f96c7bbe14923b33903547c34a3e27fdaffc4562ed5daaab16e73d866b",
+        "scripts/bge_encoder_worker.py": "4ea089c1b30d6031104306bb732219fcfb4f19b8394344ccaf2e76392d594558"
+      },
+      "canary_cosine": 1.0000001490859198,
+      "api_calls": 0,
+      "input_bytes": 0,
+      "max_estimated_api_usd": 0.0,
+      "elapsed_this_attempt_s": 33.88926509999874,
+      "encoder_metadata": {
+        "ready": true,
+        "versions": {
+          "torch": "2.16.0",
+          "transformers": "5.27.1",
+          "sentence-transformers": "6.3.0"
+        },
+        "peak_rss": 1983180800,
+        "artifact_inventory_sha256": "70ead448dcd467ae15c710abc0d939e7336dde2f1881e5115bd8a92fd7fa21f4",
+        "pooling": "CLS",
+        "dimension": 1024
+      },
+      "confirmation": {
+        "questions": 24,
+        "answerable": 20,
+        "complete_at3": 20,
+        "required_recall_at3": 1.0,
+        "complete_at20": 20,
+        "no_answer_probes": 4,
+        "residual_ids": []
+      },
+      "historical": {
+        "questions": 31,
+        "answerable": 23,
+        "complete_at3": 21,
+        "required_recall_at3": 0.9259259259259259,
+        "complete_at20": 23,
+        "no_answer_probes": 8,
+        "residual_ids": [
+          "KN-VLC-18",
+          "KN-VLC-23"
+        ]
+      },
+      "residuals": [
+        {
+          "id": "KN-VLC-18",
+          "required": [
+            "procedure-87"
+          ],
+          "top3": [
+            "criminal-290",
+            "procedure-145",
+            "procedure-144"
+          ],
+          "top20": [
+            "criminal-290",
+            "procedure-145",
+            "procedure-144",
+            "pilot-7",
+            "procedure-99",
+            "procedure-87",
+            "sec-12",
+            "sec-72",
+            "consumer-37",
+            "consumer-10",
+            "electronic-9",
+            "ent-27",
+            "civil-127",
+            "invest-7",
+            "criminal-174",
+            "invest-51",
+            "electronic-10",
+            "sec-134",
+            "electronic-11",
+            "sec-70"
+          ],
+          "top3_scores": [
+            0.29639296799784226,
+            0.294397281219193,
+            0.28033390497399086
+          ],
+          "missing": [
+            "procedure-87"
+          ],
+          "hard_negatives": [],
+          "rank_only": true,
+          "answerability_decision": "NOT_IMPLEMENTED_B05"
+        },
+        {
+          "id": "KN-VLC-23",
+          "required": [
+            "consumer-10",
+            "consumer-3"
+          ],
+          "top3": [
+            "sec-12",
+            "consumer-10",
+            "civil-127"
+          ],
+          "top20": [
+            "sec-12",
+            "consumer-10",
+            "civil-127",
+            "consumer-37",
+            "sec-72",
+            "electronic-11",
+            "electronic-9",
+            "criminal-174",
+            "electronic-10",
+            "invest-7",
+            "pilot-7",
+            "ent-27",
+            "electronic-8",
+            "criminal-290",
+            "invest-51",
+            "digital-47",
+            "sec-134",
+            "consumer-3",
+            "civil-131",
+            "sec-71"
+          ],
+          "top3_scores": [
+            0.6382563873924741,
+            0.5952830493461727,
+            0.5123441535856904
+          ],
+          "missing": [
+            "consumer-3"
+          ],
+          "hard_negatives": [
+            "civil-127",
+            "sec-12"
+          ],
+          "rank_only": true,
+          "answerability_decision": "NOT_IMPLEMENTED_B05"
+        }
+      ],
+      "no_answer_probe_scores": [
+        {
+          "suite": "confirmation",
+          "id": "B04-21",
+          "top3": [
+            "pilot-7",
+            "sec-12",
+            "sec-72"
+          ],
+          "top3_scores": [
+            0.45942321347549675,
+            0.45177927201457063,
+            0.42862336824291014
+          ]
+        },
+        {
+          "suite": "confirmation",
+          "id": "B04-22",
+          "top3": [
+            "ent-27",
+            "sec-72",
+            "pilot-7"
+          ],
+          "top3_scores": [
+            0.4562710216076961,
+            0.4426492739935606,
+            0.426690836562511
+          ]
+        },
+        {
+          "suite": "confirmation",
+          "id": "B04-23",
+          "top3": [
+            "electronic-11",
+            "procedure-87",
+            "procedure-99"
+          ],
+          "top3_scores": [
+            0.5775005404583066,
+            0.5362973521497442,
+            0.5282202934690604
+          ]
+        },
+        {
+          "suite": "confirmation",
+          "id": "B04-24",
+          "top3": [
+            "consumer-37",
+            "pilot-7",
+            "criminal-290"
+          ],
+          "top3_scores": [
+            0.4230530319419681,
+            0.3875083675944174,
+            0.37326639374879866
+          ]
+        },
+        {
+          "suite": "historical",
+          "id": "KN-VLC-03",
+          "top3": [
+            "sec-72",
+            "ent-27",
+            "sec-70"
+          ],
+          "top3_scores": [
+            0.5253885496092828,
+            0.512858046741041,
+            0.5054310719965285
+          ]
+        },
+        {
+          "suite": "historical",
+          "id": "KN-VLC-06",
+          "top3": [
+            "electronic-9",
+            "electronic-10",
+            "civil-127"
+          ],
+          "top3_scores": [
+            0.4947578059834661,
+            0.4906625189624031,
+            0.47937669736976596
+          ]
+        },
+        {
+          "suite": "historical",
+          "id": "KN-VLC-09",
+          "top3": [
+            "procedure-87",
+            "criminal-290",
+            "procedure-99"
+          ],
+          "top3_scores": [
+            0.44736691457066474,
+            0.4374648340321932,
+            0.43224747831812865
+          ]
+        },
+        {
+          "suite": "historical",
+          "id": "KN-VLC-15",
+          "top3": [
+            "criminal-174",
+            "criminal-290",
+            "civil-127"
+          ],
+          "top3_scores": [
+            0.6154351240233847,
+            0.5397054855787679,
+            0.5154910603060991
+          ]
+        },
+        {
+          "suite": "historical",
+          "id": "KN-VLC-22",
+          "top3": [
+            "sec-12",
+            "sec-72",
+            "pilot-7"
+          ],
+          "top3_scores": [
+            0.41169173217706395,
+            0.3529563538116927,
+            0.3440318094500968
+          ]
+        },
+        {
+          "suite": "historical",
+          "id": "KN-VLC-25",
+          "top3": [
+            "pilot-7",
+            "consumer-37",
+            "electronic-8"
+          ],
+          "top3_scores": [
+            0.3990253675502604,
+            0.3657691077478803,
+            0.36485076035055586
+          ]
+        },
+        {
+          "suite": "historical",
+          "id": "KN-VLC-29",
+          "top3": [
+            "pilot-7",
+            "digital-47",
+            "sec-12"
+          ],
+          "top3_scores": [
+            0.5291066423971945,
+            0.5249799106792095,
+            0.3763389927569388
+          ]
+        },
+        {
+          "suite": "historical",
+          "id": "KN-VLC-30",
+          "top3": [
+            "invest-51",
+            "sec-134",
+            "electronic-10"
+          ],
+          "top3_scores": [
+            0.6846794849735076,
+            0.5823027470832819,
+            0.5146665226946541
+          ]
+        }
+      ]
+    },
+    "Gemini Embedding 2": {
+      "profile": {
+        "schema_version": "embedding.1",
+        "provider": "GEMINI",
+        "model": "gemini-embedding-2",
+        "revision": "api-model-id-not-immutable",
+        "tokenizer_revision": "provider-managed",
+        "dimension": 768,
+        "pooling": "PROVIDER",
+        "dtype": "float32",
+        "normalization": "L2",
+        "document_prefix": "title: {title} | text: ",
+        "query_prefix": "task: search result | query: ",
+        "max_document_tokens": 8192,
+        "max_query_tokens": 8192,
+        "preprocessing": "NFC_NO_TRUNCATION_V1",
+        "run_namespace": "cf7aea98f96f40a8b206519c1196f1ca",
+        "artifact_inventory_sha256": null
+      },
+      "profile_sha256": "b7f1acc7a262389a77a89e4da3a61079139bf30270b9fff416cbde9aeed3a9e8",
+      "bundle_sha256": "42053b8ffb125f0f110fdb9bace618205eb9cf4b34a87d59c14f1f9101886b63",
+      "source_sha256": {
+        "src/eng01/contracts/embedding.py": "728ae46143a52da731e2201fdf2be7061c9dfb0eb10d50632a08746444f6a4c9",
+        "src/eng01/application/knowledge_index.py": "889ec9d7e34731cc903c5b8a4d30fe7d034d68729c4cdeb4b3baee9be059f4e1",
+        "src/eng01/infrastructure/knowledge_embeddings.py": "efbacfd77a2ad9f66d5c6136b29f0e0206f4b419cfa2dcea1691d6978e043cc8",
+        "scripts/build_kn_index.py": "7fbfa7f96c7bbe14923b33903547c34a3e27fdaffc4562ed5daaab16e73d866b",
+        "scripts/bge_encoder_worker.py": "4ea089c1b30d6031104306bb732219fcfb4f19b8394344ccaf2e76392d594558"
+      },
+      "canary_cosine": 1.0,
+      "api_calls": 85,
+      "input_bytes": 16893,
+      "max_estimated_api_usd": 0.0033786000000000003,
+      "elapsed_this_attempt_s": 64.6480154000019,
+      "encoder_metadata": null,
+      "confirmation": {
+        "questions": 24,
+        "answerable": 20,
+        "complete_at3": 20,
+        "required_recall_at3": 1.0,
+        "complete_at20": 20,
+        "no_answer_probes": 4,
+        "residual_ids": []
+      },
+      "historical": {
+        "questions": 31,
+        "answerable": 23,
+        "complete_at3": 22,
+        "required_recall_at3": 0.9629629629629629,
+        "complete_at20": 23,
+        "no_answer_probes": 8,
+        "residual_ids": [
+          "KN-VLC-23"
+        ]
+      },
+      "residuals": [
+        {
+          "id": "KN-VLC-23",
+          "required": [
+            "consumer-10",
+            "consumer-3"
+          ],
+          "top3": [
+            "consumer-10",
+            "criminal-174",
+            "sec-12"
+          ],
+          "top20": [
+            "consumer-10",
+            "criminal-174",
+            "sec-12",
+            "pilot-7",
+            "consumer-37",
+            "invest-7",
+            "civil-127",
+            "consumer-3",
+            "sec-72",
+            "ent-27",
+            "invest-51",
+            "electronic-11",
+            "electronic-8",
+            "electronic-9",
+            "criminal-290",
+            "civil-131",
+            "sec-70",
+            "sec-71",
+            "sec-134",
+            "electronic-10"
+          ],
+          "top3_scores": [
+            0.754696848252445,
+            0.7140090991782545,
+            0.7138183352357558
+          ],
+          "missing": [
+            "consumer-3"
+          ],
+          "hard_negatives": [
+            "sec-12"
+          ],
+          "rank_only": true,
+          "answerability_decision": "NOT_IMPLEMENTED_B05"
+        }
+      ],
+      "no_answer_probe_scores": [
+        {
+          "suite": "confirmation",
+          "id": "B04-21",
+          "top3": [
+            "pilot-7",
+            "sec-12",
+            "criminal-290"
+          ],
+          "top3_scores": [
+            0.6616333094269393,
+            0.6098245316453427,
+            0.6017148857816524
+          ]
+        },
+        {
+          "suite": "confirmation",
+          "id": "B04-22",
+          "top3": [
+            "pilot-7",
+            "sec-70",
+            "sec-72"
+          ],
+          "top3_scores": [
+            0.6584615190260853,
+            0.6562791757195056,
+            0.6526238754468464
+          ]
+        },
+        {
+          "suite": "confirmation",
+          "id": "B04-23",
+          "top3": [
+            "electronic-11",
+            "criminal-290",
+            "procedure-144"
+          ],
+          "top3_scores": [
+            0.699974734070117,
+            0.6831991646595085,
+            0.6759813552632105
+          ]
+        },
+        {
+          "suite": "confirmation",
+          "id": "B04-24",
+          "top3": [
+            "pilot-7",
+            "sec-70",
+            "criminal-174"
+          ],
+          "top3_scores": [
+            0.5852858129200957,
+            0.5327589403407316,
+            0.525080913675002
+          ]
+        },
+        {
+          "suite": "historical",
+          "id": "KN-VLC-03",
+          "top3": [
+            "sec-72",
+            "sec-12",
+            "sec-70"
+          ],
+          "top3_scores": [
+            0.6824625215074741,
+            0.667577792690887,
+            0.6643533695964686
+          ]
+        },
+        {
+          "suite": "historical",
+          "id": "KN-VLC-06",
+          "top3": [
+            "pilot-7",
+            "civil-131",
+            "sec-134"
+          ],
+          "top3_scores": [
+            0.6855304330540357,
+            0.6419347611537243,
+            0.6248547024279667
+          ]
+        },
+        {
+          "suite": "historical",
+          "id": "KN-VLC-09",
+          "top3": [
+            "procedure-87",
+            "electronic-11",
+            "electronic-10"
+          ],
+          "top3_scores": [
+            0.6479763061929207,
+            0.6474547292044719,
+            0.6333710451622372
+          ]
+        },
+        {
+          "suite": "historical",
+          "id": "KN-VLC-15",
+          "top3": [
+            "criminal-174",
+            "criminal-290",
+            "civil-127"
+          ],
+          "top3_scores": [
+            0.8098149819495237,
+            0.7086793638064829,
+            0.6712063033336284
+          ]
+        },
+        {
+          "suite": "historical",
+          "id": "KN-VLC-22",
+          "top3": [
+            "sec-12",
+            "pilot-7",
+            "sec-134"
+          ],
+          "top3_scores": [
+            0.6277078781887071,
+            0.626549260455847,
+            0.6145771296064396
+          ]
+        },
+        {
+          "suite": "historical",
+          "id": "KN-VLC-25",
+          "top3": [
+            "pilot-7",
+            "criminal-174",
+            "invest-7"
+          ],
+          "top3_scores": [
+            0.6381188572611104,
+            0.5682679059439448,
+            0.5610590993730654
+          ]
+        },
+        {
+          "suite": "historical",
+          "id": "KN-VLC-29",
+          "top3": [
+            "pilot-7",
+            "invest-7",
+            "invest-51"
+          ],
+          "top3_scores": [
+            0.7309174828159795,
+            0.6437147053051093,
+            0.6419325855194806
+          ]
+        },
+        {
+          "suite": "historical",
+          "id": "KN-VLC-30",
+          "top3": [
+            "invest-51",
+            "sec-134",
+            "ent-27"
+          ],
+          "top3_scores": [
+            0.8062188721246187,
+            0.6751366027719411,
+            0.6522162449787103
+          ]
+        }
+      ]
+    }
+  },
+  "tests": {
+    "nonintegration": {
+      "passed": 3799,
+      "skipped": 4,
+      "deselected": 136,
+      "warnings": 2
+    },
+    "postgresql": {
+      "passed": 136,
+      "deselected": 3803,
+      "skipped": 0,
+      "postgresql": "17.12",
+      "pgvector": "1.0.0",
+      "migration": "0013_core_sessions",
+      "actual_encoder_artifact_tests": 2,
+      "proof": "reports/local/delivery-b04/committed-d3834d4/pg-final"
+    },
+    "architecture": "PASS",
+    "typescript_unit": 15,
+    "typescript_check": "PASS"
+  },
+  "review": {
+    "commit": "21ae911",
+    "critical": 0,
+    "important": 3,
+    "executor_fixed": 3,
+    "new_regression_tests": 4,
+    "independent_second_review": false
+  },
+  "limits": [
+    "Only26editorialKNchunks, snapshot2026-12-15; not full legal texts.",
+    "24new syntheticquestions=20answerable/4noanswer; preliminarycorpuslabels, not legaladjudication.",
+    "Dense ranking only; no-answer threshold/hybrid/rerank/Agent wiring belongs B05.",
+    "APIweights/tokenizer cannot be frozen like local; runnamespace and canary are a drift probe.",
+    "Server current-source allowlist is required; full registry/admin/auth lifecycle belongs B08.",
+    "No default index publish, production rule/classifier enable, new migration, or Anti edits."
+  ],
+  "resources": {
+    "encoder_environment_bytes": 1149711135,
+    "artifacts_and_pip_cache_bytes": 2532967237,
+    "resource_root_drive": "E",
+    "new_runtime_dependencies": false
+  },
+  "raw_proofs_private": "reports/local/delivery-b04/committed-d3834d4",
+  "anti_checkout_unchanged": true,
+  "current_review_status": "CHANGES_REQUIRED",
+  "quality_recheck": {
+    "report": "reports/B04_QUALITY_RECHECK.json",
+    "reviewed_source": "103ada5",
+    "important": 3,
+    "fixed": 0,
+    "bge_unaccented_complete_at3": "3/20",
+    "gemini_unaccented_complete_at3": "20/20"
+  }
+}

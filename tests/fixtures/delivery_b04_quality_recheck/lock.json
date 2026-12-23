@@ -1,0 +1,12 @@
+{
+  "mode": "Locked before first evaluation; not new independent corpus.20unaccented pairs+12new synthetic scenario queries. No source/model tuning.",
+  "input_sha256": "77b64faf84e5e12cf84a70a6cd043e775aa4abcd9654566f545b0ece0c57ac4e",
+  "evaluated_commit": "103ada5",
+  "groups": {
+    "UNACCENTED": 20,
+    "SCENARIO": 12
+  },
+  "original_raw_cases_sha256": "77b64faf84e5e12cf84a70a6cd043e775aa4abcd9654566f545b0ece0c57ac4e",
+  "export_cases_sha256_lf": "b9fa06c73e9f8bd74343e3a7c4655de664cd534b3c3ade0896beae65e3759e21",
+  "export_note": "Unchanged copy of pre-run local cases; LF digest added for Git portability after evaluation."
+}

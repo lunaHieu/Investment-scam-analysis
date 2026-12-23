@@ -1,5 +1,8 @@
 # Quyết định kỹ thuật — đợt rà soát 13/12/2026
 
+**Cập nhật kế hoạch 17/12/2026:** [Kế hoạch tích hợp ADR vào bốn khối đang chờ duyệt. BGE-M3/Qwen/reranker vẫn là các phương án cần đánh giá, chưa có model thắng được nghiệm thu.](../planning/AI_AGENT_DELIVERY_PLAN.md)
+
+
 Phạm vi: giải quyết bốn quyết định trước khi tiếp tục detector/ML, sau đó rà rulebase theo yêu cầu chủ dự án. Đây là quyết định làm việc và phương án đánh giá, không phải kết quả benchmark hoặc phê duyệt của người rà soát. ML vẫn tạm hoãn; không tải model/dataset, không cài dependency, không đổi runtime trong đợt này.
 
 | Quyết định | Chốt làm việc | Chưa được kết luận |
@@ -38,3 +41,5 @@ Sau bước này đọc [audit rulebase](../reviews/2026-12-13-rulebase-audit.md
 I PASS: tài liệu quyết định/audit, không đổi code/schema/model/policy. II PASS: giữ ARC-01, phân biệt classifier/KN/inference ngoại tuyến và runtime. III PASS: không dependency mới. IV PASS khi đã verify links, rule IDs/counts, nguồn đối chiếu và diff ở lần bàn giao; không cần application build/tests cho thay đổi chỉ tài liệu.
 
 `docs/adr/001..004` → lựa chọn/điều kiện thay thế → giải quyết bốn quyết định; `docs/reviews/2026-12-13-rulebase-audit.md` → 16 rule và coverage/evidence → đánh giá rulebase; `CONTRACT_DECISIONS.md`, `NEXT_STEPS.md`, mục lục → liên kết/thứ tự công việc → ngăn triển khai theo mô tả chưa chốt. Không sửa catalog/threshold/severity hiện hành.
+
+- [ADR005 — release review nội bộ](005-product-release-gates.md): B00 đã triển khai gate thuần; ngưỡng/gói quyền vẫn chờ owner duyệt, không thay các winner còn pending ở ADR001–004.

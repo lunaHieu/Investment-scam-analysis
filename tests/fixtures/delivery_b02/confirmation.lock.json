@@ -1,0 +1,7 @@
+{
+  "phase": "FRESH_CONFIRMATION_LOCKED_BEFORE_FIRST_RUN",
+  "count": 32,
+  "synthetic": true,
+  "source_note": "New targets/actors/recipient IDs and time pairs; no real-message quality claim",
+  "sha256_lf": "311c69a6a471e4daace05d3ffb1c3bd109a4b173bca64a3fb8201f6b9090ecb4"
+}

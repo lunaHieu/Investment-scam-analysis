@@ -349,9 +349,11 @@ _RATE_RESTATEMENTS = {
     _RESTATED_MONTHLY: ReturnPeriod("PER_PERIOD", 1, "MONTH"),
 }
 _HOUR = r"(?:[01]?[0-9]|2[0-3]) giờ"
+_CLOCK = r"(?:[01][0-9]|2[0-3]):[0-5][0-9]"
 _COUNTER_HOURS = re.compile(
-    rf"(?:(?:tháng này|hôm nay) )?quầy (?:làm việc|giao dịch)"
-    rf"(?: từ {_HOUR})? (?:tới|đến) {_HOUR}\.?",
+    rf"(?:(?:(?:tháng này|hôm nay) )?quầy (?:làm việc|giao dịch)"
+    rf"(?: từ {_HOUR})? (?:tới|đến) {_HOUR}"
+    rf"|giờ hỗ trợ từ {_CLOCK} (?:tới|đến) {_CLOCK})\.?",
     re.IGNORECASE,
 )
 _SENTENCES = re.compile(r"\S.*?(?:[.!?;](?= |$)|$)")

@@ -39,3 +39,12 @@ from .shadow_routing import (
 from .core_session import CoreEvaluate, CoreAnswer, CoreReceipt, CoreEvidence, CoreTargetDetails, CoreTimeline
 
 from .core_reference import CoreReferenceContext
+
+from .product_release import (
+    CapabilityState, ComponentPin, MetricEvidence, MetricGatePolicy,
+    ProductReleaseManifest, ReleaseApproval, ReleaseReadiness,
+)
+
+from .shadow_routing import CoreScenarioContext, CoreScenarioFinding
+
+from .embedding import EmbeddingProfile, EmbeddingDocument, VectorIndexBundle, validate_vector

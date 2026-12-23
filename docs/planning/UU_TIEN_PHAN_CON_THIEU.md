@@ -1,5 +1,8 @@
 # ENG01 còn thiếu gì và nên làm theo thứ tự nào?
 
+> Bản đối chiếu dưới đây là lịch sử ngày16/12. Hiện trạng mới xem [audit toàn bộ17/12](../../reports/MVP_V1_WORK_INVENTORY_2026_12_17.md); các con số66việc và trạng thái cũ không còn là bảng tiến độ hiện tại.
+
+
 Đối chiếu ngày 16/12/2026. Trong 66 đầu việc của [backlog](BACKLOG.md), 11 đã hoàn thành, 21 đang làm và 34 chưa bắt đầu. Có 55 đầu việc còn mở. Tra [22 màn hình v4.1](../specs/eng01/v4.1/README.md) theo mã U/A và [đặc tả vận hành 003](../../specs/003-pipeline-operations/spec.md) theo mã FR. Các mức ưu tiên dưới đây áp dụng cho repo.
 
 **Agent trong checkout cục bộ.** [Fusion](../../reports/AGENT_KNOWLEDGE_PREVIEW.md) đã bật ở API tra cứu riêng. [Đối chiếu 010](../../specs/010-agent-verification/plan.md) phân biệt phần đã có với prototype. AGK-01/02 đã qua [V1–V3 ngoại tuyến](../../reports/AGENT_CONTEXT_PILOT.md). [V4–V7](../../reports/AGENT_VERIFICATION_INTEGRATION.md) đã kiểm trên backend thử nghiệm. [BE-08](../../reports/BE08_CASE_ACCESS.md) đã nghiệm thu quyền chủ hồ sơ bằng tài khoản được cấp trước và chạy lại V4–V7 trên pgvector thật. [FE-05](../../reports/FE05_AGENT_WORKBENCH.md) đã nối hỏi đáp Agent với backend thử nghiệm. ML tạm hoãn. Các phụ thuộc của backlog áp dụng khi nghiệm thu tích hợp.

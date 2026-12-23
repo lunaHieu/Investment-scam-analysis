@@ -5,7 +5,7 @@ import unicodedata
 
 from eng01.contracts import NormalizedTextContext
 from .normalization import original_span
-from .fin_investment_grammar import TARGET
+from .fin_investment_grammar import TARGET, match_header_recipient_claim
 
 
 @dataclass(frozen=True)
@@ -334,9 +334,27 @@ def assess_scope(context: NormalizedTextContext, claim_matcher) -> tuple[FinScop
             prev_sent = sentences[index - 1]
             previous = prev_sent if index and prev_sent.speaker == sent.speaker and prev_sent.lead_state is None else None
             claim = claim_matcher(rule, _fold(sent.claim_body), _fold(previous.claim_body) if previous else None)
+            header_bound = False
+            if claim is None and rule == "FIN_R04" and index in (1, 2):
+                heading = sentences[0]
+                between = sentences[1:index]
+                coherent = (heading.speaker == sent.speaker and not heading.question
+                            and heading.lead_state is None
+                            and not _overlaps_quote(heading.claim_start, heading.end, quoted)
+                            and all(x.speaker == sent.speaker and not x.question
+                                    and x.lead_state is None
+                                    and not _overlaps_quote(x.claim_start,x.end,quoted)
+                                    and re.fullmatch(r"toi dai dien cong ty [a-z0-9 ]{1,60}",_fold(x.claim_body))
+                                    and not re.search(r"\b(?:cho|goi|quy|khoan|yeu cau|phai|chuyen|nop|nap)\b",_fold(x.claim_body)[len("toi dai dien cong ty "):])
+                                    for x in between)
+                            and sum(bool(re.fullmatch(rf"{TARGET}, yeu cau [a-z0-9_-]+",_fold(x.claim_body)))
+                                    for x in sentences) == 1)
+                if coherent:
+                    claim = match_header_recipient_claim(_fold(sent.claim_body),_fold(heading.claim_body))
+                    header_bound = claim is not None
             if claim is None:
                 continue
-            claim_start = sent.claim_start
+            claim_start = sentences[0].claim_start if header_bound else sent.claim_start
             if claim.uses_previous:
                 if previous.question or _overlaps_quote(previous.claim_start, previous.end, quoted):
                     continue

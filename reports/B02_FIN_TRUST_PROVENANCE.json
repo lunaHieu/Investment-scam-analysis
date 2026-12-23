@@ -1,0 +1,66 @@
+{
+  "mode": "CURRENT_B02_PROVENANCE_NOT_NEW_GOLD",
+  "baseline_report": "reports/FIN_TRUST_V3_REGRESSION.json",
+  "baseline_sha256_lf": "acb44db6b9be5f437a06f22eb33027f5037d7fa1ab926d2aee75eac9b243b5c1",
+  "sets": {
+    "old48": {
+      "fixture_sha256": {
+        "cases.json": "a42a4cb43d7d3c693f42ab62b645dbf5eebf786826f0cde6faa077978d9ff8d0",
+        "ANNOTATION.md": "13fd25a191d3921cd9a4711ad9ca6d7e2285d944f44367f997ed8d25cf30f46a"
+      },
+      "source_sha256": {
+        "src/eng01/domain/fin_candidates.py": "96ac016c4124375244d94e62c7b95152cafc7ccf2580d64f59df052588f2f290",
+        "src/eng01/infrastructure/fin_url_extractor.py": "6e146b292b149ed6fdc78ee2564ae26670823a1cd81d55bca440d4f2b0b68c8d",
+        "src/eng01/domain/normalization.py": "2f21ad0ed9e8832fa76702e58d872ad3605e865fc4c0ea5c34bc9fba47d9a706",
+        "src/eng01/application/services.py": "d5e15e693c2c75b7cd8024fcfaf38ea7b9b8213f1d5af2ef82431f6849aed309",
+        "src/eng01/rulebase/catalog.json": "69476efc307c15d870b1a230ad5cbb6114ed31a0e456c4e80004b4508b48b1bb",
+        "src/eng01/rulebase/validation.py": "a7c138bf89054ffe0f210865142a588e80196e0806f251e8863885e88cfa9421",
+        "docs/rulebase/v0.2/FIN_R03.md": "dbdc59e19ac5e2a046bf2c2d09afafe23010405813ee15c25a4fcb870d0b738e",
+        "docs/rulebase/v0.2/FIN_R04.md": "86a69b974fdf6b6f0983e42b9ba90dfb6acf958c6d59d970b47b5069ea5c1a29",
+        "src/eng01/domain/fin_scope.py": "fa81c110e666f9a35936af7d4c1395e0e241f0ff5edd176f4c689fc3ba476066",
+        "src/eng01/domain/fin_investment_grammar.py": "3765e2a65d950d340e51f7ff3c6d1a80c550a9f0daffd5e39639f53453d98d26"
+      }
+    },
+    "old72": {
+      "fixture_sha256": {
+        "dev": "03cbbf6b7711a66f8a3c224eb2f1205cb6f1828e043acfae9d0218a7da4c250f",
+        "confirmation": "999e731ee9fffbdb3b4644c6f309fd283b4a0857311b916581a96a511dcbab46"
+      },
+      "source_sha256": {
+        "src/eng01/domain/fin_scope.py": "fa81c110e666f9a35936af7d4c1395e0e241f0ff5edd176f4c689fc3ba476066",
+        "src/eng01/domain/fin_candidates.py": "96ac016c4124375244d94e62c7b95152cafc7ccf2580d64f59df052588f2f290",
+        "src/eng01/infrastructure/fin_url_extractor.py": "6e146b292b149ed6fdc78ee2564ae26670823a1cd81d55bca440d4f2b0b68c8d",
+        "src/eng01/application/ports.py": "362d48473c93ccb8a312696c3275388c6bc30602fffd0a9a353ff7d4196cadbe",
+        "src/eng01/domain/fin_investment_grammar.py": "3765e2a65d950d340e51f7ff3c6d1a80c550a9f0daffd5e39639f53453d98d26"
+      }
+    },
+    "oldV2": {
+      "fixture_sha256": {
+        "dev": "f1422099c0d501542468c09fd484cda0fda635ebefc65cd8d8e1e443a7913118",
+        "confirmation": "4c433eed6ee7858050268503381bf98e46d8d99a5d37c30195712d3542dbbdd5"
+      },
+      "source_sha256": {
+        "src/eng01/domain/fin_scope.py": "fa81c110e666f9a35936af7d4c1395e0e241f0ff5edd176f4c689fc3ba476066",
+        "src/eng01/domain/fin_investment_grammar.py": "3765e2a65d950d340e51f7ff3c6d1a80c550a9f0daffd5e39639f53453d98d26",
+        "src/eng01/domain/fin_candidates.py": "96ac016c4124375244d94e62c7b95152cafc7ccf2580d64f59df052588f2f290",
+        "src/eng01/infrastructure/fin_url_extractor.py": "6e146b292b149ed6fdc78ee2564ae26670823a1cd81d55bca440d4f2b0b68c8d",
+        "src/eng01/application/ports.py": "362d48473c93ccb8a312696c3275388c6bc30602fffd0a9a353ff7d4196cadbe"
+      }
+    },
+    "old38": {
+      "fixture_sha256": {
+        "cases.json": "3b30a10dccc2a3b9752653f01697b83125dc840c92e5b54224219607f822297b",
+        "confirmation.json": "31ce8cc3852ab7fba7f0b6029531e7d1808f87bb68d74bb6dbd5b2c975e16941",
+        "structured.json": "7fcc194e2cf6c666792a386ef057b44bf4813c7fcf9be893959eca3639d03950"
+      },
+      "source_sha256": {
+        "src/eng01/domain/fin_candidates.py": "96ac016c4124375244d94e62c7b95152cafc7ccf2580d64f59df052588f2f290",
+        "src/eng01/domain/fin_return.py": "fd1fe6f2a1386674d8be429a1a3a04c5c62c40e18f25cdfeee997ee67f2e12c2",
+        "src/eng01/domain/url_observations.py": "9cb4940f258716d7fa460dde799bebecd0e3ce9979dff07364f74c036ea33ea5",
+        "src/eng01/infrastructure/fin_url_extractor.py": "6e146b292b149ed6fdc78ee2564ae26670823a1cd81d55bca440d4f2b0b68c8d",
+        "src/eng01/rulebase/catalog.json": "69476efc307c15d870b1a230ad5cbb6114ed31a0e456c4e80004b4508b48b1bb",
+        "src/eng01/rulebase/sources.json": "d18e7ee91e1f549023fc7006a9f8e721531e8222741c1ceb8f871d8152299666"
+      }
+    }
+  }
+}

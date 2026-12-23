@@ -1,0 +1,119 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "chunk_id": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Chunk Id",
+      "type": "string"
+    },
+    "source_id": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Source Id",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "text": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+    },
+    "official_url": {
+      "maxLength": 2048,
+      "pattern": "^https://",
+      "title": "Official Url",
+      "type": "string"
+    },
+    "official_locator": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Official Locator",
+      "type": "string"
+    },
+    "rights_basis": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Rights Basis",
+      "type": "string"
+    },
+    "checked_on": {
+      "format": "date",
+      "title": "Checked On",
+      "type": "string"
+    },
+    "effective_from": {
+      "format": "date",
+      "title": "Effective From",
+      "type": "string"
+    },
+    "effective_until": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Effective Until"
+    },
+    "corpus_release": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Corpus Release",
+      "type": "string"
+    },
+    "text_kind": {
+      "enum": [
+        "EDITORIAL_SUMMARY",
+        "OFFICIAL_EXCERPT"
+      ],
+      "title": "Text Kind",
+      "type": "string"
+    },
+    "origin": {
+      "const": "PUBLIC_KN",
+      "default": "PUBLIC_KN",
+      "title": "Origin",
+      "type": "string"
+    },
+    "text_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Text Sha256"
+    }
+  },
+  "required": [
+    "chunk_id",
+    "source_id",
+    "title",
+    "text",
+    "official_url",
+    "official_locator",
+    "rights_basis",
+    "checked_on",
+    "effective_from",
+    "corpus_release",
+    "text_kind"
+  ],
+  "title": "EmbeddingDocument",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

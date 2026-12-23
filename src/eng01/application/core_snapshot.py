@@ -33,6 +33,8 @@ def _context(session):
     if isinstance(session, ScenarioSession):
         data["scenario"] = {name: asdict(getattr(session, name)) if name == "extension_config"
                             else getattr(session, name) for name in _CONTEXT}
+        if session.runtime_context_json is not None:
+            data["scenario"]["runtime_context_json"] = session.runtime_context_json
     return _plain(data)
 
 
@@ -53,11 +55,52 @@ def freeze_session(session: CoreSession) -> dict:
         fusion={key: asdict(value) for key, value in session._fusion.items()},
         idempotency=[[list(key), digest, result] for key, (digest, result) in sorted(session.idempotency_store.items())],
     )
+    if isinstance(session,ScenarioSession) and session.runtime_context_json is not None:
+        state["transport_receipt_hashes"]=dict(session._transport_receipt_hashes)
+        state["transport_result_sha256"]=sha256(_json(session.last_result).encode()).hexdigest()
     body = _plain({"schema": 1, "context": _context(session), "state": state})
     raw = _json(body)
     if len(raw.encode("utf8")) > 2_000_000:
         raise SnapshotInvalid("Checkpoint exceeds bounded session size")
     return {**body, "checksum": sha256(raw.encode("utf8")).hexdigest()}
+
+
+def verify_scenario_binding(snapshot, result, *, owner_id=None, receipt=None, key_hash=None):
+    """A replay/restore cannot relabel the release or the source of mock facts."""
+    try:
+        context = snapshot["context"]
+        prototype = context.get("scenario",{}).get("runtime_context_json")
+        observed = result.scenario_context
+        if prototype is None:
+            if observed is not None:
+                raise ValueError("Unexpected scenario metadata")
+            return
+        expected = json.loads(prototype)
+        state=snapshot["state"]
+        if ((state["case_id"],state["owner_id"])!=(expected["_bound_case_id"],expected["_bound_owner_id"])
+                or (owner_id is not None and owner_id!=expected["_bound_owner_id"])):
+            raise ValueError("Scenario owner/case changed")
+        if receipt is not None:
+            actual=sha256(_json(receipt).encode()).hexdigest()
+            if state["transport_receipt_hashes"].get(key_hash)!=actual:
+                raise ValueError("Scenario receipt changed")
+        elif sha256(_json(result).encode()).hexdigest()!=state["transport_result_sha256"]:
+            raise ValueError("Scenario findings changed")
+        expected={k:v for k,v in expected.items() if not k.startswith("_")}
+        if observed is None:
+            if result.case_score is None and result.processing_status in ("UNAVAILABLE","OUT_OF_SCOPE"):
+                return
+            raise ValueError("Missing scenario metadata")
+        if (result.case_id != snapshot["state"]["case_id"] or
+                any(getattr(observed,key) != value for key,value in expected.items())):
+            raise ValueError("Scenario release/profile/mock changed")
+    except (KeyError,TypeError,ValueError,AttributeError) as exc:
+        raise SnapshotInvalid("Scenario metadata unavailable or incompatible") from exc
+
+
+def remember_scenario_receipt(session, key_hash, receipt):
+    if isinstance(session,ScenarioSession) and session.runtime_context_json is not None:
+        session._transport_receipt_hashes[key_hash]=sha256(_json(receipt).encode()).hexdigest()
 
 
 def restore_session(snapshot: dict, factory, case_id: str, owner_id: str) -> CoreSession:
@@ -73,6 +116,14 @@ def restore_session(snapshot: dict, factory, case_id: str, owner_id: str) -> Cor
         state = snapshot["state"]
         required = set(_SCALARS) | set(_MAPS) | {"asked_keys", "pending_question", "last_case_input",
             "last_result", "trace", "prev_actions_by_target", "removed_actions_by_target", "evaluation", "fusion", "idempotency"}
+        if isinstance(session,ScenarioSession) and session.runtime_context_json is not None:
+            required|={"transport_receipt_hashes","transport_result_sha256"}
+            hashes=state["transport_receipt_hashes"]
+            if not isinstance(hashes,dict) or any(
+                    not isinstance(k,str) or len(k)!=64 or not isinstance(v,str) or len(v)!=64
+                    for k,v in hashes.items()):
+                raise ValueError("Invalid receipt integrity")
+            session._transport_receipt_hashes=dict(hashes)
         if set(state) != required or (state["case_id"], state["owner_id"]) != (case_id, owner_id):
             raise ValueError("Checkpoint identity/fields mismatch")
         for name in _SCALARS:
@@ -115,6 +166,14 @@ def restore_session(snapshot: dict, factory, case_id: str, owner_id: str) -> Cor
         if result and (result.case_id != case_id or result.revision != session.revision
                        or result.fact_version != session.fact_version or result.turns_used != session.turns_used):
             raise ValueError("Checkpoint result/state mismatch")
+        if result is not None:
+            verify_scenario_binding(snapshot,result,owner_id=owner_id)
+            if result.scenario_context and session.last_case_input:
+                sources={s.source.source_id:s.source.content for s in session.last_case_input.sources}
+                for finding in result.scenario_context.findings:
+                    for e in finding.evidence:
+                        if e.source_id not in sources or not 0<=e.start<e.end<=len(sources[e.source_id]):
+                            raise ValueError("Foreign scenario evidence")
         return session
     except (KeyError, TypeError, ValueError, AttributeError) as exc:
         raise SnapshotInvalid("CORE checkpoint unavailable or incompatible") from exc

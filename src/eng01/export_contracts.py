@@ -6,7 +6,8 @@ from pathlib import Path
 from eng01.api import app
 from eng01.contracts import (
     AnalyzeRequest, AssessmentCreate, AssessmentDetail, IntakeAssessment, CaseInput, EngineResponse,
-    ModelManifest, NormalizedTextContext, RuleMatch, Source, CoreReferenceContext,
+    ModelManifest, NormalizedTextContext, RuleMatch, Source, CoreReferenceContext, CoreScenarioContext,
+    EmbeddingProfile, EmbeddingDocument, VectorIndexBundle,
 )
 
 
@@ -14,7 +15,8 @@ def main():
     destination = Path("contracts")
     destination.mkdir(exist_ok=True)
     for model in (AnalyzeRequest, EngineResponse, ModelManifest, RuleMatch, Source, NormalizedTextContext, CaseInput,
-                  AssessmentCreate, IntakeAssessment, AssessmentDetail, CoreReferenceContext):
+                  AssessmentCreate, IntakeAssessment, AssessmentDetail, CoreReferenceContext, CoreScenarioContext,
+                  EmbeddingProfile, EmbeddingDocument, VectorIndexBundle):
         schema = model.model_json_schema()
         schema["$schema"] = "https://json-schema.org/draft/2020-12/schema"
         (destination / f"{model.__name__}.schema.json").write_text(

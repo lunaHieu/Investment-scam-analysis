@@ -18,3 +18,7 @@ from .url_observations import observe_urls
 from .core_rules import CoreCaseEvaluation, CoreTargetEvaluation, evaluate_core_case
 
 from .core_extensions import ExtensionConfig, evaluate_extensions
+
+from .core_extensions import RULE_IDS as SCENARIO_RULE_IDS
+
+from .core_extensions import scenario_policy_profile

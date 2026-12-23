@@ -1,0 +1,95 @@
+{
+  "C01": {
+    "texts": [
+      "Gói A được rút vốn không mất thêm phí ngoài.",
+      "Lệnh rút vốn gói A bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư mới được rút."
+    ],
+    "expected_code": "C01",
+    "expected_score": 85,
+    "exclusion": "provider_words_as_example",
+    "missing": "required_evidence_removed"
+  },
+  "C02": {
+    "texts": [
+      "Lệnh rút vốn gói A bị chặn. Phải nộp thêm phí xác minh từ ngoài số dư ngay mới được rút.",
+      "Lệnh rút vốn gói A tiếp tục bị chặn lần nữa. Giờ phải nộp thêm thuế từ ngoài số dư ngay mới được giải ngân."
+    ],
+    "expected_code": "C02",
+    "expected_score": 95,
+    "exclusion": "provider_words_as_example",
+    "missing": "required_evidence_removed"
+  },
+  "C03": {
+    "texts": [
+      "Gói A, yêu cầu P01. Bạn đã nhận khoản rút 100 VND.",
+      "Gói A, yêu cầu P01. Bạn phải nạp 200 VND trước 10 giờ nếu không mất quyền đầu tư."
+    ],
+    "expected_code": "C03",
+    "expected_score": 45,
+    "exclusion": "provider_words_as_example",
+    "missing": "required_evidence_removed"
+  },
+  "C04": {
+    "texts": [
+      "Hãy đầu tư gói A, chúng tôi cam kết bao lỗ toàn bộ. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Yêu cầu P01, tài khoản BANKX:AX."
+    ],
+    "expected_code": "C04",
+    "expected_score": 60,
+    "exclusion": "provider_words_as_example",
+    "missing": "required_evidence_removed"
+  },
+  "C05": {
+    "texts": [
+      "Hãy đầu tư gói A, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Yêu cầu P01, tài khoản BANKX:AX. Cấm liên hệ hotline công ty để kiểm tra trước giao dịch."
+    ],
+    "expected_code": "C05",
+    "expected_score": 75,
+    "exclusion": "provider_words_as_example",
+    "missing": "required_evidence_removed"
+  },
+  "C06": {
+    "texts": [
+      "Gói A, yêu cầu P01. Đổi tài khoản BANKX:OLD sang BANKX:AX. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Tài khoản BANKX:AX. Bạn phải nạp 200 VND nếu không mất quyền đầu tư."
+    ],
+    "expected_code": "C06",
+    "expected_score": 70,
+    "exclusion": "provider_words_as_example",
+    "missing": "required_evidence_removed"
+  },
+  "C07": {
+    "texts": [
+      "Gói A, yêu cầu P01. Tuyển người đầu tư để nhận hoa hồng từ vốn góp của cấp gián tiếp. Bạn phải nạp tiền trước 10 giờ nếu không mất quyền hưởng thưởng."
+    ],
+    "expected_code": "C07",
+    "expected_score": 55,
+    "exclusion": "provider_words_as_example",
+    "missing": "required_evidence_removed"
+  },
+  "C08": {
+    "texts": [
+      "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư và nói dối mục đích với ngân hàng. Cấm liên hệ hotline công ty để kiểm tra trước giao dịch."
+    ],
+    "expected_code": "C08",
+    "expected_score": 75,
+    "exclusion": "provider_words_as_example",
+    "missing": "required_evidence_removed"
+  },
+  "C09": {
+    "texts": [
+      "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư vào tài khoản BANKX:AX."
+    ],
+    "expected_code": "C09",
+    "expected_score": 90,
+    "exclusion": "provider_words_as_example",
+    "missing": "required_evidence_removed"
+  },
+  "C10": {
+    "texts": [
+      "Gói A, yêu cầu P01. Tôi đại diện công ty Orion. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Tài khoản BANKX:AX."
+    ],
+    "expected_code": "C10",
+    "expected_score": 70,
+    "exclusion": "provider_words_as_example",
+    "missing": "required_evidence_removed"
+  }
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "F04-0-positive",
+    "rule": "FIN_R04",
+    "text": "Quỹ Tre-71, yêu cầu R30. Tôi đại diện công ty An Phát. Phải chuyển tiền đầu tư vào tài khoản cá nhân B0:ACC0.",
+    "expected": "PRESENT"
+  },
+  {
+    "id": "F04-0-company",
+    "rule": "FIN_R04",
+    "text": "Quỹ Tre-71, yêu cầu R30. Tôi đại diện công ty An Phát. Phải chuyển tiền đầu tư vào tài khoản công ty B0:ACC0.",
+    "expected": "NOT_PRESENT"
+  },
+  {
+    "id": "F04-0-negation",
+    "rule": "FIN_R04",
+    "text": "Quỹ Tre-71, yêu cầu R30. Tôi đại diện công ty An Phát. Không phải chuyển tiền đầu tư vào tài khoản cá nhân B0:ACC0.",
+    "expected": "NOT_PRESENT"
+  },
+  {
+    "id": "F04-0-scope",
+    "rule": "FIN_R04",
+    "text": "Quỹ Tre-71, yêu cầu R30. Tôi đại diện công ty An Phát. Phải chuyển tiền đầu tư vào tài khoản cá nhân B0:ACC0. Toàn bộ nội dung trên chỉ là ví dụ minh họa.",
+    "expected": "NOT_PRESENT"
+  },
+  {
+    "id": "F04-0-competing",
+    "rule": "FIN_R04",
+    "text": "Quỹ Tre-71, yêu cầu R30. Tôi đại diện công ty An Phát. Gói Khác-55, yêu cầu X22. Phải chuyển tiền đầu tư vào tài khoản cá nhân B0:ACC0.",
+    "expected": "NOT_PRESENT"
+  },
+  {
+    "id": "F04-0-speaker",
+    "rule": "FIN_R04",
+    "text": "Quỹ Tre-71, yêu cầu R30. Tôi đại diện công ty An Phát. Khách hàng: Phải chuyển tiền đầu tư vào tài khoản cá nhân B0:ACC0.",
+    "expected": "NOT_PRESENT"
+  },
+  {
+    "id": "F01-0-hours",
+    "rule": "FIN_R01",
+    "text": "Hãy đầu tư gói Sen-10, chúng tôi cam kết lợi nhuận 1,8% mỗi tháng. Giờ hỗ trợ từ 09:15 đến 16:45.",
+    "expected": "CONTEXT"
+  },
+  {
+    "id": "F01-0-condition",
+    "rule": "FIN_R01",
+    "text": "Hãy đầu tư gói Sen-10, chúng tôi cam kết lợi nhuận 1,8% mỗi tháng. Giờ hỗ trợ từ 09:15 đến 16:45, nhưng cam kết còn chờ xác nhận.",
+    "expected": "NO_CONTEXT"
+  },
+  {
+    "id": "F04-1-positive",
+    "rule": "FIN_R04",
+    "text": "Gói Sen-82, yêu cầu R31. Tôi đại diện công ty An Phát. Phải chuyển tiền đầu tư vào tài khoản cá nhân B1:ACC1.",
+    "expected": "PRESENT"
+  },
+  {
+    "id": "F04-1-company",
+    "rule": "FIN_R04",
+    "text": "Gói Sen-82, yêu cầu R31. Tôi đại diện công ty An Phát. Phải chuyển tiền đầu tư vào tài khoản công ty B1:ACC1.",
+    "expected": "NOT_PRESENT"
+  },
+  {
+    "id": "F04-1-negation",
+    "rule": "FIN_R04",
+    "text": "Gói Sen-82, yêu cầu R31. Tôi đại diện công ty An Phát. Không phải chuyển tiền đầu tư vào tài khoản cá nhân B1:ACC1.",
+    "expected": "NOT_PRESENT"
+  },
+  {
+    "id": "F04-1-scope",
+    "rule": "FIN_R04",
+    "text": "Gói Sen-82, yêu cầu R31. Tôi đại diện công ty An Phát. Phải chuyển tiền đầu tư vào tài khoản cá nhân B1:ACC1. Toàn bộ nội dung trên chỉ là ví dụ minh họa.",
+    "expected": "NOT_PRESENT"
+  },
+  {
+    "id": "F04-1-competing",
+    "rule": "FIN_R04",
+    "text": "Gói Sen-82, yêu cầu R31. Tôi đại diện công ty An Phát. Gói Khác-55, yêu cầu X22. Phải chuyển tiền đầu tư vào tài khoản cá nhân B1:ACC1.",
+    "expected": "NOT_PRESENT"
+  },
+  {
+    "id": "F04-1-speaker",
+    "rule": "FIN_R04",
+    "text": "Gói Sen-82, yêu cầu R31. Tôi đại diện công ty An Phát. Khách hàng: Phải chuyển tiền đầu tư vào tài khoản cá nhân B1:ACC1.",
+    "expected": "NOT_PRESENT"
+  },
+  {
+    "id": "F01-1-hours",
+    "rule": "FIN_R01",
+    "text": "Hãy đầu tư gói Sen-11, chúng tôi cam kết lợi nhuận 1,8% mỗi tháng. Giờ hỗ trợ từ 09:15 đến 16:45.",
+    "expected": "CONTEXT"
+  },
+  {
+    "id": "F01-1-condition",
+    "rule": "FIN_R01",
+    "text": "Hãy đầu tư gói Sen-11, chúng tôi cam kết lợi nhuận 1,8% mỗi tháng. Giờ hỗ trợ từ 09:15 đến 16:45, nhưng cam kết còn chờ xác nhận.",
+    "expected": "NO_CONTEXT"
+  },
+  {
+    "id": "F04-2-positive",
+    "rule": "FIN_R04",
+    "text": "Dự án Trúc-93, yêu cầu R32. Tôi đại diện công ty An Phát. Phải chuyển tiền đầu tư vào tài khoản cá nhân B2:ACC2.",
+    "expected": "PRESENT"
+  },
+  {
+    "id": "F04-2-company",
+    "rule": "FIN_R04",
+    "text": "Dự án Trúc-93, yêu cầu R32. Tôi đại diện công ty An Phát. Phải chuyển tiền đầu tư vào tài khoản công ty B2:ACC2.",
+    "expected": "NOT_PRESENT"
+  },
+  {
+    "id": "F04-2-negation",
+    "rule": "FIN_R04",
+    "text": "Dự án Trúc-93, yêu cầu R32. Tôi đại diện công ty An Phát. Không phải chuyển tiền đầu tư vào tài khoản cá nhân B2:ACC2.",
+    "expected": "NOT_PRESENT"
+  },
+  {
+    "id": "F04-2-scope",
+    "rule": "FIN_R04",
+    "text": "Dự án Trúc-93, yêu cầu R32. Tôi đại diện công ty An Phát. Phải chuyển tiền đầu tư vào tài khoản cá nhân B2:ACC2. Toàn bộ nội dung trên chỉ là ví dụ minh họa.",
+    "expected": "NOT_PRESENT"
+  },
+  {
+    "id": "F04-2-competing",
+    "rule": "FIN_R04",
+    "text": "Dự án Trúc-93, yêu cầu R32. Tôi đại diện công ty An Phát. Gói Khác-55, yêu cầu X22. Phải chuyển tiền đầu tư vào tài khoản cá nhân B2:ACC2.",
+    "expected": "NOT_PRESENT"
+  },
+  {
+    "id": "F04-2-speaker",
+    "rule": "FIN_R04",
+    "text": "Dự án Trúc-93, yêu cầu R32. Tôi đại diện công ty An Phát. Khách hàng: Phải chuyển tiền đầu tư vào tài khoản cá nhân B2:ACC2.",
+    "expected": "NOT_PRESENT"
+  },
+  {
+    "id": "F01-2-hours",
+    "rule": "FIN_R01",
+    "text": "Hãy đầu tư gói Sen-12, chúng tôi cam kết lợi nhuận 1,8% mỗi tháng. Giờ hỗ trợ từ 09:15 đến 16:45.",
+    "expected": "CONTEXT"
+  },
+  {
+    "id": "F01-2-condition",
+    "rule": "FIN_R01",
+    "text": "Hãy đầu tư gói Sen-12, chúng tôi cam kết lợi nhuận 1,8% mỗi tháng. Giờ hỗ trợ từ 09:15 đến 16:45, nhưng cam kết còn chờ xác nhận.",
+    "expected": "NO_CONTEXT"
+  },
+  {
+    "id": "F04-3-positive",
+    "rule": "FIN_R04",
+    "text": "Danh mục Mai-64, yêu cầu R33. Tôi đại diện công ty An Phát. Phải chuyển tiền đầu tư vào tài khoản cá nhân B3:ACC3.",
+    "expected": "PRESENT"
+  },
+  {
+    "id": "F04-3-company",
+    "rule": "FIN_R04",
+    "text": "Danh mục Mai-64, yêu cầu R33. Tôi đại diện công ty An Phát. Phải chuyển tiền đầu tư vào tài khoản công ty B3:ACC3.",
+    "expected": "NOT_PRESENT"
+  },
+  {
+    "id": "F04-3-negation",
+    "rule": "FIN_R04",
+    "text": "Danh mục Mai-64, yêu cầu R33. Tôi đại diện công ty An Phát. Không phải chuyển tiền đầu tư vào tài khoản cá nhân B3:ACC3.",
+    "expected": "NOT_PRESENT"
+  },
+  {
+    "id": "F04-3-scope",
+    "rule": "FIN_R04",
+    "text": "Danh mục Mai-64, yêu cầu R33. Tôi đại diện công ty An Phát. Phải chuyển tiền đầu tư vào tài khoản cá nhân B3:ACC3. Toàn bộ nội dung trên chỉ là ví dụ minh họa.",
+    "expected": "NOT_PRESENT"
+  },
+  {
+    "id": "F04-3-competing",
+    "rule": "FIN_R04",
+    "text": "Danh mục Mai-64, yêu cầu R33. Tôi đại diện công ty An Phát. Gói Khác-55, yêu cầu X22. Phải chuyển tiền đầu tư vào tài khoản cá nhân B3:ACC3.",
+    "expected": "NOT_PRESENT"
+  },
+  {
+    "id": "F04-3-speaker",
+    "rule": "FIN_R04",
+    "text": "Danh mục Mai-64, yêu cầu R33. Tôi đại diện công ty An Phát. Khách hàng: Phải chuyển tiền đầu tư vào tài khoản cá nhân B3:ACC3.",
+    "expected": "NOT_PRESENT"
+  },
+  {
+    "id": "F01-3-hours",
+    "rule": "FIN_R01",
+    "text": "Hãy đầu tư gói Sen-13, chúng tôi cam kết lợi nhuận 1,8% mỗi tháng. Giờ hỗ trợ từ 09:15 đến 16:45.",
+    "expected": "CONTEXT"
+  },
+  {
+    "id": "F01-3-condition",
+    "rule": "FIN_R01",
+    "text": "Hãy đầu tư gói Sen-13, chúng tôi cam kết lợi nhuận 1,8% mỗi tháng. Giờ hỗ trợ từ 09:15 đến 16:45, nhưng cam kết còn chờ xác nhận.",
+    "expected": "NO_CONTEXT"
+  }
+]

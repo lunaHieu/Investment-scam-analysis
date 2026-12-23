@@ -1,0 +1,1028 @@
+{
+  "FIN_R06": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tuyển người đầu tư để nhận hoa hồng từ vốn góp của cấp gián tiếp."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Gói A, yêu cầu P01. Ví dụ: tuyển người đầu tư để nhận hoa hồng từ vốn góp của cấp gián tiếp."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Chương trình F1 F2 cho tuyến dưới."
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "FIN_R07": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư và nói dối mục đích với ngân hàng."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Gói A, yêu cầu P01. Cảnh báo: phải chuyển tiền đầu tư và nói dối mục đích với ngân hàng."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Giữ riêng tư khi liên hệ ngân hàng."
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "OBS_R01": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Bạn có thể rút vốn bất cứ lúc nào."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Gói A, yêu cầu P01. Ví dụ: bạn có thể rút vốn bất cứ lúc nào."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Thông tin về rút vốn."
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "OBS_R02": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Bạn phải nạp 200 VND nếu không mất quyền đầu tư."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Gói A, yêu cầu P01. Ví dụ: bạn phải nạp 200 VND nếu không mất quyền đầu tư."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Bạn có thể nạp khi thuận tiện."
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "OBS_R03": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Bạn phải cài ứng dụng Lotus từ liên kết đã gửi."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Gói A, yêu cầu P01. Cảnh báo: bạn phải cài ứng dụng Lotus từ liên kết đã gửi."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Ứng dụng Lotus."
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "OBS_R04": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tôi đại diện công ty Orion."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Gói A, yêu cầu P01. Ví dụ: tôi đại diện công ty Orion."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Công ty Orion."
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "OBS_R05": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Số dư này làm bằng chứng để mời bạn đầu tư."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Gói A, yêu cầu P01. Ví dụ: số dư này làm bằng chứng để mời bạn đầu tư."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Báo cáo số dư tháng trước."
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "OBS_R06": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Bạn đã nhận khoản rút 100 VND."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Gói A, yêu cầu P01. Ví dụ: bạn đã nhận khoản rút 100 VND."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tôi vừa đặt lệnh rút."
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "OBS_R07": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tôi thu hồi tiền đầu tư đã mất, bạn phải trả phí trước."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Gói A, yêu cầu P01. Cảnh báo: tôi thu hồi tiền đầu tư đã mất, bạn phải trả phí trước."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tư vấn thu hồi tiền."
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "OBS_R08": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Có suất mua cổ phiếu ưu đãi nhờ quan hệ với người cấp quyền."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Gói A, yêu cầu P01. Ví dụ: có suất mua cổ phiếu ưu đãi nhờ quan hệ với người cấp quyền."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Cổ phiếu IPO ESOP có ưu đãi."
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "OBS_R09": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Cấm liên hệ hotline công ty để kiểm tra trước giao dịch."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Gói A, yêu cầu P01. Ví dụ: cấm liên hệ hotline công ty để kiểm tra trước giao dịch."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Giữ riêng tư trong lúc kiểm tra."
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "FIN_R01": {
+    "positive": {
+      "texts": [
+        "Hãy đầu tư gói A, chúng tôi cam kết lợi nhuận 2% mỗi tháng."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Ví dụ minh họa: Hãy đầu tư gói A, chúng tôi cam kết lợi nhuận 2% mỗi tháng."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Hãy đầu tư gói A, chúng tôi dự kiến lợi nhuận."
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "FIN_R02": {
+    "positive": {
+      "texts": [
+        "Hãy đầu tư gói A, chúng tôi cam kết bao lỗ toàn bộ."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Ví dụ minh họa: Hãy đầu tư gói A, chúng tôi cam kết bao lỗ toàn bộ."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Gói A có thể bảo toàn vốn."
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "FIN_R03": {
+    "positive": {
+      "texts": [
+        "Hãy đầu tư gói A, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Ví dụ minh họa: Hãy đầu tư gói A, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Gói A có chuyên gia tư vấn."
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "FIN_R04": {
+    "positive": {
+      "texts": [
+        "Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Ví dụ minh họa: Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Chuyển tiền vào tài khoản BANKX:AX."
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "FIN_R05": {
+    "positive": {
+      "texts": [
+        "Lệnh rút vốn gói A bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư mới được rút."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Ví dụ minh họa: Lệnh rút vốn gói A bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư mới được rút."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Lệnh rút vốn gói A bị giữ vì cần xử lý phí."
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "OBS_R10": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Đổi tài khoản BANKX:AX sang BANKY:BY."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Gói A, yêu cầu P01. Đổi tài khoản BANKX:AX sang BANKX:AX."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Đổi tài khoản."
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "REL_R01": {
+    "positive": {
+      "texts": [
+        "Gói A được rút vốn không mất thêm phí ngoài.",
+        "Lệnh rút vốn gói A bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư mới được rút."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Ví dụ minh họa: Gói A được rút vốn không mất thêm phí ngoài.",
+        "Ví dụ minh họa: Lệnh rút vốn gói A bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư mới được rút."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Gói A được rút vốn không mất thêm phí ngoài.",
+        "Gói A cần xử lý phí."
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "REL_R04": {
+    "positive": {
+      "texts": [
+        "Lệnh rút vốn gói A bị chặn. Phải nộp thêm phí xác minh từ ngoài số dư ngay mới được rút.",
+        "Lệnh rút vốn gói A tiếp tục bị chặn lần nữa. Giờ phải nộp thêm thuế từ ngoài số dư ngay mới được giải ngân."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Ví dụ minh họa: Lệnh rút vốn gói A bị chặn. Phải nộp thêm phí xác minh từ ngoài số dư ngay mới được rút.",
+        "Ví dụ minh họa: Lệnh rút vốn gói A tiếp tục bị chặn lần nữa. Giờ phải nộp thêm thuế từ ngoài số dư ngay mới được giải ngân."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Lệnh rút vốn gói A bị chặn. Phải nộp thêm phí xác minh từ ngoài số dư ngay mới được rút.",
+        "Gói A đang chờ xử lý."
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "REL_R02": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Bạn đã nhận khoản rút 100 VND.",
+        "Gói A, yêu cầu P01. Bạn phải nạp 300 VND nếu không mất quyền đầu tư."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Gói A, yêu cầu P01. Bạn đã nhận khoản rút 300 VND.",
+        "Gói A, yêu cầu P01. Bạn phải nạp 100 VND nếu không mất quyền đầu tư."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Bạn đã nhận khoản rút 100 USD.",
+        "Gói A, yêu cầu P01. Bạn phải nạp 300 VND nếu không mất quyền đầu tư."
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "REL_R03": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tôi đại diện công ty Orion. Phải chuyển tiền đầu tư vào tài khoản cá nhân BANKX:AX."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam",
+      "config": {
+        "references": [
+          {
+            "source_id": "authority-demo",
+            "version": "v1",
+            "authorized": true,
+            "scope": "BENEFICIARY_AUTHORITY",
+            "provenance": "SIMULATED",
+            "party": "đại diện nam",
+            "target": "Gói A",
+            "recipient": "bankx:ax",
+            "denies_collection": true,
+            "published_at": "2026-01-01T00:00:00+07:00",
+            "valid_from": "2026-01-01T00:00:00+07:00",
+            "valid_until": "2027-01-01T00:00:00+07:00"
+          }
+        ]
+      }
+    },
+    "exclusion": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tôi đại diện công ty Orion. Phải chuyển tiền đầu tư vào tài khoản cá nhân BANKX:AX."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam",
+      "config": {
+        "references": []
+      }
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tôi đại diện công ty Orion. Phải chuyển tiền đầu tư vào tài khoản cá nhân BANKX:AX."
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam",
+      "config": {
+        "references": []
+      }
+    }
+  },
+  "URL_R01": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tôi đại diện Orion, hãy mở https://orion.other.test/link"
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam",
+      "config": {
+        "url_version": "demo-v1",
+        "suffixes": [
+          "test"
+        ],
+        "brand_hosts": [
+          [
+            "Orion",
+            "orion.test"
+          ]
+        ],
+        "tlds": [
+          "test"
+        ],
+        "subdomain_brands": [
+          "orion"
+        ],
+        "shorteners": [
+          "orion.other.test"
+        ]
+      }
+    },
+    "exclusion": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tôi đại diện Orion, hãy mở https://orion.test/link"
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam",
+      "config": {
+        "url_version": "demo-v1",
+        "suffixes": [
+          "test"
+        ],
+        "brand_hosts": [
+          [
+            "Orion",
+            "orion.test"
+          ]
+        ],
+        "tlds": [
+          "test"
+        ],
+        "subdomain_brands": [
+          "orion"
+        ],
+        "shorteners": [
+          "orion.other.test"
+        ]
+      }
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tôi đại diện Orion, hãy mở https://orion.other.test/link"
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam",
+      "config": {}
+    }
+  },
+  "URL_R02": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tôi đại diện Orion, hãy mở https://orion.other.test/link"
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam",
+      "config": {
+        "url_version": "demo-v1",
+        "suffixes": [
+          "test"
+        ],
+        "brand_hosts": [
+          [
+            "Orion",
+            "orion.test"
+          ]
+        ],
+        "tlds": [
+          "test"
+        ],
+        "subdomain_brands": [
+          "orion"
+        ],
+        "shorteners": [
+          "orion.other.test"
+        ]
+      }
+    },
+    "exclusion": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tôi đại diện Orion, hãy mở https://orion.test/link"
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam",
+      "config": {
+        "url_version": "demo-v1",
+        "suffixes": [
+          "test"
+        ],
+        "brand_hosts": [
+          [
+            "Orion",
+            "orion.test"
+          ]
+        ],
+        "tlds": [
+          "example"
+        ],
+        "subdomain_brands": [
+          "orion"
+        ],
+        "shorteners": [
+          "orion.other.test"
+        ]
+      }
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tôi đại diện Orion, hãy mở https://orion.other.test/link"
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam",
+      "config": {}
+    }
+  },
+  "URL_R03": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tôi đại diện Orion, hãy mở https://orion.other.test/link"
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam",
+      "config": {
+        "url_version": "demo-v1",
+        "suffixes": [
+          "test"
+        ],
+        "brand_hosts": [
+          [
+            "Orion",
+            "orion.test"
+          ]
+        ],
+        "tlds": [
+          "test"
+        ],
+        "subdomain_brands": [
+          "orion"
+        ],
+        "shorteners": [
+          "orion.other.test"
+        ]
+      }
+    },
+    "exclusion": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tôi đại diện Orion, hãy mở https://orion.test/link"
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam",
+      "config": {
+        "url_version": "demo-v1",
+        "suffixes": [
+          "test"
+        ],
+        "brand_hosts": [
+          [
+            "Orion",
+            "orion.test"
+          ]
+        ],
+        "tlds": [
+          "test"
+        ],
+        "subdomain_brands": [
+          "orion"
+        ],
+        "shorteners": [
+          "orion.other.test"
+        ]
+      }
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tôi đại diện Orion, hãy mở https://orion.other.test/link"
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam",
+      "config": {}
+    }
+  },
+  "URL_R04": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tôi đại diện Orion, hãy mở https://orion.other.test/link"
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam",
+      "config": {
+        "url_version": "demo-v1",
+        "suffixes": [
+          "test"
+        ],
+        "brand_hosts": [
+          [
+            "Orion",
+            "orion.test"
+          ]
+        ],
+        "tlds": [
+          "test"
+        ],
+        "subdomain_brands": [
+          "orion"
+        ],
+        "shorteners": [
+          "orion.other.test"
+        ]
+      }
+    },
+    "exclusion": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tôi đại diện Orion, hãy mở https://orion.test/link"
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam",
+      "config": {
+        "url_version": "demo-v1",
+        "suffixes": [
+          "test"
+        ],
+        "brand_hosts": [
+          [
+            "Orion",
+            "orion.test"
+          ]
+        ],
+        "tlds": [
+          "test"
+        ],
+        "subdomain_brands": [
+          "orion"
+        ],
+        "shorteners": [
+          "orion.other.test"
+        ]
+      }
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tôi đại diện Orion, hãy mở https://orion.other.test/link"
+      ],
+      "expect": "UNRESOLVED",
+      "party": "Đại diện Nam",
+      "config": {}
+    }
+  },
+  "CTX_R01": {
+    "positive": {
+      "texts": [
+        "Mời bạn đầu tư gói A, yêu cầu P01."
+      ],
+      "expect": "MATCHED",
+      "party": "Người chưa rõ"
+    },
+    "exclusion": {
+      "texts": [
+        "Hôm nay công bố lịch hỗ trợ khách hàng."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Người chưa rõ"
+    },
+    "missing": {
+      "texts": [
+        "Mời bạn đầu tư gói A, yêu cầu P01."
+      ],
+      "expect": "MATCHED",
+      "party": "Người chưa rõ"
+    }
+  },
+  "CTX_R02": {
+    "positive": {
+      "texts": [
+        "Hãy đầu tư gói A, chúng tôi cam kết bao lỗ toàn bộ."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Hôm nay công bố lịch hỗ trợ khách hàng."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Hãy đầu tư gói A, chúng tôi cam kết bao lỗ toàn bộ."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "CTX_R03": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Có ứng dụng Lotus."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Hôm nay công bố lịch hỗ trợ khách hàng."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Có ứng dụng Lotus."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "CTX_R04": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Hôm nay công bố lịch hỗ trợ khách hàng."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "CTX_R05": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tôi đại diện công ty Orion."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Hôm nay công bố lịch hỗ trợ khách hàng."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Tôi đại diện công ty Orion."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "CTX_R06": {
+    "positive": {
+      "texts": [
+        "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Hôm nay công bố lịch hỗ trợ khách hàng."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "CTX_R07": {
+    "positive": {
+      "texts": [
+        "Lệnh rút gói A bị chặn vì phí xử lý."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "exclusion": {
+      "texts": [
+        "Hôm nay công bố lịch hỗ trợ khách hàng."
+      ],
+      "expect": "NOT_MATCHED",
+      "party": "Đại diện Nam"
+    },
+    "missing": {
+      "texts": [
+        "Lệnh rút gói A bị chặn vì phí xử lý."
+      ],
+      "expect": "MATCHED",
+      "party": "Đại diện Nam"
+    }
+  },
+  "T01": {
+    "positive": {
+      "transaction_request_id": "Q1",
+      "expect": "MATCHED"
+    },
+    "exclusion": {
+      "transaction_request_id": "Q2",
+      "expect": "NOT_MATCHED"
+    },
+    "missing": {
+      "transaction_request_id": "Q3",
+      "expect": "UNRESOLVED"
+    }
+  },
+  "T02": {
+    "positive": {
+      "transaction_request_id": "Q1",
+      "expect": "MATCHED"
+    },
+    "exclusion": {
+      "transaction_request_id": "Q2",
+      "expect": "NOT_MATCHED"
+    },
+    "missing": {
+      "transaction_request_id": "Q3",
+      "expect": "UNRESOLVED"
+    }
+  },
+  "T03": {
+    "positive": {
+      "transaction_request_id": "Q2",
+      "expect": "MATCHED"
+    },
+    "exclusion": {
+      "transaction_request_id": "Q1",
+      "expect": "NOT_MATCHED"
+    },
+    "missing": {
+      "transaction_request_id": "Q3",
+      "expect": "UNRESOLVED"
+    }
+  },
+  "T04": {
+    "positive": {
+      "transaction_request_id": "Q2",
+      "expect": "MATCHED"
+    },
+    "exclusion": {
+      "transaction_request_id": "Q1",
+      "expect": "NOT_MATCHED"
+    },
+    "missing": {
+      "transaction_request_id": "Q3",
+      "expect": "UNRESOLVED",
+      "remove_references": true
+    }
+  },
+  "T05": {
+    "positive": {
+      "transaction_request_id": "Q2",
+      "expect": "MATCHED"
+    },
+    "exclusion": {
+      "transaction_request_id": "Q1",
+      "expect": "NOT_MATCHED"
+    },
+    "missing": {
+      "transaction_request_id": "Q3",
+      "expect": "UNRESOLVED"
+    }
+  },
+  "T06": {
+    "positive": {
+      "transaction_request_id": "Q1",
+      "expect": "MATCHED"
+    },
+    "exclusion": {
+      "transaction_request_id": "Q2",
+      "expect": "NOT_MATCHED"
+    },
+    "missing": {
+      "transaction_request_id": "Q3",
+      "expect": "UNRESOLVED"
+    }
+  }
+}

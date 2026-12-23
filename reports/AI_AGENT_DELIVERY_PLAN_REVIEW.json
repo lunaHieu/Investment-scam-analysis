@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "status": "PLANNING_SELF_REVIEW_PASSED_AWAITING_OWNER",
+  "base_docs_commit": "411d2e6",
+  "verified_runtime_commit": "002c9e2",
+  "scope": "documentation_only",
+  "coverage": {
+    "blocks": 13,
+    "mandatory_lifecycle_requirements": 48,
+    "conditional_technique_decisions": 12,
+    "backlog_unique": 78,
+    "audit_groups": 25,
+    "trace_rows_including_shared_tasks": 82,
+    "ui_functions": 22,
+    "planned_test_oracles_not_executed": 79,
+    "unmapped_backlog": 0,
+    "unmapped_audit": 0,
+    "unowned_lifecycle": 0
+  },
+  "checks": {
+    "dependency_graph": "PASS_NO_CYCLE",
+    "planned_files": "PASS_MODIFY_EXISTS_OR_CREATED_BY_PREREQUISITE",
+    "interfaces_files_tests_acceptance_match_subplans": "PASS",
+    "local_markdown_links_pre_report": 185,
+    "csv_markdown_views": "PASS",
+    "existing_3_documentation_trackers": "PASS",
+    "git_diff_check": "PASS",
+    "runtime_source_tree_unchanged": "PASS",
+    "backlog_statuses_unchanged": "PASS"
+  },
+  "unchanged_runtime_tree_sha256": "79d686b8a0987146d3a6b4239b1e45c45edbd66393968a0d79d7f2356f96c95c",
+  "self_review_fixes": [
+    "Declared B07 modifying B06-created contracts/agent_runtime.py",
+    "Declared B12 modifying B00-created product_release.py",
+    "FE test file added to explicit package script plan",
+    "Added label adjudication, actual load/cost measurement and backup/restore oracles",
+    "Separated RC internal readiness from later pilot/production gates"
+  ],
+  "not_run": [
+    "Application pytest/browser/build (documentation-only)",
+    "ML training or inference",
+    "Embedding/reranker/model download or install",
+    "LLM provider calls",
+    "DB migration/runtime mutation",
+    "Deployment/push/merge"
+  ],
+  "pending_owner_decisions": "DP01-DP10 in B00; concrete numeric policies and dependencies/provider/resource/outbound scopes must be approved before corresponding execution",
+  "not_a_claim": "Coverage of the known project scope is not proof of implementation, production quality, compliance certification or universal future completeness."
+}

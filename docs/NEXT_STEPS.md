@@ -1,5 +1,16 @@
 # Thứ tự ưu tiên triển khai ENG01
 
+**18/12/2026 — B02 chờ duyệt phương án:** [hướng triển khai và tiêu chí nghiệm thu](planning/B02_APPROACH_PROPOSAL.md). Chủ dự án đã đồng ý gói B00 trong hội thoại; chưa cấp quyền activation. B02 chưa thực thi; đề xuất tái sử dụng ScenarioSession vào API/DB thử nghiệm, giữ luật và ML thật tắt. Các ghi chú B00 bên dưới giữ làm lịch sử bàn giao.
+
+**B00 17/12/2026:** [Bước tiếp theo: review một lần gói DP01–DP10 và 34 ngưỡng B00. Kế hoạch tổng thể đã duyệt; B01–B12 chưa thực thi.](planning/B00_DECISION_PACKAGE.md)
+
+
+**Rà lại phạm vi trước khi triển khai tiếp:** [audit17/12](../reports/MVP_V1_WORK_INVENTORY_2026_12_17.md) xác nhận thiếu embeddingKN, dense/hybrid retrieval và nối đầy đủ ScenarioSessionv0.3 vào runtime. Các blockCORE020–024 DONE chỉ trong phạmvi đã nghiệm thu. Kế hoạchMVP603b68c chưa đủ; không mặc nhiên bỏ embedding hoặc coi lexicalfusion là hybridvector. Đã thêm3ticketKN độc lập; chưa tự thay phạmviMVP.
+
+
+**LỊCH SỬ — ưu tiên MVP đã được thay bằng yêu cầu rà đầy đủ:** Chủ dự án chốt đủ khung và chạy cơ bản; [phạm vi/lịch/tiêu chí](planning/MVP_V1_2026_12_25.md). Ưu tiên bản tích hợp, khép luồng demo và đóng gói; hoãn mở rộng chủ đề KN/chất lượng model. Giữ luật và ML thật tắt, thiếu thành phần phải báo đúng. Các đề xuất mở rộng bên dưới chuyển ra sau mốc MVP.
+
+
 **CORE 024 đã nối KN tham chiếu vào Context Agent.** [Báo cáo](../reports/CORE_024_ACCEPTANCE.md): truy xuất fusion hiện có, metadata/citations riêng theo khoản và snapshot, UI tách khỏi evidence vụ việc. Không thay risk/gates từ reference; C09/KnPort xác minh không được thay bằng điều luật. Chủ đề hiện giới hạn thông tin/chi phí giao dịch từ xa, chưa chứng nhận áp dụng pháp luật cho khoản cụ thể. Luật, ML thật và CORE API giữ tắt mặc định. Bước đề xuất cần duyệt: kiểm độ phù hợp/chọn chủ đề KN trên tập tình huống mới nhiều khoản trước khi mở thêm chủ đề.
 
 
