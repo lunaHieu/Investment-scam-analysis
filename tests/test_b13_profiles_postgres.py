@@ -24,6 +24,8 @@ def test_e5_e6(db):
     _,_,chunks,sources=reviewed()
     vectors=Path(os.environ['ENG01_B13_VECTORS'])
     bundle=VectorIndexBundle.model_validate_json((vectors/'bundle.json').read_text('utf8'))
+    # Separate test deployment of identical vectors. Both profiles can share one isolated DB.
+    bundle=VectorIndexBundle.model_validate({**bundle.model_dump(mode='json'),'release_id':'b13-e5-e6-local'})
     index=PostgresVectorIndex(admin)
     index.stage(bundle,prepared_by='b13-internal')
     encoder=LocalBgeProvider(Path(os.environ['ENG01_B13_ENCODER_PYTHON']),Path(os.environ['ENG01_B13_ENCODER_MODEL']))
