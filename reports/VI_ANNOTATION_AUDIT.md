@@ -23,6 +23,7 @@ Kiểm tra trùng khớp **văn bản chuẩn hóa chính xác** (`lower` + coll
 ## 2. Kết quả tách riêng từng Model (KHÔNG gộp chéo chất lượng M2 với tốc độ M1)
 
 - **Ứng viên tích hợp đề xuất (giữ mặc định TẮT, `EXPERIMENT_ONLY`):** **`M2 BamiBERT v10`** (`scriptVersionId=386348759`, `m2_bamibert_ht512_lr2e5` + `temperature_scaling T=1.0`), đã đóng gói đầy đủ tại `artifacts/ml_vi_v3/m2_bamibert_v10_selected/` (`model.safetensors` `411.83 MB`, `onnx/model.onnx` `412.09 MB`, `tokenizer.json`, `calibrator.json`, `manifest.json` khớp SHA-256).
+  - **Cấu hình mục tiêu chốt để benchmark & vận hành GPU theo nhu cầu:** AWS EC2 **`g4dn.xlarge`** (`4 vCPU`, `16 GiB RAM`, `1x NVIDIA T4 16 GiB VRAM`, `us-east-1`, đã được AWS duyệt quota `4 vCPU`; bật/tắt theo nhu cầu để giữ trade-off giữa chi phí ~$0.526/h và độ chính xác `FP32` nguyên bản). Script đo chuẩn: `scripts/bench_m2_v10_runtime.py`.
   - **Parity ONNX vs Kaggle GPU (`reference_io.json`, n=10):** `max_abs_diff = 1.647e-06`.
   - **Hiệu năng CPU thực tế (`onnxruntime` `CPUExecutionProvider`):**
     - *Dynamic seq (100 calls):* `P50 = 46.55 ms`, **`P95 = 124.75 ms`** (**vượt ngưỡng `max_cpu_p95_ms <= 50.0 ms`**), `mean = 56.10 ms`.
