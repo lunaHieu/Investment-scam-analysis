@@ -952,6 +952,7 @@ class CoreSession:
             error_code=fusion_out.error_code,
         )
         if fusion_out.status == "ABSTAINED":
+            self._fusion[target.target_id] = fusion_out
             return self._run_agent_and_finalize(
                 target, assessment_id=assessment_id, snap_hash=snap_hash,
                 m_gate=m_gate, p_gate=p_gate, l_gate=l_gate,

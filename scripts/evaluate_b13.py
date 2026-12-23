@@ -52,6 +52,8 @@ def evaluate(row, mode, model):
     kw={}
     if code in ('C06','C09'):
         data=transaction()
+        if g=='staged':
+            data['requests'][0]['as_of']='2026-11-20T12:00:00+07:00'
         if code=='C06':
             data['references'][0]['recipient']='BANKX:OTHER'
         kw.update(transaction_json=json.dumps(data),transaction_links=(('m1' if g=='staged' else 'm0','Q'),))
@@ -83,7 +85,7 @@ def evaluate(row, mode, model):
             errors.append(f'missing combination {code}')
         if g in ('missing','quoted') and code in combos:
             errors.append(f'unexpected combination {code}')
-        if g=='multiple' and any(code in t.matched_combinations and t.target_id!='Gói A' for t in targets):
+        if g=='multiple' and any(code in t.matched_combinations and t.target_id.casefold()!='gói a' for t in targets):
             errors.append('combination attributed to another target')
         if g=='mock' and any(t.risk_maturity=='FINAL' for t in targets):
             errors.append('finalized simulated evidence')
