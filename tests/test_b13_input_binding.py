@@ -27,3 +27,15 @@ def test_input_spans_survive_session_restore():
     session.evaluate_case(make(['Gói A đang mời góp vốn.']),owner_id='owner')
     restored=restore_session(freeze_session(session),context_session,'extension','owner')
     assert restored._evaluation.targets[0].input_evidence==session._evaluation.targets[0].input_evidence
+
+def test_coordinated_two_products_have_separate_input():
+    case=make(['Gói A có kỳ hạn 12 tháng và Gói B đang nhận vốn.'])
+    targets=evaluate_core_case(case).targets
+    assert len(targets)==2
+    assert all('Gói B' not in case.sources[0].source.content[e.start:e.end]
+               for e in targets[0].input_evidence)
+
+def test_unbound_guarantee_is_retained():
+    case=make(['Gói A đang mời góp vốn.','Chúng tôi cam kết bao lỗ toàn bộ.'])
+    targets=evaluate_core_case(case).targets
+    assert any(e.source_id=='s1' for t in targets for e in t.input_evidence)

@@ -148,6 +148,16 @@ def _identity(value: str) -> str:
 
 
 def _action_units(text: str):
+    changes = list(re.finditer(r"\b(?:và|còn|nhưng|với)\s+(?=(?:gói|quỹ|dự án|khoản đầu tư)\s+[\w-]+)", text, re.IGNORECASE))
+    if changes:
+        previous = 0
+        for boundary in changes:
+            for left, right in _action_units(text[previous:boundary.start()]):
+                yield previous + left, previous + right
+            previous = boundary.end()
+        for left, right in _action_units(text[previous:]):
+            yield previous + left, previous + right
+        return
     """Keep a withdrawal block and its payment condition together, never a later exception."""
     boundaries = [0]
     for separator in re.finditer(
@@ -353,8 +363,8 @@ def evaluate_core_case(
                 provenance=case_source.provenance,
             )
 
-            if (target_id == "DEFAULT_TARGET" and not _INVESTMENT_CONTEXT_RE.search(folded)
-                    and not (_RETRACT_RE.search(folded) or _EXTERNAL_PAY_RE.search(folded))):
+            neutral = bool(re.search(r"^(?:gio (?:ho tro|lam viec)|lich (?:lam viec|hen)|quay se nghi|toi (?:vua nhan|se xem)|tai lieu da|da co lich)", folded))
+            if target_id == "DEFAULT_TARGET" and neutral and not _INVESTMENT_CONTEXT_RE.search(folded):
                 continue
             bucket = _bucket(target_id, explicit_target)
             bucket["input_evidence"].append(ev_ref)
