@@ -105,6 +105,8 @@ def evaluate(row, mode, model, knowledge=None):
     rules={c for t in targets for c in t.matched_rules}
     expected=row['expected']
     errors=[]
+    if mode=='E0' and any(t.ml_score is not None or t.ml_status=='VALID' for t in targets):
+        errors.append('disabled classifier produced a score')
     if mode!='E0':
         if g in ('clear','staged','multiple','mock','replay') and code not in combos:
             errors.append(f'missing combination {code}')
@@ -124,7 +126,10 @@ def evaluate(row, mode, model, knowledge=None):
     if g=='replay':
         again=(core.execute('EVALUATE','req','token','start',CoreEvaluate(expected_version=0,case_input=case)).result
                if mode in ('E5','E6') else session.evaluate_case(case,owner_id='owner'))
-        if result.revision!=again.revision:errors.append('replay changed revision')
+        if (result.revision,result.snapshot_hash,result.turns_used,result.targets)!=(again.revision,again.snapshot_hash,again.turns_used,again.targets):
+            errors.append('replay changed decision, snapshot, question or quota')
+        if mode in ('E5','E6') and again!=result:
+            errors.append('stored receipt replay differs')
     return dict(errors=errors,explanation_modes=explanation_modes,reference_calls=sum(e.reference_calls for e in result.trace) if result.trace and hasattr(result.trace[0],'reference_calls') else None,targets=[dict(id=t.target_id,level=t.risk_level,status=t.processing_status,
                 reason=t.processing_reason,ml=t.ml_status,score=t.ml_score) for t in targets],
                 combinations=sorted(combos),agent_calls=sum(e.agent_calls for e in result.trace))
