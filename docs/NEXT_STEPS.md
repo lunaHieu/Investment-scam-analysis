@@ -1,3 +1,5 @@
+> B13 đã chạy đánh giá tích hợp nội bộ. Cổng 240/240 chưa đạt. Xem [kết quả theo ca và các điều kiện còn thiếu](../reports/B13_IMPLEMENTATION.md).
+
 > B12.01–03 đã kiểm chạy thử nội bộ trên `74e2bf4`. 60/60 ca bắt buộc đạt, phiên 20 phút kết thúc PAUSED. Luật, classifier, dense index và LLM giữ tắt. Chất lượng AI, người dùng thật và production còn cổng riêng. [Báo cáo B12](../reports/B12_IMPLEMENTATION.md). Các mốc bên dưới giữ làm lịch sử đối chiếu.
 
 # Thứ tự ưu tiên triển khai ENG01

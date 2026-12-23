@@ -18,3 +18,7 @@ Run in feature/b13-ai-integration. Default runtime flags remain unchanged. No ex
 G1 integration and G2 software verification require actual execution. G3 AI qualification requires independent eligible data and existing B00 confidence thresholds. G4 release activation is outside scope. Unavailable challenger/data is recorded explicitly and cannot count as a passed gate.
 
 Every case must contain input, expected oracle and provenance before execution. Synthetic related variants do not count as independent quality samples. No adjustment of expected values after observing outputs.
+
+## Recorded disposition
+
+Execution and remaining acceptance gaps for each B13.01–10 task are recorded in [B13 implementation results](../../../reports/B13_IMPLEMENTATION.md). Software acceptance and quality qualification remain open. See the per-case CSV and data audit linked in the report.
