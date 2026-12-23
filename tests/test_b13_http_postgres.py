@@ -9,7 +9,7 @@ from eng01.application.core_context_agent import ContextAgent
 from eng01.application.core_scenario_session import ScenarioSession
 from eng01.infrastructure.ml_inference import ClassifierOnlyFusion
 from eng01.infrastructure.onnx_inference import OnnxMlBundle
-from scripts.evaluate_b13 import BoundClassifier, ROOT
+from scripts.evaluate_b13 import EvidenceBoundClassifier, ROOT
 from tests.test_core_021_postgres import db,owner_case,client,headers,PATH
 from tests.test_core_020_extensions import make
 
@@ -28,8 +28,9 @@ def test_owner_can_read_actual_m2_and_replay_same_evaluation(db):
         calibration_version=m.manifest.calibration_version,fusion_version=ClassifierOnlyFusion.version,
         agent_version=CORE_CONTEXT_VERSION)
     def factory(case_id,owner_id):
-        session=ScenarioSession(case_id,owner_id,config=cfg,ml_port=BoundClassifier(case,m),
+        session=ScenarioSession(case_id,owner_id,config=cfg,
             fusion_port=ClassifierOnlyFusion(cfg.model_version,cfg.calibration_version))
+        session.ml_port=EvidenceBoundClassifier(m,session.classifier_case)
         session.agent_port=ContextAgent(lambda:session.last_case_input)
         return session
     url=f"{PATH}/{row['request_id']}/session"

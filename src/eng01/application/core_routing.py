@@ -438,6 +438,12 @@ class CoreSession:
         return self.last_result.model_copy(update={"trace": tuple(self.trace)})
 
     @_serialized
+    def classifier_case(self, snapshot_hash):
+        """Resolve input only for the currently evaluated snapshot."""
+        if self.last_input_hash and snapshot_hash == _digest(self.last_input_hash, self.fact_version):
+            return self.last_case_input
+        return None
+
     def evaluate_case(
         self,
         case: CaseInput,

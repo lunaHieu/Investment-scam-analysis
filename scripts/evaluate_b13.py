@@ -25,32 +25,17 @@ def load_pinned_m1(directory):
     return LoadedMlBundle.load(directory)
 
 
-class BoundClassifier:
-    """One instance per evaluation. Only score original evidence spans for this target."""
-    def __init__(self, case, bundle, fault=None):
-        self.sources = {s.source.source_id:s.source.content for s in case.sources}
-        self.bundle = bundle
-        self.fault = fault
-        self.bindings = {}
+from eng01.infrastructure.ml_inference import EvidenceBoundClassifier
 
-    def check_input(self, target, snapshot_hash):
-        passages = []
-        for e in target.evidence:
-            text = self.sources.get(e.source_id)
-            if text and 0 <= e.start < e.end <= len(text):
-                passages.append(text[e.start:e.end])
-        snapshot = ' '.join(dict.fromkeys(passages))
-        if not snapshot:
-            return MlInputCheck(False, reason='NO_BOUND_TEXT')
-        self.bindings[target.target_id,snapshot_hash] = snapshot
-        return MlInputCheck(True)
 
-    def predict(self, target, snapshot_hash):
-        args = self.bundle.manifest.model_version, self.bundle.manifest.calibration_version
-        if self.fault:
-            return MlOutput('TIMEOUT' if self.fault=='timeout' else 'INVALID', None,*args)
-        score=self.bundle.score_text(self.bindings[target.target_id,snapshot_hash])
-        return MlOutput('VALID',score,*args)
+class FaultClassifier(EvidenceBoundClassifier):
+    def __init__(self, bundle, resolve, fault):
+        super().__init__(bundle,resolve)
+        self.fault=fault
+
+    def predict(self,target,snapshot_hash):
+        return MlOutput('TIMEOUT' if self.fault=='timeout' else 'INVALID',None,
+                        self._bundle.manifest.model_version,self._bundle.manifest.calibration_version)
 
 
 def evaluate(row, mode, model, knowledge=None):
@@ -75,7 +60,7 @@ def evaluate(row, mode, model, knowledge=None):
         m=model.manifest
         f=ClassifierOnlyFusion(m.model_version,m.calibration_version)
         config.update(model_version=m.model_version,calibration_version=m.calibration_version,fusion_version=f.version)
-        ports.update(ml_port=BoundClassifier(case,model,row.get('fault')),fusion_port=f)
+        ports.update(fusion_port=f)
     from eng01.application.core_reference_plan import PlannedReferenceAgent, B05_REFERENCE_VERSION
     if knowledge:
         config['agent_version']=B05_REFERENCE_VERSION
@@ -85,6 +70,9 @@ def evaluate(row, mode, model, knowledge=None):
             from eng01.application.core_context_agent import context_session
             return context_session(case_id,owner)
         session=ScenarioSession(case_id,owner,config=RoutingConfig(**config),**ports,**kw)
+        if model:
+            session.ml_port=(FaultClassifier(model,session.classifier_case,row['fault']) if row.get('fault') else
+                             EvidenceBoundClassifier(model,session.classifier_case))
         session.agent_port=(PlannedReferenceAgent(session,knowledge,version=B05_REFERENCE_VERSION)
                             if knowledge else ContextAgent(lambda:session.last_case_input))
         return session

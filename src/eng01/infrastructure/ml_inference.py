@@ -245,3 +245,22 @@ class ClassifierOnlyFusion:
             return FusionOutput('ABSTAINED',fusion_version=self.version,error_code='MODEL_UNCERTAINTY')
         level='HIGH' if score>=policy.high_risk_threshold else 'MEDIUM' if score>policy.uncertainty_high else 'LOW'
         return FusionOutput('VALID',proposed_level=level,fusion_version=self.version)
+
+
+class EvidenceBoundClassifier(CoreTargetMlPort):
+    """Resolve current original evidence at prediction time, including after restore."""
+    def __init__(self, bundle, resolve_case):
+        super().__init__(bundle)
+        self.resolve_case = resolve_case
+
+    def _resolve_snapshot_text(self, target, snapshot_hash):
+        case = self.resolve_case(snapshot_hash)
+        if case is None:
+            return None
+        sources = {row.source.source_id: row.source.content for row in case.sources}
+        passages = []
+        for ref in target.evidence:
+            source = sources.get(ref.source_id)
+            if source and 0 <= ref.start < ref.end <= len(source):
+                passages.append(source[ref.start:ref.end])
+        return ' '.join(dict.fromkeys(passages)) or None
