@@ -19,3 +19,11 @@ def test_two_products_keep_separate_original_text():
     assert len(targets)==2
     assert {e.source_id for e in targets[0].input_evidence}=={'s0'}
     assert {e.source_id for e in targets[1].input_evidence}=={'s1'}
+
+def test_input_spans_survive_session_restore():
+    from eng01.application.core_context_agent import context_session
+    from eng01.application.core_snapshot import freeze_session,restore_session
+    session=context_session('extension','owner')
+    session.evaluate_case(make(['Gói A đang mời góp vốn.']),owner_id='owner')
+    restored=restore_session(freeze_session(session),context_session,'extension','owner')
+    assert restored._evaluation.targets[0].input_evidence==session._evaluation.targets[0].input_evidence

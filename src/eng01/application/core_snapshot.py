@@ -165,6 +165,7 @@ def restore_session(snapshot: dict, factory, case_id: str, owner_id: str) -> Cor
                              "destination_keys", "payment_evidence_ids", "reference_facts", "reported_answers"):
                     item[name] = _tuple(item[name])
                 item["evidence"] = tuple(EvidenceRef.model_validate(e) for e in item["evidence"])
+                item["input_evidence"] = tuple(EvidenceRef.model_validate(e) for e in item.get("input_evidence", ()))
                 targets.append(CoreTargetEvaluation(**item))
             session._evaluation = CoreCaseEvaluation(**{**ev, "targets": tuple(targets)})
         session._fusion = {k: FusionOutput(**v) for k, v in state["fusion"].items()}
