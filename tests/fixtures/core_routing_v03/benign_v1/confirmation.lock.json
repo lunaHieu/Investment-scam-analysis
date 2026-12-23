@@ -1,0 +1,11 @@
+{
+  "phase": "LOCKED_BEFORE_FIRST_EXECUTION",
+  "parent_commit": "a9e7eebf5e11b19267af80e03839194de5378e6f",
+  "count": 24,
+  "benign_assumptions": 16,
+  "risk_controls": 8,
+  "files": {
+    "confirmation.json": "cb621d76511feb6c8355a995c90a4ebd545fbdcd464062e8bcb7156f372a15ae",
+    "confirmation.labels.json": "9e5f7adb18cd663b1e50f495d4a4a4e177ca5f0b5a3c688afe51ec8007de52b9"
+  }
+}

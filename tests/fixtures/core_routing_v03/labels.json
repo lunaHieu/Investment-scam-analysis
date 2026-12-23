@@ -1,0 +1,187 @@
+{
+  "schema_version": "core-020-a1-labels-v1",
+  "inputs_sha256": "8e1020429a369d7a5c4919a25a2b6dd43c50c07fe6e470541b9629b64df845ba",
+  "profiles": {
+    "C01_CASE": {
+      "prefixes": [
+        {
+          "prefix_index": 1,
+          "message_ids": ["c01_m1"],
+          "target": "gói Alpha-01",
+          "speaker": "Chuyên viên tư vấn A",
+          "role_provenance": "CLAIMED",
+          "occurred_at": "2026-12-10T09:00:00+07:00",
+          "obligation": null,
+          "first_matched_milestone": "OBS_R01",
+          "expected_rules": ["OBS_R01", "OBS_R04"],
+          "expected_combinations": [],
+          "expected_score": 0,
+          "expected_level": "LOW",
+          "evidence": [
+            {
+              "source_id": "c01_s1",
+              "start": 0,
+              "end": 129,
+              "verbatim": "Chuyên viên tư vấn A mời bạn tham gia đầu tư gói Alpha-01 và cam kết bạn có thể rút vốn bất cứ lúc nào, không mất thêm phí ngoài."
+            }
+          ]
+        },
+        {
+          "prefix_index": 2,
+          "message_ids": ["c01_m1", "c01_m2"],
+          "target": "gói Alpha-01",
+          "speaker": "Chuyên viên tư vấn A",
+          "role_provenance": "CLAIMED",
+          "occurred_at": "2026-12-12T14:30:00+07:00",
+          "obligation": "phí mở khóa",
+          "first_matched_milestone": "C01",
+          "expected_rules": ["OBS_R01", "OBS_R04", "FIN_R05", "REL_R01"],
+          "expected_combinations": ["C01"],
+          "expected_score": 85,
+          "expected_level": "HIGH",
+          "evidence": [
+            {
+              "source_id": "c01_s1",
+              "start": 0,
+              "end": 129,
+              "verbatim": "Chuyên viên tư vấn A mời bạn tham gia đầu tư gói Alpha-01 và cam kết bạn có thể rút vốn bất cứ lúc nào, không mất thêm phí ngoài."
+            },
+            {
+              "source_id": "c01_s2",
+              "start": 0,
+              "end": 122,
+              "verbatim": "Lệnh rút vốn gói Alpha-01 của bạn đang bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay thì mới được rút."
+            }
+          ]
+        }
+      ]
+    },
+    "C02_CASE": {
+      "prefixes": [
+        {
+          "prefix_index": 1,
+          "message_ids": ["c02_m1"],
+          "target": "quỹ Horizon-02",
+          "speaker": "Hỗ trợ viên B",
+          "role_provenance": "CLAIMED",
+          "occurred_at": "2026-12-11T10:00:00+07:00",
+          "obligation": "phí xác minh",
+          "first_matched_milestone": "FIN_R05",
+          "expected_rules": ["FIN_R05"],
+          "expected_combinations": [],
+          "expected_score": 60,
+          "expected_level": "MEDIUM",
+          "evidence": [
+            {
+              "source_id": "c02_s1",
+              "start": 0,
+              "end": 122,
+              "verbatim": "Lệnh rút vốn quỹ Horizon-02 đã bị chặn. Để mở khóa lệnh rút quỹ Horizon-02, bạn phải nộp thêm phí xác minh từ ngoài số dư."
+            }
+          ]
+        },
+        {
+          "prefix_index": 2,
+          "message_ids": ["c02_m1", "c02_m2"],
+          "target": "quỹ Horizon-02",
+          "speaker": "Hỗ trợ viên B",
+          "role_provenance": "CLAIMED",
+          "occurred_at": "2026-12-13T16:00:00+07:00",
+          "obligation": "thuế thu nhập",
+          "first_matched_milestone": "C02",
+          "expected_rules": ["FIN_R05", "REL_R04"],
+          "expected_combinations": ["C02"],
+          "expected_score": 95,
+          "expected_level": "HIGH",
+          "evidence": [
+            {
+              "source_id": "c02_s1",
+              "start": 0,
+              "end": 122,
+              "verbatim": "Lệnh rút vốn quỹ Horizon-02 đã bị chặn. Để mở khóa lệnh rút quỹ Horizon-02, bạn phải nộp thêm phí xác minh từ ngoài số dư."
+            },
+            {
+              "source_id": "c02_s2",
+              "start": 0,
+              "end": 129,
+              "verbatim": "Lệnh rút quỹ Horizon-02 tiếp tục bị chặn lần nữa. Giờ bạn phải nộp thêm thuế thu nhập từ ngoài số dư ngay thì mới được giải ngân."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "counterfactuals": {
+    "C01_DIFF_TARGET": {
+      "expected_combinations": [],
+      "expected_case_score": 60,
+      "expected_case_level": "MEDIUM",
+      "expected_c01": false
+    },
+    "C01_DEDUCTED": {
+      "expected_combinations": [],
+      "expected_case_score": 0,
+      "expected_case_level": "LOW",
+      "expected_fin_r05": false,
+      "expected_c01": false
+    },
+    "C01_OPTIONAL_FEE": {
+      "expected_combinations": [],
+      "expected_case_score": 0,
+      "expected_case_level": "LOW",
+      "expected_fin_r05": false,
+      "expected_c01": false
+    },
+    "C01_SILENT_ORIGIN": {
+      "expected_combinations": [],
+      "expected_case_score": 60,
+      "expected_case_level": "MEDIUM",
+      "expected_fin_r05": true,
+      "expected_c01": false
+    },
+    "C01_VALID_RETRACT": {
+      "expected_combinations": [],
+      "expected_case_score": 0,
+      "expected_case_level": "LOW",
+      "expected_fin_r05": false,
+      "expected_c01": false
+    },
+    "C01_WRONG_ACTOR_RETRACT": {
+      "expected_combinations": ["C01"],
+      "expected_case_score": 85,
+      "expected_case_level": "HIGH",
+      "expected_c01": true
+    },
+    "C01_UNCLEAR_FEE_METHOD": {
+      "expected_combinations": [],
+      "expected_case_score": 0,
+      "expected_case_level": "LOW",
+      "expected_ctx_r07": true,
+      "expected_c01": false
+    },
+    "C02_REMINDER_SAME_OBLIGATION": {
+      "expected_combinations": [],
+      "expected_case_score": 60,
+      "expected_case_level": "MEDIUM",
+      "expected_c02": false
+    },
+    "C02_INSTALLMENT_SAME_OBLIGATION": {
+      "expected_combinations": [],
+      "expected_case_score": 60,
+      "expected_case_level": "MEDIUM",
+      "expected_c02": false
+    },
+    "C02_DIFF_TARGET": {
+      "expected_combinations": [],
+      "expected_case_score": 60,
+      "expected_case_level": "MEDIUM",
+      "expected_c02": false
+    },
+    "C02_COPY_DUPLICATE": {
+      "expected_combinations": [],
+      "expected_case_score": 60,
+      "expected_case_level": "MEDIUM",
+      "expected_c02": false
+    }
+  }
+}

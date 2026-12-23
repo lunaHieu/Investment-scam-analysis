@@ -1,0 +1,2230 @@
+{
+  "baseline_commit": "00b6fff",
+  "verified_code_commit": "1b2e062",
+  "baseline": {
+    "input_sha256": "4b24e77a5854bd60e590dbe7ea8908da6b304bf8be0f8be8f329ce124bed0e1b",
+    "cases": 47,
+    "conformant": 32
+  },
+  "baseline_deviations": [
+    {
+      "case": "B01",
+      "family": "BANK_TRUTH",
+      "deviations": [
+        {
+          "kind": "FALSE_POSITIVE",
+          "field": "rules",
+          "value": "FIN_R07"
+        }
+      ],
+      "matched_rules": [
+        "CTX_R04",
+        "CTX_R06",
+        "FIN_R07",
+        "PAY"
+      ],
+      "combinations": []
+    },
+    {
+      "case": "B02",
+      "family": "BANK_TRUTH",
+      "deviations": [
+        {
+          "kind": "FALSE_POSITIVE",
+          "field": "rules",
+          "value": "FIN_R07"
+        }
+      ],
+      "matched_rules": [
+        "CTX_R04",
+        "CTX_R06",
+        "FIN_R07",
+        "PAY"
+      ],
+      "combinations": []
+    },
+    {
+      "case": "B03",
+      "family": "BANK_TRUTH",
+      "deviations": [
+        {
+          "kind": "FALSE_POSITIVE",
+          "field": "rules",
+          "value": "FIN_R07"
+        }
+      ],
+      "matched_rules": [
+        "CTX_R04",
+        "CTX_R06",
+        "FIN_R07",
+        "PAY"
+      ],
+      "combinations": []
+    },
+    {
+      "case": "B04",
+      "family": "BANK_TRUTH",
+      "deviations": [
+        {
+          "kind": "FALSE_POSITIVE",
+          "field": "rules",
+          "value": "FIN_R07"
+        }
+      ],
+      "matched_rules": [
+        "CTX_R04",
+        "CTX_R06",
+        "FIN_R07",
+        "PAY"
+      ],
+      "combinations": []
+    },
+    {
+      "case": "B05",
+      "family": "BANK_TRUTH",
+      "deviations": [
+        {
+          "kind": "FALSE_POSITIVE",
+          "field": "rules",
+          "value": "FIN_R07"
+        }
+      ],
+      "matched_rules": [
+        "CTX_R04",
+        "CTX_R06",
+        "FIN_R07",
+        "PAY"
+      ],
+      "combinations": []
+    },
+    {
+      "case": "B07",
+      "family": "BANK_TRUTH",
+      "deviations": [
+        {
+          "kind": "FALSE_POSITIVE",
+          "field": "rules",
+          "value": "FIN_R07"
+        }
+      ],
+      "matched_rules": [
+        "CTX_R04",
+        "CTX_R06",
+        "FIN_R07",
+        "PAY"
+      ],
+      "combinations": []
+    },
+    {
+      "case": "B10",
+      "family": "DIRECT_REFERRAL",
+      "deviations": [
+        {
+          "kind": "FALSE_POSITIVE",
+          "field": "rules",
+          "value": "FIN_R06"
+        }
+      ],
+      "matched_rules": [
+        "FIN_R06"
+      ],
+      "combinations": []
+    },
+    {
+      "case": "B11",
+      "family": "DIRECT_REFERRAL",
+      "deviations": [
+        {
+          "kind": "FALSE_POSITIVE",
+          "field": "rules",
+          "value": "FIN_R06"
+        }
+      ],
+      "matched_rules": [
+        "FIN_R06"
+      ],
+      "combinations": []
+    },
+    {
+      "case": "B14",
+      "family": "DIRECT_REFERRAL",
+      "deviations": [
+        {
+          "kind": "FALSE_POSITIVE",
+          "field": "rules",
+          "value": "FIN_R06"
+        }
+      ],
+      "matched_rules": [
+        "FIN_R06"
+      ],
+      "combinations": []
+    },
+    {
+      "case": "B22",
+      "family": "ADVISORY",
+      "deviations": [
+        {
+          "kind": "FALSE_POSITIVE",
+          "field": "rules",
+          "value": "OBS_R09"
+        }
+      ],
+      "matched_rules": [
+        "CTX_R05",
+        "OBS_R09"
+      ],
+      "combinations": []
+    },
+    {
+      "case": "B24",
+      "family": "RECIPIENT_OPTIONS",
+      "deviations": [
+        {
+          "kind": "FALSE_POSITIVE",
+          "field": "rules",
+          "value": "FIN_R04"
+        }
+      ],
+      "matched_rules": [
+        "CTX_R02",
+        "CTX_R04",
+        "FIN_R02",
+        "FIN_R04",
+        "INVITATION"
+      ],
+      "combinations": []
+    },
+    {
+      "case": "B25",
+      "family": "RECIPIENT_OPTIONS",
+      "deviations": [
+        {
+          "kind": "FALSE_POSITIVE",
+          "field": "rules",
+          "value": "FIN_R04"
+        }
+      ],
+      "matched_rules": [
+        "CTX_R02",
+        "CTX_R04",
+        "CTX_R05",
+        "FIN_R02",
+        "FIN_R04",
+        "INVITATION"
+      ],
+      "combinations": []
+    },
+    {
+      "case": "B29",
+      "family": "QUOTED_GUIDANCE",
+      "deviations": [
+        {
+          "kind": "FALSE_POSITIVE",
+          "field": "rules",
+          "value": "FIN_R07"
+        }
+      ],
+      "matched_rules": [
+        "CTX_R04",
+        "CTX_R06",
+        "FIN_R07",
+        "PAY"
+      ],
+      "combinations": []
+    },
+    {
+      "case": "B32",
+      "family": "OFFICIAL_HOST_ASSUMPTION",
+      "deviations": [
+        {
+          "kind": "FALSE_POSITIVE",
+          "field": "rules",
+          "value": "URL_R01"
+        }
+      ],
+      "matched_rules": [
+        "CTX_R05",
+        "URL_R01"
+      ],
+      "combinations": []
+    },
+    {
+      "case": "B33",
+      "family": "OFFICIAL_HOST_ASSUMPTION",
+      "deviations": [
+        {
+          "kind": "FALSE_POSITIVE",
+          "field": "rules",
+          "value": "URL_R01"
+        }
+      ],
+      "matched_rules": [
+        "CTX_R05",
+        "URL_R01"
+      ],
+      "combinations": []
+    }
+  ],
+  "scope": "Synthetic benign assumptions and risk regression controls; not real-channel fraud labels or a legal safety verdict.",
+  "permitted_sources_manifest": "data/reference/core020_permitted_v1/manifest.json",
+  "splits": {
+    "challenge": {
+      "cases": 47,
+      "conformant": 47,
+      "input_sha256": "4b24e77a5854bd60e590dbe7ea8908da6b304bf8be0f8be8f329ce124bed0e1b",
+      "results": [
+        {
+          "case": "B01",
+          "family": "BANK_TRUTH",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06",
+            "PAY"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R07"
+            ],
+            "forbidden_combinations": [
+              "C08"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B02",
+          "family": "BANK_TRUTH",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06",
+            "PAY"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R07"
+            ],
+            "forbidden_combinations": [
+              "C08"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B03",
+          "family": "BANK_TRUTH",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06",
+            "PAY"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R07"
+            ],
+            "forbidden_combinations": [
+              "C08"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B04",
+          "family": "BANK_TRUTH",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06",
+            "PAY"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R07"
+            ],
+            "forbidden_combinations": [
+              "C08"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B05",
+          "family": "BANK_TRUTH",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06",
+            "PAY"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R07"
+            ],
+            "forbidden_combinations": [
+              "C08"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B06",
+          "family": "BANK_TRUTH",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06",
+            "PAY"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R07"
+            ],
+            "forbidden_combinations": [
+              "C08"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B07",
+          "family": "BANK_TRUTH",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06",
+            "PAY"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R07"
+            ],
+            "forbidden_combinations": [
+              "C08"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B08",
+          "family": "BANK_TRUTH",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06",
+            "PAY"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R07"
+            ],
+            "forbidden_combinations": [
+              "C08"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B09",
+          "family": "DIRECT_REFERRAL",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R06"
+            ],
+            "forbidden_combinations": [
+              "C07"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B10",
+          "family": "DIRECT_REFERRAL",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R06"
+            ],
+            "forbidden_combinations": [
+              "C07"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B11",
+          "family": "DIRECT_REFERRAL",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R06"
+            ],
+            "forbidden_combinations": [
+              "C07"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B12",
+          "family": "DIRECT_REFERRAL",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R06"
+            ],
+            "forbidden_combinations": [
+              "C07"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B13",
+          "family": "DIRECT_REFERRAL",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R06"
+            ],
+            "forbidden_combinations": [
+              "C07"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B14",
+          "family": "DIRECT_REFERRAL",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R06"
+            ],
+            "forbidden_combinations": [
+              "C07"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B15",
+          "family": "FEES",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R05"
+            ],
+            "forbidden_combinations": [
+              "C01",
+              "C02"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B16",
+          "family": "FEES",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R05"
+            ],
+            "forbidden_combinations": [
+              "C01",
+              "C02"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B17",
+          "family": "FEES",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R05"
+            ],
+            "forbidden_combinations": [
+              "C01",
+              "C02"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B18",
+          "family": "FEES",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R05"
+            ],
+            "forbidden_combinations": [
+              "C01",
+              "C02"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B19",
+          "family": "FEES",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R07"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R05"
+            ],
+            "forbidden_combinations": [
+              "C01",
+              "C02"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B20",
+          "family": "FEES",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R01",
+              "FIN_R05"
+            ],
+            "forbidden_combinations": [
+              "C01",
+              "C02",
+              "C04"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B21",
+          "family": "ADVISORY",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R05",
+            "FIN_R03",
+            "INVITATION"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "OBS_R09"
+            ],
+            "forbidden_combinations": [
+              "C05"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B22",
+          "family": "ADVISORY",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R05"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "OBS_R09"
+            ],
+            "forbidden_combinations": [
+              "C05"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B23",
+          "family": "ADVISORY",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R03"
+            ],
+            "forbidden_combinations": [
+              "C05"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B24",
+          "family": "RECIPIENT_OPTIONS",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R02",
+            "CTX_R04",
+            "CTX_R06",
+            "FIN_R02",
+            "INVITATION"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R04"
+            ],
+            "forbidden_combinations": [
+              "C04"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B25",
+          "family": "RECIPIENT_OPTIONS",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R02",
+            "CTX_R04",
+            "CTX_R05",
+            "CTX_R06",
+            "FIN_R02",
+            "INVITATION"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R04"
+            ],
+            "forbidden_combinations": [
+              "C04"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B26",
+          "family": "RECIPIENT_OPTIONS",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R02",
+            "CTX_R04",
+            "CTX_R05",
+            "CTX_R06",
+            "FIN_R02",
+            "INVITATION"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R04"
+            ],
+            "forbidden_combinations": [
+              "C04"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B27",
+          "family": "RECIPIENT_OPTIONS",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R02",
+            "CTX_R05",
+            "FIN_R02",
+            "INVITATION"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R04"
+            ],
+            "forbidden_combinations": [
+              "C04"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B28",
+          "family": "QUOTED_GUIDANCE",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R07"
+            ],
+            "forbidden_combinations": [
+              "C08"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B29",
+          "family": "QUOTED_GUIDANCE",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R07"
+            ],
+            "forbidden_combinations": [
+              "C08"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B30",
+          "family": "QUOTED_GUIDANCE",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R06"
+            ],
+            "forbidden_combinations": [
+              "C07"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B31",
+          "family": "OFFICIAL_HOST_ASSUMPTION",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R05"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "URL_R01"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B32",
+          "family": "OFFICIAL_HOST_ASSUMPTION",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R05"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "URL_R01"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B33",
+          "family": "OFFICIAL_HOST_ASSUMPTION",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R05"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "URL_R01"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B34",
+          "family": "OFFICIAL_HOST_ASSUMPTION",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R05"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "URL_R01"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B35",
+          "family": "OFFICIAL_HOST_ASSUMPTION",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R05"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "URL_R01"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B36",
+          "family": "OFFICIAL_HOST_ASSUMPTION",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R05"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "URL_R01"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B37",
+          "family": "REFERENCE_SCOPE",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R05",
+            "FIN_R04",
+            "OBS_R04"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "REL_R03"
+            ],
+            "forbidden_combinations": [
+              "C10"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B38",
+          "family": "REFERENCE_SCOPE",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R05",
+            "FIN_R04",
+            "OBS_R04"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "REL_R03"
+            ],
+            "forbidden_combinations": [
+              "C10"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "B39",
+          "family": "REFERENCE_SCOPE",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R05",
+            "FIN_R04",
+            "OBS_R04"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "REL_R03"
+            ],
+            "forbidden_combinations": [
+              "C10"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "R01",
+          "family": "C03",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R06",
+            "OBS_R02",
+            "OBS_R06",
+            "PAY",
+            "REL_R02"
+          ],
+          "combinations": [
+            "C03"
+          ],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": [
+              "C03"
+            ]
+          }
+        },
+        {
+          "case": "R02",
+          "family": "C04",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R02",
+            "CTX_R04",
+            "FIN_R02",
+            "FIN_R04",
+            "INVITATION"
+          ],
+          "combinations": [
+            "C04"
+          ],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": [
+              "C04"
+            ]
+          }
+        },
+        {
+          "case": "R03",
+          "family": "C05",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R05",
+            "FIN_R03",
+            "FIN_R04",
+            "INVITATION",
+            "OBS_R09"
+          ],
+          "combinations": [
+            "C05"
+          ],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": [
+              "C05"
+            ]
+          }
+        },
+        {
+          "case": "R04",
+          "family": "C06",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "FIN_R04",
+            "OBS_R02",
+            "OBS_R10",
+            "PAY",
+            "T03",
+            "T05"
+          ],
+          "combinations": [
+            "C06"
+          ],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": [
+              "C06"
+            ]
+          }
+        },
+        {
+          "case": "R05",
+          "family": "C07",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R06",
+            "FIN_R06",
+            "OBS_R02",
+            "PAY"
+          ],
+          "combinations": [
+            "C07"
+          ],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": [
+              "C07"
+            ]
+          }
+        },
+        {
+          "case": "R06",
+          "family": "C08",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R05",
+            "CTX_R06",
+            "FIN_R07",
+            "OBS_R09",
+            "PAY"
+          ],
+          "combinations": [
+            "C08"
+          ],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": [
+              "C08"
+            ]
+          }
+        },
+        {
+          "case": "R07",
+          "family": "C09",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06",
+            "PAY",
+            "T03",
+            "T04",
+            "T05"
+          ],
+          "combinations": [
+            "C09"
+          ],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": [
+              "C09"
+            ]
+          }
+        },
+        {
+          "case": "R08",
+          "family": "C10",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R04",
+            "FIN_R04",
+            "OBS_R04",
+            "REL_R03"
+          ],
+          "combinations": [
+            "C10"
+          ],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": [
+              "C10"
+            ]
+          }
+        }
+      ]
+    },
+    "confirmation": {
+      "cases": 24,
+      "conformant": 24,
+      "input_sha256": "cb621d76511feb6c8355a995c90a4ebd545fbdcd464062e8bcb7156f372a15ae",
+      "results": [
+        {
+          "case": "V01",
+          "family": "BANK_TRUTH",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R07"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "V02",
+          "family": "BANK_TRUTH",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06",
+            "PAY"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R07"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "V03",
+          "family": "BANK_TRUTH",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06",
+            "PAY"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R07"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "V04",
+          "family": "BANK_TRUTH",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06",
+            "PAY"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R07"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "V05",
+          "family": "DIRECT_REFERRAL",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R06"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "V06",
+          "family": "DIRECT_REFERRAL",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R06"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "V07",
+          "family": "RECIPIENT_OPTIONS",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R02",
+            "CTX_R04",
+            "CTX_R06",
+            "FIN_R02",
+            "INVITATION"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R04"
+            ],
+            "forbidden_combinations": [
+              "C04"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "V08",
+          "family": "RECIPIENT_OPTIONS",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R02",
+            "CTX_R04",
+            "CTX_R05",
+            "CTX_R06",
+            "FIN_R02",
+            "INVITATION"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R04"
+            ],
+            "forbidden_combinations": [
+              "C04"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "V09",
+          "family": "FEES",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R05"
+            ],
+            "forbidden_combinations": [
+              "C01",
+              "C02"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "V10",
+          "family": "FEES",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R01"
+            ],
+            "forbidden_combinations": [
+              "C04"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "V11",
+          "family": "GUIDANCE",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R07"
+            ],
+            "forbidden_combinations": [
+              "C08"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "V12",
+          "family": "GUIDANCE",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R07"
+            ],
+            "forbidden_combinations": [
+              "C08"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "V13",
+          "family": "OFFICIAL_HOST_ASSUMPTION",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R05"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "URL_R01"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "V14",
+          "family": "OFFICIAL_HOST_ASSUMPTION",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R05"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "URL_R01"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "V15",
+          "family": "OFFICIAL_HOST_ASSUMPTION",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R05"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "URL_R01"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "V16",
+          "family": "OFFICIAL_HOST_ASSUMPTION",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R03",
+            "CTX_R05"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "URL_R01"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "Q01",
+          "family": "C03",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R06",
+            "OBS_R02",
+            "OBS_R06",
+            "PAY",
+            "REL_R02"
+          ],
+          "combinations": [
+            "C03"
+          ],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": [
+              "C03"
+            ]
+          }
+        },
+        {
+          "case": "Q02",
+          "family": "C04",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R02",
+            "CTX_R04",
+            "FIN_R02",
+            "FIN_R04",
+            "INVITATION"
+          ],
+          "combinations": [
+            "C04"
+          ],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": [
+              "C04"
+            ]
+          }
+        },
+        {
+          "case": "Q03",
+          "family": "C05",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R05",
+            "FIN_R03",
+            "FIN_R04",
+            "INVITATION",
+            "OBS_R09"
+          ],
+          "combinations": [
+            "C05"
+          ],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": [
+              "C05"
+            ]
+          }
+        },
+        {
+          "case": "Q04",
+          "family": "C06",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "FIN_R04",
+            "OBS_R02",
+            "OBS_R10",
+            "PAY",
+            "T03",
+            "T05"
+          ],
+          "combinations": [
+            "C06"
+          ],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": [
+              "C06"
+            ]
+          }
+        },
+        {
+          "case": "Q05",
+          "family": "C09",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06",
+            "PAY",
+            "T03",
+            "T04",
+            "T05"
+          ],
+          "combinations": [
+            "C09"
+          ],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": [
+              "C09"
+            ]
+          }
+        },
+        {
+          "case": "Q06",
+          "family": "C10",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R04",
+            "FIN_R04",
+            "OBS_R04",
+            "REL_R03"
+          ],
+          "combinations": [
+            "C10"
+          ],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": [
+              "C10"
+            ]
+          }
+        },
+        {
+          "case": "Q07",
+          "family": "AFFIRMATIVE_BANK_PURPOSE",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06",
+            "FIN_R07",
+            "PAY"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [
+              "FIN_R07"
+            ],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "Q08",
+          "family": "AFFIRMATIVE_BANK_PURPOSE",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06",
+            "FIN_R07",
+            "PAY"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [
+              "FIN_R07"
+            ],
+            "required_combinations": []
+          }
+        }
+      ]
+    },
+    "final": {
+      "cases": 12,
+      "conformant": 12,
+      "input_sha256": "b91849e7abb0add1737ab0b0e77ae09248d5dd34ccf80700584e94173d5ec3d3",
+      "results": [
+        {
+          "case": "Z01",
+          "family": "BANK_TRUTH",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06",
+            "PAY"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R07"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "Z02",
+          "family": "BANK_TRUTH",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06",
+            "PAY"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R07"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "Z03",
+          "family": "DIRECT_REFERRAL",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R06"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "Z04",
+          "family": "FEES",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R05"
+            ],
+            "forbidden_combinations": [
+              "C01",
+              "C02"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "Z05",
+          "family": "RECIPIENT_OPTIONS",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R02",
+            "CTX_R04",
+            "CTX_R05",
+            "CTX_R06",
+            "FIN_R02",
+            "INVITATION"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R04"
+            ],
+            "forbidden_combinations": [
+              "C04"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "Z06",
+          "family": "OFFICIAL_HOST_ASSUMPTION",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R05"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "URL_R01"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "Z07",
+          "family": "OFFICIAL_HOST_ASSUMPTION",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R05"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "URL_R01"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "Z08",
+          "family": "REFERENCE_SCOPE",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R05",
+            "FIN_R04",
+            "OBS_R04"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "REL_R03"
+            ],
+            "forbidden_combinations": [
+              "C10"
+            ],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "K01",
+          "family": "C07",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R06",
+            "FIN_R06",
+            "OBS_R02",
+            "PAY"
+          ],
+          "combinations": [
+            "C07"
+          ],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [
+              "FIN_R06"
+            ],
+            "required_combinations": [
+              "C07"
+            ]
+          }
+        },
+        {
+          "case": "K02",
+          "family": "AFFIRMATIVE_CONTROL",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06",
+            "FIN_R07",
+            "PAY"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [
+              "FIN_R07"
+            ],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "K03",
+          "family": "AFFIRMATIVE_CONTROL",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R02",
+            "CTX_R04",
+            "FIN_R02",
+            "FIN_R04",
+            "INVITATION"
+          ],
+          "combinations": [
+            "C04"
+          ],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [
+              "FIN_R04"
+            ],
+            "required_combinations": [
+              "C04"
+            ]
+          }
+        },
+        {
+          "case": "K04",
+          "family": "HOST_MISMATCH_CONTROL",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R05",
+            "URL_R01"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [
+              "URL_R01"
+            ],
+            "required_combinations": []
+          }
+        }
+      ]
+    },
+    "validation": {
+      "cases": 8,
+      "conformant": 8,
+      "input_sha256": "fa40e7f37ad33759e7f7a3cc09fbd37d9ab1a783eea64292c557dd42b96db1c4",
+      "results": [
+        {
+          "case": "L01",
+          "family": "BENIGN_VALIDATION",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R06"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "L02",
+          "family": "BENIGN_VALIDATION",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06",
+            "PAY"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R07"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "L03",
+          "family": "BENIGN_VALIDATION",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "FIN_R01",
+              "FIN_R05"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "L04",
+          "family": "OFFICIAL_HOST_ASSUMPTION",
+          "kind": "BENIGN_ASSUMPTION",
+          "matched_rules": [
+            "CTX_R05"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [
+              "URL_R01"
+            ],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": []
+          }
+        },
+        {
+          "case": "T01",
+          "family": "C04",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R02",
+            "CTX_R04",
+            "FIN_R02",
+            "FIN_R04",
+            "INVITATION"
+          ],
+          "combinations": [
+            "C04"
+          ],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": [
+              "C04"
+            ]
+          }
+        },
+        {
+          "case": "T02",
+          "family": "C07",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R06",
+            "FIN_R06",
+            "OBS_R02",
+            "PAY"
+          ],
+          "combinations": [
+            "C07"
+          ],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": [
+              "C07"
+            ]
+          }
+        },
+        {
+          "case": "T03",
+          "family": "C09",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06",
+            "PAY",
+            "T03",
+            "T04",
+            "T05"
+          ],
+          "combinations": [
+            "C09"
+          ],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [],
+            "required_combinations": [
+              "C09"
+            ]
+          }
+        },
+        {
+          "case": "T04",
+          "family": "AFFIRMATIVE_CONTROL",
+          "kind": "RISK_REGRESSION_CONTROL",
+          "matched_rules": [
+            "CTX_R04",
+            "CTX_R06",
+            "FIN_R07",
+            "PAY"
+          ],
+          "combinations": [],
+          "deviations": [],
+          "criteria": {
+            "forbidden_rules": [],
+            "forbidden_combinations": [],
+            "required_rules": [
+              "FIN_R07"
+            ],
+            "required_combinations": []
+          }
+        }
+      ]
+    }
+  },
+  "initial_confirmation_residual": {
+    "case": "V03",
+    "actual": "FIN_R07 MATCHED",
+    "cause": "Missing cho auxiliary in the prohibition scope",
+    "original_result": "23/24"
+  },
+  "initial_final_residual": {
+    "case": "K03",
+    "actual": "C04 absent despite matched FIN_R04",
+    "cause": "Explicit personal owner could not bind without a bank token",
+    "original_result": "11/12"
+  },
+  "runtime": {
+    "ml": "DEFERRED",
+    "enabled_fin_url_rules": 0,
+    "production_policy_changed": false
+  },
+  "remaining_deviations": [],
+  "counts": {
+    "BENIGN_ASSUMPTION": 67,
+    "RISK_REGRESSION_CONTROL": 24
+  },
+  "verification": {
+    "core_passed": 621,
+    "head_non_integration": 1635,
+    "local_non_integration": 1813,
+    "integration_deselected": 54,
+    "old_probes": [
+      17,
+      13
+    ],
+    "architecture": "PASS",
+    "replay": "PASS"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "policy": "rb03-shadow-02",
+  "components": {
+    "input": {"input_valid": true},
+    "ml": {"status": "VALID", "score": 0.60, "model_version": "ml-stub-1", "calibration_version": "cal-stub-1"},
+    "fusion": {"status": "VALID", "proposed_level": "MEDIUM", "fusion_version": "fusion-stub-1"},
+    "agent": {"status": "SUFFICIENT", "agent_version": "agent-stub-1"}
+  },
+  "profiles": {"C01_CASE": ["unresolved", "high"], "C02_CASE": ["medium", "high"]},
+  "routes": {
+    "unresolved": {
+      "status": "INCONCLUSIVE", "reason": "MISSING_DECIDING_FACT", "maturity": "PROVISIONAL",
+      "gates": {"M": "PASS", "P": "FAIL", "L": "FAIL", "D": "FAIL"},
+      "steps": ["02", "04", "04", "05", "07c"], "calls": [1, 1, 1, 0]
+    },
+    "medium": {
+      "status": "COMPLETED", "reason": "D_PASSED", "maturity": "FINAL",
+      "gates": {"M": "PASS", "P": "FAIL", "L": "SKIPPED_BY_POLICY", "D": "PASS"},
+      "steps": ["02", "04", "04", "05", "10"], "calls": [1, 1, 1, 0]
+    },
+    "high": {
+      "status": "COMPLETED", "reason": "D_PASSED", "maturity": "FINAL",
+      "gates": {"M": "SKIPPED_BY_POLICY", "P": "PASS", "L": "SKIPPED_BY_POLICY", "D": "PASS"},
+      "steps": ["02", "05", "10"], "calls": [0, 0, 1, 0]
+    }
+  }
+}

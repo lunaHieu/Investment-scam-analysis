@@ -1,0 +1,13 @@
+{
+  "phase": "FROZEN_BEFORE_CONFIRMATION",
+  "selected_mode": "max",
+  "base_commit": "b7a82e247254003d001fca2f7c69ba5ab1c94793",
+  "files": {
+    "src/eng01/domain/core_extensions.py": "ae6427582443e7eb1ef219d177f652b035bc401acd8f0b23c9464f24bee03b6f",
+    "src/eng01/application/core_scenario_session.py": "99bf1571054279760ef42c4c483ba8bdab93e8ab5f3b003428a8da045a04a38a",
+    "scripts/evaluate_core_020_ce.py": "cff4407664e670334d3246b18eba7f59109cb748aed05713483d9c1b058d697e",
+    "tests/fixtures/core_routing_v03/extensions/confirmation.json": "4e18f5c5dfe1e4e37b67d57e0c2662e7968ae46557e592641949f32afc4b5687",
+    "tests/fixtures/core_routing_v03/extensions/confirmation.labels.json": "8c1e3b4dacacf16b557355c1181944a27cda284d48dbc23ccbfb2cd2d69f5d26"
+  },
+  "limitation": "AI-authored synthetic cases. This freeze is engineering verification, not independent human qualification."
+}

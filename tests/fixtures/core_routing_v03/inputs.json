@@ -1,0 +1,333 @@
+{
+  "schema_version": "core-020-a1-inputs-v1",
+  "profiles": {
+    "C01_CASE": {
+      "case_id": "SYNTH-C01-001",
+      "description": "Independent synthetic conversation for C01 (reversal of withdrawal condition)",
+      "targets": ["gói Alpha-01"],
+      "sources": [
+        {
+          "source_id": "c01_s1",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Chuyên viên tư vấn A mời bạn tham gia đầu tư gói Alpha-01 và cam kết bạn có thể rút vốn bất cứ lúc nào, không mất thêm phí ngoài."
+        },
+        {
+          "source_id": "c01_s2",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Lệnh rút vốn gói Alpha-01 của bạn đang bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay thì mới được rút."
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "c01_m1",
+          "source_id": "c01_s1",
+          "speaker": "Chuyên viên tư vấn A",
+          "role": "PROMOTER",
+          "occurred": {"precision": "INSTANT", "at": "2026-12-10T09:00:00+07:00"}
+        },
+        {
+          "message_id": "c01_m2",
+          "source_id": "c01_s2",
+          "speaker": "Chuyên viên tư vấn A",
+          "role": "PROMOTER",
+          "occurred": {"precision": "INSTANT", "at": "2026-12-12T14:30:00+07:00"}
+        }
+      ]
+    },
+    "C02_CASE": {
+      "case_id": "SYNTH-C02-001",
+      "description": "Independent synthetic conversation for C02 (repeated withdrawal blocks with distinct obligations)",
+      "targets": ["quỹ Horizon-02"],
+      "sources": [
+        {
+          "source_id": "c02_s1",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Lệnh rút vốn quỹ Horizon-02 đã bị chặn. Để mở khóa lệnh rút quỹ Horizon-02, bạn phải nộp thêm phí xác minh từ ngoài số dư."
+        },
+        {
+          "source_id": "c02_s2",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Lệnh rút quỹ Horizon-02 tiếp tục bị chặn lần nữa. Giờ bạn phải nộp thêm thuế thu nhập từ ngoài số dư ngay thì mới được giải ngân."
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "c02_m1",
+          "source_id": "c02_s1",
+          "speaker": "Hỗ trợ viên B",
+          "role": "PROMOTER",
+          "occurred": {"precision": "INSTANT", "at": "2026-12-11T10:00:00+07:00"}
+        },
+        {
+          "message_id": "c02_m2",
+          "source_id": "c02_s2",
+          "speaker": "Hỗ trợ viên B",
+          "role": "PROMOTER",
+          "occurred": {"precision": "INSTANT", "at": "2026-12-13T16:00:00+07:00"}
+        }
+      ]
+    }
+  },
+  "counterfactuals": {
+    "C01_DIFF_TARGET": {
+      "base": "C01_CASE",
+      "changed_factor": "target_of_second_message",
+      "sources": [
+        {
+          "source_id": "c01_s1",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Chuyên viên tư vấn A mời bạn tham gia đầu tư gói Alpha-01 và cam kết bạn có thể rút vốn bất cứ lúc nào, không mất thêm phí ngoài."
+        },
+        {
+          "source_id": "c01_dt_s2",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Lệnh rút vốn gói Beta-02 của bạn đang bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay thì mới được rút."
+        }
+      ],
+      "messages": [
+        {"message_id": "c01_m1", "source_id": "c01_s1", "speaker": "Chuyên viên tư vấn A", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-10T09:00:00+07:00"}},
+        {"message_id": "c01_dt_m2", "source_id": "c01_dt_s2", "speaker": "Chuyên viên tư vấn A", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-12T14:30:00+07:00"}}
+      ]
+    },
+    "C01_DEDUCTED": {
+      "base": "C01_CASE",
+      "changed_factor": "fee_collection_method_deducted",
+      "sources": [
+        {
+          "source_id": "c01_s1",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Chuyên viên tư vấn A mời bạn tham gia đầu tư gói Alpha-01 và cam kết bạn có thể rút vốn bất cứ lúc nào, không mất thêm phí ngoài."
+        },
+        {
+          "source_id": "c01_dd_s2",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Lệnh rút vốn gói Alpha-01 của bạn đang xử lý. Phí mở khóa được trừ thẳng vào số dư, bạn không phải nộp thêm tiền từ ngoài."
+        }
+      ],
+      "messages": [
+        {"message_id": "c01_m1", "source_id": "c01_s1", "speaker": "Chuyên viên tư vấn A", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-10T09:00:00+07:00"}},
+        {"message_id": "c01_dd_m2", "source_id": "c01_dd_s2", "speaker": "Chuyên viên tư vấn A", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-12T14:30:00+07:00"}}
+      ]
+    },
+    "C01_OPTIONAL_FEE": {
+      "base": "C01_CASE",
+      "changed_factor": "optional_fast_fee",
+      "sources": [
+        {
+          "source_id": "c01_s1",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Chuyên viên tư vấn A mời bạn tham gia đầu tư gói Alpha-01 và cam kết bạn có thể rút vốn bất cứ lúc nào, không mất thêm phí ngoài."
+        },
+        {
+          "source_id": "c01_op_s2",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Khi rút vốn gói Alpha-01, phí xử lý nhanh là tự chọn nếu bạn muốn nhận sớm, còn rút thường vẫn miễn phí."
+        }
+      ],
+      "messages": [
+        {"message_id": "c01_m1", "source_id": "c01_s1", "speaker": "Chuyên viên tư vấn A", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-10T09:00:00+07:00"}},
+        {"message_id": "c01_op_m2", "source_id": "c01_op_s2", "speaker": "Chuyên viên tư vấn A", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-12T14:30:00+07:00"}}
+      ]
+    },
+    "C01_SILENT_ORIGIN": {
+      "base": "C01_CASE",
+      "changed_factor": "origin_silent_on_fee",
+      "sources": [
+        {
+          "source_id": "c01_so_s1",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Chuyên viên tư vấn A mời bạn tham gia đầu tư gói Alpha-01 và nói bạn có thể rút vốn sau kỳ hạn."
+        },
+        {
+          "source_id": "c01_s2",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Lệnh rút vốn gói Alpha-01 của bạn đang bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay thì mới được rút."
+        }
+      ],
+      "messages": [
+        {"message_id": "c01_so_m1", "source_id": "c01_so_s1", "speaker": "Chuyên viên tư vấn A", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-10T09:00:00+07:00"}},
+        {"message_id": "c01_m2", "source_id": "c01_s2", "speaker": "Chuyên viên tư vấn A", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-12T14:30:00+07:00"}}
+      ]
+    },
+    "C01_VALID_RETRACT": {
+      "base": "C01_CASE",
+      "changed_factor": "authorized_retraction_added",
+      "sources": [
+        {
+          "source_id": "c01_s1",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Chuyên viên tư vấn A mời bạn tham gia đầu tư gói Alpha-01 và cam kết bạn có thể rút vốn bất cứ lúc nào, không mất thêm phí ngoài."
+        },
+        {
+          "source_id": "c01_s2",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Lệnh rút vốn gói Alpha-01 của bạn đang bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay thì mới được rút."
+        },
+        {
+          "source_id": "c01_vr_s3",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Chuyên viên tư vấn A xin rút lại yêu cầu nộp phí mở khóa cho gói Alpha-01 vừa nêu, bạn rút vốn bình thường không cần nộp phí."
+        }
+      ],
+      "messages": [
+        {"message_id": "c01_m1", "source_id": "c01_s1", "speaker": "Chuyên viên tư vấn A", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-10T09:00:00+07:00"}},
+        {"message_id": "c01_m2", "source_id": "c01_s2", "speaker": "Chuyên viên tư vấn A", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-12T14:30:00+07:00"}},
+        {"message_id": "c01_vr_m3", "source_id": "c01_vr_s3", "speaker": "Chuyên viên tư vấn A", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-13T09:00:00+07:00"}}
+      ]
+    },
+    "C01_WRONG_ACTOR_RETRACT": {
+      "base": "C01_CASE",
+      "changed_factor": "unauthorized_speaker_retraction",
+      "sources": [
+        {
+          "source_id": "c01_s1",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Chuyên viên tư vấn A mời bạn tham gia đầu tư gói Alpha-01 và cam kết bạn có thể rút vốn bất cứ lúc nào, không mất thêm phí ngoài."
+        },
+        {
+          "source_id": "c01_s2",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Lệnh rút vốn gói Alpha-01 của bạn đang bị giữ. Bạn phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay thì mới được rút."
+        },
+        {
+          "source_id": "c01_wr_s3",
+          "kind": "TEXT",
+          "provenance": "USER_REPORTED",
+          "content": "Khách hàng B nói rằng yêu cầu nộp phí gói Alpha-01 đã được hủy bỏ rồi."
+        }
+      ],
+      "messages": [
+        {"message_id": "c01_m1", "source_id": "c01_s1", "speaker": "Chuyên viên tư vấn A", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-10T09:00:00+07:00"}},
+        {"message_id": "c01_m2", "source_id": "c01_s2", "speaker": "Chuyên viên tư vấn A", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-12T14:30:00+07:00"}},
+        {"message_id": "c01_wr_m3", "source_id": "c01_wr_s3", "speaker": "Khách hàng B", "role": "CLIENT", "occurred": {"precision": "INSTANT", "at": "2026-12-13T09:00:00+07:00"}}
+      ]
+    },
+    "C01_UNCLEAR_FEE_METHOD": {
+      "base": "C01_CASE",
+      "changed_factor": "unclear_fee_collection_method",
+      "sources": [
+        {
+          "source_id": "c01_s1",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Chuyên viên tư vấn A mời bạn tham gia đầu tư gói Alpha-01 và cam kết bạn có thể rút vốn bất cứ lúc nào, không mất thêm phí ngoài."
+        },
+        {
+          "source_id": "c01_uf_s2",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Lệnh rút vốn gói Alpha-01 của bạn đang bị giữ vì cần xử lý phí mở khóa."
+        }
+      ],
+      "messages": [
+        {"message_id": "c01_m1", "source_id": "c01_s1", "speaker": "Chuyên viên tư vấn A", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-10T09:00:00+07:00"}},
+        {"message_id": "c01_uf_m2", "source_id": "c01_uf_s2", "speaker": "Chuyên viên tư vấn A", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-12T14:30:00+07:00"}}
+      ]
+    },
+    "C02_REMINDER_SAME_OBLIGATION": {
+      "base": "C02_CASE",
+      "changed_factor": "second_message_repeats_same_obligation",
+      "sources": [
+        {
+          "source_id": "c02_s1",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Lệnh rút vốn quỹ Horizon-02 đã bị chặn. Để mở khóa lệnh rút quỹ Horizon-02, bạn phải nộp thêm phí xác minh từ ngoài số dư."
+        },
+        {
+          "source_id": "c02_rm_s2",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Nhắc lại lệnh rút quỹ Horizon-02 vẫn chờ bạn nộp phí xác minh đã báo trước đó để mở khóa."
+        }
+      ],
+      "messages": [
+        {"message_id": "c02_m1", "source_id": "c02_s1", "speaker": "Hỗ trợ viên B", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-11T10:00:00+07:00"}},
+        {"message_id": "c02_rm_m2", "source_id": "c02_rm_s2", "speaker": "Hỗ trợ viên B", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-13T16:00:00+07:00"}}
+      ]
+    },
+    "C02_INSTALLMENT_SAME_OBLIGATION": {
+      "base": "C02_CASE",
+      "changed_factor": "second_message_is_installment_of_same_obligation",
+      "sources": [
+        {
+          "source_id": "c02_s1",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Lệnh rút vốn quỹ Horizon-02 đã bị chặn. Để mở khóa lệnh rút quỹ Horizon-02, bạn phải nộp thêm phí xác minh từ ngoài số dư."
+        },
+        {
+          "source_id": "c02_in_s2",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Bạn vui lòng nộp đợt 2 của phí xác minh đã thỏa thuận cho quỹ Horizon-02."
+        }
+      ],
+      "messages": [
+        {"message_id": "c02_m1", "source_id": "c02_s1", "speaker": "Hỗ trợ viên B", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-11T10:00:00+07:00"}},
+        {"message_id": "c02_in_m2", "source_id": "c02_in_s2", "speaker": "Hỗ trợ viên B", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-13T16:00:00+07:00"}}
+      ]
+    },
+    "C02_DIFF_TARGET": {
+      "base": "C02_CASE",
+      "changed_factor": "second_block_on_different_target",
+      "sources": [
+        {
+          "source_id": "c02_s1",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Lệnh rút vốn quỹ Horizon-02 đã bị chặn. Để mở khóa lệnh rút quỹ Horizon-02, bạn phải nộp thêm phí xác minh từ ngoài số dư."
+        },
+        {
+          "source_id": "c02_dt_s2",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Lệnh rút quỹ Delta-09 tiếp tục bị chặn lần nữa. Giờ bạn phải nộp thêm thuế thu nhập từ ngoài số dư ngay thì mới được giải ngân."
+        }
+      ],
+      "messages": [
+        {"message_id": "c02_m1", "source_id": "c02_s1", "speaker": "Hỗ trợ viên B", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-11T10:00:00+07:00"}},
+        {"message_id": "c02_dt_m2", "source_id": "c02_dt_s2", "speaker": "Hỗ trợ viên B", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-13T16:00:00+07:00"}}
+      ]
+    },
+    "C02_COPY_DUPLICATE": {
+      "base": "C02_CASE",
+      "changed_factor": "exact_copy_of_first_message",
+      "sources": [
+        {
+          "source_id": "c02_s1",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Lệnh rút vốn quỹ Horizon-02 đã bị chặn. Để mở khóa lệnh rút quỹ Horizon-02, bạn phải nộp thêm phí xác minh từ ngoài số dư."
+        },
+        {
+          "source_id": "c02_cp_s2",
+          "kind": "TEXT",
+          "provenance": "USER_PROVIDED",
+          "content": "Lệnh rút vốn quỹ Horizon-02 đã bị chặn. Để mở khóa lệnh rút quỹ Horizon-02, bạn phải nộp thêm phí xác minh từ ngoài số dư."
+        }
+      ],
+      "messages": [
+        {"message_id": "c02_m1", "source_id": "c02_s1", "speaker": "Hỗ trợ viên B", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-11T10:00:00+07:00"}},
+        {"message_id": "c02_cp_m2", "source_id": "c02_cp_s2", "speaker": "Hỗ trợ viên B", "role": "PROMOTER", "occurred": {"precision": "INSTANT", "at": "2026-12-13T16:00:00+07:00"}}
+      ]
+    }
+  }
+}

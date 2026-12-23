@@ -1,0 +1,524 @@
+{
+  "commit": "34c38d2",
+  "method": "git archive, explicit PYTHONPATH, same raw cases and offline ports, sequential local elapsed time",
+  "splits": {
+    "development": [
+      {
+        "case_id": "D01-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.920599999721162,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "D01-negative",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.4270999963628128,
+        "status": "COMPLETED"
+      },
+      {
+        "case_id": "D01-missing",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.3506999966921285,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "D02-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.152700002421625,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "D02-negative",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.9037999989232048,
+        "status": "COMPLETED"
+      },
+      {
+        "case_id": "D02-missing",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.9487000061199069,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "D03-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.4694999990751967,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "D03-negative",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.5882000006968156,
+        "status": "COMPLETED"
+      },
+      {
+        "case_id": "D03-missing",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.4347000105772167,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "D04-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.1378999915905297,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "D04-negative",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.0086999973282218,
+        "status": "COMPLETED"
+      },
+      {
+        "case_id": "D04-missing",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.104700000723824,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "D05-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.8785000100033358,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "D05-negative",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.8286999945994467,
+        "status": "COMPLETED"
+      },
+      {
+        "case_id": "D05-missing",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.8890999888535589,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "D06-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.90970000019297,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "D06-negative",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.7790999952703714,
+        "status": "COMPLETED"
+      },
+      {
+        "case_id": "D06-missing",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.8095000084722415,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "D07-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.5210999952396378,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "D07-negative",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.5101999995531514,
+        "status": "COMPLETED"
+      },
+      {
+        "case_id": "D07-missing",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.5005999992135912,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "D08-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.8299999899463728,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "D08-negative",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.7581999961985275,
+        "status": "COMPLETED"
+      },
+      {
+        "case_id": "D08-missing",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.8581000001868233,
+        "status": "UNAVAILABLE"
+      }
+    ],
+    "confirmation": [
+      {
+        "case_id": "C01-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.3292999938130379,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "C01-negative",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.374800005578436,
+        "status": "COMPLETED"
+      },
+      {
+        "case_id": "C01-missing",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.4354000013554469,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "C02-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.010299994959496,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "C02-negative",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.9430000063730404,
+        "status": "COMPLETED"
+      },
+      {
+        "case_id": "C02-missing",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.034300003084354,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "C03-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.3914000010117888,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "C03-negative",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.228399996762164,
+        "status": "COMPLETED"
+      },
+      {
+        "case_id": "C03-missing",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.3721999857807532,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "C04-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.1303000064799562,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "C04-negative",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.095500003430061,
+        "status": "COMPLETED"
+      },
+      {
+        "case_id": "C04-missing",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.111799996579066,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "C05-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.8885999995982274,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "C05-negative",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.8306999952765182,
+        "status": "COMPLETED"
+      },
+      {
+        "case_id": "C05-missing",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.8241000032285228,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "C06-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.8229999948525801,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "C06-negative",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.8306000090669841,
+        "status": "COMPLETED"
+      },
+      {
+        "case_id": "C06-missing",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.818900007288903,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "C07-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.6012999947415665,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "C07-negative",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.571299999137409,
+        "status": "COMPLETED"
+      },
+      {
+        "case_id": "C07-missing",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.5268999957479537,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "C08-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.8746999956201762,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "C08-negative",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.8302999922307208,
+        "status": "COMPLETED"
+      },
+      {
+        "case_id": "C08-missing",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.8855999913066626,
+        "status": "UNAVAILABLE"
+      }
+    ],
+    "final": [
+      {
+        "case_id": "F01-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.7942999984370545,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "F01-control",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.922100011142902,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "F02-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.2351000041235238,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "F02-control",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.4510999899357557,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "F03-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.6136999911395833,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "F03-control",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.9542000081855804,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "F04-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.3984999968670309,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "F04-control",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.3897000026190653,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "F05-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.1344000085955486,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "F05-control",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.372700004139915,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "F06-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.1014999909093603,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "F06-control",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.9866000036709011,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "F07-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.6763000128557906,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "F07-control",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 0.6932999967830256,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "F08-positive",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.032499989378266,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "case_id": "F08-control",
+        "score": 0,
+        "turns": 0,
+        "combinations": [],
+        "latency_ms": 1.0146999993594363,
+        "status": "UNAVAILABLE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ENG01 · Luồng phân tích hồ sơ</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192d43;--sub:#4b6175;--line:#b0c1cc;--accent:#145ba0;--wash:#eaf3ff;--paper:white;--bg:#f4f7f9}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 'Segoe UI',sans-serif}
+main,header{max-width:1140px;margin:auto;padding:22px}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,36px);letter-spacing:-.035em}h2{font-size:18px}
+small,aside,p{color:var(--sub)}small{font-size:13px}
+nav{background:var(--paper);border-block:1px solid var(--line);position:sticky;top:0;z-index:2}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:11px 22px;margin:auto;max-width:1140px}
+select,button{font:inherit;background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:8px 12px;border-radius:8px;cursor:pointer;max-width:100%}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+select{margin-right:auto}
+section{margin:0 auto 24px}
+.phase{border-left:4px solid var(--accent);padding-left:12px;margin-bottom:14px}
+.stack{display:grid;gap:0;justify-items:stretch;align-content:start;min-width:0}
+.single{width:min(100%,700px);margin:auto}
+.fork{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;align-items:start}
+.branch{color:var(--accent);font-weight:650;text-align:center;line-height:1.4;padding:9px 5px;background:var(--wash);border-top:2px solid var(--accent);border-radius:6px 6px 0 0}
+.down{text-align:center;line-height:1;color:var(--sub);padding:6px;font-size:19px}
+.down span{font:600 13px 'Segoe UI',sans-serif;vertical-align:2px}
+.node{border:1px solid var(--line);background:var(--paper);border-radius:10px;overflow-wrap:anywhere;scroll-margin-top:140px}
+summary{cursor:pointer;padding:13px 15px;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';position:absolute;right:14px;top:8px;font-size:21px;color:var(--accent)}
+[open]>summary:after{content:'−'}
+.tag{color:var(--accent);font-size:12px;letter-spacing:.04em;font-weight:700;display:block;padding-right:18px}
+strong{font-size:16px;display:block;margin:3px 0}
+.info{padding:0 15px 12px;border-top:1px dashed var(--line)}
+.info b{display:block;margin-top:9px;font-size:13px;color:var(--sub)}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+.info a{display:block;font-size:13px;margin-top:10px}
+.jump{font-size:13px;font-weight:600;background:var(--wash);padding:8px 12px;border-radius:0 0 9px 9px;display:flex;gap:10px;flex-wrap:wrap}
+.green{--accent:#006953;--wash:#e0f5ec}.amber{--accent:#8d4a00;--wash:#fff1d9}.red{--accent:#ab3745;--wash:#fcebef}
+.group{border:1px dashed var(--accent);padding:16px;border-radius:16px}
+.group>h2{margin-bottom:12px;color:var(--accent)}
+aside{margin-bottom:20px}footer{padding:18px 0;border-top:1px solid var(--line)}
+details:target,.node:target{outline:3px solid var(--accent)}
+@media(max-width:760px){.fork{grid-template-columns:1fr}main,header,.tools{padding:12px}nav{position:static}.group{padding:10px}.node{scroll-margin-top:15px}}
+@media print{nav,footer{display:none}body{background:white;font-size:11pt}.node,.phase,.branch{break-inside:avoid}.fork{grid-template-columns:1fr 1fr}.group{border:none;padding:0}}
+body{--ink:#111;--sub:#333;--line:#777;--bg:white}body,body .node,body .stack{--accent:#111;--wash:#f4f4f4}
+</style>
+<header><small>ENG01　/　REVIEW KIẾN TRÚC　·　17.12.2026　·　bb23a0a</small>
+<h1>Từ lời mời đầu tư đến kết quả hồ sơ</h1>
+<p>Các mã dưới đây là số chi tiết riêng của trang tương tác. Chọn một ô để xem đầu vào, điều kiện, đầu ra và căn cứ. Chọn mã ở chân ô để đi đúng nhánh.</p></header>
+<nav><div class="tools">
+<button id="design" aria-pressed="true">Bản 2 đã duyệt</button><button id="current" aria-pressed="false">Code hiện có</button>
+<select id="path" aria-label="Theo dõi một đường đi"></select>
+<button id="expand">Mở chi tiết</button><button id="print">In / PDF</button>
+</div></nav>
+<main><aside id="note" aria-live="polite"></aside><div id="map"></div>
+<footer><a href="eng01-flow.svg">Sơ đồ bản 2 · mã 01–10</a> · <a href="README.md">Hồ sơ v0.3</a> · <a href="07-routing.md">Điều kiện chuyển bước</a> · <a href="08-routing-tests.md">Đối chứng</a> · <a href="09-review.md">Điểm chờ duyệt</a></footer></main>
+<script>
+const nodes={},src='../../../src/eng01/',app=src+'application/',base='../../baseline/';
+function add(id,owner,title,brief,input,rule,out,doc,links='',color=''){
+ nodes[id]={id,owner,title,brief,input,rule,out,doc,links,color}
+}
+const route='07-routing.md',policy='03-policy.md',cards='02-rules.md',tests='08-routing-tests.md';
+add('01','Người dùng • giao diện','Tạo hồ sơ hoặc sửa bản trước','Văn bản, URL hoặc cả hai.','Lời mời, hội thoại hoặc chỉ dẫn thanh toán. Khi sửa, mang mã bản gốc và phiên bản đầu vào.','Giữ nguồn gốc. OCR đã rà soát có thể đi vào dưới dạng văn bản qua hệ tích hợp. ENG01 không tự xử lý ảnh, video hay đăng nhập ngân hàng.','Yêu cầu mới. Tra kiến thức riêng không khởi tạo đánh giá rủi ro.','../../../frontend/src/AssessmentEditor.tsx','02 Tiếp nhận');
+add('02','Ứng dụng • quyền truy cập','Kiểm chủ hồ sơ và yêu cầu trùng','Sai quyền hoặc xung đột phiên bản thì dừng ghi.','Thông tin xác thực, khóa chống gửi trùng, nội dung và phiên bản dự kiến.','Kiểm quyền trước khi tra cứu. Cùng khóa, cùng nội dung trả biên nhận cũ. Cùng khóa khác nội dung hoặc sửa bản lỗi thời thì báo xung đột.','Hồ sơ được phép xử lý hoặc biên nhận đã có. Đầu vào sửa tạo bản mới, giữ liên kết về bản trước.',app+'assessment.py','03 Bản hợp lệ');
+add('03','Chuẩn hóa • theo nguồn','Giữ nguyên văn và đánh dấu vị trí','Tách văn bản, URL, lượt nói và nguồn bằng chứng.','Văn bản gốc, URL, thứ tự các lượt nếu có.','Chuẩn hóa để tìm dấu hiệu. Bảo toàn ánh xạ từ đoạn đã chuẩn hóa về đúng đoạn gốc. Không biến nội dung bị cắt thành bằng chứng phủ định.','Nguồn có mã, vị trí, số từ, số ký tự và cờ có URL. Tách vai và nghĩa vụ chi tiết thuộc thiết kế mới.',src+'domain/normalization.py','04 Tạo dữ kiện');
+add('04','Dữ kiện • thiết kế','Gắn đúng người, khoản đầu tư và hành động','Tách khoản A khỏi B. Xét từng mốc thời gian. Không cần đối chiếu lịch sử thì đi thẳng đến 05.','Nguồn gốc, câu đã trả lời, dữ kiện đang hiệu lực và phiên bản hiện hành.','Phân biệt người mời, người kể, câu trích dẫn, cảnh báo, phủ định và giả định. Liên kết bên yêu cầu, đích nhận, khoản, hành động, nghĩa vụ. Chưa rõ liên kết thì giữ chưa biết.','Mỗi dữ kiện có xuất xứ và bằng chứng. Thiếu dữ kiện tối thiểu thì yêu cầu bổ sung. Ngoài miền thì dừng OUT_OF_SCOPE.','01-architecture.md','05 Xét luật|T Đối chiếu nếu cần|16 Thiếu đầu vào|19 Ngoài miền');
+add('T','Dữ liệu T • làm sau CORE','Đối chiếu giao dịch nếu cần','Dùng bản ghi mô phỏng đã gắn nhãn demo.','Lịch sử và tham chiếu giả định đúng chủ, tài khoản, tiền tệ, thời điểm và phạm vi.','Tính điều kiện T01–T06 trên dữ liệu mẫu. Lịch sử thiếu không chứng minh người nhận chưa từng xuất hiện. C09 dùng danh sách giả chỉ có giá trị minh họa.','Quan sát có giới hạn và nguồn. T không bắt buộc cho C01/C02. Không xác minh tài khoản ngân hàng thật.','04-mock-data.md','05 Bổ sung dữ kiện','amber');
+add('05','Rulebase • luật đơn','Phát hiện và loại trừ dấu hiệu','FIN và URL xét nội dung. OBS ghi hành vi. CTX ghi phần cần hỏi.','Các dữ kiện đã gắn phạm vi ở 04 và T nếu có.','Ví dụ FIN_R05 cần nộp thêm từ ngoài số dư mới được rút cùng khoản. Khấu trừ trong số dư thì loại. Chưa rõ cách thu thì để mở CTX_R07.','Danh sách khớp, loại trừ, chưa biết, mâu thuẫn, đoạn bằng chứng và phần chưa kiểm được.',cards,'06 Nối sự kiện');
+add('06','Rulebase • quan hệ và kịch bản','Ghép chuỗi có căn cứ theo thời gian','REL kiểm mối liên hệ. C01–C10 kiểm tổ hợp.','Sự kiện đã loại trùng, vai, thứ tự, hiệu lực và phản chứng.','C01 cần lời hứa không nộp ngoài rồi đảo điều kiện. C02 cần hai lần chặn và hai nghĩa vụ khác nhau. Nhắc cùng hóa đơn hai lần không đủ.','Giữ các đường chứng minh hợp lệ riêng cho từng khoản. Ưu tiên triển khai C01 và C02 trước.',policy,'07 Tính điểm');
+add('07','Rulebase • tính điểm một lần','Trả điểm và mức sơ bộ của từng khoản','Lấy điểm cao nhất trong các đường hợp lệ cùng khoản.','Luật đơn và tổ hợp khớp, độ phủ, bằng chứng và phiên bản bộ luật.','Ví dụ FIN_R05 đơn 60, C01 85, C02 95. Nếu cùng đúng, lấy 95 và giữ cả ba lý do. Không cộng dồn, không chuyển 95 thành xác suất 95%.','Thấp 0–19, trung bình 20–79, cao 80–100 là mốc thử. Không chấm được thì để trống. Độ phủ thiếu chặn kết thúc sớm.',policy,'08 Kiểm phòng ngừa|09 Thấp|CFG Trung bình|12 Cao|19 Lỗi bắt buộc');
+add('08','CORE • kiểm song song trước khi chờ','Có cần khuyến nghị tạm dừng ngay?','Chỉ khi có hành động sắp xảy ra và bằng chứng trực tiếp còn hiệu lực.','Chỉ dẫn cụ thể đúng khoản, nguồn, thời điểm và tình trạng hiệu lực. Đánh giá độc lập với mức điểm.','Ví dụ thử “Tạm dừng chuyển thêm để kiểm tra điều kiện rút qua kênh độc lập”. Chưa duyệt quyền hiển thị thật. Không khóa giao dịch.','Duy trì khi căn cứ còn đúng kể cả lúc ML hoặc Agent lỗi. Thay khi đổi đích, gỡ khi hết hạn hoặc mất căn cứ. Tuyến ở 07 vẫn tiếp tục.',route,'19 Ghi riêng khuyến nghị','amber');
+add('09','CORE • mức thấp','Đủ căn cứ kết thúc sớm?','Không khớp luật chưa đủ để cho qua.','Mức thấp từ 07, độ phủ, phản chứng và hành động cần làm rõ.','Cần đúng miền đã kiểm định, đủ nguồn và căn cứ loại trừ, không còn lỗ hổng trọng yếu, mâu thuẫn, khuyến nghị đang hiệu lực hoặc bước bắt buộc.','Nếu đủ, CORE có thể chốt mức thấp trong phạm vi đã xét. Nếu chưa đủ, kiểm đầu vào ML. Quyền chốt sớm thật chưa được duyệt.',route,'19 Đủ • chốt thấp|10 Chưa đủ','green');
+add('CFG','CORE • MEDIUM','Cấu hình phiên có chủ động tắt ML?','Tắt rõ → Agent rà với mức RB tạm. Bật → kiểm đầu vào.','Cấu hình có phiên bản đã ghim, đúng phiên và khoản.','Nếu tắt, ghi NOT_RUN / DISABLED_BY_CONFIG, không chạy Fusion và để trống điểm ML. Không áp ngoại lệ cho LOW chưa đủ căn cứ.','Chưa có quyền chốt chỉ bằng RB. Nếu không còn gì để hỏi, ghi INCONCLUSIVE / POLICY_PENDING. Cấu hình thiếu hoặc lỗi là UNAVAILABLE.',route,'10 Bật|12 Tắt rõ|19 Lỗi cấu hình');
+add('10','CORE • trước khi gọi ML','Đầu vào có phù hợp với mô hình?','Trung bình bật ML hoặc thấp chưa đủ căn cứ kết thúc.','Nội dung đã chuẩn hóa, trường bắt buộc, kiểu đầu vào và phiên bản mô hình.','Kiểm kiểu dữ liệu, phần bị cắt, ánh xạ và phạm vi hỗ trợ. Kiểm tính sẵn sàng của dịch vụ riêng. Chỉ hỏi trường người dùng biết. Thiếu đặc trưng nội bộ thì báo lỗi, không hỏi.','Dữ liệu hợp lệ mới được chạy ML. Thiếu mô hình hoặc dịch vụ lỗi thì chưa hoàn tất. Không dùng Agent để bỏ qua ML bắt buộc.',route,'11 Đủ|16 Thiếu trường|19 Không khả dụng','amber');
+add('11','ML và Fusion rủi ro • đang hoãn','ML dự đoán → Fusion đề nghị mức','Chỉ ghép kết quả cùng phiên bản và đúng khoản.','ML nhận đầu vào hợp lệ và trả điểm hiệu chỉnh, độ bất định, phiên bản. Fusion nhận thêm mức RB và đường chứng minh.','Không cộng trực tiếp điểm RB với xác suất. Ghi lý do đề nghị, tín hiệu còn hiệu lực, phản chứng và phần thiếu. Chưa duyệt hàm kết hợp hay ngưỡng mới.','Mọi đề nghị hợp lệ đều qua Agent, kể cả LOW. Lỗi ML, điểm sai kiểu hoặc thiếu cấu hình Fusion thì UNAVAILABLE. Không thay bằng 0.',policy,'12 Mọi mức|19 Lỗi','amber');
+add('12','Agent • rà ngữ cảnh','Kiểm chứng điều gì còn có thể đổi kết quả?','Mức cao đi thẳng đến đây, kể cả C01 và C02.','Mức tạm, luật, phản chứng, đề nghị Fusion nếu có, lịch sử đã hỏi và nguồn hiện hành.','Rà đúng người, khoản, quyền thu và điều kiện rút. Phân biệt phần người dùng có thể bổ sung với phần chỉ nguồn độc lập mới xác nhận được.','Trả căn cứ, phần thiếu, mâu thuẫn và đề xuất câu hỏi. Không chốt nhãn hay tự tăng điểm. Không cần hỏi nếu đã đủ.',route,'13 Cần tra nguồn|14 Trả hồ sơ|19 Lỗi Agent');
+add('13','KN • kho kiến thức','Tra căn cứ theo từng vế câu hỏi','Lọc nguồn theo phạm vi và ngày hiệu lực.','Câu truy vấn gắn dữ kiện mới nhất, bên liên quan, thời điểm đánh giá và phạm vi cần đối chiếu.','Tìm và hợp nhất thứ hạng điều khoản cho từng vế. Giữ trích dẫn, phiên bản, căn cứ còn thiếu. Fusion truy xuất KN khác Fusion rủi ro ở 11.','Trả cho Agent kiểm bằng chứng. Điều luật chung không tự xác nhận vụ việc. Nếu nguồn bắt buộc lỗi thì UNAVAILABLE. Nếu tùy chọn, nêu giới hạn.',app+'knowledge.py','14 Agent tổng hợp|19 Lỗi bắt buộc');
+add('14','CORE • sau khi Agent rà','Đủ căn cứ để quyết định chưa?','CORE kiểm lại từng yếu tố có thể đảo kết quả.','Dữ kiện đã đối soát, kết quả các bước bắt buộc, phản chứng, nguồn, phiên bản và quyền quyết định.','Khi chỉ bổ sung ngữ cảnh, lời tự khai không đủ hạ mức. Cần phản chứng độc lập hợp lệ. Cần Agent rà đúng phiên bản, không thiếu yếu tố trọng yếu, giải quyết mâu thuẫn và có chính sách cho mức kết luận. Nếu hạ LOW trên cùng bản còn phải đạt điều kiện 09.','Đủ thì chốt. Thiếu dữ kiện có thể hỏi thì kiểm lượt. Chỉ còn bất đồng thì xử lý theo 15. Hết đường xác minh giữ chưa kết luận.',route,'19 Đủ hoặc hết cách|15 Bất đồng|16 Có thể hỏi');
+add('15','CORE • bất đồng','RB trung bình, Fusion thấp','Agent rà bắt buộc. Có thể kết thúc rà mà không hỏi.','Tín hiệu còn hiệu lực và lý do Fusion đề nghị hạ mức.','Nếu chưa rõ cách thu phí, hỏi đúng trường đó. Nếu đã rõ nhưng kết quả vẫn khác, không hỏi thêm để ép đồng thuận.','Chưa duyệt quy tắc hạ mức. Ghi POLICY_PENDING và INCONCLUSIVE, giữ mức tạm. G06b trong bộ đối chứng.',policy,'16 Thiếu dữ kiện|19 Chỉ còn bất đồng','amber');
+add('16','CORE và Agent • ba câu thử nghiệm','Còn câu hữu ích và còn lượt?','Dùng chung tối đa ba câu cho tất cả khoản trong phiên gốc.','Trường thiếu có thể làm đổi kết quả, câu từng hỏi, phản hồi, quyền và lượt còn lại.','Chọn một câu. Kiểm phiên bản trước hiển thị. Hủy trước khi hiện không mất lượt. Đã hiện vẫn tính nếu bị thay. Gửi lại cùng mã chỉ tính một lần.','Hết lượt vẫn xét phản hồi cuối và nguồn có sẵn. Chưa đủ thì INCONCLUSIVE. Không phát câu thứ tư.',route,'17 Hiển thị và nhận trả lời|19 Hết cách');
+add('17','Người dùng → Agent','Nhận câu trả lời và phần kể thêm','Ví dụ “Phí bị trừ vào số dư. Họ vừa yêu cầu đổi tài khoản nhận vốn.”','Câu chờ, phiên bản, người trả lời, câu trả lời và nội dung ngoài câu hỏi.','Tách sửa cách thu phí khỏi thông tin đổi đích. Chỉ thay lời tự khai trước cùng nghĩa vụ. Nếu trái tin gốc độc lập, giữ cả hai. OBS_R10 cần hai chỉ dẫn thay thế cùng nghĩa vụ.','Không biết hoặc bỏ qua vẫn là chưa biết. Không hỏi lại vô ích. Lời khai không tự trở thành xác minh độc lập.',route,'18 Kiểm phiên bản');
+add('18','Ứng dụng • vòng cập nhật','Dữ kiện nào thực sự thay đổi?','Mũi tên quay lại mang dữ kiện mới, không mang điểm cũ cộng thêm.','Đúng chủ và phiên, mã yêu cầu, phiên bản dự kiến, nội dung, câu hỏi, kết quả ML hoặc KN đang chờ.','Chỉ một cập nhật cùng phiên bản được ghi. Bỏ phản hồi cũ và ghi dấu vết. Nếu thay dữ kiện, tăng phiên bản, vô hiệu kết quả phụ thuộc, kể cả câu hỏi và truy hồi cũ.','Tính lại phần bị ảnh hưởng từ 04, xét lại khuyến nghị và tuyến từng khoản. Nếu không đổi dữ kiện, chỉ xét câu khác có ích hoặc dừng. Giữ lượt và lịch sử.',route,'04 ↺ Dữ kiện mới|16 Còn câu khác|19 Dừng');
+add('19','CORE • kết quả theo khoản','Lưu trạng thái và mức rủi ro riêng','Đang xử lý, cần bổ sung, hoàn tất, chưa kết luận, ngoài miền hoặc lỗi.','Kết quả từng cổng kèm lý do, bằng chứng, phiên bản, phần chưa rõ và biện pháp còn hiệu lực.','Ví dụ Agent lỗi nhưng lệnh nộp ngay vẫn có hiệu lực. Ghi UNAVAILABLE, HIGH tạm và khuyến nghị còn căn cứ. Không gán kết luận cuối.','Mỗi khoản có mức tạm, mức cuối nếu đủ hoặc để trống. Xử lý lỗi độc lập. Thử lại chỉ khi có quyền và đúng phiên.',route,'20 Tổng hợp');
+add('20','CORE • toàn hồ sơ','Mọi khoản đã đi đủ tuyến bắt buộc?','Khoản A cao không cho phép bỏ ML của khoản B trung bình.','Tập kết quả theo khoản, các nguồn và bước còn thiếu.','Mức cao nhất chỉ dùng ưu tiên xử lý. Không cộng các khoản. Nếu một khoản đang chờ, hiển thị trạng thái từng khoản. Nếu đã hết cách, ghi rõ phần chưa kết luận.','Kết quả có phạm vi, nguyên nhân dừng và giới hạn. Chưa duyệt quy tắc ánh xạ mức v0.3 thành nhãn chung trên API.',policy,'21 Giải thích|22 Lưu vết');
+const baseline=base+'01_QUYET_DINH_THONG_NHAT.md';
+add('21','Giải thích • thiết kế nền','Vì sao có kết quả này?','Bằng chứng gốc → lý do → giới hạn → việc có thể kiểm tra.','Kết quả được phép công bố, đoạn văn bản gốc, luật, phiên bản, trích dẫn nếu đủ nguồn.','Phân biệt bằng chứng của luật, đóng góp của mô hình nếu có và lời giải thích. Ưu tiên mẫu KN. Theo baseline độc lập, nếu thiếu mẫu và đủ điều kiện thì tối đa một lần thử LLM mỗi lượt gốc. Hiện LLM tắt.','Khi lỗi hoặc quá hạn, dùng mẫu dự phòng đúng trạng thái. Nếu từ chối đánh giá theo baseline thì hướng dẫn cố định. Không tạo trích dẫn thiếu căn cứ, không lấy nhãn từ LLM.',baseline,'23 Hiển thị|MFI Nếu tích hợp');
+add('22','Lưu trữ • xuyên suốt','Ghi dấu vết mỗi lần chuyển bước','Đủ để giải thích vì sao hỏi, bỏ qua, thay câu hoặc dừng.','Mã hồ sơ, khoản, phiên bản, nguồn, luật, chính sách, mô hình nếu có, mã câu, lượt và thời điểm.','Nối sự kiện trước và sau, khóa theo quyền, thời hạn lưu và mục đích. Không ghi toàn bộ hội thoại hay bí mật vào log chung. Tách lịch sử khỏi trạng thái hiệu lực.','Phát lại từ ảnh chụp dữ kiện và kết quả thành phần đã lưu. Không giả lập phần đã hết hạn.',route,'23 Lịch sử');
+add('23','Giao diện • chủ hồ sơ','Xem kết quả, bằng chứng và lịch sử','Phân biệt sửa đầu vào, bổ sung trong phiên và phản hồi chất lượng.','Bản được phép xem, kết quả từng khoản, hạn chế, hướng dẫn và phiên bản.','Sửa đầu vào tạo đánh giá mới. Bổ sung trong phiên qua 17. Sau đóng, đề xuất mở phiên con khi đúng chủ, còn hạn, có dữ kiện mới và được phép. Không cấp lại lượt.','Giữ liên kết giữa các bản. Chức năng hiện có phụ thuộc cấu hình và quyền. Không ghi đè kết quả cũ.',app+'case_access.py','01 ↺ Sửa đầu vào|24 Phản hồi');
+add('24','Vận hành • sau kết quả','Phản hồi → rà soát → cải tiến ngoại tuyến','Tách lỗi dữ kiện, báo nhầm, bỏ sót và thiếu căn cứ.','Phản hồi tự nguyện theo hồ sơ, quyền sử dụng và lịch sử.','Người có quyền xử lý phản hồi. Nếu đề nghị tri thức mới thì khử định danh, chờ duyệt. Không tự biến phản hồi thành nhãn huấn luyện.','Chạy hồi quy và kiểm định độc lập trước khi duyệt phiên bản mới. Không tự đổi chính sách của phiên đang chạy.',baseline);
+add('MFI','Tích hợp • tùy chọn','Trao đổi với MFI qua bộ chuyển đổi','MFI điều phối đa mô thức. ENG01 phụ trách rủi ro đầu tư.','Kênh tích hợp có thể gửi văn bản OCR đã rà và URL. Tách EngineResponse khỏi AnalysisChannel.','MFI quản lý Agent và ngân sách giải thích tập trung. ENG01 không gọi LLM riêng trong chế độ tích hợp. ABSTAINED phải ẩn điểm và bằng chứng theo hợp đồng kênh.','Đây là ranh giới tích hợp dự kiến. Chưa có ánh xạ phát hành cho kết quả v0.3 khi bỏ ML.',base+'02_HOP_DONG_TICH_HOP.md','','amber');
+add('R1','Backend • cấu hình khởi tạo','Hai đường phân tích và một đường hỏi kiến thức','Ứng dụng khởi tạo bộ trích xuất nhưng chưa gắn mô hình suy luận.','React gọi các API được cấu hình. Backend dùng chung một ứng dụng, PostgreSQL là nơi lưu trữ theo chức năng.','Mặc định có API phân tích trực tiếp. Các API hồ sơ và xác minh cần bật agent_verification. Hỏi kiến thức có cờ độc lập.','Không có chuỗi tự động từ phân tích trực tiếp sang phiên Agent trong cấu hình mặc định.',src+'bootstrap.py','R2 Phân tích|R4 Hồ sơ|R6 Hỏi kiến thức');
+add('R2','POST /api/v1/scam/analyze','Chuẩn hóa → trích xuất → kiểm ngữ cảnh','Đường phân tích trực tiếp, không tự tạo hồ sơ có chủ.','Văn bản và URL hợp lệ. Kiểm đoạn bằng chứng khớp nguồn, phiên bản và độ phủ bộ trích xuất.','Chỉ khi trích xuất đầy đủ mới dùng điều kiện dưới 15 từ HOẶC dưới 75 ký tự, đồng thời không URL và không luật FIN khớp, để trả ABSTAINED vì thiếu ngữ cảnh.','Nếu cần mô hình mà chưa gắn, trả HTTP 503 MODEL_UNAVAILABLE. Lỗi phân tích có mã riêng. Chưa thể trả kết quả rủi ro hoàn chỉnh theo tuyến mới.',app+'services.py','R3 Nếu đủ thành phần');
+add('R3','Policy 1.0 • có logic, thiếu model','Điểm P1 hiệu chỉnh → quyết định nền','Chỉ áp dụng khi đủ bộ trích xuất và mô hình hợp lệ.','Kiểm phiên bản mô hình, loại đầu vào được hỗ trợ và xác suất hữu hạn trong [0,1].','Từ 0,80 là HIGH_RISK. Luật HIGH đặt sàn WARNING khi chưa tới 0,80. Nếu không có luật HIGH, khoảng 0,42 đến 0,58 kể cả hai đầu là ABSTAINED, trên 0,58 là WARNING, dưới 0,42 là SAFE.','Giữ nguyên xác suất P1. Ngưỡng này thuộc policy 1.0, không chuyển thành điểm RB 0–100. Không trộn với luồng v0.3.',src+'domain/decision.py','','amber');
+add('R4','Hồ sơ • tắt mặc định','Tạo hoặc sửa qua case-assessments','Xác thực chủ → chống gửi trùng → chuẩn hóa → thử phân tích → lưu bản.','Văn bản, URL, khóa yêu cầu. Khi sửa có mã hồ sơ cha và phiên bản dự kiến.','Khi thiếu model, bản ngắn không URL được lưu CONTEXT_REVIEW_REQUIRED, trường hợp khác MODEL_UNAVAILABLE. Chỉ nhận kết quả phân tích thuộc nhánh ABSTAINED thiếu ngữ cảnh theo hợp đồng tiếp nhận hiện tại.','Lưu nguồn, số từ, độ phủ và hướng dẫn. Bản lưu chưa có điểm không tự đủ điều kiện xác minh. Có thể đọc lại hoặc tạo bản kế tiếp.',app+'assessment.py','R7 Lịch sử');
+add('R5','Xác minh • tắt mặc định','Phiên Agent riêng trên hồ sơ đủ điều kiện','Cần quyền chủ hồ sơ, token xác minh, P1 và dữ kiện phù hợp.','Hồ sơ xác minh đã chuẩn bị, phạm vi khoản, sự kiện, kỳ và quan sát.','Chọn bộ câu từ dữ liệu ban đầu. Kiểm mã thao tác và phiên bản khi trả lời, sửa, dừng hoặc hủy. Lưu sự kiện theo phiên. Đây chưa phải vòng định tuyến động 04–18.','Trả trạng thái, dữ kiện, tham chiếu P1 bất biến và chỉ số ngữ cảnh thử nghiệm khi đủ điều kiện. Chỉ số này không phải xác suất lừa đảo.',app+'verification.py','R7 Xem lại','amber');
+add('R6','KN • bật mặc định trong cấu hình','Câu hỏi → truy xuất → trả căn cứ','Đường knowledge-preview riêng, cần kho dữ liệu khả dụng.','Câu hỏi và ngày đối chiếu. Nếu bỏ trống ngày, dùng ngày hiện tại theo UTC+7.','Truy xuất theo từng vế, hợp nhất thứ hạng, kiểm căn cứ, chọn trích dẫn và ghép câu trả lời. Không dùng kết quả này để tự kết luận một vụ việc.','Câu trả lời cùng nguồn và giới hạn. Không gọi ML phân loại rủi ro. Không tự chạy cho mọi assessment.',src+'infrastructure/knowledge_preview.py','','green');
+add('R7','Quản lý hồ sơ • theo quyền','Xem lịch sử, sửa, xuất, xóa hoặc phản hồi','Đường quản lý riêng qua API có xác thực.','Mã hồ sơ hoặc phản hồi, quyền xem, sửa và xử lý tương ứng.','Phân biệt chỉnh thông tin hồ sơ với tạo bản phân tích mới. Cấp hoặc thu hồi token xác minh cho hồ sơ đủ điều kiện. Phản hồi có quy trình xem và xử lý riêng.','Các thao tác phụ thuộc trạng thái và quyền. Không có cơ chế tự huấn luyện sau khi gửi phản hồi.',src+'interfaces/http/case_access.py','R4 Sửa đầu vào|R5 Nếu đủ điều kiện');
+const $=id=>document.getElementById(id);
+const paths={
+ all:['Toàn bộ luồng',''],
+ low:['Thấp · đủ căn cứ','01 02 03 04 05 06 07 08 09 19 20 21 22 23','Đủ căn cứ kết thúc sớm. Bỏ ML và Agent. Đây là quyền giả lập.'],
+ off:['Trung bình · ML tắt','01 02 03 04 05 06 07 08 CFG 12 14 19 20 21 22 23','G04c · Agent rà trực tiếp. Không có quyền chốt mức khi thiếu ML nên CORE giữ mức tạm và ghi INCONCLUSIVE.'],
+ med:['Trung bình · ML bật','01 02 03 04 05 06 07 08 CFG 10 11 12 14 19 20 21 22 23','FIN_R05 đơn có thể đạt 60 điểm thử. Kịch bản này giả lập ML và Fusion đồng thuận, Agent rà đủ căn cứ, không cần hỏi.'],
+ high:['C01 / C02 · ưu tiên CORE','01 02 03 04 05 06 07 08 12 14 19 20 21 22 23','C01 đảo điều kiện rút hoặc C02 đòi nộp tiếp. Giả định có yêu cầu chuyển ngay. Bỏ ML, Agent rà đủ căn cứ, CORE mới quyết định.'],
+ conflict:['G06b · không hạ mức','07 08 CFG 10 11 12 14 15 19 20 21 22 23','RB trung bình, Fusion thấp. Đã xác nhận thu ngoài. Không hỏi thêm. Chưa có chính sách xử lý bất đồng nên chưa kết luận.'],
+ update:['G12b · sửa phí và đổi đích','07 08 CFG 10 11 12 14 16 17 18 04 05 06 07 08 CFG 10 11 12 13 14 16','Câu phí đã hiện, mất một lượt. Bản mới vẫn còn FIN_R04. Tra lại đích mới và hỏi vai người nhận nếu còn thiếu. Tổng hai lượt.'],
+ fail:['G18 · Agent lỗi','07 08 12 19 20 21 22 23','C01 có yêu cầu nộp ngay. Agent lỗi. Giữ mức cao tạm và khuyến nghị còn căn cứ, chưa cho kết luận cuối.'],
+ multi:['G19 · hai khoản','04 05 06 07 08 12 14 16 17 18 04 05 06 07 08 CFG 10 11 12 14 16','A cao, đã hỏi một lần nhưng chưa xác định người hủy. B trung bình, cần ML và hỏi người nhận. Hai khoản chưa hoàn tất, dùng chung hai trong ba lượt.']
+};
+let mode='design',expanded=false,visible=[];
+function node(id){
+ const n=nodes[id], repeat=visible.includes(id);
+ visible.push(id);
+ return '<div class="node '+n.color+'" id="step-'+id+(repeat?'-2':'')+'"><details '+(expanded?'open':'')+'><summary><span class="tag">'+id+'　'+n.owner+'</span><strong>'+n.title+'</strong><p>'+n.brief+'</p></summary><div class="info"><b>Đầu vào</b>'+n.input+'<b>Điều kiện và xử lý</b>'+n.rule+'<b>Đầu ra</b>'+n.out+'<a href="'+n.doc+'" target="_blank" rel="noopener">Căn cứ · '+n.doc.split('/').pop()+' ↗</a></div></details>'+
+ (n.links&&$('path').value==='all'?'<div class="jump">'+n.links.split('|').map(x=>'<a href="#step-'+x.split(' ')[0]+'">→ '+x+'</a>').join('')+'</div>':'')+'</div>';
+}
+const down=(label='')=>'<div class="down">↓ <span>'+label+'</span></div>';
+const stack=(s,wide=false)=>'<div class="stack '+(wide?'':'single')+'">'+s.split(' ').map((id,i,a)=>(i?down(a[i-1]==='CFG'?'Chỉ khi ML bật':''):'')+node(id)).join('')+'</div>';
+const phase=(h,p,body)=>'<section><div class="phase"><h2>'+h+'</h2><p>'+p+'</p></div>'+body+'</section>';
+const split=(...rows)=>'<div class="fork" style="--n:'+rows.length+'">'+rows.map(([tag,steps,tone])=>'<div class="stack '+(tone||'')+'"><div class="branch">'+tag+'</div>'+(steps?down()+stack(steps,true):'<div class="down">↓</div><a class="branch" href="#step-12">Bỏ qua ML · Agent rà ngay</a>')+'</div>').join('')+'</div>';
+function design(){
+ return phase('A　Tiếp nhận và chuẩn hóa','Từ một hồ sơ, tách các khoản trước khi xét dấu hiệu.',stack('01 02 03 04'))+
+ phase('B　Đánh giá từng khoản','Chỉ đối chiếu dữ liệu T nếu kết luận phụ thuộc vào lịch sử.',node('T')+down('Nguồn bổ sung tùy trường hợp')+'<div class="group"><h2>Rulebase · phát hiện, ghép chuỗi và chấm điểm</h2>'+stack('05 06 07')+'</div>')+
+ phase('C　CORE tiếp nhận cùng một kết quả từ 07','Kiểm phòng ngừa ngay. Không chờ Agent và không dùng khuyến nghị để chọn mức.',node('08')+down('Tiếp tục theo mức đã có ở 07')+
+ split(['Thấp · 0–19','09','green'],['Trung bình · 20–79','CFG 10 11','amber'],['Cao · 80–100 → thẳng đến 12','', 'red'])+
+ down('MEDIUM sau Fusion hoặc tắt ML và HIGH đều qua 12')+stack('12')+
+ '<p>Không có điểm hợp lệ → bổ sung đầu vào ở 16 nếu có thể, hoặc ghi lý do dừng ở 19. Nhánh thấp đủ căn cứ đi thẳng đến 19.</p>')+
+ phase('D　Xác minh và quyết định','Từ 12, Agent tra nguồn nếu cần. CORE kiểm căn cứ dù Agent không hỏi câu nào.',stack('13')+down('Có thể bỏ qua 13 nếu không cần tra')+stack('14')+
+ down('Đủ căn cứ → 19. Nếu chưa đủ, chọn nhánh phù hợp')+split(['Chỉ còn bất đồng','15','amber'],['Còn dữ kiện hỏi được','16 17 18'])+
+ down('18 ↺ 04 khi dữ kiện thay đổi. Giữ nguyên số lượt đã dùng.'))+
+ phase('E　Kết quả và trách nhiệm giải thích','Mỗi khoản có kết quả riêng. Toàn hồ sơ phải phản ánh khoản còn thiếu.',stack('19 20')+down()+split(['Giải thích cho người dùng','21'],['Lưu vết từ bước đầu','22'])+down()+stack('23 24'))+
+ phase('F　Biên tích hợp tùy chọn','Chỉ áp dụng khi ENG01 là một kênh của hệ thống lớn hơn.',node('MFI'));
+}
+function current(){
+ return phase('A　Khởi tạo dịch vụ','Trạng thái theo mã nguồn và cấu hình mặc định, không phải kiểm tra máy chủ đang chạy.',stack('R1')+down('Ba đường độc lập'))+
+ phase('B　Chọn điểm vào','Không tự chuyển từ lỗi phân tích sang Agent.',split(['Phân tích trực tiếp','R2 R3'],['Hồ sơ có chủ','R4 R7','amber'],['Hỏi kiến thức','R6','green']))+
+ phase('C　Phiên xác minh có điều kiện','Chỉ từ hồ sơ tương thích ở R7. Mã xác minh có sẵn nhưng cờ mặc định đang tắt.',stack('R5'));
+}
+function render(){
+ visible=[];
+ const k=$('path').value, isDesign=mode==='design';
+ $('path').hidden=!isDesign;
+ $('design').setAttribute('aria-pressed',isDesign);
+ $('current').setAttribute('aria-pressed',!isDesign);
+ $('note').textContent=isDesign?'Luồng bản 2 đã duyệt · Điểm dùng để chọn tuyến. Chưa bật luật, ML hay quyền chốt mới. '+(paths[k][2]||'Các ô cùng hàng là các nhánh riêng. Đi theo mã đích dưới mỗi ô.'):'Hiện trạng tại bb23a0a · Policy eng01-policy-1.0. Mở từng ô để xem tệp triển khai.';
+ if(!isDesign)$('map').innerHTML=current();
+ else if(k==='all') $('map').innerHTML=design();
+ else {
+ const ids=paths[k][1].split(' ');
+ $('map').innerHTML=phase(paths[k][0],'Ví dụ giả lập · Chỉ hiện các bước liên quan. Xem toàn bộ luồng để kiểm tra các đường còn lại.','<div class="single">'+ids.map((id,i)=>{
+ let label=id==='04'&&i>0&&ids[i-1]==='18'?(k==='multi'?'Chuyển sang khoản B':'↺ Bản dữ kiện mới'):id==='08'?'Kiểm phòng ngừa song song':id==='22'?'Đã ghi từ đầu phiên':id==='12'&&ids[i-1]==='08'?'Mức cao bỏ qua ML':'';
+ return (i?down(label):'')+node(id)
+ }).join('')+'</div>');
+ }
+}
+for(const [k,v] of Object.entries(paths)) $('path').add(new Option(v[0],k));
+for(const m of ['design','current']) $(m).onclick=()=>{mode=m;$('path').value='all';render();window.scrollTo(0,0)};
+$('path').onchange=()=>{render();window.scrollTo(0,0)};
+$('expand').onclick=()=>{expanded=!expanded;document.querySelectorAll('details').forEach(d=>d.open=expanded);$('expand').textContent=expanded?'Thu chi tiết':'Mở chi tiết'};
+$('print').onclick=()=>window.print();
+$('map').onclick=e=>{const a=e.target.closest('a[href^="#step-"]');if(a)document.querySelector(a.hash+' details').open=true};
+render();
+</script></html>

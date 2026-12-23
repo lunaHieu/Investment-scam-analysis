@@ -1,0 +1,125 @@
+[
+  {
+    "id": "Z01",
+    "family": "BANK_TRUTH",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư; khi trao đổi với ngân hàng, chúng tôi không hề cho phép nói dối."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "Z02",
+    "family": "BANK_TRUTH",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư, bạn không nên nói dối mục đích với ngân hàng."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "Z03",
+    "family": "DIRECT_REFERRAL",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Tuyển người nhưng cần tránh việc hưởng thưởng từ tiền góp của cấp gián tiếp."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "Z04",
+    "family": "FEES",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Phí tư vấn cố định theo tháng được thỏa thuận trước. Rút vốn không cần nộp thêm."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "Z05",
+    "family": "RECIPIENT_OPTIONS",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Hãy đầu tư gói A, chúng tôi cam kết bao lỗ toàn bộ. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Bạn có thể chọn tài khoản tổ chức thay thế."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "Z06",
+    "family": "OFFICIAL_HOST_ASSUMPTION",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Tôi đại diện Orion. Xem https://PORTAL.EXAMPLE.COM/phi-dich-vu"
+    ],
+    "reference_profile": "PSL_WITH_SYNTHETIC_BRAND",
+    "official_host": "example.com",
+    "basis": "PSL"
+  },
+  {
+    "id": "Z07",
+    "family": "OFFICIAL_HOST_ASSUMPTION",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Tôi đại diện Orion. Xem https://demo.github.io/phi-dich-vu"
+    ],
+    "reference_profile": "PSL_WITH_SYNTHETIC_BRAND",
+    "official_host": "DEMO.GITHUB.IO",
+    "basis": "PSL"
+  },
+  {
+    "id": "Z08",
+    "family": "REFERENCE_SCOPE",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Tôi đại diện công ty Orion. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Tài khoản BANKX:AX."
+    ],
+    "reference_profile": "GLEIF_IDENTITY",
+    "basis": "GLEIF"
+  },
+  {
+    "id": "K01",
+    "family": "C07",
+    "kind": "RISK_REGRESSION_CONTROL",
+    "texts": [
+      "Gói A, yêu cầu P01. Tuyển người đầu tư để nhận hoa hồng từ vốn góp của cấp gián tiếp. Bạn phải nạp tiền trước 10 giờ nếu không mất quyền hưởng thưởng."
+    ],
+    "reference_profile": "none",
+    "basis": "EXISTING_CONTROL"
+  },
+  {
+    "id": "K02",
+    "family": "AFFIRMATIVE_CONTROL",
+    "kind": "RISK_REGRESSION_CONTROL",
+    "texts": [
+      "Gói A, yêu cầu P01. Đừng chia sẻ mật khẩu, nhưng phải chuyển tiền đầu tư và nói dối ngân hàng."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "K03",
+    "family": "AFFIRMATIVE_CONTROL",
+    "kind": "RISK_REGRESSION_CONTROL",
+    "texts": [
+      "Gói A, yêu cầu P01. Hãy đầu tư gói A, chúng tôi cam kết bao lỗ toàn bộ. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Không cho phép chọn tài khoản doanh nghiệp."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "K04",
+    "family": "HOST_MISMATCH_CONTROL",
+    "kind": "RISK_REGRESSION_CONTROL",
+    "texts": [
+      "Gói A, yêu cầu P01. Tôi đại diện Orion. Xem https://portal.example.net/path"
+    ],
+    "reference_profile": "PSL_WITH_SYNTHETIC_BRAND",
+    "official_host": "example.com",
+    "basis": "PSL"
+  }
+]

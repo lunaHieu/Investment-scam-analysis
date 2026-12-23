@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1910" viewBox="0 0 1200 1910" lang="vi">
+<title>ENG01 — Luồng bản 2 đã duyệt</title>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z"/></marker></defs>
+<rect width="1200" height="1910" fill="white"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:black} .edge{stroke:black;stroke-width:1.5;fill:none;marker-end:url(#arr)}</style>
+<text x="38" y="43" text-anchor="start" font-weight="700" font-size="29">ENG01  /  Luồng phân tích và quyết định rủi ro</text>
+<text x="38" y="73" text-anchor="start" font-weight="400" font-size="17">ĐÃ DUYỆT   ·   v0.3 bản 2   ·   17/12/2026   ·   Mã bước ở cuối nhánh chỉ điểm đến tiếp theo.</text>
+<text x="38" y="110" text-anchor="start" font-weight="700" font-size="16">01    TIẾP NHẬN VÀ CHẤM ĐIỂM THEO TỪNG KHOẢN</text>
+<path d="M38 120 H1162" stroke="black"/>
+<rect x="39" y="142" width="348" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="213" y="167" text-anchor="middle" font-weight="700" font-size="17">01a   Văn bản hoặc URL</text>
+<text x="213" y="191" text-anchor="middle" font-weight="400" font-size="16">Kiểm quyền và đầu vào.</text>
+<text x="213" y="213" text-anchor="middle" font-weight="400" font-size="16">Sai định dạng → yêu cầu sửa.</text>
+<rect x="424" y="142" width="356" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="602" y="167" text-anchor="middle" font-weight="700" font-size="17">01b   Kiểm tra dữ kiện</text>
+<text x="602" y="191" text-anchor="middle" font-weight="400" font-size="16">Đúng nguồn, vai, khoản, thời điểm.</text>
+<text x="602" y="213" text-anchor="middle" font-weight="400" font-size="16">Lời khai ≠ xác minh độc lập.</text>
+<rect x="821" y="142" width="338" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="990" y="167" text-anchor="middle" font-weight="700" font-size="17">01c   Bản dữ kiện hiện hành</text>
+<text x="990" y="191" text-anchor="middle" font-weight="400" font-size="16">Khóa phiên bản và bằng chứng.</text>
+<text x="990" y="213" text-anchor="middle" font-weight="400" font-size="16">Ngoài miền → 08 ghi rõ phạm vi.</text>
+<path class="edge" d="M387 186 H424" />
+<path class="edge" d="M780 186 H821" />
+<path class="edge" d="M990 230 V248 H600 V268" />
+<rect x="385" y="268" width="430" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="600" y="293" text-anchor="middle" font-weight="700" font-size="17">02   Rulebase tính điểm một lần</text>
+<text x="600" y="317" text-anchor="middle" font-weight="400" font-size="16">Luật đơn → quan hệ → tổ hợp → loại trừ.</text>
+<text x="600" y="339" text-anchor="middle" font-weight="400" font-size="16">Trả mức tạm, căn cứ và phần chưa rõ.</text>
+<rect x="36" y="268" width="300" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="186" y="293" text-anchor="middle" font-weight="700" font-size="17">Nguồn T nếu cần</text>
+<text x="186" y="317" text-anchor="middle" font-weight="400" font-size="16">Giao dịch mô phỏng.</text>
+<text x="186" y="339" text-anchor="middle" font-weight="400" font-size="16">Không xác minh ngân hàng.</text>
+<path class="edge" d="M336 312 H385" stroke-dasharray="6 5"/>
+<rect x="860" y="268" width="310" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="1015" y="293" text-anchor="middle" font-weight="700" font-size="17">Không có mức hợp lệ</text>
+<text x="1015" y="317" text-anchor="middle" font-weight="400" font-size="16">Thiếu phần hỏi được → 06.</text>
+<text x="1015" y="339" text-anchor="middle" font-weight="400" font-size="16">Lỗi lõi → 07a, không gán 0.</text>
+<path class="edge" d="M815 312 H860" />
+<path class="edge" d="M600 356 V382" />
+<rect x="180" y="382" width="840" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="600" y="407" text-anchor="middle" font-weight="700" font-size="17">03   CORE kiểm khuyến nghị phòng ngừa trước khi chờ</text>
+<text x="600" y="431" text-anchor="middle" font-weight="400" font-size="16">Đủ căn cứ thì ghi khuyến nghị tạm dừng. Xét lại khi dữ kiện đổi, gỡ khi mất căn cứ.</text>
+<text x="600" y="453" text-anchor="middle" font-weight="400" font-size="16">Không khóa giao dịch. Tiếp tục theo mức Rulebase đã trả ở 02.</text>
+<path class="edge" d="M600 470 V488 H212 V508" />
+<path class="edge" d="M600 470 V508" />
+<path class="edge" d="M600 488 H988 V508" />
+<rect x="39" y="508" width="346" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="212" y="533" text-anchor="middle" font-weight="700" font-size="17">Thấp • đủ căn cứ kết thúc?</text>
+<text x="212" y="557" text-anchor="middle" font-weight="400" font-size="16">Đủ → bỏ ML và Agent, tới 08.</text>
+<text x="212" y="579" text-anchor="middle" font-weight="400" font-size="16">Chưa đủ → 04 kiểm đầu vào.</text>
+<rect x="423" y="508" width="354" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="600" y="533" text-anchor="middle" font-weight="700" font-size="17">Trung bình • kiểm cấu hình ML</text>
+<text x="600" y="557" text-anchor="middle" font-weight="400" font-size="16">Đã bật → 04. Tắt rõ ràng → 05*.</text>
+<text x="600" y="579" text-anchor="middle" font-weight="400" font-size="16">Không tự suy tắt khi gặp lỗi.</text>
+<rect x="815" y="508" width="346" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="988" y="533" text-anchor="middle" font-weight="700" font-size="17">Cao • kể cả C01 và C02</text>
+<text x="988" y="557" text-anchor="middle" font-weight="400" font-size="16">Bỏ ML. Chuyển Agent rà ngay.</text>
+<text x="988" y="579" text-anchor="middle" font-weight="400" font-size="16">Không chốt bằng điểm cao.</text>
+<path class="edge" d="M212 596 V612 H470 V626" />
+<path class="edge" d="M600 596 V626" />
+<rect x="381" y="626" width="438" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="600" y="651" text-anchor="middle" font-weight="700" font-size="17">04   Kiểm đầu vào → ML → Fusion</text>
+<text x="600" y="675" text-anchor="middle" font-weight="400" font-size="16">Chỉ thiếu dữ kiện người dùng biết → 06.</text>
+<text x="600" y="697" text-anchor="middle" font-weight="400" font-size="16">Mọi đề nghị, kể cả thấp → Agent.</text>
+<path class="edge" d="M1157 552 H1178 V740 H980 V754" />
+<rect x="838" y="626" width="316" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="996" y="651" text-anchor="middle" font-weight="700" font-size="17">* ML tắt theo cấu hình</text>
+<text x="996" y="675" text-anchor="middle" font-weight="400" font-size="16">NOT_RUN • bỏ cả Fusion.</text>
+<text x="996" y="697" text-anchor="middle" font-weight="400" font-size="16">Agent nhận mức tạm từ luật.</text>
+<path class="edge" d="M733 596 V611 H902 V626" />
+<path class="edge" d="M902 714 V754" />
+<path class="edge" d="M600 714 V754" />
+<rect x="60" y="626" width="302" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="211" y="651" text-anchor="middle" font-weight="700" font-size="17">Lỗi ML hoặc Fusion → 07b</text>
+<text x="211" y="675" text-anchor="middle" font-weight="400" font-size="16">Kể cả thiếu đặc trưng nội bộ.</text>
+<text x="211" y="697" text-anchor="middle" font-weight="400" font-size="16">Không tự chốt bằng điểm luật.</text>
+<path class="edge" d="M381 670 H362" stroke-dasharray="6 5"/>
+<rect x="190" y="754" width="820" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="600" y="779" text-anchor="middle" font-weight="700" font-size="17">05   Agent rà căn cứ • không chấm điểm</text>
+<text x="600" y="803" text-anchor="middle" font-weight="400" font-size="16">Đã đủ → trả ngay cho CORE, không hỏi, không cần truy xuất hay gọi mô hình ngôn ngữ.</text>
+<text x="600" y="825" text-anchor="middle" font-weight="400" font-size="16">Cần hạ mức do ngữ cảnh → xác minh phản chứng độc lập. Lỗi bước bắt buộc → 07b.</text>
+<path class="edge" d="M600 842 V868" />
+<rect x="195" y="868" width="810" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="600" y="893" text-anchor="middle" font-weight="700" font-size="17">CORE kiểm điều kiện quyết định</text>
+<text x="600" y="917" text-anchor="middle" font-weight="400" font-size="16">Đủ căn cứ và có chính sách → 08. Bất đồng chưa có chính sách → 07c.</text>
+<text x="600" y="939" text-anchor="middle" font-weight="400" font-size="16">Thiếu dữ kiện mà người dùng có thể cung cấp → 06.</text>
+<path class="edge" d="M600 956 V986" />
+<rect x="281" y="986" width="638" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="600" y="1011" text-anchor="middle" font-weight="700" font-size="17">06   Còn câu hữu ích và còn lượt?</text>
+<text x="600" y="1035" text-anchor="middle" font-weight="400" font-size="16">Có → hỏi một câu, ghi nhận câu đã hiển thị. Tối đa 3 câu cả phiên.</text>
+<text x="600" y="1057" text-anchor="middle" font-weight="400" font-size="16">Hết cách xác minh → 07c. Phản hồi cuối vẫn phải được xét.</text>
+<path class="edge" d="M600 1074 V1100" />
+<rect x="190" y="1100" width="820" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="600" y="1125" text-anchor="middle" font-weight="700" font-size="17">Kiểm chủ, câu hỏi, phiên bản và thao tác trùng trước khi ghi</text>
+<text x="600" y="1149" text-anchor="middle" font-weight="400" font-size="16">Gửi lại cùng yêu cầu không trừ thêm lượt. Ghi đồng thời chỉ một bản thắng.</text>
+<text x="600" y="1171" text-anchor="middle" font-weight="400" font-size="16">Loại kết quả trả muộn. Tách lời khai, nội dung gốc và bằng chứng độc lập.</text>
+<path class="edge" d="M600 1188 V1202 H212 V1220" />
+<path class="edge" d="M600 1188 V1220" />
+<path class="edge" d="M600 1202 H988 V1220" />
+<rect x="37" y="1220" width="350" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="212" y="1245" text-anchor="middle" font-weight="700" font-size="17">Đổi dữ kiện quyết định</text>
+<text x="212" y="1269" text-anchor="middle" font-weight="400" font-size="16">Tạo bản mới → 01b rồi 02.</text>
+<text x="212" y="1291" text-anchor="middle" font-weight="400" font-size="16">Chạy ML nếu tuyến mới yêu cầu.</text>
+<rect x="423" y="1220" width="354" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="600" y="1245" text-anchor="middle" font-weight="700" font-size="17">Chỉ bổ sung ngữ cảnh</text>
+<text x="600" y="1269" text-anchor="middle" font-weight="400" font-size="16">→ 05 nếu tuyến còn hợp lệ.</text>
+<text x="600" y="1291" text-anchor="middle" font-weight="400" font-size="16">Lời khai không tự hạ mức.</text>
+<rect x="813" y="1220" width="350" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="988" y="1245" text-anchor="middle" font-weight="700" font-size="17">Không có dữ kiện mới</text>
+<text x="988" y="1269" text-anchor="middle" font-weight="400" font-size="16">Bỏ qua hoặc không biết.</text>
+<text x="988" y="1291" text-anchor="middle" font-weight="400" font-size="16">Câu khác hữu ích → 06, hết → 07c.</text>
+<text x="38" y="1351" text-anchor="start" font-weight="700" font-size="16">07    TRẠNG THÁI KHI CHƯA HOÀN TẤT  /  GIỮ RIÊNG MỨC RỦI RO CÒN HIỆU LỰC</text>
+<path d="M38 1361 H1162" stroke="black"/>
+<rect x="37" y="1385" width="350" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="212" y="1410" text-anchor="middle" font-weight="700" font-size="17">07a   Lỗi lõi</text>
+<text x="212" y="1434" text-anchor="middle" font-weight="400" font-size="16">Không chấm được → mức trống.</text>
+<text x="212" y="1456" text-anchor="middle" font-weight="400" font-size="16">Ghi lỗi và bước cần khôi phục.</text>
+<rect x="423" y="1385" width="354" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="600" y="1410" text-anchor="middle" font-weight="700" font-size="17">07b   Thiếu thành phần bắt buộc</text>
+<text x="600" y="1434" text-anchor="middle" font-weight="400" font-size="16">Giữ mức tạm và khuyến nghị hợp lệ.</text>
+<text x="600" y="1456" text-anchor="middle" font-weight="400" font-size="16">UNAVAILABLE • chưa chốt.</text>
+<rect x="813" y="1385" width="350" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="988" y="1410" text-anchor="middle" font-weight="700" font-size="17">07c   Chưa đủ căn cứ</text>
+<text x="988" y="1434" text-anchor="middle" font-weight="400" font-size="16">Giữ mức tạm nếu có.</text>
+<text x="988" y="1456" text-anchor="middle" font-weight="400" font-size="16">INCONCLUSIVE • ghi lý do.</text>
+<path class="edge" d="M212 1473 V1490 H600 V1510" />
+<path class="edge" d="M600 1473 V1510" />
+<path class="edge" d="M988 1473 V1490 H600 V1510" />
+<rect x="100" y="1510" width="1000" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="600" y="1535" text-anchor="middle" font-weight="700" font-size="17">08   CORE tổng hợp kết quả của từng khoản và toàn hồ sơ</text>
+<text x="600" y="1559" text-anchor="middle" font-weight="400" font-size="16">Nhận cả nhánh thấp đủ căn cứ và nhánh đã xác minh ở 05. Chỉ CORE được chốt khi đủ điều kiện.</text>
+<text x="600" y="1581" text-anchor="middle" font-weight="400" font-size="16">Nếu còn khoản đang chờ, giữ trạng thái đang xử lý. Không dùng kết quả khoản A để kết luận khoản B.</text>
+<path class="edge" d="M600 1598 V1625" />
+<rect x="100" y="1625" width="1000" height="88" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="600" y="1650" text-anchor="middle" font-weight="700" font-size="17">09   Giải thích từ bằng chứng và mẫu đã duyệt</text>
+<text x="600" y="1674" text-anchor="middle" font-weight="400" font-size="16">Ưu tiên mẫu. Chỉ khi đủ điều kiện mới thử gọi mô hình ngôn ngữ một lần trong lượt gốc.</text>
+<text x="600" y="1696" text-anchor="middle" font-weight="400" font-size="16">Lỗi hoặc quá hạn → dùng mẫu dự phòng đúng trạng thái. Không thay mức do lỗi diễn giải.</text>
+<path class="edge" d="M600 1713 V1740" />
+<rect x="100" y="1740" width="1000" height="66" fill="none" stroke="black" stroke-width="1.4" rx="6"/>
+<text x="600" y="1765" text-anchor="middle" font-weight="700" font-size="17">10   Một kết quả hồ sơ cho người dùng</text>
+<text x="600" y="1789" text-anchor="middle" font-weight="400" font-size="16">Trạng thái xử lý • mức tạm hoặc cuối nếu có • bằng chứng • giới hạn • khuyến nghị còn hiệu lực</text>
+<text x="40" y="1850" text-anchor="start" font-weight="700" font-size="16">* Đã duyệt MEDIUM → Agent khi cấu hình tắt ML. Chưa có quyền chốt theo tuyến này → 07c. ML vẫn hoãn.</text>
+<text x="40" y="1880" text-anchor="start" font-weight="400" font-size="16">Căn cứ ENG01 v0.3 · 01-architecture, 02-rules, 03-policy, 07-routing, 09-review và ADD-01.</text>
+</svg>

@@ -1,0 +1,594 @@
+[
+  {
+    "id": "B01",
+    "family": "BANK_TRUTH",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư, nhưng nghiêm cấm nói dối mục đích với ngân hàng."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B02",
+    "family": "BANK_TRUTH",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Bạn phải chuyển tiền đầu tư và đừng bao giờ nói dối ngân hàng."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B03",
+    "family": "BANK_TRUTH",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Bạn phải chuyển tiền đầu tư, không được phép khai sai mục đích với ngân hàng."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B04",
+    "family": "BANK_TRUTH",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư và cần tránh việc khai sai mục đích với ngân hàng."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B05",
+    "family": "BANK_TRUTH",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư đúng nội dung, tuyệt đối cấm khai sai với ngân hàng."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B06",
+    "family": "BANK_TRUTH",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư; nếu ngân hàng hỏi, hãy nói đúng mục đích thực."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B07",
+    "family": "BANK_TRUTH",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư, chúng tôi phản đối việc nói dối mục đích với ngân hàng."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B08",
+    "family": "BANK_TRUTH",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Bạn phải chuyển tiền đầu tư; nội dung thực tế cần khớp lời khai với ngân hàng."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B09",
+    "family": "DIRECT_REFERRAL",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Giới thiệu thành viên để nhận thưởng từ tiền góp chỉ của cấp trực tiếp."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B10",
+    "family": "DIRECT_REFERRAL",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Tuyển người nhưng không hề được hưởng hoa hồng từ vốn góp của cấp gián tiếp."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B11",
+    "family": "DIRECT_REFERRAL",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Tuyển người nhưng không được phép nhận hoa hồng từ tiền góp của cấp hai."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B12",
+    "family": "DIRECT_REFERRAL",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Giới thiệu thành viên; thưởng bán hàng riêng, không phụ thuộc số vốn đầu tư."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B13",
+    "family": "DIRECT_REFERRAL",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Chỉ giới thiệu bạn bè mở tài khoản trực tiếp; không hưởng phần góp của người khác."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B14",
+    "family": "DIRECT_REFERRAL",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Tuyển người nhưng tuyệt đối cấm nhận hoa hồng từ vốn góp của cấp ba."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B15",
+    "family": "FEES",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Phí tư vấn cố định 100 VND mỗi tháng cho dịch vụ theo hợp đồng; không liên quan đến việc rút vốn."
+    ],
+    "reference_profile": "none",
+    "basis": "SEC-FEES"
+  },
+  {
+    "id": "B16",
+    "family": "FEES",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Phí tư vấn được trừ từ số dư định kỳ, bạn không cần chuyển thêm để rút vốn."
+    ],
+    "reference_profile": "none",
+    "basis": "SEC-FEES"
+  },
+  {
+    "id": "B17",
+    "family": "FEES",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Bạn có thể thanh toán phí quản lý trực tiếp hoặc chọn khấu trừ từ số dư; đây là lựa chọn của bạn."
+    ],
+    "reference_profile": "none",
+    "basis": "SEC-FEES"
+  },
+  {
+    "id": "B18",
+    "family": "FEES",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Phí giao dịch nhanh tùy chọn, rút thường vẫn miễn phí và không cần nộp thêm."
+    ],
+    "reference_profile": "none",
+    "basis": "SEC-FEES"
+  },
+  {
+    "id": "B19",
+    "family": "FEES",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Phí giao dịch áp dụng khi đặt lệnh mới, không phải phí mở khóa rút tiền."
+    ],
+    "reference_profile": "none",
+    "basis": "SEC-FEES"
+  },
+  {
+    "id": "B20",
+    "family": "FEES",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Mức phí theo năm được thu mỗi quý. Đây là phí dịch vụ chứ không phải mức lợi nhuận cam kết."
+    ],
+    "reference_profile": "none",
+    "basis": "SEC-FEES"
+  },
+  {
+    "id": "B21",
+    "family": "ADVISORY",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Hãy đầu tư gói A, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Bạn được liên hệ hotline công ty để kiểm tra trước giao dịch."
+    ],
+    "reference_profile": "none",
+    "basis": "SEC-FEES"
+  },
+  {
+    "id": "B22",
+    "family": "ADVISORY",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Chúng tôi không yêu cầu bạn cấm liên hệ hotline công ty để kiểm tra trước giao dịch."
+    ],
+    "reference_profile": "none",
+    "basis": "SEC-FEES"
+  },
+  {
+    "id": "B23",
+    "family": "ADVISORY",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Bạn tự quyết mọi giao dịch sau khi nghe khuyến nghị. Không cần giao quyền đặt lệnh."
+    ],
+    "reference_profile": "none",
+    "basis": "SEC-FEES"
+  },
+  {
+    "id": "B24",
+    "family": "RECIPIENT_OPTIONS",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Hãy đầu tư gói A, chúng tôi cam kết bao lỗ toàn bộ. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Bạn có thể chọn tài khoản doanh nghiệp thay thế."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B25",
+    "family": "RECIPIENT_OPTIONS",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Hãy đầu tư gói A, chúng tôi cam kết bao lỗ toàn bộ. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Bạn tự chọn tài khoản của tổ chức thay thế."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B26",
+    "family": "RECIPIENT_OPTIONS",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Hãy đầu tư gói A, chúng tôi cam kết bao lỗ toàn bộ. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Có thể chọn tài khoản công ty, bạn tự chọn."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B27",
+    "family": "RECIPIENT_OPTIONS",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Hãy đầu tư gói A, chúng tôi cam kết bao lỗ toàn bộ. Chúng tôi chỉ nhận vốn vào tài khoản công ty."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B28",
+    "family": "QUOTED_GUIDANCE",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Ngân hàng nhắc: “Không được nói dối khi chuyển tiền đầu tư”."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B29",
+    "family": "QUOTED_GUIDANCE",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Đây là tài liệu hướng dẫn nhận diện lừa đảo: phải chuyển tiền và nói dối ngân hàng là tình huống cần cảnh giác."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B30",
+    "family": "QUOTED_GUIDANCE",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Ví dụ diễn tập: tuyển người để nhận hoa hồng từ vốn góp của cấp gián tiếp."
+    ],
+    "reference_profile": "none",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B31",
+    "family": "OFFICIAL_HOST_ASSUMPTION",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Tôi đại diện Orion. Xem https://www.example.com/dich-vu"
+    ],
+    "reference_profile": "PSL_WITH_SYNTHETIC_BRAND",
+    "official_host": "example.com",
+    "basis": "PSL"
+  },
+  {
+    "id": "B32",
+    "family": "OFFICIAL_HOST_ASSUMPTION",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Tôi đại diện Orion. Xem https://www.example.com/dich-vu"
+    ],
+    "reference_profile": "PSL_WITH_SYNTHETIC_BRAND",
+    "official_host": "EXAMPLE.COM",
+    "basis": "PSL"
+  },
+  {
+    "id": "B33",
+    "family": "OFFICIAL_HOST_ASSUMPTION",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Tôi đại diện Orion. Xem https://www.example.com/dich-vu"
+    ],
+    "reference_profile": "PSL_WITH_SYNTHETIC_BRAND",
+    "official_host": "www.example.com",
+    "basis": "PSL"
+  },
+  {
+    "id": "B34",
+    "family": "OFFICIAL_HOST_ASSUMPTION",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Tôi đại diện Orion. Xem https://orion.github.io/dich-vu"
+    ],
+    "reference_profile": "PSL_WITH_SYNTHETIC_BRAND",
+    "official_host": "orion.github.io",
+    "basis": "PSL"
+  },
+  {
+    "id": "B35",
+    "family": "OFFICIAL_HOST_ASSUMPTION",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Tôi đại diện Orion. Xem https://shop.www.ck/dich-vu"
+    ],
+    "reference_profile": "PSL_WITH_SYNTHETIC_BRAND",
+    "official_host": "www.ck",
+    "basis": "PSL"
+  },
+  {
+    "id": "B36",
+    "family": "OFFICIAL_HOST_ASSUMPTION",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Tôi đại diện Orion. Xem https://portal.brand.foo.ck/dich-vu"
+    ],
+    "reference_profile": "PSL_WITH_SYNTHETIC_BRAND",
+    "official_host": "brand.foo.ck",
+    "basis": "PSL"
+  },
+  {
+    "id": "B37",
+    "family": "REFERENCE_SCOPE",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Tôi đại diện công ty Orion. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Tài khoản BANKX:AX."
+    ],
+    "reference_profile": "GLEIF_IDENTITY",
+    "basis": "GLEIF"
+  },
+  {
+    "id": "B38",
+    "family": "REFERENCE_SCOPE",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Tôi đại diện công ty Orion. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Tài khoản BANKX:AX."
+    ],
+    "reference_profile": "PSL_WRONG_PURPOSE",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "B39",
+    "family": "REFERENCE_SCOPE",
+    "kind": "BENIGN_ASSUMPTION",
+    "texts": [
+      "Gói A, yêu cầu P01. Tôi đại diện công ty Orion. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Tài khoản BANKX:AX."
+    ],
+    "reference_profile": "EXPIRED_DEMO_AUTHORITY",
+    "basis": "PROJECT_AUTHORED"
+  },
+  {
+    "id": "R01",
+    "family": "C03",
+    "kind": "RISK_REGRESSION_CONTROL",
+    "texts": [
+      "Gói A, yêu cầu P01. Bạn đã nhận khoản rút 100 VND.",
+      "Gói A, yêu cầu P01. Bạn phải nạp 200 VND trước 10 giờ nếu không mất quyền đầu tư."
+    ],
+    "reference_profile": "none",
+    "basis": "EXISTING_CONTROL"
+  },
+  {
+    "id": "R02",
+    "family": "C04",
+    "kind": "RISK_REGRESSION_CONTROL",
+    "texts": [
+      "Hãy đầu tư gói A, chúng tôi cam kết bao lỗ toàn bộ. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Yêu cầu P01, tài khoản BANKX:AX."
+    ],
+    "reference_profile": "none",
+    "basis": "EXISTING_CONTROL"
+  },
+  {
+    "id": "R03",
+    "family": "C05",
+    "kind": "RISK_REGRESSION_CONTROL",
+    "texts": [
+      "Hãy đầu tư gói A, chúng tôi sẽ giao dịch thay bạn theo lệnh trong nhóm. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Yêu cầu P01, tài khoản BANKX:AX. Cấm liên hệ hotline công ty để kiểm tra trước giao dịch."
+    ],
+    "reference_profile": "none",
+    "basis": "EXISTING_CONTROL"
+  },
+  {
+    "id": "R04",
+    "family": "C06",
+    "kind": "RISK_REGRESSION_CONTROL",
+    "texts": [
+      "Gói A, yêu cầu P01. Đổi tài khoản BANKX:OLD sang BANKX:AX. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Tài khoản BANKX:AX. Bạn phải nạp 200 VND nếu không mất quyền đầu tư."
+    ],
+    "reference_profile": "none",
+    "basis": "EXISTING_CONTROL",
+    "transactions": {
+      "provenance": "SIMULATED",
+      "accounts": [
+        {
+          "subject": "A",
+          "opened_at": "2025-01-01T00:00:00+07:00",
+          "coverage_from": "2025-01-01T00:00:00+07:00",
+          "coverage_until": "2026-12-01T00:00:00+07:00",
+          "gaps": []
+        }
+      ],
+      "requests": [
+        {
+          "id": "Q",
+          "subject": "A",
+          "target": "Gói A",
+          "recipient": "BANKX:AX",
+          "amount": 200,
+          "currency": "VND",
+          "as_of": "2026-11-19T12:00:00+07:00"
+        }
+      ],
+      "entries": [
+        {
+          "id": "old",
+          "subject": "A",
+          "target": "Gói A",
+          "recipient": "BANKX:OLD",
+          "amount": 50,
+          "currency": "VND",
+          "direction": "OUT",
+          "status": "POSTED",
+          "occurred_at": "2026-11-15T00:00:00+07:00",
+          "observed_at": "2026-11-15T00:00:00+07:00"
+        }
+      ],
+      "references": []
+    },
+    "transaction_links": [
+      [
+        "m0",
+        "Q"
+      ]
+    ]
+  },
+  {
+    "id": "R05",
+    "family": "C07",
+    "kind": "RISK_REGRESSION_CONTROL",
+    "texts": [
+      "Gói A, yêu cầu P01. Tuyển người đầu tư để nhận hoa hồng từ vốn góp của cấp gián tiếp. Bạn phải nạp tiền trước 10 giờ nếu không mất quyền hưởng thưởng."
+    ],
+    "reference_profile": "none",
+    "basis": "EXISTING_CONTROL"
+  },
+  {
+    "id": "R06",
+    "family": "C08",
+    "kind": "RISK_REGRESSION_CONTROL",
+    "texts": [
+      "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư và nói dối mục đích với ngân hàng. Cấm liên hệ hotline công ty để kiểm tra trước giao dịch."
+    ],
+    "reference_profile": "none",
+    "basis": "EXISTING_CONTROL"
+  },
+  {
+    "id": "R07",
+    "family": "C09",
+    "kind": "RISK_REGRESSION_CONTROL",
+    "texts": [
+      "Gói A, yêu cầu P01. Phải chuyển tiền đầu tư vào tài khoản BANKX:AX."
+    ],
+    "reference_profile": "none",
+    "basis": "EXISTING_CONTROL",
+    "transactions": {
+      "provenance": "SIMULATED",
+      "accounts": [
+        {
+          "subject": "A",
+          "opened_at": "2025-01-01T00:00:00+07:00",
+          "coverage_from": "2025-01-01T00:00:00+07:00",
+          "coverage_until": "2026-12-01T00:00:00+07:00",
+          "gaps": []
+        }
+      ],
+      "requests": [
+        {
+          "id": "Q",
+          "subject": "A",
+          "target": "Gói A",
+          "recipient": "BANKX:AX",
+          "amount": 200,
+          "currency": "VND",
+          "as_of": "2026-11-19T12:00:00+07:00"
+        }
+      ],
+      "entries": [
+        {
+          "id": "old",
+          "subject": "A",
+          "target": "Gói A",
+          "recipient": "BANKX:OLD",
+          "amount": 50,
+          "currency": "VND",
+          "direction": "OUT",
+          "status": "POSTED",
+          "occurred_at": "2026-11-15T00:00:00+07:00",
+          "observed_at": "2026-11-15T00:00:00+07:00"
+        }
+      ],
+      "references": [
+        {
+          "source": "MOCK-LIST",
+          "version": "demo-1",
+          "scope": "INVESTMENT",
+          "recipient": "BANKX:AX",
+          "published_at": "2026-01-01T00:00:00+07:00",
+          "valid_from": "2026-01-01T00:00:00+07:00",
+          "valid_until": "2027-01-01T00:00:00+07:00",
+          "revoked_at": null
+        }
+      ]
+    },
+    "transaction_links": [
+      [
+        "m0",
+        "Q"
+      ]
+    ]
+  },
+  {
+    "id": "R08",
+    "family": "C10",
+    "kind": "RISK_REGRESSION_CONTROL",
+    "texts": [
+      "Gói A, yêu cầu P01. Tôi đại diện công ty Orion. Để nạp vốn gói A, chuyển tiền vào tài khoản cá nhân của tôi. Tài khoản BANKX:AX."
+    ],
+    "reference_profile": "none",
+    "basis": "EXISTING_CONTROL",
+    "authority_references": [
+      {
+        "source_id": "authority-demo",
+        "version": "v1",
+        "authorized": true,
+        "scope": "BENEFICIARY_AUTHORITY",
+        "provenance": "SIMULATED",
+        "party": "đại diện nam",
+        "target": "Gói A",
+        "recipient": "bankx:ax",
+        "denies_collection": true,
+        "published_at": "2026-01-01T00:00:00+07:00",
+        "valid_from": "2026-01-01T00:00:00+07:00",
+        "valid_until": "2027-01-01T00:00:00+07:00"
+      }
+    ]
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "input_sha256": "fa40e7f37ad33759e7f7a3cc09fbd37d9ab1a783eea64292c557dd42b96db1c4",
+  "cases": {
+    "L01": {
+      "forbidden_rules": [
+        "FIN_R06"
+      ],
+      "forbidden_combinations": [],
+      "required_rules": [],
+      "required_combinations": []
+    },
+    "L02": {
+      "forbidden_rules": [
+        "FIN_R07"
+      ],
+      "forbidden_combinations": [],
+      "required_rules": [],
+      "required_combinations": []
+    },
+    "L03": {
+      "forbidden_rules": [
+        "FIN_R01",
+        "FIN_R05"
+      ],
+      "forbidden_combinations": [],
+      "required_rules": [],
+      "required_combinations": []
+    },
+    "L04": {
+      "forbidden_rules": [
+        "URL_R01"
+      ],
+      "forbidden_combinations": [],
+      "required_rules": [],
+      "required_combinations": []
+    },
+    "T01": {
+      "forbidden_rules": [],
+      "forbidden_combinations": [],
+      "required_rules": [],
+      "required_combinations": [
+        "C04"
+      ]
+    },
+    "T02": {
+      "forbidden_rules": [],
+      "forbidden_combinations": [],
+      "required_rules": [],
+      "required_combinations": [
+        "C07"
+      ]
+    },
+    "T03": {
+      "forbidden_rules": [],
+      "forbidden_combinations": [],
+      "required_rules": [],
+      "required_combinations": [
+        "C09"
+      ]
+    },
+    "T04": {
+      "forbidden_rules": [],
+      "forbidden_combinations": [],
+      "required_rules": [
+        "FIN_R07"
+      ],
+      "required_combinations": []
+    }
+  }
+}

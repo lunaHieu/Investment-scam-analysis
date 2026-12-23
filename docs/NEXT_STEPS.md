@@ -1,5 +1,7 @@
 # Thứ tự ưu tiên triển khai ENG01
 
+**Đã bàn giao block mẫu hợp lệ và tham chiếu có quyền.** Xem [báo cáo](../reports/CORE_020_BENIGN_ACCEPTANCE.md). Ưu tiên review nhãn của 67 tình huống hợp lệ giả định. ML hoãn, luật giữ tắt.
+
 **Cập nhật 16/12/2026 theo [v4.1](specs/eng01/v4.1/README.md).** Bắt đầu bằng detector có ca đối chứng, BE-11 cho Cổng 1 và BE-10 cho trace từng lượt. Khi thử hai chủ hồ sơ, cần BE-08 kiểm quyền trước khi mở lịch sử, phản hồi và export. Đợt kế tiếp nối U03 → A13 → U03 để người dùng xem kết luận trên đúng phiếu. Kế hoạch chọn model vẫn chờ bàn giao.
 
 Ngày 13/12/2026: chủ dự án đã chấp thuận phương án B tại [ADD-04](baseline/04_PHAM_VI_HO_SO_TINH_HUONG.md). Phía ML đã được báo tìm dataset; chưa có bàn giao dữ liệu/model được xác minh. Worktree hiện tại tiếp tục phần không ML, chưa acquisition/train. [Kế hoạch điều chỉnh](superpowers/plans/2026-12-13-eng01-project-execution.md) và chặng B0–B4 của ADD-04 xác định thứ tự làm việc.

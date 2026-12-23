@@ -1,0 +1,220 @@
+{
+  "schema": "rb03-t-input-01",
+  "provenance": "SIMULATED",
+  "family_id": "T-BOUNDARY",
+  "accounts": [
+    {
+      "subject": "A",
+      "opened_at": "2025-01-01T00:00:00+07:00",
+      "coverage_from": "2025-01-01T00:00:00+07:00",
+      "coverage_until": "2026-11-21T09:00:00+07:00",
+      "gaps": []
+    },
+    {
+      "subject": "B",
+      "opened_at": "2025-01-01T00:00:00+07:00",
+      "coverage_from": "2026-11-19T09:00:00+07:00",
+      "coverage_until": "2026-11-21T09:00:00+07:00",
+      "gaps": []
+    }
+  ],
+  "entries": [
+    {
+      "id": "E4",
+      "subject": "A",
+      "target": "MOCK-MOC",
+      "recipient": "BANK-X:AX",
+      "amount": 400000,
+      "currency": "VND",
+      "direction": "OUT",
+      "status": "POSTED",
+      "occurred_at": "2026-11-12T09:00:00+07:00",
+      "observed_at": "2026-11-12T10:00:00+07:00"
+    },
+    {
+      "id": "E7",
+      "subject": "A",
+      "target": "MOCK-MOC",
+      "recipient": "BANK-X:AX",
+      "amount": 700000,
+      "currency": "VND",
+      "direction": "OUT",
+      "status": "POSTED",
+      "occurred_at": "2026-11-15T09:00:00+07:00",
+      "observed_at": "2026-11-15T10:00:00+07:00"
+    },
+    {
+      "id": "E2",
+      "subject": "A",
+      "target": "MOCK-MOC",
+      "recipient": "BANK-X:AX",
+      "amount": 200000,
+      "currency": "VND",
+      "direction": "OUT",
+      "status": "POSTED",
+      "occurred_at": "2026-11-10T09:00:00+07:00",
+      "observed_at": "2026-11-10T10:00:00+07:00"
+    },
+    {
+      "id": "E5",
+      "subject": "A",
+      "target": "MOCK-MOC",
+      "recipient": "BANK-X:AX",
+      "amount": 500000,
+      "currency": "VND",
+      "direction": "OUT",
+      "status": "POSTED",
+      "occurred_at": "2026-11-13T09:00:00+07:00",
+      "observed_at": "2026-11-13T10:00:00+07:00"
+    },
+    {
+      "id": "E9",
+      "subject": "A",
+      "target": "MOCK-MOC",
+      "recipient": "BANK-X:AX",
+      "amount": 900000,
+      "currency": "VND",
+      "direction": "OUT",
+      "status": "POSTED",
+      "occurred_at": "2026-11-17T09:00:00+07:00",
+      "observed_at": "2026-11-17T10:00:00+07:00"
+    },
+    {
+      "id": "E3",
+      "subject": "A",
+      "target": "MOCK-MOC",
+      "recipient": "BANK-X:AX",
+      "amount": 300000,
+      "currency": "VND",
+      "direction": "OUT",
+      "status": "POSTED",
+      "occurred_at": "2026-11-11T09:00:00+07:00",
+      "observed_at": "2026-11-11T10:00:00+07:00"
+    },
+    {
+      "id": "E1",
+      "subject": "A",
+      "target": "MOCK-MOC",
+      "recipient": "BANK-X:AX",
+      "amount": 100000,
+      "currency": "VND",
+      "direction": "OUT",
+      "status": "POSTED",
+      "occurred_at": "2026-11-09T09:00:00+07:00",
+      "observed_at": "2026-11-09T10:00:00+07:00"
+    },
+    {
+      "id": "E8",
+      "subject": "A",
+      "target": "MOCK-MOC",
+      "recipient": "BANK-X:AX",
+      "amount": 800000,
+      "currency": "VND",
+      "direction": "OUT",
+      "status": "POSTED",
+      "occurred_at": "2026-11-16T09:00:00+07:00",
+      "observed_at": "2026-11-16T10:00:00+07:00"
+    },
+    {
+      "id": "E10",
+      "subject": "A",
+      "target": "MOCK-MOC",
+      "recipient": "BANK-X:AX",
+      "amount": 1000000,
+      "currency": "VND",
+      "direction": "OUT",
+      "status": "POSTED",
+      "occurred_at": "2026-11-18T09:00:00+07:00",
+      "observed_at": "2026-11-18T10:00:00+07:00"
+    },
+    {
+      "id": "E6",
+      "subject": "A",
+      "target": "MOCK-MOC",
+      "recipient": "BANK-X:AX",
+      "amount": 600000,
+      "currency": "VND",
+      "direction": "OUT",
+      "status": "POSTED",
+      "occurred_at": "2026-11-14T09:00:00+07:00",
+      "observed_at": "2026-11-14T10:00:00+07:00"
+    },
+    {
+      "id": "E11",
+      "subject": "A",
+      "target": "MOCK-MOC",
+      "recipient": "BANK-Y:AY",
+      "amount": 8000000,
+      "currency": "VND",
+      "direction": "IN",
+      "status": "POSTED",
+      "occurred_at": "2026-11-19T09:00:00+07:00",
+      "observed_at": "2026-11-19T10:00:00+07:00"
+    },
+    {
+      "id": "E12",
+      "subject": "A",
+      "target": "MOCK-MOC",
+      "recipient": "BANK-Y:AY",
+      "amount": 9000000,
+      "currency": "VND",
+      "direction": "OUT",
+      "status": "PENDING",
+      "occurred_at": "2026-11-19T09:00:00+07:00",
+      "observed_at": "2026-11-19T10:00:00+07:00"
+    },
+    {
+      "id": "E13",
+      "subject": "A",
+      "target": "MOCK-MOC",
+      "recipient": "BANK-Y:AY",
+      "amount": 7500000,
+      "currency": "VND",
+      "direction": "OUT",
+      "status": "POSTED",
+      "occurred_at": "2026-11-19T09:00:00+07:00",
+      "observed_at": "2026-11-20T13:00:00+07:00"
+    }
+  ],
+  "requests": [
+    {
+      "id": "Q1",
+      "subject": "A",
+      "target": "MOCK-MOC",
+      "recipient": "BANK-X:AX",
+      "amount": 1375000,
+      "currency": "VND",
+      "as_of": "2026-11-20T12:00:00+07:00"
+    },
+    {
+      "id": "Q2",
+      "subject": "A",
+      "target": "MOCK-MOC",
+      "recipient": "BANK-Y:AY",
+      "amount": 1374999,
+      "currency": "VND",
+      "as_of": "2026-11-20T12:00:00+07:00"
+    },
+    {
+      "id": "Q3",
+      "subject": "B",
+      "target": "MOCK-MOC",
+      "recipient": "BANK-X:AX",
+      "amount": 1400000,
+      "currency": "VND",
+      "as_of": "2026-11-20T12:00:00+07:00"
+    }
+  ],
+  "references": [
+    {
+      "source": "MOCK-LIST",
+      "version": "demo-1",
+      "scope": "INVESTMENT",
+      "recipient": "BANK-Y:AY",
+      "published_at": "2026-11-01T09:00:00+07:00",
+      "valid_from": "2026-11-02T09:00:00+07:00",
+      "valid_until": "2026-11-25T09:00:00+07:00",
+      "revoked_at": null
+    }
+  ]
+}

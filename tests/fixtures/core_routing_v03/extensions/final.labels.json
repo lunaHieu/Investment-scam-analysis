@@ -1,0 +1,101 @@
+{
+  "input_sha256": "e87bce62123f9f3e53f1715a516d269661c1ed57d6f415df5d6ba228c01024ed",
+  "cases": {
+    "F01-positive": {
+      "expected_combinations": [
+        "C03"
+      ],
+      "family": "C03",
+      "expected_known": true
+    },
+    "F01-control": {
+      "expected_combinations": [],
+      "family": "C03",
+      "expected_known": true
+    },
+    "F02-positive": {
+      "expected_combinations": [
+        "C04"
+      ],
+      "family": "C04",
+      "expected_known": true
+    },
+    "F02-control": {
+      "expected_combinations": [],
+      "family": "C04",
+      "expected_known": true
+    },
+    "F03-positive": {
+      "expected_combinations": [
+        "C05"
+      ],
+      "family": "C05",
+      "expected_known": true
+    },
+    "F03-control": {
+      "expected_combinations": [],
+      "family": "C05",
+      "expected_known": true
+    },
+    "F04-positive": {
+      "expected_combinations": [
+        "C06"
+      ],
+      "family": "C06",
+      "expected_known": true
+    },
+    "F04-control": {
+      "expected_combinations": [],
+      "family": "C06",
+      "expected_known": true
+    },
+    "F05-positive": {
+      "expected_combinations": [
+        "C07"
+      ],
+      "family": "C07",
+      "expected_known": true
+    },
+    "F05-control": {
+      "expected_combinations": [],
+      "family": "C07",
+      "expected_known": true
+    },
+    "F06-positive": {
+      "expected_combinations": [
+        "C08"
+      ],
+      "family": "C08",
+      "expected_known": true
+    },
+    "F06-control": {
+      "expected_combinations": [],
+      "family": "C08",
+      "expected_known": true
+    },
+    "F07-positive": {
+      "expected_combinations": [
+        "C09"
+      ],
+      "family": "C09",
+      "expected_known": true
+    },
+    "F07-control": {
+      "expected_combinations": [],
+      "family": "C09",
+      "expected_known": true
+    },
+    "F08-positive": {
+      "expected_combinations": [
+        "C10"
+      ],
+      "family": "C10",
+      "expected_known": true
+    },
+    "F08-control": {
+      "expected_combinations": [],
+      "family": "C10",
+      "expected_known": true
+    }
+  }
+}
