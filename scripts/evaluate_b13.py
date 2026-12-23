@@ -45,7 +45,7 @@ class BoundClassifier:
         return MlOutput('VALID',score,*args)
 
 
-def evaluate(row, mode, model):
+def evaluate(row, mode, model, knowledge=None):
     case=make(row['texts'])
     code=row.get('fixture')
     g=row['group']
@@ -68,13 +68,42 @@ def evaluate(row, mode, model):
         f=ClassifierOnlyFusion(m.model_version,m.calibration_version)
         config.update(model_version=m.model_version,calibration_version=m.calibration_version,fusion_version=f.version)
         ports.update(ml_port=BoundClassifier(case,model,row.get('fault')),fusion_port=f)
-    if mode=='E0':
-        from eng01.application.core_context_agent import context_session
-        session=context_session(case.case_id,'owner')
+    from eng01.application.core_reference_plan import PlannedReferenceAgent, B05_REFERENCE_VERSION
+    if knowledge:
+        config['agent_version']=B05_REFERENCE_VERSION
+
+    def factory(case_id,owner):
+        if mode=='E0':
+            from eng01.application.core_context_agent import context_session
+            return context_session(case_id,owner)
+        session=ScenarioSession(case_id,owner,config=RoutingConfig(**config),**ports,**kw)
+        session.agent_port=(PlannedReferenceAgent(session,knowledge,version=B05_REFERENCE_VERSION)
+                            if knowledge else ContextAgent(lambda:session.last_case_input))
+        return session
+
+    session=factory(case.case_id,'owner')
+    explanation_modes=[]
+    if mode in ('E5','E6'):
+        from eng01.application import CoreSessionService
+        from eng01.contracts import CoreEvaluate, CoreExplain
+        from tests.test_core_021_service import Store
+        from tests.test_b07_service import Provider,Ledger,service
+        core=CoreSessionService(Store(),factory)
+        if mode=='E6':
+            provider,ledger=Provider(),Ledger()
+            core.explanation_factory=lambda req,cred:service(provider,ledger,enabled=True)
+            core.explanation_data_grant=lambda current:current==case
+        receipt=core.execute('EVALUATE','req','token','start',CoreEvaluate(expected_version=0,case_input=case))
+        result=receipt.result
+        for target in result.targets:
+            output=core.explain('req','token',CoreExplain(expected_version=receipt.state_version,target_id=target.target_id))
+            if output.snapshot_hash!=result.snapshot_hash:
+                raise ValueError('Explanation bound to different snapshot')
+            explanation_modes.append(output.explanation.generation_mode)
+        if core.execute('READ','req','token')!=receipt:
+            raise ValueError('Explanation changed assessment')
     else:
-        session=ScenarioSession(case.case_id,'owner',config=RoutingConfig(**config),**ports,**kw)
-        session.agent_port=ContextAgent(lambda:session.last_case_input)
-    result=session.evaluate_case(case,owner_id='owner')
+        result=session.evaluate_case(case,owner_id='owner')
     targets=result.targets
     combos={c for t in targets for c in t.matched_combinations}
     rules={c for t in targets for c in t.matched_rules}
@@ -97,9 +126,10 @@ def evaluate(row, mode, model):
         if g=='disagreement' and model and not any(t.disagreement for t in targets):
             errors.append('classifier disagreement not exercised')
     if g=='replay':
-        again=session.evaluate_case(case,owner_id='owner')
+        again=(core.execute('EVALUATE','req','token','start',CoreEvaluate(expected_version=0,case_input=case)).result
+               if mode in ('E5','E6') else session.evaluate_case(case,owner_id='owner'))
         if result.revision!=again.revision:errors.append('replay changed revision')
-    return dict(errors=errors,targets=[dict(id=t.target_id,level=t.risk_level,status=t.processing_status,
+    return dict(errors=errors,explanation_modes=explanation_modes,reference_calls=sum(e.reference_calls for e in result.trace) if result.trace and hasattr(result.trace[0],'reference_calls') else None,targets=[dict(id=t.target_id,level=t.risk_level,status=t.processing_status,
                 reason=t.processing_reason,ml=t.ml_status,score=t.ml_score) for t in targets],
                 combinations=sorted(combos),agent_calls=sum(e.agent_calls for e in result.trace))
 
