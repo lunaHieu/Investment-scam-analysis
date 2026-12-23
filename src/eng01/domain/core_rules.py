@@ -92,6 +92,7 @@ class CoreTargetEvaluation:
     reference_facts: tuple[tuple[str, str, str, tuple[str, ...]], ...] = ()
     # Private session context for adapters only. Always self-declared.
     reported_answers: tuple[tuple[str, str], ...] = field(default=(), repr=False)
+    input_evidence: tuple[EvidenceRef, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -308,6 +309,7 @@ def evaluate_core_case(
             per_target[tid] = {
                 "rules": set(),
                 "evidence": [],
+                "input_evidence": [],
                 "evidence_keys": set(),
                 "missing": set(),
                 "no_fee": {},
@@ -351,7 +353,11 @@ def evaluate_core_case(
                 provenance=case_source.provenance,
             )
 
+            if (target_id == "DEFAULT_TARGET" and not _INVESTMENT_CONTEXT_RE.search(folded)
+                    and not (_RETRACT_RE.search(folded) or _EXTERNAL_PAY_RE.search(folded))):
+                continue
             bucket = _bucket(target_id, explicit_target)
+            bucket["input_evidence"].append(ev_ref)
             if _PROMOTER_ROLE_RE.search(folded):
                 bucket["rules"].add("OBS_R04")
 
@@ -520,6 +526,7 @@ def evaluate_core_case(
                 score=score,
                 rb_level=level,
                 evidence=tuple(bucket["evidence"]),
+                input_evidence=tuple(bucket["input_evidence"]),
                 missing_facts=tuple(sorted(bucket["missing"])),
                 has_immediate_payment=has_immediate,
                 has_unresolved_withdrawal_request=bucket["unresolved_request"],

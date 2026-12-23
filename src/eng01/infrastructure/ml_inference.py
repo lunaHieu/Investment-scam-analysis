@@ -259,7 +259,7 @@ class EvidenceBoundClassifier(CoreTargetMlPort):
             return None
         sources = {row.source.source_id: row.source.content for row in case.sources}
         passages = []
-        for ref in target.evidence:
+        for ref in (target.input_evidence or target.evidence):
             source = sources.get(ref.source_id)
             if source and 0 <= ref.start < ref.end <= len(source):
                 passages.append(source[ref.start:ref.end])
