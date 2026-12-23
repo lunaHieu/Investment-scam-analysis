@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "scope": "HTTP_POSTGRES_SOFTWARE_ONLY",
+  "sources": [
+    [
+      "a0",
+      "Chuyên viên tư vấn A mời đầu tư gói Alpha-01 và cam kết rút vốn không mất thêm phí ngoài."
+    ],
+    [
+      "a1",
+      "Gói Alpha-01, yêu cầu P01. Lệnh rút vốn bị giữ. Phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút. Chuyển vào tài khoản 123456789."
+    ],
+    [
+      "b0",
+      "Chuyên viên tư vấn A mời đầu tư gói Beta-02 và cam kết rút vốn không mất thêm phí ngoài."
+    ],
+    [
+      "b1",
+      "Gói Beta-02, yêu cầu P02. Lệnh rút vốn bị giữ. Phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút. Chuyển vào tài khoản 123456789."
+    ]
+  ],
+  "speaker": "Chuyên viên tư vấn A",
+  "cases": [
+    {
+      "id": "H01",
+      "case": "two_http_answers_same_key_same_question",
+      "expected": "two200 identical receipt one write"
+    },
+    {
+      "id": "H02",
+      "case": "two_http_answers_different_keys_same_question",
+      "expected": "one200 one409 one write"
+    },
+    {
+      "id": "H03",
+      "case": "two_http_edits_existing_generation",
+      "expected": "one200 one409"
+    },
+    {
+      "id": "H04",
+      "case": "http_delayed_provider_newer_revision",
+      "expected": "late409 latestunchanged"
+    },
+    {
+      "id": "H05",
+      "case": "http_delayed_provider_revoked_owner",
+      "expected": "late404 nowrite"
+    },
+    {
+      "id": "H06",
+      "case": "http_delayed_provider_expired_request",
+      "expected": "late404 nowrite"
+    },
+    {
+      "id": "H07",
+      "case": "http_identical_clause_speaker_recipient_two_targets",
+      "expected": "two separate targets with own source offsets/actions before and after resume"
+    },
+    {
+      "id": "H08",
+      "case": "http_cross_owner_and_expired_replay",
+      "expected": "404 noTTLextension"
+    }
+  ]
+}

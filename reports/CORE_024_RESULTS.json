@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "base_commit": "def8fb0",
+  "code_commit": "002c9e2feff214f8eed20ffba7f575f4614e73f8",
+  "branch": "core-024-agent-knowledge",
+  "scope": "INTERNAL_OPT_IN_REFERENCE_ENRICHMENT_NOT_CASE_VERIFICATION",
+  "source_tree_sha256": "79d686b8a0987146d3a6b4239b1e45c45edbd66393968a0d79d7f2356f96c95c",
+  "source_tree_command": "git ls-tree -r CODE_COMMIT -- src tests scripts frontend contracts",
+  "checks": {
+    "nonintegration": {
+      "passed": 1766,
+      "skipped": 4,
+      "deselected": 100,
+      "warnings": 2
+    },
+    "postgres_http": {
+      "passed": 100,
+      "deselected": 1770,
+      "postgres": "17.12",
+      "pgvector": "1.0.0",
+      "migration": "0013_core_sessions unchanged"
+    },
+    "core024_unit": 43,
+    "core024_new_pg": 2,
+    "real_browser_providers": [
+      "scripted legacy test only",
+      "context Agent",
+      "context Agent + actual FusionKnowledgeRetriever + PostgreSQL"
+    ],
+    "typescript_passed": 15,
+    "typecheck": "PASS",
+    "build": "PASS",
+    "architecture": "PASS",
+    "core020_replay_prefixes": 4,
+    "mock_browser": "case/reference ID collision, escaped HTML, separate panels and legacy U01-U13 PASS",
+    "legacy_browser_flows": 3
+  },
+  "frozen_reference_controls": {
+    "lock_commit": "30a7e17",
+    "cases": 12,
+    "matched": 12,
+    "adjudications": 0,
+    "sha256": "aa659c960c44c0d16bb13f3b5a835ee2767e0e05b2f841bc8ac8cf5af56d3b8f"
+  },
+  "existing_kn32_replay": {
+    "metrics": {
+      "questions": 32,
+      "complete": 24,
+      "answerable": 24,
+      "complete_cross_document": 18,
+      "cross_document": 18,
+      "recognized_no_evidence": 8,
+      "no_evidence": 8,
+      "hard_negative_queries": 0,
+      "outside_retrieval_citations": 0
+    },
+    "residual_case_ids": []
+  },
+  "review": {
+    "commit": "bee54f6",
+    "important_reported": 2,
+    "minor_reported": 1,
+    "executor_regraded_minor_to_important": "future evaluation date could admit not-yet-effective citation in the displayed reference context",
+    "fixed_commit": "002c9e2",
+    "proof": "14 failing Python regressions plus frontend mutation test RED→GREEN; full committed verification",
+    "independent_second_review": false
+  },
+  "remaining_deviations": [],
+  "defaults": {
+    "core_sessions": false,
+    "production_fin_url_enabled": 0,
+    "real_ml": false,
+    "external_provider_or_llm_calls": 0
+  },
+  "reference_policy": {
+    "purpose": "REFERENCE_ONLY",
+    "verification_status": "NOT_CASE_VERIFICATION",
+    "query_code": "REMOTE_FEE_INFORMATION",
+    "release": "kn-uts-vlc-v1",
+    "cannot_change": [
+      "risk",
+      "gates",
+      "missing facts",
+      "conflicts",
+      "quota",
+      "case evidence"
+    ],
+    "not_connected_to": "KnPort.verify"
+  },
+  "corpus_manifest_sha256": "8993af592f7f609e47439011b587eef5e2521c07acc69995b6a5797dad1a1389",
+  "limits": [
+    "One structured general remote-fee/disclosure topic; no product applicability assertion",
+    "Corpus reference is not current independent verification of a person/company/account/transaction",
+    "Optional lookup errors stay visible but do not change CORE decisions",
+    "Old checkpoints retain their exact factory; rollback to older software fails closed for new versions",
+    "No load/SLA, legal/field accuracy or arbitrary-provider certification; safe HTTP(S) links are not host-allowlisted and never fetched server-side"
+  ],
+  "artifacts_root": "reports/local/core024/committed-002c9e2",
+  "artifact_sha256": {
+    "nonintegration.txt": "d4c048b78b1af9d35ccd380beab3f45e052904834d420ebe7d3127ecf43b6d96",
+    "postgres-all/pytest.txt": "2824b3b5c1e4ec3e1a18684f29969805bc171276fec1bfe7e00e45d152232482",
+    "postgres-runner.txt": "04cf35ac7ef8222e658716242549140e0d366a7ad3ac926a799a0c915c077419",
+    "architecture.txt": "0430a6b03c42c2bd75b7e14909c819e32f3c44cc1a42783dea13c52d1262078e",
+    "replay.txt": "193b076f8833bab3eb8a86a20dc71d291acb77e9123c0a6beb6036615b0822b3",
+    "frontend-tests.txt": "7375a326b4fa09b4e17604b87c5d57d97c944cd3a6461de6ee157e01af692753",
+    "frontend-check.txt": "ff674aabd5d401298442648049ae7ec82db039d732964aa40d048f6ebde5c3d6",
+    "frontend-build.txt": "2228de0ba4ee2ffe20081273f5ad32f646931cf685d3662ac4b35669fae24ee0",
+    "browser-core.txt": "9fcc659c5c4b1aaff7bc483bdcd504a7e7475925ecd8b161c2a73fa3097defb7",
+    "browser-legacy.txt": "acd391a9f18fd04d370e6e29453d5318a8ebdbb75213b7b2f96751d10fce068f",
+    "kn32.json": "d840ebd4502ba5d8163fa95f8d1b6cbe88088b73280d048c940a3be8ec1d57cc"
+  }
+}

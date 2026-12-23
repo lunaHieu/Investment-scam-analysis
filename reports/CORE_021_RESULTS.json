@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "base_commit": "40dc054",
+  "code_commit": "bfc7b5b",
+  "branch": "core-021-session",
+  "scope": "INTERNAL_OPT_IN_SOFTWARE_ACCEPTANCE",
+  "source_tree_sha256": "40297e3a06f9d46afd42be369823ecc0738ff3e4a8be9e6855a5c12915a4bc3e",
+  "checks": {
+    "nonintegration": {
+      "passed": 1661,
+      "skipped": 4,
+      "deselected": 86,
+      "exit_code": 0
+    },
+    "core021_new": {
+      "unit": 21,
+      "postgres_http": 32,
+      "skipped": 0
+    },
+    "architecture": {
+      "status": "PASS",
+      "exit_code": 0
+    },
+    "core020_replay": {
+      "prefixes": 4,
+      "status": "PASS",
+      "exit_code": 0
+    },
+    "postgresql_integration": {
+      "passed": 86,
+      "deselected": 1665,
+      "exit_code": 0
+    }
+  },
+  "database": {
+    "container": "eng01-core021-8c72356ac1e646b889cc2267b3a4e304",
+    "database": "eng01_verify_test_core021_73b8416db50740fe8cc2662a1df5dbd9",
+    "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+    "pgvector": "1.0.0",
+    "migration": "0013_core_sessions"
+  },
+  "logs": [
+    {
+      "path": "reports/local/core021/committed-bfc7b5b/nonintegration.txt",
+      "sha256": "a4fbd35fa7b0786fd42e3d84c854b9dc1168934b8a0a25601daee910c628a64a"
+    },
+    {
+      "path": "reports/local/core021/committed-bfc7b5b/architecture.txt",
+      "sha256": "0430a6b03c42c2bd75b7e14909c819e32f3c44cc1a42783dea13c52d1262078e"
+    },
+    {
+      "path": "reports/local/core021/committed-bfc7b5b/replay.txt",
+      "sha256": "193b076f8833bab3eb8a86a20dc71d291acb77e9123c0a6beb6036615b0822b3"
+    },
+    {
+      "path": "reports/local/core021/committed-bfc7b5b/postgres-all/pytest.txt",
+      "sha256": "ebdce3b1173c9000ee3ae19cccff31ca3743fc519bc7f1a8ff9c932418476455"
+    },
+    {
+      "path": "reports/local/core021/committed-bfc7b5b/postgres-all/database.json",
+      "sha256": "fe45f09402383019b4784f6c177bcf27a6dab994d1aecdbe72619faf849d4448"
+    }
+  ],
+  "criteria": {
+    "K1": {
+      "status": "PASS_WITHIN_APPROVED_INTERNAL_SCOPE",
+      "evidence": "reports/CORE_021_ACCEPTANCE.md"
+    },
+    "K2": {
+      "status": "PASS_WITHIN_APPROVED_INTERNAL_SCOPE",
+      "evidence": "reports/CORE_021_ACCEPTANCE.md"
+    },
+    "K3": {
+      "status": "PASS_WITHIN_APPROVED_INTERNAL_SCOPE",
+      "evidence": "reports/CORE_021_ACCEPTANCE.md"
+    },
+    "K4": {
+      "status": "PASS_WITHIN_APPROVED_INTERNAL_SCOPE",
+      "evidence": "reports/CORE_021_ACCEPTANCE.md"
+    },
+    "K5": {
+      "status": "PASS_WITHIN_APPROVED_INTERNAL_SCOPE",
+      "evidence": "reports/CORE_021_ACCEPTANCE.md"
+    },
+    "K6": {
+      "status": "PASS_WITHIN_APPROVED_INTERNAL_SCOPE",
+      "evidence": "reports/CORE_021_ACCEPTANCE.md"
+    },
+    "K7": {
+      "status": "PASS_WITHIN_APPROVED_INTERNAL_SCOPE",
+      "evidence": "reports/CORE_021_ACCEPTANCE.md"
+    },
+    "K8": {
+      "status": "PASS_WITHIN_APPROVED_INTERNAL_SCOPE",
+      "evidence": "reports/CORE_021_ACCEPTANCE.md"
+    }
+  },
+  "remaining_discrepancies": [],
+  "limits": [
+    "Software tests use synthetic cases and scripted providers; no field accuracy claim.",
+    "Default deployment has no live Agent for this flow and returns UNAVAILABLE; no fake answers.",
+    "Optimistic CAS may duplicate in-flight computation; exactly one committed state, not exactly-once paid provider calls.",
+    "Four ML artifact/data tests skipped; not counted as verified.",
+    "No real ML or runtime rules enabled, no rollout, original database unchanged."
+  ],
+  "http_confirmation": {
+    "fixture": "tests/fixtures/core_session_v1/http_confirmation.json",
+    "locked_commit": "5f6d78f",
+    "sha256": "0a2490b9b7d408b0c2fe4a845686b5993ceaceec0a18f753ed418bdf4dfa0def",
+    "cases": [
+      "H01",
+      "H02",
+      "H03",
+      "H04",
+      "H05",
+      "H06",
+      "H07",
+      "H08"
+    ],
+    "passed": 8
+  },
+  "review": {
+    "range": "40dc054..a5dac80",
+    "independent_source_defects": 0,
+    "independent_unit_passed": 21,
+    "finding": "HTTP evidence gap",
+    "closure": "H01-H08 passed8/8 and repeated in final86 committed integration tests; executor verified, no claim of reviewer rerun"
+  },
+  "defaults": {
+    "core_sessions": false,
+    "runtime_enabled_fin_url": 0,
+    "real_ml_enabled": false
+  }
+}

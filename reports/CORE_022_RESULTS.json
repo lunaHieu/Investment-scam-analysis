@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "base_commit": "032eeb8",
+  "code_commit": "24f69da3f4f17e3a3dc8221e6db74025f3ed4795",
+  "branch": "core-022-timeline",
+  "scope": "INTERNAL_OPT_IN_SOFTWARE_ACCEPTANCE",
+  "source_tree_sha256": "8728bd613204ecc0d160a5ed9527b06ba66c05923972135f2d9f9be886a3439d",
+  "source_tree_command": "git ls-tree -r CODE_COMMIT -- src tests scripts frontend",
+  "checks": {
+    "nonintegration": {
+      "passed": 1666,
+      "skipped": 4,
+      "deselected": 92
+    },
+    "postgres_http": {
+      "passed": 92,
+      "deselected": 1670,
+      "server": "PostgreSQL 17.12",
+      "pgvector": "1.0.0",
+      "migration": "0013_core_sessions (unchanged)"
+    },
+    "core022_new_python": {
+      "unit": 5,
+      "postgres_projection": 5,
+      "real_browser_e2e": 1
+    },
+    "typescript": {
+      "passed": 14,
+      "skipped": 0
+    },
+    "typecheck": "PASS",
+    "build": "PASS",
+    "architecture": "PASS",
+    "core020_replay_prefixes": 4,
+    "locked_ui_cases": 13,
+    "committed_ui_repetitions_passed": 20,
+    "legacy_browser_flows": 3,
+    "real_browser": "Chrome → Vite → FastAPI → PostgreSQL; dropped response after commit, exact retry, three commands, resume"
+  },
+  "locked_ui_fixture_sha256": "415740bc88fef315400e141d70c2b457b7d1d863cbc86af239d871e8c790299b",
+  "independent_review": {
+    "commit": "6aa3f4e",
+    "actionable_findings": 0,
+    "limit": "Read-only reviewer ran TypeScript14/typecheck and projection unit5. Later lifecycle fixes46c59ae/24f69da were executor-verified on exported24f69da, not independently reviewed."
+  },
+  "remaining_deviations": [],
+  "defaults": {
+    "core_sessions": false,
+    "enabled_fin_url_rules": 0,
+    "real_ml": false
+  },
+  "limits": [
+    "Synthetic/scripted Agent fixtures only; no live Agent or ML quality claim",
+    "4 ML artifact/data dependent skips",
+    "Current supplied-message snapshot only, no full historical input archive or event/snapshot intake UI",
+    "No public deployment, push, merge, formal accessibility audit or physical mobile validation"
+  ],
+  "artifacts_root": "reports/local/core022/committed-24f69da",
+  "artifacts_sha256": {
+    "nonintegration.txt": "5e736c30fd30cd7a5fe4f4d4a38c3fc23adc1505981ada07b973d19447b76d60",
+    "architecture.txt": "0430a6b03c42c2bd75b7e14909c819e32f3c44cc1a42783dea13c52d1262078e",
+    "replay.txt": "193b076f8833bab3eb8a86a20dc71d291acb77e9123c0a6beb6036615b0822b3",
+    "postgres-all/pytest.txt": "3635760a786c94518cd5afd8231163f12e04359f1dcdd0cb337f33873c4b19f0",
+    "postgres-runner.txt": "72c78296c8cc4d448224b913ccc0908c1e5b8d19126ef43c70fabc96a59e9047",
+    "frontend-tests.txt": "fc1245ac59a605ef755044cc428aaff5c7763f0eef4ea7412c930f02662da5aa",
+    "frontend-check.txt": "ff674aabd5d401298442648049ae7ec82db039d732964aa40d048f6ebde5c3d6",
+    "frontend-build.txt": "20e221f755ceade49117319f3b05d9f8fcfcd1e36bc97c03eb65fdda933dd455",
+    "browser-core.txt": "c52f75dc72d4d3d2cdb1b7a4593e2e45aaddbedea5fa8a88d51063a36d251419",
+    "browser-legacy.txt": "acd391a9f18fd04d370e6e29453d5318a8ebdbb75213b7b2f96751d10fce068f"
+  }
+}

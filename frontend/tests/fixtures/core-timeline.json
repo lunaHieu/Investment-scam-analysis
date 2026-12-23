@@ -1,0 +1,2026 @@
+{
+  "initial": {
+    "schema_version": "core-timeline.1",
+    "request_id": "request-A",
+    "state_version": 1,
+    "offset_unit": "CODE_POINT",
+    "receipt": {
+      "schema_version": "core-session.1",
+      "test_only": true,
+      "state_version": 1,
+      "result": {
+        "case_id": "request-A",
+        "assessment_id": "asm-1",
+        "revision": 1,
+        "fact_version": 1,
+        "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+        "config_version": "rb03-shadow-02",
+        "processing_status": "NEEDS_INPUT",
+        "processing_reason": "TARGET_NEEDS_INPUT",
+        "session_closed": false,
+        "case_score": 85,
+        "case_level": "HIGH",
+        "turns_used": 1,
+        "max_turns": 3,
+        "targets": [
+          {
+            "target_id": "gói Alpha-01",
+            "processing_status": "NEEDS_INPUT",
+            "processing_reason": "ASK:source",
+            "session_closed": false,
+            "risk_level": "HIGH",
+            "risk_maturity": "PROVISIONAL",
+            "rb_score": 85,
+            "rb_level": "HIGH",
+            "ml_status": "NOT_RUN",
+            "ml_score": null,
+            "fusion_proposed_level": null,
+            "disagreement": false,
+            "matched_rules": [
+              "FIN_R05",
+              "OBS_R01",
+              "OBS_R04",
+              "REL_R01"
+            ],
+            "matched_combinations": [
+              "C01"
+            ],
+            "missing_facts": [
+              "source"
+            ],
+            "conflicts": [],
+            "gates": {
+              "M": {
+                "gate": "M",
+                "status": "SKIPPED_BY_POLICY",
+                "reason": "HIGH_ROUTE",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              },
+              "P": {
+                "gate": "P",
+                "status": "PASS",
+                "reason": "IMMEDIATE_TRANSFER_REQUIRED",
+                "evidence_ids": [
+                  "ev_a1:27:115"
+                ],
+                "version": "rb03-shadow-02"
+              },
+              "L": {
+                "gate": "L",
+                "status": "SKIPPED_BY_POLICY",
+                "reason": "HIGH_ROUTE",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              },
+              "D": {
+                "gate": "D",
+                "status": "FAIL",
+                "reason": "MISSING_DECIDING_FACT",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              }
+            },
+            "actions": [
+              {
+                "action_id": "act_gói Alpha-01_phi mo khoa",
+                "target_id": "gói Alpha-01",
+                "template_code": "PAUSE_AND_VERIFY_INDEPENDENTLY",
+                "message": "Tạm dừng chuyển thêm và kiểm tra điều kiện rút qua kênh độc lập.",
+                "evidence_ids": [
+                  "ev_a1:27:115"
+                ],
+                "lifecycle": "KEEP",
+                "policy_version": "rb03-shadow-02",
+                "advisory_only": true
+              }
+            ],
+            "removed_actions": [],
+            "pending_question_id": "q-1-fee0dc6aaf71747d1692153ed1a7ec41",
+            "pending_question_field": "source",
+            "pending_question_prompt": "Bạn nhận lời yêu cầu này từ đâu?",
+            "explanation": "Khoản gói Alpha-01: trạng thái NEEDS_INPUT (ASK:source), mức HIGH.",
+            "explanation_fallback_used": false
+          },
+          {
+            "target_id": "gói Beta-02",
+            "processing_status": "RUNNING",
+            "processing_reason": "QUEUED",
+            "session_closed": false,
+            "risk_level": "HIGH",
+            "risk_maturity": "PROVISIONAL",
+            "rb_score": 85,
+            "rb_level": "HIGH",
+            "ml_status": "NOT_RUN",
+            "ml_score": null,
+            "fusion_proposed_level": null,
+            "disagreement": false,
+            "matched_rules": [
+              "FIN_R05",
+              "OBS_R01",
+              "OBS_R04",
+              "REL_R01"
+            ],
+            "matched_combinations": [
+              "C01"
+            ],
+            "missing_facts": [
+              "source"
+            ],
+            "conflicts": [],
+            "gates": {
+              "M": {
+                "gate": "M",
+                "status": "SKIPPED_BY_POLICY",
+                "reason": "HIGH_ROUTE",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              },
+              "P": {
+                "gate": "P",
+                "status": "PASS",
+                "reason": "IMMEDIATE_TRANSFER_REQUIRED",
+                "evidence_ids": [
+                  "ev_b1:26:114"
+                ],
+                "version": "rb03-shadow-02"
+              },
+              "L": {
+                "gate": "L",
+                "status": "SKIPPED_BY_POLICY",
+                "reason": "HIGH_ROUTE",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              },
+              "D": {
+                "gate": "D",
+                "status": "FAIL",
+                "reason": "MISSING_DECIDING_FACT",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              }
+            },
+            "actions": [
+              {
+                "action_id": "act_gói Beta-02_phi mo khoa",
+                "target_id": "gói Beta-02",
+                "template_code": "PAUSE_AND_VERIFY_INDEPENDENTLY",
+                "message": "Tạm dừng chuyển thêm và kiểm tra điều kiện rút qua kênh độc lập.",
+                "evidence_ids": [
+                  "ev_b1:26:114"
+                ],
+                "lifecycle": "KEEP",
+                "policy_version": "rb03-shadow-02",
+                "advisory_only": true
+              }
+            ],
+            "removed_actions": [],
+            "pending_question_id": null,
+            "pending_question_field": null,
+            "pending_question_prompt": null,
+            "explanation": "Khoản gói Beta-02: trạng thái RUNNING (QUEUED), mức HIGH.",
+            "explanation_fallback_used": false
+          }
+        ],
+        "trace": [
+          {
+            "trace_id": "tr-1",
+            "previous_event_id": null,
+            "assessment_id": "asm-1",
+            "target_id": "gói Alpha-01",
+            "revision": 1,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "02",
+            "event_type": "RB_AND_P",
+            "reason": "RB_HIGH_85",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": null
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 0,
+            "kn_calls": 0,
+            "turns_used": 0,
+            "question_id": null,
+            "evidence_ids": [
+              "ev_a0:0:120",
+              "ev_a1:27:115"
+            ],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-2",
+            "previous_event_id": "tr-1",
+            "assessment_id": "asm-1",
+            "target_id": "gói Alpha-01",
+            "revision": 1,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "05",
+            "event_type": "AGENT",
+            "reason": "NEEDS_INPUT",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": "agent-stub-1"
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 1,
+            "kn_calls": 0,
+            "turns_used": 0,
+            "question_id": null,
+            "evidence_ids": [],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-3",
+            "previous_event_id": "tr-2",
+            "assessment_id": "asm-1",
+            "target_id": "gói Beta-02",
+            "revision": 1,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "02",
+            "event_type": "RB_AND_P",
+            "reason": "RB_HIGH_85",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": null
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 0,
+            "kn_calls": 0,
+            "turns_used": 0,
+            "question_id": null,
+            "evidence_ids": [
+              "ev_b0:0:88",
+              "ev_b1:26:114"
+            ],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-4",
+            "previous_event_id": "tr-3",
+            "assessment_id": "asm-1",
+            "target_id": "gói Beta-02",
+            "revision": 1,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "05",
+            "event_type": "AGENT",
+            "reason": "NEEDS_INPUT",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": "agent-stub-1"
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 1,
+            "kn_calls": 0,
+            "turns_used": 0,
+            "question_id": null,
+            "evidence_ids": [],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-5",
+            "previous_event_id": "tr-4",
+            "assessment_id": "asm-1",
+            "target_id": "gói Alpha-01",
+            "revision": 1,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "06",
+            "event_type": "DISPLAY",
+            "reason": "ASK:source",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": null
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 0,
+            "kn_calls": 0,
+            "turns_used": 1,
+            "question_id": "q-1-fee0dc6aaf71747d1692153ed1a7ec41",
+            "evidence_ids": [],
+            "error_code": null
+          }
+        ]
+      }
+    },
+    "case_input": {
+      "schema_version": "case-input-0.1.0",
+      "case_id": "request-A",
+      "revision": 1,
+      "sources": [
+        {
+          "source": {
+            "source_id": "a0",
+            "kind": "TEXT",
+            "content": "😀 <img src=x onerror=alert(1)> Chuyên viên tư vấn A mời đầu tư gói Alpha-01 và cam kết rút vốn không mất thêm phí ngoài."
+          },
+          "provenance": "USER_PROVIDED"
+        },
+        {
+          "source": {
+            "source_id": "a1",
+            "kind": "TEXT",
+            "content": "Gói Alpha-01, yêu cầu P01. Lệnh rút vốn bị giữ. Phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút. Chuyển vào tài khoản 123456789."
+          },
+          "provenance": "USER_PROVIDED"
+        },
+        {
+          "source": {
+            "source_id": "b0",
+            "kind": "TEXT",
+            "content": "Chuyên viên tư vấn A mời đầu tư gói Beta-02 và cam kết rút vốn không mất thêm phí ngoài."
+          },
+          "provenance": "USER_PROVIDED"
+        },
+        {
+          "source": {
+            "source_id": "b1",
+            "kind": "TEXT",
+            "content": "Gói Beta-02, yêu cầu P02. Lệnh rút vốn bị giữ. Phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút. Chuyển vào tài khoản 123456789."
+          },
+          "provenance": "USER_PROVIDED"
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "m-a0",
+          "source_id": "a0",
+          "speaker": "Chuyên viên tư vấn A",
+          "occurred": {
+            "precision": "UNKNOWN",
+            "on_date": null,
+            "at": null
+          }
+        },
+        {
+          "message_id": "m-a1",
+          "source_id": "a1",
+          "speaker": "Chuyên viên tư vấn A",
+          "occurred": {
+            "precision": "UNKNOWN",
+            "on_date": null,
+            "at": null
+          }
+        },
+        {
+          "message_id": "m-b0",
+          "source_id": "b0",
+          "speaker": "Chuyên viên tư vấn A",
+          "occurred": {
+            "precision": "UNKNOWN",
+            "on_date": null,
+            "at": null
+          }
+        },
+        {
+          "message_id": "m-b1",
+          "source_id": "b1",
+          "speaker": "Chuyên viên tư vấn A",
+          "occurred": {
+            "precision": "UNKNOWN",
+            "on_date": null,
+            "at": null
+          }
+        }
+      ],
+      "events": [],
+      "web_snapshots": []
+    },
+    "targets": [
+      {
+        "target_id": "gói Alpha-01",
+        "evidence": [
+          {
+            "reference": {
+              "evidence_id": "ev_a0:0:120",
+              "source_id": "a0",
+              "start": 0,
+              "end": 120,
+              "role": "PROMOTER",
+              "provenance": "USER_PROVIDED"
+            },
+            "availability": "AVAILABLE",
+            "matched_text": "😀 <img src=x onerror=alert(1)> Chuyên viên tư vấn A mời đầu tư gói Alpha-01 và cam kết rút vốn không mất thêm phí ngoài."
+          },
+          {
+            "reference": {
+              "evidence_id": "ev_a1:27:115",
+              "source_id": "a1",
+              "start": 27,
+              "end": 115,
+              "role": "PROMOTER",
+              "provenance": "USER_PROVIDED"
+            },
+            "availability": "AVAILABLE",
+            "matched_text": "Lệnh rút vốn bị giữ. Phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút."
+          }
+        ]
+      },
+      {
+        "target_id": "gói Beta-02",
+        "evidence": [
+          {
+            "reference": {
+              "evidence_id": "ev_b0:0:88",
+              "source_id": "b0",
+              "start": 0,
+              "end": 88,
+              "role": "PROMOTER",
+              "provenance": "USER_PROVIDED"
+            },
+            "availability": "AVAILABLE",
+            "matched_text": "Chuyên viên tư vấn A mời đầu tư gói Beta-02 và cam kết rút vốn không mất thêm phí ngoài."
+          },
+          {
+            "reference": {
+              "evidence_id": "ev_b1:26:114",
+              "source_id": "b1",
+              "start": 26,
+              "end": 114,
+              "role": "PROMOTER",
+              "provenance": "USER_PROVIDED"
+            },
+            "availability": "AVAILABLE",
+            "matched_text": "Lệnh rút vốn bị giữ. Phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút."
+          }
+        ]
+      }
+    ]
+  },
+  "after_answer": {
+    "schema_version": "core-timeline.1",
+    "request_id": "request-A",
+    "state_version": 2,
+    "offset_unit": "CODE_POINT",
+    "receipt": {
+      "schema_version": "core-session.1",
+      "test_only": true,
+      "state_version": 2,
+      "result": {
+        "case_id": "request-A",
+        "assessment_id": "asm-1",
+        "revision": 2,
+        "fact_version": 1,
+        "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+        "config_version": "rb03-shadow-02",
+        "processing_status": "NEEDS_INPUT",
+        "processing_reason": "TARGET_NEEDS_INPUT",
+        "session_closed": false,
+        "case_score": 85,
+        "case_level": "HIGH",
+        "turns_used": 2,
+        "max_turns": 3,
+        "targets": [
+          {
+            "target_id": "gói Alpha-01",
+            "processing_status": "RUNNING",
+            "processing_reason": "QUEUED",
+            "session_closed": false,
+            "risk_level": "HIGH",
+            "risk_maturity": "PROVISIONAL",
+            "rb_score": 85,
+            "rb_level": "HIGH",
+            "ml_status": "NOT_RUN",
+            "ml_score": null,
+            "fusion_proposed_level": null,
+            "disagreement": false,
+            "matched_rules": [
+              "FIN_R05",
+              "OBS_R01",
+              "OBS_R04",
+              "REL_R01"
+            ],
+            "matched_combinations": [
+              "C01"
+            ],
+            "missing_facts": [
+              "time"
+            ],
+            "conflicts": [],
+            "gates": {
+              "M": {
+                "gate": "M",
+                "status": "SKIPPED_BY_POLICY",
+                "reason": "HIGH_ROUTE",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              },
+              "P": {
+                "gate": "P",
+                "status": "PASS",
+                "reason": "IMMEDIATE_TRANSFER_REQUIRED",
+                "evidence_ids": [
+                  "ev_a1:27:115"
+                ],
+                "version": "rb03-shadow-02"
+              },
+              "L": {
+                "gate": "L",
+                "status": "SKIPPED_BY_POLICY",
+                "reason": "HIGH_ROUTE",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              },
+              "D": {
+                "gate": "D",
+                "status": "FAIL",
+                "reason": "MISSING_DECIDING_FACT",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              }
+            },
+            "actions": [
+              {
+                "action_id": "act_gói Alpha-01_phi mo khoa",
+                "target_id": "gói Alpha-01",
+                "template_code": "PAUSE_AND_VERIFY_INDEPENDENTLY",
+                "message": "Tạm dừng chuyển thêm và kiểm tra điều kiện rút qua kênh độc lập.",
+                "evidence_ids": [
+                  "ev_a1:27:115"
+                ],
+                "lifecycle": "KEEP",
+                "policy_version": "rb03-shadow-02",
+                "advisory_only": true
+              }
+            ],
+            "removed_actions": [],
+            "pending_question_id": null,
+            "pending_question_field": null,
+            "pending_question_prompt": null,
+            "explanation": "Khoản gói Alpha-01: trạng thái RUNNING (QUEUED), mức HIGH.",
+            "explanation_fallback_used": false
+          },
+          {
+            "target_id": "gói Beta-02",
+            "processing_status": "NEEDS_INPUT",
+            "processing_reason": "ASK:source",
+            "session_closed": false,
+            "risk_level": "HIGH",
+            "risk_maturity": "PROVISIONAL",
+            "rb_score": 85,
+            "rb_level": "HIGH",
+            "ml_status": "NOT_RUN",
+            "ml_score": null,
+            "fusion_proposed_level": null,
+            "disagreement": false,
+            "matched_rules": [
+              "FIN_R05",
+              "OBS_R01",
+              "OBS_R04",
+              "REL_R01"
+            ],
+            "matched_combinations": [
+              "C01"
+            ],
+            "missing_facts": [
+              "source"
+            ],
+            "conflicts": [],
+            "gates": {
+              "M": {
+                "gate": "M",
+                "status": "SKIPPED_BY_POLICY",
+                "reason": "HIGH_ROUTE",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              },
+              "P": {
+                "gate": "P",
+                "status": "PASS",
+                "reason": "IMMEDIATE_TRANSFER_REQUIRED",
+                "evidence_ids": [
+                  "ev_b1:26:114"
+                ],
+                "version": "rb03-shadow-02"
+              },
+              "L": {
+                "gate": "L",
+                "status": "SKIPPED_BY_POLICY",
+                "reason": "HIGH_ROUTE",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              },
+              "D": {
+                "gate": "D",
+                "status": "FAIL",
+                "reason": "MISSING_DECIDING_FACT",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              }
+            },
+            "actions": [
+              {
+                "action_id": "act_gói Beta-02_phi mo khoa",
+                "target_id": "gói Beta-02",
+                "template_code": "PAUSE_AND_VERIFY_INDEPENDENTLY",
+                "message": "Tạm dừng chuyển thêm và kiểm tra điều kiện rút qua kênh độc lập.",
+                "evidence_ids": [
+                  "ev_b1:26:114"
+                ],
+                "lifecycle": "KEEP",
+                "policy_version": "rb03-shadow-02",
+                "advisory_only": true
+              }
+            ],
+            "removed_actions": [],
+            "pending_question_id": "q-2-d2c1f99c96ef823cb39fa1c3cb09d97e",
+            "pending_question_field": "source",
+            "pending_question_prompt": "Bạn nhận lời yêu cầu này từ đâu?",
+            "explanation": "Khoản gói Beta-02: trạng thái NEEDS_INPUT (ASK:source), mức HIGH.",
+            "explanation_fallback_used": false
+          }
+        ],
+        "trace": [
+          {
+            "trace_id": "tr-1",
+            "previous_event_id": null,
+            "assessment_id": "asm-1",
+            "target_id": "gói Alpha-01",
+            "revision": 1,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "02",
+            "event_type": "RB_AND_P",
+            "reason": "RB_HIGH_85",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": null
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 0,
+            "kn_calls": 0,
+            "turns_used": 0,
+            "question_id": null,
+            "evidence_ids": [
+              "ev_a0:0:120",
+              "ev_a1:27:115"
+            ],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-2",
+            "previous_event_id": "tr-1",
+            "assessment_id": "asm-1",
+            "target_id": "gói Alpha-01",
+            "revision": 1,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "05",
+            "event_type": "AGENT",
+            "reason": "NEEDS_INPUT",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": "agent-stub-1"
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 1,
+            "kn_calls": 0,
+            "turns_used": 0,
+            "question_id": null,
+            "evidence_ids": [],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-3",
+            "previous_event_id": "tr-2",
+            "assessment_id": "asm-1",
+            "target_id": "gói Beta-02",
+            "revision": 1,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "02",
+            "event_type": "RB_AND_P",
+            "reason": "RB_HIGH_85",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": null
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 0,
+            "kn_calls": 0,
+            "turns_used": 0,
+            "question_id": null,
+            "evidence_ids": [
+              "ev_b0:0:88",
+              "ev_b1:26:114"
+            ],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-4",
+            "previous_event_id": "tr-3",
+            "assessment_id": "asm-1",
+            "target_id": "gói Beta-02",
+            "revision": 1,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "05",
+            "event_type": "AGENT",
+            "reason": "NEEDS_INPUT",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": "agent-stub-1"
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 1,
+            "kn_calls": 0,
+            "turns_used": 0,
+            "question_id": null,
+            "evidence_ids": [],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-5",
+            "previous_event_id": "tr-4",
+            "assessment_id": "asm-1",
+            "target_id": "gói Alpha-01",
+            "revision": 1,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "06",
+            "event_type": "DISPLAY",
+            "reason": "ASK:source",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": null
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 0,
+            "kn_calls": 0,
+            "turns_used": 1,
+            "question_id": "q-1-fee0dc6aaf71747d1692153ed1a7ec41",
+            "evidence_ids": [],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-6",
+            "previous_event_id": "tr-5",
+            "assessment_id": "asm-1",
+            "target_id": "gói Alpha-01",
+            "revision": 2,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "06",
+            "event_type": "ANSWER",
+            "reason": "NO_NEW_FACT:source",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": null
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 0,
+            "kn_calls": 0,
+            "turns_used": 1,
+            "question_id": "q-1-fee0dc6aaf71747d1692153ed1a7ec41",
+            "evidence_ids": [],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-7",
+            "previous_event_id": "tr-6",
+            "assessment_id": "asm-1",
+            "target_id": "gói Alpha-01",
+            "revision": 2,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "05",
+            "event_type": "AGENT",
+            "reason": "NEEDS_INPUT",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": "agent-stub-1"
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 1,
+            "kn_calls": 0,
+            "turns_used": 1,
+            "question_id": null,
+            "evidence_ids": [],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-8",
+            "previous_event_id": "tr-7",
+            "assessment_id": "asm-1",
+            "target_id": "gói Beta-02",
+            "revision": 2,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "06",
+            "event_type": "DISPLAY",
+            "reason": "ASK:source",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": null
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 0,
+            "kn_calls": 0,
+            "turns_used": 2,
+            "question_id": "q-2-d2c1f99c96ef823cb39fa1c3cb09d97e",
+            "evidence_ids": [],
+            "error_code": null
+          }
+        ]
+      }
+    },
+    "case_input": {
+      "schema_version": "case-input-0.1.0",
+      "case_id": "request-A",
+      "revision": 1,
+      "sources": [
+        {
+          "source": {
+            "source_id": "a0",
+            "kind": "TEXT",
+            "content": "😀 <img src=x onerror=alert(1)> Chuyên viên tư vấn A mời đầu tư gói Alpha-01 và cam kết rút vốn không mất thêm phí ngoài."
+          },
+          "provenance": "USER_PROVIDED"
+        },
+        {
+          "source": {
+            "source_id": "a1",
+            "kind": "TEXT",
+            "content": "Gói Alpha-01, yêu cầu P01. Lệnh rút vốn bị giữ. Phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút. Chuyển vào tài khoản 123456789."
+          },
+          "provenance": "USER_PROVIDED"
+        },
+        {
+          "source": {
+            "source_id": "b0",
+            "kind": "TEXT",
+            "content": "Chuyên viên tư vấn A mời đầu tư gói Beta-02 và cam kết rút vốn không mất thêm phí ngoài."
+          },
+          "provenance": "USER_PROVIDED"
+        },
+        {
+          "source": {
+            "source_id": "b1",
+            "kind": "TEXT",
+            "content": "Gói Beta-02, yêu cầu P02. Lệnh rút vốn bị giữ. Phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút. Chuyển vào tài khoản 123456789."
+          },
+          "provenance": "USER_PROVIDED"
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "m-a0",
+          "source_id": "a0",
+          "speaker": "Chuyên viên tư vấn A",
+          "occurred": {
+            "precision": "UNKNOWN",
+            "on_date": null,
+            "at": null
+          }
+        },
+        {
+          "message_id": "m-a1",
+          "source_id": "a1",
+          "speaker": "Chuyên viên tư vấn A",
+          "occurred": {
+            "precision": "UNKNOWN",
+            "on_date": null,
+            "at": null
+          }
+        },
+        {
+          "message_id": "m-b0",
+          "source_id": "b0",
+          "speaker": "Chuyên viên tư vấn A",
+          "occurred": {
+            "precision": "UNKNOWN",
+            "on_date": null,
+            "at": null
+          }
+        },
+        {
+          "message_id": "m-b1",
+          "source_id": "b1",
+          "speaker": "Chuyên viên tư vấn A",
+          "occurred": {
+            "precision": "UNKNOWN",
+            "on_date": null,
+            "at": null
+          }
+        }
+      ],
+      "events": [],
+      "web_snapshots": []
+    },
+    "targets": [
+      {
+        "target_id": "gói Alpha-01",
+        "evidence": [
+          {
+            "reference": {
+              "evidence_id": "ev_a0:0:120",
+              "source_id": "a0",
+              "start": 0,
+              "end": 120,
+              "role": "PROMOTER",
+              "provenance": "USER_PROVIDED"
+            },
+            "availability": "AVAILABLE",
+            "matched_text": "😀 <img src=x onerror=alert(1)> Chuyên viên tư vấn A mời đầu tư gói Alpha-01 và cam kết rút vốn không mất thêm phí ngoài."
+          },
+          {
+            "reference": {
+              "evidence_id": "ev_a1:27:115",
+              "source_id": "a1",
+              "start": 27,
+              "end": 115,
+              "role": "PROMOTER",
+              "provenance": "USER_PROVIDED"
+            },
+            "availability": "AVAILABLE",
+            "matched_text": "Lệnh rút vốn bị giữ. Phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút."
+          }
+        ]
+      },
+      {
+        "target_id": "gói Beta-02",
+        "evidence": [
+          {
+            "reference": {
+              "evidence_id": "ev_b0:0:88",
+              "source_id": "b0",
+              "start": 0,
+              "end": 88,
+              "role": "PROMOTER",
+              "provenance": "USER_PROVIDED"
+            },
+            "availability": "AVAILABLE",
+            "matched_text": "Chuyên viên tư vấn A mời đầu tư gói Beta-02 và cam kết rút vốn không mất thêm phí ngoài."
+          },
+          {
+            "reference": {
+              "evidence_id": "ev_b1:26:114",
+              "source_id": "b1",
+              "start": 26,
+              "end": 114,
+              "role": "PROMOTER",
+              "provenance": "USER_PROVIDED"
+            },
+            "availability": "AVAILABLE",
+            "matched_text": "Lệnh rút vốn bị giữ. Phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút."
+          }
+        ]
+      }
+    ]
+  },
+  "after_append": {
+    "schema_version": "core-timeline.1",
+    "request_id": "request-A",
+    "state_version": 3,
+    "offset_unit": "CODE_POINT",
+    "receipt": {
+      "schema_version": "core-session.1",
+      "test_only": true,
+      "state_version": 3,
+      "result": {
+        "case_id": "request-A",
+        "assessment_id": "asm-2",
+        "revision": 3,
+        "fact_version": 2,
+        "snapshot_hash": "79c182311273f094d2b3bf951a42b897",
+        "config_version": "rb03-shadow-02",
+        "processing_status": "NEEDS_INPUT",
+        "processing_reason": "TARGET_NEEDS_INPUT",
+        "session_closed": false,
+        "case_score": 85,
+        "case_level": "HIGH",
+        "turns_used": 3,
+        "max_turns": 3,
+        "targets": [
+          {
+            "target_id": "gói Alpha-01",
+            "processing_status": "NEEDS_INPUT",
+            "processing_reason": "ASK:time",
+            "session_closed": false,
+            "risk_level": "HIGH",
+            "risk_maturity": "PROVISIONAL",
+            "rb_score": 85,
+            "rb_level": "HIGH",
+            "ml_status": "NOT_RUN",
+            "ml_score": null,
+            "fusion_proposed_level": null,
+            "disagreement": false,
+            "matched_rules": [
+              "FIN_R05",
+              "OBS_R01",
+              "OBS_R04",
+              "REL_R01"
+            ],
+            "matched_combinations": [
+              "C01"
+            ],
+            "missing_facts": [
+              "time"
+            ],
+            "conflicts": [],
+            "gates": {
+              "M": {
+                "gate": "M",
+                "status": "SKIPPED_BY_POLICY",
+                "reason": "HIGH_ROUTE",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              },
+              "P": {
+                "gate": "P",
+                "status": "PASS",
+                "reason": "IMMEDIATE_TRANSFER_REQUIRED",
+                "evidence_ids": [
+                  "ev_a1:27:115"
+                ],
+                "version": "rb03-shadow-02"
+              },
+              "L": {
+                "gate": "L",
+                "status": "SKIPPED_BY_POLICY",
+                "reason": "HIGH_ROUTE",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              },
+              "D": {
+                "gate": "D",
+                "status": "FAIL",
+                "reason": "MISSING_DECIDING_FACT",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              }
+            },
+            "actions": [
+              {
+                "action_id": "act_gói Alpha-01_phi mo khoa",
+                "target_id": "gói Alpha-01",
+                "template_code": "PAUSE_AND_VERIFY_INDEPENDENTLY",
+                "message": "Tạm dừng chuyển thêm và kiểm tra điều kiện rút qua kênh độc lập.",
+                "evidence_ids": [
+                  "ev_a1:27:115"
+                ],
+                "lifecycle": "KEEP",
+                "policy_version": "rb03-shadow-02",
+                "advisory_only": true
+              }
+            ],
+            "removed_actions": [],
+            "pending_question_id": "q-3-9b71abf9f75f0e4b096dffe19932883b",
+            "pending_question_field": "time",
+            "pending_question_prompt": "Yêu cầu được đưa ra khi nào?",
+            "explanation": "Khoản gói Alpha-01: trạng thái NEEDS_INPUT (ASK:time), mức HIGH.",
+            "explanation_fallback_used": false
+          },
+          {
+            "target_id": "gói Beta-02",
+            "processing_status": "RUNNING",
+            "processing_reason": "QUEUED",
+            "session_closed": false,
+            "risk_level": "HIGH",
+            "risk_maturity": "PROVISIONAL",
+            "rb_score": 85,
+            "rb_level": "HIGH",
+            "ml_status": "NOT_RUN",
+            "ml_score": null,
+            "fusion_proposed_level": null,
+            "disagreement": false,
+            "matched_rules": [
+              "FIN_R05",
+              "OBS_R01",
+              "OBS_R04",
+              "REL_R01"
+            ],
+            "matched_combinations": [
+              "C01"
+            ],
+            "missing_facts": [
+              "time"
+            ],
+            "conflicts": [],
+            "gates": {
+              "M": {
+                "gate": "M",
+                "status": "SKIPPED_BY_POLICY",
+                "reason": "HIGH_ROUTE",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              },
+              "P": {
+                "gate": "P",
+                "status": "PASS",
+                "reason": "IMMEDIATE_TRANSFER_REQUIRED",
+                "evidence_ids": [
+                  "ev_b1:26:114"
+                ],
+                "version": "rb03-shadow-02"
+              },
+              "L": {
+                "gate": "L",
+                "status": "SKIPPED_BY_POLICY",
+                "reason": "HIGH_ROUTE",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              },
+              "D": {
+                "gate": "D",
+                "status": "FAIL",
+                "reason": "MISSING_DECIDING_FACT",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              }
+            },
+            "actions": [
+              {
+                "action_id": "act_gói Beta-02_phi mo khoa",
+                "target_id": "gói Beta-02",
+                "template_code": "PAUSE_AND_VERIFY_INDEPENDENTLY",
+                "message": "Tạm dừng chuyển thêm và kiểm tra điều kiện rút qua kênh độc lập.",
+                "evidence_ids": [
+                  "ev_b1:26:114"
+                ],
+                "lifecycle": "KEEP",
+                "policy_version": "rb03-shadow-02",
+                "advisory_only": true
+              }
+            ],
+            "removed_actions": [],
+            "pending_question_id": null,
+            "pending_question_field": null,
+            "pending_question_prompt": null,
+            "explanation": "Khoản gói Beta-02: trạng thái RUNNING (QUEUED), mức HIGH.",
+            "explanation_fallback_used": false
+          },
+          {
+            "target_id": "DEFAULT_TARGET",
+            "processing_status": "UNAVAILABLE",
+            "processing_reason": "ML_UNAVAILABLE",
+            "session_closed": false,
+            "risk_level": "LOW",
+            "risk_maturity": "PROVISIONAL",
+            "rb_score": 0,
+            "rb_level": "LOW",
+            "ml_status": "NOT_RUN",
+            "ml_score": null,
+            "fusion_proposed_level": null,
+            "disagreement": false,
+            "matched_rules": [],
+            "matched_combinations": [],
+            "missing_facts": [],
+            "conflicts": [],
+            "gates": {
+              "M": {
+                "gate": "M",
+                "status": "UNKNOWN",
+                "reason": "ML_REQUIRED_FOR_UNRESOLVED_LOW",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              },
+              "P": {
+                "gate": "P",
+                "status": "FAIL",
+                "reason": "NO_IMMEDIATE_PAYMENT",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              },
+              "L": {
+                "gate": "L",
+                "status": "FAIL",
+                "reason": "UNRESOLVED_SIGNAL_OR_INCOMPLETE",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              },
+              "D": {
+                "gate": "D",
+                "status": "FAIL",
+                "reason": "ML_UNAVAILABLE_FOR_LOW",
+                "evidence_ids": [],
+                "version": "rb03-shadow-02"
+              }
+            },
+            "actions": [],
+            "removed_actions": [],
+            "pending_question_id": null,
+            "pending_question_field": null,
+            "pending_question_prompt": null,
+            "explanation": "Khoản DEFAULT_TARGET: trạng thái UNAVAILABLE (ML_UNAVAILABLE), mức LOW.",
+            "explanation_fallback_used": false
+          }
+        ],
+        "trace": [
+          {
+            "trace_id": "tr-1",
+            "previous_event_id": null,
+            "assessment_id": "asm-1",
+            "target_id": "gói Alpha-01",
+            "revision": 1,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "02",
+            "event_type": "RB_AND_P",
+            "reason": "RB_HIGH_85",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": null
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 0,
+            "kn_calls": 0,
+            "turns_used": 0,
+            "question_id": null,
+            "evidence_ids": [
+              "ev_a0:0:120",
+              "ev_a1:27:115"
+            ],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-2",
+            "previous_event_id": "tr-1",
+            "assessment_id": "asm-1",
+            "target_id": "gói Alpha-01",
+            "revision": 1,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "05",
+            "event_type": "AGENT",
+            "reason": "NEEDS_INPUT",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": "agent-stub-1"
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 1,
+            "kn_calls": 0,
+            "turns_used": 0,
+            "question_id": null,
+            "evidence_ids": [],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-3",
+            "previous_event_id": "tr-2",
+            "assessment_id": "asm-1",
+            "target_id": "gói Beta-02",
+            "revision": 1,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "02",
+            "event_type": "RB_AND_P",
+            "reason": "RB_HIGH_85",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": null
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 0,
+            "kn_calls": 0,
+            "turns_used": 0,
+            "question_id": null,
+            "evidence_ids": [
+              "ev_b0:0:88",
+              "ev_b1:26:114"
+            ],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-4",
+            "previous_event_id": "tr-3",
+            "assessment_id": "asm-1",
+            "target_id": "gói Beta-02",
+            "revision": 1,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "05",
+            "event_type": "AGENT",
+            "reason": "NEEDS_INPUT",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": "agent-stub-1"
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 1,
+            "kn_calls": 0,
+            "turns_used": 0,
+            "question_id": null,
+            "evidence_ids": [],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-5",
+            "previous_event_id": "tr-4",
+            "assessment_id": "asm-1",
+            "target_id": "gói Alpha-01",
+            "revision": 1,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "06",
+            "event_type": "DISPLAY",
+            "reason": "ASK:source",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": null
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 0,
+            "kn_calls": 0,
+            "turns_used": 1,
+            "question_id": "q-1-fee0dc6aaf71747d1692153ed1a7ec41",
+            "evidence_ids": [],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-6",
+            "previous_event_id": "tr-5",
+            "assessment_id": "asm-1",
+            "target_id": "gói Alpha-01",
+            "revision": 2,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "06",
+            "event_type": "ANSWER",
+            "reason": "NO_NEW_FACT:source",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": null
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 0,
+            "kn_calls": 0,
+            "turns_used": 1,
+            "question_id": "q-1-fee0dc6aaf71747d1692153ed1a7ec41",
+            "evidence_ids": [],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-7",
+            "previous_event_id": "tr-6",
+            "assessment_id": "asm-1",
+            "target_id": "gói Alpha-01",
+            "revision": 2,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "05",
+            "event_type": "AGENT",
+            "reason": "NEEDS_INPUT",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": "agent-stub-1"
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 1,
+            "kn_calls": 0,
+            "turns_used": 1,
+            "question_id": null,
+            "evidence_ids": [],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-8",
+            "previous_event_id": "tr-7",
+            "assessment_id": "asm-1",
+            "target_id": "gói Beta-02",
+            "revision": 2,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "06",
+            "event_type": "DISPLAY",
+            "reason": "ASK:source",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": null
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 0,
+            "kn_calls": 0,
+            "turns_used": 2,
+            "question_id": "q-2-d2c1f99c96ef823cb39fa1c3cb09d97e",
+            "evidence_ids": [],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-9",
+            "previous_event_id": "tr-8",
+            "assessment_id": "asm-2",
+            "target_id": "gói Beta-02",
+            "revision": 2,
+            "fact_version": 1,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "INVALIDATE",
+            "event_type": "INVALIDATE",
+            "reason": "SUPERSEDED_BY_NEW_FACT:source",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": null
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 0,
+            "kn_calls": 0,
+            "turns_used": 2,
+            "question_id": "q-2-d2c1f99c96ef823cb39fa1c3cb09d97e",
+            "evidence_ids": [],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-10",
+            "previous_event_id": "tr-9",
+            "assessment_id": "asm-2",
+            "target_id": "gói Alpha-01",
+            "revision": 3,
+            "fact_version": 2,
+            "snapshot_hash": "6f1d04cc45fceaa65975464305c4962d",
+            "step_code": "INVALIDATE",
+            "event_type": "INVALIDATE",
+            "reason": "SUPERSEDED_QUEUE:time",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": null
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 0,
+            "kn_calls": 0,
+            "turns_used": 2,
+            "question_id": null,
+            "evidence_ids": [],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-11",
+            "previous_event_id": "tr-10",
+            "assessment_id": "asm-2",
+            "target_id": "gói Alpha-01",
+            "revision": 3,
+            "fact_version": 2,
+            "snapshot_hash": "79c182311273f094d2b3bf951a42b897",
+            "step_code": "02",
+            "event_type": "RB_AND_P",
+            "reason": "RB_HIGH_85",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": null
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 0,
+            "kn_calls": 0,
+            "turns_used": 2,
+            "question_id": null,
+            "evidence_ids": [
+              "ev_a0:0:120",
+              "ev_a1:27:115"
+            ],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-12",
+            "previous_event_id": "tr-11",
+            "assessment_id": "asm-2",
+            "target_id": "gói Alpha-01",
+            "revision": 3,
+            "fact_version": 2,
+            "snapshot_hash": "79c182311273f094d2b3bf951a42b897",
+            "step_code": "05",
+            "event_type": "AGENT",
+            "reason": "NEEDS_INPUT",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": "agent-stub-1"
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 1,
+            "kn_calls": 0,
+            "turns_used": 2,
+            "question_id": null,
+            "evidence_ids": [],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-13",
+            "previous_event_id": "tr-12",
+            "assessment_id": "asm-2",
+            "target_id": "gói Beta-02",
+            "revision": 3,
+            "fact_version": 2,
+            "snapshot_hash": "79c182311273f094d2b3bf951a42b897",
+            "step_code": "02",
+            "event_type": "RB_AND_P",
+            "reason": "RB_HIGH_85",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": null
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 0,
+            "kn_calls": 0,
+            "turns_used": 2,
+            "question_id": null,
+            "evidence_ids": [
+              "ev_b0:0:88",
+              "ev_b1:26:114"
+            ],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-14",
+            "previous_event_id": "tr-13",
+            "assessment_id": "asm-2",
+            "target_id": "gói Beta-02",
+            "revision": 3,
+            "fact_version": 2,
+            "snapshot_hash": "79c182311273f094d2b3bf951a42b897",
+            "step_code": "05",
+            "event_type": "AGENT",
+            "reason": "NEEDS_INPUT",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": "agent-stub-1"
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 1,
+            "kn_calls": 0,
+            "turns_used": 2,
+            "question_id": null,
+            "evidence_ids": [],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-15",
+            "previous_event_id": "tr-14",
+            "assessment_id": "asm-2",
+            "target_id": "DEFAULT_TARGET",
+            "revision": 3,
+            "fact_version": 2,
+            "snapshot_hash": "79c182311273f094d2b3bf951a42b897",
+            "step_code": "02",
+            "event_type": "RB_AND_P",
+            "reason": "RB_LOW_0",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": null
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 0,
+            "kn_calls": 0,
+            "turns_used": 2,
+            "question_id": null,
+            "evidence_ids": [],
+            "error_code": null
+          },
+          {
+            "trace_id": "tr-16",
+            "previous_event_id": "tr-15",
+            "assessment_id": "asm-2",
+            "target_id": "DEFAULT_TARGET",
+            "revision": 3,
+            "fact_version": 2,
+            "snapshot_hash": "79c182311273f094d2b3bf951a42b897",
+            "step_code": "07b",
+            "event_type": "UNAVAILABLE",
+            "reason": "LOW_CANNOT_SKIP_ML",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": null
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 0,
+            "kn_calls": 0,
+            "turns_used": 2,
+            "question_id": null,
+            "evidence_ids": [],
+            "error_code": "ML_UNAVAILABLE"
+          },
+          {
+            "trace_id": "tr-17",
+            "previous_event_id": "tr-16",
+            "assessment_id": "asm-2",
+            "target_id": "gói Alpha-01",
+            "revision": 3,
+            "fact_version": 2,
+            "snapshot_hash": "79c182311273f094d2b3bf951a42b897",
+            "step_code": "06",
+            "event_type": "DISPLAY",
+            "reason": "ASK:time",
+            "config_version": "rb03-shadow-02",
+            "component_versions": {
+              "extractor_version": "core-020-b1",
+              "rulebase_version": "rb03-shadow-02",
+              "policy_version": "rb03-shadow-02",
+              "ml_version": null,
+              "calibration_version": null,
+              "fusion_version": null,
+              "kn_version": null,
+              "agent_version": null
+            },
+            "ml_calls": 0,
+            "fusion_calls": 0,
+            "agent_calls": 0,
+            "kn_calls": 0,
+            "turns_used": 3,
+            "question_id": "q-3-9b71abf9f75f0e4b096dffe19932883b",
+            "evidence_ids": [],
+            "error_code": null
+          }
+        ]
+      }
+    },
+    "case_input": {
+      "schema_version": "case-input-0.1.0",
+      "case_id": "request-A",
+      "revision": 2,
+      "sources": [
+        {
+          "source": {
+            "source_id": "a0",
+            "kind": "TEXT",
+            "content": "😀 <img src=x onerror=alert(1)> Chuyên viên tư vấn A mời đầu tư gói Alpha-01 và cam kết rút vốn không mất thêm phí ngoài."
+          },
+          "provenance": "USER_PROVIDED"
+        },
+        {
+          "source": {
+            "source_id": "a1",
+            "kind": "TEXT",
+            "content": "Gói Alpha-01, yêu cầu P01. Lệnh rút vốn bị giữ. Phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút. Chuyển vào tài khoản 123456789."
+          },
+          "provenance": "USER_PROVIDED"
+        },
+        {
+          "source": {
+            "source_id": "b0",
+            "kind": "TEXT",
+            "content": "Chuyên viên tư vấn A mời đầu tư gói Beta-02 và cam kết rút vốn không mất thêm phí ngoài."
+          },
+          "provenance": "USER_PROVIDED"
+        },
+        {
+          "source": {
+            "source_id": "b1",
+            "kind": "TEXT",
+            "content": "Gói Beta-02, yêu cầu P02. Lệnh rút vốn bị giữ. Phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút. Chuyển vào tài khoản 123456789."
+          },
+          "provenance": "USER_PROVIDED"
+        },
+        {
+          "source": {
+            "source_id": "ui-source-fixed",
+            "kind": "TEXT",
+            "content": "Tôi bổ sung thông tin để kiểm tra."
+          },
+          "provenance": "USER_PROVIDED"
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "m-a0",
+          "source_id": "a0",
+          "speaker": "Chuyên viên tư vấn A",
+          "occurred": {
+            "precision": "UNKNOWN",
+            "on_date": null,
+            "at": null
+          }
+        },
+        {
+          "message_id": "m-a1",
+          "source_id": "a1",
+          "speaker": "Chuyên viên tư vấn A",
+          "occurred": {
+            "precision": "UNKNOWN",
+            "on_date": null,
+            "at": null
+          }
+        },
+        {
+          "message_id": "m-b0",
+          "source_id": "b0",
+          "speaker": "Chuyên viên tư vấn A",
+          "occurred": {
+            "precision": "UNKNOWN",
+            "on_date": null,
+            "at": null
+          }
+        },
+        {
+          "message_id": "m-b1",
+          "source_id": "b1",
+          "speaker": "Chuyên viên tư vấn A",
+          "occurred": {
+            "precision": "UNKNOWN",
+            "on_date": null,
+            "at": null
+          }
+        },
+        {
+          "message_id": "ui-message-fixed",
+          "source_id": "ui-source-fixed",
+          "speaker": null,
+          "occurred": {
+            "precision": "UNKNOWN",
+            "on_date": null,
+            "at": null
+          }
+        }
+      ],
+      "events": [],
+      "web_snapshots": []
+    },
+    "targets": [
+      {
+        "target_id": "gói Alpha-01",
+        "evidence": [
+          {
+            "reference": {
+              "evidence_id": "ev_a0:0:120",
+              "source_id": "a0",
+              "start": 0,
+              "end": 120,
+              "role": "PROMOTER",
+              "provenance": "USER_PROVIDED"
+            },
+            "availability": "AVAILABLE",
+            "matched_text": "😀 <img src=x onerror=alert(1)> Chuyên viên tư vấn A mời đầu tư gói Alpha-01 và cam kết rút vốn không mất thêm phí ngoài."
+          },
+          {
+            "reference": {
+              "evidence_id": "ev_a1:27:115",
+              "source_id": "a1",
+              "start": 27,
+              "end": 115,
+              "role": "PROMOTER",
+              "provenance": "USER_PROVIDED"
+            },
+            "availability": "AVAILABLE",
+            "matched_text": "Lệnh rút vốn bị giữ. Phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút."
+          }
+        ]
+      },
+      {
+        "target_id": "gói Beta-02",
+        "evidence": [
+          {
+            "reference": {
+              "evidence_id": "ev_b0:0:88",
+              "source_id": "b0",
+              "start": 0,
+              "end": 88,
+              "role": "PROMOTER",
+              "provenance": "USER_PROVIDED"
+            },
+            "availability": "AVAILABLE",
+            "matched_text": "Chuyên viên tư vấn A mời đầu tư gói Beta-02 và cam kết rút vốn không mất thêm phí ngoài."
+          },
+          {
+            "reference": {
+              "evidence_id": "ev_b1:26:114",
+              "source_id": "b1",
+              "start": 26,
+              "end": 114,
+              "role": "PROMOTER",
+              "provenance": "USER_PROVIDED"
+            },
+            "availability": "AVAILABLE",
+            "matched_text": "Lệnh rút vốn bị giữ. Phải nộp thêm phí mở khóa từ ngoài số dư ngay hôm nay mới được rút."
+          }
+        ]
+      },
+      {
+        "target_id": "DEFAULT_TARGET",
+        "evidence": []
+      }
+    ]
+  }
+}

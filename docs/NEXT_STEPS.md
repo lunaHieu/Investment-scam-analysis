@@ -1,5 +1,19 @@
 # Thứ tự ưu tiên triển khai ENG01
 
+**CORE 024 đã nối KN tham chiếu vào Context Agent.** [Báo cáo](../reports/CORE_024_ACCEPTANCE.md): truy xuất fusion hiện có, metadata/citations riêng theo khoản và snapshot, UI tách khỏi evidence vụ việc. Không thay risk/gates từ reference; C09/KnPort xác minh không được thay bằng điều luật. Chủ đề hiện giới hạn thông tin/chi phí giao dịch từ xa, chưa chứng nhận áp dụng pháp luật cho khoản cụ thể. Luật, ML thật và CORE API giữ tắt mặc định. Bước đề xuất cần duyệt: kiểm độ phù hợp/chọn chủ đề KN trên tập tình huống mới nhiều khoản trước khi mở thêm chủ đề.
+
+
+**CORE 023 đã nối Agent kiểm ngữ cảnh cụ thể.** [Báo cáo](../reports/CORE_023_ACCEPTANCE.md): bộ kiểm tất định theo khoản, trace, thiếu dữ kiện/mâu thuẫn, giữ binding khi append và tương thích checkpoint cũ. Kiểm trên05e7e62; API, luật và ML thật vẫn tắt mặc định. Chưa có LLM/connector xác minh độc lập. Phần nối KN có giới hạn được thực hiện tại CORE024 bên trên; chưa hoàn thiện Agent/KN tổng quát.
+
+
+**CORE 022 đã hoàn thành phần mềm nội bộ.** [Báo cáo giao diện hồ sơ/timeline](../reports/CORE_022_ACCEPTANCE.md): trạng thái tạm, câu hỏi đang chờ và bằng chứng theo khoản, gửi lại an toàn và kiểm thử qua PostgreSQL thật. API thử, luật và ML thật vẫn tắt mặc định; tại thời điểm CORE022 chưa có Agent cụ thể (đã nối có giới hạn ở CORE023). CAS-06 còn IN_PROGRESS vì chưa có giao diện event/snapshot và kho lịch sử đầu vào đầy đủ. Phần nối Agent tiếp tục ở CORE023 phía trên, không đồng nghĩa Agent/KN đã hoàn thiện tổng quát.
+
+
+
+**CORE 021 đã bàn giao nội bộ.** [Kết quả PostgreSQL/HTTP, restart, CAS và TTL](../reports/CORE_021_ACCEPTANCE.md), mã kiểm bfc7b5b. Route thử tắt mặc định, luật và ML thật giữ tắt. ML do Anti phụ trách riêng. Phần nối giao diện hồ sơ/timeline được tiếp tục tại CORE 022 bên trên. CAS-05 còn IN_PROGRESS; chưa đóng triển khai public hoặc đánh giá dữ liệu thực.
+
+Các mốc bên dưới được giữ làm lịch sử phạm vi và phụ thuộc; không hiểu dòng ML hoãn lịch sử là cấm thí nghiệm đã giao riêng cho Anti.
+
 **Đã bàn giao block mẫu hợp lệ và tham chiếu có quyền.** Xem [báo cáo](../reports/CORE_020_BENIGN_ACCEPTANCE.md). Ưu tiên review nhãn của 67 tình huống hợp lệ giả định. ML hoãn, luật giữ tắt.
 
 **Cập nhật 16/12/2026 theo [v4.1](specs/eng01/v4.1/README.md).** Bắt đầu bằng detector có ca đối chứng, BE-11 cho Cổng 1 và BE-10 cho trace từng lượt. Khi thử hai chủ hồ sơ, cần BE-08 kiểm quyền trước khi mở lịch sử, phản hồi và export. Đợt kế tiếp nối U03 → A13 → U03 để người dùng xem kết luận trên đúng phiếu. Kế hoạch chọn model vẫn chờ bàn giao.

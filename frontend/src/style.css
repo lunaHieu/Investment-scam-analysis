@@ -27,3 +27,18 @@
 .agent .confirm-intake{display:flex;align-items:center;gap:10px;line-height:1.6}.agent .confirm-intake input{width:20px;height:20px;flex:none}
 .source-detail pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:13px;line-height:1.8}
 .source-detail mark{background:#ffe59a;color:#2d301e}
+
+.core-timeline{margin:24px 0;padding:24px 0;border-block:1px solid #b5c8ba;min-width:0}
+.core-heading{display:flex;gap:12px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.core-demo{font-size:12px;color:#53685d;border:1px solid #b5c8ba;padding:5px 8px}
+.core-overall{padding:16px 0}.core-target{padding:18px 0;border-top:1px solid #dce3dc}
+.core-target h5,.core-messages h5,.core-source-extra h5{font-size:14px;margin:14px 0 6px}
+.core-target p{line-height:1.7}.core-target .state{margin-left:0}
+.core-evidence{list-style:none;padding:0}.core-evidence li{margin:14px 0}
+.core-evidence blockquote{white-space:pre-wrap;margin:8px 0;padding:4px 0 4px 14px;border-left:3px solid #91a79a;font-size:14px;line-height:1.8}
+.core-messages{padding-left:22px}.core-messages li{padding:10px 0 18px;scroll-margin-top:18px}
+.core-messages pre,.core-source-extra pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px;line-height:1.8}
+.core-timeline mark{background:#ffe59a;color:#162c2b}
+.core-messages li:focus,.core-source-extra:focus{outline:2px solid #557d64;outline-offset:4px}
+.core-add{margin-top:20px}.core-timeline [role=status]:empty{display:none}
+@media(max-width:600px){.core-timeline{padding:18px 0}.core-evidence blockquote{padding-left:10px}.core-heading{gap:8px}}

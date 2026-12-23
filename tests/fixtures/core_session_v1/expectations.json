@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "kind": "SYNTHETIC_SOFTWARE_ACCEPTANCE_NOT_FIELD_BENCHMARK",
+  "cases": [
+    {
+      "id": "S01",
+      "case": "restart_current_question",
+      "expected": "same question ID, quota, trace, versions"
+    },
+    {
+      "id": "S02",
+      "case": "restart_unknown_then_answer",
+      "expected": "fact version unchanged; quota not reset"
+    },
+    {
+      "id": "S03",
+      "case": "same_key_same_payload",
+      "expected": "identical receipt; generation unchanged"
+    },
+    {
+      "id": "S04",
+      "case": "same_key_different_payload",
+      "expected": "409"
+    },
+    {
+      "id": "S05",
+      "case": "two_keys_same_generation",
+      "expected": "one success; one409"
+    },
+    {
+      "id": "S06",
+      "case": "same_key_two_connections",
+      "expected": "same receipt, one write"
+    },
+    {
+      "id": "S07",
+      "case": "principal_revoked_or_other_owner",
+      "expected": "404 read write replay"
+    },
+    {
+      "id": "S08",
+      "case": "TTL_expires_mid_evaluation",
+      "expected": "404; no write"
+    },
+    {
+      "id": "S09",
+      "case": "change_revision_while_provider_pending",
+      "expected": "stale candidate409"
+    },
+    {
+      "id": "S10",
+      "case": "fault_after_snapshot_or_receipt",
+      "expected": "all rollback"
+    },
+    {
+      "id": "S11",
+      "case": "source_purged_before_request_TTL",
+      "expected": "404; no resurrection"
+    },
+    {
+      "id": "S12",
+      "case": "scenario_two_target_isolation",
+      "expected": "same evidence/actions; no cross target"
+    },
+    {
+      "id": "S13",
+      "case": "ml_off_high_low_medium",
+      "expected": "CORE020 routing parity; no real model"
+    },
+    {
+      "id": "S14",
+      "case": "migration_down_up",
+      "expected": "only0013 objects removed; legacy tables unchanged"
+    },
+    {
+      "id": "S15",
+      "case": "default_flags",
+      "expected": "internal routes absent; all nine runtime rules off"
+    },
+    {
+      "id": "S16",
+      "case": "read_get_and_retention",
+      "expected": "TTL unchanged; expired snapshots/receipts removed"
+    }
+  ]
+}

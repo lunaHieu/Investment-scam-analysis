@@ -1,0 +1,197 @@
+{
+  "$defs": {
+    "KnowledgeCitation": {
+      "additionalProperties": false,
+      "properties": {
+        "chunk_id": {
+          "title": "Chunk Id",
+          "type": "string"
+        },
+        "instrument": {
+          "title": "Instrument",
+          "type": "string"
+        },
+        "instrument_number": {
+          "title": "Instrument Number",
+          "type": "string"
+        },
+        "article": {
+          "title": "Article",
+          "type": "string"
+        },
+        "official_url": {
+          "title": "Official Url",
+          "type": "string"
+        },
+        "effective_from": {
+          "format": "date",
+          "title": "Effective From",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "chunk_id",
+        "instrument",
+        "instrument_number",
+        "article",
+        "official_url",
+        "effective_from",
+        "summary"
+      ],
+      "title": "KnowledgeCitation",
+      "type": "object"
+    },
+    "KnowledgeClause": {
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "CANDIDATE_RETURNED",
+            "PARTIAL_MATCH",
+            "NO_CANDIDATE_RETURNED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "citation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Citation Ids",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "question",
+        "status",
+        "citation_ids"
+      ],
+      "title": "KnowledgeClause",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "purpose": {
+      "const": "REFERENCE_ONLY",
+      "default": "REFERENCE_ONLY",
+      "title": "Purpose",
+      "type": "string"
+    },
+    "verification_status": {
+      "const": "NOT_CASE_VERIFICATION",
+      "default": "NOT_CASE_VERIFICATION",
+      "title": "Verification Status",
+      "type": "string"
+    },
+    "target_id": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Target Id",
+      "type": "string"
+    },
+    "snapshot_hash": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Snapshot Hash",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "FOUND",
+        "PARTIAL",
+        "EMPTY",
+        "UNAVAILABLE",
+        "NOT_CONFIGURED",
+        "NOT_NEEDED"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "query_code": {
+      "const": "REMOTE_FEE_INFORMATION",
+      "default": "REMOTE_FEE_INFORMATION",
+      "title": "Query Code",
+      "type": "string"
+    },
+    "question": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Question",
+      "type": "string"
+    },
+    "as_of": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "As Of"
+    },
+    "release": {
+      "anyOf": [
+        {
+          "const": "kn-uts-vlc-v1",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Release"
+    },
+    "citations": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/KnowledgeCitation"
+      },
+      "maxItems": 3,
+      "title": "Citations",
+      "type": "array"
+    },
+    "clauses": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/KnowledgeClause"
+      },
+      "maxItems": 8,
+      "title": "Clauses",
+      "type": "array"
+    }
+  },
+  "required": [
+    "target_id",
+    "snapshot_hash",
+    "status",
+    "question"
+  ],
+  "title": "CoreReferenceContext",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

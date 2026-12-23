@@ -2,9 +2,9 @@
 from dataclasses import asdict
 
 from eng01 import __version__
-from eng01.application import AgentKnowledgeService, AnalysisService, CaseAssessmentService, CaseAccessService, HealthService, VerificationService
+from eng01.application import AgentKnowledgeService, AnalysisService, CaseAssessmentService, CaseAccessService, HealthService, VerificationService, reference_service
 from eng01.infrastructure.config import Settings
-from eng01.infrastructure.postgres import check_database, make_knowledge_retriever, make_verification_store, make_rule_extractor
+from eng01.infrastructure.postgres import check_database, make_knowledge_retriever, make_verification_store, make_rule_extractor, make_core_session_store
 from eng01.interfaces.http import create_app
 
 
@@ -23,6 +23,7 @@ def create_application():
         agent_knowledge_service=knowledge,
         verification_service=VerificationService(verification_store) if verification_store else None,
         case_access_service=CaseAccessService(verification_store) if verification_store else None,
+        core_session_service=reference_service(make_core_session_store(settings),knowledge) if settings.core_sessions else None,
         assessment_service=CaseAssessmentService(verification_store, analysis)
             if verification_store else None,
     )

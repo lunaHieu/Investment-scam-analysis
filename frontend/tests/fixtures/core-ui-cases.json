@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "SYNTHETIC_UI_SOFTWARE_ACCEPTANCE",
+  "cases": [
+    {
+      "id": "U01",
+      "expect": "two target cards preserve provisional status and case summary"
+    },
+    {
+      "id": "U02",
+      "expect": "emoji and combining offsets exact; literal HTML never becomes elements"
+    },
+    {
+      "id": "U03",
+      "expect": "answer draft blocks case navigation and sibling legacy intake editor"
+    },
+    {
+      "id": "U04",
+      "expect": "response lost after commit retries identical key/body and focuses next question"
+    },
+    {
+      "id": "U05",
+      "expect": "append uses same parent/session expected version; no quota reset"
+    },
+    {
+      "id": "U06",
+      "expect": "390px has no horizontal overflow and keyboard reaches submit"
+    },
+    {
+      "id": "U07",
+      "expect": "late read after logout cannot reveal old target/source"
+    },
+    {
+      "id": "U08",
+      "expect": "disabled endpoint is empty without an invented LOW result"
+    },
+    {
+      "id": "U09",
+      "expect": "409 clears old form; explicit reload uses fresh question, no automatic resubmit"
+    },
+    {
+      "id": "U10",
+      "expect": "foreign request_id or unreadable GET clears old evidence and blocks writes"
+    },
+    {
+      "id": "U11",
+      "expect": "known-session404 closes case content; initial no-session404 still permits explicit initialization"
+    },
+    {
+      "id": "U12",
+      "expect": "401 clears owner credentials and case content"
+    },
+    {
+      "id": "U13",
+      "expect": "selected-caseTTL closes source/question/draft content automatically"
+    }
+  ]
+}
