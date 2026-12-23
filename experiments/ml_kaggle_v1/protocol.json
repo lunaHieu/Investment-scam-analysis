@@ -1,0 +1,32 @@
+{
+  "protocol_id": "eng01_ml_kaggle_v1_protocol",
+  "data_manifest_id": "eng01_ml_kaggle_v1",
+  "split_manifest_id": "eng01_ml_kaggle_v1_split_seed_20261217",
+  "acceptance_policy_status": "PENDING_ACCEPTANCE_POLICY",
+  "runtime_policy_thresholds": {
+    "safe_upper": 0.42,
+    "warning_lower": 0.58,
+    "high_risk_lower": 0.80,
+    "note": "Existing eng01-policy-1.0 boundaries; not altered or declared optimal."
+  },
+  "primary_selection_metric": "validation_log_loss_after_calibration",
+  "secondary_metrics": [
+    "brier_score",
+    "ece_10_bins",
+    "pr_auc",
+    "macro_f1_at_0_50",
+    "fpr_at_0_58",
+    "coverage_outside_0_42_0_58"
+  ],
+  "calibration_methods": ["raw", "sigmoid", "isotonic"],
+  "calibration_fit_split": "calibration",
+  "model_selection_split": "validation",
+  "final_evaluation_split": "test",
+  "bootstrap": {
+    "group_column": "component_id",
+    "n_resamples": 500,
+    "seed": 20261217
+  },
+  "seeds_note": "LogisticRegression(solver='lbfgs') is deterministic; seeds [17, 42, 2026] are verified identical, not independent runs.",
+  "parity_tolerance": 1e-9
+}

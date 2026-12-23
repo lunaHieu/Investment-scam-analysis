@@ -1,0 +1,80 @@
+[
+  {
+    "candidate_id": "m1_c1_balanced_c1",
+    "rationale": "Standard TF-IDF word(1,2) + char_wb(3,5) with balanced LR C=1.0",
+    "word_ngram_range": [1, 2],
+    "word_max_features": 30000,
+    "char_ngram_range": [3, 5],
+    "char_max_features": 40000,
+    "min_df": 2,
+    "sublinear_tf": true,
+    "lr_c": 1.0,
+    "class_weight": "balanced",
+    "max_iter": 1000
+  },
+  {
+    "candidate_id": "m1_c2_balanced_c05",
+    "rationale": "Stronger L2 regularization (C=0.5) to reduce lexical overfitting",
+    "word_ngram_range": [1, 2],
+    "word_max_features": 30000,
+    "char_ngram_range": [3, 5],
+    "char_max_features": 40000,
+    "min_df": 2,
+    "sublinear_tf": true,
+    "lr_c": 0.5,
+    "class_weight": "balanced",
+    "max_iter": 1000
+  },
+  {
+    "candidate_id": "m1_c3_balanced_c2",
+    "rationale": "Weaker regularization (C=2.0) for higher capacity on rare terms",
+    "word_ngram_range": [1, 2],
+    "word_max_features": 30000,
+    "char_ngram_range": [3, 5],
+    "char_max_features": 40000,
+    "min_df": 2,
+    "sublinear_tf": true,
+    "lr_c": 2.0,
+    "class_weight": "balanced",
+    "max_iter": 1000
+  },
+  {
+    "candidate_id": "m1_c4_unweighted_c1",
+    "rationale": "Natural training prior (class_weight=None) for better raw calibration",
+    "word_ngram_range": [1, 2],
+    "word_max_features": 30000,
+    "char_ngram_range": [3, 5],
+    "char_max_features": 40000,
+    "min_df": 2,
+    "sublinear_tf": true,
+    "lr_c": 1.0,
+    "class_weight": null,
+    "max_iter": 1000
+  },
+  {
+    "candidate_id": "m1_c5_compact_c1",
+    "rationale": "Compact vocabulary (15k word + 20k char) for low latency/memory",
+    "word_ngram_range": [1, 2],
+    "word_max_features": 15000,
+    "char_ngram_range": [3, 4],
+    "char_max_features": 20000,
+    "min_df": 2,
+    "sublinear_tf": true,
+    "lr_c": 1.0,
+    "class_weight": "balanced",
+    "max_iter": 1000
+  },
+  {
+    "candidate_id": "m1_c6_word13_char35_c1",
+    "rationale": "Richer word(1,3) phrases for multi-word financial claims and negations",
+    "word_ngram_range": [1, 3],
+    "word_max_features": 40000,
+    "char_ngram_range": [3, 5],
+    "char_max_features": 50000,
+    "min_df": 2,
+    "sublinear_tf": true,
+    "lr_c": 1.0,
+    "class_weight": "balanced",
+    "max_iter": 1000
+  }
+]
