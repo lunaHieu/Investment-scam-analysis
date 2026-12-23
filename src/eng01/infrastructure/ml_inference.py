@@ -242,6 +242,6 @@ class ClassifierOnlyFusion:
         from eng01.rulebase import load_decision_policy
         policy=load_decision_policy()
         if policy.uncertainty_low<=score<=policy.uncertainty_high:
-            return FusionOutput('ERROR',fusion_version=self.version,error_code='MODEL_UNCERTAINTY')
+            return FusionOutput('ABSTAINED',fusion_version=self.version,error_code='MODEL_UNCERTAINTY')
         level='HIGH' if score>=policy.high_risk_threshold else 'MEDIUM' if score>policy.uncertainty_high else 'LOW'
         return FusionOutput('VALID',proposed_level=level,fusion_version=self.version)

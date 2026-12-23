@@ -6,5 +6,4 @@ ONNX runs CPUExecutionProvider with one intra/inter-op thread and a reused sessi
 
 Deadline is checked on return from native inference. This adapter does not claim native execution cancellation. Process isolation is required for a hard execution deadline.
 
-F0 preserves the existing ADD-01 uncertainty interval by returning MODEL_UNCERTAINTY with no proposed level. Current FusionOutput cannot encode abstention, so CORE conservatively retains provisional UNAVAILABLE. This adapter cannot yet qualify the complete medium-path integration gate.
-Runtime model manifest publishes the ONNX hash and an -onnx-cpu model version. upstream_manifest_sha256 retains linkage to the hash-checked upstream training manifest.
+F0 abstains throughout the closed uncertainty interval. CORE passes the provisional rule level to Agent for context review. A model abstention supplies no proposed level. The final decision gate retains uncertainty while the classifier abstains.

@@ -23,4 +23,4 @@ def test_f0_rejects_unpaired_model_or_failure(out):
 @pytest.mark.parametrize('score',[.42,.5,.579999,.58])
 def test_uncertainty_is_preserved(score):
     r=ClassifierOnlyFusion('m','c').fuse(_dummy_target(),MlOutput('VALID',score,'m','c'),'s')
-    assert r.status=='ERROR' and r.error_code=='MODEL_UNCERTAINTY' and r.proposed_level is None
+    assert r.status=='ABSTAINED' and r.error_code=='MODEL_UNCERTAINTY' and r.proposed_level is None

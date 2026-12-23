@@ -50,6 +50,8 @@ class OnnxMlBundle:
                     raise ValueError("Artifact hash mismatch")
         if set(files)!=required or inventory.get('preprocessing')!='head-tail-512-v1' or inventory.get('positive_class_index')!=1:
             raise ValueError("Incomplete runtime inventory")
+        if inventory.get('max_tokens') != 512 or set(inventory.get('dependencies', {})) != {'onnxruntime', 'tokenizers'}:
+            raise ValueError('Missing or unsupported runtime profile')
         from importlib.metadata import version
         for package,pinned in inventory['dependencies'].items():
             if version(package)!=pinned:raise ValueError("Dependency version mismatch")

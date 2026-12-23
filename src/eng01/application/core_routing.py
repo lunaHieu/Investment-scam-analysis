@@ -64,7 +64,7 @@ class MlOutput:
 
 @dataclass(frozen=True)
 class FusionOutput:
-    status: Literal["VALID", "ERROR"]
+    status: Literal["VALID", "ERROR", "ABSTAINED"]
     proposed_level: RiskLevel | None = None
     fusion_version: str = "fusion-stub-1"
     error_code: str | None = None
@@ -124,7 +124,7 @@ def _validate_port(value, expected_type, config: RoutingConfig) -> None:
                  and (value.model_version, value.calibration_version)
                  == (config.model_version, config.calibration_version))
     elif isinstance(value, FusionOutput):
-        valid = value.status in ("VALID", "ERROR") and (
+        valid = value.status in ("VALID", "ERROR", "ABSTAINED") and (value.status != "ABSTAINED" or (value.proposed_level is None and value.error_code == "MODEL_UNCERTAINTY")) and (
             value.status != "VALID" or value.proposed_level in ("LOW", "MEDIUM", "HIGH")
         ) and _text(value.fusion_version) and value.fusion_version == config.fusion_version
     elif isinstance(value, KnOutput):
@@ -951,6 +951,13 @@ class CoreSession:
             step_code="04", event_type="FUSION", reason=fusion_out.status, versions=versions, fusion_calls=1,
             error_code=fusion_out.error_code,
         )
+        if fusion_out.status == "ABSTAINED":
+            return self._run_agent_and_finalize(
+                target, assessment_id=assessment_id, snap_hash=snap_hash,
+                m_gate=m_gate, p_gate=p_gate, l_gate=l_gate,
+                ml_status="VALID", ml_score=float(ml_out.score), fusion_output=fusion_out,
+                active_actions=active_actions, all_removed=all_removed, off_ml_medium=False,
+            )
         if fusion_out.status != "VALID" or fusion_out.proposed_level not in ("LOW", "MEDIUM", "HIGH"):
             d_gate = GateResult(gate="D", status="FAIL", reason="FUSION_ERROR")
             return TargetResult(
@@ -1290,6 +1297,16 @@ class CoreSession:
                 actions=active_actions, removed_actions=all_removed,
             )
 
+        if fusion_output and fusion_output.status == "ABSTAINED":
+            return TargetResult(
+                reference_context=agent_out.reference_context, target_id=target.target_id,
+                processing_status="INCONCLUSIVE", processing_reason="MODEL_UNCERTAINTY",
+                session_closed=True, risk_level=target.rb_level, risk_maturity="PROVISIONAL",
+                rb_score=target.score, rb_level=target.rb_level, ml_status=ml_status, ml_score=ml_score,
+                matched_rules=target.matched_rules, matched_combinations=target.matched_combinations,
+                gates=GatesSnapshot(M=m_gate,P=p_gate,L=l_gate,D=GateResult(gate="D",status="UNKNOWN",reason="MODEL_UNCERTAINTY")),
+                actions=active_actions, removed_actions=all_removed,
+            )
         if disagreement and not self.config.disagreement_policy_approved:
             d_gate = GateResult(gate="D", status="FAIL", reason="POLICY_PENDING")
             self._append_trace(
