@@ -14,6 +14,8 @@ def test_pinned_m2_reference_parity_and_deadline(monkeypatch,tmp_path):
     monkeypatch.setattr(socket.socket,'connect',deny)
     inventory=json.loads((ROOT/'requirements/inference-b13-model.json').read_text('utf8'))
     b=OnnxMlBundle.load(Path(BUNDLE),inventory)
+    assert b.manifest.model_sha256==inventory['files']['onnx/model.onnx']
+    assert b.upstream_manifest_sha256==inventory['files']['manifest.json']
     rows=[]
     for r in json.loads((Path(BUNDLE)/'reference_io.json').read_text('utf8')):
         start=time.perf_counter();score=b.score_text(r['text'])

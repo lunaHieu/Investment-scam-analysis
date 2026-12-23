@@ -33,6 +33,7 @@ class OnnxMlBundle:
     tokenizer: object
     temperature: float
     max_text_chars: int = 10000
+    upstream_manifest_sha256: str | None = None
 
     @classmethod
     def load(cls, directory, inventory):
@@ -55,6 +56,10 @@ class OnnxMlBundle:
         from tokenizers import Tokenizer
         import onnxruntime as ort
         manifest=ModelManifest.model_validate_json((directory/'manifest.json').read_text('utf8'))
+        if manifest.calibrator_sha256!=files['calibrator.json']:
+            raise ValueError("Calibrator manifest hash mismatch")
+        manifest=manifest.model_copy(update={'model_sha256':files['onnx/model.onnx'],
+                    'model_version':manifest.model_version+'-onnx-cpu'})
         cal=json.loads((directory/'calibrator.json').read_text('utf8'))
         if cal.get('method')!='temperature_scaling' or cal.get('fit_split')!=manifest.calibration_fit_split:
             raise ValueError("Unpaired calibration")
@@ -67,7 +72,7 @@ class OnnxMlBundle:
         session=ort.InferenceSession(str(directory/'onnx/model.onnx'),sess_options=opts,providers=['CPUExecutionProvider'])
         if {x.name for x in session.get_inputs()}!={'input_ids','attention_mask'}:
             raise ValueError("Unexpected ONNX input signature")
-        return cls(manifest,session,tok,cal['temperature'])
+        return cls(manifest,session,tok,cal['temperature'],upstream_manifest_sha256=files['manifest.json'])
 
     def score_text(self,text,*,timeout_ms=None):
         if not isinstance(text,str) or not text.strip() or len(text)>self.max_text_chars:

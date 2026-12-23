@@ -223,7 +223,7 @@ class CoreTargetMlPort(MlPort):
 
 class ClassifierOnlyFusion:
     """F0 evaluation adapter. Proposal only, CORE retains authority and disagreement gates."""
-    version = "f0-classifier-only-058-080-v1"
+    version = "f0-classifier-only-add01-v1"
 
     def __init__(self, model_version: str, calibration_version: str):
         if not model_version or not calibration_version:
@@ -239,5 +239,9 @@ class ClassifierOnlyFusion:
                 or isinstance(score,bool) or not isinstance(score,(float,int))
                 or not math.isfinite(score) or not 0<=score<=1):
             return FusionOutput('ERROR',fusion_version=self.version,error_code='F0_INVALID_MODEL_OUTPUT')
-        level='HIGH' if score>=.80 else 'MEDIUM' if score>=.58 else 'LOW'
+        from eng01.rulebase import load_decision_policy
+        policy=load_decision_policy()
+        if policy.uncertainty_low<=score<=policy.uncertainty_high:
+            return FusionOutput('ERROR',fusion_version=self.version,error_code='MODEL_UNCERTAINTY')
+        level='HIGH' if score>=policy.high_risk_threshold else 'MEDIUM' if score>policy.uncertainty_high else 'LOW'
         return FusionOutput('VALID',proposed_level=level,fusion_version=self.version)
