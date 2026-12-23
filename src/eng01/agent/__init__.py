@@ -29,4 +29,5 @@ def compose_knowledge_answer(
 from .questions import Observation, Plan, Question, Scope, Snapshot, select_questions
 from .context import Answer, reduce_session
 
+from .reference_queries import ReferenceQueryPlan, plan_reference_queries
 from .core_context import CORE_CONTEXT_VERSION, CoreContextReview, review_core_context

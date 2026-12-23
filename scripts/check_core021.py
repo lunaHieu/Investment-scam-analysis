@@ -91,6 +91,7 @@ def main():
         child_env = {**os.environ, "PYTHONPATH": str(root / "src"), "PYTHONUTF8": "1",
             "ENG01_TEST_DATABASE": "1", "ENG01_VERIFY_TEST_ADMIN_URL": url("eng01").render_as_string(hide_password=False),
             "ENG01_CORE_TEST_RUNTIME_URL": url("eng01_app").render_as_string(hide_password=False),
+            "ENG01_VERIFY_TEST_REVIEWER_URL": url("eng01_reviewer").render_as_string(hide_password=False),
             "ENG01_DB_HOST": "127.0.0.1", "ENG01_DB_PORT": str(port), "ENG01_DB_NAME": database,
             "ENG01_DB_USER": "eng01_app", "ENG01_DB_PASSWORD": password, "ENG01_PROJECT_ROOT": str(root)}
         test_args = args.pytest_args or ["tests/test_core_021_postgres.py", "-q"]

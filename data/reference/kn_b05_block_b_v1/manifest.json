@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "release": "kn-b05-block-b-v1",
+  "parent_release": "kn-uts-vlc-v1",
+  "parent_files_sha256": {
+    "sources.jsonl": "c46e5f23124b3114f15290c712c64822abf9f2a3e281317d2175a1bfabeeda46",
+    "chunks.jsonl": "3cf0ac1fe925a8b3e603180d37ce2674b7e0f4c278890404582e6bde2741f99c",
+    "manifest.json": "8993af592f7f609e47439011b587eef5e2521c07acc69995b6a5797dad1a1389"
+  },
+  "files_sha256": {
+    "sources.jsonl": "c778f2d2b87bee129aab2a200835588dfa59d5375cec4507deeb6c3a8bd28642",
+    "chunks.jsonl": "8ddba1c4187767cab9949d2b7990644f7403ff72916fbd869872b50f079def64",
+    "gold.jsonl": "05dc58496f67eed6afd6f7f458c711ce7a6891fffd2b5934001703f3e660c754",
+    "RIGHTS.md": "b4e344c907809df652afb87e5f9d3dc759da0dc486a847a8f92d43684156b12d"
+  },
+  "group_counts": {
+    "dev": 9,
+    "validation": 8,
+    "confirmation": 16
+  },
+  "query_count": 34,
+  "status": "PROVISIONAL_AUTHOR_LABELS",
+  "digest_format": "SHA256_LF"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "digest_format": "SHA256_LF",
+  "corpus_release": "kn-b05-block-b-v2",
+  "corpus_manifest_sha256": "7a55e00d7264b98656550a5b06a8fb5a8ef0843626d266296b6d1122d76adb4c",
+  "gold_sha256": "413e14023a31aa17fbcc157ca553cc82c2621725f8b800acd5d1a8ec4c4f2235",
+  "case_count": 362,
+  "group_count": 362,
+  "status": "OWNER_BATCH_REVIEWED",
+  "policy": "b05-support-v13",
+  "source_runtime_commit": "fd252a2",
+  "draft_manifest_sha256": "b21da8cd537e61ab86821a84f5c9d6d3ed006a89600f1031c910f044c6d8e8f8",
+  "qualification_groups": {
+    "FULL": 200,
+    "CROSS_DOCUMENT_FULL_SUBSET": 78,
+    "NO_EVIDENCE": 150
+  },
+  "control_groups": {
+    "PARTIAL": 6,
+    "OOS": 6
+  },
+  "consolidation": {
+    "removed": "B05-Q073",
+    "merged_into": "B05-Q035",
+    "replacement": "B05-R006",
+    "reason": "Conservative grouping of the same before-effective-date gate within one enactment"
+  }
+}

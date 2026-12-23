@@ -1,0 +1,16 @@
+{
+  "status": "DRAFT_FROZEN_AWAITING_OWNER_REVIEW",
+  "benchmark_allowed": false,
+  "queries_run": 0,
+  "counts": {
+    "FULL": 16,
+    "PARTIAL": 12,
+    "NO_EVIDENCE": 16,
+    "OOS": 4
+  },
+  "files_sha256": {
+    "proposal.jsonl": "0a114b3e0dfe374aa0ff19acd08b72e245052179d3dd84894063414a7a1ffa5a",
+    "REVIEW.md": "189998361aae35011bbf6c44e7d5197907e040241df47288e0787a4e288fa4b5"
+  },
+  "source_commit": "ddc3beae05a47a411196029e358bd2ddcb70b106"
+}

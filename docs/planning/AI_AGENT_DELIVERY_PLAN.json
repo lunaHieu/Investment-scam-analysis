@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "status": "PLAN_APPROVED_B04_INTERNAL_SOFTWARE_VERIFIED",
+  "status": "OVERALL_COMPLETION_PLAN_APPROVED_B00_SYNCHRONIZED",
   "base_commit": "411d2e6",
   "date": "2026-12-19",
-  "runtime_code_verified_at": "d3834d4",
+  "runtime_code_verified_at": "ddc3bea",
   "deadline_policy": "Full delivery plan, no scope cuts to fit December25",
   "blocks": [
     {
@@ -230,9 +230,9 @@
         "tests/test_delivery_b04.py"
       ],
       "interfaces": [
-        "EmbeddingProvider.encode_documents(texts: tuple[str,...], profile: EmbeddingProfile) -> tuple[tuple[float,...], ...]",
-        "EmbeddingProvider.encode_query(text: str, profile: EmbeddingProfile) -> tuple[float,...]",
-        "build_knowledge_index(profile: EmbeddingProfile, chunks: tuple[tuple[str,str], ...], release_id: str) -> IndexManifest"
+        "EmbeddingProvider.encode_documents(documents) -> tuple[tuple[float,...], ...]",
+        "EmbeddingProvider.encode_query(text: str) -> EmbeddingQuery(profile_sha256, values)",
+        "build_vector_index(release_id, profile, documents, encoder) -> VectorIndexBundle"
       ],
       "task1": "Chuẩn hóa nguồn/chunk/rights/locator/date/hash; khóa embedding profile và đề xuất dependency/model/revision/tài nguyên để duyệt trước chạy.",
       "tests1": [
@@ -253,12 +253,15 @@
         "KB candidate không vào active index; nguồn bị thu hồi không được dùng cho lookup mới. Nếu chưa được duyệt dependency/model download thì block BLOCKED, không báo DONE bằng lexical fallback."
       ],
       "execution": {
-        "status": "CHANGES_REQUIRED_AFTER_QUALITY_RECHECK",
+        "status": "SOFTWARE_ACCEPTED_IN_CHAT",
         "report": "reports/B04_IMPLEMENTATION.json",
         "quality": "NOT_QUALIFIED",
         "activated": false,
         "approved_approach": "GeminiEmbedding2_API_vs_one_local_BGEM3",
-        "quality_recheck": "reports/B04_QUALITY_RECHECK.json"
+        "quality_recheck": "reports/B04_QUALITY_RECHECK.json",
+        "fix_report": "reports/B04_FIX_ACCEPTANCE.json",
+        "source_commit": "6499f2a",
+        "postgres_verified": true
       }
     },
     {
@@ -289,7 +292,7 @@
         "tests/test_delivery_b05.py"
       ],
       "interfaces": [
-        "plan_reference_queries(target: CoreTargetEvaluation, case: CaseInput) -> tuple[KnowledgeQuestion, ...]",
+        "plan_reference_queries(target:CoreTargetEvaluation,case:CaseInput,*,as_of:date) -> ReferenceQueryPlan(questions,unresolved_intents)",
         "HybridKnowledgeRetriever.search(question: str, as_of: date) -> KnowledgeRetrieval"
       ],
       "task1": "Tạo query theo observation/field/topic và phạm vi; exactcosine R1, RRF R2 top20 mỗi nhánh k=60 rank1; output tối đa3 đoạn có hỗ trợ.",
@@ -309,7 +312,16 @@
         "Recall@10/20, nDCG@10, precision nguồn, false-hit/no-answer, support theo vế và P95 được đo trên cùng KB/query lock; operating point theo B00.",
         "RRF không đổi P1/P2/RB; chunk ID/release/target/snapshot bind đúng, 0/1/2 citations hợp lệ được chấp nhận.",
         "R3 có quyết định RECORDED_KEEP/RECORDED_NOT_ADOPTED với lý do và bằng chứng; chưa đánh giá ghi BLOCKED/PENDING, không giả đã có reranker."
-      ]
+      ],
+      "execution": {
+        "status": "PROPOSED_AWAITING_OWNER_REVIEW",
+        "approach": "docs/superpowers/plans/2026-12-19-b05-retrieval.md",
+        "implemented": false,
+        "activated": false,
+        "proposed_dense": "GeminiEmbedding2_768",
+        "proposed_reranker": "BAAI/bge-reranker-v2-m3@953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "default_rules_classifier_index_off": true
+      }
     },
     {
       "id": "B06",
@@ -688,18 +700,20 @@
     }
   ],
   "block_execution_state": {
-    "B00": "IMPLEMENTED_DECISIONS_AWAIT_OWNER_REVIEW",
-    "B01": "NOT_EXECUTED",
-    "B02": "NOT_EXECUTED",
-    "B03": "NOT_EXECUTED",
-    "B04": "NOT_EXECUTED",
-    "B05": "NOT_EXECUTED",
-    "B06": "NOT_EXECUTED",
-    "B07": "NOT_EXECUTED",
-    "B08": "NOT_EXECUTED",
-    "B09": "NOT_EXECUTED",
-    "B10": "NOT_EXECUTED",
-    "B11": "NOT_EXECUTED",
-    "B12": "NOT_EXECUTED"
-  }
+    "B00": "SYNCHRONIZED",
+    "B01": "PARTIAL_IMPLEMENTED",
+    "B02": "SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW",
+    "B03": "PARTIAL_IMPLEMENTED",
+    "B04": "SOFTWARE_ACCEPTED_IN_CHAT",
+    "B05": "STRUCTURED_REQUIREMENTS_SOFTWARE_VERIFIED",
+    "B06": "PARTIAL_FOUNDATION",
+    "B07": "DESIGN_AND_PORTS",
+    "B08": "PARTIAL_INTERNAL_DELIVERY",
+    "B09": "PARTIAL_INTERNAL_DELIVERY",
+    "B10": "PROTOTYPE_AND_PARTIAL_APIS",
+    "B11": "PARTIAL_TEST_INFRASTRUCTURE",
+    "B12": "NOT_STARTED"
+  },
+  "current_state_evidence": "reports/B00_CURRENT_STATE.md",
+  "dependency_policy": "Software contracts, explicit unavailable states and tested fallbacks unblock downstream software work. Release quality gates remain mandatory."
 }

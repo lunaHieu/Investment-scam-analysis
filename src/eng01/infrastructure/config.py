@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     agent_knowledge_preview: bool = True
     agent_verification: bool = False
     core_sessions: bool = False
+    core_reference_plan: bool = False
 
     def database_url(self) -> URL:
         if self.db_password is None or self.db_password.get_secret_value() == "CHANGE_ME_USE_SETUP":

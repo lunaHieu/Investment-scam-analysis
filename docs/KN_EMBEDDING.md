@@ -39,3 +39,11 @@ Giữ cơ chế reviewer/digest khi publish/rollback; chỉ diễn tập ở DB 
 Tập mới24 câu khóa trước encode, gồm20 có điều khoản và4 cần dữ kiện ngoài corpus. Chạy thêm31 câu cũ để đối chiếu. Chỉ báo ranking/complete@3/recall@3/complete@20 và từng ca thiếu/hard-negative. B04 không có ngưỡng no-answer hay quyết định đủ bằng chứng; top3 không tự thành câu trả lời.
 
 Tắt/không inject vector retriever thì luồng Agent hiện tại giữ nguyên. Đổi encoder/profile/source cần candidate/re-embed/review mới; không trộn hai không gian vector. Xem [báo cáo B04](../reports/B04_IMPLEMENTATION.md) để biết run/commit và giới hạn thật.
+
+## Hợp đồng và vòng đời sau sửa Q1–Q3
+Provider.encode_query trả EmbeddingQuery (embedding-query.1) gồm values và profile_sha256; search/score chỉ nhận DTO đúng profile. Vector trần hoặc khác revision/prefix/tokenizer/run_namespace bị từ chối dù cùng chiều. Profile là hợp đồng nội bộ, không phải chứng thực client.
+queries.json mới chứa DTO, report khai báo queries_format. Cache vẫn lưu số dưới profile đã pin; consumer chỉ bọc lại sau kiểm checkpoint/profile. Không tự suy profile cho artifact raw bất kỳ.
+
+EmbeddingRunLease khóa OS theo run trước mọi đọc resume hoặc tạo provider. File khóa sibling được giữ lại khi đóng để tránh race inode. Dùng context manager/close cho cache và lease; lease mượn chỉ được gắn một cache đang sống. Không cố xóa file khóa để chạy hai process cùng run. Worker bị ngắt ở startup/gửi/nhận đóng vĩnh viễn, phải tạo instance mới.
+
+[Sửa và kiểm trên commit](../reports/B04_FIX_ACCEPTANCE.md): đã qua3.824kiểm không DB và140kiểm PostgreSQL/pgvector trên6499f2a. Crash test chờ OS nhả lock tối đa2giây; production vẫn từ chối ngay nếu không lấy được quyền run. Không coi lỗi phần mềm đã sửa là đã đạt chất lượng retrieval; BGE không dấu vẫn yếu, default index OFF.

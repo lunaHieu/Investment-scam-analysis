@@ -8,9 +8,13 @@ from eng01.infrastructure.postgres import check_database, make_knowledge_retriev
 from eng01.interfaces.http import create_app
 
 
-def create_application():
+def create_application(*, core_reference_override=None, core_reference_clock=None):
     settings = Settings()
+    if core_reference_override is not None and not (settings.core_sessions and settings.core_reference_plan):
+        raise ValueError("CORE reference override requires the internal plan opt-in")
     knowledge = AgentKnowledgeService(make_knowledge_retriever(settings)) if settings.agent_knowledge_preview else None
+    planned_knowledge = (AgentKnowledgeService(core_reference_override)
+                         if core_reference_override is not None else None)
     verification_store = make_verification_store(settings) if settings.agent_verification else None
     extractor = make_rule_extractor()
     analysis = AnalysisService(engine_version=__version__, extractor=extractor)
@@ -23,7 +27,10 @@ def create_application():
         agent_knowledge_service=knowledge,
         verification_service=VerificationService(verification_store) if verification_store else None,
         case_access_service=CaseAccessService(verification_store) if verification_store else None,
-        core_session_service=reference_service(make_core_session_store(settings),knowledge) if settings.core_sessions else None,
+        core_session_service=reference_service(
+            make_core_session_store(settings), knowledge, planned=settings.core_reference_plan,
+            planned_knowledge=planned_knowledge, planned_clock=core_reference_clock
+        ) if settings.core_sessions else None,
         assessment_service=CaseAssessmentService(verification_store, analysis)
             if verification_store else None,
     )

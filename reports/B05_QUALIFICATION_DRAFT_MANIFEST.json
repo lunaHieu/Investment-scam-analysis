@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "status": "DRAFT_FROZEN_AWAITING_INDEPENDENT_REVIEW",
+  "benchmark_allowed": false,
+  "source_release": "kn-b05-block-b-v2",
+  "corpus_manifest_sha256": "7a55e00d7264b98656550a5b06a8fb5a8ef0843626d266296b6d1122d76adb4c",
+  "proposal_sha256": "dc4c494ab0ae7a759b69aafdccbbd575e60545a39b9d42c11015636a5ecaa717",
+  "counts": {
+    "CONFIRMATION:FULL": 200,
+    "CONFIRMATION:NO_EVIDENCE": 150,
+    "VALIDATION:PARTIAL": 45,
+    "VALIDATION:OOS": 21,
+    "CONTROL:OOS": 6,
+    "CONTROL:PARTIAL": 6,
+    "RESERVE:FULL": 9,
+    "RESERVE:NO_EVIDENCE": 10
+  },
+  "confirmation_cross_document_proposals": 78,
+  "existing_owner_reviewed_validation_groups": 14,
+  "existing_dev_and_regression_rows": 262,
+  "source_chunks": 46,
+  "excluded_before_draft": [
+    {
+      "group": "danh-muc-cu-va-quy-dinh-thay-khoan",
+      "reason": "NO_COMMON_ELIGIBLE_AS_OF"
+    }
+  ],
+  "group_status": "PROVISIONAL_REVIEWER_MAY_MERGE_OR_REJECT",
+  "artifact_sha256": {
+    "01-phieu-review-mu.xlsx": "60df4ab40803d06e647fa457001ac09efe7495eff285126c88b31420b621493f",
+    "02-nhan-de-xuat.xlsx": "597d546abce28c79b616e30ebe66f2afe74772b68784c8824467eb19063eabd8"
+  },
+  "dev_reuse_sha256": "78f98e33d990e9e1d810c50a519545fe2255bab880ac20e962ea76e2dfe80ae2",
+  "runtime_commit": "fd252a2",
+  "packaging_id": "b05-qualification-r1",
+  "checks": {
+    "xlsx_readback_all_rows": true,
+    "blind_labels_empty": true,
+    "confirmation_candidate_rows": 350,
+    "machine_scores_in_packet": false
+  }
+}

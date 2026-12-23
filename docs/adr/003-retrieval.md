@@ -14,6 +14,12 @@ Explorer gọi tsvector/pgvector là BM25. PostgreSQL 17 có ts_rank/ts_rank_cd 
 4. **R3 rerank:** rerank tối đa 20 candidate sau RRF bằng một trong BGE-reranker-v2-m3 hoặc Qwen3-Reranker-0.6B; so cùng candidate pool. Hai model chỉ là shortlist, không cài ở bước review. [BGE reranker](https://huggingface.co/BAAI/bge-reranker-v2-m3), [Qwen reranker](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B).
 5. Chọn tối đa 3 nguồn/đoạn đủ relevance và support, có thể trả 0/1/2. Threshold chọn trên query validation đã gán relevance/answerability, không dùng một cosine cutoff cho mọi model. RRF là rank score, không phải xác suất và không thay trực tiếp ngưỡng similarity.
 
+## Kết quả B05 nội bộ
+
+R2 BGE-M3 chạy qua Agent và PostgreSQL/pgvector trong cấu hình thử nghiệm riêng. Một lượt tra cứu theo khoản dùng chung deadline. Nếu encoder không khả dụng và còn ngân sách, lexical dự phòng cùng corpus đã kiểm quyền và được ghi đúng mode trong trace. Khi tắt opt-in, snapshot R2 vẫn đọc và replay được với phiên bản Agent đã lưu. Đường mặc định tiếp tục lexical.
+
+R3 BGE v2-m3 được thử trên cùng Top 20 với R2 và ghi `NOT_ADOPTED_ON_EVIDENCE`. Độ trễ mẫu vượt giới hạn và số ca có đủ căn cứ không tăng. Chất lượng triển khai rộng của R2 chưa đạt cổng bằng chứng. [Báo cáo bàn giao B05](../../reports/B05_IMPLEMENTATION.md)
+
 ## Trade-offs và điều kiện giữ tầng
 
 FTS simple không phải bộ phân tích từ tiếng Việt chuyên biệt; có thể yếu ở từ ghép/biến thể. Dense có thể tìm chủ đề giống nhưng không hỗ trợ câu cần giải thích. Reranker thêm độ trễ và không tự xác nhận grounding. Source whitelist chỉ lọc nơi trích, không chứng minh nội dung câu được nguồn hỗ trợ.

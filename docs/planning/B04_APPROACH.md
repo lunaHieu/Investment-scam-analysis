@@ -1,5 +1,5 @@
 # B04 — embedding thật và vector index có phiên bản
-**APPROVED_IN_CHAT — CHANGES_REQUIRED_AFTER_QUALITY_RECHECK**. Owner duyệt Gemini API đối chiếu một baseline local BGE-M3; chưa cho phép thay index mặc định. Source baseline79d1002; nhánh delivery-b04-embedding-index. Phần ML classifier do Anti phụ trách vẫn riêng.
+**APPROVED_IN_CHAT — SOFTWARE_ACCEPTED_IN_CHAT**. Owner duyệt Gemini API đối chiếu một baseline local BGE-M3; chưa cho phép thay index mặc định. Source baseline79d1002; nhánh delivery-b04-embedding-index. Phần ML classifier do Anti phụ trách vẫn riêng.
 
 ## Phương án đã chọn
 - Tái sử dụng26 đoạn KN UTS_VLC/official bổ sung và PostgreSQL/pgvector. Giữ nguồn/quyền/locator/ngày/text_kind/hash. Tóm tắt biên tập không biến thành nguyên văn pháp luật.
@@ -37,3 +37,6 @@ Source d3834d4 kiểm từ git archive:3799PASS4SKIP;136PGPASS với cả hai ar
 
 ## Rà soát chất lượng theo yêu cầu mới
 Trên103ada5 còn3Important: concurrent-resume budget; KeyboardInterrupt khi tái dùng provider; query-profile contract. BGE không dấu3/20, Gemini20/20 trên cặp mới. [Báo cáo](../../reports/B04_QUALITY_RECHECK.md). Giữ OFF, chưa nốiB05, không coi metric bàn giao là đã nghiệm thu chất lượng.
+
+## Sửa theo duyệt Q1–Q3
+Source0df5fb8: lease OS toàn run, cleanup mọi ngắt kể cả reader-start, query có profile ở provider/index/ranking.54test mục tiêu;3.824PASS4SKIP không DB trên git archive; architecturePASS. Review độc lập1Minor đã sửa. Kiểm lại trên6499f2a:140PGPASS/0SKIP,3.824nonDBPASS/4SKIP,architecturePASS; phần mềm kiểm xong, chủ dự án đã duyệt phần kiểm phần mềm. Chỉ test cleanup Windows được sửa thêm, không đổi production source. [Báo cáo](../../reports/B04_FIX_ACCEPTANCE.md). Giữ qualityNOT_QUALIFIED, luật/classifier/defaultindexOFF; chưaB05.

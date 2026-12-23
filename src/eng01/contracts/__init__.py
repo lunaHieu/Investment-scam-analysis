@@ -39,6 +39,7 @@ from .shadow_routing import (
 from .core_session import CoreEvaluate, CoreAnswer, CoreReceipt, CoreEvidence, CoreTargetDetails, CoreTimeline
 
 from .core_reference import CoreReferenceContext
+from .retrieval import CandidateTrace, RetrievalScope, RetrievalTrace
 
 from .product_release import (
     CapabilityState, ComponentPin, MetricEvidence, MetricGatePolicy,
@@ -47,4 +48,5 @@ from .product_release import (
 
 from .shadow_routing import CoreScenarioContext, CoreScenarioFinding
 
-from .embedding import EmbeddingProfile, EmbeddingDocument, VectorIndexBundle, validate_vector
+from .embedding import EmbeddingProfile, EmbeddingDocument, VectorIndexBundle, validate_vector, EmbeddingQuery
+from .reference_requirements import ReferenceRequirement, RequirementSupport

@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "date": "2026-12-19",
+  "base_commit": "416b758",
+  "source_commit": "6499f2a",
+  "status": "SOFTWARE_ACCEPTED_IN_CHAT",
+  "quality": "NOT_QUALIFIED",
+  "fixes": [
+    {
+      "id": "B04-Q1",
+      "status": "VERIFIED",
+      "change": "OS-exclusive whole-run lease before checkpoint/provider; single cache binding; durable reservation before dispatch; normal/error/crash release"
+    },
+    {
+      "id": "B04-Q2",
+      "status": "VERIFIED",
+      "change": "BaseException cleanup/invalidation for worker startup, thread start, dispatch and receive; preserve interruption propagation; late vectors cannot be reused"
+    },
+    {
+      "id": "B04-Q3",
+      "status": "VERIFIED",
+      "change": "EmbeddingQuery profile_sha256 and strict values from both real providers; index and ranking reject missing/foreign/invalid query before database access"
+    }
+  ],
+  "verification": {
+    "committed_snapshot": "git archive 6499f2a; PYTHONPATH points to exported src; existing approved frontend dependency junction, no install; production source identical to0df5fb8",
+    "nonintegration": {
+      "passed": 3824,
+      "skipped": 4,
+      "deselected": 140,
+      "warnings": 2,
+      "exit_code": 0
+    },
+    "focused_b04": {
+      "passed": 54,
+      "note": "29 existing +15 fault controls +7 prelocked fresh confirmations +3 post-review startup controls"
+    },
+    "architecture": "PASS",
+    "independent_review": {
+      "critical": 0,
+      "important": 0,
+      "minor": 1,
+      "resolution": "Reader Thread.start outside cleanup boundary;3 RED then GREEN controls; fixed in 0df5fb8; no second review loop"
+    },
+    "real_provider_smoke": {
+      "source_commit": "5454da7",
+      "bge": {
+        "typed_query": true,
+        "dimension": 1024,
+        "api_calls": 0
+      },
+      "gemini": {
+        "typed_query": true,
+        "dimension": 768,
+        "api_calls": 1
+      },
+      "note": "One public query each; producer contract check only, not new retrieval-quality benchmark. Subsequent change only extends reader-start cleanup."
+    },
+    "postgres": {
+      "status": "PASS",
+      "runner_exit_code": 0,
+      "passed": 140,
+      "skipped": 0,
+      "deselected": 3828,
+      "b04_tests": 9,
+      "actual_encoder_artifact_roundtrips": [
+        "BGE1024",
+        "Gemini768"
+      ],
+      "same_dimension_foreign_profile_controls": 4,
+      "browser_end_to_end": 3,
+      "server_version": "17.12",
+      "pgvector": "1.0.0",
+      "migration": "0013_core_sessions",
+      "isolation": "Own ephemeral container/database, removed after run; user database untouched",
+      "source_commit": "6499f2a"
+    },
+    "postgres_previous_blocker": {
+      "status": "RESOLVED_BY_USER_DOCKER_START",
+      "earlier_runner_exit_code": 2
+    },
+    "followup_findings": [
+      {
+        "id": "ENV-VITE",
+        "reason": "git archive excludes node_modules;3browser cases failed before application verification",
+        "resolution": "Junction to existing approved dependency tree; no installation"
+      },
+      {
+        "id": "TEST-WINDOWS-LOCK-RELEASE",
+        "reason": "Crash cleanup test assumed OS file locks vanish immediately when process wait returns; independent30/30 probes saw brief delay,max1.814ms",
+        "resolution": "Test polls successful reacquisition for at most2seconds; live-owner rejection remains immediate; no production retry/timeout change",
+        "commit": "6499f2a"
+      },
+      {
+        "id": "ENV-CHROME-STARTUP",
+        "reason": "One reference browser session did not start isolated Chrome on the deeper archive path;139integration cases passed",
+        "resolution": "Fresh committed export under shorter E path; all3browser cases passed in final full140run. No browser/application code change; precise Chrome failure cause not established."
+      }
+    ],
+    "proof_sha256": {
+      "postgres/pytest.txt": "0b58e01b3ccb4dbe24250639ba8ff36c1ec644fef653bf94b7c8572f2c220a51",
+      "postgres/database.json": "6557284829d5d0c954b599cfbf38592d086c11477f43467d40231d192544e021",
+      "pytest.log": "15ec3dd5ed47350f34ab6f3523f60fa93cb25e24ca53f625089fc701fba75911",
+      "architecture.log": "0430a6b03c42c2bd75b7e14909c819e32f3c44cc1a42783dea13c52d1262078e"
+    }
+  },
+  "new_cases": {
+    "locked_manifest": "tests/fixtures/delivery_b04_fix_confirmation/manifest.json",
+    "fresh_confirmation_count": 7,
+    "all_first_run_passed": true,
+    "post_review_regressions": 3,
+    "label_or_model_tuning": false
+  },
+  "remaining": [
+    "Retrieval-quality qualification and any activation require their own evidence/approval; B05 only proposed.",
+    "BGE unaccented complete@3 remains3/20; Gemini20/20 on earlier paired stress set. No model-quality improvement claimed.",
+    "Dense/hybrid/no-answer and Agent integration remain B05, not started."
+  ],
+  "guards": {
+    "rules_enabled": false,
+    "classifier_enabled": false,
+    "default_dense_index_enabled": false,
+    "b05_started": false,
+    "migration_or_dependencies_changed": false,
+    "anti_checkout_written": false,
+    "pushed_or_merged": false
+  },
+  "commits": [
+    "436b880",
+    "5454da7",
+    "0df5fb8",
+    "6499f2a"
+  ],
+  "private_evidence": "Final exported-source/proofs on E; local pointer in reports/local/delivery-b04-fix/postgres-recheck.json",
+  "production_source_commit": "0df5fb8",
+  "software_acceptance": {
+    "scope": "Software checks on6499f2a only; no retrieval quality or activation approval",
+    "basis": "Explicit owner approval in current conversation",
+    "activation_authorized": false
+  }
+}

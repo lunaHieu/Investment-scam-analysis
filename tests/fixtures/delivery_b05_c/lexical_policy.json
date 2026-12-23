@@ -1,0 +1,204 @@
+{
+  "manifest_sha256": "7a55e00d7264b98656550a5b06a8fb5a8ef0843626d266296b6d1122d76adb4c",
+  "modes": {
+    "R0_FTS": {
+      "threshold": 0.3,
+      "validation": [
+        {
+          "threshold": 0.18,
+          "query_count": 14,
+          "group_count": 14,
+          "by_expected": {
+            "FULL": 11,
+            "NO_EVIDENCE": 1,
+            "PARTIAL": 1,
+            "OOS": 1
+          },
+          "recall10": 1.0,
+          "recall20": 1.0,
+          "ndcg10": 0.8100709707098839,
+          "sufficient20": 1,
+          "citation_precision": 0.6666666666666666,
+          "complete_support": 0.36363636363636365,
+          "coverage": 0.36363636363636365,
+          "abstention": 0.07142857142857142,
+          "false_full": 0,
+          "false_full_groups": 0,
+          "mismatches": [
+            "BB-010",
+            "BB-012",
+            "BB-015",
+            "BB-016",
+            "B2-007",
+            "B2-009",
+            "B2-010",
+            "B2-011",
+            "B2-012"
+          ]
+        },
+        {
+          "threshold": 0.22,
+          "query_count": 14,
+          "group_count": 14,
+          "by_expected": {
+            "FULL": 11,
+            "NO_EVIDENCE": 1,
+            "PARTIAL": 1,
+            "OOS": 1
+          },
+          "recall10": 1.0,
+          "recall20": 1.0,
+          "ndcg10": 0.8100709707098839,
+          "sufficient20": 1,
+          "citation_precision": 0.6666666666666666,
+          "complete_support": 0.36363636363636365,
+          "coverage": 0.36363636363636365,
+          "abstention": 0.07142857142857142,
+          "false_full": 0,
+          "false_full_groups": 0,
+          "mismatches": [
+            "BB-010",
+            "BB-012",
+            "BB-015",
+            "BB-016",
+            "B2-007",
+            "B2-009",
+            "B2-010",
+            "B2-011",
+            "B2-012"
+          ]
+        },
+        {
+          "threshold": 0.3,
+          "query_count": 14,
+          "group_count": 14,
+          "by_expected": {
+            "FULL": 11,
+            "NO_EVIDENCE": 1,
+            "PARTIAL": 1,
+            "OOS": 1
+          },
+          "recall10": 1.0,
+          "recall20": 1.0,
+          "ndcg10": 0.8100709707098839,
+          "sufficient20": 1,
+          "citation_precision": 0.6666666666666666,
+          "complete_support": 0.36363636363636365,
+          "coverage": 0.36363636363636365,
+          "abstention": 0.07142857142857142,
+          "false_full": 0,
+          "false_full_groups": 0,
+          "mismatches": [
+            "BB-010",
+            "BB-012",
+            "BB-015",
+            "BB-016",
+            "B2-007",
+            "B2-009",
+            "B2-010",
+            "B2-011",
+            "B2-012"
+          ]
+        }
+      ]
+    },
+    "R0_FUSION": {
+      "threshold": 0.3,
+      "validation": [
+        {
+          "threshold": 0.18,
+          "query_count": 14,
+          "group_count": 14,
+          "by_expected": {
+            "FULL": 11,
+            "NO_EVIDENCE": 1,
+            "PARTIAL": 1,
+            "OOS": 1
+          },
+          "recall10": 1.0,
+          "recall20": 1.0,
+          "ndcg10": 0.8875431591845789,
+          "sufficient20": 1,
+          "citation_precision": 0.8333333333333334,
+          "complete_support": 0.45454545454545453,
+          "coverage": 0.45454545454545453,
+          "abstention": 0.07142857142857142,
+          "false_full": 0,
+          "false_full_groups": 0,
+          "mismatches": [
+            "BB-012",
+            "BB-015",
+            "BB-016",
+            "B2-007",
+            "B2-009",
+            "B2-010",
+            "B2-011",
+            "B2-012"
+          ]
+        },
+        {
+          "threshold": 0.22,
+          "query_count": 14,
+          "group_count": 14,
+          "by_expected": {
+            "FULL": 11,
+            "NO_EVIDENCE": 1,
+            "PARTIAL": 1,
+            "OOS": 1
+          },
+          "recall10": 1.0,
+          "recall20": 1.0,
+          "ndcg10": 0.8875431591845789,
+          "sufficient20": 1,
+          "citation_precision": 0.8333333333333334,
+          "complete_support": 0.45454545454545453,
+          "coverage": 0.45454545454545453,
+          "abstention": 0.07142857142857142,
+          "false_full": 0,
+          "false_full_groups": 0,
+          "mismatches": [
+            "BB-012",
+            "BB-015",
+            "BB-016",
+            "B2-007",
+            "B2-009",
+            "B2-010",
+            "B2-011",
+            "B2-012"
+          ]
+        },
+        {
+          "threshold": 0.3,
+          "query_count": 14,
+          "group_count": 14,
+          "by_expected": {
+            "FULL": 11,
+            "NO_EVIDENCE": 1,
+            "PARTIAL": 1,
+            "OOS": 1
+          },
+          "recall10": 1.0,
+          "recall20": 1.0,
+          "ndcg10": 0.8875431591845789,
+          "sufficient20": 1,
+          "citation_precision": 0.8333333333333334,
+          "complete_support": 0.45454545454545453,
+          "coverage": 0.45454545454545453,
+          "abstention": 0.07142857142857142,
+          "false_full": 0,
+          "false_full_groups": 0,
+          "mismatches": [
+            "BB-012",
+            "BB-015",
+            "BB-016",
+            "B2-007",
+            "B2-009",
+            "B2-010",
+            "B2-011",
+            "B2-012"
+          ]
+        }
+      ]
+    }
+  }
+}

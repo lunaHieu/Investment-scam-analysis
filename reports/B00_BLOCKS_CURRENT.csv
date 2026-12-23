@@ -1,0 +1,14 @@
+block,software_state,quality_state,evidence,remaining
+B00,SYNCHRONIZED,NOT_A_RUNTIME_QUALITY_GATE,docs/planning/PROJECT_COMPLETION_BLOCKS_PROPOSAL.md,Cập nhật theo source và báo cáo; không cấp quyền runtime.
+B01,PARTIAL_IMPLEMENTED,EXPERIMENT_ONLY,reports/ML_KAGGLE_DATA_ACCEPTANCE.md,Chốt nguồn/nhãn tiếng Việt và tái lập artifact dữ liệu.
+B02,SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW,NOT_QUALIFIED,reports/B02_IMPLEMENTATION.md,Chốt chất lượng từng nhóm luật; giữ tắt.
+B03,PARTIAL_IMPLEMENTED,EXPERIMENT_ONLY,reports/ML_KAGGLE_RESULTS.md,"Bundle vắng ở checkout, M2/fusion và quality tiếng Việt còn mở."
+B04,SOFTWARE_ACCEPTED_IN_CHAT,NOT_QUALIFIED,reports/B04_FIX_ACCEPTANCE.md,"Embedding thật đã kiểm, default index tắt."
+B05,STRUCTURED_REQUIREMENTS_SOFTWARE_VERIFIED,NOT_QUALIFIED,reports/B05_STRUCTURED_REQUIREMENTS_HANDOFF.md,48 ca chờ review; không tự mở thêm vòng sửa.
+B06,PARTIAL_FOUNDATION,NOT_QUALIFIED,reports/CORE_023_ACCEPTANCE.md,Có Context Agent; còn memory/tools/escalation và qualification.
+B07,DESIGN_AND_PORTS,NOT_EVALUATED,docs/planning/work-packets/B07.md,Chưa có provider/model/quyền dữ liệu/ngân sách runtime cụ thể.
+B08,PARTIAL_INTERNAL_DELIVERY,NOT_QUALIFIED,reports/CORE_021_ACCEPTANCE.md,"Có API/DB/quyền; còn public integration, batch/jobs và release."
+B09,PARTIAL_INTERNAL_DELIVERY,NOT_QUALIFIED,reports/FE06_CASE_HISTORY.md,Agent/history/timeline đã nối; cần kiểm đủ U01-U05 theo release.
+B10,PROTOTYPE_AND_PARTIAL_APIS,NOT_EVALUATED,docs/planning/AI_AGENT_UI_COVERAGE.csv,17 chức năng Admin chưa đủ bằng chứng hoàn tất.
+B11,PARTIAL_TEST_INFRASTRUCTURE,NOT_EVALUATED,reports/B00_RELEASE_REVIEW.json,"Có runner và gate, chưa có release candidate đủ điều kiện."
+B12,NOT_STARTED,NOT_EVALUATED,docs/planning/work-packets/B12.md,Chưa có pilot và diễn tập vận hành toàn hệ thống.

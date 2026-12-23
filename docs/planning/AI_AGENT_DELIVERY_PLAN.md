@@ -1,5 +1,11 @@
+# Hiện trạng sau B00 đồng bộ
+
+Kế hoạch hoàn thiện toàn dự án đã được chủ dự án duyệt qua hội thoại. B00 cập nhật source, báo cáo bàn giao và backlog, không cấp quyền bật thành phần. Xem [hiện trạng và điểm còn thiếu](../../reports/B00_CURRENT_STATE.md), [13 block](../../reports/B00_BLOCKS_CURRENT.csv) và [thứ tự đã duyệt](PROJECT_COMPLETION_BLOCKS_PROPOSAL.md).
+
+B05 đã triển khai structured requirements, 48 ca đang chờ review. B06/B08/B09 có thể tiếp tục phần mềm qua contract, trạng thái thiếu căn cứ và fallback đã kiểm. Quyền phát hành vẫn phụ thuộc quality gates. Hướng dẫn dưới đây có một số mốc lịch sử, snapshot hiện trạng B00 ở trên được ưu tiên khi giao việc.
+
 # Kế hoạch hoàn thiện sản phẩm ENG01 — bốn khối
-19/12/2026 · **KẾ HOẠCH ĐÃ DUYỆT; B02/B04 ĐÃ KIỂM PHẦN MỀM NỘI BỘ, CHỜ OWNER REVIEW** · baseline tài liệu411d2e6; source mới nhất d3834d4. Quality/activation còn riêng.
+19/12/2026 · **KẾ HOẠCH ĐÃ DUYỆT; B02 CHỜ DUYỆT, B04 ĐÃ DUYỆT PHẦN MỀM** · baseline tài liệu411d2e6; source kiểm lại6499f2a. Q1–Q3 đã sửa; kiểm lại3.824nonDBPASS/140PGPASS, xem reports/B04_FIX_ACCEPTANCE.md. Quality/activation còn riêng.
 
 Kế hoạch tổng thể/B00 đã được đồng ý trong hội thoại; B02 và B04 được giao riêng, đã kiểm phần mềm theo phạm vi được duyệt. Đây là kế hoạch về phạm vi và thứ tự triển khai, thay cho việc tiếp tục cắt phạm vi theo ngày MVP. Tài liệu không xác nhận các chức năng dưới đây đã hoàn tất và không tự cấp quyền chạy model, mở dịch vụ hoặc phát hành.
 
@@ -69,10 +75,17 @@ Trong lần cập nhật này chỉ thay tài liệu: giữ luật và ML thật
 Khung vòng đời có nhiều phần dùng chung giữa các sản phẩm AI agent; lựa chọn agent tự điều phối, ReAct, fine-tuning, GraphRAG hay MCP phụ thuộc bài toán. Mỗi yêu cầu/ADR mới phải cập nhật các bảng coverage và gate liên quan trước khi được coi là hoàn tất. Checklist này là cơ chế rà soát cho ENG01, không phải lời bảo đảm mọi thay đổi tương lai đều đã biết trước.
 
 ## Trạng thái B00
-Phần mềm cổng kiểm tra và gói quyết định đã được chuẩn bị. [Review một lần DP01–DP10, ngưỡng và quyền đề xuất](B00_DECISION_PACKAGE.md). Chủ dự án đã đồng ý gói B00 trong hội thoại; activation record vẫn chưa ký. B02 đã được giao và triển khai nội bộ, xem cập nhật dưới. Các block còn lại chưa được nghiệm thu theo kế hoạch này. Giữ luật/ML thật tắt. [Candidate thực](../../reports/B00_RELEASE_REVIEW.json) cố ý BLOCKED, không lấy approval fixture của test làm quyền triển khai.
+Phần mềm cổng kiểm tra và gói quyết định đã được chuẩn bị. [Review một lần DP01–DP10, ngưỡng và quyền đề xuất](B00_DECISION_PACKAGE.md). Chủ dự án đã đồng ý gói B00 trong hội thoại; activation record vẫn chưa ký. B02 đã được giao và triển khai nội bộ, xem cập nhật dưới. B04 đã được duyệt riêng ở phạm vi phần mềm. Giữ luật/ML thật tắt. [Candidate thực](../../reports/B00_RELEASE_REVIEW.json) cố ý BLOCKED, không lấy approval fixture của test làm quyền triển khai.
 
 ## Trạng thái B02 — 18/12/2026
 Đã thực hiện phương án B được owner cho phép, dùng chung evaluator/factory/Agent-KN/HTTP/PG; source aef8331 đã kiểm từ git archive. [Kết quả, từng lỗi review, giới hạn và Change Ledger](../../reports/B02_IMPLEMENTATION.md). Trạng thái SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW; QUALITY_NOT_QUALIFIED, activation=false. Không dùng kết quả này để đánh dấu xong embedding/LLM/Agent tổng quát hoặc phần ML của Anti.
 
 ## Trạng thái B04 — 19/12/2026
-Phương án được duyệt đã đổi sang Gemini Embedding2 API và một BGE-M3 local; Qwen không thực hiện. Có encode thật document/query, profile/vector candidate và lifecycle PG, source d3834d4 đã kiểm. [Báo cáo và từng ca còn lệch](../../reports/B04_IMPLEMENTATION.md), [runbook](../KN_EMBEDDING.md). SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW; quality/activation chưa đạt. Agent vẫn lexical/clausefusion, B05 mới tích hợp dense/hybrid/no-answer; chưa tự coi RAG hoàn tất.
+Phương án được duyệt đã đổi sang Gemini Embedding2 API và một BGE-M3 local; Qwen không thực hiện. Có encode thật document/query, profile/vector candidate và lifecycle PG, đã kiểm lại trên [6499f2a](../../reports/B04_FIX_ACCEPTANCE.md). [Báo cáo và từng ca còn lệch](../../reports/B04_IMPLEMENTATION.md), [runbook](../KN_EMBEDDING.md). SOFTWARE_ACCEPTED_IN_CHAT; quality/activation chưa đạt. Agent vẫn lexical/clausefusion, B05 mới tích hợp dense/hybrid/no-answer; chưa tự coi RAG hoàn tất.
+
+## Mốc lịch sử — phương án B05 trước triển khai
+B04 phần kiểm phần mềm đã được owner duyệt trong hội thoại; quality/activation giữ riêng. [Phương án trọn B05](../superpowers/plans/2026-12-19-b05-retrieval.md): query theo khoản, exact Gemini dense + lexical RRF, một reranker thử có điều kiện, support/no-answer và trace; kèm ngưỡng/cỡ mẫu/tài nguyên xin duyệt. Mốc lịch sử ghi lúc chưa triển khai. Hiện đã có code B05, xem hiện trạng B00 ở đầu tài liệu.
+
+## Giao việc từng task
+
+[Gói điều phối B00–B12](work-packets/README.md) chia phần còn lại thành 71 task. Model thực hiện báo cáo ngay sau từng task, kể cả khi bị chặn. Gói chỉ phục vụ lập kế hoạch và bàn giao.

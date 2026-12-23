@@ -584,5 +584,11 @@
     "bge_fresh_worker_pairs_reproduced": 5,
     "product_source_unchanged": true,
     "activation_changed": false
+  },
+  "followup": {
+    "source_commit": "6499f2a",
+    "status": "SOFTWARE_ACCEPTED_IN_CHAT",
+    "report": "reports/B04_FIX_ACCEPTANCE.json",
+    "quality_unchanged": true
   }
 }

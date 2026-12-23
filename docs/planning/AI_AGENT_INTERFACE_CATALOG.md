@@ -39,7 +39,7 @@ Nhiệm vụ cần migration bổ sung phải ghi file/revision chính xác sau 
 | B03 | explain_model | infrastructure/model_attribution.py — LoadedMlBundle hiện ở infrastructure/ml_inference.py |
 | B04 | EmbeddingProvider protocol | application/ports.py; implementation infrastructure/knowledge_embeddings.py |
 | B04 | build_knowledge_index | infrastructure/knowledge_index.py; script gọi ở scripts/build_kn_index.py |
-| B05 | plan_reference_queries | agent/reference_queries.py — thuần, không DB/provider |
+| B05 | plan_reference_queries → ReferenceQueryPlan(questions,unresolved_intents) | agent/reference_queries.py — đề xuất B05; thuần, không DB/provider |
 | B05 | HybridKnowledgeRetriever.search | infrastructure/knowledge_hybrid.py |
 | B06 | AgentToolRegistry.execute | application/agent_tools.py |
 | B06 | review_core_context, CoreContextReview | agent/core_context.py — mở rộng hàm/type hiện có, không đổi tên ngầm |

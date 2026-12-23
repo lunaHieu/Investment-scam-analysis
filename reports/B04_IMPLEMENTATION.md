@@ -1,6 +1,8 @@
 # B04 — embedding thật / vector index
 
-> **Cập nhật review19/12: CHANGES_REQUIRED.** Báo cáo dưới giữ kết quả bàn giao; [rà soát mới](B04_QUALITY_RECHECK.md) phát hiện3Important và điểm yếu BGE không dấu. Chưa nghiệm thu trọn block, chưa sửa product source.
+> [Trạng thái hiện hành](B04_FIX_ACCEPTANCE.md) — Đã sửa Q1–Q3 và duyệt phần mềm. Chất lượng truy xuất chưa được duyệt.
+
+> **Mốc lịch sử trước khi sửa — CHANGES_REQUIRED.** Báo cáo dưới giữ kết quả bàn giao; [rà soát mới](B04_QUALITY_RECHECK.md) phát hiện3Important và điểm yếu BGE không dấu. Chưa nghiệm thu trọn block, chưa sửa product source.
 
 19/12/2026 · **SOFTWARE_VERIFIED_AWAITING_OWNER_REVIEW** · source `d3834d4`, branch `delivery-b04-embedding-index`. [Runbook](../docs/KN_EMBEDDING.md) · [phương án đã duyệt](../docs/planning/B04_APPROACH.md) · [manifest/kết quả](B04_IMPLEMENTATION.json).
 
@@ -91,3 +93,6 @@ Source `d3834d4` được git archive sang thư mục riêng, PYTHONPATH=src đ�
 | docs/planning; specs/025; docs/KN_EMBEDDING.md | Đồng bộ thực thi, giới hạn và phần để sau |
 
 Bước đề xuất sau khi review B04: trình phương án trọn B05 để nối dense/hybrid vào Agent, giữ căn cứ tham chiếu khác xác minh vụ việc; không tự bật mặc định từ báo cáo này.
+
+## Theo dõi sau sửa Q1–Q3
+Source0df5fb8 đã sửa3lỗi từ review; kiểm lại trên6499f2a đạt3.824test không DB và140test PostgreSQL/pgvector. Xem [B04_FIX_ACCEPTANCE](B04_FIX_ACCEPTANCE.md); số liệu bàn giao cũ không thay thế kiểm trên commit mới. QualityNOT_QUALIFIED và defaultindexOFF giữ nguyên.

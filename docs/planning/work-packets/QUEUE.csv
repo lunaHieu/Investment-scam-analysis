@@ -1,0 +1,72 @@
+task_id,title,owner,after,check,backlog,evidence_stem,status,tested_commit,report
+B00.01,Chốt mốc bàn giao,BE + cả bốn khối,—,DOC,FND-02 FND-03,baseline,DONE_DOC_AUDIT,1402d7a5863a6b6f0d5e6359ae587a59489de6d9,reports/B00_CURRENT_STATE.md
+B00.02,Rà quyền và ngưỡng,BE + cả bốn khối,B00.01,DOC,VAL-01,decisions,DONE_DOC_AUDIT,1402d7a5863a6b6f0d5e6359ae587a59489de6d9,reports/B00_CURRENT_STATE.md
+B01.01,Kiểm kê nguồn Anti,Anti,B00.02,DATA,MLO-01 MLO-07,source-audit,PLANNED,,
+B01.02,Chuẩn hóa và gom trùng,Anti,B01.01,DATA,MLO-02,duplicates,PLANNED,,
+B01.03,Khóa bốn tập,Anti,B01.02,DATA,MLO-03,split-lock,PLANNED,,
+B01.04,Đối chứng tiếng Việt,Anti,B01.03,DATA,VAL-03,label-review,PLANNED,,
+B02.01,Kiểm lại gói B02,BE/CORE + Agent,B00.02,DOC,DELIVERY-B02 CORE-04,rule-inventory,PLANNED,,
+B02.02,Đầu vào đa nguồn,BE/CORE + Agent,B02.01,PY,CAS-03 CAS-04,source-spans,PLANNED,,
+B02.03,Đối chứng FIN và URL,BE/CORE + Agent,B02.02,PY,CORE-02 RUL-02 RUL-03 RUL-06,detectors,PLANNED,,
+B02.04,Kiểm điều phối và T,BE/CORE + Agent,B02.03,PG,BE-11 CAS-07,routing-replay,PLANNED,,
+B03.01,Đối chiếu bundle Anti,Tích hợp,B01.04,PY,CORE-03,bundle-parity,PLANNED,,
+B03.02,Đánh giá M1 và M2,Anti,B03.01,DATA,MLO-04 MLO-05,model-comparison,PLANNED,,
+B03.03,Hiệu chỉnh và phối hợp,Tích hợp,B03.02,PY,MLO-06 CORE-06,fusion,PLANNED,,
+B03.04,Giải thích mô hình,Tích hợp,B03.03,PY,CORE-05,attribution,PLANNED,,
+B04.01,Rà quyền corpus,Agent/KN + MLOps + BE,B00.02,DOC,AGK-03,corpus-review,PLANNED,,
+B04.02,Bàn giao profile dùng cho B05,Agent/KN + MLOps + BE,B04.01,DOC,KN-EMB-01,profile-handoff,PLANNED,,
+B05.01,Khóa giao thức đo,Agent/KN,B02.04 B04.02,DOC,KN-RET-01,protocol,DONE,137efce,reports/B05_IMPLEMENTATION.md
+B05.02,Chuẩn bị tập khóa,Agent/KN,B05.01,DATA,KN-RET-01,query-lock,PARTIAL,137efce,reports/B05_IMPLEMENTATION.md
+B05.03,Tạo query theo khoản,Agent/KN,B05.02,PY,AGK-04,query-plan,DONE,137efce,reports/B05_IMPLEMENTATION.md
+B05.04,Phiên bản và trace,Agent/KN,B05.03,PY,AGK-04,reference-contract,DONE,137efce,reports/B05_IMPLEMENTATION.md
+B05.05,Kiểm scorer độc lập,Agent/KN,B05.04,PY,KN-RET-01,scorer,DONE,137efce,reports/B05_IMPLEMENTATION.md
+B05.06,R0 và R1 thật,Agent/KN,B05.05,PG,KN-RET-01,rankings,DONE,137efce,reports/B05_IMPLEMENTATION.md
+B05.07,R2 kết hợp thứ hạng,Agent/KN,B05.06,PY,KN-RET-01,rrf,DONE,137efce,reports/B05_IMPLEMENTATION.md
+B05.08,Kiểm hỗ trợ từng vế,Agent/KN,B05.07,PY,AGK-04,support,PARTIAL,137efce,reports/B05_IMPLEMENTATION.md
+B05.09,Nối Agent và fallback,Agent/KN,B05.08,PG,AGK-04,agent-lookup,DONE,137efce,reports/B05_IMPLEMENTATION.md
+B05.10,Thử một reranker,Agent/KN,B05.09,PY,KN-RER-01,rerank,DONE,137efce,reports/B05_IMPLEMENTATION.md
+B05.11,Đo xác nhận và hiệu năng,Agent/KN,B05.10,PG,KN-RET-01 KN-RER-01,retrieval-results,PARTIAL,137efce,reports/B05_IMPLEMENTATION.md
+B05.12,Bàn giao B05,Agent/KN,B05.11,FULL,KN-RET-01,B05_IMPLEMENTATION,PARTIAL,137efce,reports/B05_IMPLEMENTATION.md
+B06.01,Chuẩn hóa dữ kiện,Agent + BE,B02.04 B05.12,PY,AGK-01 RUL-04,fact-map,PLANNED,,
+B06.02,Câu hỏi và memory,Agent + BE,B06.01,PY,AGK-02,questions,PLANNED,,
+B06.03,Công cụ chỉ đọc,Agent + BE,B06.02,PY,AGK-07,tools,PLANNED,,
+B06.04,Phiên và chuyển rà soát,Agent + BE,B06.03,PG,BE-05 CAS-05,agent-session,PLANNED,,
+B07.01,Khoanh dữ liệu cho LLM,Agent/LLM + BE,B05.12 B06.04,PY,AGK-05,prompt-pack,PLANNED,,
+B07.02,Kiểm từng phát biểu,Agent/LLM + BE,B07.01,PY,AGK-05,grounding,PLANNED,,
+B07.03,Sổ lượt gọi,Agent/LLM + BE,B07.02,PG,AGK-05,llm-ledger,PLANNED,,
+B07.04,Đối chiếu provider,Agent/LLM + BE,B07.03,PG,AGK-05,llm-eval,PLANNED,,
+B08.01,Hợp nhất hợp đồng,BE,B02.04 B03.04 B06.04 B07.04,PY,FND-02 FND-04 BE-01,api-contract,PLANNED,,
+B08.02,Nối factory và quyền,BE,B08.01,PG,BE-03 BE-11,runtime,PLANNED,,
+B08.03,Quản trị nguồn và bản phát hành,BE,B08.02,PG,FND-03 AGK-06,release-admin,PLANNED,,
+B08.04,Xử lý lô,BE,B08.03,PG,BE-04,batch,PLANNED,,
+B08.05,Quyền lưu và theo dõi,BE,B08.04,PG,BE-06 BE-10,retention,PLANNED,,
+B08.06,Adapter MFI,BE,B08.05,PY,INT-01 INT-02 CAS-08,mfi,PLANNED,,
+B09.01,U01 User — Kiểm tra lời mời,FE + BE,B06.04 B08.06,UI,FE-01 FE-02 CAS-06,U01,PLANNED,,
+B09.02,U02 User — Bổ sung ngữ cảnh,FE + BE,B09.01,UI,FE-02,U02,PLANNED,,
+B09.03,U03 User — Phiếu đánh giá,FE + BE,B09.02,UI,FE-01,U03,PLANNED,,
+B09.04,U04 User — Lịch sử kiểm tra,FE + BE,B09.03,UI,FE-01,U04,PLANNED,,
+B09.05,U05 User — Hướng dẫn,FE + BE,B09.04,UI,VAL-06,U05,PLANNED,,
+B10.01,A01 Admin — Tổng quan vận hành,FE + BE + MLOps,B01.04 B03.04 B04.02 B07.04 B08.06,UI,FE-07,A01,PLANNED,,
+B10.02,A02 Admin — Giám sát phiên,FE + BE + MLOps,B10.01,UI,FE-07,A02,PLANNED,,
+B10.03,A03 Admin — Luồng điều phối,FE + BE + MLOps,B10.02,UI,FE-07,A03,PLANNED,,
+B10.04,A04 Admin — Trace & hồ sơ chạy,FE + BE + MLOps,B10.03,UI,FE-07,A04,PLANNED,,
+B10.05,A05 Admin — AgentOps,FE + BE + MLOps,B10.04,UI,FE-07,A05,PLANNED,,
+B10.06,A06 Admin — Rà soát lô CSV,FE + BE + MLOps,B10.05,UI,FE-03,A06,PLANNED,,
+B10.07,A07 Admin — Model registry,FE + BE + MLOps,B10.06,UI,FE-04,A07,PLANNED,,
+B10.08,A08 Admin — Đánh giá & thí nghiệm,FE + BE + MLOps,B10.07,UI,FE-04,A08,PLANNED,,
+B10.09,A09 Admin — Dữ liệu & lô xử lý,FE + BE + MLOps,B10.08,UI,FE-04,A09,PLANNED,,
+B10.10,A10 Admin — Nguồn tham chiếu,FE + BE + MLOps,B10.09,UI,FE-07,A10,PLANNED,,
+B10.11,A11 Admin — Tri thức & thẩm duyệt,FE + BE + MLOps,B10.10,UI,FE-07,A11,PLANNED,,
+B10.12,A12 Admin — Phiên bản & phát hành,FE + BE + MLOps,B10.11,UI,FE-07,A12,PLANNED,,
+B10.13,A13 Admin — Phản hồi & rà soát,FE + BE + MLOps,B10.12,UI,FE-07,A13,PLANNED,,
+B10.14,A14 Admin — Chính sách mô phỏng,FE + BE + MLOps,B10.13,UI,FE-07,A14,PLANNED,,
+B10.15,A15 Admin — Tích hợp MFI & API,FE + BE + MLOps,B10.14,UI,FE-07,A15,PLANNED,,
+B10.16,A16 Admin — Nhật ký thao tác,FE + BE + MLOps,B10.15,UI,FE-07,A16,PLANNED,,
+B10.17,A17 Admin — Cài đặt & riêng tư,FE + BE + MLOps,B10.16,UI,VAL-06,A17,PLANNED,,
+B11.01,Chốt bằng chứng và CI,"Cả bốn khối, BE điều phối",B01.04 B02.04 B03.04 B04.02 B05.12 B06.04 B07.04 B08.06 B09.05 B10.17,FULL,VAL-01 VAL-02,ci,PLANNED,,
+B11.02,Đánh giá toàn luồng,"Cả bốn khối, BE điều phối",B11.01,FULL,VAL-03 CAS-07,system-eval,PLANNED,,
+B11.03,Diễn tập phục hồi,"Cả bốn khối, BE điều phối",B11.02,PG,BE-07 VAL-07,restore,PLANNED,,
+B11.04,Gói bàn giao,"Cả bốn khối, BE điều phối",B11.03,DOC,VAL-04 VAL-05 INT-03,release-review,PLANNED,,
+B12.01,Theo dõi sau phát hành,"Cả bốn khối, owner vận hành",B11.04,PY,BE-10,monitoring,PLANNED,,
+B12.02,Thu hồi và xóa,"Cả bốn khối, owner vận hành",B12.01,PG,BE-06,forget,PLANNED,,
+B12.03,Đóng vòng cải tiến,"Cả bốn khối, owner vận hành",B12.02,DOC,VAL-07,runbook,PLANNED,,

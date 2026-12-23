@@ -1,0 +1,25 @@
+{
+  "benchmark_allowed": true,
+  "case_count": 358,
+  "control_groups": {
+    "OOS": 4,
+    "PARTIAL": 4
+  },
+  "corpus_manifest_sha256": "7a55e00d7264b98656550a5b06a8fb5a8ef0843626d266296b6d1122d76adb4c",
+  "corpus_release": "kn-b05-block-b-v2",
+  "digest_format": "SHA256_LF",
+  "draft_manifest_sha256": "ea03c0c4c9900ac4400eeeb5f72f1b7e17228df91d4bc585159e1153f5bf1129",
+  "gold_sha256": "52f31533aa8134bd9d9b393718d14e1043a12caa6e93247abd7fc4a92c9ca784",
+  "group_count": 358,
+  "near_duplicate_review_sha256": "50f53377dcd5f606c9570c27e498a47923f8533820c047c4c7a4ec42990ae9fa",
+  "parent_commit_at_freeze": "5260412c934b69db63dbd5bc306a6da027160685",
+  "policy": "b05-support-v19",
+  "qualification_groups": {
+    "CROSS_DOCUMENT_FULL_SUBSET": 200,
+    "FULL": 200,
+    "NO_EVIDENCE": 150
+  },
+  "schema_version": 1,
+  "source_runtime_commit": "dcb9aeb75c9087a8bd37e43d24cc37f6e4511230",
+  "status": "OWNER_BATCH_REVIEWED"
+}
