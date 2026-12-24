@@ -1,0 +1,68 @@
+{
+  "data_manifest_id": "eng01_vi_experiment_v1",
+  "split_manifest_id": "eng01_vi_experiment_v1_seed_20261221",
+  "created_at_utc": "2026-12-21T09:23:00.693526+00:00",
+  "gate_verdict": "EXPERIMENT_ONLY",
+  "gate_note": "Combines 12 project-owner-approved E3 records with PRELIMINARY_AI synthetic Vietnamese challenge samples; NOT two-human adjudicated gold.",
+  "binary_kept_rows": 115,
+  "unknown_oos_rows": 15,
+  "near_duplicate_pairs_085": 0,
+  "partitions": {
+    "train.csv": {
+      "sha256": "ae4be9b6305f5f2ac452fdb2851b7ba9d435e3df1600efe6745ff5f317709ae7",
+      "rows": 63,
+      "pos": 30,
+      "neg": 33,
+      "by_slice": {
+        "e3_owner_approved": 5,
+        "scam_risk_signal": 17,
+        "negation_and_warning": 12,
+        "benign_loan_fee_commission": 12,
+        "unaccented_teencode": 10,
+        "end_of_message_cue": 7
+      }
+    },
+    "validation.csv": {
+      "sha256": "5e4072ecce3f02130b61c9d41bbd098780dcc1699cdd52576be84f89416e6a72",
+      "rows": 15,
+      "pos": 7,
+      "neg": 8,
+      "by_slice": {
+        "e3_owner_approved": 1,
+        "negation_and_warning": 3,
+        "scam_risk_signal": 4,
+        "benign_loan_fee_commission": 3,
+        "unaccented_teencode": 2,
+        "end_of_message_cue": 2
+      }
+    },
+    "calibration.csv": {
+      "sha256": "d827a7d2f939ef3ef93e7c70e5fa42d27550a806511b73c4fd0bd67b799b334f",
+      "rows": 12,
+      "pos": 6,
+      "neg": 6,
+      "by_slice": {
+        "e3_owner_approved": 1,
+        "scam_risk_signal": 3,
+        "negation_and_warning": 2,
+        "benign_loan_fee_commission": 2,
+        "unaccented_teencode": 2,
+        "end_of_message_cue": 2
+      }
+    },
+    "test.csv": {
+      "sha256": "d6805761065931355522a492dfa577121199f7141957298a82d145076461ab7f",
+      "rows": 25,
+      "pos": 11,
+      "neg": 14,
+      "by_slice": {
+        "e3_owner_approved": 2,
+        "scam_risk_signal": 6,
+        "negation_and_warning": 5,
+        "benign_loan_fee_commission": 5,
+        "end_of_message_cue": 3,
+        "unaccented_teencode": 4
+      }
+    }
+  }
+}

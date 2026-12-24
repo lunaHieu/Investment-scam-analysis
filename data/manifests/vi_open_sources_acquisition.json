@@ -1,0 +1,26 @@
+{
+  "vietnamese_sms_full.csv": {
+    "url": "https://huggingface.co/datasets/trannguyenthaituan/vietnamese_sms_dataset/resolve/a90e2bd7e8df2376939658075ba8094dcee488ad/full_dataset.csv",
+    "license": "CC BY 4.0",
+    "bytes": 777582,
+    "sha256": "8a29d50a6335c8938b8beef0a3daf57d276e880244394da453bc656f5a4c7847"
+  },
+  "vnphish_train.jsonl": {
+    "url": "https://huggingface.co/datasets/wikiepeidia/vnphish-dataset/resolve/06412ab3d6104d70eca6a692526ca57ec113a3f3/data/train.jsonl",
+    "license": "CC BY-NC 4.0",
+    "bytes": 1171663,
+    "sha256": "67773741f009bde8551a2e9b8d09455fd947e7a723b37c1c39b052ae6a321d4c"
+  },
+  "vnphish_val.jsonl": {
+    "url": "https://huggingface.co/datasets/wikiepeidia/vnphish-dataset/resolve/06412ab3d6104d70eca6a692526ca57ec113a3f3/data/validation.jsonl",
+    "license": "CC BY-NC 4.0",
+    "bytes": 142131,
+    "sha256": "2a961829deba06d487536c1a3d88625b8f3cf767d57597f7100d1b4ba6df2acf"
+  },
+  "vnphish_test.jsonl": {
+    "url": "https://huggingface.co/datasets/wikiepeidia/vnphish-dataset/resolve/06412ab3d6104d70eca6a692526ca57ec113a3f3/data/test.jsonl",
+    "license": "CC BY-NC 4.0",
+    "bytes": 144649,
+    "sha256": "fc3a86cc3e56f3219d136256dedc4eb47e34174b6f45551ac0d612ed412c5bd0"
+  }
+}

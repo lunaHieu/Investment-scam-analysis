@@ -120,3 +120,8 @@ def make_rule_extractor():
 from .admin_workbench_store import PostgresAdminWorkbenchStore
 
 from .pilot_operations_store import PostgresPilotOperationsStore
+
+
+def make_ml_port(settings: Settings):
+    from .ml_inference import make_core_target_ml_port
+    return make_core_target_ml_port(settings.ml_bundle_dir)

@@ -1,0 +1,34 @@
+{
+  "data_manifest_id": "eng01_vi_experiment_v3",
+  "split_manifest_id": "eng01_vi_experiment_v3_seed_2026122203",
+  "base_dataset": "eng01_vi_experiment_v2",
+  "augmented_samples": 160,
+  "protected_gold_overlap": 0,
+  "splits": {
+    "train": {
+      "total": 573,
+      "pos": 155,
+      "neg": 418
+    },
+    "validation": {
+      "total": 148,
+      "pos": 37,
+      "neg": 111
+    },
+    "calibration": {
+      "total": 107,
+      "pos": 30,
+      "neg": 77
+    },
+    "test": {
+      "total": 166,
+      "pos": 38,
+      "neg": 128
+    },
+    "unknown_oos": {
+      "total": 15,
+      "pos": 0,
+      "neg": 0
+    }
+  }
+}

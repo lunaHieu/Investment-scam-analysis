@@ -19,14 +19,17 @@ from eng01.application import (
 )
 from eng01.application.ports import ExtractionResult
 from eng01.contracts import AnalyzeRequest, CaseInput, CaseMessage, CaseSource, Source
-from eng01.domain import CoreTargetEvaluation
+from eng01.domain import CoreTargetEvaluation, evaluate_core_case
 from eng01.infrastructure.ml_inference import (
     CoreTargetMlPort,
     LoadedMlBundle,
     SklearnCalibratedInference,
     _apply_calibrator,
     _positive_class_index,
+    build_target_snapshot_texts,
+    make_core_target_ml_port,
 )
+from eng01.infrastructure.config import Settings
 
 BUNDLE_DIR = Path("artifacts/ml_kaggle_v1/m1_selected")
 
@@ -125,6 +128,34 @@ def test_bundle_rejects_tampered_checksums_missing_files_and_calibrator_mismatch
     (copy_dir / "calibrator.joblib").unlink()
     with pytest.raises(FileNotFoundError):
         LoadedMlBundle.load(copy_dir)
+
+
+def test_strict_sklearn_version_guard_and_blinded_vi_annotation_sheet(tmp_path: Path):
+    if BUNDLE_DIR.exists():
+        copy_dir = tmp_path / "ver_bundle"
+        shutil.copytree(BUNDLE_DIR, copy_dir)
+        meta = json.loads((copy_dir / "bundle_metadata.json").read_text(encoding="utf-8"))
+        meta["environment"]["sklearn_version"] = "0.0.0-mismatch"
+        (copy_dir / "bundle_metadata.json").write_text(json.dumps(meta), encoding="utf-8")
+
+        loaded = LoadedMlBundle.load(copy_dir, strict_version=False)
+        assert loaded.sklearn_version_match is False
+        with pytest.raises(ValueError, match="scikit-learn version mismatch"):
+            LoadedMlBundle.load(copy_dir, strict_version=True)
+
+    from eng01.mlops.vi_challenge import build_vi_challenge_dataset
+    import csv
+
+    vi_data = tmp_path / "vi_data"
+    vi_man = tmp_path / "vi_man"
+    manifest = build_vi_challenge_dataset(out_data_dir=vi_data, out_manifest_dir=vi_man)
+    assert manifest["is_synthetic"] is True
+    assert manifest["review_status"] == "PRELIMINARY_AI_NEEDS_TWO_HUMAN_ADJUDICATION"
+    with (vi_data / "annotation_sheet_for_2_humans.csv").open(encoding="utf-8-sig", newline="") as f:
+        sheet = list(csv.DictReader(f))
+    assert len(sheet) == 36
+    assert "preliminary_ai_label" not in sheet[0]
+    assert all(r["annotator_1_label"] == "" and r["annotator_2_label"] == "" for r in sheet)
 
 
 def test_error_conditions_out_of_range_nan_timeout_and_inverted_classes():
@@ -295,3 +326,68 @@ def test_offline_core_routing_harness_with_real_bundle():
     assert res_low.targets[0].rb_level == "LOW"
     assert res_low.targets[0].processing_reason == "LOW_EARLY_EXIT"
     assert res_low.targets[0].ml_status == "NOT_RUN"
+
+
+def test_build_target_snapshot_texts_isolates_targets_and_excludes_user_reported():
+    case = CaseInput(
+        case_id="case-multi",
+        sources=(
+            CaseSource(
+                source=Source(source_id="s1", kind="TEXT", content="Chuyen vien A: goi Alpha-01 lenh rut von bi giu."),
+                provenance="USER_PROVIDED",
+            ),
+            CaseSource(
+                source=Source(source_id="s2", kind="TEXT", content="Chuyen vien B: goi Beta-02 can nop them phi mo khoa."),
+                provenance="USER_PROVIDED",
+            ),
+            CaseSource(
+                source=Source(source_id="ans_1", kind="TEXT", content="Khach hang tra loi sau quyet dinh."),
+                provenance="USER_REPORTED",
+            ),
+        ),
+        messages=(
+            CaseMessage(message_id="m1", source_id="s1", speaker="Chuyên viên A"),
+            CaseMessage(message_id="m2", source_id="s2", speaker="Chuyên viên B"),
+            CaseMessage(message_id="m_ans_1", source_id="ans_1", speaker="Khách hàng"),
+        ),
+    )
+    ev = evaluate_core_case(case)
+    snaps = build_target_snapshot_texts(case, ev, "snap-123")
+    alpha_key = next(k for k in snaps if "alpha" in k[0].lower())
+    beta_key = next(k for k in snaps if "beta" in k[0].lower())
+    assert "Alpha-01" in snaps[alpha_key] and "Beta-02" not in snaps[alpha_key]
+    assert "Beta-02" in snaps[beta_key] and "Alpha-01" not in snaps[beta_key]
+    assert "Khach hang tra loi" not in snaps[alpha_key]
+    assert "Khach hang tra loi" not in snaps[beta_key]
+
+    vi_v2_bundle = Path("artifacts/ml_vi_v2/m1_vi_v2_selected")
+    if vi_v2_bundle.exists():
+        loaded = LoadedMlBundle.load(vi_v2_bundle, prefer_portable=True)
+        assert loaded.portable_runtime is not None and loaded.load_warnings == ()
+        port = CoreTargetMlPort(loaded, snapshot_texts=snaps)
+        for t in ev.targets:
+            if (t.target_id, "snap-123") in snaps:
+                assert port.check_input(t, "snap-123").input_valid is True
+                out = port.predict(t, "snap-123")
+                assert out.status == "VALID" and 0.0 <= out.score <= 1.0
+                # Stale snapshot hash must be rejected
+                assert port.check_input(t, "stale-snap").input_valid is False
+            else:
+                assert t.target_id == "DEFAULT_TARGET"
+                assert port.check_input(t, "snap-123").reason == "MISSING_TEXT_SNAPSHOT"
+
+
+def test_m1_vi_v3_portable_bundle_and_opt_in_settings() -> None:
+    default_settings = Settings(_env_file=None)
+    assert default_settings.ml_enabled is False
+    assert default_settings.ml_bundle_dir.name == "m1_vi_v3_selected"
+
+    vi_v3_bundle = Path("artifacts/ml_vi_v3/m1_vi_v3_selected")
+    if vi_v3_bundle.exists():
+        port = make_core_target_ml_port(vi_v3_bundle)
+        assert port._bundle.portable_runtime is not None
+        assert port._bundle.load_warnings == ()
+        assert "m1-vi-v3" in port._bundle.manifest.model_version
+        scam_score = port._bundle.score_text("Cam kết lợi nhuận 30% mỗi tháng, bao lỗ 100%, chuyển cọc giữ chỗ ngay.")
+        benign_score = port._bundle.score_text("Ngân hàng nhắc khách hàng tuyệt đối không chuyển tiền đặt cọc cho cá nhân.")
+        assert 0.0 <= benign_score < scam_score <= 1.0

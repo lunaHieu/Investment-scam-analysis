@@ -1,0 +1,20 @@
+{
+  "policy_id": "eng01_ml_acceptance_policy_candidate_v1",
+  "status": "APPROVED",
+  "note": "Approved by project owner on 2026-12-21 for Phase 2 (M1-VI) and Phase 3 (M2) evaluation.",
+  "criteria": {
+    "max_fpr_at_warning_0_58": 0.10,
+    "max_fpr_at_high_0_80": 0.03,
+    "min_recall_at_warning_0_58": 0.75,
+    "min_coverage_outside_0_42_0_58": 0.70,
+    "max_ece_10": 0.05,
+    "max_cpu_p95_ms": 50.0
+  },
+  "required_slices": [
+    "vi_or_mixed",
+    "short_lt_15w",
+    "negation_and_warning",
+    "benign_loan_fee_commission",
+    "end_of_message_cue"
+  ]
+}

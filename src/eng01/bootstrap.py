@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from eng01 import __version__
 from eng01.application import AgentKnowledgeService, AnalysisService, CaseAssessmentService, CaseAccessService, HealthService, VerificationService, reference_service
 from eng01.infrastructure.config import Settings
-from eng01.infrastructure.postgres import check_database, make_knowledge_retriever, make_verification_store, make_rule_extractor, make_core_session_store
+from eng01.infrastructure.postgres import check_database, make_knowledge_retriever, make_ml_port, make_verification_store, make_rule_extractor, make_core_session_store
 from eng01.interfaces.http import create_app
 from eng01.application import make_llm_explanation_factory
 from eng01.infrastructure.postgres import build_capabilities
@@ -38,6 +38,7 @@ def create_application(*, core_reference_override=None, core_reference_clock=Non
         if not hasattr(core_reference_override,'reference_scope'):raise ValueError('Managed reference override requires a pinned scope')
         planned_knowledge=AgentKnowledgeService(ManagedKnowledgeRetriever(core_reference_override,admin_store.ticket,core_reference_override.reference_scope().corpus_release))
     verification_store = make_verification_store(settings) if settings.agent_verification else None
+    ml_port = make_ml_port(settings) if getattr(settings, "ml_enabled", False) else None
     extractor = make_rule_extractor()
     analysis = AnalysisService(engine_version=__version__, extractor=extractor)
     core=reference_service(
@@ -61,7 +62,10 @@ def create_application(*, core_reference_override=None, core_reference_clock=Non
         states={c.name:c.state for c in capabilities.get_capabilities()}
         if any(p.required and states.get(p.name) not in ('READY','EXPERIMENT_ONLY') for p in capabilities.release.components):raise ValueError('Required runtime component unavailable')
     capabilities.probe=lambda:check_database(settings)
-    if core is not None:core.store=ReleaseBoundCoreStore(core.store,capabilities.release,managed_knowledge=True,allow_unmanaged=True)
+    if core is not None:
+        core.store=ReleaseBoundCoreStore(core.store,capabilities.release,managed_knowledge=True,allow_unmanaged=True)
+        if ml_port is not None:
+            core.ml_port=ml_port
     binding={'release_id':capabilities.release.release_id,'release_sha256':capabilities.release.review_digest(),'profile':capabilities.release.scope}
     if getattr(settings,"internal_pilot_enabled",False) and not settings.backend_admin_enabled:
         raise ValueError("Internal pilot requires admin operations")
